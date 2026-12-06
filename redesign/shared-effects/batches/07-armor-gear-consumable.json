@@ -43,11 +43,11 @@
     "designIntent": "There is always another sleeve: Mid Armor DEF 1, and a Mid Block peels out one more layer as Barrier.",
     "weakness": "Flimsy; the Barrier needs a Mid Block.",
     "example": "Block a Mid strike to gain 1 Barrier.",
-    "cost": 2,
+    "cost": 3,
     "text": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 0.5,
       "zone": 0,
       "effects": [
         {
@@ -59,11 +59,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
-      "total": 1.9,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-      "printedAcquisitionCost": 2
+      "qualityMultiplier": 0.5,
+      "total": 2.4,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -79,31 +79,52 @@
     },
     "focusValue": 1,
     "rarity": "Common",
-    "abilities": [],
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
     "flavor": "A well-adjusted strap is a surprisingly firm argument.",
     "tags": [
-      "Armor"
+      "Armor",
+      "Crumpled"
     ],
     "archetypes": [
-      "Armor",
-      "Fortress"
+      "Counter",
+      "Armor"
     ],
-    "designIntent": "A well-adjusted strap is a surprisingly firm argument: sturdy Mid and Low Armor DEF 1.",
-    "weakness": "Reinforced, two zones, nothing else.",
-    "example": "Equipped, Mid and Low strikes against you meet +1 Armor DEF.",
-    "cost": 4,
-    "text": "Arms. Mid / Low Armor DEF 1 while equipped.",
+    "designIntent": "A well-adjusted strap is a surprisingly firm argument: sturdy Mid and Low Armor DEF 1, and a Block creases the attacker.",
+    "weakness": "Crumpled is consumed on their next actual Hit taken.",
+    "example": "Block with a Defense card to give 1 Crumpled.",
+    "cost": 5,
+    "text": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.188,
       "zone": 0,
-      "effects": [],
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 1.5,
+          "total": 1.2
+        }
+      ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.75,
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects + 0.75 Reinforced = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "qualityMultiplier": 1.25,
+      "total": 4.388,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -482,7 +503,7 @@
     "text": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -494,10 +515,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2.9,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -526,19 +547,19 @@
     "designIntent": "A straight answer is outside the product specifications: a cheap, floppy Armor DEF 1 everywhere.",
     "weakness": "Flimsy quality breaks quickly; nothing else.",
     "example": "Equipped, every strike against you meets +1 Armor DEF until it gives out.",
-    "cost": 2,
+    "cost": 3,
     "text": "1 Hand. Any Armor DEF 1 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 1.25,
       "zone": 0,
       "effects": [],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 1.5,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 1.5 -> 2",
-      "printedAcquisitionCost": 2
+      "qualityMultiplier": 0.5,
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -629,8 +650,7 @@
             "target": "self",
             "status": "Rush Order"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "Accelerate first. Deploy the bumper immediately after.",
@@ -646,10 +666,10 @@
     "weakness": "The Rush Order comes once, when equipped (R30).",
     "example": "Equip at Initiate: gain Rush Order for an extra draw at your next Initiate.",
     "cost": 4,
-    "text": "Legs. Low Armor DEF 1 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
+    "text": "Legs. Low Armor DEF 1 while equipped. When equipped: gain 1 Rush Order.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -660,10 +680,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
-      "total": 4,
+      "qualityMultiplier": 1.25,
+      "total": 3.75,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 4 -> 4",
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 3.75 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -754,14 +774,14 @@
     "text": "Legs. Low Armor DEF 2 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 2.5,
       "zone": 0,
       "effects": [],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
+      "qualityMultiplier": 1.25,
       "total": 3.5,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects + 0.5 Reinforced = 3.5 -> 4",
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0 effects = 3.5 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -868,11 +888,11 @@
     "designIntent": "Your big scene has been reassigned: Armor DEF 1 everywhere, and a Block brings in two Barrier stand-ins.",
     "weakness": "Flimsy; Barrier absorbs strike damage only.",
     "example": "Block with a Defense card to gain 2 Barrier.",
-    "cost": 4,
+    "cost": 5,
     "text": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 2 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -884,11 +904,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 2.4 effects - 2 Flimsy = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "qualityMultiplier": 0.5,
+      "total": 4.65,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 2.4 effects = 4.65 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -934,7 +954,7 @@
     "text": "Chest. Mid Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 2.5,
       "zone": 0,
       "effects": [
         {
@@ -946,10 +966,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
+      "qualityMultiplier": 1.25,
       "total": 5,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -1080,11 +1100,11 @@
     "designIntent": "Please merge into the torso in an orderly fashion: a flimsy High Armor DEF 1 that leaves a High attacker slipping.",
     "weakness": "Flimsy; only High Blocks.",
     "example": "Block a High strike to give Wet Floor.",
-    "cost": 2,
+    "cost": 3,
     "text": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 0.5,
       "zone": 0,
       "effects": [
         {
@@ -1096,11 +1116,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
-      "total": 1.9,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-      "printedAcquisitionCost": 2
+      "qualityMultiplier": 0.5,
+      "total": 2.4,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -1188,22 +1208,23 @@
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, deal 1 direct damage to the opponent.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.188,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
-          "base": 1.5,
+          "base": 1,
           "conditionFactor": 0.6,
           "lifetimeFactor": 1.5,
-          "total": 1.35
+          "total": 1.2,
+          "counterDamageAssumesBlock": true
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.75,
-      "total": 4.85,
+      "qualityMultiplier": 1.25,
+      "total": 4.388,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -1369,11 +1390,11 @@
     "designIntent": "The empty compartment expands most convincingly: Mid Armor DEF 1 and a Barrier filed at the start of every Yell.",
     "weakness": "Flimsy; Barrier absorbs strike damage only and expires at your next-turn Hide.",
     "example": "At the start of your Yell gain 1 Barrier for their turn.",
-    "cost": 4,
+    "cost": 5,
     "text": "1 Hand. Mid Armor DEF 1 while equipped. At the start of your Yell: gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 0.5,
       "zone": 0,
       "effects": [
         {
@@ -1385,11 +1406,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 3 effects - 1 Flimsy = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "qualityMultiplier": 0.5,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 3 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -1439,7 +1460,7 @@
     "text": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: heal 1 HP; then gain 1 Focus. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 3.125,
       "zone": 0,
       "effects": [
         {
@@ -1451,10 +1472,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 1,
-      "total": 5.7,
+      "qualityMultiplier": 1.25,
+      "total": 5.325,
       "marketEquivalent": 6,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects + 1 Reinforced = 5.7 -> 6",
+      "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
       "printedAcquisitionCost": 6
     }
   },
@@ -1547,8 +1568,19 @@
             "amount": 1,
             "target": "self"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
+      },
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "Everything has a place. Unfortunately, the place has wheels.",
@@ -1559,13 +1591,13 @@
     ],
     "archetypes": [
       "Draw",
-      "Gear"
+      "Setup"
     ],
-    "designIntent": "Everything has a place; unfortunately the place has wheels. Rolling it in brings two cards and a Focus.",
-    "weakness": "It pays once, when equipped; limited once per turn.",
-    "example": "Equip it: draw 2 and gain 1 Focus.",
-    "cost": 4,
-    "text": "Accessory. When equipped: draw 2 cards; then gain 1 Focus. Once per turn.",
+    "designIntent": "Everything has a place; unfortunately the place has wheels. Rolling it in brings two cards and a Focus, and it keeps rolling into each first Attack.",
+    "weakness": "The cards and Focus come once, when equipped (R37).",
+    "example": "Equip it: draw 2 and gain 1 Focus; each later turn your first Attack gets +1 first-strike Power.",
+    "cost": 5,
+    "text": "Accessory. When equipped: draw 2 cards; then gain 1 Focus. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -1576,12 +1608,19 @@
           "base": 2.5,
           "conditionFactor": 1,
           "total": 2.5
+        },
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 3,
+          "total": 1.5
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -1795,8 +1834,24 @@
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
           }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
         ],
-        "limit": "oncePerTurn"
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "Your suggestion has been escalated to someone with a budget.",
@@ -1806,17 +1861,17 @@
     ],
     "archetypes": [
       "Kata Search",
-      "Gear"
+      "Combo"
     ],
-    "designIntent": "Your suggestion has been escalated to someone with a budget: installing the slot finds a training form and readies the next Attack.",
-    "weakness": "It pays once, when equipped (R37).",
-    "example": "Equip it: look at the top 3 cards, take a Kata, and your next Attack gets +2 first-strike Power.",
+    "designIntent": "Your suggestion has been escalated to someone with a budget: installing the slot finds a training form, and each opening Hit escalates the next Attack.",
+    "weakness": "The search comes once, when equipped (R37).",
+    "example": "Equip it: take a Kata from the top 3 and +2 on your next Attack; later, your first Hit each turn prepares +1.",
     "provisionalPrices": {
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-    "cost": 4,
-    "text": "Chest. When equipped: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+    "cost": 5,
+    "text": "Chest. When equipped: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -1827,12 +1882,19 @@
           "base": 2.5,
           "conditionFactor": 1,
           "total": 2.5
+        },
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 3,
+          "total": 0.9
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 4.4,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+      "printedAcquisitionCost": 5,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
         "searchDeck": 1.5
@@ -2101,8 +2163,7 @@
             "amount": 2,
             "target": "self"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "Shop the perimeter. Avoid the central display of questionable nunchucks.",
@@ -2118,7 +2179,7 @@
     "weakness": "It pays once, when equipped; limited once per turn.",
     "example": "Equip it at Initiate and gain 2 Focus to spend in the Market.",
     "cost": 2,
-    "text": "Legs. When equipped: gain 2 Focus. Once per turn.",
+    "text": "Legs. When equipped: gain 2 Focus.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2128,12 +2189,13 @@
           "when": "onEquip",
           "base": 1,
           "conditionFactor": 1,
-          "total": 1
+          "lifetimeFactor": 0.75,
+          "total": 0.75
         }
       ],
-      "total": 2,
+      "total": 1.75,
       "marketEquivalent": 2,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
       "printedAcquisitionCost": 2
     }
   },
@@ -2164,8 +2226,24 @@
             "target": "self",
             "status": "Rush Order"
           }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
         ],
-        "limit": "oncePerTurn"
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "The badge says you may attach a different badge.",
@@ -2176,13 +2254,13 @@
     ],
     "archetypes": [
       "Draw",
-      "Rush Order"
+      "Combo"
     ],
-    "designIntent": "The badge says you may attach a different badge: equipping it draws a card and books a Rush Order.",
-    "weakness": "It pays once, when equipped (R30); limited once per turn.",
-    "example": "Equip it: draw 1 and gain Rush Order.",
-    "cost": 4,
-    "text": "Accessory. When equipped: draw 1 card; then gain 1 Rush Order. Once per turn.",
+    "designIntent": "The badge says you may attach a different badge: equipping it draws a card and books a Rush Order, and its authority pushes each opening Hit onward.",
+    "weakness": "The card and Rush Order come once, when equipped (R30, R37).",
+    "example": "Equip it: draw 1 and gain Rush Order; later, your first Hit each turn prepares +1.",
+    "cost": 5,
+    "text": "Accessory. When equipped: draw 1 card; then gain 1 Rush Order. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2193,12 +2271,19 @@
           "base": 2.5,
           "conditionFactor": 1,
           "total": 2.5
+        },
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 3,
+          "total": 0.9
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.4,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2284,8 +2369,19 @@
             "amount": 2,
             "target": "self"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
+      },
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "Participation has been upgraded to a measurable liability.",
@@ -2295,13 +2391,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Recovery"
+      "Setup"
     ],
-    "designIntent": "Participation has been upgraded to a measurable liability: hanging the medals pays 2 Focus and 2 HP of self-esteem.",
-    "weakness": "It pays once, when equipped (R37).",
-    "example": "Equip it at 20 HP: gain 2 Focus and recover to 22.",
-    "cost": 3,
-    "text": "Chest. When equipped: gain 2 Focus; then heal 2 HP. Once per turn.",
+    "designIntent": "Participation has been upgraded to a measurable liability: hanging the medals pays 2 Focus and 2 HP, and each Yell starts with a little extra confidence.",
+    "weakness": "The Focus and healing come once, when equipped (R37).",
+    "example": "Equip it: gain 2 Focus and recover 2 HP; each later turn your first Attack gets +1 first-strike Power.",
+    "cost": 5,
+    "text": "Chest. When equipped: gain 2 Focus; then heal 2 HP. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2312,12 +2408,19 @@
           "base": 2,
           "conditionFactor": 1,
           "total": 2
+        },
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 3,
+          "total": 1.5
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2462,23 +2565,39 @@
             "amount": 3,
             "target": "self"
           }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
         ],
-        "limit": "oncePerTurn"
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
       }
     ],
     "flavor": "A safe place for ideas that require a less flammable meeting.",
     "tags": [
-      "Gear"
+      "Gear",
+      "Paper Cut"
     ],
     "archetypes": [
       "Recovery",
-      "Gear"
+      "Attack Deterrence"
     ],
-    "designIntent": "A safe place for ideas that need a less flammable meeting: setting it up recovers 3 HP.",
-    "weakness": "It pays once, when equipped (R37).",
-    "example": "Equip it at 18 HP and recover to 21.",
-    "cost": 3,
-    "text": "Accessory. When equipped: heal 3 HP. Once per turn.",
+    "designIntent": "A safe place for ideas that need a less flammable meeting: setting it up recovers 3 HP, and each opening Hit files a sharp suggestion.",
+    "weakness": "The healing comes once, when equipped (R37).",
+    "example": "Equip it to recover 3 HP; later, your first Hit each turn gives 1 Paper Cut.",
+    "cost": 5,
+    "text": "Accessory. When equipped: heal 3 HP. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2489,12 +2608,19 @@
           "base": 1.5,
           "conditionFactor": 1,
           "total": 1.5
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 3,
+          "total": 1.8
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 4.3,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3.3 effects = 4.3 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2515,11 +2641,10 @@
         "do": [
           {
             "verb": "gainFocus",
-            "amount": 3,
+            "amount": 4,
             "target": "self"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
@@ -2531,11 +2656,11 @@
       "Economy",
       "Gear"
     ],
-    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 3 Focus.",
-    "weakness": "It pays once, when equipped (R37).",
-    "example": "Equip it at Initiate and gain 3 Focus for the Market.",
+    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
+    "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
+    "example": "Equip it at Initiate and gain 4 Focus for the Market.",
     "cost": 3,
-    "text": "Chest. When equipped: gain 3 Focus. Once per turn.",
+    "text": "Chest. When equipped: gain 4 Focus.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2543,8 +2668,9 @@
       "effects": [
         {
           "when": "onEquip",
-          "base": 1.5,
+          "base": 2,
           "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
           "total": 1.5
         }
       ],
@@ -2583,28 +2709,45 @@
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
           }
+        ]
+      },
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
         ],
-        "limit": "oncePerTurn"
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
       }
     ],
     "flavor": "Please return the chair in the condition in which it struck you.",
     "tags": [
       "Gear",
-      "Recovery"
+      "Recovery",
+      "Crumpled"
     ],
     "archetypes": [
       "Attack Recovery",
-      "Gear"
+      "Counter"
     ],
-    "designIntent": "Please return the chair in the condition it struck you: unfolding it brings an Attack back from the discard.",
-    "weakness": "It pays once, when equipped (R37), and needs an Attack in your discard.",
-    "example": "Equip it: return a discarded Attack to hand and give your next Attack +1 first-strike Power.",
+    "designIntent": "Please return the chair in the condition it struck you: unfolding it brings an Attack back, and a Low Block dents the attacker.",
+    "weakness": "The recovery comes once, when equipped (R37), and needs an Attack in your discard.",
+    "example": "Equip it: return a discarded Attack and give your next Attack +1; later, a Low Block gives 1 Crumpled.",
     "provisionalPrices": {
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
-    "cost": 4,
-    "text": "Arms. When equipped: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "cost": 6,
+    "text": "Arms. When equipped: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2615,12 +2758,19 @@
           "base": 2.5,
           "conditionFactor": 1,
           "total": 2.5
+        },
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 3,
+          "total": 1.8
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 0 stat + 0 zone + 4.3 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
         "returnFromDiscard": 2
@@ -2783,8 +2933,19 @@
             "target": "self",
             "status": "Rush Order"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
+      },
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "Momentum cannot be banked. The box has obtained an exemption.",
@@ -2795,13 +2956,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Rush Order"
+      "Setup"
     ],
-    "designIntent": "Momentum cannot be banked, but the box has an exemption: locking it pays 2 Focus now and books a Rush Order for next turn.",
-    "weakness": "It pays once, when equipped (R30, R37).",
-    "example": "Equip it: gain 2 Focus and Rush Order.",
-    "cost": 4,
-    "text": "Chest. When equipped: gain 2 Focus; then gain 1 Rush Order. Once per turn.",
+    "designIntent": "Momentum cannot be banked, but the box has an exemption: locking it pays 2 Focus and books a Rush Order, and every Yell withdraws +1 for the first Attack.",
+    "weakness": "The Focus and Rush Order come once, when equipped (R30, R37).",
+    "example": "Equip it: gain 2 Focus and Rush Order; each later turn your first Attack gets +1 first-strike Power.",
+    "cost": 5,
+    "text": "Chest. When equipped: gain 2 Focus; then gain 1 Rush Order. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2812,12 +2973,19 @@
           "base": 2.5,
           "conditionFactor": 1,
           "total": 2.5
+        },
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 3,
+          "total": 1.5
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {

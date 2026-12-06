@@ -40,6 +40,8 @@ if(card.subtype==='Defense Equipment'){model.armor=card.stats['Armor DEF'];model
 }
 // Reimburse is shared once per round across all sources; until the engine can share a limit by keyword, only one catalog may carry it.
 assert.ok(complete.filter(c=>(c.keywords??[]).includes('Reimburse')).length<=1,'Engine gap: a second Reimburse catalog needs a keyword-shared limit');
+// R38: at most about one Gear in six may be onEquip-only (Consumable-priced).
+assert.ok(complete.filter(c=>c.subtype==='Gear'&&c.abilities.length&&c.abilities.every(a=>a.when==='onEquip')).length<=4,'R38: too many onEquip-only Gear');
 write('redesign/shared-effects/cards.json',complete);
 write('redesign/shared-effects/models.json',{standard:'second-printing-shared-effects-01',models});
 write('redesign/shared-effects/checks.json',{pass:true,scope:cards.length,coreRuleOnly:checks.filter(c=>c.runtime.status==='core-rule-only').length,interpreterSupported:checks.filter(c=>c.runtime.status==='interpreter-supported').length,blocked:checks.filter(c=>c.runtime.status==='blocked').length,perCardResolversAdded:0,artFilesDeleted:0,baselineSha256:createHash('sha256').update(fs.readFileSync(path.join(root,baselinePath))).digest('hex'),checks});

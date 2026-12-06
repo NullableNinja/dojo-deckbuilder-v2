@@ -8238,7 +8238,6 @@
           "Paper Cut"
         ],
         "conditions": [
-          "hasEquipment",
           "ownTurn"
         ],
         "resolvers": []
@@ -8519,7 +8518,6 @@
           "Wet Floor"
         ],
         "conditions": [
-          "attackZone",
           "ownTurn"
         ],
         "resolvers": []
@@ -8578,7 +8576,6 @@
           "Crumpled"
         ],
         "conditions": [
-          "attackZone",
           "ownTurn"
         ],
         "resolvers": []
@@ -8621,16 +8618,23 @@
       "blockers": [],
       "needs": {
         "triggers": [
+          "onBlock",
           "passive"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "choice",
+          "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Barrier"
+        ],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8800,16 +8804,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
+          "onBlock",
           "passive"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "choice",
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Crumpled"
+        ],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -9427,7 +9439,8 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onInitiate"
         ],
         "actions": [
           "conditional",
@@ -9474,12 +9487,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onInitiate"
         ],
         "actions": [
           "conditional",
           "draw",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -9569,7 +9584,8 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onHit"
         ],
         "actions": [
           "conditional",
@@ -9580,7 +9596,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -9718,12 +9736,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onHit"
         ],
         "actions": [
           "applyStatus",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -9731,7 +9751,9 @@
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -9767,12 +9789,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onInitiate"
         ],
         "actions": [
           "conditional",
           "gainFocus",
-          "heal"
+          "heal",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -9839,17 +9863,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onHit"
         ],
         "actions": [
+          "applyStatus",
           "conditional",
           "heal"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Paper Cut"
+        ],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -9883,18 +9914,26 @@
       "blockers": [],
       "needs": {
         "triggers": [
+          "onBlock",
           "onEquip"
         ],
         "actions": [
+          "applyStatus",
           "choice",
           "conditional",
           "modifyAttackPower"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Crumpled"
+        ],
+        "conditions": [
+          "attackZone",
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -9960,12 +9999,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip"
+          "onEquip",
+          "onInitiate"
         ],
         "actions": [
           "applyStatus",
           "conditional",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"

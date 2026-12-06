@@ -26,8 +26,8 @@
     {
       "catalogId": "DDB-WPN-CORE-001",
       "subtype": "Weapon",
-      "cost": 7,
-      "Attack Bonus": 2,
+      "cost": 6,
+      "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

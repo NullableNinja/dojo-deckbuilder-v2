@@ -31869,10 +31869,10 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Desktop Guillotine",
-      "cost": 7,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
-      "rules": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+      "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
       "flavor": "Cuts paperwork. Also the meeting short.",
       "tags": [
         "Weapon",
@@ -31893,10 +31893,10 @@
       "artMode": "object",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "Cuts paperwork, also the meeting short: a two-handed industrial blade that adds +2 and leaves a paper cut on every Hit.",
+      "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
       "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, a Power-2 kick strikes at 4; on a Hit the opponent gets 1 Paper Cut.",
+      "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
       "effectProgram": [
         {
           "id": "lasting-attack-bonus",
@@ -31905,7 +31905,7 @@
           "target": "self",
           "options": {
             "handler": "paperfu.weaponContribution",
-            "amount": 2,
+            "amount": 1,
             "component": "WeaponATK",
             "scope": "whileEquipped",
             "positiveContributionQualifiesForWear": true,
@@ -31962,11 +31962,11 @@
         "ordinaryScrapRetrieval": false,
         "status": "proposed schema; runtime pending"
       },
-      "attackBonus": 2,
+      "attackBonus": 1,
       "rail": [
         {
           "label": "ATK BONUS",
-          "value": "+2",
+          "value": "+1",
           "role": "power"
         },
         {
@@ -31990,7 +31990,7 @@
       "fullRail": [
         {
           "label": "ATK BONUS",
-          "value": "+2",
+          "value": "+1",
           "role": "power"
         },
         {
@@ -32033,11 +32033,11 @@
           }
         ],
         "quality": "Industrial",
-        "qualityAdjustment": 1,
-        "total": 6.7,
-        "marketEquivalent": 7,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
-        "printedAcquisitionCost": 7
+        "qualityMultiplier": 2,
+        "total": 5.7,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -39454,7 +39454,7 @@
       "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
-      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order. Once per turn.",
+      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order.",
       "flavor": "Your next appointment is with the same extremely patient stick.",
       "tags": [
         "Weapon",
@@ -39465,7 +39465,7 @@
         "Patience"
       ],
       "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artFile": "ddb-wpn-core-042__art-v2.png",
       "artBrief": "A parking-lot patience stick clips one sealed red attack envelope beside an empty waiting chair; a future courier ribbon curls from the envelope toward the next empty tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
@@ -39494,11 +39494,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -39598,8 +39593,7 @@
               "target": "self",
               "status": "Rush Order"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -40586,7 +40580,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -40598,10 +40592,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -40735,14 +40729,14 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
         "printedAcquisitionCost": 2
       },
       "detailsPending": false,
@@ -41744,7 +41738,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -41756,10 +41750,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -42492,7 +42486,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 0.5,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -42504,10 +42498,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 3.3,
         "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.3 -> 4",
+        "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
         "printedAcquisitionCost": 4,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
         "provisionalPrices": {
@@ -43441,7 +43435,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -43453,10 +43447,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.6,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects - 1 Flimsy = 2.6 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -44891,7 +44885,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -44903,10 +44897,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 3.8,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.8 -> 4",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
         "printedAcquisitionCost": 4
       },
       "detailsPending": false,
@@ -45083,7 +45077,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -45095,10 +45089,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -45440,7 +45434,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Bubble Wrap Gi",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
@@ -45602,7 +45596,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -45614,11 +45608,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.45,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -45632,14 +45626,14 @@
       "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
+      "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
       "flavor": "Small enough to leave room for a pointed reply.",
       "tags": [
         "Armor",
         "Paper Cut"
       ],
       "archetypes": [
-        "Anti-Weapon",
+        "Counter",
         "Armor"
       ],
       "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
@@ -45652,10 +45646,10 @@
       "artMode": "instruction",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "Small enough to leave room for a pointed reply: Armor DEF 1 in every zone, and Blocking an armed attacker cuts them.",
-      "weakness": "Paper Cut needs an equipped Weapon on the attacker; the Armor slot is a Hand.",
+      "decision": "Small enough to leave room for a pointed reply: sturdy Armor DEF 1 in every zone, and a Block cuts the attacker.",
+      "weakness": "Paper Cut is capped at 2.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block an attacker with a Weapon equipped to give 1 Paper Cut.",
+      "example": "Block with a Defense card to give the attacker 1 Paper Cut.",
       "effectProgram": [
         {
           "id": "lasting-armor-def",
@@ -45682,11 +45676,6 @@
               "kind": "ownTurn",
               "target": "self",
               "value": false
-            },
-            {
-              "kind": "hasEquipment",
-              "target": "opponent",
-              "value": "Weapon"
             }
           ],
           "action": "conditional",
@@ -45782,13 +45771,6 @@
       "abilities": [
         {
           "when": "onBlock",
-          "if": [
-            {
-              "is": "hasEquipment",
-              "equipmentType": "Weapon",
-              "target": "opponent"
-            }
-          ],
           "do": [
             {
               "verb": "applyStatus",
@@ -45803,22 +45785,22 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 3.125,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 1,
-        "total": 5.4,
+        "qualityMultiplier": 1.25,
+        "total": 5.325,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 1 Reinforced = 5.4 -> 6",
+        "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
         "printedAcquisitionCost": 6
       },
       "detailsPending": false,
@@ -46099,14 +46081,14 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+        "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
         "printedAcquisitionCost": 2
       },
       "detailsPending": false,
@@ -46118,7 +46100,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Cardboard Cutout of Yourself",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
@@ -46284,7 +46266,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -46296,11 +46278,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.45,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -46314,7 +46296,7 @@
       "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
+      "rules": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order.",
       "flavor": "The target circles are also revision circles.",
       "tags": [
         "Armor",
@@ -46325,7 +46307,7 @@
         "Armor"
       ],
       "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artFile": "ddb-deq-core-008__art-v2.png",
       "artBrief": "Alice checks one centerline target circle on a padded chest protector as one red attack sheet goes out and two fresh forms enter an inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [
@@ -46359,11 +46341,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -46464,15 +46441,14 @@
               "target": "self",
               "status": "Rush Order"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -46483,10 +46459,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "detailsPending": false,
@@ -46672,7 +46648,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -46684,10 +46660,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.85,
+        "qualityMultiplier": 1.25,
+        "total": 4.538,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
         "printedAcquisitionCost": 5
       },
       "detailsPending": false,
@@ -46699,10 +46675,10 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Dojo Door",
-      "cost": 6,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "2 Hands. High / Low Armor DEF 2 while equipped.",
+      "rules": "2 Hands. High / Low Armor DEF 1 while equipped.",
       "flavor": "The door is very secure except for the doorway.",
       "tags": [
         "Armor"
@@ -46721,10 +46697,10 @@
       "artMode": "scene",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "The door is very secure except for the doorway: Armor DEF 2 above and below, nothing in the Mid.",
+      "decision": "The door is very secure except for the doorway: industrial Armor DEF 1 above and below, nothing in the Mid.",
       "weakness": "Mid strikes walk straight in; it does nothing else.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, High and Low strikes meet +2 Armor DEF; Mid strikes meet none.",
+      "example": "Equipped, High and Low strikes meet +1 Armor DEF; Mid strikes meet none.",
       "effectProgram": [
         {
           "id": "lasting-armor-def",
@@ -46733,7 +46709,7 @@
           "target": "self",
           "options": {
             "handler": "paperfu.armorContribution",
-            "amount": 2,
+            "amount": 1,
             "zones": [
               "High",
               "Low"
@@ -46780,14 +46756,14 @@
         "ordinaryScrapRetrieval": false,
         "status": "proposed schema; runtime pending"
       },
-      "armor": 2,
+      "armor": 1,
       "slot": "2 Hands",
       "zone": "High / Low",
       "speed": -2,
       "rail": [
         {
           "label": "ARMOR DEF",
-          "value": 2,
+          "value": 1,
           "role": "power"
         },
         {
@@ -46810,7 +46786,7 @@
       "fullRail": [
         {
           "label": "ARMOR DEF",
-          "value": 2,
+          "value": 1,
           "role": "power"
         },
         {
@@ -46833,11 +46809,11 @@
         "zone": 0,
         "effects": [],
         "quality": "Industrial",
-        "qualityAdjustment": 1.5,
-        "total": 6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1.5 Industrial = 6 -> 6",
-        "printedAcquisitionCost": 6
+        "qualityMultiplier": 2,
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 3.5 lasting Armor DEF (x2 Industrial) + 0 zone + 0 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -47247,7 +47223,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Emotional Support Pillow",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
@@ -47403,7 +47379,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -47415,11 +47391,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects - 2 Flimsy = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.75,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -47613,7 +47589,7 @@
       "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Wet Floor.",
+      "rules": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Wet Floor.",
       "flavor": "The paperwork begins at the sole.",
       "tags": [
         "Armor",
@@ -47635,8 +47611,8 @@
       "artMode": "instruction",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "The paperwork begins at the sole: Low Armor DEF 1, and a Low Block leaves the attacker slipping.",
-      "weakness": "Only Low strikes.",
+      "decision": "The paperwork begins at the sole: Low Armor DEF 1, and a Block leaves the attacker slipping.",
+      "weakness": "A Block with a Defense card is needed.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low strike to give the attacker Wet Floor.",
       "effectProgram": [
@@ -47665,10 +47641,6 @@
               "kind": "ownTurn",
               "target": "self",
               "value": false
-            },
-            {
-              "kind": "attackZone",
-              "value": "Low"
             }
           ],
           "action": "conditional",
@@ -47764,12 +47736,6 @@
       "abilities": [
         {
           "when": "onBlock",
-          "if": [
-            {
-              "is": "attackZone",
-              "zone": "Low"
-            }
-          ],
           "do": [
             {
               "verb": "applyStatus",
@@ -47784,22 +47750,22 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 3.4,
+        "qualityMultiplier": 1.25,
+        "total": 3.45,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
         "printedAcquisitionCost": 4
       },
       "detailsPending": false,
@@ -47974,7 +47940,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -47986,10 +47952,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.7,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "detailsPending": false,
@@ -48029,7 +47995,7 @@
           "role": "utility"
         }
       ],
-      "rules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Crumpled.",
+      "rules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
       "flavor": "The complaint will be pursued with extraordinary focus.",
       "tags": [
         "Armor",
@@ -48039,8 +48005,8 @@
         "Counter",
         "Armor"
       ],
-      "decision": "The complaint will be pursued with extraordinary focus: Low Armor DEF 1, and a Low Block creases the attacker.",
-      "weakness": "Only Low strikes; Crumpled is consumed on their next actual Hit taken.",
+      "decision": "The complaint will be pursued with extraordinary focus: Low Armor DEF 1, and a Block creases the attacker.",
+      "weakness": "Crumpled is consumed on their next actual Hit taken.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low strike to give 1 Crumpled; your next Hit gains +1 damage.",
       "artMode": "scene",
@@ -48138,10 +48104,6 @@
               "kind": "ownTurn",
               "target": "self",
               "value": false
-            },
-            {
-              "kind": "attackZone",
-              "value": "Low"
             }
           ],
           "action": "conditional",
@@ -48189,12 +48151,6 @@
       "abilities": [
         {
           "when": "onBlock",
-          "if": [
-            {
-              "is": "attackZone",
-              "zone": "Low"
-            }
-          ],
           "do": [
             {
               "verb": "applyStatus",
@@ -48209,22 +48165,22 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 3.4,
+        "qualityMultiplier": 1.25,
+        "total": 3.45,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
         "printedAcquisitionCost": 4
       },
       "runtimeImplemented": false
@@ -48484,19 +48440,19 @@
       "sourceCategory": "Defense Equipment",
       "name": "Inflatable Sumo Suit",
       "type": "Armor",
-      "cost": 7,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip and your Initiate mode choice",
       "slot": "Chest",
       "hands": 0,
-      "armor": 3,
+      "armor": 2,
       "zone": "Any",
-      "triggerLabel": "WHILE EQUIPPED",
+      "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
       "limitLabel": "NO LIMIT",
       "rail": [
         {
           "label": "ARMOR DEF",
-          "value": 3,
+          "value": 2,
           "role": "power"
         },
         {
@@ -48510,19 +48466,20 @@
           "role": "utility"
         }
       ],
-      "rules": "Chest. Any Armor DEF 3 while equipped.",
+      "rules": "Chest. Any Armor DEF 2 while equipped. When your Defense card Blocks: gain 1 Barrier.",
       "flavor": "Please choose between mobility and being a sofa.",
       "tags": [
-        "Armor"
+        "Armor",
+        "Barrier"
       ],
       "archetypes": [
         "Fortress",
         "Armor"
       ],
-      "decision": "Choose between mobility and being a sofa: Armor DEF 3 in every zone, in a suit that pops easily.",
-      "weakness": "Flimsy quality, worn on every strike, breaks quickly under the existing wear rules.",
+      "decision": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, and a Block inflates a Barrier, in a suit that pops easily.",
+      "weakness": "Flimsy quality, worn on every strike, breaks quickly.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every strike against you meets +3 Armor DEF until the suit pops.",
+      "example": "Equipped, every strike meets +2 Armor DEF; Block with a Defense card to gain 1 Barrier.",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB"
@@ -48626,7 +48583,7 @@
           "target": "self",
           "options": {
             "handler": "paperfu.armorContribution",
-            "amount": 3,
+            "amount": 2,
             "zones": [
               "Any"
             ],
@@ -48635,6 +48592,27 @@
             "positiveContributionQualifiesForWear": true,
             "remainsWhileExhausted": true
           }
+        },
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Barrier"
+            }
+          ]
         }
       ],
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -48653,7 +48631,7 @@
       "fullRail": [
         {
           "label": "ARMOR DEF",
-          "value": 3,
+          "value": 2,
           "role": "power"
         },
         {
@@ -48667,20 +48645,40 @@
           "role": "utility"
         }
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "self",
+              "status": "Barrier"
+            }
+          ]
+        }
+      ],
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 7.5,
+        "stat": 2.5,
         "zone": 0,
-        "effects": [],
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.2
+          }
+        ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 6.5,
-        "marketEquivalent": 7,
-        "arithmetic": "1 base + 7.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 6.5 -> 7",
-        "printedAcquisitionCost": 7
+        "qualityMultiplier": 0.5,
+        "total": 4.7,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -49117,7 +49115,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -49129,10 +49127,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 4.4,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.4 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -49325,7 +49323,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -49337,10 +49335,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -49807,7 +49805,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -49819,10 +49817,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.7,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -49832,7 +49830,7 @@
       "sourceCatalogId": "DDB-GEA-CORE-001",
       "name": "Carbon Copy Clip",
       "type": "Gear",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip",
       "zone": "—",
@@ -49844,20 +49842,20 @@
       ],
       "archetypes": [
         "Economy",
-        "Gear"
+        "Setup"
       ],
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
-      "rules": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "triggerLabel": "ON EQUIP / START OF YELL",
+      "limitLabel": "NO LIMIT · NO LIMIT",
+      "rules": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
       "reminder": "Accessory. Copy only the Focus contribution, not the Kata's rule or any other Focus bonuses.",
       "flavor": "A second opinion, held together under pressure.",
-      "decision": "A second opinion held together under pressure: clipping it on copies 2 Focus and readies the next Attack.",
-      "weakness": "It pays once, when equipped (R37: Gear does not wear yet).",
+      "decision": "A second opinion held together under pressure: clipping it on copies 2 Focus, and every Yell starts with +1 copied onto the first Attack.",
+      "weakness": "The Focus comes once, when equipped (R37).",
       "artCastIds": [],
       "artMode": "object",
       "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
       "artFile": "carbon-copy-clip-review-v1.png",
-      "example": "Equip it: gain 2 Focus and your next Attack gets +1 first-strike Power.",
+      "example": "Equip it for 2 Focus and +1; each later turn your first Attack gets +1 first-strike Power.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "exampleCheck": {
         "kind": "copyFocus",
@@ -49877,11 +49875,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -49890,6 +49883,20 @@
               "target": "self",
               "amount": 2
             },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onInitiate",
+          "action": "conditional",
+          "target": "self",
+          "then": [
             {
               "action": "modifyAttackPower",
               "target": "self",
@@ -49938,8 +49945,19 @@
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
+        },
+        {
+          "when": "startOfYell",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
@@ -49954,12 +49972,19 @@
             "base": 1.5,
             "conditionFactor": 1,
             "total": 1.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "runtimeImplemented": false
     },
@@ -50231,7 +50256,7 @@
       "sourceCategory": "Defense Equipment",
       "name": "Layers of Hoodies",
       "type": "Armor",
-      "cost": 2,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; incoming Mid strike Reaction Window",
       "slot": "Chest",
@@ -50501,7 +50526,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -50513,11 +50538,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 1.9,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+        "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
     },
@@ -50529,14 +50554,14 @@
       "sourceCategory": "Defense Equipment",
       "name": "Leather Bracers",
       "type": "Armor",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; incoming strike Reaction Window",
       "slot": "Arms",
       "hands": 0,
       "armor": 1,
       "zone": "Mid / Low",
-      "triggerLabel": "WHILE EQUIPPED",
+      "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
       "limitLabel": "NO LIMIT",
       "rail": [
         {
@@ -50555,19 +50580,20 @@
           "role": "utility"
         }
       ],
-      "rules": "Arms. Mid / Low Armor DEF 1 while equipped.",
+      "rules": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
       "flavor": "A well-adjusted strap is a surprisingly firm argument.",
       "tags": [
-        "Armor"
+        "Armor",
+        "Crumpled"
       ],
       "archetypes": [
-        "Armor",
-        "Fortress"
+        "Counter",
+        "Armor"
       ],
-      "decision": "A well-adjusted strap is a surprisingly firm argument: sturdy Mid and Low Armor DEF 1.",
-      "weakness": "Reinforced, two zones, nothing else.",
+      "decision": "A well-adjusted strap is a surprisingly firm argument: sturdy Mid and Low Armor DEF 1, and a Block creases the attacker.",
+      "weakness": "Crumpled is consumed on their next actual Hit taken.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, Mid and Low strikes against you meet +1 Armor DEF.",
+      "example": "Block with a Defense card to give 1 Crumpled.",
       "artMode": "object",
       "artCastIds": [
         "ILL-FORM"
@@ -50642,6 +50668,27 @@
             "positiveContributionQualifiesForWear": true,
             "remainsWhileExhausted": true
           }
+        },
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Crumpled"
+            }
+          ]
         }
       ],
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -50668,20 +50715,40 @@
           "role": "utility"
         }
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
-        "effects": [],
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.2
+          }
+        ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects + 0.75 Reinforced = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -52228,7 +52295,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -52240,10 +52307,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
@@ -52256,7 +52323,7 @@
       "sourceCategory": "Defense Equipment",
       "name": "Pool Noodle Shield",
       "type": "Armor",
-      "cost": 2,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; activation during your Yell",
       "slot": "1 Hand",
@@ -52402,15 +52469,15 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 1.5,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 1.5 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.25,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2.25 -> 3",
+        "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
     },
@@ -52663,7 +52730,7 @@
       "armor": 1,
       "zone": "Low",
       "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "rail": [
         {
           "label": "ARMOR DEF",
@@ -52681,7 +52748,7 @@
           "role": "utility"
         }
       ],
-      "rules": "Legs. Low Armor DEF 1 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
+      "rules": "Legs. Low Armor DEF 1 while equipped. When equipped: gain 1 Rush Order.",
       "flavor": "Accelerate first. Deploy the bumper immediately after.",
       "tags": [
         "Armor",
@@ -52773,11 +52840,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -52824,15 +52886,14 @@
               "target": "self",
               "status": "Rush Order"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -52843,10 +52904,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4,
+        "qualityMultiplier": 1.25,
+        "total": 3.75,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 3.75 -> 4",
         "printedAcquisitionCost": 4
       },
       "runtimeImplemented": false
@@ -53279,14 +53340,14 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects + 0.5 Reinforced = 3.5 -> 4",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "runtimeImplemented": false
@@ -53506,7 +53567,7 @@
       "sourceCategory": "Defense Equipment",
       "name": "Stunt Double",
       "type": "Armor",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; incoming strike Reaction Window",
       "slot": "Accessory",
@@ -53689,7 +53750,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -53701,11 +53762,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 2.4 effects - 2 Flimsy = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 0.5,
+        "total": 4.65,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 2.4 effects = 4.65 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -53913,7 +53974,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -53925,10 +53986,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -54271,7 +54332,7 @@
       "sourceCategory": "Defense Equipment",
       "name": "Traffic Cone Helmet",
       "type": "Armor",
-      "cost": 2,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; incoming High strike Reaction Window",
       "slot": "Head",
@@ -54470,7 +54531,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -54482,11 +54543,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 1.9,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+        "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
     },
@@ -54899,22 +54960,23 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
-            "base": 1.5,
+            "base": 1,
             "conditionFactor": 0.6,
             "lifetimeFactor": 1.5,
-            "total": 1.35
+            "total": 1.2,
+            "counterDamageAssumesBlock": true
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.85,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -55410,7 +55472,7 @@
       "sourceCategory": "Defense Equipment",
       "name": "Accordion Folder",
       "type": "Armor",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; activation at your Initiate",
       "slot": "1 Hand",
@@ -55597,7 +55659,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -55609,11 +55671,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 3 effects - 1 Flimsy = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 0.5,
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 3 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -55836,7 +55898,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 3.125,
         "zone": 0,
         "effects": [
           {
@@ -55848,10 +55910,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 1,
-        "total": 5.7,
+        "qualityMultiplier": 1.25,
+        "total": 5.325,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects + 1 Reinforced = 5.7 -> 6",
+        "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
         "printedAcquisitionCost": 6
       },
       "runtimeImplemented": false
@@ -55985,14 +56047,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-003",
       "name": "Blue Belt Equipment Trolley",
       "type": "Gear",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "slot": "Accessory",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rules": "Accessory. When equipped: draw 2 cards; then gain 1 Focus. Once per turn.",
+      "rules": "Accessory. When equipped: draw 2 cards; then gain 1 Focus. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
       "flavor": "Everything has a place. Unfortunately, the place has wheels.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / START OF YELL",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -56007,12 +56069,12 @@
       ],
       "archetypes": [
         "Draw",
-        "Gear"
+        "Setup"
       ],
-      "decision": "Everything has a place; unfortunately the place has wheels. Rolling it in brings two cards and a Focus.",
-      "weakness": "It pays once, when equipped; limited once per turn.",
+      "decision": "Everything has a place; unfortunately the place has wheels. Rolling it in brings two cards and a Focus, and it keeps rolling into each first Attack.",
+      "weakness": "The cards and Focus come once, when equipped (R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it: draw 2 and gain 1 Focus.",
+      "example": "Equip it: draw 2 and gain 1 Focus; each later turn your first Attack gets +1 first-strike Power.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A tiny blue felt utility trolley carries one empty fitted weapon cradle and one oversized replacement tool, its caster wheels threatening a stack of loose folders. A blue belt serves as the cargo strap. Tactile ivory paper, navy shadows, no lettering.",
@@ -56024,11 +56086,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -56041,6 +56098,20 @@
               "action": "gainFocus",
               "target": "self",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onInitiate",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -56077,8 +56148,19 @@
               "amount": 1,
               "target": "self"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
+        },
+        {
+          "when": "startOfYell",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -56093,12 +56175,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -56463,14 +56552,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-007",
       "name": "Dojo Suggestion Slot",
       "type": "Gear",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "slot": "Chest",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rules": "Chest. When equipped: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+      "rules": "Chest. When equipped: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
       "flavor": "Your suggestion has been escalated to someone with a budget.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / ON HIT",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -56484,12 +56573,12 @@
       ],
       "archetypes": [
         "Kata Search",
-        "Gear"
+        "Combo"
       ],
-      "decision": "Your suggestion has been escalated to someone with a budget: installing the slot finds a training form and readies the next Attack.",
-      "weakness": "It pays once, when equipped (R37).",
+      "decision": "Your suggestion has been escalated to someone with a budget: installing the slot finds a training form, and each opening Hit escalates the next Attack.",
+      "weakness": "The search comes once, when equipped (R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it: look at the top 3 cards, take a Kata, and your next Attack gets +2 first-strike Power.",
+      "example": "Equip it: take a Kata from the top 3 and +2 on your next Attack; later, your first Hit each turn prepares +1.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A narrow dojo suggestion slot swallows a crumpled blank sheet and dispenses one unusually thick budget envelope from three stacked internal trays. Its cross-section shows a literal paper bureaucracy. Ivory, teal, rust seals, tactile felt and deep soft shadows, no letters.",
@@ -56502,11 +56591,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -56537,6 +56621,26 @@
               "action": "modifyAttackPower",
               "target": "self",
               "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
               "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
@@ -56578,8 +56682,24 @@
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
             }
+          ]
+        },
+        {
+          "when": "onHit",
+          "if": [
+            {
+              "is": "firstAttackThisTurn"
+            }
           ],
-          "limit": "oncePerTurn"
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -56594,12 +56714,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 0.9
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 4.4,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+        "printedAcquisitionCost": 5,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -57091,10 +57218,10 @@
       "focus": 1,
       "slot": "Legs",
       "timing": "Initiate · Equip; Ascend activation on active fighter",
-      "rules": "Legs. When equipped: gain 2 Focus. Once per turn.",
+      "rules": "Legs. When equipped: gain 2 Focus.",
       "flavor": "Shop the perimeter. Avoid the central display of questionable nunchucks.",
       "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -57126,11 +57253,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -57169,8 +57291,7 @@
               "amount": 2,
               "target": "self"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -57184,12 +57305,13 @@
             "when": "onEquip",
             "base": 1,
             "conditionFactor": 1,
-            "total": 1
+            "lifetimeFactor": 0.75,
+            "total": 0.75
           }
         ],
-        "total": 2,
+        "total": 1.75,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+        "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
         "printedAcquisitionCost": 2
       },
       "runtimeImplemented": false
@@ -57201,14 +57323,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-013",
       "name": "Municipal Lanyard of Authority",
       "type": "Gear",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "slot": "Accessory",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rules": "Accessory. When equipped: draw 1 card; then gain 1 Rush Order. Once per turn.",
+      "rules": "Accessory. When equipped: draw 1 card; then gain 1 Rush Order. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
       "flavor": "The badge says you may attach a different badge.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / ON HIT",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -57223,12 +57345,12 @@
       ],
       "archetypes": [
         "Draw",
-        "Rush Order"
+        "Combo"
       ],
-      "decision": "The badge says you may attach a different badge: equipping it draws a card and books a Rush Order.",
-      "weakness": "It pays once, when equipped (R30); limited once per turn.",
+      "decision": "The badge says you may attach a different badge: equipping it draws a card and books a Rush Order, and its authority pushes each opening Hit onward.",
+      "weakness": "The card and Rush Order come once, when equipped (R30, R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it: draw 1 and gain Rush Order.",
+      "example": "Equip it: draw 1 and gain Rush Order; later, your first Hit each turn prepares +1.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An oversized blank municipal badge hangs from a teal lanyard and clips a smaller protective office gadget onto a fitted armor stand. One brass fee token rests at its foot. Ivory paper badge, rust fastening, tactile felt and heavy soft shadows, no insignia or words.",
@@ -57240,11 +57362,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -57258,6 +57375,26 @@
               "target": "self",
               "amount": 1,
               "status": "Rush Order"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -57295,8 +57432,24 @@
               "target": "self",
               "status": "Rush Order"
             }
+          ]
+        },
+        {
+          "when": "onHit",
+          "if": [
+            {
+              "is": "firstAttackThisTurn"
+            }
           ],
-          "limit": "oncePerTurn"
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -57311,12 +57464,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 0.9
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.4,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -57446,14 +57606,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-015",
       "name": "Plastic Medal Rack",
       "type": "Gear",
-      "cost": 3,
+      "cost": 5,
       "focus": 1,
       "slot": "Chest",
       "timing": "Initiate · Equip; triggered activation on active fighter",
-      "rules": "Chest. When equipped: gain 2 Focus; then heal 2 HP. Once per turn.",
+      "rules": "Chest. When equipped: gain 2 Focus; then heal 2 HP. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
       "flavor": "Participation has been upgraded to a measurable liability.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / START OF YELL",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -57467,12 +57627,12 @@
       ],
       "archetypes": [
         "Economy",
-        "Recovery"
+        "Setup"
       ],
-      "decision": "Participation has been upgraded to a measurable liability: hanging the medals pays 2 Focus and 2 HP of self-esteem.",
-      "weakness": "It pays once, when equipped (R37).",
+      "decision": "Participation has been upgraded to a measurable liability: hanging the medals pays 2 Focus and 2 HP, and each Yell starts with a little extra confidence.",
+      "weakness": "The Focus and healing come once, when equipped (R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it at 20 HP: gain 2 Focus and recover to 22.",
+      "example": "Equip it: gain 2 Focus and recover 2 HP; each later turn your first Attack gets +1 first-strike Power.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A miniature rack of cheap paper-plastic medals is strapped to a belt. One blank medal sits on a balance scale opposite a stopped unmarked metronome weight, visibly trading speed for recognition. Ivory and rust, teal felt, oversized soft shadows, no numerals or text.",
@@ -57485,11 +57645,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -57502,6 +57657,20 @@
               "action": "heal",
               "target": "self",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onInitiate",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -57538,8 +57707,19 @@
               "amount": 2,
               "target": "self"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
+        },
+        {
+          "when": "startOfYell",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -57554,12 +57734,19 @@
             "base": 2,
             "conditionFactor": 1,
             "total": 2
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -57803,14 +57990,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-018",
       "name": "Portable Suggestion Box",
       "type": "Gear",
-      "cost": 3,
+      "cost": 5,
       "focus": 1,
       "slot": "Accessory",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rules": "Accessory. When equipped: heal 3 HP. Once per turn.",
+      "rules": "Accessory. When equipped: heal 3 HP. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Paper Cut.",
       "flavor": "A safe place for ideas that require a less flammable meeting.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / ON HIT",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -57819,16 +58006,17 @@
         }
       ],
       "tags": [
-        "Gear"
+        "Gear",
+        "Paper Cut"
       ],
       "archetypes": [
         "Recovery",
-        "Gear"
+        "Attack Deterrence"
       ],
-      "decision": "A safe place for ideas that need a less flammable meeting: setting it up recovers 3 HP.",
-      "weakness": "It pays once, when equipped (R37).",
+      "decision": "A safe place for ideas that need a less flammable meeting: setting it up recovers 3 HP, and each opening Hit files a sharp suggestion.",
+      "weakness": "The healing comes once, when equipped (R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it at 18 HP and recover to 21.",
+      "example": "Equip it to recover 3 HP; later, your first Hit each turn gives 1 Paper Cut.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A compact teal suggestion box is buckled to a belt with one sealed blank folder visible through a clear paper side panel. A spring-loaded clean sheet waits beside its single return slot. Ivory cardstock, rust hinge, felt depth and strong soft shadows, no labels.",
@@ -57840,11 +58028,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -57852,6 +58035,26 @@
               "action": "heal",
               "target": "self",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Paper Cut"
             }
           ]
         }
@@ -57883,8 +58086,23 @@
               "amount": 3,
               "target": "self"
             }
+          ]
+        },
+        {
+          "when": "onHit",
+          "if": [
+            {
+              "is": "firstAttackThisTurn"
+            }
           ],
-          "limit": "oncePerTurn"
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Paper Cut"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -57899,12 +58117,19 @@
             "base": 1.5,
             "conditionFactor": 1,
             "total": 1.5
+          },
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.3 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -57919,10 +58144,10 @@
       "focus": 1,
       "slot": "Chest",
       "timing": "Initiate · Equip; Ascend activation on active fighter",
-      "rules": "Chest. When equipped: gain 3 Focus. Once per turn.",
+      "rules": "Chest. When equipped: gain 4 Focus.",
       "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
       "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -57938,10 +58163,10 @@
         "Economy",
         "Gear"
       ],
-      "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 3 Focus.",
-      "weakness": "It pays once, when equipped (R37).",
+      "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
+      "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it at Initiate and gain 3 Focus for the Market.",
+      "example": "Equip it at Initiate and gain 4 Focus for the Market.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
@@ -57954,18 +58179,13 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "gainFocus",
               "target": "self",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -57994,11 +58214,10 @@
           "do": [
             {
               "verb": "gainFocus",
-              "amount": 3,
+              "amount": 4,
               "target": "self"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -58010,8 +58229,9 @@
         "effects": [
           {
             "when": "onEquip",
-            "base": 1.5,
+            "base": 2,
             "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
             "total": 1.5
           }
         ],
@@ -58029,14 +58249,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-020",
       "name": "Rental Chair Recoil",
       "type": "Gear",
-      "cost": 4,
+      "cost": 6,
       "focus": 1,
       "slot": "Arms",
       "timing": "Initiate · Equip; Reaction activation on active fighter",
-      "rules": "Arms. When equipped: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rules": "Arms. When equipped: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Crumpled.",
       "flavor": "Please return the chair in the condition in which it struck you.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / ON BLOCK",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -58046,16 +58266,17 @@
       ],
       "tags": [
         "Gear",
-        "Recovery"
+        "Recovery",
+        "Crumpled"
       ],
       "archetypes": [
         "Attack Recovery",
-        "Gear"
+        "Counter"
       ],
-      "decision": "Please return the chair in the condition it struck you: unfolding it brings an Attack back from the discard.",
-      "weakness": "It pays once, when equipped (R37), and needs an Attack in your discard.",
+      "decision": "Please return the chair in the condition it struck you: unfolding it brings an Attack back, and a Low Block dents the attacker.",
+      "weakness": "The recovery comes once, when equipped (R37), and needs an Attack in your discard.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it: return a discarded Attack to hand and give your next Attack +1 first-strike Power.",
+      "example": "Equip it: return a discarded Attack and give your next Attack +1; later, a Low Block gives 1 Crumpled.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A pair of folded rental-chair armrests forms a spring-loaded forearm brace on an empty fitted stand, scooping a discarded padded kick cue from a lower tray toward the user's reach. Navy chair parts, rust springs, ivory paper and felt shadows, no human hands or text.",
@@ -58067,11 +58288,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -58091,6 +58307,31 @@
               "target": "self",
               "amount": 1,
               "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            },
+            {
+              "kind": "attackZone",
+              "value": "Low"
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Crumpled"
             }
           ]
         }
@@ -58130,8 +58371,24 @@
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
             }
+          ]
+        },
+        {
+          "when": "onBlock",
+          "if": [
+            {
+              "is": "attackZone",
+              "zone": "Low"
+            }
           ],
-          "limit": "oncePerTurn"
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Crumpled"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -58146,12 +58403,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 5.3,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4.3 effects = 5.3 -> 6",
+        "printedAcquisitionCost": 6,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -58416,14 +58680,14 @@
       "sourceCatalogId": "DDB-GEA-CORE-023",
       "name": "Tiny Lockbox of Momentum",
       "type": "Gear",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "slot": "Chest",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rules": "Chest. When equipped: gain 2 Focus; then gain 1 Rush Order. Once per turn.",
+      "rules": "Chest. When equipped: gain 2 Focus; then gain 1 Rush Order. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
       "flavor": "Momentum cannot be banked. The box has obtained an exemption.",
-      "triggerLabel": "ON EQUIP",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON EQUIP / START OF YELL",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "rail": [
         {
           "label": "SLOT",
@@ -58438,12 +58702,12 @@
       ],
       "archetypes": [
         "Economy",
-        "Rush Order"
+        "Setup"
       ],
-      "decision": "Momentum cannot be banked, but the box has an exemption: locking it pays 2 Focus now and books a Rush Order for next turn.",
-      "weakness": "It pays once, when equipped (R30, R37).",
+      "decision": "Momentum cannot be banked, but the box has an exemption: locking it pays 2 Focus and books a Rush Order, and every Yell withdraws +1 for the first Attack.",
+      "weakness": "The Focus and Rush Order come once, when equipped (R30, R37).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it: gain 2 Focus and Rush Order.",
+      "example": "Equip it: gain 2 Focus and Rush Order; each later turn your first Attack gets +1 first-strike Power.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An absurdly small locked cashbox clamps around a bent paper motion arrow, trapping exactly two brass disks behind an ivory lid. A tiny wind-up key leans against its rust hinge. Teal felt shelf, tactile fibers, deep soft shadows, no currency symbols or text.",
@@ -58456,11 +58720,6 @@
         {
           "id": "shared-ability-1",
           "trigger": "onEquip",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -58474,6 +58733,20 @@
               "target": "self",
               "amount": 1,
               "status": "Rush Order"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onInitiate",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -58511,8 +58784,19 @@
               "target": "self",
               "status": "Rush Order"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
+        },
+        {
+          "when": "startOfYell",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -58527,12 +58811,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },

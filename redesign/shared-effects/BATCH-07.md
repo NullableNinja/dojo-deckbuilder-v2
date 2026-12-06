@@ -75,3 +75,21 @@ These are unchanged from batch 06 and are fixes for the engine owner:
 ## Next batch
 
 The 84 cards without art: DDB-GEA-PPR-002, DDB-CON-CORE-002 to 050, then the remaining Consumables (CON-CORE-051 onward and CON-PPR) and the 15 Reaction Items. Batch 08 is DDB-GEA-PPR-002 plus DDB-CON-CORE-002 to 050. The Reaction Items bring the first `incomingAttackHasTag` cards and their visibility test.
+
+## Amended after review round 7 (2026-12-06)
+
+Rulings R38–R41 were added (guidelines section 8):
+
+- **R38, the Gear job.** Gear keeps a repeating, non-renewable effect. An `onEquip`-only Gear is priced as a Consumable, and at most four may exist.
+- **R39, Quality as a lifetime multiplier.** Equipment's lasting stat price is multiplied by Quality (×0.5 to ×2), replacing the flat Quality adjustment.
+- **R40, counter damage on Equipment.** Priced 1 per point On Block.
+- **R41, `onEquip` limits.** `onEquip` abilities print no limit.
+
+Changes:
+
+- **Gear with new repeating riders:** Carbon Copy Clip (batch 06), Equipment Trolley, Suggestion Slot, Lanyard of Authority, Medal Rack, Suggestion Box, Rental Chair and Lockbox.
+- **Gear left `onEquip`-only, at Consumable pricing:** Market Aisle Map and Refillable Punch Card (now 4 Focus).
+- **Repriced under R39:** Desktop Guillotine drops to +1 (Industrial, 6). Dojo Door drops to DEF 1 (Industrial, 5). Inflatable Sumo Suit returns to Any DEF 2 with a Block Barrier (Rare, 5).
+- **Rounding rewrites:**
+  - Buckler, Foot Guards, Groin Guard and Leather Bracers now react On Block without a zone gate.
+  - Two-Way Mirror Bracer is back at 5 (R40).

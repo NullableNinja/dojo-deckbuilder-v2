@@ -78,7 +78,7 @@
     "subtype": "Weapon",
     "zone": null,
     "stats": {
-      "Attack Bonus": 2,
+      "Attack Bonus": 1,
       "Hands": 2,
       "Quality": "Industrial"
     },
@@ -107,11 +107,11 @@
       "Heavy Weapon",
       "Attack Deterrence"
     ],
-    "designIntent": "Cuts paperwork, also the meeting short: a two-handed industrial blade that adds +2 and leaves a paper cut on every Hit.",
+    "designIntent": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
     "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
-    "example": "Equipped, a Power-2 kick strikes at 4; on a Hit the opponent gets 1 Paper Cut.",
-    "cost": 7,
-    "text": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+    "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
+    "cost": 6,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 0.5,
       "stat": 4,
@@ -126,11 +126,11 @@
         }
       ],
       "quality": "Industrial",
-      "qualityAdjustment": 1,
-      "total": 6.7,
-      "marketEquivalent": 7,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
-      "printedAcquisitionCost": 7
+      "qualityMultiplier": 2,
+      "total": 5.7,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
+      "printedAcquisitionCost": 6
     }
   },
   {
@@ -2695,8 +2695,7 @@
             "target": "self",
             "status": "Rush Order"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "Your next appointment is with the same extremely patient stick.",
@@ -2712,7 +2711,7 @@
     "weakness": "The Rush Order comes once, when equipped (R30).",
     "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
     "cost": 5,
-    "text": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order. Once per turn.",
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order.",
     "costCheck": {
       "base": 1,
       "stat": 2,
@@ -3061,7 +3060,7 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -3073,10 +3072,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2.9,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -3109,14 +3108,14 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2,
       "marketEquivalent": 2,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
       "printedAcquisitionCost": 2
     }
   },

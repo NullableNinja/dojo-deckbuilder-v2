@@ -29,7 +29,9 @@ const equipmentTriggers={Weapon:['onEquip','onHit','startOfYell','onHide'],'Defe
 export const armorSlots=['Head','Chest','Arms','Legs','Feet','Accessory','1 Hand','2 Hands'];
 const armorZones=card=>card.zone==='Any'?['Any']:String(card.zone).split(/\s*\/\s*/);
 // R29 (provisional): equipment lifetime by Quality (median qualifying uses about 2/4/5/8); Gear has no qualifying use yet.
-const qualityAdjustment={Flimsy:-1,'Office Grade':0,Reinforced:.5,Industrial:1};
+// R39 (provisional): Quality is a lifetime multiplier on the lasting stat price (it replaces R29's flat adjustment and
+// R35's coverage doubling, which now sits in the zone-priced base of that stat).
+const qualityMultiplier={Flimsy:.5,'Office Grade':1,Reinforced:1.25,Industrial:2};
 // R27: lasting Armor DEF costs 1 per point for one zone, 1.75 for two zones, 2.5 for every zone (Any).
 const armorPointPrice=card=>card.zone==='Any'?2.5:armorZones(card).length===2?1.75:1;
 const limitText={oncePerTurn:'Once per turn.',oncePerRound:'Once per round.',oncePerGame:'Once per game.'};
@@ -154,13 +156,14 @@ export function conditionFactor(a,card,{ignoreTrigger=false}={}){
  const n=(a.if?.length??0)+(!ignoreTrigger&&['onHit','onBlock'].includes(a.when)?1:0);
  return n===0?1:n>=2||(a.if??[]).some(c=>hardCondition(c,card))?.6:.8;
 }
-const counterDamage=(e,a,card)=>e.verb==='dealDamage'&&a.when==='onBlock'&&card.subtype==='Defense';
+// R11/R40: counter damage on a Defense's or an Equipment's onBlock: 1 per point, trigger factor skipped.
+const counterDamage=(e,a,card)=>e.verb==='dealDamage'&&a.when==='onBlock'&&(card.subtype==='Defense'||equipmentFamilies.has(card.subtype));
 // R4: removing stacks is priced as conditional unless the ability's own condition guarantees them.
 const guaranteed=(e,a)=>(a.if??[]).some(c=>c.status===e.status&&c.is===((e.target??'self')==='self'?'selfHasStatus':'targetHasStatus')&&(c.amount??1)>=e.amount);
 function effectPrice(e,card,a,provisional={}){
  if(e.verb==='chooseOne')return Math.max(...e.options.map(x=>effectPrice(x,card,a,provisional)))+.5; // R4: best option + 0.5.
  if(e.verb==='discard')return 0; // No unapproved discount for a mandatory discard.
- if(e.verb==='dealDamage')return (card.subtype==='Defense'?1:1.5)*e.amount; // R4: counter damage 1; own-turn direct damage 1.5.
+ if(e.verb==='dealDamage')return (card.subtype==='Defense'||counterDamage(e,a,card)?1:1.5)*e.amount; // R4: counter damage 1; own-turn direct damage 1.5.
  if(e.verb==='removeStatus')return e.amount*(guaranteed(e,a)?1:.6);
  const supplied=e.verb==='applyStatus'?({Scorch:1.5,Laminate:2,'Rush Order':1.5}[e.status]??1):e.verb==='modifyAttackPower'&&e.appliesTo!=='nextAttack'?1:price[e.verb];
  const unit=supplied??provisional[e.verb];
@@ -190,13 +193,12 @@ export function costCheck(card){
  const equipment=equipmentFamilies.has(card.subtype);
  // R22 (provisional): a lasting Weapon Attack Bonus costs 2 per point; two Hands take 0.5 off the base.
  // R27 (provisional): Armor DEF per point by zone coverage; its zone premium is inside that price.
- const statUnit=card.subtype==='Weapon'?2:card.subtype==='Defense Equipment'?armorPointPrice(card):1;
+ const lifetime=['Weapon','Defense Equipment'].includes(card.subtype)?qualityMultiplier[card.stats.Quality]:1;
+ const statUnit=(card.subtype==='Weapon'?2:card.subtype==='Defense Equipment'?armorPointPrice(card):1)*lifetime;
  const stat=tidy(Number(card.stats?.[statNames[card.subtype]]??0)*statUnit),base=(familyBase[card.subtype]??card.provisionalBase)-(card.subtype==='Weapon'&&Number(card.stats.Hands)===2?.5:0),zone=card.zone==='Any'&&!equipment?(opponentsTurn(card)?1:.5):0;
  const keywordPrice=(card.keywords??[]).reduce((n,k)=>n+keywords[k].price,0);
- // R28: printed Focus Value 1 is standard; each point above or below costs or saves 0.5. R29: Quality lifetime.
- // R35: Any-zone Armor wears on most strikes (Quality x2); two-zone Armor x1.5; Weapons and single-zone Armor as R29.
- const coverage=card.subtype==='Defense Equipment'?(card.zone==='Any'?2:armorZones(card).length===2?1.5:1):1;
- const focusAdjustment=tidy(((card.focusValue??1)-1)*.5),quality=['Weapon','Defense Equipment'].includes(card.subtype)?tidy(qualityAdjustment[card.stats.Quality]*coverage):0;
+ // R28: printed Focus Value 1 is standard; each point above or below costs or saves 0.5. (R29/R35 replaced by R39.)
+ const focusAdjustment=tidy(((card.focusValue??1)-1)*.5),quality=0;
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
@@ -206,11 +208,12 @@ export function costCheck(card){
   // R22 (provisional): an Equipment trigger repeats all game, so it costs x1.5 unless it is once per game (onEquip happens once per equip).
   // R33: wear comes only from Attack Bonus/Armor DEF use, so start-of-Yell and Hide riders, and every Gear trigger, cost x3.
   // R34: a Consumable is used once, then returns to the box: its effects cost x0.75.
-  const repeats=card.subtype==='Consumable'?.75:!equipment||a.when==='onEquip'||a.limit==='oncePerGame'?1:card.subtype==='Gear'||['startOfYell','onHide'].includes(a.when)?3:1.5;
+  // R38: a Gear whose only abilities are onEquip is priced like a Consumable.
+  const repeats=card.subtype==='Consumable'||(card.subtype==='Gear'&&card.abilities.every(x=>x.when==='onEquip'))?.75:!equipment||a.when==='onEquip'||a.limit==='oncePerGame'?1:card.subtype==='Gear'||['startOfYell','onHide'].includes(a.when)?3:1.5;
   return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),...(repeats!==1?{lifetimeFactor:repeats}:{}),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)*repeats),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
  });
  const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+keywordPrice+focusAdjustment+quality+cross+premium),rounded=Math.ceil(raw);
- return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(focusAdjustment?{focusValue:card.focusValue,focusAdjustment}:{}),...(quality?{quality:card.stats.Quality,qualityAdjustment:quality}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${card.subtype==='Weapon'?'lasting Attack Bonus':card.subtype==='Defense Equipment'?'lasting Armor DEF':'stat'} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${focusAdjustment?` ${focusAdjustment>0?'+':'-'} ${Math.abs(focusAdjustment)} Focus Value ${card.focusValue}`:''}${quality?` ${quality>0?'+':'-'} ${Math.abs(quality)} ${card.stats.Quality}`:''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
+ return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(focusAdjustment?{focusValue:card.focusValue,focusAdjustment}:{}),...(lifetime!==1?{quality:card.stats.Quality,qualityMultiplier:lifetime}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${card.subtype==='Weapon'?'lasting Attack Bonus':card.subtype==='Defense Equipment'?'lasting Armor DEF':'stat'}${lifetime!==1?' (x'+lifetime+' '+card.stats.Quality+')':''} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${focusAdjustment?` ${focusAdjustment>0?'+':'-'} ${Math.abs(focusAdjustment)} Focus Value ${card.focusValue}`:''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
 }
 // R5/R12: a draw counts as conditional only through a trigger or condition the player does not control.
 // R23: persistent self-state also counts as player-controlled: free Hands, your own equipped items, a large hand on your own turn.
@@ -239,6 +242,8 @@ export function validate(card){
  for(const a of card.abilities)if(['onHit','afterStrike'].includes(a.when))assert.ok(!(a.if??[]).some(c=>c.is==='targetHasStatus'&&['Crumpled','Laminate'].includes(c.status)),'R37: a Hit consumes the '+(a.if??[]).map(c=>c.status).join('/')+' it checks: '+card.catalogId);
  // R37: Gear never wears yet, so renewable resources on Gear come only when equipped or once per game.
  if(card.subtype==='Gear')for(const a of card.abilities)assert.ok(a.when==='onEquip'||a.limit==='oncePerGame'||!a.do.some(renewable),'R37: renewable Gear effects only on equip or once per game: '+card.catalogId);
+ // R38: Gear keeps a repeating, non-renewable lasting effect unless it is a (Consumable-priced) onEquip-only Gear.
+ if(card.subtype==='Gear'&&!card.abilities.every(a=>a.when==='onEquip'))assert.ok(card.abilities.some(a=>a.when!=='onEquip'&&!a.do.some(renewable)),'R38: Gear needs a repeating non-renewable effect: '+card.catalogId);
  // R30: refreshing Rush Order never queues another draw, so Equipment gains it only when equipped.
  if(equipmentFamilies.has(card.subtype))for(const a of card.abilities)assert.ok(a.when==='onEquip'||!a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self'),'R30: Equipment gains Rush Order only on equip: '+card.catalogId);
  assert.ok(card.abilities.length<=max,'Ability budget exceeded: '+card.catalogId);
@@ -267,6 +272,7 @@ export function validate(card){
   if(opponentsTurn(card))assert.ok(!(a.if??[]).some(c=>c.is==='handSizeAtLeast'),'R13: a large-hand condition is always true on the opponent\'s turn: '+card.catalogId);
   if(card.subtype==='Attack')assert.ok(!(a.when==='onPlay'&&a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Laminate'&&(e.target??'opponent')==='opponent')),'R15: an Attack gives Laminate after the strike, not as it is played: '+card.catalogId);
   if(card.subtype==='Consumable')assert.ok(!a.limit,'R34: a one-use Consumable prints no limit: '+card.catalogId);
+  else if(a.when==='onEquip')assert.ok(!a.limit,'R41: onEquip prints no limit; the slot rule limits copies: '+card.catalogId);
   else if(a.do.some(renewable))assert.ok(a.limit,'R3: renewable resource ability requires a limit');
   else if(!card.starterCopies)assert.ok(!a.limit,'R3: non-renewable abilities carry no limit, so a second copy works: '+card.catalogId);
  }

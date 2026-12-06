@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R37)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R41)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -224,6 +224,14 @@ them; the batch builders cannot produce a card that breaks them.
   cycle of at most three cards; otherwise add a real rider.
 - **R37 Validator.** No on-Hit or after-strike condition on the target's Crumpled or Laminate (the Hit consumes or tears
   them). Renewable resources on Gear only `onEquip` or once per game until Gear wears; Gear exports no Quality rail.
+- **R38 The Gear job.** Gear keeps a repeating, non-renewable lasting effect (a status, next-Attack setup, or a
+  start-of-Yell/Hide rider, ×3 under R33); renewable payoffs stay on `onEquip` (R37). An `onEquip`-only Gear is priced
+  like a Consumable (×0.75), and at most about one Gear in six may be one.
+- **R39 Quality as a lifetime multiplier (provisional).** The lasting stat price of Equipment (Armor DEF priced by zone,
+  Weapon Attack Bonus) is multiplied by Flimsy ×0.5, Office Grade ×1, Reinforced ×1.25, Industrial ×2. This replaces
+  R29's flat adjustment and R35's coverage doubling.
+- **R40 Counter damage on Equipment.** Like a Defense: 1 per point on `onBlock`, trigger factor skipped.
+- **R41 `onEquip` limits.** `onEquip` abilities print no limit; the slot rule limits copies.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

@@ -54,10 +54,10 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Desktop Guillotine",
-        "cost": 7,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
         "flavor": "Cuts paperwork. Also the meeting short.",
         "tags": [
           "Weapon",
@@ -78,10 +78,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Cuts paperwork, also the meeting short: a two-handed industrial blade that adds +2 and leaves a paper cut on every Hit.",
+        "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
         "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equipped, a Power-2 kick strikes at 4; on a Hit the opponent gets 1 Paper Cut.",
+        "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -90,7 +90,7 @@
             "target": "self",
             "options": {
               "handler": "paperfu.weaponContribution",
-              "amount": 2,
+              "amount": 1,
               "component": "WeaponATK",
               "scope": "whileEquipped",
               "positiveContributionQualifiesForWear": true,
@@ -147,11 +147,11 @@
           "ordinaryScrapRetrieval": false,
           "status": "proposed schema; runtime pending"
         },
-        "attackBonus": 2,
+        "attackBonus": 1,
         "rail": [
           {
             "label": "ATK BONUS",
-            "value": "+2",
+            "value": "+1",
             "role": "power"
           },
           {
@@ -175,7 +175,7 @@
         "fullRail": [
           {
             "label": "ATK BONUS",
-            "value": "+2",
+            "value": "+1",
             "role": "power"
           },
           {
@@ -218,11 +218,11 @@
             }
           ],
           "quality": "Industrial",
-          "qualityAdjustment": 1,
-          "total": 6.7,
-          "marketEquivalent": 7,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
-          "printedAcquisitionCost": 7
+          "qualityMultiplier": 2,
+          "total": 5.7,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
+          "printedAcquisitionCost": 6
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9033,7 +9033,7 @@
         "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order. Once per turn.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order.",
         "flavor": "Your next appointment is with the same extremely patient stick.",
         "tags": [
           "Weapon",
@@ -9044,7 +9044,7 @@
           "Patience"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-wpn-core-042__art-v2.png",
         "artBrief": "A parking-lot patience stick clips one sealed red attack envelope beside an empty waiting chair; a future courier ribbon curls from the envelope toward the next empty tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
@@ -9073,11 +9073,6 @@
           {
             "id": "shared-ability-1",
             "trigger": "onEquip",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
@@ -9177,8 +9172,7 @@
                 "target": "self",
                 "status": "Rush Order"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -10335,7 +10329,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -10347,10 +10341,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 2.9,
           "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
           "printedAcquisitionCost": 3
         },
         "detailsPending": false,
@@ -10518,14 +10512,14 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 2,
           "marketEquivalent": 2,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
           "printedAcquisitionCost": 2
         },
         "detailsPending": false,
@@ -10958,7 +10952,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -10970,10 +10964,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 2.9,
           "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
           "printedAcquisitionCost": 3
         },
         "detailsPending": false,
@@ -11842,7 +11836,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -11854,10 +11848,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 3.3,
           "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.3 -> 4",
+          "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
@@ -12961,7 +12955,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -12973,10 +12967,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 2.6,
           "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects - 1 Flimsy = 2.6 -> 3",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
           "printedAcquisitionCost": 3
         },
         "detailsPending": false,
@@ -14675,7 +14669,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -14687,10 +14681,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.8 -> 4",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -15156,7 +15150,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -15168,10 +15162,10 @@
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
+          "qualityMultiplier": 0.5,
           "total": 2.9,
           "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
           "printedAcquisitionCost": 3
         },
         "detailsPending": false,

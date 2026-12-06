@@ -7270,11 +7270,11 @@
           }
         ],
         "quality": "Industrial",
-        "qualityAdjustment": 1,
-        "total": 6.7,
-        "marketEquivalent": 7,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
-        "printedAcquisitionCost": 7
+        "qualityMultiplier": 2,
+        "total": 5.7,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8836,7 +8836,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -8848,10 +8848,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -8870,14 +8870,14 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -9075,7 +9075,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -9087,10 +9087,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -9213,7 +9213,7 @@
       },
       "costCheck": {
         "base": 0.5,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -9225,10 +9225,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 3.3,
         "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.3 -> 4",
+        "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
         "printedAcquisitionCost": 4,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
         "provisionalPrices": {
@@ -9395,7 +9395,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -9407,10 +9407,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.6,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects - 1 Flimsy = 2.6 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -9669,7 +9669,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -9681,10 +9681,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 3.8,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.8 -> 4",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -9705,7 +9705,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -9717,10 +9717,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -9799,7 +9799,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -9811,11 +9811,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.45,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9835,22 +9835,22 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 3.125,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 1,
-        "total": 5.4,
+        "qualityMultiplier": 1.25,
+        "total": 5.325,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 1 Reinforced = 5.4 -> 6",
+        "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
         "printedAcquisitionCost": 6
       },
       "namePreserved": true,
@@ -9893,14 +9893,14 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+        "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -9921,7 +9921,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -9933,11 +9933,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.45,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9957,7 +9957,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -9968,10 +9968,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -9992,7 +9992,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -10004,10 +10004,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.85,
+        "qualityMultiplier": 1.25,
+        "total": 4.538,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10030,11 +10030,11 @@
         "zone": 0,
         "effects": [],
         "quality": "Industrial",
-        "qualityAdjustment": 1.5,
-        "total": 6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1.5 Industrial = 6 -> 6",
-        "printedAcquisitionCost": 6
+        "qualityMultiplier": 2,
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 3.5 lasting Armor DEF (x2 Industrial) + 0 zone + 0 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10122,7 +10122,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -10134,11 +10134,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects - 2 Flimsy = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "qualityMultiplier": 0.5,
+        "total": 3.75,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10192,22 +10192,22 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 3.4,
+        "qualityMultiplier": 1.25,
+        "total": 3.45,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -10228,7 +10228,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -10240,10 +10240,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.7,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10264,22 +10264,22 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 0.9
+            "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 3.4,
+        "qualityMultiplier": 1.25,
+        "total": 3.45,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -10323,8 +10323,10 @@
     },
     {
       "catalogId": "DDB-DEQ-CORE-019",
-      "abilities": 0,
-      "effects": [],
+      "abilities": 1,
+      "effects": [
+        1
+      ],
       "runtime": {
         "status": "interpreter-supported",
         "blockers": [],
@@ -10332,15 +10334,23 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 7.5,
+        "stat": 2.5,
         "zone": 0,
-        "effects": [],
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.2
+          }
+        ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 6.5,
-        "marketEquivalent": 7,
-        "arithmetic": "1 base + 7.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 6.5 -> 7",
-        "printedAcquisitionCost": 7
+        "qualityMultiplier": 0.5,
+        "total": 4.7,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10399,7 +10409,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -10411,10 +10421,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 4.4,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.4 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10435,7 +10445,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -10447,10 +10457,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10495,7 +10505,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
@@ -10507,10 +10517,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.7,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10520,9 +10530,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-001",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -10539,12 +10550,19 @@
             "base": 1.5,
             "conditionFactor": 1,
             "total": 1.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10632,7 +10650,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -10644,11 +10662,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 1.9,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10657,8 +10675,10 @@
     },
     {
       "catalogId": "DDB-DEQ-CORE-026",
-      "abilities": 0,
-      "effects": [],
+      "abilities": 1,
+      "effects": [
+        1
+      ],
       "runtime": {
         "status": "interpreter-supported",
         "blockers": [],
@@ -10666,15 +10686,23 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
-        "effects": [],
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.2
+          }
+        ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects + 0.75 Reinforced = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10878,7 +10906,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 1,
         "zone": 0,
         "effects": [
           {
@@ -10890,10 +10918,10 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
+        "qualityMultiplier": 0.5,
         "total": 2.9,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -10912,15 +10940,15 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 1.5,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 1.5 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.25,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2.25 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10974,7 +11002,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -10985,10 +11013,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4,
+        "qualityMultiplier": 1.25,
+        "total": 3.75,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 4 -> 4",
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 3.75 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -11041,14 +11069,14 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects + 0.5 Reinforced = 3.5 -> 4",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -11103,7 +11131,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 1.25,
         "zone": 0,
         "effects": [
           {
@@ -11115,11 +11143,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -2,
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 2.4 effects - 2 Flimsy = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 0.5,
+        "total": 4.65,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 2.4 effects = 4.65 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11139,7 +11167,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2,
+        "stat": 2.5,
         "zone": 0,
         "effects": [
           {
@@ -11151,10 +11179,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
+        "qualityMultiplier": 1.25,
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+        "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -11214,7 +11242,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -11226,11 +11254,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 1.9,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects - 1 Flimsy = 1.9 -> 2",
-        "printedAcquisitionCost": 2
+        "qualityMultiplier": 0.5,
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11274,22 +11302,23 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1.75,
+        "stat": 2.188,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
-            "base": 1.5,
+            "base": 1,
             "conditionFactor": 0.6,
             "lifetimeFactor": 1.5,
-            "total": 1.35
+            "total": 1.2,
+            "counterDamageAssumesBlock": true
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.75,
-        "total": 4.85,
+        "qualityMultiplier": 1.25,
+        "total": 4.388,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+        "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -11378,7 +11407,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 1,
+        "stat": 0.5,
         "zone": 0,
         "effects": [
           {
@@ -11390,11 +11419,11 @@
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 3 effects - 1 Flimsy = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityMultiplier": 0.5,
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 3 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11414,7 +11443,7 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
+        "stat": 3.125,
         "zone": 0,
         "effects": [
           {
@@ -11426,10 +11455,10 @@
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 1,
-        "total": 5.7,
+        "qualityMultiplier": 1.25,
+        "total": 5.325,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects + 1 Reinforced = 5.7 -> 6",
+        "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
         "printedAcquisitionCost": 6
       },
       "namePreserved": true,
@@ -11473,9 +11502,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-003",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -11492,12 +11522,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11608,9 +11645,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-007",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -11627,12 +11665,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 0.9
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 4.4,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+        "printedAcquisitionCost": 5,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -11800,12 +11845,13 @@
             "when": "onEquip",
             "base": 1,
             "conditionFactor": 1,
-            "total": 1
+            "lifetimeFactor": 0.75,
+            "total": 0.75
           }
         ],
-        "total": 2,
+        "total": 1.75,
         "marketEquivalent": 2,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+        "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -11815,9 +11861,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-013",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -11834,12 +11881,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 0.9
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.4,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.4 effects = 4.4 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11882,9 +11936,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-015",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -11901,12 +11956,19 @@
             "base": 2,
             "conditionFactor": 1,
             "total": 2
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -11983,8 +12045,9 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-018",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
+        1,
         1
       ],
       "runtime": {
@@ -12002,12 +12065,19 @@
             "base": 1.5,
             "conditionFactor": 1,
             "total": 1.5
+          },
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 3.3 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -12032,8 +12102,9 @@
         "effects": [
           {
             "when": "onEquip",
-            "base": 1.5,
+            "base": 2,
             "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
             "total": 1.5
           }
         ],
@@ -12049,9 +12120,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-020",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -12068,12 +12140,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 5.3,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4.3 effects = 5.3 -> 6",
+        "printedAcquisitionCost": 6,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -12155,9 +12234,10 @@
     },
     {
       "catalogId": "DDB-GEA-CORE-023",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        2,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -12174,12 +12254,19 @@
             "base": 2.5,
             "conditionFactor": 1,
             "total": 2.5
+          },
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 0 stat + 0 zone + 4 effects = 5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,

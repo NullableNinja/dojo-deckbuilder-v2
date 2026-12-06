@@ -331,7 +331,7 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Stapled, recording Mid.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -343,10 +343,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2.9,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -596,7 +596,7 @@
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your discard.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -608,10 +608,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 3.3,
       "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.3 -> 4",
+      "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
       "printedAcquisitionCost": 4,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
@@ -927,7 +927,7 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -939,10 +939,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2.6,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects - 1 Flimsy = 2.6 -> 3",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -1425,7 +1425,7 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Paper Cut; then draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -1437,10 +1437,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.8 -> 4",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1493,7 +1493,7 @@
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -1505,10 +1505,10 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2.9,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -1647,11 +1647,11 @@
     "designIntent": "Every pop is a tiny resignation letter: Armor DEF 1 in every zone, and a Block pops up a Barrier.",
     "weakness": "Flimsy; Barrier absorbs strike damage only.",
     "example": "Block in any zone to gain 1 Barrier against the next strike.",
-    "cost": 3,
+    "cost": 4,
     "text": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -1663,11 +1663,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 2.7,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-      "printedAcquisitionCost": 3
+      "qualityMultiplier": 0.5,
+      "total": 3.45,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1686,13 +1686,6 @@
     "abilities": [
       {
         "when": "onBlock",
-        "if": [
-          {
-            "is": "hasEquipment",
-            "equipmentType": "Weapon",
-            "target": "opponent"
-          }
-        ],
         "do": [
           {
             "verb": "applyStatus",
@@ -1709,32 +1702,32 @@
       "Paper Cut"
     ],
     "archetypes": [
-      "Anti-Weapon",
+      "Counter",
       "Armor"
     ],
-    "designIntent": "Small enough to leave room for a pointed reply: Armor DEF 1 in every zone, and Blocking an armed attacker cuts them.",
-    "weakness": "Paper Cut needs an equipped Weapon on the attacker; the Armor slot is a Hand.",
-    "example": "Block an attacker with a Weapon equipped to give 1 Paper Cut.",
+    "designIntent": "Small enough to leave room for a pointed reply: sturdy Armor DEF 1 in every zone, and a Block cuts the attacker.",
+    "weakness": "Paper Cut is capped at 2.",
+    "example": "Block with a Defense card to give the attacker 1 Paper Cut.",
     "cost": 6,
-    "text": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
+    "text": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 3.125,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.6,
+          "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
-          "total": 0.9
+          "total": 1.2
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 1,
-      "total": 5.4,
+      "qualityMultiplier": 1.25,
+      "total": 5.325,
       "marketEquivalent": 6,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 1 Reinforced = 5.4 -> 6",
+      "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
       "printedAcquisitionCost": 6
     }
   },
@@ -1805,14 +1798,14 @@
     "text": "Chest. Mid Armor DEF 2 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [],
       "quality": "Flimsy",
-      "qualityAdjustment": -1,
+      "qualityMultiplier": 0.5,
       "total": 2,
       "marketEquivalent": 2,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+      "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
       "printedAcquisitionCost": 2
     }
   },
@@ -1854,11 +1847,11 @@
     "designIntent": "The defense is supported by a very flat witness: Armor DEF 1 everywhere, and a Block brings a card.",
     "weakness": "Flimsy; the draw is limited once per turn.",
     "example": "Block in any zone to draw 1.",
-    "cost": 3,
+    "cost": 4,
     "text": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -1870,11 +1863,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 2.7,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
-      "printedAcquisitionCost": 3
+      "qualityMultiplier": 0.5,
+      "total": 3.45,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1900,8 +1893,7 @@
             "target": "self",
             "status": "Rush Order"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "The target circles are also revision circles.",
@@ -1917,10 +1909,10 @@
     "weakness": "The Rush Order comes once, when equipped (R30).",
     "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
     "cost": 5,
-    "text": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
+    "text": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 2.5,
       "zone": 0,
       "effects": [
         {
@@ -1931,10 +1923,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
+      "qualityMultiplier": 1.25,
       "total": 5,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -1986,7 +1978,7 @@
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.188,
       "zone": 0,
       "effects": [
         {
@@ -1998,10 +1990,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.75,
-      "total": 4.85,
+      "qualityMultiplier": 1.25,
+      "total": 4.538,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
+      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2012,7 +2004,7 @@
     "subtype": "Defense Equipment",
     "zone": "High / Low",
     "stats": {
-      "Armor DEF": 2,
+      "Armor DEF": 1,
       "Slot": "2 Hands",
       "Quality": "Industrial"
     },
@@ -2027,22 +2019,22 @@
       "Fortress",
       "Armor"
     ],
-    "designIntent": "The door is very secure except for the doorway: Armor DEF 2 above and below, nothing in the Mid.",
+    "designIntent": "The door is very secure except for the doorway: industrial Armor DEF 1 above and below, nothing in the Mid.",
     "weakness": "Mid strikes walk straight in; it does nothing else.",
-    "example": "Equipped, High and Low strikes meet +2 Armor DEF; Mid strikes meet none.",
-    "cost": 6,
-    "text": "2 Hands. High / Low Armor DEF 2 while equipped.",
+    "example": "Equipped, High and Low strikes meet +1 Armor DEF; Mid strikes meet none.",
+    "cost": 5,
+    "text": "2 Hands. High / Low Armor DEF 1 while equipped.",
     "costCheck": {
       "base": 1,
       "stat": 3.5,
       "zone": 0,
       "effects": [],
       "quality": "Industrial",
-      "qualityAdjustment": 1.5,
-      "total": 6,
-      "marketEquivalent": 6,
-      "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1.5 Industrial = 6 -> 6",
-      "printedAcquisitionCost": 6
+      "qualityMultiplier": 2,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 3.5 lasting Armor DEF (x2 Industrial) + 0 zone + 0 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2211,11 +2203,11 @@
     "designIntent": "A soft place to put a hard decision: Armor DEF 1 everywhere and 1 HP back at each Hide.",
     "weakness": "Flimsy; healing is limited once per turn.",
     "example": "End your turn at 20 HP and recover to 21.",
-    "cost": 3,
+    "cost": 4,
     "text": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -2227,11 +2219,11 @@
         }
       ],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects - 2 Flimsy = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "qualityMultiplier": 0.5,
+      "total": 3.75,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -2308,12 +2300,6 @@
     "abilities": [
       {
         "when": "onBlock",
-        "if": [
-          {
-            "is": "attackZone",
-            "zone": "Low"
-          }
-        ],
         "do": [
           {
             "verb": "applyStatus",
@@ -2334,29 +2320,29 @@
       "Spill Setup",
       "Armor"
     ],
-    "designIntent": "The paperwork begins at the sole: Low Armor DEF 1, and a Low Block leaves the attacker slipping.",
-    "weakness": "Only Low strikes.",
+    "designIntent": "The paperwork begins at the sole: Low Armor DEF 1, and a Block leaves the attacker slipping.",
+    "weakness": "A Block with a Defense card is needed.",
     "example": "Block a Low strike to give the attacker Wet Floor.",
     "cost": 4,
-    "text": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Wet Floor.",
+    "text": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.6,
+          "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
-          "total": 0.9
+          "total": 1.2
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
-      "total": 3.4,
+      "qualityMultiplier": 1.25,
+      "total": 3.45,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -2402,7 +2388,7 @@
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.188,
       "zone": 0,
       "effects": [
         {
@@ -2414,10 +2400,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.75,
-      "total": 4.7,
+      "qualityMultiplier": 1.25,
+      "total": 4.388,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2437,12 +2423,6 @@
     "abilities": [
       {
         "when": "onBlock",
-        "if": [
-          {
-            "is": "attackZone",
-            "zone": "Low"
-          }
-        ],
         "do": [
           {
             "verb": "applyStatus",
@@ -2462,29 +2442,29 @@
       "Counter",
       "Armor"
     ],
-    "designIntent": "The complaint will be pursued with extraordinary focus: Low Armor DEF 1, and a Low Block creases the attacker.",
-    "weakness": "Only Low strikes; Crumpled is consumed on their next actual Hit taken.",
+    "designIntent": "The complaint will be pursued with extraordinary focus: Low Armor DEF 1, and a Block creases the attacker.",
+    "weakness": "Crumpled is consumed on their next actual Hit taken.",
     "example": "Block a Low strike to give 1 Crumpled; your next Hit gains +1 damage.",
     "cost": 4,
-    "text": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Crumpled.",
+    "text": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.6,
+          "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
-          "total": 0.9
+          "total": 1.2
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
-      "total": 3.4,
+      "qualityMultiplier": 1.25,
+      "total": 3.45,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -2561,37 +2541,58 @@
     "subtype": "Defense Equipment",
     "zone": "Any",
     "stats": {
-      "Armor DEF": 3,
+      "Armor DEF": 2,
       "Slot": "Chest",
       "Quality": "Flimsy"
     },
     "focusValue": 1,
     "rarity": "Rare",
-    "abilities": [],
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
     "flavor": "Please choose between mobility and being a sofa.",
     "tags": [
-      "Armor"
+      "Armor",
+      "Barrier"
     ],
     "archetypes": [
       "Fortress",
       "Armor"
     ],
-    "designIntent": "Choose between mobility and being a sofa: Armor DEF 3 in every zone, in a suit that pops easily.",
-    "weakness": "Flimsy quality, worn on every strike, breaks quickly under the existing wear rules.",
-    "example": "Equipped, every strike against you meets +3 Armor DEF until the suit pops.",
-    "cost": 7,
-    "text": "Chest. Any Armor DEF 3 while equipped.",
+    "designIntent": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, and a Block inflates a Barrier, in a suit that pops easily.",
+    "weakness": "Flimsy quality, worn on every strike, breaks quickly.",
+    "example": "Equipped, every strike meets +2 Armor DEF; Block with a Defense card to gain 1 Barrier.",
+    "cost": 5,
+    "text": "Chest. Any Armor DEF 2 while equipped. When your Defense card Blocks: gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 7.5,
+      "stat": 2.5,
       "zone": 0,
-      "effects": [],
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 1.5,
+          "total": 1.2
+        }
+      ],
       "quality": "Flimsy",
-      "qualityAdjustment": -2,
-      "total": 6.5,
-      "marketEquivalent": 7,
-      "arithmetic": "1 base + 7.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 6.5 -> 7",
-      "printedAcquisitionCost": 7
+      "qualityMultiplier": 0.5,
+      "total": 4.7,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2712,7 +2713,7 @@
     "text": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 2.5,
       "zone": 0,
       "effects": [
         {
@@ -2724,10 +2725,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
+      "qualityMultiplier": 1.25,
       "total": 4.4,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.4 -> 5",
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2773,7 +2774,7 @@
     "text": "Head. High Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 2.5,
       "zone": 0,
       "effects": [
         {
@@ -2785,10 +2786,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.5,
+      "qualityMultiplier": 1.25,
       "total": 5,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2874,7 +2875,7 @@
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.188,
       "zone": 0,
       "effects": [
         {
@@ -2886,10 +2887,10 @@
         }
       ],
       "quality": "Reinforced",
-      "qualityAdjustment": 0.75,
-      "total": 4.7,
+      "qualityMultiplier": 1.25,
+      "total": 4.388,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
+      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2921,8 +2922,19 @@
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
+      },
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
       }
     ],
     "flavor": "A second opinion, held together under pressure.",
@@ -2933,13 +2945,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Gear"
+      "Setup"
     ],
-    "designIntent": "A second opinion held together under pressure: clipping it on copies 2 Focus and readies the next Attack.",
-    "weakness": "It pays once, when equipped (R37: Gear does not wear yet).",
-    "example": "Equip it: gain 2 Focus and your next Attack gets +1 first-strike Power.",
-    "cost": 3,
-    "text": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "designIntent": "A second opinion held together under pressure: clipping it on copies 2 Focus, and every Yell starts with +1 copied onto the first Attack.",
+    "weakness": "The Focus comes once, when equipped (R37).",
+    "example": "Equip it for 2 Focus and +1; each later turn your first Attack gets +1 first-strike Power.",
+    "cost": 4,
+    "text": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2950,12 +2962,19 @@
           "base": 1.5,
           "conditionFactor": 1,
           "total": 1.5
+        },
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 3,
+          "total": 1.5
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {

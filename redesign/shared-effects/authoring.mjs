@@ -59,8 +59,8 @@ export function buildCards(rows){
   const stats=['Kata','Consumable'].includes(subtype)?{}:subtype==='Weapon'?{'Attack Bonus':stat,Hands:base.hands,Quality:base.quality}:subtype==='Defense Equipment'?{'Armor DEF':stat,Slot:base.slot,Quality:base.quality}:subtype==='Gear'?{Slot:base.slot,Quality:base.quality}:{[statName[subtype]]:stat};
   const card={catalogId,name:base.name,type:itemFamilies.has(subtype)?'Item':'Technique',subtype,zone,stats,focusValue:focus,rarity,abilities,...(keywords?{keywords}:{}),flavor:base.flavor,
    tags:[...new Set([...(subtype==='Kata'?['Kata']:subtype==='Weapon'?['Weapon']:subtype==='Defense Equipment'?['Armor']:subtype==='Gear'?['Gear']:subtype==='Consumable'?['Consumable']:[]),...(keywords??[]),...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear','Weapon'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricingFor(abilities)};
-  // R34: one-use Consumables print no R3 limit.
-  if(subtype==='Consumable')for(const a of card.abilities)delete a.limit;
+  // R34: one-use Consumables print no R3 limit. R41: onEquip abilities print none either.
+  for(const a of card.abilities)if(subtype==='Consumable'||a.when==='onEquip')delete a.limit;
   const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;card.text=checked.text;card.costCheck=checked.costCheck;
   assert.ok(card.cost>=1&&card.cost<=9,catalogId);if(stat!==null)assert.ok(stat>=1&&stat<=5,catalogId);
   return card;
