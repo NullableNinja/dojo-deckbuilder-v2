@@ -44,10 +44,9 @@ const PLAIN: Record<string, { name: string; line: string; who: string; order: nu
 };
 export const plainModeName = (id: string, fallback: string) => PLAIN[id]?.name ?? fallback;
 
-/** Step 1: pick a game. Matches first (Quick Duel marked "Start here"), then the daily and friend games, then practice and story. */
+/** Step 1: pick a game: the four match formats (Quick Duel marked "Start here"), and a row of links to the other ways to play. */
 export function ModeBoard({ formats, value, onChoose, specials }: { formats: FormatCard[]; value: string; onChoose: (id: string) => void; specials: SpecialCard[] }) {
   const ordered = [...formats].sort((a, b) => (PLAIN[a.id]?.order ?? 9) - (PLAIN[b.id]?.order ?? 9));
-  const groups: { id: "today" | "practice"; title: string }[] = [{ id: "today", title: "Today & friends" }, { id: "practice", title: "Practice & story" }];
   return <div className="play-modes">
     <h3 className="play-modes__group-title" id="play-modes-match">Play a match</h3>
     <div className="play-modes__formats" role="radiogroup" aria-labelledby="play-modes-match">
@@ -59,26 +58,16 @@ export function ModeBoard({ formats, value, onChoose, specials }: { formats: For
           <span className="play-format-card__text">
             <b>{plain?.name ?? format.title}{plain?.badge && <em className="play-format-card__badge">{plain.badge}</em>}</b>
             <span className="play-format-card__hook">{plain?.line ?? format.hook}</span>
-            <span className="play-format-card__facts">{plain?.who ?? format.players}{plain && plain.name !== format.title ? <> · <i>{format.title}</i></> : null}</span>
+            <span className="play-format-card__facts">{plain?.who ?? format.players}</span>
           </span>
         </button>;
       })}
     </div>
-    {groups.map((group) => {
-      const items = specials.filter((special) => (special.group ?? "today") === group.id);
-      if (!items.length) return null;
-      return <section key={group.id} className="play-modes__group" aria-labelledby={`play-modes-${group.id}`}>
-        <h3 className="play-modes__group-title" id={`play-modes-${group.id}`}>{group.title}</h3>
-        <ul className="play-modes__specials">
-          {items.map((special) => <li key={special.id}><button type="button" className={`play-special-card play-special-card--${special.id}`} onClick={special.onSelect}>
-            <span className="play-special-card__text"><b>{special.title}</b><span className="play-special-card__hook">{special.hook}</span><span className="play-special-card__kicker">{special.kicker}</span></span>
-            <span className="play-special-card__go" aria-hidden="true">→</span>
-            <span className="sr-only">{special.action}</span>
-            {special.badge && <span className="play-special-card__badge">{special.badge}</span>}
-          </button></li>)}
-        </ul>
-      </section>;
-    })}
+    {/* Everything else lives on its own page: one quiet row of links, so this step is four choices, not eleven. */}
+    {specials.length > 0 && <nav className="play-modes__elsewhere" aria-label="Other ways to play">
+      <span>Or jump to</span>
+      <ul>{specials.map((special) => <li key={special.id}><button type="button" className="text-link" onClick={special.onSelect}>{special.title}{special.badge ? ` · ${special.badge}` : ""}</button></li>)}</ul>
+    </nav>}
   </div>;
 }
 
