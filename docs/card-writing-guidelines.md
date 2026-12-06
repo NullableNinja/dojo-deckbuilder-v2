@@ -191,7 +191,8 @@ them; the batch builders cannot produce a card that breaks them.
   limit (R3). Weapon triggers: `onEquip`, `onHit` ("When your Attack Hits"), `startOfYell`, `onHide`.
 - **Keyword Reimburse (price 1).** "Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more
   damage, recover 1 HP)." Shared once per round across all Reimburse sources; no benefit from direct damage, a Block or
-  pre-Barrier damage. The engine has no limit shared across catalogs yet, so only one Reimburse catalog is allowed.
+  pre-Barrier damage. The engine shares the limit by player and keyword (`sharedBy: "player+keyword"`), so any number
+  of Reimburse catalogs may exist.
 - **R23 Persistent self-state is player-controlled.** For R5/R12, free Hands, your own equipped Weapon/Gear/Armor and
   "N or more cards in hand" on your own turn do not make cheap draw conditional. Use them to gate non-draw effects, or
   price the draw as unconditional (cost 4 or more).
