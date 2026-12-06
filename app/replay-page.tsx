@@ -1,8 +1,11 @@
-// Instant Replay (#replay and #replay/<code>): the Incident Archive of recent matches, and a viewer that
-// replays any match in the engine one decision at a time, with a scrubber, play/pause, the commentary of each
-// moment, Paper Foley, and the Incident Report underneath. Nothing here decides a rule: every frame is the
-// engine's own state after that decision.
+// Instant Replay (#replay and #replay/<code>): the Incident Archive of recent matches, and the film room. A one-on-one
+// match plays back in the bout reel, exactly like a Corporate Ladder auto-battle (owner, Dec 6), with the fighters'
+// banter before the bell and after the finish and some of the announcers' calls on the big moments. The step-by-step
+// viewer (scrubber, play/pause, every call, Paper Foley) stays one click away, and the Incident Report underneath.
+// Nothing here decides a rule: every frame and beat is the engine's own state after that decision.
 import { useEffect, useMemo, useState } from "react";
+import { BoutReelDialog } from "./bout-reel-dialog";
+import { buildReel } from "./replay-reel.ts";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { EngineSession, type EngineEvent, type SavedSession } from "./engine-session.ts";
@@ -63,6 +66,10 @@ function ReplaySeat({ seat, side, active }: { seat: Seat; side: "left" | "right"
 
 function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
   const frames = useMemo(() => buildFrames(saved), [saved]);
+  const reel = useMemo(() => buildReel(saved), [saved]);
+  // A one-on-one match opens straight into the reel; the step-by-step viewer is there for a closer look.
+  const [watching, setWatching] = useState(() => Boolean(reel));
+  const [stepping, setStepping] = useState(() => !reel);
   const human = saved.setup.humanSeats[0] ?? 0;
   const report = useMemo(() => incidentReport(saved, human), [saved, human]);
   const [index, setIndex] = useState(0);
@@ -94,7 +101,16 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
     if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
   };
   const nextBeat = () => { const target = frames.findIndex((entry, at) => at > index && entry.events.some((event) => event.type === "attack" || event.type === "knockout")); setPlaying(false); setIndex(target === -1 ? last : target); };
+  const labelsFor = frames[0].seats.map((seat) => seat.name.split(",")[0]);
   return <div className="replay-viewer" onKeyDown={onKey}>
+    {reel && <div className="replay-film">
+      <button type="button" className="button primary" onClick={() => setWatching(true)}>▶ Watch the replay</button>
+      <span>{labelsFor[0]} vs {labelsFor[1]} · {frames.at(-1)!.round} rounds · {frames.at(-1)!.winner !== null ? `${labelsFor[frames.at(-1)!.winner!]} won` : "no winner"}</span>
+    </div>}
+    {reel && watching && <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Instant Replay" eyebrow={`Instant Replay · ${saved.setup.mode.replace("-", " ")}`}
+      cardName={(id) => cardName(id)} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} />}
+    <details className="replay-steps" open={stepping} onToggle={(event) => setStepping((event.currentTarget as HTMLDetailsElement).open)}>
+    <summary>Step through it move by move <small>scrubber, every call, the table after each decision</small></summary>
     <div className="replay-stage">
       <ReplaySeat seat={frame.seats[human]} side="left" active={frame.active === human && frame.winner === null} />
       <div className="replay-center">
@@ -119,8 +135,9 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
       <span className="replay-count">{index}/{last}</span>
       <div className="replay-speed" role="radiogroup" aria-label="Playback speed">{SPEEDS.map((value) => <button key={value} type="button" role="radio" aria-checked={speed === value} onClick={() => setSpeed(value)}>{value}×</button>)}</div>
     </div>
+    </details>
     {code && <div className="incident-actions"><button type="button" className="button ghost" onClick={async () => { try { await navigator.clipboard.writeText(replayLink(code)); setCopied("Replay link copied."); } catch { setCopied("Copying was blocked by the browser."); } }}>Copy replay link</button><span role="status" aria-live="polite">{copied}</span></div>}
-    {saved.setup.humanSeats.length === 1 && <SenseiReviewPanel saved={saved} onJump={(at) => { setPlaying(false); setIndex(Math.min(last, at)); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} />}
+    {saved.setup.humanSeats.length === 1 && <SenseiReviewPanel saved={saved} onJump={(at) => { setStepping(true); setPlaying(false); setIndex(Math.min(last, at)); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} />}
     {report && report.seats.length === 2 && <section className="incident-report" aria-labelledby="replay-report-title"><header><span className="eyebrow">Form IR-7</span><h2 id="replay-report-title">Incident Report</h2></header><IncidentFindings report={report} labels={labels} human={human} /></section>}
   </div>;
 }
@@ -161,7 +178,7 @@ export default function ReplayPage({ code }: { code?: string }) {
     return () => { live = false; };
   }, [code]);
   return <main className="page-shell shell replay-page" aria-labelledby="replay-title">
-    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><p>Every match is its setup plus its moves, so the engine can play any of them back exactly. Scrub, step, or let it run with the commentary.</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
+    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><p>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
     {saved === "loading" && <p className="replay-quiet">Unsealing the evidence…</p>}
     {saved === "invalid" && <p className="replay-error">That replay code could not be read. It may be cut short, or from a different version of the rules.</p>}
     {saved && typeof saved === "object" && <Viewer saved={saved} code={code ?? null} />}
