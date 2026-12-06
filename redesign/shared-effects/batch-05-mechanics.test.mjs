@@ -40,7 +40,8 @@ function setupEquipped(ids){
 }
 
 test('Reimburse: a Hit of 2 or more recovers 1 HP once per round; a 1-damage Hit and a Block recover nothing',()=>{
- const {game,me,them}=setup();me.tempo=false;equip(game,me,'DDB-WPN-PPR-003');me.hp=20;
+ const {game,me,them}=setup();me.tempo=false;game.rng.next=()=>0; // the d100 wear roll never breaks the opener mid-test
+ equip(game,me,'DDB-WPN-PPR-003');me.hp=20;
  const jab=data.byId.get(JAB),strike=Number(jab.stats['Attack Power'])+1;
  them.def=strike-1;playAttack(game,me,JAB);assert.equal(event(game).damage,1);assert.equal(me.hp,20,'1 damage does not qualify');
  them.def=strike-2;playAttack(game,me,JAB);assert.equal(event(game).damage,2);assert.equal(me.hp,21,'a 2-damage Hit reimburses');
@@ -80,7 +81,7 @@ test('two-Handed Weapons occupy both Hands',()=>{
  const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-023');assert.equal(game.host().freeHands(me.id),0);
 });
 test('R31: at full HP, Reimburse does not spend the round; a later qualifying Hit that round still heals',()=>{
- const {game,me,them}=setup();me.tempo=false;equip(game,me,'DDB-WPN-PPR-003');me.hp=me.maxHp;playAttack(game,me,JAB);assert.ok(event(game).damage>=2);assert.equal(me.hp,me.maxHp);
+ const {game,me,them}=setup();me.tempo=false;game.rng.next=()=>0;equip(game,me,'DDB-WPN-PPR-003');me.hp=me.maxHp;playAttack(game,me,JAB);assert.ok(event(game).damage>=2);assert.equal(me.hp,me.maxHp);
  me.hp=me.maxHp-3;playAttack(game,me,JAB);assert.equal(me.hp,me.maxHp-2);
 });
 test('petty cash: the first Attack’s Hit gains 1 Focus, the second does not',()=>{
