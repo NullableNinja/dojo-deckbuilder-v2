@@ -35,7 +35,11 @@
   .forge-form { padding: 14px; }
   .forge-form fieldset { grid-template-columns: 1fr 1fr; }
   .forge-binder ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The pinned mini preview: bottom left above the thumb bar (the Top button has the right), clear of the form controls. */
+  .forge-mini-preview { position: fixed; z-index: 40; bottom: calc(96px + env(safe-area-inset-bottom)); left: 10px; width: 84px; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: var(--pf-shadow-lifted); cursor: pointer; }
+  .forge-mini-preview > * { width: 100%; }
 }
+@media (min-width: 861px) { .forge-mini-preview { display: none; } }
 
 /* The menu: segmented choices, the power slider, effect toggles with steppers, and the cost the Forge sets. */
 .forge-segment { display: flex; gap: 0; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); overflow: hidden; }

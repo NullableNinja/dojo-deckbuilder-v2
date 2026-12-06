@@ -3,7 +3,7 @@
 // (drag, resize, flip, pose), see it on the live card with the cost the Forge sets, and test it on the mat. Designs are
 // kept in a binder on this device and shared as a link. Forged cards are unofficial and for fun: a forged match pays no
 // Merit, and every forged card says "Forged · Unofficial" on its face.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { CardFace } from "./card-face";
 import { BINDER_MATCH, BINDER_SIZE, blankDesign, randomName, cleanDesign, costOf, decodeDesign, effectsFor, encodeDesign, faceOf, FORGE_KINDS, FORGE_MENU, isStatusEffect, needsStatuses, readBinder, specOf, writeBinder, type ForgeDesign, type ForgeKind, type Saved } from "./card-forge";
@@ -15,7 +15,7 @@ import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
 import { queueLaunch } from "./launch-queue";
-import { usePaperToast } from "./paper-toast-context";
+import { paperScrollBehavior, usePaperToast } from "./paper-toast-context";
 import { navigate } from "./routing";
 import "./card-forge.css";
 import { HeroIntro } from "./hero-intro";
@@ -72,6 +72,16 @@ export function CardForgePage({ code }: { code?: string }) {
   const [design, setDesign] = useState<ForgeDesign>(() => (code && decodeDesign(code)) || blankDesign());
   const [binder, setBinder] = useState<Saved[]>(readBinder);
   useEffect(() => { if (code) { const shared = decodeDesign(code); if (shared) setDesign(shared); } }, [code]);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [previewHidden, setPreviewHidden] = useState(false);
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview || typeof IntersectionObserver === "undefined") return;
+    const phone = window.matchMedia("(max-width: 860px)");
+    const observer = new IntersectionObserver(([entry]) => setPreviewHidden(phone.matches && !entry.isIntersecting && entry.boundingClientRect.top < 0), { threshold: 0 });
+    observer.observe(preview);
+    return () => observer.disconnect();
+  }, []);
   const set = <K extends keyof ForgeDesign>(key: K, value: ForgeDesign[K]) => setDesign((current) => cleanDesign({ ...current, [key]: value }));
   const setKind = (kind: ForgeKind) => setDesign((current) => cleanDesign({ ...current, kind }));
   const toggleEffect = (id: string) => setDesign((current) => cleanDesign({ ...current, effects: current.effects.some((entry) => entry.id === id) ? current.effects.filter((entry) => entry.id !== id) : [...current.effects, { id, amount: 1 }] }));
@@ -190,9 +200,13 @@ export function CardForgePage({ code }: { code?: string }) {
           <button type="button" className="button ghost" onClick={() => { setDesign(blankDesign()); if (code) navigate({ page: "forge" }); }}>Start over</button>
         </div>
       </form>
-      <div className="forge-preview" aria-label="Live preview">
+      <div className="forge-preview" aria-label="Live preview" ref={previewRef}>
         <CardFace card={faceOf(design)} finish={design.foil ? "foil" : "plain"} size="lg" />
       </div>
+      {/* Phones: once the full preview scrolls away, a small copy stays pinned while you edit; tap it to go back up. */}
+      {previewHidden && <button type="button" className="forge-mini-preview" onClick={() => previewRef.current?.scrollIntoView({ behavior: paperScrollBehavior(), block: "center" })} aria-label={`Show the full preview of ${design.name || "your card"}`}>
+        <CardFace card={faceOf(design)} finish={design.foil ? "foil" : "plain"} size="sm" />
+      </button>}
     </div>
     <section className="forge-binder" aria-labelledby="forge-binder-title">
       <h2 id="forge-binder-title">My binder <small>{binder.length}/{BINDER_SIZE}</small></h2>
