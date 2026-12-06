@@ -1,16 +1,19 @@
 // "Today" on Home (owner, Dec 5): what is still open today, so a returning player knows where to go. The Daily Bout,
-// the Job Board's contracts and crews, the Quarterly Review's attempts and a Corporate Ladder run in progress.
-// Reads the local stores only; every row links to its page.
+// the Job Board's contracts and crews, the Quarterly Review's attempts, a Corporate Ladder run in progress, and the
+// campaign to continue (or one to start). Reads the local stores only; every row links to its page.
+import { campaignSummaries, campaignToContinue } from "./campaign-progress";
 import { utcDay } from "./daily-bout";
 import { readDailyRecord } from "./daily-store";
 import { fieldTestStatus } from "./field-test-status";
 import { boardFor, completedOn } from "./job-board";
 import { backIn, dispatchesOf } from "./job-dispatch";
+import { readLivingSave } from "./living-dojo";
+import { LIVING_INDEX } from "./living-dojo-load";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
 import { navigate } from "./routing";
 import "./today-checklist.css";
 
-/** `extra`: always on offer, never counted as open (a Corporate Ladder run you have not started). */
+/** `extra`: always on offer, never counted as open (a Corporate Ladder run you have not started, a campaign). */
 type Row = { id: string; label: string; detail: string; done: boolean; extra?: boolean; go: () => void };
 
 function rows(now = Date.now()): Row[] {
@@ -23,7 +26,13 @@ function rows(now = Date.now()): Row[] {
   const out = crews.filter((dispatch) => Date.parse(dispatch.readyAt) > now).sort((a, b) => a.readyAt.localeCompare(b.readyAt));
   const left = attemptsLeft(readReview());
   const ladder = fieldTestStatus().active;
+  const campaigns = campaignSummaries(readLivingSave(), LIVING_INDEX);
+  const campaign = campaignToContinue(campaigns);
+  const unstarted = campaigns.some((entry) => entry.state === "not-started");
   return [
+    ...(campaign
+      ? [{ id: "campaign", label: "Continue your campaign", detail: `${campaign.title} · ${campaign.name}, chapter ${campaign.won + 1} of ${campaign.chapters}`, done: false, extra: true, go: () => navigate({ page: "campaigns", fighterId: campaign.fighterId }) }]
+      : unstarted ? [{ id: "campaign", label: "Campaigns", detail: "Start a fighter's story: three chapters each", done: false, extra: true, go: () => navigate({ page: "campaigns" }) }] : []),
     { id: "daily", label: "Daily Bout", detail: dailyDone ? "Filed for today" : "Today's bout is waiting", done: dailyDone, go: () => navigate({ page: "daily" }) },
     { id: "jobs", label: "Job Board", detail: back ? `${back} crew${back === 1 ? " is" : "s are"} back with a report` : open ? `${open} of ${board.length} contracts open${out.length ? ` · a crew is ${backIn(out[0].readyAt, now)}` : ""}` : "Every contract done today", done: !open && !back, go: () => navigate({ page: "jobs" }) },
     { id: "weekly", label: REVIEW.title, detail: left ? `${left} of ${REVIEW.attemptsPerDay} attempts left today` : "No attempts left today", done: !left, go: () => navigate({ page: "review" }) },
