@@ -19,7 +19,7 @@ for(const c of cards){
  assert.deepEqual(programs[c.catalogId],checked.effectProgram);
  const value=c.stats[stat[c.subtype]];
  if(['Defense Equipment','Gear'].includes(c.subtype)){assert.equal(c.stats.Slot,base.slot,'Inventory slot');assert.equal(c.stats.Quality,base.quality,'Inventory Quality');const card=exported.get(c.catalogId);if(c.subtype==='Gear')assert.equal(card.stats.Quality,undefined,'R37: Gear exports no Quality');else assert.equal(card.stats.Quality,c.stats.Quality);if(c.subtype==='Defense Equipment'){assert.ok(value>=1&&value<=3,'Armor DEF range');assert.equal(Number(card.stats.Guard),value,'Exported Armor DEF');}}
- else if(['Kata','Consumable'].includes(c.subtype)){assert.deepEqual(c.stats,{});assert.ok(c.abilities.length>=1,'A Kata has at least one effect');}
+ else if(['Kata','Consumable','Reaction Item'].includes(c.subtype)){assert.deepEqual(c.stats,{});assert.ok(c.abilities.length>=1,'A Kata has at least one effect');}
  else if(c.subtype==='Weapon'){assert.ok(value>=1&&value<=3,'Weapon Attack Bonus range');assert.equal(c.stats.Hands,base.hands,'Inventory Hands');assert.equal(c.stats.Quality,base.quality,'Inventory Quality');const card=exported.get(c.catalogId);assert.equal(String(card.stats.Hands),String(c.stats.Hands));assert.equal(card.stats.Quality,c.stats.Quality);assert.equal(Number(card.stats['Attack Bonus']),value);}
  else assert.ok(value>=1&&value<=5,'Printed stat range');
  assert.ok(c.cost>=1&&c.cost<=9);

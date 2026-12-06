@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 431,
-    "blocked": 157,
+    "runs": 448,
+    "blocked": 140,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 64,
-      "blocked": 7,
+      "runs": 71,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -107,8 +107,8 @@
     },
     "Reaction Item": {
       "total": 15,
-      "runs": 5,
-      "blocked": 10,
+      "runs": 15,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -157,12 +157,12 @@
       "cardsBlocked": 13
     },
     {
-      "piece": "native effect core.moveCard",
+      "piece": "modifyAttackPower scope eventAttackFirstStrike",
       "cardsBlocked": 12
     },
     {
-      "piece": "modifyAttackPower scope eventAttackFirstStrike",
-      "cardsBlocked": 12
+      "piece": "native effect core.moveCard",
+      "cardsBlocked": 11
     },
     {
       "piece": "resolver location.v3.requestSceneChange",
@@ -170,10 +170,6 @@
     },
     {
       "piece": "condition eventAttackMarked",
-      "cardsBlocked": 9
-    },
-    {
-      "piece": "resolver v3.reactionTransaction",
       "cardsBlocked": 9
     },
     {
@@ -210,10 +206,6 @@
     },
     {
       "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "resolver v3.deferBoundEvent",
       "cardsBlocked": 4
     },
     {
@@ -285,7 +277,15 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "native effect economy.modifyCost",
+      "piece": "modifyAttackPower option eventAttack",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "heal option cap",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "limit shared by eventPlayer+catalogId",
       "cardsBlocked": 2
     }
   ],
@@ -349,11 +349,6 @@
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
       "runnableAfter": 17
-    },
-    {
-      "piece": "choice operation registerNextAttackPreparation",
-      "finishes": 1,
-      "runnableAfter": 18
     }
   ],
   "contractExtensions": [
@@ -509,65 +504,6 @@
         "cards": [
           "DDB-CMB-CORE-055"
         ]
-      },
-      {
-        "resolver": "v3.armorContribution",
-        "cards": [
-          "DDB-RIT-CORE-002"
-        ]
-      },
-      {
-        "resolver": "v3.deferBoundEvent",
-        "cards": [
-          "DDB-RIT-CORE-002",
-          "DDB-RIT-CORE-003",
-          "DDB-RIT-CORE-004",
-          "DDB-RIT-CORE-005",
-          "DDB-RIT-CORE-007",
-          "DDB-RIT-CORE-009",
-          "DDB-RIT-CORE-010",
-          "DDB-RIT-PPR-001",
-          "DDB-RIT-PPR-003"
-        ]
-      },
-      {
-        "resolver": "v3.gainRushAndConditionalSelfCrumpled",
-        "cards": [
-          "DDB-RIT-CORE-010"
-        ]
-      },
-      {
-        "resolver": "v3.reactionTransaction",
-        "cards": [
-          "DDB-RIT-CORE-001",
-          "DDB-RIT-CORE-002",
-          "DDB-RIT-CORE-003",
-          "DDB-RIT-CORE-004",
-          "DDB-RIT-CORE-005",
-          "DDB-RIT-CORE-006",
-          "DDB-RIT-CORE-007",
-          "DDB-RIT-CORE-008",
-          "DDB-RIT-CORE-009",
-          "DDB-RIT-CORE-010",
-          "DDB-RIT-CORE-011",
-          "DDB-RIT-CORE-012",
-          "DDB-RIT-PPR-001",
-          "DDB-RIT-PPR-002",
-          "DDB-RIT-PPR-003"
-        ]
-      },
-      {
-        "resolver": "v3.returnStoredCard",
-        "cards": [
-          "DDB-RIT-CORE-003",
-          "DDB-RIT-CORE-007"
-        ]
-      },
-      {
-        "resolver": "v3.suppressBoundUltimateNumericEnhancements",
-        "cards": [
-          "DDB-RIT-CORE-006"
-        ]
       }
     ],
     "zone and target permissions": [
@@ -719,12 +655,6 @@
         "cards": [
           "DDB-LOC-CORE-040"
         ]
-      },
-      {
-        "resolver": "nextMarketPurchaseDiscount",
-        "cards": [
-          "DDB-CON-PPR-009"
-        ]
       }
     ],
     "equipment choices": [
@@ -769,12 +699,6 @@
         "resolver": "ultimate.v3.exhaustWeaponForSerenity",
         "cards": [
           "DDB-CMB-CORE-052"
-        ]
-      },
-      {
-        "resolver": "v3.ignoreContributingWeaponAttackBonus",
-        "cards": [
-          "DDB-RIT-CORE-012"
         ]
       }
     ],
@@ -909,37 +833,6 @@
         "cards": [
           "DDB-CMB-CORE-048"
         ]
-      },
-      {
-        "resolver": "v3.bottomBoundDefenseIfEligible",
-        "cards": [
-          "DDB-RIT-CORE-009"
-        ]
-      },
-      {
-        "resolver": "v3.moveSelectedCard",
-        "cards": [
-          "DDB-RIT-CORE-004",
-          "DDB-RIT-CORE-005"
-        ]
-      },
-      {
-        "resolver": "v3.reduceBoundForcedDiscard",
-        "cards": [
-          "DDB-RIT-PPR-003"
-        ]
-      },
-      {
-        "resolver": "v3.storeHandCard",
-        "cards": [
-          "DDB-RIT-CORE-007"
-        ]
-      },
-      {
-        "resolver": "v3.storeHandCardsForPowerReduction",
-        "cards": [
-          "DDB-RIT-CORE-003"
-        ]
       }
     ],
     "damage and protection": [
@@ -947,18 +840,6 @@
         "resolver": "location.v3.prepareNextPlayedDefenseGuard",
         "cards": [
           "DDB-LOC-CORE-048"
-        ]
-      },
-      {
-        "resolver": "v3.commitHitBlockPrediction",
-        "cards": [
-          "DDB-RIT-CORE-011"
-        ]
-      },
-      {
-        "resolver": "v3.drawIfBoundDefenseBlocked",
-        "cards": [
-          "DDB-RIT-CORE-009"
         ]
       }
     ]
@@ -6566,17 +6447,15 @@
         ],
         "actions": [
           "conditional",
-          "discard",
           "draw",
-          "repair"
+          "heal"
         ],
         "targets": [
-          "chosenEquipment",
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "equipmentConditionBeforeRepair"
+          "currentHPAtMostHalfMax"
         ],
         "resolvers": []
       }
@@ -6617,6 +6496,7 @@
           "onPlay"
         ],
         "actions": [
+          "conditional",
           "heal",
           "removeStatus"
         ],
@@ -6667,21 +6547,18 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw",
-          "removeStatus",
-          "repair"
+          "removeStatus"
         ],
         "targets": [
-          "chosenEquipment",
           "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
         "conditions": [
-          "previousHadStatus"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -6699,9 +6576,6 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "discard",
-          "draw",
           "removeStatus"
         ],
         "targets": [
@@ -6709,11 +6583,10 @@
           "self"
         ],
         "statuses": [
+          "Barrier",
           "Wet Floor"
         ],
-        "conditions": [
-          "previousHadStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -6728,7 +6601,8 @@
           "onPlay"
         ],
         "actions": [
-          "applyStatus"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
           "self"
@@ -6736,7 +6610,9 @@
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -6751,16 +6627,17 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "destroyJunk",
-          "discard",
           "draw"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -6775,9 +6652,7 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
           "removeStatus"
         ],
         "targets": [
@@ -6787,9 +6662,7 @@
           "Laminate",
           "Stapled"
         ],
-        "conditions": [
-          "statusRemovedByThisSource"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -6804,17 +6677,16 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroyJunk"
+          "conditional",
+          "destroyJunk",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "nextMarketPurchaseDiscount"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -14015,319 +13887,223 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "destroySource",
-          "modifyAttackPower"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Wet Floor"
         ],
         "conditions": [
-          "attackZone",
-          "incomingAttackTargetsSelf"
+          "attackZone"
         ],
-        "resolvers": [
-          "v3.reactionTransaction"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-002",
       "name": "Disposable Elbow Pad",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition finalPiercing",
-        "condition operator in",
-        "native effect equipment.modifyDefenseContribution",
-        "resolver v3.armorContribution"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "destroySource",
-          "draw"
+          "modifyGuard"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "attackZone",
-          "finalPiercing",
-          "incomingAttackTargetsSelf"
-        ],
-        "resolvers": [
-          "v3.armorContribution",
-          "v3.deferBoundEvent",
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-003",
       "name": "Dojo Folding Mat",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition operator in",
-        "resolver v3.deferBoundEvent",
-        "resolver v3.reactionTransaction",
-        "resolver v3.returnStoredCard",
-        "resolver v3.storeHandCardsForPowerReduction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "applyStatus",
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [
-          "attackZone",
-          "incomingAttackTargetsSelf"
+          "attackZone"
         ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.reactionTransaction",
-          "v3.returnStoredCard",
-          "v3.storeHandCardsForPowerReduction"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-004",
       "name": "Emergency Coupon Override",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "choice operation modifyBoundPurchaseCost",
-        "condition proposedMarketPurchase",
-        "native effect core.moveCard",
-        "native effect economy.modifyCost",
-        "resolver v3.deferBoundEvent",
-        "resolver v3.moveSelectedCard",
-        "resolver v3.reactionTransaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "applyStatus",
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "proposedMarketPurchase"
+        "statuses": [
+          "Denied"
         ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.moveSelectedCard",
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-005",
       "name": "Instant Noodle Smokescreen",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition consumableInHand",
-        "resolver v3.reactionTransaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard",
-          "draw",
-          "modifyAttackPower"
+          "conditional",
+          "heal",
+          "modifyGuard"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "consumableInHand",
-          "incomingAttackTargetsSelf"
-        ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.moveSelectedCard",
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-006",
       "name": "Official Time-Out Card",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition hasAnnouncedUltimateEnhancement",
-        "resolver v3.reactionTransaction",
-        "resolver v3.suppressBoundUltimateNumericEnhancements"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "conditional",
+          "modifyGuard",
+          "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [
-          "hasAnnouncedUltimateEnhancement",
-          "incomingAttackTargetsSelf"
+          "hasStatus"
         ],
-        "resolvers": [
-          "v3.reactionTransaction",
-          "v3.suppressBoundUltimateNumericEnhancements"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-007",
       "name": "Parking Validation Stub",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition opponentForcedDiscard",
-        "condition otherHandCardsAtLeast",
-        "resolver v3.deferBoundEvent",
-        "resolver v3.reactionTransaction",
-        "resolver v3.returnStoredCard",
-        "resolver v3.storeHandCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "applyStatus",
+          "conditional",
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [
-          "opponentForcedDiscard",
-          "otherHandCardsAtLeast"
+          "handSizeAtDeclaration"
         ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.reactionTransaction",
-          "v3.returnStoredCard",
-          "v3.storeHandCard"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-008",
       "name": "Pocket-Sand Receipt",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, availableOnly, choice",
-        "inspect remainder \"deckTopControllerOrder\"",
-        "modifyAttackPower scope boundStrike",
-        "resolver v3.reactionTransaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard",
-          "inspect",
-          "modifyAttackPower"
+          "conditional",
+          "destroyJunk",
+          "modifyGuard"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
           "attackZone"
         ],
-        "resolvers": [
-          "v3.reactionTransaction"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-009",
       "name": "Pop-Up Safety Seminar",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition actualPlayedDefensePresent",
-        "modifyGuard option boundPlayedDefense",
-        "resolver v3.bottomBoundDefenseIfEligible",
-        "resolver v3.drawIfBoundDefenseBlocked",
-        "resolver v3.reactionTransaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource",
+          "conditional",
+          "draw",
           "modifyGuard"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "actualPlayedDefensePresent"
+          "attackHasTag"
         ],
-        "resolvers": [
-          "v3.bottomBoundDefenseIfEligible",
-          "v3.deferBoundEvent",
-          "v3.drawIfBoundDefenseBlocked",
-          "v3.reactionTransaction"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -14341,54 +14117,45 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [
-          "incomingAttackTargetsSelf"
+          "currentHPAtMostHalfMax"
         ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.gainRushAndConditionalSelfCrumpled",
-          "v3.reactionTransaction"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-CORE-011",
       "name": "Witness Statement in Crayon",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition opponentAttackCardOrdinal",
-        "resolver v3.commitHitBlockPrediction",
-        "resolver v3.reactionTransaction"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard"
+          "applyStatus",
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "opponentAttackCardOrdinal"
+        "statuses": [
+          "Denied"
         ],
-        "resolvers": [
-          "v3.commitHitBlockPrediction",
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
@@ -14402,21 +14169,18 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "destroySource"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "positiveWeaponContribution"
+          "hasEquipment"
         ],
-        "resolvers": [
-          "v3.ignoreContributingWeaponAttackBonus",
-          "v3.reactionTransaction"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -14431,26 +14195,18 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "destroySource",
-          "discard",
-          "draw"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
         ],
-        "conditions": [
-          "incomingAttackTargetsSelf"
-        ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
@@ -14465,60 +14221,43 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "destroySource",
-          "removeStatus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Denied",
-          "Rush Order"
+          "Paper Cut"
         ],
-        "conditions": [
-          "incomingAttackTargetsSelf"
-        ],
-        "resolvers": [
-          "v3.reactionTransaction"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-RIT-PPR-003",
       "name": "Unfiled Appeal",
       "type": "Reaction Item",
-      "status": "blocked",
-      "blockers": [
-        "condition opponentForcedDiscardPositive",
-        "resolver v3.deferBoundEvent",
-        "resolver v3.reactionTransaction",
-        "resolver v3.reduceBoundForcedDiscard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard",
-          "draw"
+          "conditional",
+          "gainFocus",
+          "modifyGuard"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "opponentForcedDiscardPositive"
+          "handSizeAtDeclaration"
         ],
-        "resolvers": [
-          "v3.deferBoundEvent",
-          "v3.reactionTransaction",
-          "v3.reduceBoundForcedDiscard"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -17807,36 +17546,23 @@
       "catalogId": "DDB-CON-CORE-051",
       "name": "Sparring Dummy",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck amount",
-        "bottomDeck from dummyCards",
-        "choice operation takeRevealedIntoHand",
-        "condition selectedCardCount",
-        "inspect option reveal, upTo, bind, bindOpponentBeforeReveal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
-          "bottomDeck",
-          "choice",
           "conditional",
-          "inspect"
+          "inspect",
+          "modifyAttackPower"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Crumpled"
-        ],
+        "statuses": [],
         "conditions": [
-          "selectedCardCount"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -17845,33 +17571,25 @@
       "catalogId": "DDB-CON-CORE-052",
       "name": "Sizzling Spinach",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "duration nextAttackAgainstBoundFighterThisTurnFirstStrike",
-        "modifyAttackPower option consumeOn, bindTarget"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "modifyAttackPower"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
         ],
-        "conditions": [
-          "hasStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17879,26 +17597,18 @@
       "catalogId": "DDB-CON-CORE-053",
       "name": "Sports Drink",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "duration boundSportsAttackFirstStrike",
-        "duration nextAttackThisTurn",
-        "grantFlow option bind, consumeOn, normalFlowLimit, drawAfterAttackResolve"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "grantFlow",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
@@ -17917,23 +17627,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
+          "conditional",
           "draw",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Stapled"
         ],
-        "conditions": [],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -17941,31 +17650,27 @@
       "catalogId": "DDB-CON-CORE-055",
       "name": "Paper-Seam Sweatband",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation registerNextAttackPreparation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
-          "onHit",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -17977,27 +17682,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "modifyAttackPower",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Crumpled",
-          "Laminate",
-          "Wet Floor"
+          "Laminate"
         ],
-        "conditions": [
-          "removedStackCount"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -18005,31 +17703,24 @@
       "catalogId": "DDB-CON-CORE-057",
       "name": "Vitamins",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition distinctEarlierPlayedPrintedTypesThisTurn",
-        "heal amount",
-        "heal option excludeSource"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
-          "heal"
+          "heal",
+          "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "distinctEarlierPlayedPrintedTypesThisTurn"
+        "statuses": [
+          "Ink Blot"
         ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -18041,20 +17732,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "draw",
-          "removeStatus"
+          "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch",
@@ -18070,32 +17757,22 @@
       "catalogId": "DDB-CON-CORE-060",
       "name": "Water Bottle",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation orderInspectedCards",
-        "inspect option upTo, reveal, bind"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "inspect",
-          "removeStatus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Wet Floor"
-        ],
-        "conditions": [
-          "statusActuallyRemoved"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -18103,30 +17780,21 @@
       "catalogId": "DDB-CON-CORE-061",
       "name": "Weighted Vest",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "discard option prevalidateEquipment",
-        "repair option targetBinding, conditionScale, maximum, unbrokenOnly, equippedOnly, type, naturalWear"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "discard",
-          "removeStatus",
-          "repair"
+          "modifyAttackPower"
         ],
         "targets": [
-          "chosenEquipment",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Crumpled"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -18139,29 +17807,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
-          "draw",
           "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier",
           "Crumpled"
         ],
-        "conditions": [
-          "statusActuallyRemoved"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     }

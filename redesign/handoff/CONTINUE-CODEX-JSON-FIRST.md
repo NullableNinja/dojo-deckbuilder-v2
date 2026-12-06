@@ -28,13 +28,13 @@ Verified canonical content/cards.json still contains EXACTLY 597 records and ver
 
 The whole review library is 646 identities: 597 canonical plus 49 candidates. The current shared-effects rewrite scope is 445 identities: 11 starters plus 434 Market cards in Attack, Defense, Kata, Weapon, Defense Equipment, Gear, Consumable and Reaction Item. Fighters, Bosses, Locations and Learned Combos are outside this rewrite scope. Preserve the 41 fighters and their existing assets/abilities.
 
-COMPLETED JSON: 411 of 445 (batches 01-08: all Attacks, Defenses, Katas, Weapons, Defense Equipment and Gear, 52 of 71 Consumables; see redesign/shared-effects/BATCH-0*.md). Remaining: 34 (19 Consumables, 15 Reaction Items). Lead rulings R1-R41 (docs/card-writing-guidelines.md section 8) govern pricing, limits, targets, timing, rounding, Focus Value, Quality, lifetime and the Gear job; new batches use redesign/shared-effects/authoring.mjs.
+COMPLETED JSON: 445 of 445 (batches 01-09; see redesign/shared-effects/BATCH-0*.md). Every eligible record (11 starters + 434 Market cards) is on the shared standard and all 444 programmed records are interpreter-supported. Lead rulings R1-R41 (docs/card-writing-guidelines.md section 8) govern the set. Remaining work is separate: measured balance (balance-probe.mjs is only a coarse probe), the reported engine gaps (keyword-shared limits, allOpponents, Armor/Gear Hands, Gear wear via a shared qualifying-use flag, the ownTurn Reversal edge), integration with main, and the deferred artwork.
 
 - The 11 starter identities form a fixed 15-card deck. Completed data, independent illustrations, fronts and comparisons were committed as 9b56ff9 and published with upstream integration at ea34727. Starter package: redesign/starters-v2/.
 - First Market batch: 50 Attacks, DDB-ATK-CORE-001 through DDB-ATK-CORE-050. Source: redesign/shared-effects/batches/01-attacks-001-050.json. Their names, flavor and IDs are preserved; effects, costs, wording and examples are individually authored. No replacement art is required to continue the JSON work.
 - Do NOT say all 646 cards are rewritten to the shared standard. The remaining proposals still include their earlier effects.
 
-Next batch (09, final): DDB-CON-CORE-051..062, DDB-CON-PPR-002/004..009 and the 15 Reaction Items DDB-RIT-CORE-001..012, DDB-RIT-PPR-001..003 (first incomingAttackHasTag cards, with a focused visibility test).
+Next: no JSON batches remain. Address reviewer findings, then integration and the deferred artwork/balance work.
 
 ## Authoritative files
 

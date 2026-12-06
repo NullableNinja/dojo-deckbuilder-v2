@@ -1,0 +1,323 @@
+{
+  "pass": true,
+  "source": "batches/09-consumables-reaction-items.json",
+  "cards": 34,
+  "jsonComplete": 34,
+  "namesAndFlavorPreserved": 34,
+  "generatedWordingMatches": 34,
+  "sharedEffectsOnly": 34,
+  "perCardResolversAdded": 0,
+  "pricingExceptions": 4,
+  "interpreterSupported": 34,
+  "engineGaps": [],
+  "artworkWorkDeferred": true,
+  "balanceVerified": false,
+  "checks": [
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "subtype": "Consumable",
+      "cost": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "subtype": "Consumable",
+      "cost": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "subtype": "Consumable",
+      "cost": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-002",
+      "subtype": "Consumable",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-005",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-006",
+      "subtype": "Consumable",
+      "cost": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-007",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "subtype": "Consumable",
+      "cost": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-009",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-002",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-003",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-004",
+      "subtype": "Reaction Item",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-005",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-007",
+      "subtype": "Reaction Item",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-008",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-010",
+      "subtype": "Reaction Item",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "subtype": "Reaction Item",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "subtype": "Reaction Item",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    }
+  ]
+}

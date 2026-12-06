@@ -1,0 +1,479 @@
+{
+  "pass": true,
+  "source": "Actual generated Second Printing pack: batches/09-consumables-reaction-items.json",
+  "cards": 34,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "skipped": [],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "operations": [
+        "· removeStatus Stapled",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "operations": [
+        "· heal",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "operations": [
+        "· removeStatus Paper Cut",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "operations": [
+        "onPlay conditional",
+        "· removeStatus Rush Order",
+        "· modifyGuard"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "name": "Sparring Dummy",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "name": "Sizzling Spinach",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "name": "Sports Drink",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· removeStatus Stapled",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "name": "Paper-Seam Sweatband",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "name": "Tiger Balm",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "name": "Vitamins",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· heal",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "name": "Water Balloon",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        10,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-002",
+      "name": "Correction Fluid",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "name": "First-Aid Tape",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· removeStatus Paper Cut",
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-005",
+      "name": "Mop Bucket",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-006",
+      "name": "Express Courier",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-007",
+      "name": "Margin Notes",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-009",
+      "name": "Clean Counter",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "name": "Caution: Wet Floor",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-002",
+      "name": "Disposable Elbow Pad",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-003",
+      "name": "Dojo Folding Mat",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-004",
+      "name": "Emergency Coupon Override",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-005",
+      "name": "Instant Noodle Smokescreen",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "name": "Official Time-Out Card",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "its conditions came up in 2 of 3 matches",
+      "plays": [
+        2,
+        0,
+        1
+      ],
+      "unexercised": [
+        "onPlay conditional",
+        "· removeStatus Rush Order",
+        "· modifyGuard"
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-007",
+      "name": "Parking Validation Stub",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        4,
+        4,
+        6
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-008",
+      "name": "Pocket-Sand Receipt",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        7
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-010",
+      "name": "Temporary Tattoo Pass",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "name": "Witness Statement in Crayon",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        3,
+        5,
+        5
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "name": "Burn After Reading",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "name": "Rubber Stamp of Refusal",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "name": "Unfiled Appeal",
+      "type": "Reaction Item",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        3,
+        3,
+        6
+      ]
+    }
+  ]
+}

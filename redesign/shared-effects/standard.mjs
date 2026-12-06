@@ -25,7 +25,7 @@ export const keywords={
 };
 // R27 (provisional): Armor (Defense Equipment), Gear and Consumables.
 const equipmentFamilies=new Set(['Weapon','Defense Equipment','Gear']);
-const equipmentTriggers={Weapon:['onEquip','onHit','startOfYell','onHide'],'Defense Equipment':['onEquip','onBlock','startOfYell','onHide'],Gear:['onEquip','onHit','onBlock','startOfYell','onHide'],Consumable:['onPlay']};
+const equipmentTriggers={Weapon:['onEquip','onHit','startOfYell','onHide'],'Defense Equipment':['onEquip','onBlock','startOfYell','onHide'],Gear:['onEquip','onHit','onBlock','startOfYell','onHide'],Consumable:['onPlay'],'Reaction Item':['reaction']};
 export const armorSlots=['Head','Chest','Arms','Legs','Feet','Accessory','1 Hand','2 Hands'];
 const armorZones=card=>card.zone==='Any'?['Any']:String(card.zone).split(/\s*\/\s*/);
 // R29 (provisional): equipment lifetime by Quality (median qualifying uses about 2/4/5/8); Gear has no qualifying use yet.
@@ -133,6 +133,8 @@ export function compile(card){
   let trigger={afterStrike:'afterResolve',startOfYell:'onInitiate',whileEquipped:'passive'}[a.when]??a.when;
   if(a.when==='onPlay'&&kind==='Attack')trigger='onAttackDeclared';
   if(a.when==='onPlay'&&kind==='Defense')trigger='onDefenseDeclared';
+  // A Reaction Item is played in answer to a declared strike: the engine runs its printed play there.
+  if(a.when==='reaction'&&kind==='Reaction Item')trigger='onPlay';
   const per={oncePerTurn:'turn',oncePerRound:'round',oncePerGame:'game'}[a.limit];
   // On Equipment, the engine also maps "your own Attack was Blocked" to onBlock; "When you Block" happens on the opponent's turn.
   const guard=equipmentFamilies.has(kind)&&a.when==='onBlock'?[{kind:'ownTurn',target:'self',value:false}]:[];
@@ -146,7 +148,7 @@ export function compile(card){
  })];
 }
 // Lead rulings R1-R26 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
-const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1,'Defense Equipment':1,Gear:1,Consumable:0}; // R34: Consumable base 0. // R1: Attack/Defense base 0. R18: Kata base 1. R22/R27 (provisional): Weapon, Armor and Gear base 1, Consumable 0.5.
+const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1,'Defense Equipment':1,Gear:1,Consumable:0,'Reaction Item':.5}; // R27: Reaction Item base 0.5. // R34: Consumable base 0. // R1: Attack/Defense base 0. R18: Kata base 1. R22/R27 (provisional): Weapon, Armor and Gear base 1, Consumable 0.5.
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
 const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
@@ -271,7 +273,8 @@ export function validate(card){
   for(const c of a.if??[])if(c.is==='incomingAttackHasTag'){assert.ok(opponentsTurn(card),'R17: incomingAttackHasTag is for Defenses and Reactions');assert.ok(attackTags.includes(c.tag),'R17: unknown physical Attack tag '+c.tag);}
   if(opponentsTurn(card))assert.ok(!(a.if??[]).some(c=>c.is==='handSizeAtLeast'),'R13: a large-hand condition is always true on the opponent\'s turn: '+card.catalogId);
   if(card.subtype==='Attack')assert.ok(!(a.when==='onPlay'&&a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Laminate'&&(e.target??'opponent')==='opponent')),'R15: an Attack gives Laminate after the strike, not as it is played: '+card.catalogId);
-  if(card.subtype==='Consumable')assert.ok(!a.limit,'R34: a one-use Consumable prints no limit: '+card.catalogId);
+  if(card.subtype==='Reaction Item')assert.ok(!a.do.some(e=>e.verb==='chooseOne'),'A Reaction Item is offered through a conditional play; a choice is not offered yet: '+card.catalogId);
+  if(['Consumable','Reaction Item'].includes(card.subtype))assert.ok(!a.limit,'R34: a one-use Consumable or Reaction Item prints no limit: '+card.catalogId);
   else if(a.when==='onEquip')assert.ok(!a.limit,'R41: onEquip prints no limit; the slot rule limits copies: '+card.catalogId);
   else if(a.do.some(renewable))assert.ok(a.limit,'R3: renewable resource ability requires a limit');
   else if(!card.starterCopies)assert.ok(!a.limit,'R3: non-renewable abilities carry no limit, so a second copy works: '+card.catalogId);

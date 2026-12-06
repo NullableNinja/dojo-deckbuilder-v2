@@ -7,11 +7,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Scorch": {
-      "printedApplicationCandidates": 2,
-      "catalogIds": [
-        "DDB-CON-CORE-052",
-        "DDB-RIT-PPR-001"
-      ],
+      "printedApplicationCandidates": 0,
+      "catalogIds": [],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Laminate": {
@@ -25,32 +22,26 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Denied": {
-      "printedApplicationCandidates": 2,
+      "printedApplicationCandidates": 1,
       "catalogIds": [
-        "DDB-CON-CORE-030",
-        "DDB-RIT-PPR-002"
+        "DDB-CON-CORE-030"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Paper Cut": {
-      "printedApplicationCandidates": 1,
-      "catalogIds": [
-        "DDB-CON-CORE-055"
-      ],
+      "printedApplicationCandidates": 0,
+      "catalogIds": [],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Wet Floor": {
-      "printedApplicationCandidates": 4,
+      "printedApplicationCandidates": 1,
       "catalogIds": [
-        "DDB-CON-CORE-059",
-        "DDB-CON-PPR-005",
-        "DDB-KAT-CORE-006",
-        "DDB-RIT-CORE-001"
+        "DDB-KAT-CORE-006"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Barrier": {
-      "printedApplicationCandidates": 23,
+      "printedApplicationCandidates": 25,
       "catalogIds": [
         "DDB-ATK-CORE-018",
         "DDB-ATK-CORE-052",
@@ -74,12 +65,14 @@
         "DDB-DEQ-CORE-040",
         "DDB-DEQ-PPR-002",
         "DDB-KAT-CORE-050",
-        "DDB-KAT-PPR-005"
+        "DDB-KAT-PPR-005",
+        "DDB-RIT-CORE-003",
+        "DDB-RIT-CORE-007"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 23,
+      "printedApplicationCandidates": 22,
       "catalogIds": [
         "DDB-ATK-CORE-022",
         "DDB-CON-CORE-006",
@@ -102,18 +95,13 @@
         "DDB-KAT-CORE-044",
         "DDB-KAT-CORE-060",
         "DDB-RIT-CORE-010",
-        "DDB-RIT-PPR-002",
         "DDB-WPN-CORE-042"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Crumpled": {
-      "printedApplicationCandidates": 3,
-      "catalogIds": [
-        "DDB-CON-CORE-051",
-        "DDB-CON-CORE-062",
-        "DDB-RIT-CORE-010"
-      ],
+      "printedApplicationCandidates": 0,
+      "catalogIds": [],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     }
   },
