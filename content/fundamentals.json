@@ -1,5 +1,5 @@
 {
-  "$comment": "The Fundamentals (owner decision 158): the Dummy prologue, then Alice, Bob and Formless as examiners, from the Dojo Universe package (docs/universe/expansion.json training). Each exam is a Quick Duel against an exam-only fighter with plain stats and no powers (hp, stats, difficulty here), drawn with the Forge actor packs (actor). Exams open in order; the 18 Kata Problems are linked as recommended practice, never gates. Exams pay as matches; passing all four earns the title Certified Recruit. No new card ownership.",
+  "$comment": "The Fundamentals (owner decision 158): the Dummy prologue, then Alice, Bob and Formless as examiners, from the Dojo Universe package (docs/universe/expansion.json training). Each exam is a Quick Duel against an exam-only fighter with plain stats and no powers (hp, stats, difficulty here), drawn with the Forge actor packs (actor). Exams open in order; Kata Problems are linked as recommended practice, never gates: kataIds names one list per printing, and the page shows the list for the printing the exam is dealt in (each printing's set is linked once in full). Exams pay as matches; passing all four earns the title Certified Recruit. No new card ownership.",
   "title": "The Fundamentals",
   "examiners": [
     {
@@ -9,10 +9,17 @@
       "stage": "Prologue",
       "bio": "A patient target on the school’s test bench. The Department awarded it an attendance certificate before anyone checked its pulse.",
       "lesson": "Basic card reading, Focus, zones and defending.",
-      "kataIds": [
-        "order-of-operations",
-        "second-wind"
-      ],
+      "kataIds": {
+        "first-printing": [
+          "order-of-operations",
+          "second-wind"
+        ],
+        "second-printing": [
+          "sp-kata-01",
+          "sp-kata-03",
+          "sp-kata-05"
+        ]
+      },
       "intro": "The target squeaks when it is hit; a clipboard falls off the stand.",
       "victory": "The instructor: If that was an accident, it was a very promising accident. Now try it on purpose.",
       "retry": "The instructor: It is a sack of flour. You are allowed to take a second attempt.",
@@ -31,13 +38,22 @@
       "stage": "Exam I",
       "bio": "The school’s most exacting demonstration partner. She used to lose bouts by waiting for an ideal opening, and now teaches students to make one.",
       "lesson": "Attack order, Focus, hand economy, follow-ups.",
-      "kataIds": [
-        "read-the-room",
-        "flow-state",
-        "trade-in",
-        "empty-your-pockets",
-        "head-first"
-      ],
+      "kataIds": {
+        "first-printing": [
+          "read-the-room",
+          "flow-state",
+          "trade-in",
+          "empty-your-pockets",
+          "head-first"
+        ],
+        "second-printing": [
+          "sp-kata-04",
+          "sp-kata-09",
+          "sp-kata-10",
+          "sp-kata-11",
+          "sp-kata-13"
+        ]
+      },
       "intro": "Alice: I will leave one opening. If you spend all your Focus admiring it, I will close it.",
       "victory": "Alice: Better. You made the opening instead of waiting for an invitation.",
       "retry": "Alice: You spent everything before the second move. Look at the cards again; I will be here.",
@@ -56,14 +72,22 @@
       "stage": "Exam II",
       "bio": "An instructor who learned defense after losing an exhibition to a folding chair. He keeps the chair’s certificate in his desk.",
       "lesson": "Guard baiting, weapons, armor, defense sequencing.",
-      "kataIds": [
-        "swing-batter",
-        "find-the-gap",
-        "steel-and-flow",
-        "plate-armor",
-        "two-low-guards",
-        "loose-change"
-      ],
+      "kataIds": {
+        "first-printing": [
+          "swing-batter",
+          "find-the-gap",
+          "steel-and-flow",
+          "plate-armor",
+          "two-low-guards",
+          "loose-change"
+        ],
+        "second-printing": [
+          "sp-kata-02",
+          "sp-kata-08",
+          "sp-kata-15",
+          "sp-kata-17"
+        ]
+      },
       "intro": "Bob: Go on. Hit my best guard. I have nowhere else to be until Thursday.",
       "victory": "Bob: There it is. You stopped fighting my armor and started fighting me.",
       "retry": "Bob: You paid for three attacks and hit the same guard three times. I recommend a refund in technique.",
@@ -82,13 +106,23 @@
       "stage": "Exam III",
       "bio": "A faceless demonstration form that refuses to specialize. The archive could not assign a preferred stance because it had already changed to another one.",
       "lesson": "Adaptability, zone changes, combo sequencing; status/Second Printing additions only when verified runnable.",
-      "kataIds": [
-        "spend-or-discard",
-        "around-the-plate",
-        "the-sacrifice",
-        "knuckle-down",
-        "grand-kata"
-      ],
+      "kataIds": {
+        "first-printing": [
+          "spend-or-discard",
+          "around-the-plate",
+          "the-sacrifice",
+          "knuckle-down",
+          "grand-kata"
+        ],
+        "second-printing": [
+          "sp-kata-06",
+          "sp-kata-07",
+          "sp-kata-12",
+          "sp-kata-14",
+          "sp-kata-16",
+          "sp-kata-18"
+        ]
+      },
       "intro": "Formless (caption): Show me the move you prepared. Now show me what you do when it fails.",
       "victory": "Formless (caption): A technique is a tool, not a promise. You have learned the difference.",
       "retry": "Formless (caption): You repeated the answer. I changed the question. Try again.",

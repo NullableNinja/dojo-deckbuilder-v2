@@ -1,18 +1,20 @@
 // The Fundamentals (owner decision 158; content/fundamentals.json): the Dummy prologue, then Alice, Bob and Formless as
 // examiners. Each exam is a Quick Duel against an exam-only fighter: plain stats, no powers, never in the catalog
 // (it rides in the session setup as `characterCards`, so saves and replays rebuild it). Exams open in order; the
-// linked Kata Problems are recommended practice, never gates. Pure bookkeeping plus a small local store.
+// linked Kata Problems are recommended practice, never gates, from the set of the printing the exam is dealt in.
+// Pure bookkeeping plus a small local store.
 import config from "../content/fundamentals.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
-import kata from "../content/kata-problems.json" with { type: "json" };
+import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 import type { EngineCard } from "./clash-engine.ts";
+import type { Edition } from "./editions.ts";
+import { kataProblemById, type KataProblem } from "./kata-catalog.ts";
 
 export type Examiner = (typeof config.examiners)[number];
 export const FUNDAMENTALS = config;
 export const EXAMINERS = config.examiners as Examiner[];
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 // A fighter card to copy the shape of (any catalog Character); the examiner replaces everything that matters.
 const TEMPLATE = CARDS.find((card) => card.cardType === "Character")! as unknown as Record<string, unknown>;
 
@@ -23,16 +25,30 @@ export function examinerCard(examiner: Examiner): EngineCard {
   return { ...TEMPLATE, id: examinerCardId(examiner).toLowerCase(), catalogId: examinerCardId(examiner), name: examiner.name, rulesText: "", flavorText: examiner.bio, tags: [], buildPaths: [], details, stats: { "Starting HP": String(examiner.hp), ...examiner.stats }, lineage: "The Fundamentals" } as unknown as EngineCard;
 }
 
-/** The Kata Problems an examiner recommends, with the catalog cards each one uses (for the Card Library links). */
-type Problem = { id: string; title: string; number: number; fighters: [string, string]; seed: number; position: { seats: { hand?: string[]; deckTop?: string[]; equipment?: string[] }[] } };
-const PROBLEMS = new Map((kata as unknown as { problems: Problem[] }).problems.map((problem) => [problem.id, problem]));
-export function practiceFor(examiner: Examiner) {
-  return examiner.kataIds.map((id) => PROBLEMS.get(id)).filter((problem): problem is Problem => Boolean(problem));
+// ---------- Practice: the Kata Problems an examiner recommends, in the printing the exam is dealt in ----------
+
+/** A card to study in the Card Library: the printing's own card under that catalog ID. */
+export type Technique = { catalogId: string; name: string; edition: Edition };
+/** Each printing's card names by catalog ID (the same ID names a different card in each printing). */
+const CARD_NAMES: Record<Edition, Map<string, string>> = {
+  "first-printing": new Map(CARDS.map((card) => [card.catalogId, card.name])),
+  "second-printing": new Map((secondPrintingCollectible as unknown as { cards: { sourceCatalogId: string; name: string }[] }).cards.map((card) => [card.sourceCatalogId, card.name])),
+};
+const isStarter = (catalogId: string) => catalogId.startsWith("DDB-STA-");
+
+/** The Kata Problems an examiner recommends from the set of this printing (practice, never a gate). */
+export function practiceFor(examiner: Examiner, edition: Edition): KataProblem[] {
+  return examiner.kataIds[edition].map(kataProblemById).filter((problem): problem is KataProblem => problem?.edition === edition);
 }
-/** The distinct techniques the examiner's practice positions use (no starters), to study in the Card Library. */
-export function techniquesFor(examiner: Examiner) {
-  const ids = practiceFor(examiner).flatMap((problem) => problem.position.seats[0] ? [...(problem.position.seats[0].hand ?? []), ...(problem.position.seats[0].deckTop ?? []), ...(problem.position.seats[0].equipment ?? [])] : []);
-  return [...new Set(ids)].filter((id) => !id.startsWith("DDB-STA-") && BY_ID.has(id)).map((id) => BY_ID.get(id)!);
+
+/** The distinct cards (no starters) your side holds in the examiner's practice positions, to study in that printing's Card Library. */
+export function techniquesFor(examiner: Examiner, edition: Edition): Technique[] {
+  const ids = practiceFor(examiner, edition).flatMap((problem) => {
+    const seat = problem.position.seats?.[0];
+    return seat ? [...(seat.hand ?? []), ...(seat.deckTop ?? []), ...(seat.equipment ?? [])] : [];
+  });
+  const names = CARD_NAMES[edition];
+  return [...new Set(ids)].filter((id) => !isStarter(id) && names.has(id)).map((catalogId) => ({ catalogId, name: names.get(catalogId)!, edition }));
 }
 
 /** The exam's Quick Duel: your fighter against the examiner at the exam's difficulty and HP. */

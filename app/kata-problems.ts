@@ -2,41 +2,13 @@
 // Yell, and asks for a knockout before your Yell ends. Order matters: cards that pay for being first, second,
 // or after a Low Attack. The solver walks every line of play in the engine itself, so a puzzle is only filed
 // when it has a solution, and its target HP is the most damage the position can deal. Pure and tested.
-// Problems come in sets, one per printing: a position names catalog IDs, and those mean that printing's cards.
-import firstPrintingSet from "../content/kata-problems.json" with { type: "json" };
-import secondPrintingSet from "../content/kata-problems-second-printing.json" with { type: "json" };
+// Problems come in sets, one per printing (app/kata-catalog.ts): a problem is dealt in the printing its position names.
 import { EngineSession, type EngineAction, type SessionSetup } from "./engine-session.ts";
-import { editionFor } from "./edition-policy.ts";
-import { withEdition, type Edition } from "./editions.ts";
+import { withEdition } from "./editions.ts";
+import type { KataProblem } from "./kata-catalog.ts";
 
-export type KataProblem = {
-  id: string; number: number; title: string; difficulty: 1 | 2 | 3; brief: string; hint: string; lesson: string;
-  fighters: [string, string]; seed: number;
-  position: NonNullable<SessionSetup["position"]>;
-  /** The printing whose cards the position names, and so the printing it is dealt in. */
-  edition: Edition;
-  /** The intended winning line, as the solver labels its moves. Checked by a test, so a card change cannot quietly change the puzzle. */
-  solution?: string[];
-  /** Other lines that also win, only where they mirror the solution (the same idea, a different card chosen). Checked by a test, like the solution. */
-  alsoWins?: string[][];
-  /** Lines that look right and must lose (each played from the start, then the Yell ends). */
-  nearMisses?: string[][];
-};
+export { KATA_PROBLEMS, KATA_SETS, formOpen, kataProblemById, kataSet, nextOpenProblem, type KataForm, type KataProblem, type KataSet } from "./kata-catalog.ts";
 
-type KataSetFile = { problems: unknown[] };
-export type KataSet = { edition: Edition; problems: KataProblem[] };
-
-/** A set's problems, each stamped with the set's printing. */
-const setOf = (file: KataSetFile, edition: Edition): KataSet => ({ edition, problems: (file.problems as Omit<KataProblem, "edition">[]).map((problem) => ({ ...problem, edition })) });
-
-/** The first set carries no printing label: the policy's Kata rule deals it (always the First Printing, never locked). */
-const FIRST_SET = setOf(firstPrintingSet, editionFor("kata"));
-/** The Second Printing set names its printing: positions built from Second Printing catalog IDs (docs/second-printing-backlog.md, item 1). */
-const SECOND_FILE = secondPrintingSet as KataSetFile & { edition: Edition };
-const SECOND_SET = setOf(SECOND_FILE, SECOND_FILE.edition);
-
-export const KATA_SETS: KataSet[] = [FIRST_SET, SECOND_SET];
-export const KATA_PROBLEMS = FIRST_SET.problems;
 export const KATA_TABLE = { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 
 /** A problem is dealt in the printing its position names, stamped on the setup so saves and replays rebuild it. */
@@ -147,16 +119,3 @@ export function playLine(problem: KataProblem, line: string[]): ProblemStatus {
 }
 
 export { readKataProgress, recordAttempt, type KataProgress } from "./kata-progress.ts";
-
-// ---------- Forms: the problems in chapters of six; each opens after enough solves in the one before ----------
-
-export type KataForm = { number: number; title: string; blurb: string; problems: KataProblem[] };
-const FORM_SIZE: number = firstPrintingSet.formSize ?? 6;
-export const FORM_OPENS_AFTER: number = firstPrintingSet.opensAfter ?? 4;
-export const KATA_FORMS: KataForm[] = (firstPrintingSet.forms ?? []).map((form) => ({ ...form, problems: KATA_PROBLEMS.filter((problem) => Math.ceil(problem.number / FORM_SIZE) === form.number) })).filter((form) => form.problems.length > 0);
-
-/** A form is open when it is the first, or when enough problems of the form before it are solved. */
-export function formOpen(form: KataForm, solved: (id: string) => boolean) {
-  const previous = KATA_FORMS.find((entry) => entry.number === form.number - 1);
-  return !previous || previous.problems.filter((problem) => solved(problem.id)).length >= Math.min(FORM_OPENS_AFTER, previous.problems.length);
-}

@@ -4,7 +4,23 @@
   "edition": "second-printing",
   "formSize": 6,
   "opensAfter": 4,
-  "forms": [],
+  "forms": [
+    {
+      "number": 1,
+      "title": "Orientation Packet",
+      "blurb": "Guards, Focus or Power, Katas that need their stage set, and your first statuses. Read the card, then read the table."
+    },
+    {
+      "number": 2,
+      "title": "Interoffice Memos",
+      "blurb": "Statuses as switches, Reversals, Crumpled, hand size and Attack counts. Each card asks for one slot."
+    },
+    {
+      "number": 3,
+      "title": "Audit Season",
+      "blurb": "Long turns where every rider, cap and condition counts at once. Fewer lines win, and the Guard fights back."
+    }
+  ],
   "problems": [
     {
       "id": "sp-kata-01",

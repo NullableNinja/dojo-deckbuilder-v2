@@ -6,13 +6,34 @@ import { emptyFundamentals } from "../app/fundamentals-progress.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { ACTOR_POSES, EXAMINER_ACTORS } from "../app/examiner-actors.ts";
 import { existsSync } from "node:fs";
+import { KATA_SETS } from "../app/kata-catalog.ts";
+import { editionFor, withSwitch } from "../app/edition-policy.ts";
+import { serializeRoute } from "../app/routing.ts";
 
-test("four examiners, in order, each linking existing Kata Problems and techniques", () => {
+test("four examiners, in order, each linking existing Kata Problems and techniques in each printing", () => {
   assert.deepEqual(EXAMINERS.map((examiner) => examiner.name), ["The Dummy", "Alice", "Bob", "Formless"]);
-  const linked = EXAMINERS.flatMap((examiner) => practiceFor(examiner).map((problem) => problem.id));
-  assert.equal(linked.length, 18, "all 18 Kata Problems are linked");
-  assert.equal(new Set(linked).size, 18);
-  for (const examiner of EXAMINERS) assert.ok(techniquesFor(examiner).length > 0, `${examiner.name} names techniques to study`);
+  for (const set of KATA_SETS) {
+    const linked = EXAMINERS.flatMap((examiner) => practiceFor(examiner, set.edition).map((problem) => problem.id));
+    assert.deepEqual([...linked].sort(), set.problems.map((problem) => problem.id).sort(), `every ${set.edition} problem is linked once`);
+    for (const examiner of EXAMINERS) {
+      assert.ok(practiceFor(examiner, set.edition).every((problem) => problem.edition === set.edition), `${examiner.name} links ${set.edition} practice`);
+      const techniques = techniquesFor(examiner, set.edition);
+      assert.ok(techniques.length > 0, `${examiner.name} names ${set.edition} techniques to study`);
+      assert.ok(techniques.every((card) => card.edition === set.edition && !card.catalogId.startsWith("DDB-STA-")));
+    }
+  }
+});
+
+test("a Second Printing exam recommends Second Printing practice and links the Second Printing Card Library", () => {
+  const examEdition = editionFor("exam", undefined, withSwitch(true));
+  assert.equal(examEdition, "second-printing", "with the switch on, exams are dealt in the Second Printing");
+  assert.equal(editionFor("exam", undefined, withSwitch(false)), "first-printing", "until then, the First Printing and today's links");
+  const formless = EXAMINERS.find((examiner) => examiner.name === "Formless");
+  const [technique] = techniquesFor(formless, examEdition);
+  assert.equal(serializeRoute({ page: "cards", cardId: technique.catalogId, edition: technique.edition }), `#cards/second-printing/${technique.catalogId}`);
+  const [firstTechnique] = techniquesFor(formless, "first-printing");
+  assert.equal(serializeRoute({ page: "cards", cardId: firstTechnique.catalogId, edition: firstTechnique.edition }), `#cards/${firstTechnique.catalogId}`, "First Printing links stay as they were");
+  assert.ok(practiceFor(formless, examEdition).every((problem) => problem.id.startsWith("sp-kata-")));
 });
 
 test("an examiner is a plain fighter: no rules text, its exam's stats", () => {

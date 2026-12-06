@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { KATA_PROBLEMS, KATA_SETS, playLine, problemStatus, solveProblem, startProblem } from "../app/kata-problems.ts";
+import { KATA_PROBLEMS, KATA_SETS, formOpen, kataProblemById, nextOpenProblem, playLine, problemStatus, solveProblem, startProblem } from "../app/kata-problems.ts";
 import { EngineSession } from "../app/engine-session.ts";
 
 const SECOND_PRINTING_FIXTURES = JSON.parse(readFileSync(new URL("./fixtures/kata-second-printing-fixtures.json", import.meta.url), "utf8"))
@@ -76,19 +76,43 @@ test("passing straight to Ascend fails the puzzle, and a position replays from i
   assert.equal(problemStatus(session), "failed");
 });
 
-test("each set is numbered 1..n, ids are unique across sets, and every Form after the first opens on solves", async () => {
-  const { KATA_FORMS, formOpen, FORM_OPENS_AFTER } = await import("../app/kata-problems.ts");
+test("each set is numbered 1..n, ids are unique across sets, and every Form after the first opens on solves in its own set", () => {
   for (const { problems } of KATA_SETS) assert.deepEqual(problems.map((problem) => problem.number), problems.map((_, index) => index + 1));
   const ids = KATA_SETS.flatMap((set) => set.problems.map((problem) => problem.id));
   assert.equal(new Set(ids).size, ids.length, "progress is kept by id, so no two problems share one");
-  assert.equal(KATA_FORMS.flatMap((form) => form.problems).length, KATA_PROBLEMS.length, "every problem sits in a Form");
-  assert.ok(formOpen(KATA_FORMS[0], () => false), "the first Form is always open");
-  for (const form of KATA_FORMS.slice(1)) {
-    const previous = KATA_FORMS[form.number - 2];
-    assert.equal(formOpen(form, () => false), false);
-    const solved = new Set(previous.problems.slice(0, FORM_OPENS_AFTER).map((problem) => problem.id));
-    assert.ok(formOpen(form, (id) => solved.has(id)), `Form ${form.number} opens after ${FORM_OPENS_AFTER} solves`);
+  for (const set of KATA_SETS) {
+    assert.ok(set.forms.length > 1, `${set.edition} is in Forms`);
+    assert.equal(set.forms.flatMap((form) => form.problems).length, set.problems.length, `every ${set.edition} problem sits in a Form`);
+    assert.ok(formOpen(set, set.forms[0], () => false), "the first Form is always open");
+    for (const form of set.forms.slice(1)) {
+      const previous = set.forms[form.number - 2];
+      assert.equal(formOpen(set, form, () => false), false);
+      const solved = new Set(previous.problems.slice(0, set.opensAfter).map((problem) => problem.id));
+      assert.ok(formOpen(set, form, (id) => solved.has(id)), `${set.edition} Form ${form.number} opens after ${set.opensAfter} solves`);
+    }
   }
+  const [first, second] = KATA_SETS;
+  const firstSolved = new Set(first.problems.map((problem) => problem.id));
+  assert.equal(formOpen(second, second.forms[1], (id) => firstSolved.has(id)), false, "solves in one set never open the other set's Forms");
+});
+
+test("a problem is found by id in any set, and the next problem comes from its own set", () => {
+  const [first, second] = KATA_SETS;
+  assert.equal(kataProblemById(second.problems[0].id), second.problems[0]);
+  assert.equal(kataProblemById("no-such-problem"), null);
+  assert.equal(nextOpenProblem(second.problems[0], () => false), second.problems[1]);
+  assert.equal(nextOpenProblem(first.problems.at(-1), () => false), null, "the last problem of a set has no next, even with another set unsolved");
+  const lastOfFormOne = second.forms[0].problems.at(-1);
+  assert.equal(nextOpenProblem(lastOfFormOne, () => false), null, "a sealed Form is skipped");
+});
+
+test("each set keeps its own tally, and the reward ladder counts both", async () => {
+  const { tallyFor, tallyKata } = await import("../app/kata-progress.ts");
+  const [first, second] = KATA_SETS;
+  const progress = { [first.problems[0].id]: { solvedAt: "t", attempts: 1, clean: true }, [second.problems[0].id]: { solvedAt: "t", attempts: 2, clean: false }, [second.problems[1].id]: { solvedAt: "", attempts: 1 } };
+  assert.deepEqual(tallyFor(progress, first.problems.map((problem) => problem.id)), { solved: 1, clean: 1 });
+  assert.deepEqual(tallyFor(progress, second.problems.map((problem) => problem.id)), { solved: 1, clean: 0 });
+  assert.deepEqual(tallyKata(progress), { solved: 2, clean: 1 });
 });
 
 test("a clean solve is the first attempt without the hint; later solves never make it clean", async () => {

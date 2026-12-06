@@ -46,7 +46,8 @@ export type SiteRoute =
   | { page: "collection" }
   | { page: "cases" }
   | { page: "personnel" }
-  | { page: "kata" }
+  /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
+  | { page: "kata"; edition?: Edition }
   | { page: "fieldtest" }
   | { page: "forge"; code?: string }
   | { page: "save"; code?: string }
@@ -181,7 +182,7 @@ export function parseRoute(location: string): SiteRoute {
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
     case "campaigns": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "campaigns", fighterId } : { page: "campaigns" }; }
-    case "kata": return { page: "kata" };
+    case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
@@ -221,7 +222,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "cases": return "#cases";
     case "personnel": return "#personnel";
     case "campaigns": return `#campaigns${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
-    case "kata": return "#kata";
+    case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;

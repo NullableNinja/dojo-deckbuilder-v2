@@ -14,7 +14,7 @@
     "incident": { "label": "Weekly Incident", "rule": "main" },
     "orientation": { "label": "Orientation Day", "rule": "main" },
     "exam": { "label": "The Fundamentals", "rule": "main" },
-    "kata": { "label": "Kata Problems", "rule": "first-printing", "note": "Always the First Printing and never locked: the 18 problems are positions built from First Printing cards. Second Printing problems will be a new set." },
+    "kata": { "label": "Kata Problems", "rule": "first-printing", "note": "The First Printing set: always the First Printing and never locked, because its 18 problems are positions built from First Printing cards. The Second Printing set (content/kata-problems-second-printing.json) names its own printing and is always dealt in the Second Printing, whatever the switch says. Both sets are always open, on two tabs of the Kata page." },
     "field-test": { "label": "Corporate Ladder", "rule": "first-printing", "waitsFor": "corporate-ladder", "note": "Its finds, Locker, elite rewards and bout stories use First Printing cards by catalog ID." },
     "weekly": { "label": "Quarterly Review", "rule": "first-printing", "waitsFor": "quarterly-review", "note": "Its boss starts with First Printing Equipment, which the Second Printing deals as a different card or not at all." },
     "contract": { "label": "Job Board (fought)", "rule": "first-printing", "waitsFor": "job-board", "note": "Contract twists hand out First Printing Equipment by catalog ID." },

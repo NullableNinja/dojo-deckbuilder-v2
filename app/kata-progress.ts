@@ -16,6 +16,10 @@ export function tallyKata(progress: KataProgress): KataTally {
   return { solved: entries.length, clean: entries.filter((entry) => entry.clean ?? entry.attempts === 1).length };
 }
 
+/** The tally for one set of problems: only entries for these ids count (each set keeps its own count). */
+export const tallyFor = (progress: KataProgress, problemIds: string[]): KataTally => tallyKata(Object.fromEntries(problemIds.flatMap((id) => progress[id] ? [[id, progress[id]]] : [])));
+
+/** Every solve on this device, whichever set: the reward ladder counts both sets. */
 export const kataTally = () => tallyKata(readKataProgress());
 
 /** Records one attempt. A solve is clean when it is the first attempt at that problem and no hint was shown. */

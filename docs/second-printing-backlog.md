@@ -17,12 +17,16 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="kata-problems"></a>
 ## 1. Second Printing Kata Problems (at least 18)
 
+**Status (Dec 6): built, staged.** 18 problems in `content/kata-problems-second-printing.json`, in three Forms, dealt on the Second Printing engine whatever the switch says. Each names every winning line and its near-misses, and `tests/kata-second-printing.test.mjs` and `tests/kata-problems.test.mjs` re-solve them, so a card change that alters a problem fails a test. The Kata page shows each printing's set on its own tab (`#kata/first-printing`, `#kata/second-printing`), both always open, each with its own tally; both sets count toward the one reward ladder. Set data and lookups live in `app/kata-catalog.ts` (no engine); setup and the solver in `app/kata-problems.ts`. Still open: the Bulletin's featured problem draws from the First Printing set only. When cards are rewritten, re-run the two test files and re-tune any problem they flag.
+
 - **Where:** `content/kata-problems.json` (18 First Printing problems: positions built from First Printing catalog IDs), `app/kata-problems.ts` (setup and solver), `app/kata-page.tsx`, `app/kata-mat.tsx`, the ladder of rewards in `content/cosmetics.json` (`kata` and `clean` counts), the Bulletin's featured problem (`app/bulletin-board.tsx`).
 - **Depends on:** the rewritten Second Printing cards and their effect programs running in `engine/second-printing-game.mjs`. The solver (`solveProblem`) has to walk Second Printing positions, so `SecondPrintingGame` must support positions with every card a puzzle names (`engine/positions.mjs` looks cards up by catalog ID).
 - **Done looks like:** at least 18 new problems in their own set (for example `content/kata-problems-second-printing.json`, or an `edition` field on each problem), each solved by the solver in a test, with target HP equal to the best line. The Kata page shows the two sets as two tabs. The First Printing set stays playable and never locks. A new policy activity (for example `kata-second-printing`, rule `"main"`) decides the printing of the new set, and `problemSetup` stamps it. Reward counts decide whether both sets count toward the ladder.
 
 <a id="fundamentals"></a>
 ## 2. The Fundamentals: Second Printing practice and techniques
+
+**Status (Dec 6): built.** `kataIds` in `content/fundamentals.json` holds one list per printing (every Second Printing problem linked once). `practiceFor` and `techniquesFor` in `app/fundamentals.ts` take the printing, and the page uses the printing the exam is dealt in (`matchEdition("exam")`), so a Second Printing exam links Second Printing problems and `#cards/second-printing/<id>`. First Printing exams keep today's links. Technique lists name today's Second Printing cards and follow the card set when it is rewritten.
 
 - **Where:** `content/fundamentals.json` (`kataIds` per examiner: links to the 18 First Printing problems), `app/fundamentals.ts` (`practiceFor`, `techniquesFor`: the First Printing cards those positions use, linked to the First Printing tab of the Card Library), `app/fundamentals-page.tsx`.
 - **Depends on:** item 1 (the Second Printing problems), and the rewritten cards for the technique lists.

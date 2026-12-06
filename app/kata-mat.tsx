@@ -1,9 +1,11 @@
 // A Kata Problem on the real mat: a goal strip with Steve's HP, a hint, a reset, and a sheet when the problem is
 // solved (the lesson, any reward it unlocked, then the next problem) or when your Yell ends without a knockout
-// (try again, or see a winning line from the solver).
+// (try again, or see a winning line from the solver). A problem belongs to its printing's set: the strip names the
+// printing, the next problem comes from the same set, and "All problems" returns to that set's tab.
 import { useMemo, useState } from "react";
 import { QuickDuelTable } from "./quick-duel-table";
-import { KATA_FORMS, KATA_PROBLEMS, formOpen, problemStatus, solveProblem, startProblem, type KataProblem } from "./kata-problems.ts";
+import { KATA_PROBLEMS, kataProblemById, nextOpenProblem, problemStatus, solveProblem, startProblem, type KataProblem } from "./kata-problems.ts";
+import { EDITIONS } from "./editions.ts";
 import { readKataProgress, recordAttempt, tallyKata } from "./kata-progress.ts";
 import { KATA_REWARDS, isUnlocked, type Cosmetic, type Slot } from "./cosmetics";
 import { CosmeticSwatch, SLOT_NAME } from "./wardrobe";
@@ -16,7 +18,9 @@ import "./kata.css";
 const stars = (count: number) => "★".repeat(count) + "☆".repeat(3 - count);
 
 export default function KataMat({ problemId, guided, motion }: { problemId: string; guided: boolean; motion: "full" | "reduced" | "off" }) {
-  const problem = KATA_PROBLEMS.find((entry) => entry.id === problemId) ?? KATA_PROBLEMS[0];
+  const problem = kataProblemById(problemId) ?? KATA_PROBLEMS[0];
+  const printing = EDITIONS[problem.edition].name;
+  const allProblems = () => navigate({ page: "kata", edition: problem.edition });
   const [attempt, setAttempt] = useState(0);
   const session = useMemo(() => startProblem(problem), [problem, attempt]);
   const [status, setStatus] = useState(problemStatus(session));
@@ -39,32 +43,32 @@ export default function KataMat({ problemId, guided, motion }: { problemId: stri
     setStatus(next);
   };
   const solvedHere = (id: string) => Boolean(progress[id]?.solvedAt);
-  const nextProblem = KATA_PROBLEMS.find((entry) => entry.number > problem.number && !solvedHere(entry.id) && KATA_FORMS.some((form) => form.problems.includes(entry) && formOpen(form, solvedHere)));
+  const nextProblem = nextOpenProblem(problem, solvedHere);
   const clean = Boolean(progress[problem.id]?.clean);
   const target = problem.position.seats?.[1]?.hp ?? 0;
   return <>
-    <aside className="kata-goal" aria-label={`Kata Problem ${problem.number}: ${problem.title}`}>
+    <aside className="kata-goal" aria-label={`${printing} Kata Problem ${problem.number}: ${problem.title}`}>
       <span className="kata-goal-number">No. {problem.number}</span>
-      <div><b>{problem.title}</b><span>Knock out {session.game.players[1].character.name} ({session.game.players[1].hp} of {target} HP left) before your Yell ends. <span aria-label={`Difficulty ${problem.difficulty} of 3`}>{stars(problem.difficulty)}</span></span>{hint && <em>{problem.hint}</em>}</div>
-      <div className="kata-goal-actions"><button type="button" onClick={() => { setHint((value) => !value); setHinted(true); }} aria-pressed={hint}>Hint</button><button type="button" onClick={reset}>Reset</button><button type="button" onClick={() => navigate({ page: "kata" })}>All problems</button></div>
+      <div><b><span className="kata-goal-printing"><span aria-hidden="true">{EDITIONS[problem.edition].short}</span><span className="sr-only">{printing}: </span></span>{problem.title}</b><span>Knock out {session.game.players[1].character.name} ({session.game.players[1].hp} of {target} HP left) before your Yell ends. <span aria-label={`Difficulty ${problem.difficulty} of 3`}>{stars(problem.difficulty)}</span></span>{hint && <em>{problem.hint}</em>}</div>
+      <div className="kata-goal-actions"><button type="button" onClick={() => { setHint((value) => !value); setHinted(true); }} aria-pressed={hint}>Hint</button><button type="button" onClick={reset}>Reset</button><button type="button" onClick={allProblems}>All problems</button></div>
     </aside>
     <QuickDuelTable key={attempt} session={session} sessionKey={attempt} agentName="You" guided={guided} motion={motion} resultless
-      onSave={afterMove} onExit={() => navigate({ page: "kata" })} onRematch={reset} />
+      onSave={afterMove} onExit={allProblems} onRematch={reset} />
     {status !== "solving" && <div className="kata-sheet" role="dialog" aria-modal="true" aria-labelledby="kata-sheet-title">
       <div className={`kata-sheet-card is-${status}`}>
         <span className="kata-stamp" aria-hidden="true">{status === "solved" ? clean ? "CLEAN" : "SOLVED" : "NOT YET"}</span>
-        <span className="eyebrow">Kata Problem No. {problem.number}</span>
+        <span className="eyebrow">{printing} · Kata Problem No. {problem.number}</span>
         <h2 id="kata-sheet-title">{status === "solved" ? `${problem.title}: solved` : "Your Yell ended without the knockout"}</h2>
         <p>{status === "solved" ? problem.lesson : "Reset and try another order. The hint points at what matters."}</p>
         {status === "solved" && unlocked.length > 0 && <ul className="kata-unlocks" aria-label="Unlocked">{unlocked.map(({ slot, item }) => <li key={item.id}><CosmeticSwatch slot={slot} item={item} /><span><small>Unlocked · {SLOT_NAME[slot]}</small><b>{item.name}</b></span></li>)}</ul>}
         {status === "failed" && solution && <ol className="kata-solution" aria-label="One winning line">{solution.map((step, index) => <li key={index}>{step}</li>)}</ol>}
         <div className="kata-sheet-actions">
           {status === "solved" && nextProblem && <button type="button" className="button primary" autoFocus onClick={() => launchKata(nextProblem)}>Next problem: {nextProblem.title}</button>}
-          {status === "solved" && !nextProblem && <button type="button" className="button primary" autoFocus onClick={() => navigate({ page: "kata" })}>All problems</button>}
+          {status === "solved" && !nextProblem && <button type="button" className="button primary" autoFocus onClick={allProblems}>All problems</button>}
           {status === "solved" && unlocked.length > 0 && <button type="button" className="button ghost" onClick={() => navigate({ page: "collection" })}>Wear it in the Wardrobe</button>}
           {status === "failed" && <button type="button" className="button primary" autoFocus onClick={reset}>Try again</button>}
           {status === "failed" && !solution && <button type="button" className="button ghost" onClick={() => setSolution(solveProblem(problem).winning[0] ?? [])}>Show a winning line</button>}
-          {(status === "failed" || nextProblem) && <button type="button" className="button ghost" onClick={() => navigate({ page: "kata" })}>All problems</button>}
+          {(status === "failed" || nextProblem) && <button type="button" className="button ghost" onClick={allProblems}>All problems</button>}
         </div>
       </div>
     </div>}
