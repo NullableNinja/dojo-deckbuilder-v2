@@ -9,7 +9,8 @@
   .docket-topics button[aria-pressed="true"] { border-color: var(--pf-blue); color: var(--pf-on-blue); background: var(--pf-blue); }
   .docket-topics button[aria-pressed="true"] small { color: inherit; opacity: .75; }
 
-  .ruling-list.docket { gap: 16px; }
+  /* Two columns of slips on wide screens: the rulings are short, so a single column ran eight screens long. */
+  .ruling-list.docket { grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 22px 16px; align-items: start; }
   .ruling-list .docket-slip { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; margin-top: 12px; border: 1px solid var(--pf-line); border-left: 0; border-radius: 0 6px 6px 0; padding: 20px 20px 18px 30px; background: radial-gradient(circle at 0 10px, transparent 5px, var(--pf-surface-raised) 5.5px) 0 0 / 100% 20px repeat-y; box-shadow: 4px 5px 0 var(--pf-line); }
   .ruling-list .docket-slip::before { content: ""; position: absolute; top: 0; bottom: 0; left: 14px; border-left: 2px dashed var(--pf-line-strong); }
   .docket-tab { position: absolute; top: -13px; left: 30px; border: 1px solid var(--pf-line); border-bottom: 0; border-radius: 5px 5px 0 0; padding: 4px 10px 3px; color: var(--pf-blue); background: var(--pf-surface-raised); font: 700 12px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
