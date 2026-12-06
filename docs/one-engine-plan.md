@@ -139,14 +139,21 @@ Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests i
   `target: "allOpponents"` through it; never as a cost. *Reply-All Side Kick* prints its multi-opponent text.
 - **Limits shared by keyword.** `limit: { sharedBy: "player+keyword", keyword }` gives one use per player across every
   card carrying the keyword: Reimburse is once per round across all Reimburse sources. The keyword is matched without
-  regard to case, and it must be one the card prints (its tags): `inspectCardProgram` blocks a card whose limit names
-  any other word, so a typo cannot quietly open a separate limit. All-opponents HP loss stops once a hit ends the
+  regard to case. It must be a registered keyword (`LIMIT_KEYWORDS` in `engine/effect-program.mjs`, kept equal to
+  the authoring vocabulary's `keywords` by a test) and one the card prints (its tags): `inspectCardProgram` blocks a
+  card whose limit names any other word, so a typo cannot open a separate limit and a type tag such as "Weapon"
+  cannot share one limit across every Weapon. All-opponents HP loss stops once a hit ends the
   match (the host's optional `isOver`).
-- **Hand-slot Equipment takes Hands.** `definition.equipment.weaponHands.slotStat` reads a printed Slot of
-  "1 Hand" or "2 Hands" (glossary: Slot) as Hands occupied, against the same two-Hand limit and replacement rule as
-  Weapons. The "no two-handed Weapon" restriction stays Weapon-only. This lives in the shared core, so it also applies
-  to the First Printing's eight hand-slot Armor cards (Buckler, Dojo Door, Emergency Clipboard and others); the Quick
-  Duel fingerprint did not move. The mat's `app/equipment-hand-limit.ts` still counts Weapons only, a parity gap.
+- **Hand-slot Equipment takes Hands (Second Printing only).** `definition.equipment.weaponHands.slotStat` reads a
+  printed Slot of "1 Hand" or "2 Hands" (glossary: Slot) as Hands occupied, against the same two-Hand limit and
+  replacement rule as Weapons. The "no two-handed Weapon" restriction stays Weapon-only. Only
+  `createSecondPrintingData` sets `slotStat`. A first version put it in the shared `content/dojo-game.json`, which
+  changed the First Printing too: its eight hand-slot Armor cards (Buckler, Dojo Door, Emergency Clipboard and
+  others) began taking Hands and replacing Weapons. The Quick Duel fingerprint (baseline bots) did not move, but
+  bot-played First Printing games did: 60 seeds at Certified and Master went from 1048 to 1054 rounds. The engine
+  also disagreed with the mat, whose `app/equipment-hand-limit.ts` counts Weapons only. With the rule scoped to the
+  Second Printing, those games match the earlier result again. Whether First Printing hand-slot Armor should take
+  Hands is an owner decision; if yes, the mat's `weaponHandRequirement` must count Slot Hands in the same change.
 - **"When your Defense card Blocks" on Equipment** compiles to `strikeRole: "defender"` instead of "not your turn",
   so a Blocked Reversal of the wearer no longer counts and Blocking an opponent's Reversal on your own turn does.
 

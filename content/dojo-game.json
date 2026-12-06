@@ -612,10 +612,9 @@
     "equipment": {
       "weaponHands": {
         "source": "content/rules.json#9-equipment/weapons",
-        "summary": "A Character has two Hands. A Weapon occupies the Hands printed on it (one if none are printed). Other Equipment whose printed Slot is one or two Hands (a shield, a clipboard) occupies those Hands too (glossary: Slot). Equipping a card that does not fit replaces equipped Hand cards, which are discarded first.",
+        "summary": "A Character has two Hands. A Weapon occupies the Hands printed on it (one if none are printed). Equipping a Weapon that does not fit replaces equipped Weapons, which are discarded first.",
         "capacity": 2,
         "handsStat": "Hands",
-        "slotStat": "Slot",
         "defaultHandsPerWeapon": 1,
         "whenFull": "replace",
         "restrictions": {

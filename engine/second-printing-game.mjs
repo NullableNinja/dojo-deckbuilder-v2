@@ -44,6 +44,17 @@ function engineCard(card) {
 }
 
 /**
+ * The Second Printing's Hand rule: Equipment whose printed Slot is "1 Hand" or "2 Hands" (glossary: Slot) occupies
+ * those Hands, against the same limit and replacement rule as Weapons. The First Printing keeps Weapons-only Hands
+ * until the owner decides whether its hand-slot Armor follows (the mat's app/equipment-hand-limit.ts counts Weapons).
+ */
+function withHandSlotEquipment(definition) {
+  const weaponHands = definition.equipment?.weaponHands;
+  if (weaponHands) weaponHands.slotStat = "Slot";
+  return definition;
+}
+
+/**
  * Game data for Second Printing: the canonical rules, fighters and starter deck, plus every Second Printing card whose
  * whole program runs. `pack` is { cards, programs, statuses } from content/editions/second-printing/.
  */
@@ -66,7 +77,7 @@ export function createSecondPrintingData(base, pack) {
   const cards = [...retained.map(clone), ...playable];
   const effects = new Map(retained.map((card) => [card.catalogId, clone(base.cardEffectById.get(card.catalogId) ?? { name: card.name, effects: [] })]));
   for (const card of playable) effects.set(card.catalogId, { name: card.name, effects: [] });
-  const definition = clone(base.definition);
+  const definition = withHandSlotEquipment(clone(base.definition));
   return {
     ...base, definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
     cardEffects: { ...base.cardEffects, cards: Object.fromEntries(effects) }, cardEffectById: effects,

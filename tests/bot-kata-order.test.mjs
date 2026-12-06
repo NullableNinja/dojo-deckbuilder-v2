@@ -16,16 +16,29 @@ const pack = { cards: read(`${edition}cards.json`).cards, programs: read(`${edit
 const base = await loadGameData();
 const fighters = base.cards.filter((card) => card.cardType === "Character");
 
-const JAB = "DDB-STA-CORE-003";
-// "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus."
-const GATED_KATA = "DDB-KAT-CORE-033";
-// "As you play this: your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus."
-const SETUP_KATA = "DDB-KAT-CORE-052";
+// Cards are picked by what they print and run, never by name or ID, so rewriting one card does not break these tests.
+const printedData = createSecondPrintingData(base, pack);
+const opsWithin = (ops) => [].concat(ops ?? []).flatMap((op) => [op, ...opsWithin(op.then), ...opsWithin(op.else)]);
+const onPlayOf = (card) => (printedData.secondPrinting.programs.get(card.catalogId) ?? []).filter((op) => op.trigger === "onPlay");
+const liveKata = (predicate) => printedData.cards.find((card) => card.edition === "second-printing" && card.subtype === "Kata" && predicate(onPlayOf(card)));
+/** Payoffs that resolve without a choice, so the bot's play order is the only thing under test. */
+const PLAIN_PAYOFFS = new Set(["modifyAttackPower", "gainFocus", "heal", "draw"]);
+const plainPayoffs = (op) => (op.then ?? []).every((step) => PLAIN_PAYOFFS.has(step.action));
+
+// A starter Jab: a High Attack every fighter's deck holds.
+const JAB = base.cards.find((card) => card.cardType === "Starter" && card.details?.Type === "Attack" && card.zone === "High").catalogId;
+// "As you play this: if you have played at least 2 Attacks this turn, gain N Focus."
+const gatedKataCard = liveKata((onPlay) => onPlay.length === 1 && (onPlay[0].then ?? []).length > 0 && onPlay[0].then.every((step) => step.action === "gainFocus")
+  && (onPlay[0].conditions ?? []).some((condition) => condition.kind === "actualAttackCardsPlayedThisTurn" && condition.operator === ">=" && condition.value === 2));
+const GATED_KATA = gatedKataCard.catalogId;
+const GATED_FOCUS = onPlayOf(gatedKataCard)[0].then.reduce((total, step) => total + step.amount, 0);
+// "As you play this: your next Attack this turn gets +N Power on its first strike", with no condition.
+const SETUP_KATA = liveKata((onPlay) => onPlay.length > 0 && onPlay.every((op) => !(op.conditions ?? []).length && plainPayoffs(op))
+  && opsWithin(onPlay).some((op) => op.action === "modifyAttackPower" && op.duration === "nextAttackThisTurnFirstStrike")).catalogId;
 
 const gateAt = (attacks) => (op) => ({ ...op, conditions: op.conditions.map((condition) => ({ ...condition, value: attacks })) });
 /** The pack with the gated Kata needing one Attack this turn instead of two. */
 const oneAttackData = createSecondPrintingData(base, { ...pack, programs: { ...pack.programs, [GATED_KATA]: pack.programs[GATED_KATA].map(gateAt(1)) } });
-const printedData = createSecondPrintingData(base, pack);
 
 /** A seeded table at the active seat's Yell, holding exactly `hand`; the defender has no cards to answer with. */
 function yellWith(data, hand) {
@@ -61,6 +74,15 @@ function masterYell(game, me) {
   return { played, focusGained };
 }
 
+/** The Focus the gated Kata gives when played with its gate shut (no Attacks yet this turn). */
+function ungatedFocus() {
+  const { game, me } = yellWith(printedData, [GATED_KATA]);
+  const play = game.getLegalActions(me.id).find((action) => action.type === "play-card" && me.hand.some((card) => card.instanceId === action.cardId));
+  const before = me.focus;
+  assert.ok(play && game.applyAction(play));
+  return me.focus - before;
+}
+
 test("the engine reads an attack-count gate from the program: it waits only while more Attacks would open it", () => {
   const program = pack.programs[GATED_KATA];
   assert.equal(playAwaitsMoreAttacks(program, 0), true);
@@ -70,6 +92,15 @@ test("the engine reads an attack-count gate from the program: it waits only whil
   assert.equal(playAwaitsMoreAttacks(pack.programs[SETUP_KATA], 0), false, "an unconditional play does not wait");
 });
 
+test("a yes/no \"attacked this turn\" gate waits for one Attack, like a count of at least one", () => {
+  const gated = (kind, value) => [{ trigger: "onPlay", action: "conditional", target: "self", conditions: [{ kind, value }], then: [{ action: "gainFocus", target: "self", amount: 1 }] }];
+  for (const kind of ["playedAnyAttackThisTurn", "attackedThisTurn", "playedAttackThisTurn"]) {
+    assert.equal(playAwaitsMoreAttacks(gated(kind, true), 0), true, `${kind} true waits for an Attack`);
+    assert.equal(playAwaitsMoreAttacks(gated(kind, true), 1), false, `${kind} true is met by one Attack`);
+    assert.equal(playAwaitsMoreAttacks(gated(kind, false), 0), false, `${kind} false never waits`);
+  }
+});
+
 test("Master plays its Attack before a Kata gated on one Attack this turn, and the Kata pays off", () => {
   const { game, me } = yellWith(oneAttackData, [GATED_KATA, JAB]);
   const kata = me.hand.find((card) => card.catalogId === GATED_KATA);
@@ -77,14 +108,14 @@ test("Master plays its Attack before a Kata gated on one Attack this turn, and t
   const { played, focusGained } = masterYell(game, me);
   assert.deepEqual(played, [JAB, GATED_KATA]);
   assert.equal(game.cardWantsAttacksFirst(me, kata), false, "the Attack opened the gate");
-  assert.equal(focusGained[GATED_KATA], 1 + 2, "the Kata's printed 1 Focus plus its gated 2 Focus");
+  assert.equal(focusGained[GATED_KATA], ungatedFocus() + GATED_FOCUS, "the Kata's Focus without its gate, plus its gated Focus");
 });
 
 test("Master holds a two-Attack Kata until both Attacks are made", () => {
   const { game, me } = yellWith(printedData, [GATED_KATA, JAB, JAB]);
   const { played, focusGained } = masterYell(game, me);
   assert.deepEqual(played, [JAB, JAB, GATED_KATA]);
-  assert.equal(focusGained[GATED_KATA], 1 + 2);
+  assert.equal(focusGained[GATED_KATA], ungatedFocus() + GATED_FOCUS);
 });
 
 test("an unconditional setup Kata is still played before the Attack it boosts", () => {

@@ -8,8 +8,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
+import { Game } from "../engine/core.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
-import { inspectCardProgram, inspectProgram, normalizeLimit } from "../engine/effect-program.mjs";
+import { inspectCardProgram, inspectProgram, LIMIT_KEYWORDS, normalizeLimit } from "../engine/effect-program.mjs";
+import { keywords as authoredKeywords } from "../redesign/shared-effects/standard.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const livePack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -176,6 +178,16 @@ test("a keyword limit must name a keyword its card prints, or the card does not 
   assert.ok(inspectCardProgram({ tags: ["Reimburse"] }, typo).includes("limit keyword reimburs not printed on the card"), "nested operations are checked too");
 });
 
+test("a keyword limit must name a registered keyword: a type tag the card prints is not one", () => {
+  const sharedByTag = (keyword) => [{ trigger: "onHit", action: "heal", target: "self", amount: 1, limit: { per: "round", count: 1, sharedBy: "player+keyword", keyword } }];
+  assert.deepEqual(inspectCardProgram({ tags: ["Weapon", "Reimburse"] }, sharedByTag("weapon")), ["limit keyword weapon is not a registered keyword"]);
+  assert.deepEqual(inspectCardProgram({ tags: ["Focus"] }, sharedByTag("Focus")), ["limit keyword focus is not a registered keyword"]);
+});
+
+test("the engine's limit keywords are the authoring vocabulary's keywords", () => {
+  assert.deepEqual([...LIMIT_KEYWORDS].sort(), Object.keys(authoredKeywords).map((keyword) => keyword.toLowerCase()).sort());
+});
+
 test("every keyword limit in the live pack names a keyword its card prints", () => {
   const keywordLimited = livePack.cards.filter((card) => JSON.stringify(livePack.programs[card.catalogId] ?? []).includes("player+keyword"));
   assert.ok(keywordLimited.length, "the pack has keyword limits to check");
@@ -223,6 +235,21 @@ test("with both Hands full, hand-slot Armor replaces a held Weapon and the Hands
   const sword = equip(game, me, twoHandedWeapon);
   assert.deepEqual(game.equipReplacementOptions(me, instance(game, handSlotArmor)), [[sword.instanceId]]);
   assert.deepEqual(game.equipReplacementOptions(me, instance(game, chestArmor)), [[]], "Chest Armor never competes for Hands");
+});
+
+test("First Printing: hand-slot Armor takes no Hands and never replaces a Weapon (Weapons-only, as the mat counts)", () => {
+  const printedSlot = (card) => String(card.stats?.Slot ?? card.details?.Slot ?? "");
+  const firstHandSlotArmor = base.cards.find((card) => card.subtype === "Defense Equipment" && printedSlot(card) === "2 Hands");
+  const firstTwoHandedWeapon = base.cards.find((card) => card.subtype === "Weapon" && String(card.stats?.Hands ?? "") === "2");
+  assert.ok(firstHandSlotArmor && firstTwoHandedWeapon);
+  assert.equal(base.definition.equipment.weaponHands.slotStat, undefined, "the shared definition keeps Weapons-only Hands");
+  assert.equal(data.definition.equipment.weaponHands.slotStat, "Slot", "only the Second Printing reads the Slot");
+  const game = new Game(base, { seed: 7, characters: [fighters[0], fighters[1]] });
+  const me = game.players[game.activePlayer];
+  assert.equal(game.handsOccupiedBy(game.cardInstance(firstHandSlotArmor)), 0);
+  const sword = game.cardInstance(firstTwoHandedWeapon);
+  me.equipment.push(sword);
+  assert.deepEqual(game.equipReplacementOptions(me, game.cardInstance(firstHandSlotArmor)), [[]]);
 });
 
 // ---- 4. "When your Defense card Blocks" and the Reversal ---------------------------------------------

@@ -168,8 +168,19 @@ function compare(actual, condition, fallback = true) {
 
 // ---------- Play timing ----------
 
-/** Conditions that count the Attack cards their player has played this turn. */
-const ATTACK_COUNT_CONDITIONS = new Set(["actualAttackCardsPlayedThisTurn"]);
+/** "Has this player attacked this turn?" read as a count: true needs at least one Attack, false needs none. */
+const attackedAsCount = (condition) => ({ operator: condition.value === false ? "<" : ">=", value: 1 });
+
+/**
+ * Conditions on this turn's Attacks, each read as a comparison against the number of Attack cards its player has
+ * played this turn: the counted kind as printed, and the yes/no kinds ("if you attacked this turn") as at least one.
+ */
+const ATTACK_COUNT_GATES = {
+  actualAttackCardsPlayedThisTurn: (condition) => condition,
+  playedAnyAttackThisTurn: attackedAsCount,
+  attackedThisTurn: attackedAsCount,
+  playedAttackThisTurn: attackedAsCount,
+};
 
 /** Fails at `attacksMade`, and some later count up to the printed value (plus one, for ">") would pass. */
 function opensWithMoreAttacks(condition, attacksMade) {
@@ -188,7 +199,8 @@ const opsWithin = (ops) => [].concat(ops ?? []).flatMap((op) => [op, ...opsWithi
  */
 export function playAwaitsMoreAttacks(printed, attacksMade) {
   const onPlay = (printed ?? []).filter((op) => op.trigger === "onPlay");
-  return opsWithin(onPlay).some((op) => (op.conditions ?? []).some((condition) => ATTACK_COUNT_CONDITIONS.has(condition.kind) && opensWithMoreAttacks(condition, attacksMade)));
+  const gates = opsWithin(onPlay).flatMap((op) => (op.conditions ?? []).filter((condition) => Object.hasOwn(ATTACK_COUNT_GATES, condition?.kind ?? "")));
+  return gates.some((condition) => opensWithMoreAttacks(ATTACK_COUNT_GATES[condition.kind](condition), attacksMade));
 }
 
 /** True when every condition holds for this run. */
@@ -340,12 +352,24 @@ function limitKeywords(node, found = new Set()) {
 }
 
 /**
- * A keyword limit names a keyword its card carries: a limit naming any other word (a typo) would quietly open a
- * separate limit, so it is a reason the card cannot run. `keywords` are the card's printed keywords (its tags).
+ * The keywords a limit may be shared by (the authoring vocabulary's `keywords` in redesign/shared-effects/standard.mjs).
+ * A card's tags mix keywords with type tags ("Weapon", "Focus"), so a tag alone is not enough: a limit naming a type
+ * tag would quietly share one limit across every card of that type.
  */
-function unprintedLimitKeywords(printed, keywords = []) {
-  const carried = new Set(keywords.filter((keyword) => typeof keyword === "string").map(keywordKey));
-  return [...limitKeywords(printed)].filter((keyword) => !carried.has(keyword)).map((keyword) => `limit keyword ${keyword} not printed on the card`);
+export const LIMIT_KEYWORDS = Object.freeze(["reimburse"]);
+const REGISTERED_LIMIT_KEYWORDS = new Set(LIMIT_KEYWORDS);
+
+/**
+ * A keyword limit names a registered keyword its card carries: a limit naming any other word (a typo, a type tag)
+ * would quietly open a separate or a far wider limit, so it is a reason the card cannot run. `tags` are the card's
+ * printed tags, where its keywords are printed.
+ */
+function unsupportedLimitKeywords(printed, tags = []) {
+  const carried = new Set(tags.filter((tag) => typeof tag === "string").map(keywordKey));
+  return [...limitKeywords(printed)].flatMap((keyword) => [
+    ...(REGISTERED_LIMIT_KEYWORDS.has(keyword) ? [] : [`limit keyword ${keyword} is not a registered keyword`]),
+    ...(carried.has(keyword) ? [] : [`limit keyword ${keyword} not printed on the card`]),
+  ]);
 }
 
 function limitKey(run, op, limit) {
@@ -944,7 +968,7 @@ export function inspectProgram(printed) {
 export function inspectCardProgram(card, printed) {
   const reasons = inspectProgram(printed);
   if (!Array.isArray(printed) || !printed.length) return reasons;
-  return [...new Set([...reasons, ...unprintedLimitKeywords(printed, card?.tags ?? [])])].sort();
+  return [...new Set([...reasons, ...unsupportedLimitKeywords(printed, card?.tags ?? [])])].sort();
 }
 
 // ---------- Execution ----------

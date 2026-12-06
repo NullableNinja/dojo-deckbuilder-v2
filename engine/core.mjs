@@ -2313,8 +2313,9 @@ export class Game {
 
   // ---- Hands (rules Ch. 9 Weapons, glossary: Slot; definition.equipment.weaponHands) ---------------
   /**
-   * Hands a card occupies when equipped: a Weapon's printed Hands; for other Equipment, the Hands its printed Slot
-   * names ("1 Hand", "2 Hands"); 0 for anything else.
+   * Hands a card occupies when equipped: a Weapon's printed Hands; for other Equipment, when the definition names a
+   * `slotStat` (the Second Printing does; the First Printing does not), the Hands its printed Slot names ("1 Hand",
+   * "2 Hands"); 0 for anything else.
    */
   handsOccupiedBy(card) {
     const rule = this.definition.equipment?.weaponHands;
