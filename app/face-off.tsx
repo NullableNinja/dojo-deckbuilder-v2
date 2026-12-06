@@ -27,7 +27,7 @@ export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: E
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
-    buttonRef.current?.focus();
+    buttonRef.current?.focus({ preventScroll: true });
     playFoley("slide");
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") done.current(); };
     window.addEventListener("keydown", onKey);

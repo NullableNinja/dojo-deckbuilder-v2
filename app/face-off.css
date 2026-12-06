@@ -1,6 +1,6 @@
 /* The Face-off before the first bell: the stage ink with rays, two standees, speech bubbles on paper, a VS
    slam and an optional rivalry banner. The stage is dark in both themes; bubbles are paper in both. */
-.face-off { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 12px; padding: 24px 16px; overflow: hidden; color: #fffaf0; background: radial-gradient(circle at 50% 55%, var(--pf-stage-glow), var(--pf-stage-deep) 70%); }
+.face-off { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 12px; padding: 24px 16px; overflow: hidden; overflow: clip; color: #fffaf0; background: radial-gradient(circle at 50% 55%, var(--pf-stage-glow), var(--pf-stage-deep) 70%); }
 .face-off-rays { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg, rgba(255, 250, 240, .07) 0 8deg, transparent 8deg 18deg); pointer-events: none; }
 .face-off-rivalry { position: relative; display: grid; justify-items: center; gap: 2px; margin: 0; padding: 8px 18px; border: 3px solid var(--pf-stage-edge); color: var(--pf-stage-edge); background: var(--pf-brass); box-shadow: 4px 5px 0 var(--pf-stage-edge); transform: rotate(-2deg); }
 .face-off-rivalry span { font: 700 11px/1 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
