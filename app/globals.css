@@ -1082,9 +1082,16 @@
     .search-page-hero { grid-template-columns: 1fr; }
     .lab-hero, .lab-settings { grid-template-columns: 1fr; }
     .settings-hero { grid-template-columns: 1fr; }
-    .page-tabs { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin-bottom: 0; }
+    .page-tabs { grid-template-columns: repeat(var(--tab-count, 4), minmax(0, 1fr)); margin-bottom: 0; }
     .page-tabs button { border-bottom: 2px solid var(--pf-line-strong); border-radius: 8px; }
     .page-tabpanel { padding: 12px; border-radius: 8px; }
+    /* Phones: the tabs stay one row; their hints step aside. */
+    .page-tabs button { min-height: 48px; padding: 8px 6px; text-align: center; }
+    .page-tabs button b { font-size: clamp(14px, 4.2vw, 18px); overflow-wrap: anywhere; }
+    .page-tabs button small { display: none; }
+    .settings-hero-art { display: none; }
+    .settings-hero-copy h1 { font-size: clamp(40px, 12vw, 56px); }
+    .settings-hero-copy p { margin-top: 14px; }
     .settings-profile { grid-template-columns: 1fr; }
     .settings-profile-stats { justify-content: flex-start; }
     .settings-avatar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -1797,11 +1804,12 @@
     .thumb-bar-item.is-play.is-active { border-color: var(--pf-action-deep); box-shadow: 3px 4px 0 var(--pf-action-deep), inset 0 0 0 2px #fffaf0; }
     .thumb-bar-item:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
     .site-frame { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
-    .paper-toast-stack { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    /* Toasts drop in under the header on phones, clear of the thumb bar and the page's main buttons (mobile audit). */
+    .paper-toast-stack { top: calc(78px + env(safe-area-inset-top, 0px)); bottom: auto; }
     .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
     /* The live mat owns the whole screen. */
     .site-frame:has(.playtest-shell--live) .thumb-bar { display: none; }
-    .site-frame:has(.playtest-shell--live) .paper-toast-stack { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+    .site-frame:has(.playtest-shell--live) .paper-toast-stack { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
     /* Avatar-only profile button on phones; the name lives in the menu it opens. */
     .profile-menu-button { width: 46px; min-width: 46px; height: 46px; min-height: 46px; justify-content: center; padding: 0; }
     .profile-menu-button > img { display: block; width: 36px; height: 36px; }
