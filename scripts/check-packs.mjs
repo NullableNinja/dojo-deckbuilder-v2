@@ -268,7 +268,9 @@ const allRewards = (packs) => [
 const REWARD_FIELDS = {
   "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
+  "unlock-edition": ["edition", "name"],
 };
+const EDITION_IDS = new Set(["first-printing", "second-printing"]);
 const UNLOCK_KINDS = { "unlock-character": "characters", "unlock-boss": "bosses" };
 
 function checkReward(ctx, reward, where, fail) {
@@ -277,6 +279,7 @@ function checkReward(ctx, reward, where, fail) {
   for (const field of Object.keys(reward)) if (field !== "kind" && !needs.includes(field)) fail(`${where}: ${reward.kind} reward does not take "${field}"`);
   if (reward.kind === "unlock-booster" && ctx.packById.get(reward.pack)?.kind !== "booster") fail(`${where}: "${reward.pack}" is not a booster`);
   if (reward.kind === "starter-kit-choice" && !choiceGroups(ctx.packs).has(reward.choiceGroup)) fail(`${where}: unknown choice group "${reward.choiceGroup}"`);
+  if (reward.kind === "unlock-edition" && !EDITION_IDS.has(reward.edition)) fail(`${where}: unknown edition "${reward.edition}"`);
   if (UNLOCK_KINDS[reward.kind] && reward.catalogId) checkCardRef(ctx, reward, ctx.packs.unlockables[UNLOCK_KINDS[reward.kind]].deck, where, fail);
 }
 

@@ -48,7 +48,7 @@ export type CareerState = {
   /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
   capped?: Record<string, { day: string | null; merit: number }>;
 };
-export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string };
+export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string };
 export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
@@ -94,6 +94,8 @@ export type Economy = {
   ownedCards(state: CareerState): Set<string>;
   seriesStatus(state: CareerState): SeriesStatus[];
   unlockedRoster(state: CareerState): { characters: Set<string>; bosses: Set<string> };
+  editionUnlockLevel(edition: string): number | null;
+  editionUnlocked(state: CareerState, edition: string): boolean;
   unlockSource(catalogId: string): UnlockSourceInfo;
   collectionComplete(state: CareerState): boolean;
   settle(state: CareerState): { state: CareerState };
@@ -512,6 +514,11 @@ export function playableCharacters(snapshot: CareerSnapshot = careerStore.get())
 /** Boss Profiles a Boss Blitz ladder may draw from, or null when every Boss is available. */
 export function playableBosses(snapshot: CareerSnapshot = careerStore.get()): Set<string> | null {
   return collectionActive(snapshot) ? economy.unlockedRoster(snapshot.state!).bosses : null;
+}
+
+/** Whether the player has cleared a printing for play: always, when there is no collection in use (Open Dojo, no record). */
+export function editionCleared(edition: string, snapshot: CareerSnapshot = careerStore.get()) {
+  return !collectionActive(snapshot) || economy.editionUnlocked(snapshot.state!, edition);
 }
 
 /** Ticket count, with Ticket Stubs as the partial ticket. */

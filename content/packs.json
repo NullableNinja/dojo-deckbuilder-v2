@@ -486,6 +486,11 @@
         "meritTotal": 750,
         "rewards": [
           {
+            "kind": "unlock-edition",
+            "edition": "first-printing",
+            "name": "The First Printing"
+          },
+          {
             "kind": "starter-kit-choice",
             "choiceGroup": "starter-kit"
           },

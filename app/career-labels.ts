@@ -10,6 +10,7 @@ export function rewardLabel(reward: Reward) {
   if (reward.kind === "unlock-booster") return `${packName(reward.pack)} series opens`;
   if (reward.kind === "unlock-character") return `${reward.name} cleared for duty`;
   if (reward.kind === "unlock-boss") return `New Boss: ${reward.name}`;
+  if (reward.kind === "unlock-edition") return `${reward.name} cleared for play`;
   if (reward.kind === "starter-kit-choice") return "Another Starter Kit to choose in the Card Library";
   if (reward.kind === "title") return `Title: ${titleCase((reward.id ?? "").replace(/^title:/, ""))}`;
   const [slot, name] = (reward.id ?? "").split(":");
