@@ -21,6 +21,7 @@ import { navigate } from "./routing";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import "./incident-report.css";
 import "./paste-field.css";
+import { HeroIntro } from "./hero-intro";
 
 type Seat = { name: string; catalogId: string; hp: number; maxHp: number; belt: string; xp: number; focus: number; boss: boolean };
 type Frame = { round: number; phase: string; active: number; seats: Seat[]; events: EngineEvent[]; calls: CommentaryLine[]; attack: EngineEvent | null; winner: number | null };
@@ -178,7 +179,7 @@ export default function ReplayPage({ code }: { code?: string }) {
     return () => { live = false; };
   }, [code]);
   return <main className="page-shell shell replay-page" aria-labelledby="replay-title">
-    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><p>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
+    <header className="page-hero"><div><span className="eyebrow">Department film room</span><h1 id="replay-title">Instant Replay</h1><HeroIntro>Every match is its setup plus its moves, so the engine can play any of them back exactly. Watch a one-on-one bout again the way the Corporate Ladder plays it, trash talk and all, or step through it move by move.</HeroIntro></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "replay" })}>All replays</button>}</header>
     {saved === "loading" && <p className="replay-quiet">Unsealing the evidence…</p>}
     {saved === "invalid" && <p className="replay-error">That replay code could not be read. It may be cut short, or from a different version of the rules.</p>}
     {saved && typeof saved === "object" && <Viewer saved={saved} code={code ?? null} />}

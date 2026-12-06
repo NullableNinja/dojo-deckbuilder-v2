@@ -25,6 +25,7 @@ import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { LadderMap, STOP_LABEL } from "./ladder-map";
 import "./field-test.css";
+import { HeroIntro } from "./hero-intro";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -258,7 +259,7 @@ export function FieldTestPage() {
       <div>
         <span className="eyebrow">Department of Competitive Safety · probation exercise</span>
         <h1 id="field-title">The Corporate Ladder</h1>
-        <p>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</p>
+        <HeroIntro>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</HeroIntro>
       </div>
       <dl className="page-hero-tally"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>

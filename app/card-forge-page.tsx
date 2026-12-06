@@ -18,6 +18,7 @@ import { queueLaunch } from "./launch-queue";
 import { usePaperToast } from "./paper-toast-context";
 import { navigate } from "./routing";
 import "./card-forge.css";
+import { HeroIntro } from "./hero-intro";
 
 /** Shrink an uploaded picture to the art box (640x480, cover) as a small data URL. */
 function pictureFrom(file: File): Promise<string> {
@@ -116,7 +117,7 @@ export function CardForgePage({ code }: { code?: string }) {
       <div>
         <span className="eyebrow">Department of Creative Requisitions</span>
         <h1 id="forge-title">Card Forge</h1>
-        <p>Build a card from the Forge's menu and it really plays: pick an Attack, a Defense or a Kata, add up to two effects, and the Forge sets a fair Focus cost and writes the rules. Stage the art, test it on the mat, keep it in your binder or share it. Forged cards are unofficial and pay no Merit.</p>
+        <HeroIntro>Build a card from the Forge's menu and it really plays: pick an Attack, a Defense or a Kata, add up to two effects, and the Forge sets a fair Focus cost and writes the rules. Stage the art, test it on the mat, keep it in your binder or share it. Forged cards are unofficial and pay no Merit.</HeroIntro>
       </div>
     </header>
     <div className="forge-desk">

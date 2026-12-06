@@ -20,6 +20,7 @@ import { campaignDone, caseAccess, nextNode, recordOpen, unlockHint, useLivingSa
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
 import { ChapterLauncher, StoryScene, campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
 import "./personnel.css";
+import { HeroIntro } from "./hero-intro";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -404,7 +405,7 @@ export default function PersonnelPage() {
     setOpen(id);
   };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
-    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</p></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}

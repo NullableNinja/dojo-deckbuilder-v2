@@ -28,3 +28,10 @@
   .exam-portrait { height: 180px; }
   .exam-body > .button { justify-self: stretch; }
 }
+/* Phones: an exam that is not open yet is one compact row (name and what opens it); the open and passed ones stay full. */
+@media (max-width: 600px) {
+  .exam-card.is-locked { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; }
+  .exam-card.is-locked .exam-portrait { height: 64px; }
+  .exam-card.is-locked :is(.exam-bio, .exam-lesson, .exam-intro, .exam-practice, .exam-techniques, .exam-facts) { display: none; }
+  .exam-card.is-locked h2 { margin: 0 0 6px; font-size: 22px; }
+}

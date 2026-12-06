@@ -15,6 +15,7 @@ import { awayFighters } from "./job-dispatch";
 import { DispatchPanel } from "./job-dispatch-panel";
 import { navigate } from "./routing";
 import "./job-board.css";
+import { HeroIntro } from "./hero-intro";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -108,7 +109,7 @@ export default function JobBoardPage() {
       <div>
         <span className="eyebrow">Posted {LONG_DAY.format(new Date())} · new contracts at midnight</span>
         <h1 id="jobs-title">{BOARD.title}</h1>
-        <p>Fighters around the Dojo need a hand. Each contract is a short story that ends in a fight. Win it and the client pays a fee, once per contract each day; the bout pays Merit as a match on top. Busy? Send a crew instead: they handle it on their own for half the fee. Everyone sees the same board today.</p>
+        <HeroIntro>Fighters around the Dojo need a hand. Each contract is a short story that ends in a fight. Win it and the client pays a fee, once per contract each day; the bout pays Merit as a match on top. Busy? Send a crew instead: they handle it on their own for half the fee. Everyone sees the same board today.</HeroIntro>
       </div>
       <div className="page-hero-tally"><b>{finished}</b><span>of {board.length} done today</span></div>
     </header>

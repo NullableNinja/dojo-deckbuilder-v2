@@ -14,6 +14,7 @@ import { readKataProgress } from "./kata-progress";
 import { queueLaunch } from "./launch-queue";
 import { navigate } from "./routing";
 import "./fundamentals.css";
+import { HeroIntro } from "./hero-intro";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -66,7 +67,7 @@ export default function FundamentalsPage() {
       <div>
         <span className="eyebrow">Train · the four introductory encounters</span>
         <h1 id="fundamentals-title">{FUNDAMENTALS.title}</h1>
-        <p>New recruits start with a patient sack of flour and finish with an examiner who changes the question. Each exam teaches one part of the game; the Kata Problems beside it are good practice but never required. Exams pay Merit like any match, and passing all four earns the title Certified Recruit.</p>
+        <HeroIntro>New recruits start with a patient sack of flour and finish with an examiner who changes the question. Each exam teaches one part of the game; the Kata Problems beside it are good practice but never required. Exams pay Merit like any match, and passing all four earns the title Certified Recruit.</HeroIntro>
       </div>
       <div className="page-hero-tally"><b>{passedCount(progress)}</b><span>of {EXAMINERS.length} exams passed</span></div>
     </header>

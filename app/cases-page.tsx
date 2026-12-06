@@ -9,6 +9,7 @@ import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session.ts";
 import { navigate } from "./routing";
 import "./cases.css";
+import { HeroIntro } from "./hero-intro";
 
 type Card = { catalogId: string; name: string; cardType: string; subtype?: string; flavorText?: string | null };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -42,7 +43,7 @@ export default function CasesPage() {
   const [chosen, setChosen] = useState(Math.max(0, firstOpen));
   const closed = CASE_FILES.filter((file) => progress[file.id]?.closed).length;
   return <main className="page-shell shell cases-page" aria-labelledby="cases-title">
-    <header className="page-hero"><div><span className="eyebrow">Boss Fight campaign · three Bosses per case</span><h1 id="cases-title">Department Case Files</h1><p>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</p></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Boss Fight campaign · three Bosses per case</span><h1 id="cases-title">Department Case Files</h1><HeroIntro>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</HeroIntro></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
     <ol className="case-folders">{CASE_FILES.map((file, index) => {
       const open = caseOpen(index, progress);
       const entry = progress[file.id];
