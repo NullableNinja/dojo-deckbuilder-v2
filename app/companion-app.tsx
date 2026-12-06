@@ -10,8 +10,6 @@ import headerRulesUrl from "./assets/art/full-rules-field-guide-v1.webp";
 import headerGlossaryUrl from "./assets/art/glossary-fieldguide-v3.webp";
 import headerQuickstartUrl from "./assets/art/quickstart-expo-v3.webp";
 import headerRulingsUrl from "./assets/art/rulings-dispute-v3.webp";
-import heroPaperFuUrl from "./assets/art/home-expo-v3.webp";
-import indexPlayArtUrl from "./assets/fighters/karatesaurus/portrait.webp";
 import starterJabArtUrl from "./assets/cards/starters/ddb-sta-core-003_basic-jab.webp";
 import highGuardArtUrl from "./assets/cards/starters/ddb-sta-core-009_high-guard.webp";
 import cardsJson from "./data/cards.json";
@@ -199,21 +197,6 @@ const paperHaptic = (pattern: number | number[] = 8) => {
 const cardData = cardsJson as unknown as { version: string; cards: CardEntry[]; counts: Record<string, number>; decks: string[]; total: number };
 const rulesData = CANONICAL_RULES as unknown as { version: string; chapters: RuleChapter[]; officialRulings: OfficialRuling[]; glossary: { term: string; meaning: string }[]; houseRules: HouseRule[] };
 const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 && chapter.number <= 16);
-// Pictures dropped into app/assets/index/<page>.webp win over the built-in ones (see the README there).
-const INDEX_ART_FILES = Object.fromEntries(Object.entries(import.meta.glob<string>("./assets/index/*.{webp,png,jpg,jpeg}", { eager: true, query: "?url", import: "default" }))
-  .map(([path, url]) => [path.split("/").at(-1)!.replace(/\.[a-z]+$/i, ""), url]));
-/** The placeholder's monogram: the initials of the tile's label ("Daily Bout" → "DB"). */
-const indexMonogram = (label: string) => label.split(/[\s&]+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
-const INDEX_ART: Partial<Record<SitePage, string>> = {
-  home: heroPaperFuUrl,
-  playtest: indexPlayArtUrl,
-  quickstart: headerQuickstartUrl,
-  story: headerBackstoryUrl,
-  rules: headerRulesUrl,
-  cards: headerCardsUrl,
-  rulings: headerRulingsUrl,
-  glossary: headerGlossaryUrl,
-};
 const VIEW_LABELS: Record<SitePage, string> = {
   home: "Dojo Desk",
   playtest: "Play the Game",
@@ -704,7 +687,7 @@ export default function CompanionApp() {
     if (!menuOpen) return;
     window.requestAnimationFrame(() => {
       const menu = document.getElementById("mobile-menu");
-      (menu?.querySelector<HTMLElement>(".index-card[aria-current='page']") ?? menu?.querySelector<HTMLElement>(".index-card"))?.focus({ preventScroll: true });
+      (menu?.querySelector<HTMLElement>(".dojo-floor button[aria-current='page']") ?? menu?.querySelector<HTMLElement>(".dojo-floor button"))?.focus({ preventScroll: true });
     });
   }, [menuOpen]);
 
@@ -940,13 +923,15 @@ export default function CompanionApp() {
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
       <div className="dojo-index-inner shell">
         <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>
-        <nav className="dojo-index-cards dojo-index-hubs" aria-label="All site pages">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const lead = items[0]; const art = lead && (INDEX_ART_FILES[lead.page] ?? INDEX_ART[lead.page]); const here = items.some((item) => navigationItemIsActive(item, route)); return <section key={hub.id} className={`index-card index-hub${here ? " is-active" : ""}${hub.id === "play" ? " is-play" : ""}`} aria-labelledby={`index-hub-${hub.id}`} style={{ "--index-tilt": `${((index % 3) - 1) * .6}deg` } as CSSProperties}>
-          <span className="index-card-tab">{String(index + 1).padStart(2, "0")}</span>
-          {art ? <span className="index-card-art"><img src={art} alt="" loading="lazy" decoding="async" /></span> : <span className="index-card-art index-card-art--pending" aria-hidden="true"><i className="index-card-monogram">{indexMonogram(hub.label)}</i></span>}
-          {hub.id === "collection" && careerSummary && <span className="index-card-level" aria-hidden="true"><CareerRing fraction={careerSummary.fraction} size={58} stroke={5}><b>{careerSummary.level}</b><small>Level</small></CareerRing></span>}
-          <span className="index-card-copy"><b id={`index-hub-${hub.id}`}>{hub.label}</b><small>{hub.blurb}</small></span>
-          <ul className="index-hub-links">{items.map((item) => { const active = navigationItemIsActive(item, route); return <li key={item.page}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}><span>{item.label}</span>{active ? <em>You are here</em> : <i aria-hidden="true">→</i>}</button></li>; })}</ul>
-        </section>; })}</nav>
+        <nav className="dojo-directory" aria-label="All site pages">
+          <p className="dojo-directory-title" aria-hidden="true"><span>Department of Competitive Safety</span><b>Directory</b></p>
+          <div className="dojo-directory-floors">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const here = items.some((item) => navigationItemIsActive(item, route)); return <section key={hub.id} className={`dojo-floor${here ? " is-here" : ""}`} aria-labelledby={`dojo-floor-${hub.id}`}>
+            <h3 id={`dojo-floor-${hub.id}`}><span aria-hidden="true">FL {index + 1}</span>{hub.label}</h3>
+            <ul>{items.map((item) => { const active = navigationItemIsActive(item, route); return <li key={item.page}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}>
+              <b>{item.label}</b><i aria-hidden="true" /><small>{active ? "You are here" : item.description}</small>
+            </button></li>; })}</ul>
+          </section>; })}</div>
+        </nav>
         <button type="button" className="dojo-index-search" onClick={(event) => openSearchPalette(event)}><span aria-hidden="true">⌕</span>Search cards, rules and rulings<kbd>/</kbd></button>
       </div>
     </aside></>}
