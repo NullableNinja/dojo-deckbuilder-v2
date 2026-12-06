@@ -9,11 +9,11 @@
 .bout-reel__round { padding: 4px 10px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: 3px; font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 
 /* The stage: an ink-blue spotlight over a paper floor. The fighters stand on the floor line. */
-.bout-reel__stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: clamp(250px, 46vw, 340px); padding: 12px 18px 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, var(--pf-stage-glow), var(--pf-stage) 62%, var(--pf-stage-deep)); isolation: isolate; }
+.bout-reel__stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: clamp(250px, 46vw, 340px); padding: 12px 18px 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, var(--pf-stage-glow), var(--pf-stage) 62%, var(--pf-stage-deep)); isolation: isolate; }
 .bout-reel__stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 22%; background: var(--pf-surface-dim); border-top: 3px solid var(--pf-line-strong); }
-.reel-fighter { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; min-width: 0; }
+.reel-fighter { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; min-width: 0; }
 .reel-hp { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 10px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
-.reel-hp b { overflow: hidden; font: 400 15px/1.1 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
+.reel-hp b { min-width: 0; overflow: hidden; font: 400 15px/1.1 var(--pf-display); text-overflow: ellipsis; white-space: nowrap; }
 .reel-hp span { font: 800 13px/1 var(--pf-mono); }
 .reel-hp i { position: absolute; inset: auto auto 0 0; width: calc(var(--hp) * 100%); height: 5px; background: var(--pf-health-high); transition: width .35s ease, background-color .35s ease; }
 .reel-hp i.is-mid { background: var(--pf-health-warning); }

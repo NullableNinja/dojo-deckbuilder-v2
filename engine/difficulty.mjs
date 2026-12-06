@@ -20,7 +20,7 @@
  * Randomness is deterministic and replay-safe: it is derived from the seeded engine RNG state
  * without advancing it, so a game recorded as setup + decisions replays move for move.
  */
-import { attackPower, cost, focus, guard } from "./bots.mjs";
+import { attackPower, cardScore, cost, focus, guard } from "./bots.mjs";
 import { HEADLESS_RESOLVER_ACTIONS } from "./core.mjs";
 import { cloneGame } from "./game-clone.mjs";
 
@@ -213,6 +213,9 @@ const MARKET_SCORES = {
   "sticker-price": (game, player, card) => cost(card) + focus(card) * 0.5,
   balanced: balancedMarketScore,
   planned: plannedMarketScore,
+  // Game plans (coachedPolicy): buy for the plan's job, from printed stats only.
+  power: (game, player, card) => cardScore(card, "aggression"),
+  guard: (game, player, card) => cardScore(card, "fortress"),
 };
 
 function purchaseCandidates(game, player, legal) {
@@ -633,6 +636,35 @@ export function difficultyPolicy(level) {
   const profile = PROFILES[level];
   if (!profile) throw new Error(`Unknown difficulty ${level}. Choose one of: ${DIFFICULTIES.join(", ")}`);
   return buildPolicy(profile, { verifyChoices: true });
+}
+
+/**
+ * A game plan on top of a difficulty: the same judgement with a few habits changed, so a coach can tell an agent on
+ * auto how to fight ("forget the guard", "cover up") without new bot code. Plans are data (for example the Quarterly
+ * Review's coaching calls in content/quarterly-review.json); only these habits can change:
+ *   skipDefenseChance 0–1 (keep cards for attacking), reactionChance 0–1, defenseStyle "efficient" | "biggest",
+ *   market "balanced" | "planned" | "sticker-price" | "power" | "guard".
+ */
+export const GAME_PLAN_HABITS = Object.freeze({
+  skipDefenseChance: (value) => typeof value === "number" && value >= 0 && value <= 1,
+  reactionChance: (value) => typeof value === "number" && value >= 0 && value <= 1,
+  defenseStyle: (value) => value === "efficient" || value === "biggest",
+  market: (value) => Object.hasOwn(MARKET_SCORES, value),
+});
+
+/** Every reason a game plan's habits cannot be used (empty when they can). */
+export function validateGamePlan(habits) {
+  if (!habits || typeof habits !== "object") return ["game plan: habits must be an object"];
+  return Object.entries(habits).flatMap(([key, value]) => !Object.hasOwn(GAME_PLAN_HABITS, key) ? [`game plan: unknown habit "${key}"`] : GAME_PLAN_HABITS[key](value) ? [] : [`game plan: ${key} cannot be ${JSON.stringify(value)}`]);
+}
+
+/** A difficulty policy following a game plan's habits. */
+export function coachedPolicy(level, habits = {}) {
+  const profile = PROFILES[level];
+  if (!profile) throw new Error(`Unknown difficulty ${level}. Choose one of: ${DIFFICULTIES.join(", ")}`);
+  const errors = validateGamePlan(habits);
+  if (errors.length) throw new Error(errors.join("; "));
+  return buildPolicy({ ...profile, ...habits }, { verifyChoices: true });
 }
 
 // Look-ahead copies are played forward with Certified judgement (never recursive look-ahead,

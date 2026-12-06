@@ -92,7 +92,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     page: "review",
     label: "The Quarterly Review",
     shortLabel: "Review",
-    description: "The weekly boss: deal as much damage as you can before you go down.",
+    description: "The weekly boss: watch your agent take it on and coach from the corner.",
     mobileBottom: false,
     order: 57.15,
   },

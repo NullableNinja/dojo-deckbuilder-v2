@@ -8,7 +8,7 @@ export default function QuarterlyReviewPage() {
       <div>
         <span className="eyebrow">Weekly boss · new Manager every Monday</span>
         <h1 id="review-title">The Quarterly Review</h1>
-        <p>Each week one fighter becomes the Regional Manager: far more HP than anyone can take away, Master difficulty and a piece of Equipment. Your score is the damage you deal before you go down; your best attempt of the week counts and milestones pay once a week.</p>
+        <p>Each week one fighter becomes the Regional Manager: far more HP than anyone can take away, Master difficulty and a piece of Equipment. Nobody wins a review, so you don't fight it by hand: your agent goes in on its own and you coach from the corner, calling the game plan every few rounds. Your score is the damage dealt before your agent goes down; your best attempt of the week counts and milestones pay once a week.</p>
       </div>
     </header>
     <QuarterlyReview />

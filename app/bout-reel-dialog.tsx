@@ -2,9 +2,11 @@
 // their drawn poses (strike, guard, hit reel, Belt bow, K.O., victory), with HP bars, damage pops and a running
 // caption. It only replays a bout the engine has already finished and filed (app/bout-reel.ts).
 // A native <dialog>: focus stays inside, Escape skips to the finish, then closes. Skip and 2× speed are always there.
+// A coached bout (the Quarterly Review) arrives a stretch at a time: the reel stops on each break and shows
+// `between` (the coaching call) until the next stretch's beats are added, then plays on.
 // With reduced motion the poses and numbers still change beat by beat, but nothing lunges, shakes or floats.
 import { closeModal, openModal } from "./modal-dialog";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cardMotionDisabled } from "./card-motion";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
 import { facingProps, type ArtCard } from "./card-art";
@@ -13,7 +15,7 @@ import type { ReelBeat } from "./bout-reel";
 import "./bout-reel-dialog.css";
 
 /** Milliseconds a beat stays up at normal speed; the hit lands at IMPACT of the way through. */
-const BEAT_MS: Record<ReelBeat["kind"], number> = { attack: 1050, promotion: 900, finish: 0 };
+const BEAT_MS: Record<ReelBeat["kind"], number> = { attack: 1050, promotion: 900, finish: 0, break: 450 };
 const IMPACT = 0.45;
 const OPENING_MS = 700;
 
@@ -36,7 +38,7 @@ function posesFor(beat: ReelBeat | null, impact: boolean, hp: [number, number], 
     if (impact) poses[defender] = beat.blocked ? guardPose(beat.zone) : beat.damage >= 7 ? "heavy-hit" : beat.damage > 0 ? "hit-reel" : resting(defender);
   } else if (beat.kind === "promotion") {
     poses[beat.player] = "belt-up-bow";
-  } else if (beat.winner !== null) {
+  } else if (beat.kind === "finish" && beat.winner !== null) {
     const loser = (1 - beat.winner) as 0 | 1;
     poses[beat.winner] = "victory";
     poses[loser] = beat.reason === "knockout" || beat.reason === "simultaneous-knockout" ? "ko-flat" : "defeat";
@@ -55,6 +57,7 @@ function captionFor(beat: ReelBeat | null, fighters: [Fighter, Fighter], cardNam
     return `${who} ${beat.reversal ? "turns it around with" : "lands"} ${move} for ${beat.damage}.`;
   }
   if (beat.kind === "promotion") return `${fighters[beat.player].name} is promoted to ${beat.belt} Belt.`;
+  if (beat.kind === "break") return `Time out after round ${beat.round}. ${fighters[0].name} looks to the corner.`;
   if (beat.winner === null) return "The bout is over.";
   const winner = fighters[beat.winner].name;
   const loser = fighters[1 - beat.winner].name;
@@ -63,7 +66,13 @@ function captionFor(beat: ReelBeat | null, fighters: [Fighter, Fighter], cardNam
   return `${loser} hits the carpet. ${winner} wins.`;
 }
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose }: { beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void }) {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp }: {
+  beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
+  /** Shown while the reel waits on a break (a coached bout's call). */
+  between?: ReactNode;
+  /** The finish stamp's word, instead of Won / Lost. */
+  stamp?: string;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
   const [fast, setFast] = useState(false);
@@ -73,6 +82,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   const last = beats.length - 1;
   const beat = index >= 0 ? beats[index] : null;
   const finished = index >= last;
+  const onBreak = finished && beat?.kind === "break";
   const previousHp = index > 0 ? beats[index - 1].hp : start;
   const hp = beat && (impact || beat.kind !== "attack") ? beat.hp : previousHp;
   const poses = posesFor(beat, impact, hp, fighters);
@@ -105,7 +115,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
 
   const skip = () => { setImpact(false); setIndex(last); };
   const finishRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (finished) finishRef.current?.focus(); }, [finished]);
+  useEffect(() => { if (finished && !onBreak) finishRef.current?.focus(); }, [finished, onBreak]);
 
   const side = (which: 0 | 1) => {
     const fighter = fighters[which];
@@ -129,7 +139,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     </div>;
   };
 
-  return <dialog ref={dialogRef} className={`bout-reel${still ? " is-still" : ""}${fast ? " is-fast" : ""}`} aria-labelledby="bout-reel-title" onCancel={(event) => { event.preventDefault(); if (finished) onClose(); else skip(); }}>
+  return <dialog ref={dialogRef} className={`bout-reel${still ? " is-still" : ""}${fast ? " is-fast" : ""}`} aria-labelledby="bout-reel-title" onCancel={(event) => { event.preventDefault(); if (onBreak) return; if (finished) onClose(); else skip(); }}>
     <header className="bout-reel__head">
       <span className="eyebrow">Auto-battle · {place}</span>
       <h2 id="bout-reel-title">{fighters[0].name} <em>vs</em> {fighters[1].name}</h2>
@@ -138,14 +148,15 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     <div className="bout-reel__stage">
       {side(0)}
       {side(1)}
-      {finished && beat?.kind === "finish" && <span className={`bout-reel__stamp${beat.winner === 0 ? " is-won" : " is-lost"}`} aria-hidden="true">{beat.winner === 0 ? "Won" : "Lost"}</span>}
+      {finished && beat?.kind === "finish" && <span className={`bout-reel__stamp${beat.winner === 0 ? " is-won" : " is-lost"}`} aria-hidden="true">{stamp ?? (beat.winner === 0 ? "Won" : "Lost")}</span>}
     </div>
     <p className="bout-reel__caption" aria-live="polite">{captionFor(beat, fighters, cardName)}</p>
     <div className="bout-reel__progress" aria-hidden="true"><i style={{ width: `${((index + 1) / beats.length) * 100}%` }} /></div>
     <footer className="bout-reel__controls">
       {!finished && <button type="button" className="button ghost" aria-pressed={fast} onClick={() => setFast((value) => !value)}>{fast ? "Normal speed" : "2× speed"}</button>}
       {!finished && <button type="button" className="button ghost" onClick={skip}>Skip to the end</button>}
-      {finished && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>See the report <span aria-hidden="true">→</span></button>}
+      {onBreak && between}
+      {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>See the report <span aria-hidden="true">→</span></button>}
     </footer>
   </dialog>;
 }
