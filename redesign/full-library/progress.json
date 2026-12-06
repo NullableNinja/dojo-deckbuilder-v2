@@ -8,7 +8,7 @@
   "designedNonfighters": 605,
   "retainedFighters": 41,
   "remainingDesigns": 0,
-  "readyPngCards": 342,
+  "readyPngCards": 353,
   "pendingIllustrations": [
     "DDB-DEQ-CORE-025",
     "DDB-DEQ-CORE-026",
@@ -258,17 +258,6 @@
     "DDB-LOC-PPR-001",
     "DDB-LOC-PPR-002",
     "DDB-LOC-PPR-003",
-    "DDB-STA-CORE-001",
-    "DDB-STA-CORE-002",
-    "DDB-STA-CORE-003",
-    "DDB-STA-CORE-004",
-    "DDB-STA-CORE-005",
-    "DDB-STA-CORE-006",
-    "DDB-STA-CORE-007",
-    "DDB-STA-CORE-008",
-    "DDB-STA-CORE-009",
-    "DDB-STA-CORE-010",
-    "DDB-STA-CORE-011",
     "DDB-BPR-CORE-001",
     "DDB-BPR-CORE-002",
     "DDB-BPR-CORE-003",
@@ -423,8 +412,8 @@
       "expected": 11,
       "assetFolder": "starters",
       "designed": 11,
-      "artReady": 0,
-      "pngReady": 0
+      "artReady": 11,
+      "pngReady": 11
     },
     {
       "sourceCategory": "Boss Profile",

@@ -10,6 +10,13 @@ const request=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)t
 const notesKey='paperfu-v3-card-review-notes',notes=JSON.parse(localStorage.getItem(notesKey)||'{}');
 const seenKey='paperfu-v3-cards-seen',seen=new Set(JSON.parse(localStorage.getItem(seenKey)||'[]'));
 const statusLabels={changed:'Existing · redesigned',new:'New candidate',retained:'Retained',pending:'Details pending'};
+const migrationFamilies=new Set(['Attack','Defense','Kata','Weapon','Defense Equipment','Gear','Consumable','Reaction Item','Starter']);
+function summary(){
+ $('summary').innerHTML=[[rows.length,'review slots'],[rows.filter(r=>r.model&&!r.model.retained&&!r.model.detailsPending&&!r.model.mechanicsReviewPending).length,'current mechanics proposals'],[rows.filter(r=>r.change==='pending').length,'replacement details pending'],[rows.filter(r=>r.model?.retained).length,'retained fighters'],[rows.filter(r=>r.artwork?.current).length,'current illustrations'],[rows.filter(r=>r.png).length,'matching card PNGs']].map(([n,l])=>`<div class="metric"><strong>${n}</strong><span>${l}</span></div>`).join('');
+ let migration=$('shared-effects-status');if(!migration){migration=document.createElement('p');migration.id='shared-effects-status';document.querySelector('.notice').append(migration)}
+ const eligible=rows.filter(r=>migrationFamilies.has(r.model?.sourceCategory)),done=eligible.filter(r=>r.model.authoringStandard==='second-printing-shared-effects-01').length;
+ migration.textContent=`Shared-effects rewrite: ${done} of ${eligible.length} eligible cards completed. Earlier proposals stay visible until their rewrite. Fighters, Bosses, Locations and Learned Combos retain their existing designs.`;
+}
 function front(row){
  if(!row.model)return `<div class="missing"><h2>${esc(row.card.name)}</h2><p>Replacement details pending. Historical source wording is available in the comparison.</p></div>`;
  const model={...row.model,name:row.card.name,rules:row.card.rulesText,flavor:row.card.flavorText,tags:row.card.tags};
@@ -19,7 +26,7 @@ function front(row){
  else html=html.replace(/<div class="art-stage">[\s\S]*?<\/div>/,'<div class="art-stage pending-art">Illustration pending<br>Written design available below</div>');
  return html;
 }
-const badges=r=>`<span class="badge">${statusLabels[r.change]}</span>${r.model?.mechanicsReviewPending&&!r.model.detailsPending?'<span class="badge pending">Earlier draft · mechanics review pending</span>':''}<span class="badge ${!r.artwork?.current?'pending':''}">${r.artwork?.current?'Illustration available':r.artwork?.sourceUrl?'Art revision pending':'Illustration pending'}</span>${r.png?' <span class="badge">Current PNG</span>':''}`;
+const badges=r=>`<span class="badge">${statusLabels[r.change]}</span>${r.model?.authoringStandard==='second-printing-shared-effects-01'?'<span class="badge">Shared effects rewritten</span>':migrationFamilies.has(r.model?.sourceCategory)?'<span class="badge pending">Effects rewrite pending</span>':''}${r.model?.mechanicsReviewPending&&!r.model.detailsPending?'<span class="badge pending">Earlier draft · mechanics review pending</span>':''}<span class="badge ${!r.artwork?.current?'pending':''}">${r.artwork?.current?'Illustration available':r.artwork?.sourceUrl?'Art revision pending':'Illustration pending'}</span>${r.png?' <span class="badge">Current PNG</span>':''}`;
 function filter(){
  const q=$('search').value.toLowerCase().trim(),cat=$('category').value,ch=$('change').value,art=$('art').value,view=$('view')?.value;
  visible=rows.filter(r=>(!cat||r.card.subtype===cat)&&(!ch||(ch==='new'?r.origin==='candidate':r.change===ch))&&(!q||[r.card.name,r.card.catalogId,r.card.rulesText,...r.card.tags,...r.card.buildPaths].join(' ').toLowerCase().includes(q))&&(!art||(art==='available'&&r.artwork?.current)||(art==='pending'&&!r.artwork?.current)||(art==='png'&&r.png))&&(!view||(view==='unseen'&&!seen.has(r.card.catalogId))||(view==='seen'&&seen.has(r.card.catalogId))));
@@ -51,10 +58,10 @@ $('previous').onclick=()=>{page--;render();$('library').scrollIntoView()};$('nex
 $('export-notes').onclick=()=>saveJSON('paper-fu-review-notes.json',{savedAt:new Date().toISOString(),notes});
 try{
  const [catalog,review,contract,currentSource,runtime]=await Promise.all([request('../exports/cards.json'),request('../exports/review-data.json'),request('../combat-v3/authoring-contract.json'),request('../comparison/current-main/manifest.json').catch(()=>null),request('../combat-v3/runtime-support.json').catch(()=>null)]);
- if(runtime){const p=document.createElement('p');p.textContent=`Game integration: ${runtime.runtime.compiledRedesignCount} redesigned cards currently compile in the experimental adapter. ${runtime.tests.scenarioCount} integration checks passed; full-library digital play and match balance remain incomplete. ${runtime.artwork.generationPaused?'Artwork generation is paused.':'Artwork is being completed category by category from the finished written designs.'}`;document.querySelector('.notice').append(p)}
+ if(runtime){const p=document.createElement('p');p.textContent=`Historical experimental adapter snapshot: ${runtime.runtime.compiledRedesignCount} redesigned cards compiled and ${runtime.tests.scenarioCount} checks passed in that adapter. This is not the current Second Printing engine coverage. Full-library digital integration and match balance remain under review.`;document.querySelector('.notice').append(p)}
  const currentOriginals=new Map((currentSource?.cards??[]).map(c=>[c.catalogId,{...c,revision:currentSource.revision}]));
  const byId=new Map(review.cards.map(c=>[c.catalogId,c]));rows=catalog.cards.map(card=>({...byId.get(card.catalogId),card,currentOriginal:currentOriginals.get(card.catalogId)??null}));
- $('summary').innerHTML=[[rows.length,'review slots'],[rows.filter(r=>r.model&&!r.model.retained&&!r.model.detailsPending&&!r.model.mechanicsReviewPending).length,'current mechanics proposals'],[rows.filter(r=>r.change==='pending').length,'replacement details pending'],[rows.filter(r=>r.model?.retained).length,'retained fighters'],[rows.filter(r=>r.artwork?.current).length,'current illustrations'],[rows.filter(r=>r.png).length,'matching card PNGs']].map(([n,l])=>`<div class="metric"><strong>${n}</strong><span>${l}</span></div>`).join('');
+ summary();
  $('category').innerHTML+=[...new Set(rows.map(r=>r.card.subtype))].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
  $('status-grid').innerHTML=Object.entries(contract.statuses).map(([name,s])=>`<article class="status-item"><h3>${esc(name)}${s.alias?' / '+esc(s.alias):''} <small>· cap ${s.cap}</small></h3><p>${esc(s.rules)}</p><p style="margin-top:12px"><strong>${review.statusCoverage?.[name]?.printedApplicationCandidates??'—'} printed application candidates</strong> in current Market proposals, including conditional effects. <a href="?q=${encodeURIComponent(name)}#library">Browse related cards</a></p></article>`).join('');
  const params=new URLSearchParams(location.search);
@@ -63,4 +70,25 @@ try{
  if(params.get('q'))$('search').value=params.get('q');
  filter();window.PAPERFU_REVIEW_READY=true;window.PAPERFU_REVIEW_ROWS=rows;
  if(params.get('card')&&rows.some(r=>r.card.catalogId===params.get('card')))openCard(params.get('card'));
+ const live=document.createElement('p');live.id='live-updates';live.setAttribute('aria-live','polite');live.textContent='Live updates every 30 seconds. Your open card and notes are preserved.';document.querySelector('.notice').append(live);
+ let snapshot=JSON.stringify([catalog,review]),refreshing=false;
+ async function refresh(){
+  if(refreshing||document.hidden||$('detail').open)return false;
+  refreshing=true;
+  try{
+   const [nextCatalog,nextReview]=await Promise.all([request('../exports/cards.json'),request('../exports/review-data.json')]);
+   const next=JSON.stringify([nextCatalog,nextReview]);if(next===snapshot)return false;
+   if(nextCatalog.cards.length!==646||nextReview.cards.length!==646)return false;
+   const nextById=new Map(nextReview.cards.map(c=>[c.catalogId,c]));
+   if(!nextCatalog.cards.every(c=>nextById.has(c.catalogId)))return false;
+   if(!nextCatalog.cards.every(c=>{const m=nextById.get(c.catalogId).model;if(!m||m.retained)return true;if(c.name!==m.name||c.rulesText!==m.rules)return false;if(typeof m.cost==='number'&&Number(c.fpCost)!==m.cost)return false;if(m.type==='Attack'&&Number(c.stats?.['Attack Power'])!==Number(m.power))return false;if(m.type==='Defense'&&Number(c.stats?.Guard)!==Number(m.guard))return false;return true;}))return false;
+   rows=nextCatalog.cards.map(card=>({...nextById.get(card.catalogId),card,currentOriginal:currentOriginals.get(card.catalogId)??null}));
+   snapshot=next;const oldPage=page;filter();page=oldPage;render();summary();window.PAPERFU_REVIEW_ROWS=rows;
+   live.textContent='Updated '+new Date().toLocaleTimeString()+'. Checking every 30 seconds; your filters and notes are preserved.';
+   return true;
+  }catch{return false;}finally{refreshing=false;}
+ }
+ window.PAPERFU_REVIEW_REFRESH=refresh;
+ setInterval(refresh,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }catch(e){$('summary').innerHTML='<p class="error">The current review could not load. '+esc(e.message)+'</p>';console.error(e)}

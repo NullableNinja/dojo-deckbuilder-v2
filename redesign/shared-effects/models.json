@@ -1,0 +1,1526 @@
+{
+  "standard": "second-printing-shared-effects-01",
+  "models": [
+    {
+      "id": "PF-S001",
+      "artFile": "ddb-sta-core-001__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-001",
+      "sourceCategory": "Starter",
+      "name": "Bad Habit",
+      "type": "Junk",
+      "cost": null,
+      "focus": 0,
+      "timing": "Core Bad Habit action / your Yell",
+      "starterCount": 5,
+      "mechanicallyRetainedCore": true,
+      "rules": "No Technique effect. Printed Focus 0. Core rule: once during your Yell each turn, you may discard 1 Bad Habit from hand to gain 1 Focus.",
+      "triggerLabel": "CORE BAD HABIT ACTION",
+      "limitLabel": "ONE BAD HABIT / YOUR YELL",
+      "rail": [
+        {
+          "label": "Starter copies",
+          "value": 5,
+          "role": "utility"
+        },
+        {
+          "label": "Type",
+          "value": "Junk",
+          "role": "utility"
+        }
+      ],
+      "tags": [
+        "Junk",
+        "Starter"
+      ],
+      "archetypes": [
+        "Deck-Thin",
+        "Core Economy"
+      ],
+      "flavor": "Five mandatory copies of the mistake you promised to stop making.",
+      "decision": "The familiar mistake is retained as starter-only Junk. The core discard action stays in core rules rather than a bespoke card resolver.",
+      "weakness": "Five copies dilute your draws; the core action converts only one per Yell.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. The Bad Habit discard action remains a core-rule action, not a Technique ability.",
+      "example": "With two Bad Habits in hand, discard one through the core Yell action for 1 Focus. The second cannot use that action again this turn.",
+      "artMode": "object",
+      "artCastIds": [],
+      "artBrief": "Exactly four crumpled coffee-stained blank practice forms and one partly flattened form entering a small outgoing sleeve, around a chewed yellow pencil. All five forms represent the fixed starter Junk copies. No characters.",
+      "parentReviewPending": false,
+      "effectProgram": [],
+      "coreMechanicsLock": true,
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Core rule retained; no card-specific effect program is invented."
+      ],
+      "zone": "—",
+      "fullRail": [
+        {
+          "label": "Starter copies",
+          "value": 5,
+          "role": "utility"
+        },
+        {
+          "label": "Type",
+          "value": "Junk",
+          "role": "utility"
+        }
+      ],
+      "abilities": [],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "arithmetic": "Junk: no purchased stat or ability",
+        "marketEquivalent": 0,
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only Junk; not a Market purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S002",
+      "artFile": "ddb-sta-core-002__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-002",
+      "sourceCategory": "Starter",
+      "name": "Basic Body Kick",
+      "type": "Attack",
+      "cost": null,
+      "focus": 1,
+      "timing": "Yell / normal Reversal if legal",
+      "starterCount": 1,
+      "power": 2,
+      "zone": "Mid",
+      "rules": "On Hit: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "triggerLabel": "ON HIT",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Power",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Mid",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Kick",
+        "Leg",
+        "Starter",
+        "Setup"
+      ],
+      "archetypes": [
+        "Combo",
+        "Starter Aggro"
+      ],
+      "flavor": "Ask them to raise their guard. Submit the kick downstairs.",
+      "decision": "A successful body shot creates the opening for the next strike, using the same next-Attack primitive as training cards.",
+      "weakness": "The kick must Hit and you must still have another Attack to use the opening.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "After a Hit, your next Attack this turn adds 1 Power to its first strike. Later strikes and later Attacks do not reuse that bonus.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob delivers one compact straight Mid body kick into a manila file-folder practice pad held at Alice's middle. Her upper guard has opened slightly, showing the opening for a follow-up. Two full adults with cleanly separated attached legs and restrained focused expressions. No cards, extra props or motion diagrams.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Power",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Mid",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onHit",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "appliesTo": "nextAttack",
+              "duration": "thisTurn"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S003",
+      "artFile": "ddb-sta-core-003__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-003",
+      "sourceCategory": "Starter",
+      "name": "Basic Jab",
+      "type": "Attack",
+      "cost": null,
+      "focus": 1,
+      "timing": "Yell / normal Reversal if legal",
+      "starterCount": 1,
+      "power": 1,
+      "zone": "High",
+      "rules": "On Hit: draw 1 card. Once per turn.",
+      "triggerLabel": "ON HIT",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Power",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "High",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Punch",
+        "Hand",
+        "Starter",
+        "Draw"
+      ],
+      "archetypes": [
+        "Draw",
+        "Starter Aggro"
+      ],
+      "flavor": "A short inquiry into the condition of your next decision.",
+      "decision": "Trade raw damage for one bounded draw when the probing jab connects. No top-card inspection or private history binding.",
+      "weakness": "Power 1 makes the draw easy to deny with a matching Defense or protection.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "A Hit draws one card. A Block draws none. A second Jab this turn still has its printed Power and Focus but cannot draw again.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Alice performs one compact High jab against the square paper dummy's upper stack. The impact releases exactly ONE fresh blank card from a small binder clip beside the dummy into easy reach; she has exactly two connected arms and neither is an extra drawing hand. Dummy has square form-stack face, accordion torso, post and square base, no limbs.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Power",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "High",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onHit",
+          "do": [
+            {
+              "verb": "draw",
+              "amount": 1,
+              "target": "self"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S004",
+      "artFile": "ddb-sta-core-004__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-004",
+      "sourceCategory": "Starter",
+      "name": "Basic Shin Kick",
+      "type": "Attack",
+      "cost": null,
+      "focus": 1,
+      "timing": "Yell / normal Reversal if legal",
+      "starterCount": 1,
+      "power": 2,
+      "zone": "Low",
+      "rules": "On Hit: give the opponent 1 Crumpled. Once per turn.",
+      "triggerLabel": "ON HIT",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Power",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Low",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Kick",
+        "Leg",
+        "Starter",
+        "Crumpled"
+      ],
+      "archetypes": [
+        "Status",
+        "Starter Pressure"
+      ],
+      "flavor": "One small kick. One noticeably shorter stride.",
+      "decision": "The low kick buckles the opponent for a follow-up. Crumpled teaches the existing vulnerability status without a separate Speed-penalty procedure.",
+      "weakness": "The low kick must Hit; the opponent can remove the vulnerability or prevent a later Hit.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "This kick Hits and gives 1 Crumpled afterward. The next qualifying Hit gets the shared Crumpled bonus; this kick does not retroactively boost itself.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-FORM"
+      ],
+      "artBrief": "Alice makes one precise Low shin kick against the anonymous faceless training form. The form's paper shin and adjacent lower trouser fold acquire one obvious new crumpled crease as its knee bends. This is a vulnerability setup, not a long-stride/Speed diagram. Exactly two complete attached legs per actor; no footprints, eyes or mouth on the form.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Power",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Low",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onHit",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "status": "Crumpled",
+              "amount": 1,
+              "target": "opponent"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S005",
+      "artFile": "ddb-sta-core-005__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-005",
+      "sourceCategory": "Starter",
+      "name": "Breathing Drill",
+      "type": "Kata",
+      "cost": null,
+      "focus": 1,
+      "timing": "Your Yell",
+      "starterCount": 1,
+      "rules": "As you play this: heal 1 HP; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Heal",
+          "value": "1",
+          "role": "utility"
+        },
+        {
+          "label": "Next Power",
+          "value": "+1",
+          "role": "utility"
+        }
+      ],
+      "tags": [
+        "Kata",
+        "Starter",
+        "Setup",
+        "Healing"
+      ],
+      "archetypes": [
+        "Combo",
+        "Recovery"
+      ],
+      "flavor": "Inhale before the demonstration. Exhale after the incident.",
+      "decision": "A controlled breath recovers one HP and prepares the next strike. It no longer invents a card-specific Flow-grant watcher.",
+      "weakness": "It spends a card on preparation and gives only a small recovery; unused Power expires this turn.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "At 10 HP, play this to reach 11 HP and prepare +1 first-strike Power for your next Attack. Another copy this turn gives no second heal or bonus.",
+      "artMode": "instruction",
+      "artCastIds": [
+        "ILL-FORM"
+      ],
+      "artBrief": "ONLY the anonymous faceless form, in a calm stable training stance, gently expands a small ivory accordion-paper bellows between its two hands at the ribs. A short smooth breath strip rises; a tiny flat paper bandage at its forearm suggests recovery. No training target from the reference, no detached fist, no face or eyes, no aura or broad stage.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "zone": "—",
+      "fullRail": [
+        {
+          "label": "Heal",
+          "value": "1",
+          "role": "utility"
+        },
+        {
+          "label": "Next Power",
+          "value": "+1",
+          "role": "utility"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "heal",
+              "amount": 1,
+              "target": "self"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "appliesTo": "nextAttack",
+              "duration": "thisTurn"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 2,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S006",
+      "artFile": "ddb-sta-core-006__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-006",
+      "sourceCategory": "Starter",
+      "name": "Center Guard",
+      "type": "Defense",
+      "cost": null,
+      "focus": 1,
+      "timing": "Reaction / Mid; or one Defense Practice",
+      "starterCount": 1,
+      "guard": 2,
+      "zone": "Mid",
+      "rules": "On Block: gain 1 Barrier. Once per turn.",
+      "triggerLabel": "ON BLOCK",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Mid",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Guard",
+        "Starter",
+        "Mid",
+        "Barrier"
+      ],
+      "archetypes": [
+        "Fortress",
+        "Starter Defense"
+      ],
+      "flavor": "The elbow stays in. The reply goes straight out.",
+      "decision": "A stable center guard leaves a small protective reserve. Use the existing finite Barrier pool, cap and expiry.",
+      "weakness": "Only a full Block earns the reserve, and one Barrier cannot absorb direct or status damage.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Fully Block a Mid strike with this Defense to gain 1 Barrier. The shared Barrier pool may absorb one point of a later strike.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice holds a compact three-fold blank manila centerline form in her Mid guard while stopping Bob's controlled padded Mid palm. Exactly one spare folded panel remains tucked behind the front guard as a finite extra protective layer. Two connected arms each, full bodies, no duplicate shields, Attack cards or returned punching hand.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Barrier"
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Mid",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "status": "Barrier",
+              "amount": 1,
+              "target": "self"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S007",
+      "artFile": "ddb-sta-core-007__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-007",
+      "sourceCategory": "Starter",
+      "name": "Cover Up",
+      "type": "Defense",
+      "cost": null,
+      "focus": 1,
+      "timing": "Reaction / any zone; or one Defense Practice",
+      "starterCount": 1,
+      "guard": 1,
+      "zone": "Any",
+      "rules": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Guard",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Any",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Guard",
+        "Starter",
+        "Tradeoff",
+        "Draw"
+      ],
+      "archetypes": [
+        "Flexible Defense",
+        "Draw"
+      ],
+      "flavor": "The safest technique is briefly forgetting you intended to fight back.",
+      "decision": "Choose the closed flap for more Guard or peek out for a card. Resolve the choice at declaration; no mid-damage decision or special Reversal cancellation.",
+      "weakness": "Taking the card leaves only Guard 1; taking the extra Guard gives no card.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "As you choose this Defense, select Guard 2 for this strike or keep Guard 1 and draw one card. Neither option costs a discarded Attack.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-BOB"
+      ],
+      "artBrief": "Bob curls behind an oversized folded office tote: one broad flap forms a closed protective cover; with one ordinary connected hand he lifts a small corner and peeks at exactly one fresh blank card inside. The choice is brace the cover OR find a card. No discarded Attack, payment basket, extra human or extra arm. Keep his red gi, navy trousers and ivory belt visible.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "action": "choice",
+          "target": "self",
+          "options": [
+            {
+              "label": "this strike gets +1 Guard",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "modifyGuard",
+                  "target": "self",
+                  "amount": 1,
+                  "duration": "thisStrike"
+                }
+              ]
+            },
+            {
+              "label": "draw 1 card",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "draw",
+                  "target": "self",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "id": "shared-ability-1",
+          "trigger": "onDefenseDeclared",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          }
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Guard",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Any",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "chooseOne",
+              "target": "self",
+              "options": [
+                {
+                  "verb": "modifyGuard",
+                  "amount": 1,
+                  "target": "self",
+                  "duration": "thisStrike"
+                },
+                {
+                  "verb": "draw",
+                  "amount": 1,
+                  "target": "self"
+                }
+              ]
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0.5,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S008",
+      "artFile": "ddb-sta-core-008__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-008",
+      "sourceCategory": "Starter",
+      "name": "Footwork Drill",
+      "type": "Kata",
+      "cost": null,
+      "focus": 1,
+      "timing": "Your Yell",
+      "starterCount": 1,
+      "rules": "As you play this: gain 1 Rush Order. Once per turn.",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Gain",
+          "value": "Rush Order",
+          "role": "utility"
+        }
+      ],
+      "tags": [
+        "Kata",
+        "Starter",
+        "Speed",
+        "Rush Order"
+      ],
+      "archetypes": [
+        "Haste",
+        "Tempo"
+      ],
+      "flavor": "A quick step outside the queue is called professional development.",
+      "decision": "Footwork grants the already-defined Haste/Rush Order token. Its shared Speed bonus, one future draw and expiry are defined once; no bespoke breakaway procedure.",
+      "weakness": "The extra card waits for the next Initiate. Speed changes do not reorder an already determined initiative.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Gain capped Rush Order for +2 Speed and one extra next-Initiate draw. Refreshing the same token never creates a second queued draw.",
+      "artMode": "instruction",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice makes one neat lateral step onto a small clean raised paper floor tile just ahead of upright Bob. One tiny blank folded dispatch form flutters from her rust sash like an expedited delivery slip. They are practicing footwork, not sprinting; clear full feet, no bottom-deck tray, card exchange, words or status UI.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Rush Order"
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "zone": "—",
+      "fullRail": [
+        {
+          "label": "Gain",
+          "value": "Rush Order",
+          "role": "utility"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "status": "Rush Order",
+              "amount": 1,
+              "target": "self"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 2,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S009",
+      "artFile": "ddb-sta-core-009__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-009",
+      "sourceCategory": "Starter",
+      "name": "High Guard",
+      "type": "Defense",
+      "cost": null,
+      "focus": 1,
+      "timing": "Reaction / High; or one Defense Practice",
+      "starterCount": 1,
+      "guard": 2,
+      "zone": "High",
+      "rules": "On Block: deal 1 direct damage to the opponent. Once per turn.",
+      "triggerLabel": "ON BLOCK",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "High",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Guard",
+        "Starter",
+        "Counter",
+        "High"
+      ],
+      "archetypes": [
+        "Counter",
+        "Starter Defense"
+      ],
+      "flavor": "You may read the reply over the top of the folder.",
+      "decision": "An upper guard punishes an overextended attacker with one direct counter point. No revealed-card binding or extra Reversal permission.",
+      "weakness": "It covers High and needs a full Block; its single direct damage cannot produce another combat Hit.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Fully Block a High strike, then the attacker loses 1 HP directly. This is not a new Attack, Reversal or Momentum-producing Hit.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob raises a blue-gray blank folder above his brow to intercept Alice's soft straight High practice punch. The folder's stiff folded outside corner catches her padded forearm during the deflection, a tiny comic physical counter-contact. One clear High block, no second punch or revealed reply card. Two full adult figures, no painful injury or impact symbols.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "loseHP",
+              "target": "opponent",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "High",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "do": [
+            {
+              "verb": "dealDamage",
+              "amount": 1,
+              "target": "opponent"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S010",
+      "artFile": "ddb-sta-core-010__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-010",
+      "sourceCategory": "Starter",
+      "name": "Low Guard",
+      "type": "Defense",
+      "cost": null,
+      "focus": 1,
+      "timing": "Reaction / Low; or one Defense Practice",
+      "starterCount": 1,
+      "guard": 2,
+      "zone": "Low",
+      "rules": "On Block: discard 1 card if able; then draw 1 card. Once per round.",
+      "triggerLabel": "ON BLOCK",
+      "limitLabel": "ONCE / ROUND",
+      "rail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Low",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Guard",
+        "Starter",
+        "Cycle",
+        "Low"
+      ],
+      "archetypes": [
+        "Cycling",
+        "Starter Defense"
+      ],
+      "flavor": "Check the ankle. Check the next form.",
+      "decision": "Reset the hand after a low block. Discard is an effect, not an optional payment: discard if able, then draw. There is no automatic Bad Habit payout.",
+      "weakness": "It covers only Low. With cards still in hand, the exchange can require giving up a useful card.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "After the Block, choose a remaining card to discard, then draw one. With no remaining card, still draw one. Discarding Junk here gives no Bad Habit Focus.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob crouches behind a small padded file folder at shin height, stopping Alice's controlled Low kick. Beside his free hand, exactly one crumpled blank card sits in a modest outgoing tray and exactly one fresh blank card protrudes from a separate incoming tray. A clean single exchange, not literal paper hands. Full connected limbs and no extra feet.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "limit": {
+            "per": "round",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "discard",
+              "target": "self",
+              "amount": 1,
+              "options": {
+                "from": "hand",
+                "controllerChooses": true,
+                "ifAble": true
+              }
+            },
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Guard",
+          "value": 2,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Low",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "do": [
+            {
+              "verb": "discard",
+              "amount": 1,
+              "target": "self"
+            },
+            {
+              "verb": "draw",
+              "amount": 1,
+              "target": "self"
+            }
+          ],
+          "limit": "oncePerRound"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    },
+    {
+      "id": "PF-S011",
+      "artFile": "ddb-sta-core-011__art-v1.png",
+      "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+      "sourceCatalogId": "DDB-STA-CORE-011",
+      "sourceCategory": "Starter",
+      "name": "Wild Swing",
+      "type": "Attack",
+      "cost": null,
+      "focus": 1,
+      "timing": "Yell / normal Reversal if legal",
+      "starterCount": 1,
+      "power": 1,
+      "zone": "Any",
+      "rules": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
+      "rail": [
+        {
+          "label": "Power",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Any",
+          "role": "zone"
+        }
+      ],
+      "tags": [
+        "Starter",
+        "Improvised",
+        "Tradeoff"
+      ],
+      "archetypes": [
+        "Flexible Economy",
+        "Zone Choice"
+      ],
+      "flavor": "The form is flexible. The aim is a developing skill.",
+      "decision": "Choose buying power or swing power with one shared choice. Either total2Focus/Power1, or total1Focus/Power2, before other modifiers; Any zone follows core declaration rules.",
+      "weakness": "The ability is shared across copies once per turn, and its flexible zone begins at only Power 1.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Choose its legal zone normally. The Focus option totals 2 Focus and printed Power 1; the Power option totals 1 Focus and Power 2, before other modifiers.",
+      "artMode": "scene",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Alice makes a broad earnest swing with a floppy rolled blank practice form toward the square paper dummy. Her other connected hand presents exactly one plain small brass purchasing disk on the open palm, conveying buying power versus swing power; the disk is NOT falling as a payment. Exactly one swing, one disk, two arms. Dummy is the original square paper training target, accordion torso/post/square base and no limbs.",
+      "parentReviewPending": false,
+      "effectProgram": [
+        {
+          "action": "choice",
+          "target": "self",
+          "options": [
+            {
+              "label": "gain 1 Focus",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "gainFocus",
+                  "target": "self",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "label": "this strike gets +1 Power",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "modifyAttackPower",
+                  "target": "self",
+                  "amount": 1,
+                  "duration": "thisStrike"
+                }
+              ]
+            }
+          ],
+          "id": "shared-ability-1",
+          "trigger": "onAttackDeclared",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          }
+        }
+      ],
+      "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+      "governingRules": {
+        "snapshot": "redesign/comparison/current-main/rules.json",
+        "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+        "rulings": [
+          "DDB-RUL-003",
+          "DDB-RUL-004",
+          "DDB-RUL-105",
+          "DDB-RUL-110",
+          "DDB-RUL-119"
+        ]
+      },
+      "mechanicsReviewPending": false,
+      "detailsPending": false,
+      "runtimeImplemented": false,
+      "runtimeNotes": [
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+      ],
+      "fullRail": [
+        {
+          "label": "Power",
+          "value": 1,
+          "role": "power"
+        },
+        {
+          "label": "Zone",
+          "value": "Any",
+          "role": "zone"
+        }
+      ],
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "chooseOne",
+              "target": "self",
+              "options": [
+                {
+                  "verb": "gainFocus",
+                  "amount": 1,
+                  "target": "self"
+                },
+                {
+                  "verb": "modifyAttackPower",
+                  "amount": 1,
+                  "target": "self",
+                  "duration": "thisStrike"
+                }
+              ]
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
+      "authoringStandard": "second-printing-shared-effects-01",
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0.5,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "artNeedsRevision": true
+    }
+  ]
+}

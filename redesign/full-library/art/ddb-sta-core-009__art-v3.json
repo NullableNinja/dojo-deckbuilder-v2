@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-STA-CORE-009",
+  "name": "High Guard",
+  "file": "ddb-sta-core-009__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-sta-core-009__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit target: the supplied High Guard illustration. Remove ONLY the unwanted small square paper target on its post and square base in the background. That area must become genuine transparent alpha. Keep exactly Alice and Bob, their exact current poses, naturally connected hands, faces, adult proportions, costumes, all feet, props that they are interacting with, textures, colors, shadows, original scale and landscape canvas. Do not add any new actor, background or object. Do not restage the scene. Preserve genuine transparency. No other changes.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a676f6fa-8b74-4036-9cf6-2760620de879.png",
+  "inspection": "Approved after actual light and dark raw inspection: Two adult actors; connected folder grip and padded punch; unintended target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+  "publicationGate": "Raw visually accepted; independent normalization and matching front verification are checked separately.",
+  "generator": "Included image_gen; reference-based targeted correction"
+}

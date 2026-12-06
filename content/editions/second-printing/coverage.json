@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 238,
-    "blocked": 351,
-    "unprogrammed": 16,
+    "runs": 246,
+    "blocked": 342,
+    "unprogrammed": 17,
     "locked": 41
   },
   "byType": {
     "Attack": {
       "total": 87,
-      "runs": 58,
-      "blocked": 29,
+      "runs": 62,
+      "blocked": 25,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -72,8 +72,8 @@
     },
     "Defense": {
       "total": 57,
-      "runs": 45,
-      "blocked": 12,
+      "runs": 47,
+      "blocked": 10,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 31,
-      "blocked": 39,
+      "runs": 33,
+      "blocked": 37,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -115,8 +115,8 @@
     "Junk": {
       "total": 1,
       "runs": 0,
-      "blocked": 1,
-      "unprogrammed": 0,
+      "blocked": 0,
+      "unprogrammed": 1,
       "locked": 0
     },
     "Weapon": {
@@ -217,10 +217,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "chooseZone zones",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "selectCards from personalDiscard",
       "cardsBlocked": 6
     },
@@ -234,6 +230,10 @@
     },
     {
       "piece": "inspect remainder \"deckTopControllerOrder\"",
+      "cardsBlocked": 5
+    },
+    {
+      "piece": "chooseZone zones",
       "cardsBlocked": 5
     },
     {
@@ -541,54 +541,49 @@
       "runnableAfter": 58
     },
     {
-      "piece": "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike",
+      "piece": "handler paperfu.nextAttackArmorTransform",
       "finishes": 1,
       "runnableAfter": 59
     },
     {
-      "piece": "procedure breathingDrillNextAttack",
+      "piece": "inspect option origin, handler, select",
       "finishes": 1,
       "runnableAfter": 60
     },
     {
-      "piece": "procedure centerGuardNextMidAttackPower",
+      "piece": "eligibility ownAttackHitTargetStillHasArmor",
       "finishes": 1,
       "runnableAfter": 61
     },
     {
-      "piece": "handler paperfu.nextAttackArmorTransform",
+      "piece": "eligibility ownNormalReversalHit",
       "finishes": 1,
       "runnableAfter": 62
     },
     {
-      "piece": "inspect option origin, handler, select",
+      "piece": "handler paperfu.attackPlayBudget",
       "finishes": 1,
       "runnableAfter": 63
     },
     {
-      "piece": "eligibility ownAttackHitTargetStillHasArmor",
+      "piece": "handler paperfu.ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 64
     },
     {
-      "piece": "eligibility ownNormalReversalHit",
+      "piece": "handler paperfu.removeStatusAndRemember",
       "finishes": 1,
       "runnableAfter": 65
     },
     {
-      "piece": "handler paperfu.attackPlayBudget",
+      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
       "finishes": 1,
       "runnableAfter": 66
     },
     {
-      "piece": "handler paperfu.ignoreGuardComponent",
+      "piece": "choice operation preventPendingStatusHPLoss",
       "finishes": 1,
       "runnableAfter": 67
-    },
-    {
-      "piece": "handler paperfu.removeStatusAndRemember",
-      "finishes": 1,
-      "runnableAfter": 68
     }
   ],
   "contractExtensions": [
@@ -16383,21 +16378,12 @@
       "catalogId": "DDB-STA-CORE-001",
       "name": "Bad Habit",
       "type": "Junk",
-      "status": "blocked",
-      "blockers": [
-        "limit shared by player+coreBadHabitAction",
-        "procedure coreBadHabitYellDiscard"
-      ],
+      "status": "unprogrammed",
+      "blockers": [],
       "needs": {
-        "triggers": [
-          "activate"
-        ],
-        "actions": [
-          "conditional"
-        ],
-        "targets": [
-          "self"
-        ],
+        "triggers": [],
+        "actions": [],
+        "targets": [],
         "statuses": [],
         "conditions": [],
         "resolvers": []
@@ -16407,75 +16393,15 @@
       "catalogId": "DDB-STA-CORE-002",
       "name": "Basic Body Kick",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition previousActualAttackThisYellDeclaredZone",
-        "condition previousActualAttackThisYellSameOpponent"
-      ],
-      "needs": {
-        "triggers": [
-          "onAttackDeclared"
-        ],
-        "actions": [
-          "conditional",
-          "modifyAttackPower"
-        ],
-        "targets": [
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "phase",
-          "previousActualAttackThisYellDeclaredZone",
-          "previousActualAttackThisYellSameOpponent"
-        ],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-STA-CORE-003",
-      "name": "Basic Jab",
-      "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "inspect option zone, optional, destinations, private, oncePerAttackCardNotStrike"
-      ],
-      "needs": {
-        "triggers": [
-          "afterResolve"
-        ],
-        "actions": [
-          "conditional",
-          "inspect"
-        ],
-        "targets": [
-          "self"
-        ],
-        "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "phase"
-        ],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-STA-CORE-004",
-      "name": "Basic Shin Kick",
-      "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "native effect combat.modifySpeed",
-        "procedure recordedTargetShinSpeedPenalty"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
         ],
         "actions": [
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -16486,19 +16412,66 @@
       }
     },
     {
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "type": "Attack",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit"
+        ],
+        "actions": [
+          "conditional",
+          "draw"
+        ],
+        "targets": [
+          "self"
+        ],
+        "statuses": [],
+        "conditions": [],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "type": "Attack",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit"
+        ],
+        "actions": [
+          "applyStatus",
+          "conditional"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Crumpled"
+        ],
+        "conditions": [],
+        "resolvers": []
+      }
+    },
+    {
       "catalogId": "DDB-STA-CORE-005",
       "name": "Breathing Drill",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "procedure breathingDrillNextAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "conditional"
+          "conditional",
+          "heal",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -16512,21 +16485,22 @@
       "catalogId": "DDB-STA-CORE-006",
       "name": "Center Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "procedure centerGuardNextMidAttackPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
         ],
         "actions": [
+          "applyStatus",
           "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -16543,13 +16517,11 @@
         ],
         "actions": [
           "choice",
-          "conditional",
-          "discard",
+          "draw",
           "modifyGuard"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16560,24 +16532,22 @@
       "catalogId": "DDB-STA-CORE-008",
       "name": "Footwork Drill",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "native effect combat.modifySpeed",
-        "procedure footworkDrillBreakaway"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
-          "conditional",
-          "draw"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -16586,30 +16556,22 @@
       "catalogId": "DDB-STA-CORE-009",
       "name": "High Guard",
       "type": "Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition hasIndependentlyLegalAttackInHandForImmediateReversal",
-        "condition normalReversalAvailable (operator, value)",
-        "cost conditional",
-        "procedure highGuardShownNormalReversalPower",
-        "procedure revealOneLegalAttackInHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "conditional",
+          "loseHP"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "hasIndependentlyLegalAttackInHandForImmediateReversal",
-          "normalReversalAvailable"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -16624,7 +16586,6 @@
           "onBlock"
         ],
         "actions": [
-          "choice",
           "conditional",
           "discard",
           "draw"
@@ -16633,9 +16594,7 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "attackHasTag"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -16643,35 +16602,22 @@
       "catalogId": "DDB-STA-CORE-011",
       "name": "Wild Swing",
       "type": "Attack",
-      "status": "blocked",
-      "blockers": [
-        "choice wrapper window, oncePerCardPlayNotStrike",
-        "chooseZone zones",
-        "condition printedFocusGainAfterOtherReductions",
-        "cost conditional",
-        "native effect combat.chooseZone",
-        "procedure forgoPrintedFocusBeforeGain"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
         ],
         "actions": [
           "choice",
-          "chooseZone",
-          "conditional",
+          "gainFocus",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "phase",
-          "printedFocusGainAfterOtherReductions"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },

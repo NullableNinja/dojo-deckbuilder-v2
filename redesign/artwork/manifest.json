@@ -18810,7 +18810,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
         "catalogId": "DDB-DEQ-CORE-013",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-013.png",
@@ -18897,7 +18897,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
         "catalogId": "DDB-DEQ-CORE-014",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-014.png",
@@ -18984,7 +18984,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
         "catalogId": "DDB-DEQ-CORE-015",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-015.png",
@@ -19071,7 +19071,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
         "catalogId": "DDB-DEQ-CORE-016",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-016.png",
@@ -19158,7 +19158,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
         "catalogId": "DDB-DEQ-CORE-017",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-017.png",
@@ -19245,7 +19245,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
         "catalogId": "DDB-DEQ-CORE-018",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-018.png",
@@ -19332,7 +19332,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
         "catalogId": "DDB-DEQ-CORE-019",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-019.png",
@@ -19419,7 +19419,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
         "catalogId": "DDB-DEQ-CORE-020",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-020.png",
@@ -19506,7 +19506,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
         "catalogId": "DDB-DEQ-CORE-021",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-021.png",
@@ -19593,7 +19593,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
         "catalogId": "DDB-DEQ-CORE-022",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-022.png",
@@ -19680,7 +19680,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
         "catalogId": "DDB-DEQ-CORE-023",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-023.png",
@@ -19767,7 +19767,7 @@
         "width": 1448
       },
       "rawJob": {
-        "cardPng": null,
+        "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
         "catalogId": "DDB-DEQ-CORE-024",
         "category": "Defense Equipment",
         "imageUrl": "/artwork/DDB-DEQ-CORE-024.png",
@@ -25834,6 +25834,963 @@
         ],
         "transparentPaddingVerified": true
       },
+      "catalogId": "DDB-STA-CORE-001",
+      "category": "Starter",
+      "contentBounds": [
+        44,
+        33,
+        1491,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-001.png",
+      "name": "Bad Habit",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-001.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "5d702558123e7f3e98d63b83bf99fb7d4bc56a62b396fd28d48dbfeb099999f0",
+      "outputSha256": "a7c58f2e3137b2672edbd439a587be5652b3a2a51321bfdd19216889deb274c5",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": "starters/output/rebuilt/DDB-STA-CORE-001__bad-habit__new.png",
+        "catalogId": "DDB-STA-CORE-001",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-001.png",
+        "name": "Bad Habit",
+        "output": "redesign/artwork/DDB-STA-CORE-001.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-001__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-001__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        0,
+        1447,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "ea8cfb5c55dad1a71e8d0977488decd696c7719e8c759f576680d5a72c7fafc1",
+      "sourceSha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-002",
+      "category": "Starter",
+      "contentBounds": [
+        77,
+        33,
+        1474,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-002.png",
+      "name": "Basic Body Kick",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-002.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "82e3b2866924cae96cf0d667a1fa7148ff5e9f5226cb7f41818a41e689122028",
+      "outputSha256": "626d6c7da6166df08f6c1a421146c76b12867bb1ef9d3b88919d6db197146d18",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-002",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-002.png",
+        "name": "Basic Body Kick",
+        "output": "redesign/artwork/DDB-STA-CORE-002.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-002__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "sourceContentBounds": [
+        33,
+        0,
+        1430,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "ca7c53987ce39ac906cf0edeb520f4f6acfc52ee9325506a241da6bfa4dfcadc",
+      "sourceSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-003",
+      "category": "Starter",
+      "contentBounds": [
+        44,
+        42,
+        1460,
+        1095
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-003.png",
+      "name": "Basic Jab",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-003.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "3b9f2a47ae70e1d36cc620e804908697d934d9eff2a00a2b9d3c01a6e0440529",
+      "outputSha256": "bbe580d4ef68c4cb8ae5d11544e8a8ab35609de2dae590ac4d25081b9e765607",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-003",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-003.png",
+        "name": "Basic Jab",
+        "output": "redesign/artwork/DDB-STA-CORE-003.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-003__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-003__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        9,
+        1416,
+        1062
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "0a47e5db0c167e79567ba4643248eacce12e3c7ce45d033edea5ea61dcf9b38f",
+      "sourceSha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-004",
+      "category": "Starter",
+      "contentBounds": [
+        53,
+        48,
+        1478,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-004.png",
+      "name": "Basic Shin Kick",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-004.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "063c8c8ab9da611c84151ee229d9663d77906d2bbd875cad46af0537813bba7d",
+      "outputSha256": "44384425d04c366f30c8d90af034a51c2667949dde82fbc4abaf5d882929d964",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-004",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-004.png",
+        "name": "Basic Shin Kick",
+        "output": "redesign/artwork/DDB-STA-CORE-004.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-004__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-004__art-v2.png",
+      "sourceContentBounds": [
+        9,
+        15,
+        1434,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "50941c80ea487e3feef2f07da0cbb3408bc0ea62cc07e63e38a9930159e82933",
+      "sourceSha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-005",
+      "category": "Starter",
+      "contentBounds": [
+        69,
+        60,
+        1470,
+        1099
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-005.png",
+      "name": "Breathing Drill",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-005.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "67b310c6722023f8a2e8f46c7d28f08cab1f3d3e76f9fa9f32965cd47ae95435",
+      "outputSha256": "e83999e991f699713f08012f16f7538a87928f4540af16feca26ed0add43036b",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-005",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-005.png",
+        "name": "Breathing Drill",
+        "output": "redesign/artwork/DDB-STA-CORE-005.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-005__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-005__art-v2.png",
+      "sourceContentBounds": [
+        25,
+        27,
+        1426,
+        1066
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "4cf2b4c5ec6a8638d4b3faa3cc88f1a059dc3da7d373f240b8e5273aad12fa32",
+      "sourceSha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-006",
+      "category": "Starter",
+      "contentBounds": [
+        65,
+        59,
+        1428,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-006.png",
+      "name": "Center Guard",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-006.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "ab6ee45c3eff79f4c9671fd5200c6c09ac0f7077de29872785cd9a11f35b4ac4",
+      "outputSha256": "cd224068c62da8035e2a17e85006f9a90b8e3b020619e1fdc474db7c30e538b7",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-006",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-006.png",
+        "name": "Center Guard",
+        "output": "redesign/artwork/DDB-STA-CORE-006.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-006__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "sourceContentBounds": [
+        21,
+        26,
+        1384,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "95320a1440709b7d27eb8a77e48cb7dab9183a6022f3e73d2def578963452a29",
+      "sourceSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-007",
+      "category": "Starter",
+      "contentBounds": [
+        44,
+        49,
+        1470,
+        1103
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-007.png",
+      "name": "Cover Up",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-007.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "cd82633085ac95139276b7faf4dab658d7683acb78c93d1941ed7ab13fd8a8d2",
+      "outputSha256": "c6e54afd27ee3b6b65bed31cb074c00a4c6da17d50c2b8c0ca0370a7b6eadc25",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-007",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-007.png",
+        "name": "Cover Up",
+        "output": "redesign/artwork/DDB-STA-CORE-007.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-007__art-v2.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "sourceContentBounds": [
+        0,
+        16,
+        1426,
+        1070
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "6c8457cf4c5d1d22d10f4cb81c5595ba1c575c8459cd87d26b39da6df880fbc7",
+      "sourceSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-008",
+      "category": "Starter",
+      "contentBounds": [
+        80,
+        74,
+        1479,
+        1095
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-008.png",
+      "name": "Footwork Drill",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-008.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "dd0f5f043850268bb549f4b668279974344bf8165a82c50ea2e2df4dc1a0ac31",
+      "outputSha256": "c651dc66d7a23e850a12261d6618908c10e83f859c4fc3bcfca4dc8322c78765",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-008",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-008.png",
+        "name": "Footwork Drill",
+        "output": "redesign/artwork/DDB-STA-CORE-008.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-008__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "sourceContentBounds": [
+        36,
+        41,
+        1435,
+        1062
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "b41af6cf34d50a1819d217ba313d2041414c59542dd9f31491cbb9db9a6cc0f2",
+      "sourceSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-009",
+      "category": "Starter",
+      "contentBounds": [
+        46,
+        44,
+        1483,
+        1119
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-009.png",
+      "name": "High Guard",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-009.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "a921abc92ccaca44c9997d1e47de2892a6f8d7fd4a26a7ddad8783fea1352005",
+      "outputSha256": "892107d02a1d96c3a0e0c763ba1aa8a99184c5bc55a57ed98549223193466fd5",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-009",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-009.png",
+        "name": "High Guard",
+        "output": "redesign/artwork/DDB-STA-CORE-009.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-009__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "sourceContentBounds": [
+        2,
+        11,
+        1439,
+        1086
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "45a228cd2b7edd00d6c1996f6b6bdf2ce687a48425519a6acb3af7845525eb01",
+      "sourceSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-010",
+      "category": "Starter",
+      "contentBounds": [
+        44,
+        49,
+        1475,
+        1103
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-010.png",
+      "name": "Low Guard",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-010.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "9ab455b44e36fde0b73f94f537df29b47a6cf90766a5c306d8fb6c6956ebc820",
+      "outputSha256": "f85606cfee44962a39cd2c5e4b491180f98ef1bd2cdcc3a71db0c24853588d99",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": null,
+        "catalogId": "DDB-STA-CORE-010",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-010.png",
+        "name": "Low Guard",
+        "output": "redesign/artwork/DDB-STA-CORE-010.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-010__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        16,
+        1431,
+        1070
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "ddec44c06c7f245d4dc9ce30441a026279d28772c3d7b8bf4419dd075470ece8",
+      "sourceSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
+      "catalogId": "DDB-STA-CORE-011",
+      "category": "Starter",
+      "contentBounds": [
+        44,
+        54,
+        1474,
+        1101
+      ],
+      "cropped": false,
+      "exactNativePixels": true,
+      "imageUrl": "/artwork/DDB-STA-CORE-011.png",
+      "name": "Wild Swing",
+      "offsets": {
+        "x": 44,
+        "y": 33
+      },
+      "output": "redesign/artwork/DDB-STA-CORE-011.png",
+      "outputDimensions": {
+        "height": 1152,
+        "width": 1536
+      },
+      "outputMode": "RGBA",
+      "outputPixelSha256": "dc23a375566f97e400598a8493cd2d1010f8ed4df6e3fc0df38c02d5c5698030",
+      "outputSha256": "7007a0dfdb10d350e838e402fc74ebb22b5db759eec425846924679265c43e7a",
+      "placedDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "rawJob": {
+        "cardPng": "starters/output/rebuilt/DDB-STA-CORE-011__wild-swing__new.png",
+        "catalogId": "DDB-STA-CORE-011",
+        "category": "Starter",
+        "imageUrl": "/artwork/DDB-STA-CORE-011.png",
+        "name": "Wild Swing",
+        "output": "redesign/artwork/DDB-STA-CORE-011.png",
+        "retained": false,
+        "source": "redesign/starters/art/ddb-sta-core-011__art-v3.png"
+      },
+      "rawProvenance": {
+        "rawFilesCopied": false,
+        "recordIds": [],
+        "selectedSourceAssetId": "sha256:30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+        "sourceClass": "selected-independent-illustration",
+        "upstream": []
+      },
+      "resized": false,
+      "retained": false,
+      "scale": 1.0,
+      "scaleRatio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "source": "redesign/starters/art/ddb-sta-core-011__art-v3.png",
+      "sourceContentBounds": [
+        0,
+        21,
+        1430,
+        1068
+      ],
+      "sourceDimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "sourceFormat": "PNG",
+      "sourceMode": "RGBA",
+      "sourcePixelSha256": "3b6153b151a4e7e0d95aefd4b35239fe9ddec6a3028b19188730915f27ab9c36",
+      "sourceSha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+      "sourceUnchanged": true,
+      "upscaled": false
+    },
+    {
+      "actualScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "alpha": {
+        "outputExtrema": [
+          0,
+          255
+        ],
+        "placedChannelPreserved": true,
+        "sourceExtrema": [
+          0,
+          255
+        ],
+        "transparentPaddingVerified": true
+      },
       "catalogId": "DDB-WPN-CORE-001",
       "category": "Weapon",
       "contentBounds": [
@@ -31821,7 +32778,7 @@
       "upscaled": false
     }
   ],
-  "availableCount": 343,
+  "availableCount": 354,
   "canvas": {
     "background": "transparent",
     "backgroundRgba": [
@@ -31839,9 +32796,9 @@
   "contract": "redesign/full-library/artwork-contract.json",
   "contractSha256": "cfbe7fd60bd622089c76c4b31279c952cfc33a15d153060ac43abd9f3f4a6999",
   "downsampledCount": 1,
-  "exportedCount": 343,
+  "exportedCount": 354,
   "input": "redesign/full-library/artwork-jobs.json",
-  "inputSha256": "00517222dd05fe0f1b54aa6bd163a0577268368dac021f0b81cdec2e00058092",
+  "inputSha256": "bd4967680111c9290c3dc21154d058785f60260d67cbc054e122886cdd686735",
   "kind": "independent-illustration-export",
   "missing": [],
   "missingCount": 0,
@@ -35902,6 +36859,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1572493,
+      "catalogIds": [
+        "DDB-STA-CORE-006"
+      ],
+      "contentBounds": [
+        21,
+        26,
+        1384,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-006__art-v3.png"
+      ],
+      "pixelSha256": "95320a1440709b7d27eb8a77e48cb7dab9183a6022f3e73d2def578963452a29",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "unchanged": true
+    },
+    {
       "bytes": 1824033,
       "catalogIds": [
         "DDB-ATK-CORE-033"
@@ -36414,6 +37399,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1608525,
+      "catalogIds": [
+        "DDB-STA-CORE-002"
+      ],
+      "contentBounds": [
+        33,
+        0,
+        1430,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-002__art-v2.png"
+      ],
+      "pixelSha256": "ca7c53987ce39ac906cf0edeb520f4f6acfc52ee9325506a241da6bfa4dfcadc",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "unchanged": true
+    },
+    {
       "bytes": 1742421,
       "catalogIds": [
         "DDB-ATK-PPR-010"
@@ -36863,6 +37876,34 @@
         "selected-native"
       ],
       "sha256": "2f1fa6e4e21e7621250d6b2c510bc6bfd3679ca3046e9ea634809b461d03932b",
+      "unchanged": true
+    },
+    {
+      "bytes": 1568751,
+      "catalogIds": [
+        "DDB-STA-CORE-011"
+      ],
+      "contentBounds": [
+        0,
+        21,
+        1430,
+        1068
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-011__art-v3.png"
+      ],
+      "pixelSha256": "3b6153b151a4e7e0d95aefd4b35239fe9ddec6a3028b19188730915f27ab9c36",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
       "unchanged": true
     },
     {
@@ -38315,6 +39356,90 @@
         "upstream-native"
       ],
       "sha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+      "unchanged": true
+    },
+    {
+      "bytes": 744979,
+      "catalogIds": [
+        "DDB-STA-CORE-005"
+      ],
+      "contentBounds": [
+        25,
+        27,
+        1426,
+        1066
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-005__art-v2.png"
+      ],
+      "pixelSha256": "4cf2b4c5ec6a8638d4b3faa3cc88f1a059dc3da7d373f240b8e5273aad12fa32",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+      "unchanged": true
+    },
+    {
+      "bytes": 2278044,
+      "catalogIds": [
+        "DDB-STA-CORE-007"
+      ],
+      "contentBounds": [
+        0,
+        16,
+        1426,
+        1070
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-007__art-v2.png"
+      ],
+      "pixelSha256": "6c8457cf4c5d1d22d10f4cb81c5595ba1c575c8459cd87d26b39da6df880fbc7",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "unchanged": true
+    },
+    {
+      "bytes": 1836875,
+      "catalogIds": [
+        "DDB-STA-CORE-001"
+      ],
+      "contentBounds": [
+        0,
+        0,
+        1447,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-001__art-v2.png"
+      ],
+      "pixelSha256": "ea8cfb5c55dad1a71e8d0977488decd696c7719e8c759f576680d5a72c7fafc1",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
       "unchanged": true
     },
     {
@@ -40822,6 +41947,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1435481,
+      "catalogIds": [
+        "DDB-STA-CORE-004"
+      ],
+      "contentBounds": [
+        9,
+        15,
+        1434,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-004__art-v2.png"
+      ],
+      "pixelSha256": "50941c80ea487e3feef2f07da0cbb3408bc0ea62cc07e63e38a9930159e82933",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "unchanged": true
+    },
+    {
       "bytes": 1292290,
       "catalogIds": [
         "DDB-DEQ-CORE-008"
@@ -41189,6 +42342,34 @@
         "upstream-native"
       ],
       "sha256": "8d8ba2a4db3f5b34e30e2d094335ca628836a32cfc6e7d77cc2e6f22a76561d8",
+      "unchanged": true
+    },
+    {
+      "bytes": 1417724,
+      "catalogIds": [
+        "DDB-STA-CORE-003"
+      ],
+      "contentBounds": [
+        0,
+        9,
+        1416,
+        1062
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-003__art-v2.png"
+      ],
+      "pixelSha256": "0a47e5db0c167e79567ba4643248eacce12e3c7ce45d033edea5ea61dcf9b38f",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
       "unchanged": true
     },
     {
@@ -42530,6 +43711,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1484786,
+      "catalogIds": [
+        "DDB-STA-CORE-008"
+      ],
+      "contentBounds": [
+        36,
+        41,
+        1435,
+        1062
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-008__art-v3.png"
+      ],
+      "pixelSha256": "b41af6cf34d50a1819d217ba313d2041414c59542dd9f31491cbb9db9a6cc0f2",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "unchanged": true
+    },
+    {
       "bytes": 2163415,
       "catalogIds": [
         "DDB-ATK-CORE-015"
@@ -42727,6 +43936,34 @@
         "selected-native"
       ],
       "sha256": "b2bef43a43bc92a0630c4aa0e172b8869d5a0512abedcf80263807ab886177aa",
+      "unchanged": true
+    },
+    {
+      "bytes": 1518415,
+      "catalogIds": [
+        "DDB-STA-CORE-010"
+      ],
+      "contentBounds": [
+        0,
+        16,
+        1431,
+        1070
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-010__art-v3.png"
+      ],
+      "pixelSha256": "ddec44c06c7f245d4dc9ce30441a026279d28772c3d7b8bf4419dd075470ece8",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
       "unchanged": true
     },
     {
@@ -44246,6 +45483,34 @@
       "unchanged": true
     },
     {
+      "bytes": 1612257,
+      "catalogIds": [
+        "DDB-STA-CORE-009"
+      ],
+      "contentBounds": [
+        2,
+        11,
+        1439,
+        1086
+      ],
+      "dimensions": {
+        "height": 1086,
+        "width": 1448
+      },
+      "format": "PNG",
+      "id": "sha256:da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "mode": "RGBA",
+      "paths": [
+        "redesign/starters/art/ddb-sta-core-009__art-v3.png"
+      ],
+      "pixelSha256": "45a228cd2b7edd00d6c1996f6b6bdf2ce687a48425519a6acb3af7845525eb01",
+      "roles": [
+        "selected-native"
+      ],
+      "sha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "unchanged": true
+    },
+    {
       "bytes": 1917208,
       "catalogIds": [
         "DDB-DEQ-CORE-019"
@@ -45751,6 +47016,6 @@
     "pillow": "13.0.0",
     "zlib": "1.3.2"
   },
-  "totalJobs": 343,
-  "unresizedCount": 342
+  "totalJobs": 354,
+  "unresizedCount": 353
 }

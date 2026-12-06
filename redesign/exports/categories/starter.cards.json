@@ -27,7 +27,7 @@
       "stats": {
         "Power / Guard": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-001.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-001",
@@ -45,10 +45,10 @@
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cash in one habit for the core single Focus, retain Junk for a card that specifically uses it, or invest in permanent thinning.",
-        "Playtest Focus": "The other four copies have no general Focus action that turn. Playing, revealing, or discarding Junk for another cost creates no automatic payout.",
+        "Design Purpose": "The familiar mistake is retained as starter-only Junk. The core discard action stays in core rules rather than a bespoke card resolver.",
+        "Playtest Focus": "Five copies dilute your draws; the core action converts only one per Yell.",
         "Trigger / Requirement": "CORE BAD HABIT ACTION",
-        "Limit": "ONE BAD HABIT DISCARD / YOUR YELL",
+        "Limit": "ONE BAD HABIT / YOUR YELL",
         "Power / Guard": "—",
         "Starter Copies": 5
       },
@@ -72,22 +72,22 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell / normal Reversal if legal",
-      "rulesText": "During your Yell, once per turn across copies, if your previous Attack this Yell was High against this opponent, this strike gets +1 Attack Power.",
+      "rulesText": "On Hit: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Ask them to raise their guard. Submit the kick downstairs.",
       "tags": [
         "Kick",
         "Leg",
         "Starter",
-        "Sequence"
+        "Setup"
       ],
       "buildPaths": [
-        "Zone Combo",
+        "Combo",
         "Starter Aggro"
       ],
       "stats": {
         "Attack Power": "2"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-002.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-002",
@@ -100,15 +100,15 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell / normal Reversal if legal",
-        "Rules Text": "During your Yell, once per turn across copies, if your previous Attack this Yell was High against this opponent, this strike gets +1 Attack Power.",
+        "Rules Text": "On Hit: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Ask them to raise their guard. Submit the kick downstairs.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Play the High opener first to lift the opponent's attention, or use the Mid kick immediately when its zone matters more than the extra point.",
-        "Playtest Focus": "It needs a previous actual High Attack against the same opponent in this Yell. A Low opener, a different opponent, or an off-turn Reversal supplies no bonus.",
-        "Trigger / Requirement": "FOLLOW A HIGH ATTACK",
-        "Limit": "ONCE / YOUR TURN; SAME OPPONENT",
+        "Design Purpose": "A successful body shot creates the opening for the next strike, using the same next-Attack primitive as training cards.",
+        "Playtest Focus": "The kick must Hit and you must still have another Attack to use the opening.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2",
         "Starter Copies": 1
       },
@@ -132,22 +132,22 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Yell / normal Reversal if legal",
-      "rulesText": "Once per turn across copies, after this resolves during your Yell, you may look at the top card of your deck. Put it back on top or on the bottom.",
+      "rulesText": "On Hit: draw 1 card. Once per turn.",
       "flavorText": "A short inquiry into the condition of your next decision.",
       "tags": [
         "Punch",
         "Hand",
         "Starter",
-        "Deck Control"
+        "Draw"
       ],
       "buildPaths": [
-        "Starter Precision",
-        "Deck Smoothing"
+        "Draw",
+        "Starter Aggro"
       ],
       "stats": {
-        "Attack Power": "2"
+        "Attack Power": "1"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-003.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-003",
@@ -160,16 +160,16 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell / normal Reversal if legal",
-        "Rules Text": "Once per turn across copies, after this resolves during your Yell, you may look at the top card of your deck. Put it back on top or on the bottom.",
+        "Rules Text": "On Hit: draw 1 card. Once per turn.",
         "Flavor Text": "A short inquiry into the condition of your next decision.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Use the jab before a real draw to check what is coming, then keep a useful top card or postpone an awkward one.",
-        "Playtest Focus": "It adds no card to hand, sees only one available card, and does nothing to an empty deck. Outside your Yell it is only the ordinary High strike.",
-        "Trigger / Requirement": "AFTER YOUR JAB",
-        "Limit": "ONCE / YOUR TURN; INSPECT ONE",
-        "Attack Power": "2",
+        "Design Purpose": "Trade raw damage for one bounded draw when the probing jab connects. No top-card inspection or private history binding.",
+        "Playtest Focus": "Power 1 makes the draw easy to deny with a matching Defense or protection.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "1",
         "Starter Copies": 1
       },
       "deck": "Starter Deck",
@@ -192,22 +192,22 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Yell / normal Reversal if legal",
-      "rulesText": "On Hit, the target gets -1 Speed for the rest of this turn (minimum 0). This penalty does not stack across copies.",
+      "rulesText": "On Hit: give the opponent 1 Crumpled. Once per turn.",
       "flavorText": "One small kick. One noticeably shorter stride.",
       "tags": [
         "Kick",
         "Leg",
         "Starter",
-        "Speed"
+        "Crumpled"
       ],
       "buildPaths": [
-        "Tempo Setup",
+        "Status",
         "Starter Pressure"
       ],
       "stats": {
         "Attack Power": "2"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-004.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-004",
@@ -220,15 +220,15 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell / normal Reversal if legal",
-        "Rules Text": "On Hit, the target gets -1 Speed for the rest of this turn (minimum 0). This penalty does not stack across copies.",
+        "Rules Text": "On Hit: give the opponent 1 Crumpled. Once per turn.",
         "Flavor Text": "One small kick. One noticeably shorter stride.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Lead with a Low Hit to gain a brief Speed edge for later combats, or spend the card as an ordinary legal Reversal when the Low route is open.",
-        "Playtest Focus": "A Block applies no penalty. The effect ends with the current turn, never changes locked initiative, and cannot stack into a round-long movement lock.",
-        "Trigger / Requirement": "ON HIT: SHORT STEP",
-        "Limit": "THIS TURN ONLY; NONSTACKING",
+        "Design Purpose": "The low kick buckles the opponent for a follow-up. Crumpled teaches the existing vulnerability status without a separate Speed-penalty procedure.",
+        "Playtest Focus": "The low kick must Hit; the opponent can remove the vulnerability or prevent a later Hit.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2",
         "Starter Copies": 1
       },
@@ -252,22 +252,22 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Your Yell",
-      "rulesText": "Your next Attack this turn gets +1 Power on its first strike. If you have played no Attacks this turn, it also gains Flow. Neither benefit stacks across copies.",
+      "rulesText": "As you play this: heal 1 HP; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Inhale before the demonstration. Exhale after the incident.",
       "tags": [
         "Kata",
-        "Flow",
         "Starter",
-        "Setup"
+        "Setup",
+        "Healing"
       ],
       "buildPaths": [
-        "Flow Entry",
-        "Starter Sequence"
+        "Combo",
+        "Recovery"
       ],
       "stats": {
         "Power / Guard": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-005.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-005",
@@ -280,15 +280,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Your Yell",
-        "Rules Text": "Your next Attack this turn gets +1 Power on its first strike. If you have played no Attacks this turn, it also gains Flow. Neither benefit stacks across copies.",
+        "Rules Text": "As you play this: heal 1 HP; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Inhale before the demonstration. Exhale after the incident.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take a breath before your first Attack to earn Flow, or use it later for a smaller power-only setup when you need the damage threshold.",
-        "Playtest Focus": "The card draws nothing itself. Its power and Flow permission expire with the next Attack or turn end, and normal Flow still draws only once per turn.",
-        "Trigger / Requirement": "BEFORE YOUR NEXT ATTACK",
-        "Limit": "NEXT ATTACK THIS TURN; NO STACKING",
+        "Design Purpose": "A controlled breath recovers one HP and prepares the next strike. It no longer invents a card-specific Flow-grant watcher.",
+        "Playtest Focus": "It spends a card on preparation and gives only a small recovery; unused Power expires this turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Power / Guard": "—",
         "Starter Copies": 1
       },
@@ -312,22 +312,22 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Reaction / Mid; or one Defense Practice",
-      "rulesText": "If this Blocks, your next Mid Attack this round gets +1 Attack Power on its first strike. This bonus does not stack across copies.",
+      "rulesText": "On Block: gain 1 Barrier. Once per turn.",
       "flavorText": "The elbow stays in. The reply goes straight out.",
       "tags": [
         "Guard",
         "Starter",
-        "Counter",
-        "Mid"
+        "Mid",
+        "Barrier"
       ],
       "buildPaths": [
-        "Counter Setup",
+        "Fortress",
         "Starter Defense"
       ],
       "stats": {
         "Guard": "2"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-006.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-006",
@@ -340,15 +340,15 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Reaction / Mid; or one Defense Practice",
-        "Rules Text": "If this Blocks, your next Mid Attack this round gets +1 Attack Power on its first strike. This bonus does not stack across copies.",
+        "Rules Text": "On Block: gain 1 Barrier. Once per turn.",
         "Flavor Text": "The elbow stays in. The reply goes straight out.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Save Center Guard for a real Mid strike to prepare a same-height answer, or spend your single Defense Practice on its printed Focus without that payoff.",
-        "Playtest Focus": "Only an actual Block creates the bonus; High and Low attacks bypass the guard. The prepared answer must be Mid and used before round end.",
-        "Trigger / Requirement": "IF BLOCKED: CENTER RETURN",
-        "Limit": "NEXT MID ATTACK THIS ROUND",
+        "Design Purpose": "A stable center guard leaves a small protective reserve. Use the existing finite Barrier pool, cap and expiry.",
+        "Playtest Focus": "Only a full Block earns the reserve, and one Barrier cannot absorb direct or status damage.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -372,22 +372,22 @@
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction / any zone; or one Defense Practice",
-      "rulesText": "When playing this, you may discard 1 Attack from hand for +1 Guard. If you do, you cannot make a Reversal from this Block.",
+      "rulesText": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
       "flavorText": "The safest technique is briefly forgetting you intended to fight back.",
       "tags": [
         "Guard",
         "Starter",
-        "Discard",
-        "Tradeoff"
+        "Tradeoff",
+        "Draw"
       ],
       "buildPaths": [
-        "Emergency Defense",
-        "Offense for Protection"
+        "Flexible Defense",
+        "Draw"
       ],
       "stats": {
         "Guard": "1"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-007.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-007",
@@ -400,15 +400,15 @@
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction / any zone; or one Defense Practice",
-        "Rules Text": "When playing this, you may discard 1 Attack from hand for +1 Guard. If you do, you cannot make a Reversal from this Block.",
+        "Rules Text": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
         "Flavor Text": "The safest technique is briefly forgetting you intended to fight back.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep the Attack for offense and settle for Guard 1, or pay it to reach Guard 2 when one more point prevents a damaging Hit.",
-        "Playtest Focus": "The stronger cover costs a real Attack and forfeits this Block's normal Reversal. It still uses the strike's one Defense allowance.",
-        "Trigger / Requirement": "OPTIONAL ATTACK DISCARD",
-        "Limit": "+1 GUARD; GIVE UP THIS COUNTER",
+        "Design Purpose": "Choose the closed flap for more Guard or peek out for a card. Resolve the choice at declaration; no mid-damage decision or special Reversal cancellation.",
+        "Playtest Focus": "Taking the card leaves only Guard 1; taking the extra Guard gives no card.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Guard": "1",
         "Starter Copies": 1
       },
@@ -432,22 +432,22 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Your Yell",
-      "rulesText": "Once/turn across copies, your active fighter gets +2 Speed until round end (nonstacking). If this makes them the sole fastest active fighter, gain 1 Focus; you may then bottom-deck 1 hand card to draw 1.",
+      "rulesText": "As you play this: gain 1 Rush Order. Once per turn.",
       "flavorText": "A quick step outside the queue is called professional development.",
       "tags": [
         "Kata",
-        "Deck Control",
         "Starter",
-        "Speed"
+        "Speed",
+        "Rush Order"
       ],
       "buildPaths": [
-        "Tempo Setup",
-        "Conditional Cycling"
+        "Haste",
+        "Tempo"
       ],
       "stats": {
         "Power / Guard": "—"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-008.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-008",
@@ -460,15 +460,15 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Your Yell",
-        "Rules Text": "Once/turn across copies, your active fighter gets +2 Speed until round end (nonstacking). If this makes them the sole fastest active fighter, gain 1 Focus; you may then bottom-deck 1 hand card to draw 1.",
+        "Rules Text": "As you play this: gain 1 Rush Order. Once per turn.",
         "Flavor Text": "A quick step outside the queue is called professional development.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cross a real Speed threshold before spending Tempo, then decide whether one known hand card is worth cycling to the bottom for a fresh draw.",
-        "Playtest Focus": "A tie is not fastest. Already being sole fastest grants no bonus Focus or cycle, and a Yell Speed boost never reorders this round's initiative.",
-        "Trigger / Requirement": "BECOME SOLE FASTEST",
-        "Limit": "ONCE / YOUR TURN; INITIATIVE STAYS LOCKED",
+        "Design Purpose": "Footwork grants the already-defined Haste/Rush Order token. Its shared Speed bonus, one future draw and expiry are defined once; no bespoke breakaway procedure.",
+        "Playtest Focus": "The extra card waits for the next Initiate. Speed changes do not reorder an already determined initiative.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Power / Guard": "—",
         "Starter Copies": 1
       },
@@ -492,22 +492,22 @@
       "focusValue": 1,
       "zone": "High",
       "timing": "Reaction / High; or one Defense Practice",
-      "rulesText": "If this Blocks, you may reveal 1 Attack from hand; if used for your immediate normal Reversal, its first strike gets +1 Attack Power.",
+      "rulesText": "On Block: deal 1 direct damage to the opponent. Once per turn.",
       "flavorText": "You may read the reply over the top of the folder.",
       "tags": [
         "Guard",
         "Starter",
         "Counter",
-        "Reveal"
+        "High"
       ],
       "buildPaths": [
-        "Starter Counter",
-        "Telegraphed Reversal"
+        "Counter",
+        "Starter Defense"
       ],
       "stats": {
         "Guard": "2"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-009.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-009",
@@ -520,15 +520,15 @@
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Reaction / High; or one Defense Practice",
-        "Rules Text": "If this Blocks, you may reveal 1 Attack from hand; if used for your immediate normal Reversal, its first strike gets +1 Attack Power.",
+        "Rules Text": "On Block: deal 1 direct damage to the opponent. Once per turn.",
         "Flavor Text": "You may read the reply over the top of the folder.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep an Attack with this guard to prepare a stronger immediate answer, or preserve that Attack for your turn and decline the reveal.",
-        "Playtest Focus": "Requires a real Block, an eligible Attack in hand, and your unused normal once-round Reversal. The power cannot be banked for later.",
-        "Trigger / Requirement": "IF BLOCKED: SHOW YOUR REPLY",
-        "Limit": "IMMEDIATE NORMAL REVERSAL ONLY",
+        "Design Purpose": "An upper guard punishes an overextended attacker with one direct counter point. No revealed-card binding or extra Reversal permission.",
+        "Playtest Focus": "It covers High and needs a full Block; its single direct damage cannot produce another combat Hit.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / TURN",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -552,22 +552,22 @@
       "focusValue": 1,
       "zone": "Low",
       "timing": "Reaction / Low; or one Defense Practice",
-      "rulesText": "Once per round across copies, if this Blocks a Kick, you may discard 1 other card from hand to draw 1 card.",
+      "rulesText": "On Block: discard 1 card if able; then draw 1 card. Once per round.",
       "flavorText": "Check the ankle. Check the next form.",
       "tags": [
         "Guard",
         "Starter",
         "Cycle",
-        "Anti-Kick"
+        "Low"
       ],
       "buildPaths": [
-        "Reactive Cycling",
+        "Cycling",
         "Starter Defense"
       ],
       "stats": {
         "Guard": "2"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-010.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-010",
@@ -580,15 +580,15 @@
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Reaction / Low; or one Defense Practice",
-        "Rules Text": "Once per round across copies, if this Blocks a Kick, you may discard 1 other card from hand to draw 1 card.",
+        "Rules Text": "On Block: discard 1 card if able; then draw 1 card. Once per round.",
         "Flavor Text": "Check the ankle. Check the next form.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Hold a spare hand card to exchange after a clean low-kick Block, potentially improving the hand before deciding on a normal Reversal.",
-        "Playtest Focus": "A Low non-Kick, a Hit, or no spare card gives no cycle. The exchange does not increase hand size and works only once per round across copies.",
-        "Trigger / Requirement": "BLOCK A KICK",
-        "Limit": "ONCE / ROUND; DISCARD BEFORE DRAW",
+        "Design Purpose": "Reset the hand after a low block. Discard is an effect, not an optional payment: discard if able, then draw. There is no automatic Bad Habit payout.",
+        "Playtest Focus": "It covers only Low. With cards still in hand, the exchange can require giving up a useful card.",
+        "Trigger / Requirement": "ON BLOCK",
+        "Limit": "ONCE / ROUND",
         "Guard": "2",
         "Starter Copies": 1
       },
@@ -609,10 +609,10 @@
       "lineage": null,
       "fpCost": "—",
       "chiCost": null,
-      "focusValue": 2,
+      "focusValue": 1,
       "zone": "Any",
       "timing": "Yell / normal Reversal if legal",
-      "rulesText": "During your Yell, you may forgo 1 printed Focus after other reductions for +1 Power on this strike. Choose High, Mid or Low when declared.",
+      "rulesText": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
       "flavorText": "The form is flexible. The aim is a developing skill.",
       "tags": [
         "Starter",
@@ -626,7 +626,7 @@
       "stats": {
         "Attack Power": "1"
       },
-      "image": null,
+      "image": "/artwork/DDB-STA-CORE-011.png",
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-011",
@@ -636,18 +636,18 @@
         "Subtype": "Starter",
         "Category": "Technique",
         "Focus Cost": "—",
-        "Focus Value": 2,
+        "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Yell / normal Reversal if legal",
-        "Rules Text": "During your Yell, you may forgo 1 printed Focus after other reductions for +1 Power on this strike. Choose High, Mid or Low when declared.",
+        "Rules Text": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
         "Flavor Text": "The form is flexible. The aim is a developing skill.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Keep the full printed two Focus for Ascend, or forgo one point to make the flexible-zone strike cross a damage threshold.",
-        "Playtest Focus": "Its base Power is only one. The trade requires a real printed Focus gain during your Yell and cannot turn an off-turn Reversal into a free +1.",
-        "Trigger / Requirement": "BUYING POWER OR SWING POWER",
-        "Limit": "ONE FOCUS FOR ONE POWER; YOUR YELL",
+        "Design Purpose": "Choose buying power or swing power with one shared choice. Either total2Focus/Power1, or total1Focus/Power2, before other modifiers; Any zone follows core declaration rules.",
+        "Playtest Focus": "The ability is shared across copies once per turn, and its flexible zone begins at only Power 1.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1",
         "Starter Copies": 1
       },

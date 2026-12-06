@@ -1,0 +1,362 @@
+{
+  "pass": true,
+  "scope": 11,
+  "coreRuleOnly": 1,
+  "interpreterSupported": 10,
+  "blocked": 0,
+  "perCardResolversAdded": 0,
+  "artFilesDeleted": 0,
+  "baselineSha256": "08d9987a6783145d0bb42b1eec6360191e70e81bf036d9dc22d42b63c18c258e",
+  "checks": [
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "abilities": 0,
+      "effects": [],
+      "runtime": {
+        "status": "core-rule-only",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "arithmetic": "Junk: no purchased stat or ability",
+        "marketEquivalent": 0,
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only Junk; not a Market purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-001__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-002__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-003__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-004__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 2,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-005__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-006__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0.5,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-007__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 2,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-008__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-009__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-010__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 1,
+        "zone": 0.5,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": null,
+        "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-sta-core-011__art-v1.png",
+      "artFilesDeleted": 0
+    }
+  ]
+}

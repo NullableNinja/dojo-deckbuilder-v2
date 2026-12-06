@@ -2401,6 +2401,138 @@
       "inspection": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
       "method": "included image_gen reference-based cast/prop illustration",
       "provenance": "redesign/full-library/art/ddb-deq-core-024__art-v2.json"
+    },
+    "DDB-STA-CORE-001": {
+      "artFile": "ddb-sta-core-001__art-v2.png",
+      "modelArtIdentity": "7f2fb0d8070b6570ce84ad7065d59db5c236f377aefa3289726edba7fe479b01",
+      "rawSha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Four crumpled forms and one outgoing form; clean alpha; no actors. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-001__art-v2.json"
+    },
+    "DDB-STA-CORE-002": {
+      "artFile": "ddb-sta-core-002__art-v2.png",
+      "modelArtIdentity": "af5b554f6bbdbe86cd3d4fdc6c03978334a7548cb9067c81502de5a897a99906",
+      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two connected arms and legs per adult; kick meets the held Mid pad; no extra actor. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-002__art-v2.json"
+    },
+    "DDB-STA-CORE-003": {
+      "artFile": "ddb-sta-core-003__art-v2.png",
+      "modelArtIdentity": "62fd4e5d19a81c94afc0ffb5844159984b2fd5540a10c6af0f2e2b3ef6e01aba",
+      "rawSha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two Alice arms, one fresh card and the original articulated-free training target. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-003__art-v2.json"
+    },
+    "DDB-STA-CORE-004": {
+      "artFile": "ddb-sta-core-004__art-v2.png",
+      "modelArtIdentity": "d1fc9d6417425260cc4ee5396025a681d39f2d262329c41ae07eb63bd18c8b09",
+      "rawSha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two connected legs per actor; Low contact and a crumpled shin; anonymous form remains faceless. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-004__art-v2.json"
+    },
+    "DDB-STA-CORE-005": {
+      "artFile": "ddb-sta-core-005__art-v2.png",
+      "modelArtIdentity": "8b184293dcf17501638620373a26a2a6ba1e12077e962ca74440de43c92273b9",
+      "rawSha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Only the faceless form; both hands hold the bellows; no background target. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-005__art-v2.json"
+    },
+    "DDB-STA-CORE-006": {
+      "artFile": "ddb-sta-core-006__art-v3.png",
+      "modelArtIdentity": "cb2934331dc39879b01d19ff528a724e19e373fda391688022ac2ff59f1b8d7f",
+      "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two adult actors; natural palm-to-folder contact; unintended target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based targeted correction",
+      "provenance": "redesign/full-library/art/ddb-sta-core-006__art-v3.json"
+    },
+    "DDB-STA-CORE-007": {
+      "artFile": "ddb-sta-core-007__art-v2.png",
+      "modelArtIdentity": "4e21b216fb0cf2e57f0bfd6b16be8f81ab43ae30b25e7ec24b3057233a76ba5f",
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Bob has exactly two attached arms; both grips meet the tote flap naturally; one blank card. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-sta-core-007__art-v2.json"
+    },
+    "DDB-STA-CORE-008": {
+      "artFile": "ddb-sta-core-008__art-v3.png",
+      "modelArtIdentity": "ff85ca3996c523e49f427be3b2f27975c3b87cc162159faa9b688deb9a0dbb72",
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two adult actors; intact feet and natural guard hands; unintended target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based targeted correction",
+      "provenance": "redesign/full-library/art/ddb-sta-core-008__art-v3.json"
+    },
+    "DDB-STA-CORE-009": {
+      "artFile": "ddb-sta-core-009__art-v3.png",
+      "modelArtIdentity": "1cafb735ab5992db5735996118f74352ebc12c15eadf27860d2b23421ffd7461",
+      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two adult actors; connected folder grip and padded punch; unintended target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based targeted correction",
+      "provenance": "redesign/full-library/art/ddb-sta-core-009__art-v3.json"
+    },
+    "DDB-STA-CORE-010": {
+      "artFile": "ddb-sta-core-010__art-v3.png",
+      "modelArtIdentity": "7158911cbea50187da6fb80288ec8e2debf7ec1048aa0c13855c78deeddf8ea3",
+      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Two adult actors and two trays; connected block and kick; unintended form and target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based targeted correction",
+      "provenance": "redesign/full-library/art/ddb-sta-core-010__art-v3.json"
+    },
+    "DDB-STA-CORE-011": {
+      "artFile": "ddb-sta-core-011__art-v3.png",
+      "modelArtIdentity": "b997c0a631d2a34d7665df1184771e329bd52e0aaaff2192ec7a75c82658ad18",
+      "rawSha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Approved after actual light and dark raw inspection: Rear arm corrected to a visible shoulder, bent elbow and connected palm at waist height; one disk, forward scroll arm unchanged. Approved cast proportions, tactile paper style and transparent margins retained.",
+      "method": "Included image_gen; reference-based targeted correction",
+      "provenance": "redesign/full-library/art/ddb-sta-core-011__art-v3.json"
     }
   },
   "rejectedStyleExamples": {

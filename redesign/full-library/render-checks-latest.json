@@ -2,195 +2,147 @@
   "pass": true,
   "rendered": [
     {
-      "id": "DDB-DEQ-CORE-013",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-002",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 171.765625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-013__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 171.765625
-      }
-    },
-    {
-      "id": "DDB-DEQ-CORE-014",
-      "category": "Defense Equipment",
-      "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 187.15625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-014__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 187.15625
-      }
-    },
-    {
-      "id": "DDB-DEQ-CORE-015",
-      "category": "Defense Equipment",
-      "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 192.578125
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-015__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 192.578125
-      }
-    },
-    {
-      "id": "DDB-DEQ-CORE-016",
-      "category": "Defense Equipment",
-      "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
-        "width": 1146,
-        "height": 1572,
-        "artHeight": 182.5625
-      },
-      "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-016__comparison.png",
-        "width": 1668,
-        "height": 1288,
-        "artHeight": 182.5625
-      }
-    },
-    {
-      "id": "DDB-DEQ-CORE-017",
-      "category": "Defense Equipment",
-      "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-002__basic-body-kick__new.png",
         "width": 1146,
         "height": 1572,
         "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-017__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-002__comparison.png",
         "width": 1668,
         "height": 1288,
         "artHeight": 240.75
       }
     },
     {
-      "id": "DDB-DEQ-CORE-018",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-003",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-003__basic-jab__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 190.96875
+        "artHeight": 257.484375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-018__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-003__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 190.96875
+        "artHeight": 257.484375
       }
     },
     {
-      "id": "DDB-DEQ-CORE-019",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-004",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-004__basic-shin-kick__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 207.28125
+        "artHeight": 257.484375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-019__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-004__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 207.28125
+        "artHeight": 257.484375
       }
     },
     {
-      "id": "DDB-DEQ-CORE-020",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-005",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-005__breathing-drill__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 228.609375
+        "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-020__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-005__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 228.609375
+        "artHeight": 240.75
       }
     },
     {
-      "id": "DDB-DEQ-CORE-021",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-006",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-006__center-guard__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 207.28125
+        "artHeight": 257.484375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-021__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-006__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 207.28125
+        "artHeight": 257.484375
       }
     },
     {
-      "id": "DDB-DEQ-CORE-022",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-007",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-007__cover-up__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 207.28125
+        "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-022__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-007__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 207.28125
+        "artHeight": 240.75
       }
     },
     {
-      "id": "DDB-DEQ-CORE-023",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-008",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-008__footwork-drill__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 224.015625
+        "artHeight": 257.484375
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-023__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-008__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 224.015625
+        "artHeight": 257.484375
       }
     },
     {
-      "id": "DDB-DEQ-CORE-024",
-      "category": "Defense Equipment",
+      "id": "DDB-STA-CORE-009",
+      "category": "Starter",
       "front": {
-        "file": "output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
+        "file": "output/rebuilt/DDB-STA-CORE-009__high-guard__new.png",
         "width": 1146,
         "height": 1572,
-        "artHeight": 197.265625
+        "artHeight": 240.75
       },
       "comparison": {
-        "file": "output/comparisons/DDB-DEQ-CORE-024__comparison.png",
+        "file": "output/comparisons/DDB-STA-CORE-009__comparison.png",
         "width": 1668,
         "height": 1288,
-        "artHeight": 197.265625
+        "artHeight": 240.75
+      }
+    },
+    {
+      "id": "DDB-STA-CORE-010",
+      "category": "Starter",
+      "front": {
+        "file": "output/rebuilt/DDB-STA-CORE-010__low-guard__new.png",
+        "width": 1146,
+        "height": 1572,
+        "artHeight": 240.75
+      },
+      "comparison": {
+        "file": "output/comparisons/DDB-STA-CORE-010__comparison.png",
+        "width": 1668,
+        "height": 1288,
+        "artHeight": 240.75
       }
     }
   ],

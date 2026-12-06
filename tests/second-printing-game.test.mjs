@@ -363,8 +363,8 @@ function waveGame(seed) {
 }
 const giveWave = (game, seat, catalogId) => { const card = game.cardInstance(waveData.byId.get(catalogId)); game.players[seat].hand.push(card); return card; };
 
-test("Phase 4 wave 4: Cover Up can sacrifice an Attack for +1 Guard, and then that Block offers no Reversal", () => {
-  const run = (sacrifice) => {
+test("rewritten Cover Up chooses +1 Guard or a draw at declaration, without a sacrifice or Reversal suppression", () => {
+  const run = (mode) => {
     const game = waveGame(11);
     const me = toYell(game);
     const jab = giveWave(game, me.id, "DDB-STA-CORE-003");
@@ -372,49 +372,38 @@ test("Phase 4 wave 4: Cover Up can sacrifice an Attack for +1 Guard, and then th
     const cover = giveWave(game, defender.id, "DDB-DEF-TEST-007");
     const spare = giveWave(game, defender.id, "DDB-STA-CORE-003");
     const reply = giveWave(game, defender.id, "DDB-STA-CORE-003");
+    const before = defender.hand.length;
     assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
     const kinds = answerAll(game, (pending) => {
       if (pending.kind === "defense") return cover.instanceId;
       if (pending.kind === "reversal") return "pass";
-      if (pending.options.some((option) => option.id === spare.instanceId)) return spare.instanceId;
-      return sacrifice ? "1" : "0";
+      return pending.options.find((option) => mode.test(option.label))?.id;
     });
-    return { game, kinds, block: lastAttack(game).block, spareInHand: defender.hand.includes(spare), replyInHand: defender.hand.includes(reply) };
+    return { game, kinds, block: lastAttack(game).block, handDelta: defender.hand.length-before, spareInHand: defender.hand.includes(spare), replyInHand: defender.hand.includes(reply) };
   };
-  const plain = run(false);
-  const sacrificed = run(true);
-  assert.ok(!sacrificed.spareInHand, "the sacrificed Attack was discarded");
-  assert.equal(sacrificed.block, plain.block + 1, "+1 Guard for this strike");
-  if (lastAttack(plain.game).damage === 0) assert.ok(plain.kinds.includes("reversal"), "an ordinary cover Block offers its Reversal");
-  assert.ok(!sacrificed.kinds.includes("reversal"), "after the sacrifice, no Reversal from this Block");
-  assert.equal(sacrificed.game.players[1 - sacrificed.game.activePlayer]?.forgoBlockReversal, undefined, "the mark ends with the strike");
+  const guard = run(/Guard/), draw = run(/draw/);
+  assert.equal(guard.block, draw.block+1, "+1 Guard for this strike");
+  assert.equal(guard.handDelta,-1);assert.equal(draw.handDelta,0,"one card drawn after choosing the Defense");
+  for(const result of [guard,draw]){
+    assert.ok(result.spareInHand&&result.replyInHand,"neither Attack is a payment");
+    assert.ok(result.kinds.includes("sp-precommit"),"the player chooses before damage");
+    if(lastAttack(result.game).damage===0)assert.ok(result.kinds.includes("reversal"),"normal Reversal remains available");
+  }
 });
 
-test("Phase 4 wave 4: Low Guard's exchange after blocking a Kick spends its once-a-round limit only when taken", () => {
-  const block = (exchange) => {
-    const game = waveGame(13);
-    const me = toYell(game);
-    const kick = giveWave(game, me.id, "DDB-STA-CORE-004");
-    const defender = game.players[1 - me.id];
-    const low = giveWave(game, defender.id, "DDB-DEF-TEST-010");
-    const junk = giveWave(game, defender.id, "DDB-STA-CORE-003");
-    const handBefore = defender.hand.length;
-    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
-    const byLabel = (pending, pattern) => pending.options.find((option) => pattern.test(option.label))?.id;
-    const kinds = answerAll(game, (pending) => pending.kind === "defense" ? low.instanceId : pending.kind === "reversal" ? "pass"
-      : pending.options.find((option) => option.id.includes(junk.instanceId))?.id ?? byLabel(pending, exchange ? /Exchange/ : /Keep/));
-    return { game, defender, kinds, junkGone: !defender.hand.includes(junk), handDelta: defender.hand.length - handBefore };
+test("rewritten Low Guard exchanges after a Block once per round across copies", () => {
+  const game=waveGame(13),me=toYell(game),defender=game.players[1-me.id];defender.def=10;
+  const low=giveWave(game,defender.id,"DDB-DEF-TEST-010"),second=giveWave(game,defender.id,"DDB-DEF-TEST-010"),spare=giveWave(game,defender.id,"DDB-STA-CORE-003");
+  const block=(card)=>{
+    const kick=giveWave(game,me.id,"DDB-STA-CORE-004");
+    assert.ok(game.applyAction({type:"play-attack",playerId:me.id,cardId:kick.instanceId}));
+    return answerAll(game,pending=>pending.kind==="defense"?card.instanceId:pending.kind==="reversal"?"pass":pending.options.find(option=>option.id.includes(spare.instanceId))?.id);
   };
-  const kept = block(false);
-  const exchanged = block(true);
-  assert.equal(lastAttack(exchanged.game).damage, 0, "Low Guard blocks the Low Kick");
-  assert.ok(exchanged.junkGone, "one other card was discarded");
-  assert.equal(exchanged.handDelta, -1, "Low Guard played, one discarded, one drawn");
-  assert.ok(!kept.junkGone, "keeping the hand discards nothing");
-  // The interpreter's limits live in the game's usage ledger (host limitUses / useLimit).
-  const spent = (game) => Object.values(game.sp().usage).reduce((sum, uses) => sum + uses, 0);
-  assert.equal(spent(kept.game), 0, "keeping the hand leaves the round's limit unspent");
-  assert.equal(spent(exchanged.game), 1, "the paid exchange spends it");
+  const before=defender.hand.length,kinds=block(low);
+  assert.equal(lastAttack(game).damage,0);assert.ok(kinds.includes("sp-program"),"the defender chooses the discard after the Block");
+  assert.ok(!defender.hand.includes(spare));assert.equal(defender.hand.length,before-1,"Defense played, one discarded, one drawn");
+  const next=defender.hand.length;block(second);assert.equal(defender.hand.length,next-1,"the second copy neither discards nor draws again this round");
+  assert.equal(Object.values(game.sp().usage).reduce((sum,uses)=>sum+uses,0),1);
 });
 
 // ---------- Phase 4 wave 5: facts about hands, HP, equipment, and what was played or hit ----------

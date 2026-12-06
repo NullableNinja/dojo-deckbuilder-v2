@@ -1,0 +1,28 @@
+{
+  "mode": "test",
+  "started": "2026-12-06T02:57:57.378Z",
+  "finished": "2026-12-06T03:02:35.561Z",
+  "exitCode": 0,
+  "result": "passed",
+  "baseCommit": "6db29de5a5ed024fb31a9d50bdebf24f4cda6652",
+  "includesCurrentWorkingChanges": true,
+  "command": "Existing npm test file list; Node test-concurrency=4",
+  "summary": [
+    "✔ a side stands while any fighter is conscious and falls when the roster is gone (2.5773ms)",
+    "✔ bots tag a badly hurt fighter out only for a clearly healthier one (0.6689ms)",
+    "✔ boards without a roster behave exactly like Quick Duel (0.3471ms)",
+    "✔ headless result is replayable with identical telemetry and state (494.4406ms)",
+    "✔ scenario overlays are isolated and executable (338.72ms)",
+    "✔ invariants reject negative HP and cross-zone duplicate cards (78.873ms)",
+    "✔ the world story has eight chapters with stable, unique section IDs (3.9316ms)",
+    "✔ the story keeps the canonical origin facts of rules chapter 1 (1.0813ms)",
+    "ℹ tests 753",
+    "ℹ suites 0",
+    "ℹ pass 753",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 278029.1703"
+  ]
+}

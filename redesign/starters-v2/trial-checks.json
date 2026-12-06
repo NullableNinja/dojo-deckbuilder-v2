@@ -1,0 +1,133 @@
+{
+  "pass": true,
+  "fixtureOnly": true,
+  "liveLoaderRetainsCanonicalStarters": true,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "matchCount": 30,
+  "results": [
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        15,
+        25
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        20,
+        35
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        14,
+        20
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "name": "Breathing Drill",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        22,
+        33
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        16,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        29,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        33,
+        32
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        10,
+        30
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "type": "Defense",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        14,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "name": "Wild Swing",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        19,
+        32
+      ]
+    }
+  ]
+}

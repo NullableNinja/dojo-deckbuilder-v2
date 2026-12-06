@@ -1,0 +1,367 @@
+{
+  "cards": 11,
+  "deckCopies": 15,
+  "separateIllustrationCanvas": [
+    1536,
+    1152
+  ],
+  "frontCanvas": [
+    1146,
+    1572
+  ],
+  "files": [
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-001__bad-habit__new.png",
+      "archivePath": "cards/DDB-STA-CORE-001.png",
+      "bytes": 717241,
+      "sha256": "0e3e7fd7f9f47098a0552d3b36adf016570bee066ec38e303fc8023c0279b2e1"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-001__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-001.png",
+      "bytes": 742624,
+      "sha256": "e8639f472b7b50b418d2669462bbee95166ec3e9d0fe6516a996807d90a11f76"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-001.png",
+      "archivePath": "artwork/DDB-STA-CORE-001.png",
+      "bytes": 1751212,
+      "sha256": "a7c58f2e3137b2672edbd439a587be5652b3a2a51321bfdd19216889deb274c5"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-001__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-001.json",
+      "bytes": 2027,
+      "sha256": "ffd75316fc28bc7bab6318e13ad0e57fc919fea3d7467a71495e56fac283a885"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-002__basic-body-kick__new.png",
+      "archivePath": "cards/DDB-STA-CORE-002.png",
+      "bytes": 750560,
+      "sha256": "017ec8ff2e61e4949d8e61eb1c9b2e7d7dcbf65f7da856bf367431fc5fc576d6"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-002__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-002.png",
+      "bytes": 743598,
+      "sha256": "e169fb1518af5c97a5ddc08ee4e5bd4b4f60b8842f1b5dd03c9d2f032bc7507a"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-002.png",
+      "archivePath": "artwork/DDB-STA-CORE-002.png",
+      "bytes": 1550768,
+      "sha256": "626d6c7da6166df08f6c1a421146c76b12867bb1ef9d3b88919d6db197146d18"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-002__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-002.json",
+      "bytes": 2721,
+      "sha256": "f07cc06d6f9cb603cd5da84e99b8f4892d9747953acfe5c149bfc6d46ef74e59"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-003__basic-jab__new.png",
+      "archivePath": "cards/DDB-STA-CORE-003.png",
+      "bytes": 696159,
+      "sha256": "39789ae8526bc6b1257b6ae81197a86209883e2652a3b321dead313cf4dc17b9"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-003__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-003.png",
+      "bytes": 724244,
+      "sha256": "5529c77df978d1415767d58a463ac7b61b936d2921467117cc216efd13c242bb"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-003.png",
+      "archivePath": "artwork/DDB-STA-CORE-003.png",
+      "bytes": 1388137,
+      "sha256": "bbe580d4ef68c4cb8ae5d11544e8a8ab35609de2dae590ac4d25081b9e765607"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-003__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-003.json",
+      "bytes": 2733,
+      "sha256": "572cea123765f08dd50416a7b96c371d291664e07f001b53db8556e05715680c"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-004__basic-shin-kick__new.png",
+      "archivePath": "cards/DDB-STA-CORE-004.png",
+      "bytes": 686549,
+      "sha256": "a1646041f7f65cbb90c1a27d0b2015de3171840e3878d1391d100ca17bb2948d"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-004__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-004.png",
+      "bytes": 722726,
+      "sha256": "a0c7f07d1fb15b1a0a2d2ad11d4cc871622866e34d19ef71c78e11b22c7306dc"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-004.png",
+      "archivePath": "artwork/DDB-STA-CORE-004.png",
+      "bytes": 1377697,
+      "sha256": "44384425d04c366f30c8d90af034a51c2667949dde82fbc4abaf5d882929d964"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-004__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-004.json",
+      "bytes": 2778,
+      "sha256": "8fe7c684f2208bd7f8dda7eec2ce207916ec09ab7e11ef77b35880e4d42a33fc"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-005__breathing-drill__new.png",
+      "archivePath": "cards/DDB-STA-CORE-005.png",
+      "bytes": 407632,
+      "sha256": "6c84b96b24e26d839ca57950cbd1fb13c2e0d1b0f7a53ae457620c3b58d16d93"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-005__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-005.png",
+      "bytes": 594374,
+      "sha256": "d60ac8d036770ae2e7cc3ab14be81bfd6ada7d3eaa4c2d3b610d1a900d19e584"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-005.png",
+      "archivePath": "artwork/DDB-STA-CORE-005.png",
+      "bytes": 730770,
+      "sha256": "e83999e991f699713f08012f16f7538a87928f4540af16feca26ed0add43036b"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-005__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-005.json",
+      "bytes": 2706,
+      "sha256": "990dbd5665b506d576af2e45ce35973309cab51e764ddbebdf3d19de9a562f1e"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-006__center-guard__new.png",
+      "archivePath": "cards/DDB-STA-CORE-006.png",
+      "bytes": 768735,
+      "sha256": "f98e41f7e6f54a0db777e429cc70ff5502cc1cd270ddbc58d7d44b684005d325"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-006__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-006.png",
+      "bytes": 283417,
+      "sha256": "fbe386a191c03c58776c1a85aab9e53aaddc25422fbb1165aa739c15b715b6e9"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-006.png",
+      "archivePath": "artwork/DDB-STA-CORE-006.png",
+      "bytes": 1535657,
+      "sha256": "cd224068c62da8035e2a17e85006f9a90b8e3b020619e1fdc474db7c30e538b7"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-006__art-v3.json",
+      "archivePath": "provenance/DDB-STA-CORE-006.json",
+      "bytes": 1365,
+      "sha256": "18f6021f7b5c2afec5645923591a1377e8b6ea3e22134bb6d8b33b236e101ebe"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-007__cover-up__new.png",
+      "archivePath": "cards/DDB-STA-CORE-007.png",
+      "bytes": 950062,
+      "sha256": "b4d3163abec732fc0964c5c0878d306c06465e1386685af2c03c8f54e87393eb"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-007__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-007.png",
+      "bytes": 801854,
+      "sha256": "bcabca21f60470c7495630e3c66358f3cb5e0a821f6d05b6c4ea10dccde58aa1"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-007.png",
+      "archivePath": "artwork/DDB-STA-CORE-007.png",
+      "bytes": 2099412,
+      "sha256": "c6e54afd27ee3b6b65bed31cb074c00a4c6da17d50c2b8c0ca0370a7b6eadc25"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-007__art-v2.json",
+      "archivePath": "provenance/DDB-STA-CORE-007.json",
+      "bytes": 2706,
+      "sha256": "92d4ded46d5af849a1bdaa3f2abe787edeac772f4882b815dc80dad5e08313f8"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-008__footwork-drill__new.png",
+      "archivePath": "cards/DDB-STA-CORE-008.png",
+      "bytes": 739187,
+      "sha256": "721247262da92dd7239fcd010aa36b2539980eba6f2714c3ddf639fa1a4fa831"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-008__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-008.png",
+      "bytes": 780888,
+      "sha256": "ab37cf21ca8cda42502fb09fb997a59fa4b9d28cf41b689cd0ea5bda091cbe17"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-008.png",
+      "archivePath": "artwork/DDB-STA-CORE-008.png",
+      "bytes": 1451222,
+      "sha256": "c651dc66d7a23e850a12261d6618908c10e83f859c4fc3bcfca4dc8322c78765"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-008__art-v3.json",
+      "archivePath": "provenance/DDB-STA-CORE-008.json",
+      "bytes": 1374,
+      "sha256": "0ffa6038b4d615f7571761d93fb079674c1f1fdc4d22f29acaf434709cf04ca3"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-009__high-guard__new.png",
+      "archivePath": "cards/DDB-STA-CORE-009.png",
+      "bytes": 756548,
+      "sha256": "81793c7b65bce82a32427b36ce9b4fd8913c02d894f7128271ffe1da8a29921a"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-009__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-009.png",
+      "bytes": 696619,
+      "sha256": "94a17d75f7f318c2737691d15953ba82b8144171923e440821be64f5b3f47587"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-009.png",
+      "archivePath": "artwork/DDB-STA-CORE-009.png",
+      "bytes": 1581503,
+      "sha256": "892107d02a1d96c3a0e0c763ba1aa8a99184c5bc55a57ed98549223193466fd5"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-009__art-v3.json",
+      "archivePath": "provenance/DDB-STA-CORE-009.json",
+      "bytes": 1369,
+      "sha256": "e4d7036994488bdd2f87b4cf092a7f3c569eef4bf3fc3ec156e60a06a20a247e"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-010__low-guard__new.png",
+      "archivePath": "cards/DDB-STA-CORE-010.png",
+      "bytes": 709530,
+      "sha256": "cb4533223cef62df16a9559453abada05d6f844ecc33831d8588b4c522e7d7e2"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-010__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-010.png",
+      "bytes": 704726,
+      "sha256": "b8f929dc4e21b7776c02491614298c64dd2e9887f2ac0988962abb0de53cbc32"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-010.png",
+      "archivePath": "artwork/DDB-STA-CORE-010.png",
+      "bytes": 1479346,
+      "sha256": "f85606cfee44962a39cd2c5e4b491180f98ef1bd2cdcc3a71db0c24853588d99"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-010__art-v3.json",
+      "archivePath": "provenance/DDB-STA-CORE-010.json",
+      "bytes": 1645,
+      "sha256": "db192ac807ed41c6e5cd3559d52433289cc2a905b452d6ddff104007d20f235c"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "role": "cardFront",
+      "repositoryPath": "redesign/starters/output/rebuilt/DDB-STA-CORE-011__wild-swing__new.png",
+      "archivePath": "cards/DDB-STA-CORE-011.png",
+      "bytes": 743981,
+      "sha256": "35fdef50cf458a4ff3e2505f783f40fc4f12a63011e52ae9c0b07f1bd52e2596"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "role": "comparison",
+      "repositoryPath": "redesign/starters/output/comparisons/DDB-STA-CORE-011__comparison.png",
+      "archivePath": "comparisons/DDB-STA-CORE-011.png",
+      "bytes": 763275,
+      "sha256": "60345865f66491b32769cefa9bcb248a7b6535f459e9013047d3d3e6f0e95669"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "role": "illustration",
+      "repositoryPath": "redesign/artwork/DDB-STA-CORE-011.png",
+      "archivePath": "artwork/DDB-STA-CORE-011.png",
+      "bytes": 1540253,
+      "sha256": "7007a0dfdb10d350e838e402fc74ebb22b5db759eec425846924679265c43e7a"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "role": "provenance",
+      "repositoryPath": "redesign/full-library/art/ddb-sta-core-011__art-v3.json",
+      "archivePath": "provenance/DDB-STA-CORE-011.json",
+      "bytes": 1822,
+      "sha256": "156696f8440fa50091dcb25aa6a7efcc7409b556dee5776e8b42460d9f34e3a9"
+    }
+  ],
+  "sharedCardBack": "Existing project back is outside this starter set; no new back is claimed."
+}

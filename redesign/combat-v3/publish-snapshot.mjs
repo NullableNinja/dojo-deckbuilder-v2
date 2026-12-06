@@ -11,6 +11,7 @@ const write=(p,v)=>fs.writeFileSync(path.join(root,p),typeof v==='string'?v:JSON
 const baseline=read('redesign/combat-v3/baseline/models.json').models;
 const map=new Map(baseline.map(c=>[c.sourceCatalogId,structuredClone(c)]));
 const modules=['../full-library/designs/consumables-complete.mjs','./consumable-overrides.mjs','./attack-defense-overrides.mjs','./defense-overrides.mjs','./kata-gear-overrides.mjs','./equipment-reaction-overrides.mjs','./combo-overrides.mjs','./location-overrides.mjs','./kata-gear-complete.mjs','./equipment-reaction-complete.mjs','./combo-complete.mjs','./boss-starter-overrides.mjs'];
+if(fs.existsSync(path.join(root,'redesign/shared-effects/models.json')))modules.push('../shared-effects/designs.mjs');
 const loaded=[],pending=[];
 for(const rel of modules){
  try{const m=await import(pathToFileURL(path.resolve(dir,rel)).href+'?snapshot='+Date.now());if(!Array.isArray(m.designs))throw Error('export not ready');for(const c of m.designs)map.set(c.sourceCatalogId,c);loaded.push({module:rel,count:m.designs.length});}

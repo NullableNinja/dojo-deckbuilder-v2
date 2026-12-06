@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawn,execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../..');
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+const mode=process.argv[2];
+if(!['test','build'].includes(mode))throw Error('Use test or build');
+const args=mode==='test'?['--test-concurrency=4',...pkg.scripts.test.split(/\s+/).slice(1)]:['/d','/s','/c','npm run build'];
+const command=mode==='test'?process.execPath:'C:\\Windows\\System32\\cmd.exe';
+const log=path.join(here,mode+'.log'),fd=fs.openSync(log,'w'),started=new Date().toISOString();
+const child=spawn(command,args,{cwd:root,windowsHide:true,stdio:['ignore',fd,fd]});
+const code=await new Promise((resolve,reject)=>{child.on('error',reject);child.on('exit',resolve)});fs.closeSync(fd);
+const output=fs.readFileSync(log,'utf8');
+const receipt={mode,started,finished:new Date().toISOString(),exitCode:code,result:code===0?'passed':'failed',baseCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),includesCurrentWorkingChanges:true,command:mode==='test'?'Existing npm test file list; Node test-concurrency=4':'npm run build',summary:output.trim().split(/\r?\n/).slice(-16)};
+fs.writeFileSync(path.join(here,mode+'-project-check.json'),JSON.stringify(receipt,null,2)+'\n');
+console.log(JSON.stringify(receipt));process.exitCode=code??1;

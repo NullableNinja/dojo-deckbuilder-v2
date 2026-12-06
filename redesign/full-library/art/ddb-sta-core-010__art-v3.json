@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-STA-CORE-010",
+  "name": "Low Guard",
+  "file": "ddb-sta-core-010__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-sta-core-010__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit target: supplied Low Guard illustration. Remove ONLY the two unintended background bystanders: the small square paper target on a wooden stand in the center background and the anonymous gray faceless humanoid behind Bob. Their occupied area becomes genuine transparent alpha. Keep ONLY Alice on the left delivering the controlled low kick and Bob crouching on the right blocking it with his padded folder, plus the two small paper trays on the right. Preserve these two actors' faces, adult proportions, outfits, EXACT poses, all connected limbs, natural hands, existing feet, folder, single outgoing crumpled paper, single incoming fresh blank card, paper/felt textures and colors. Do not redraw or move the remaining actors or introduce a room/floor/background/halo. Original landscape canvas and genuine alpha.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-af1b7f25-3924-44d5-8b87-f8eb6f5f6c65.png",
+  "inspection": "Approved after actual light and dark raw inspection: Two adult actors and two trays; connected block and kick; unintended form and target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
+  "publicationGate": "Raw visually accepted; independent normalization and matching front verification are checked separately.",
+  "generator": "Included image_gen; reference-based targeted correction"
+}

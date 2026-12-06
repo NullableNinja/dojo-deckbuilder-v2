@@ -4846,5 +4846,170 @@
       "height": 1288,
       "artHeight": 197.265625
     }
+  },
+  "DDB-STA-CORE-001": {
+    "fingerprint": "430c89bf93e77a384ce5b955962d37ae98d31ce881c4c8dc9542fae9f567b523",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-001__bad-habit__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 224.015625
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-001__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 224.015625
+    }
+  },
+  "DDB-STA-CORE-002": {
+    "fingerprint": "d32f28ba92bb22ff95b4f5101458d67e8badcb271918e1175bc20d2a1978b034",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-002__basic-body-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-002__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-STA-CORE-003": {
+    "fingerprint": "444f80ed547bdf99fbb48b01205763d8d9d6314f404e06ecd064e00035b314df",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-003__basic-jab__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 257.484375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-003__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 257.484375
+    }
+  },
+  "DDB-STA-CORE-004": {
+    "fingerprint": "ba58fabc651d19b2488e4baa46cbe223fd03ab98e4f60f091c37c992811704ed",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-004__basic-shin-kick__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 257.484375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-004__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 257.484375
+    }
+  },
+  "DDB-STA-CORE-005": {
+    "fingerprint": "b4797ea2b341516fe77cb1c8bf4df9fe2ce3aa505e50fea05232b29853d07bbf",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-005__breathing-drill__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-005__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-STA-CORE-006": {
+    "fingerprint": "7ce71d4d6d242e33af8585c837ed2327275ebd011c03cb06b076124ef14237b9",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-006__center-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 257.484375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-006__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 257.484375
+    }
+  },
+  "DDB-STA-CORE-007": {
+    "fingerprint": "99c6baaa91cdb3b72545d7ac3ee0355716e31a4be3e2c83cedd6e93c5e8b24af",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-007__cover-up__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-007__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-STA-CORE-008": {
+    "fingerprint": "16f5c57ce79c61c1ccc1b194d58a5470736c9c893e74a3a0704803ed332db8b4",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-008__footwork-drill__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 257.484375
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-008__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 257.484375
+    }
+  },
+  "DDB-STA-CORE-009": {
+    "fingerprint": "4cb2b4b0d4fb96269fe758216833d10e4afaca0d14fc59b491f9d394cc74a9cb",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-009__high-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-009__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-STA-CORE-010": {
+    "fingerprint": "cb23add98269ebe8c7875fc655e951f8e03684ec05677b833fa1acc7a46b4e74",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-010__low-guard__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-010__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
+  },
+  "DDB-STA-CORE-011": {
+    "fingerprint": "f7d3f93f929c8123e837f602390bc6a165476a8ff951fe174d70158c749924db",
+    "front": {
+      "file": "output/rebuilt/DDB-STA-CORE-011__wild-swing__new.png",
+      "width": 1146,
+      "height": 1572,
+      "artHeight": 240.75
+    },
+    "comparison": {
+      "file": "output/comparisons/DDB-STA-CORE-011__comparison.png",
+      "width": 1668,
+      "height": 1288,
+      "artHeight": 240.75
+    }
   }
 }

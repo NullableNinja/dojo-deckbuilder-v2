@@ -2754,6 +2754,116 @@
       "retained": false
     },
     {
+      "catalogId": "DDB-STA-CORE-001",
+      "name": "Bad Habit",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-001__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-001.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-001.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-001__bad-habit__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-002.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-002.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-002__basic-body-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-003__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-003.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-003.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-003__basic-jab__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-004__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-004.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-004.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-004__basic-shin-kick__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "name": "Breathing Drill",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-005__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-005.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-005.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-005__breathing-drill__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "output": "redesign/artwork/DDB-STA-CORE-006.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-006.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-006__center-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "output": "redesign/artwork/DDB-STA-CORE-007.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-007.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-007__cover-up__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "output": "redesign/artwork/DDB-STA-CORE-008.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-008.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-008__footwork-drill__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "output": "redesign/artwork/DDB-STA-CORE-009.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-009.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-009__high-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "output": "redesign/artwork/DDB-STA-CORE-010.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-010.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-010__low-guard__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "name": "Wild Swing",
+      "category": "Starter",
+      "source": "redesign/starters/art/ddb-sta-core-011__art-v3.png",
+      "output": "redesign/artwork/DDB-STA-CORE-011.png",
+      "imageUrl": "/artwork/DDB-STA-CORE-011.png",
+      "cardPng": "starters/output/rebuilt/DDB-STA-CORE-011__wild-swing__new.png",
+      "retained": false
+    },
+    {
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "category": "Weapon",

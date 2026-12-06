@@ -19,13 +19,16 @@
     "tags",
     "archetypes"
   ],
+  "unchangedFromFormerArtCheckpoint": 635,
+  "authorizedSharedEffectsRewrites": 11,
+  "sharedEffectsSource": "redesign/shared-effects/models.json",
   "sourceCheckpoint": "f49bb84",
   "fighterLock": {
     "fighters": 41,
     "assets": 82
   },
-  "currentIllustrations": 342,
-  "matchingCardPngs": 342,
+  "currentIllustrations": 353,
+  "matchingCardPngs": 353,
   "byCategory": {
     "Attack": {
       "total": 83,
@@ -104,8 +107,8 @@
     },
     "Starter": {
       "total": 11,
-      "currentArt": 0,
-      "currentPngs": 0
+      "currentArt": 11,
+      "currentPngs": 11
     },
     "Weapon": {
       "total": 69,
@@ -113,6 +116,6 @@
       "currentPngs": 69
     }
   },
-  "modelsSha256": "08d9987a6783145d0bb42b1eec6360191e70e81bf036d9dc22d42b63c18c258e",
+  "modelsSha256": "be1dfb7d65698d77c5aca98398ec95b261b9df72813e411bfea4ff1dd814a359",
   "productionChanged": false
 }

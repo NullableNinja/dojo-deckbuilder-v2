@@ -1,0 +1,28 @@
+{
+  "mode": "build",
+  "started": "2026-12-06T02:47:24.238Z",
+  "finished": "2026-12-06T02:49:49.136Z",
+  "exitCode": 0,
+  "result": "passed",
+  "baseCommit": "6db29de5a5ed024fb31a9d50bdebf24f4cda6652",
+  "includesCurrentWorkingChanges": true,
+  "command": "npm run build",
+  "summary": [
+    "(!) Some chunks are larger than 500 kB after minification. Consider:",
+    "- Using dynamic import() to code-split the application",
+    "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+    "\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:",
+    "  - vite:asset (88%)",
+    "  - vite:css-post (5%)",
+    "See https://rolldown.rs/options/checks#plugintimings for more details.",
+    "",
+    "✓ built in 28.99s",
+    "[card-inspector-bundle] verified playtest-B1tIjS4k.js -> card-inspector-B_annr5B.js exports CardInspector",
+    "npm notice",
+    "npm notice New major version of npm available! 11.17.0 -> 12.2.3",
+    "npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3",
+    "npm notice To update run: npm install -g npm@12.2.3",
+    "npm notice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-STA-CORE-011",
+  "name": "Wild Swing",
+  "file": "ddb-sta-core-011__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-sta-core-011__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit target: supplied Wild Swing illustration. Correct ONLY Alice's rear arm and the open hand holding the brass disk. Currently this arm appears to emerge from behind the wrong shoulder. Give her one plainly connected left upper arm beginning at her left shoulder, a visible natural bent elbow beside her ribs, and a short forearm extending out to the viewer's left at waist height. The open palm faces upward naturally, with four relaxed fingers together and one correctly attached thumb; the single brass disk rests on this palm. Exactly two arms total; keep her other forward arm and scroll grip intact. Preserve her adult proportions, face, hair, outfit, forward scroll swing, both legs, square paper dummy, palette, material texture, overlap shadows and overall composition. Keep all other features unchanged. Genuine transparent background, original landscape canvas. No extra hands, detached wrists, backward fingers, extra actors, text or background.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-8e97263e-8dda-4e6c-b39c-c8b660192bdf.png",
+  "inspection": "Approved after actual light and dark raw inspection: Rear arm corrected to a visible shoulder, bent elbow and connected palm at waist height; one disk, forward scroll arm unchanged. Approved cast proportions, tactile paper style and transparent margins retained.",
+  "publicationGate": "Raw visually accepted; independent normalization and matching front verification are checked separately.",
+  "generator": "Included image_gen; reference-based targeted correction"
+}

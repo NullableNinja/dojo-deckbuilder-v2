@@ -50,6 +50,10 @@
     {
       "module": "./boss-starter-overrides.mjs",
       "count": 56
+    },
+    {
+      "module": "../shared-effects/designs.mjs",
+      "count": 11
     }
   ],
   "pending": [],

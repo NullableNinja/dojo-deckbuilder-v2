@@ -1,0 +1,12 @@
+{
+  "catalogId": "DDB-STA-CORE-001",
+  "file": "ddb-sta-core-001__art-v2.png",
+  "prompt": "Use case: stylized-concept / reference-based Paper-Fu card illustration. One illustration-only transparent landscape4:3 asset for BAD HABIT, a starter Junk card. The reference supplies MATERIAL AND PALETTE ONLY: angular cut cardstock, tactile muted felt details, cream/manila/rust/slate-teal, heavy LOCAL soft overlap shadows and crisp Google Material-like shapes. Do not copy its trays, ruler, glove or composition. Subject: exactly FIVE blank practice forms around ONE chewed yellow pencil with a tactile rust eraser. FOUR forms are stubborn crumpled paper balls with the same small brown coffee stain; the FIFTH is partly flattened and folded, slipping into ONE small modest outgoing paper sleeve at the side. The pencil has small tooth dents, not a face. A funny still-life of a repeat mistake and the one attempt to cash it in. Distinct separated silhouettes; no big background platform, mat, floor, room, broad ground shadow or extra paper. No characters, hands, coins, text, icons, numbers, logos, UI or card frame. Match the established adult Paper-Fu card material, not a toy makeover or photorealistic render. Full compact composition within generous transparent margins. Genuine transparent alpha; no haze, backdrop or white sticker outline. Target independent canvas1536x1152.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "generator": "Included image_gen; reference-based illustration",
+  "inspection": "Approved after actual light and dark raw inspection: Four crumpled forms and one outgoing form; clean alpha; no actors. Approved cast proportions, tactile paper style and transparent margins retained.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-16612dd8-dda3-4845-9c77-4251caa204d3.png",
+  "publicationGate": "Raw visually accepted; independent normalization and matching front verification are checked separately."
+}

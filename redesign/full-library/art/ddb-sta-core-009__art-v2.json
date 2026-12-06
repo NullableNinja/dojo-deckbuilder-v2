@@ -1,0 +1,14 @@
+{
+  "catalogId": "DDB-STA-CORE-009",
+  "name": "High Guard",
+  "file": "ddb-sta-core-009__art-v2.png",
+  "prompt": "Use case: identity-preserve. ONE standalone Paper-Fu illustration for High Guard. Rules context for design only (do not print): onBlock: dealDamage. SCENE: Bob raises a blue-gray blank folder above his brow to intercept Alice's soft straight High practice punch. The folder's stiff folded outside corner catches her padded forearm during the deflection, a tiny comic physical counter-contact. One clear High block, no second punch or revealed reply card. Two full adult figures, no painful injury or impact symbols. Preserve the EXACT supplied reference actors: adult Alice with brown skin, curly dark updo, white-and-iris eyes, ivory vest/slate-teal sleeves and trousers/rust sash/charcoal shoes; adult broad Bob with original brown hair, white-and-iris eyes, brick-red gi/navy trousers/ivory sash/charcoal shoes; gray-ivory anonymous form has a completely blank faceless head. Preserve each referenced identity, original head-to-body scale and angular paper anatomy. The square paper dummy has punched dark eyes and a red bent paper mouth, with its original post and square base; never give it limbs. Use only actors explicitly named in the scene. Match the approved Paper-Fu library: Google Material geometry merged with tactile Paper Mario-like cut cardstock and restrained felt texture, muted ivory/teal/rust/navy, crisp angular folds, white-and-iris human eyes and heavy LOCAL soft overlap shadows. No new chibi/toy proportions, plastic figurines, thick extrusion, generic wide smiles, outlines/halos, broad felt display platform, room, full-floor shadow or background haze. Every head, hand, foot and prop stays inside generous transparent margins. One compact landscape4:3 illustration, target1536x1152, GENUINE transparent alpha. No text, digits, logos, UI, labels, card border, cost pips or extra scene objects. References are identity/material references, not a request to duplicate their full scene or all props.",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "inspection": "Held: unintended background actor(s) copied from references. Superseded by ddb-sta-core-009__art-v3.png; original preserved.",
+  "generator": "Included image_gen; approved original cast/material references; one image per card",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9feb95ee-619d-4da8-adaa-08c70838c911.png",
+  "publicationGate": "Unregistered; inspection, normalization and card front export required"
+}
