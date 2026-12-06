@@ -93,3 +93,7 @@ Changes:
 - **Rounding rewrites:**
   - Buckler, Foot Guards, Groin Guard and Leather Bracers now react On Block without a zone gate.
   - Two-Way Mirror Bracer is back at 5 (R40).
+
+## Final amendment (2026-12-06)
+
+Under R43, the Consumables print Focus Value 0. One-shot Focus return is capped at cost + 1. See the end of BATCH-09.md for the cards rewritten.

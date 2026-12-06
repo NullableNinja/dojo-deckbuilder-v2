@@ -10,33 +10,15 @@
   "skipped": [],
   "unexercisedEffects": [
     {
-      "catalogId": "DDB-WPN-CORE-011",
-      "operations": [
-        "· draw"
-      ]
-    },
-    {
       "catalogId": "DDB-WPN-CORE-028",
       "operations": [
         "· modifyAttackPower"
       ]
     },
     {
-      "catalogId": "DDB-WPN-CORE-034",
+      "catalogId": "DDB-WPN-CORE-036",
       "operations": [
-        "· modifyAttackPower"
-      ]
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-035",
-      "operations": [
-        "· applyStatus Crumpled"
-      ]
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-038",
-      "operations": [
-        "· removeStatus Rush Order"
+        "· applyStatus Paper Cut"
       ]
     },
     {
@@ -55,9 +37,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        11,
-        14,
-        14
+        12,
+        16,
+        20
       ]
     },
     {
@@ -67,8 +49,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         14,
-        19,
         15
       ]
     },
@@ -80,7 +62,7 @@
       "reason": "",
       "plays": [
         16,
-        16,
+        15,
         17
       ]
     },
@@ -92,8 +74,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -103,9 +85,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        12,
-        11,
-        14
+        15,
+        15,
+        15
       ]
     },
     {
@@ -115,9 +97,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        16,
+        10,
         14,
-        14
+        15
       ]
     },
     {
@@ -128,8 +110,8 @@
       "reason": "",
       "plays": [
         12,
-        10,
-        14
+        14,
+        12
       ]
     },
     {
@@ -139,8 +121,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        12,
-        10,
+        8,
+        11,
         12
       ]
     },
@@ -151,8 +133,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        11,
-        15,
+        12,
+        16,
         14
       ]
     },
@@ -163,9 +145,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        16,
-        16,
-        16
+        23,
+        18,
+        17
       ]
     },
     {
@@ -176,8 +158,8 @@
       "reason": "",
       "plays": [
         12,
-        19,
-        14
+        16,
+        16
       ]
     },
     {
@@ -188,11 +170,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
-      ],
-      "unexercised": [
-        "· draw"
+        15,
+        16
       ]
     },
     {
@@ -202,9 +181,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        12,
-        10,
-        14
+        8,
+        13,
+        12
       ]
     },
     {
@@ -215,8 +194,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -226,9 +205,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        17,
         14,
-        15,
-        16
+        14
       ]
     },
     {
@@ -238,9 +217,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         14,
-        14,
-        15
+        12
       ]
     },
     {
@@ -250,9 +229,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        18,
-        16,
-        15
+        13,
+        15,
+        18
       ]
     },
     {
@@ -262,9 +241,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
-        21,
-        16
+        16,
+        16,
+        20
       ]
     },
     {
@@ -275,8 +254,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -286,9 +265,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        11,
         13,
-        10,
-        14
+        16
       ]
     },
     {
@@ -298,9 +277,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        11,
         14,
-        14
+        14,
+        20
       ]
     },
     {
@@ -310,8 +289,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         14,
-        16,
         15
       ]
     },
@@ -323,8 +302,8 @@
       "reason": "",
       "plays": [
         12,
-        19,
-        14
+        14,
+        19
       ]
     },
     {
@@ -334,9 +313,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
-        14,
-        14
+        12,
+        15,
+        15
       ]
     },
     {
@@ -346,9 +325,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        12,
-        16,
-        16
+        15,
+        11,
+        15
       ]
     },
     {
@@ -359,8 +338,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -371,7 +350,7 @@
       "reason": "",
       "plays": [
         12,
-        10,
+        14,
         15
       ]
     },
@@ -382,9 +361,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        13,
-        14,
-        11
+        12,
+        11,
+        16
       ]
     },
     {
@@ -395,8 +374,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ],
       "unexercised": [
         "· modifyAttackPower"
@@ -410,8 +389,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        14,
+        16
       ]
     },
     {
@@ -421,9 +400,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
-        16,
-        15
+        13,
+        15,
+        16
       ]
     },
     {
@@ -434,8 +413,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        14,
+        15
       ]
     },
     {
@@ -445,9 +424,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         14,
-        16,
-        15
+        16
       ]
     },
     {
@@ -458,8 +437,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -470,11 +449,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
-      ],
-      "unexercised": [
-        "· modifyAttackPower"
+        15,
+        16
       ]
     },
     {
@@ -484,12 +460,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        12,
         14,
         15
-      ],
-      "unexercised": [
-        "· applyStatus Crumpled"
       ]
     },
     {
@@ -500,8 +473,11 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        18
+      ],
+      "unexercised": [
+        "· applyStatus Paper Cut"
       ]
     },
     {
@@ -511,7 +487,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        16,
+        12,
         17,
         15
       ]
@@ -524,11 +500,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
-      ],
-      "unexercised": [
-        "· removeStatus Rush Order"
+        15,
+        16
       ]
     },
     {
@@ -539,8 +512,8 @@
       "reason": "",
       "plays": [
         12,
-        11,
-        14
+        15,
+        16
       ]
     },
     {
@@ -551,8 +524,8 @@
       "reason": "",
       "plays": [
         12,
-        10,
-        14
+        14,
+        15
       ]
     },
     {
@@ -562,9 +535,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
-        19,
-        15
+        16,
+        15,
+        17
       ]
     },
     {
@@ -574,8 +547,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
-        15,
+        12,
+        12,
         14
       ]
     },
@@ -588,7 +561,7 @@
       "plays": [
         12,
         14,
-        14
+        16
       ]
     },
     {
@@ -598,9 +571,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
-        20,
-        15
+        15,
+        15,
+        16
       ]
     },
     {
@@ -610,9 +583,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        15,
+        10,
         13,
-        14
+        11
       ]
     },
     {
@@ -623,8 +596,8 @@
       "reason": "",
       "plays": [
         12,
-        10,
-        14
+        13,
+        15
       ]
     },
     {
@@ -634,9 +607,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         13,
-        14,
-        14
+        13
       ],
       "unexercised": [
         "· draw"
@@ -649,9 +622,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        12,
         13,
-        14,
-        16
+        13
       ]
     },
     {
@@ -661,8 +634,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
-        19,
+        13,
+        15,
         15
       ]
     }

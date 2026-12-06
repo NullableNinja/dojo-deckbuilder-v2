@@ -54,3 +54,7 @@ Consumables may now carry a `timing` in the source record. Self-only cards can a
 ## Next batch
 
 The last 34: DDB-CON-CORE-051 to 062, DDB-CON-PPR-002 and 004 to 009 (19 Consumables), then DDB-RIT-CORE-001 to 012 and DDB-RIT-PPR-001 to 003 (15 Reaction Items). The Reaction Items bring `incomingAttackHasTag` and its visibility test.
+
+## Final amendment (2026-12-06)
+
+Under R43, the Consumables print Focus Value 0. One-shot Focus return is capped at cost + 1. See the end of BATCH-09.md for the cards rewritten.

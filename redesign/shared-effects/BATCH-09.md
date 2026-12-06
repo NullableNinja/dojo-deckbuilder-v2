@@ -52,3 +52,31 @@ Express Courier keeps its inventory Ascend timing.
   - Two final Consumables, and no printed limits.
 - Seeded trials pass for all 34. The generic trials never met the conditions for CON-054, CON-058, CON-059, CON-PPR-004 and RIT-006.
 - Match balance is not verified.
+
+## Final amendment: R42, R43 and R44 (2026-12-06)
+
+- **R42 Reaction Items.** All 15 were repriced with base 0, effects ×0.75, and +0.5 for playing outside the one-Defense limit.
+  - Three costs fell: Disposable Elbow Pad 3→2, Witness Statement in Crayon 3→2 and Rubber Stamp of Refusal 3→2.
+  - The other twelve stayed where they were.
+  - Temporary Tattoo Pass priced at 1.175, which R21 refuses. It now gains Rush Order and gives this strike +1 Guard when you are at half HP or less. That prices at 1.4 and costs 2.
+- **R43 Consumable Focus Value.** Every Consumable now prints Focus Value 0, and no cost changed except Dojo Coupon's.
+  - Rewritten so that FV plus Focus gained stays within cost + 1:
+    - Dojo Coupon: now cost 2 (was 1), with 2 Focus and next Attack +2.
+    - Last-Call Electrolytes: 3 Focus and next +1.
+    - Fine-Print Fortune Cookie: remove Denied and next +1.
+    - Water Bottle: next +2.
+  - Pocket Thermos of Resolve and Seaweed Wrap now pass the cap through FV 0 alone.
+  - Refillable Punch Card (batch 07, onEquip-only Gear) is FV 0 and cost 2.
+  - All 14 cost-1 one-shots return no Focus.
+- **Vitamins** is "heal 2 HP; then your next Attack this turn gets +2 Power".
+  - The suggested +1 prices at 1.125, which R21 refuses, so it is +2 at cost 2.
+- **Desktop Guillotine** (batch 05, Rare, cost 7) keeps its Industrial +1 and its Paper Cut on every Hit. Its Rare second ability is "When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled".
+  - The suggested "remove up to 2 Barrier on a High Hit" would be dead text, because of how the engine resolves a strike:
+    1. Barrier absorbs the strike before damage (`engine/status-service.mjs` `strikeDamage`).
+    2. A Hit needs damage left over, so the defender has 0 Barrier by the time On Hit runs.
+  - Crumpled is the live equivalent: it adds damage before Barrier absorbs it.
+- **R44 (writer-found, awaiting ratification).** The validator now refuses an On Hit removal of opposing Barrier.
+  - Batch 05 had two more cards with that dead effect:
+    - Coat-Hook Swords: now gives 1 Crumpled on every Hit, cost 4.
+    - Mop-Handle Polearm: a Low Hit gives Wet Floor, cost 5→4.
+- Left alone as asked: a "Scout N" keyword, and the printed "on its first strike".

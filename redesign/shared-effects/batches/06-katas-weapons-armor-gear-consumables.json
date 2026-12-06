@@ -2984,7 +2984,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -3050,7 +3050,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {

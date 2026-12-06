@@ -7247,8 +7247,9 @@
     },
     {
       "catalogId": "DDB-WPN-CORE-001",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
+        1,
         1
       ],
       "runtime": {
@@ -7267,14 +7268,21 @@
             "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
             "total": 1.2
+          },
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 1.5,
+            "total": 0.9
           }
         ],
         "quality": "Industrial",
         "qualityMultiplier": 2,
-        "total": 5.7,
-        "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 6.6,
+        "marketEquivalent": 7,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
+        "printedAcquisitionCost": 7
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8259,15 +8267,15 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 1.2,
+            "base": 1,
             "conditionFactor": 0.8,
             "lifetimeFactor": 1.5,
-            "total": 1.44
+            "total": 1.2
           }
         ],
-        "total": 3.94,
+        "total": 3.7,
         "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -8725,7 +8733,7 @@
       "catalogId": "DDB-WPN-CORE-044",
       "abilities": 1,
       "effects": [
-        2
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -8739,16 +8747,16 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 2.2,
+            "base": 1,
             "conditionFactor": 0.6,
             "lifetimeFactor": 1.5,
-            "total": 1.98
+            "total": 0.9
           }
         ],
-        "total": 4.48,
-        "marketEquivalent": 5,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -12102,16 +12110,18 @@
         "effects": [
           {
             "when": "onEquip",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 1,
             "lifetimeFactor": 0.75,
-            "total": 1.5
+            "total": 1.125
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "focusValue": 0,
+        "focusAdjustment": -0.5,
+        "total": 1.625,
+        "marketEquivalent": 2,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.125 effects - 0.5 Focus Value 0 = 1.625 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -12734,7 +12744,7 @@
       "catalogId": "DDB-CON-CORE-011",
       "abilities": 1,
       "effects": [
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -12748,16 +12758,16 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 2,
             "conditionFactor": 1,
             "lifetimeFactor": 0.75,
-            "total": 0.75
+            "total": 1.5
           }
         ],
-        "total": 0.75,
-        "marketEquivalent": 1,
-        "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
-        "printedAcquisitionCost": 1
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -14382,15 +14392,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.1,
+            "base": 2,
             "conditionFactor": 1,
             "lifetimeFactor": 0.75,
-            "total": 1.575
+            "total": 1.5
           }
         ],
-        "total": 1.575,
+        "total": 1.5,
         "marketEquivalent": 2,
-        "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -14478,7 +14488,7 @@
       "catalogId": "DDB-CON-CORE-060",
       "abilities": 1,
       "effects": [
-        2
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -14844,12 +14854,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -14877,13 +14888,14 @@
             "when": "reaction",
             "base": 2,
             "conditionFactor": 1,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 2,
+        "marketEquivalent": 2,
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -14910,12 +14922,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -14943,12 +14956,13 @@
             "when": "reaction",
             "base": 1.5,
             "conditionFactor": 1,
-            "total": 1.5
+            "lifetimeFactor": 0.75,
+            "total": 1.125
           }
         ],
-        "total": 2,
+        "total": 1.625,
         "marketEquivalent": 2,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -14976,12 +14990,13 @@
             "when": "reaction",
             "base": 2.5,
             "conditionFactor": 1,
-            "total": 2.5
+            "lifetimeFactor": 0.75,
+            "total": 1.875
           }
         ],
-        "total": 3,
+        "total": 2.375,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -15009,12 +15024,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -15042,12 +15058,13 @@
             "when": "reaction",
             "base": 2,
             "conditionFactor": 0.6,
-            "total": 1.2
+            "lifetimeFactor": 0.75,
+            "total": 0.9
           }
         ],
-        "total": 1.7,
+        "total": 1.4,
         "marketEquivalent": 2,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -15075,12 +15092,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
         "provisionalPrices": {
@@ -15113,12 +15131,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -15130,7 +15149,7 @@
       "catalogId": "DDB-RIT-CORE-010",
       "abilities": 1,
       "effects": [
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -15144,14 +15163,15 @@
         "effects": [
           {
             "when": "reaction",
-            "base": 1.5,
+            "base": 2.5,
             "conditionFactor": 0.6,
-            "total": 0.9
+            "lifetimeFactor": 0.75,
+            "total": 1.125
           }
         ],
-        "total": 1.4,
+        "total": 1.625,
         "marketEquivalent": 2,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,
@@ -15179,13 +15199,14 @@
             "when": "reaction",
             "base": 2,
             "conditionFactor": 1,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 2,
+        "marketEquivalent": 2,
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -15212,12 +15233,13 @@
             "when": "reaction",
             "base": 3,
             "conditionFactor": 0.8,
-            "total": 2.4
+            "lifetimeFactor": 0.75,
+            "total": 1.8
           }
         ],
-        "total": 2.9,
+        "total": 2.3,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -15245,12 +15267,13 @@
             "when": "reaction",
             "base": 2.5,
             "conditionFactor": 1,
-            "total": 2.5
+            "lifetimeFactor": 0.75,
+            "total": 1.875
           }
         ],
-        "total": 3,
+        "total": 2.375,
         "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -15278,13 +15301,14 @@
             "when": "reaction",
             "base": 2,
             "conditionFactor": 1,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 2,
+        "marketEquivalent": 2,
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -15311,12 +15335,13 @@
             "when": "reaction",
             "base": 2,
             "conditionFactor": 0.6,
-            "total": 1.2
+            "lifetimeFactor": 0.75,
+            "total": 0.9
           }
         ],
-        "total": 1.7,
+        "total": 1.4,
         "marketEquivalent": 2,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+        "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,

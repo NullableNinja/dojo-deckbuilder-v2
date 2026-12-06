@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R41)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R44)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -232,6 +232,14 @@ them; the batch builders cannot produce a card that breaks them.
   R29's flat adjustment and R35's coverage doubling.
 - **R40 Counter damage on Equipment.** Like a Defense: 1 per point on `onBlock`, trigger factor skipped.
 - **R41 `onEquip` limits.** `onEquip` abilities print no limit; the slot rule limits copies.
+- **R42 Reaction Items are one-use.** Base 0, effects ×0.75, plus 0.5 for playing outside the one-Defense limit.
+- **R43 Consumable Focus Value.** Consumables print Focus Value 0 by default. A one-shot's total Focus return (printed
+  Focus Value plus Focus gained) is at most its cost + 1, and a cost-1 one-shot returns none; the same cap applies to
+  `onEquip`-only Gear. The validator refuses more.
+- **R44 On Hit cannot strip opposing Barrier (writer-found, awaiting ratification).** Barrier absorbs a strike before
+  damage, and a Hit needs damage left over, so by the time On Hit runs the defender has no Barrier left. An On Hit
+  `removeStatus` of opposing Barrier is dead text and the validator refuses it. Use Crumpled (it adds damage before
+  Barrier absorbs), a start-of-Yell removal, or an Attack's As you play.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

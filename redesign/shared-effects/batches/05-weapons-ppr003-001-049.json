@@ -95,23 +95,41 @@
             "status": "Paper Cut"
           }
         ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
       }
     ],
     "flavor": "Cuts paperwork. Also the meeting short.",
     "tags": [
       "Weapon",
       "Improvised",
-      "Paper Cut"
+      "Paper Cut",
+      "Crumpled"
     ],
     "archetypes": [
       "Heavy Weapon",
-      "Attack Deterrence"
+      "Anti-Tank"
     ],
-    "designIntent": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
-    "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
-    "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
-    "cost": 6,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+    "designIntent": "Cuts paperwork, also the meeting short: an industrial two-handed blade that leaves a paper cut on every Hit and creases the opponent from above, so the next Hit slices through a protective layer.",
+    "weakness": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
+    "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
+    "cost": 7,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 4,
@@ -123,14 +141,21 @@
           "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
           "total": 1.2
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 1.5,
+          "total": 0.9
         }
       ],
       "quality": "Industrial",
       "qualityMultiplier": 2,
-      "total": 5.7,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 6.6,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
+      "printedAcquisitionCost": 7
     }
   },
   {
@@ -1940,27 +1965,28 @@
         "when": "onHit",
         "do": [
           {
-            "verb": "removeStatus",
-            "amount": 2,
+            "verb": "applyStatus",
+            "amount": 1,
             "target": "opponent",
-            "status": "Barrier"
+            "status": "Crumpled"
           }
         ]
       }
     ],
     "flavor": "Your equipment has been checked at the door.",
     "tags": [
-      "Weapon"
+      "Weapon",
+      "Crumpled"
     ],
     "archetypes": [
       "Anti-Tank",
       "Weapon"
     ],
-    "designIntent": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
-    "weakness": "It occupies both Hands; it removes Barrier only, not Armor.",
-    "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+    "designIntent": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
+    "weakness": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
+    "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
     "cost": 4,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: remove 2 Barrier from the opponent.",
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -1968,15 +1994,15 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1.2,
+          "base": 1,
           "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
-          "total": 1.44
+          "total": 1.2
         }
       ],
-      "total": 3.94,
+      "total": 3.7,
       "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -2828,12 +2854,6 @@
         ],
         "do": [
           {
-            "verb": "removeStatus",
-            "amount": 2,
-            "target": "opponent",
-            "status": "Barrier"
-          },
-          {
             "verb": "applyStatus",
             "amount": 1,
             "target": "opponent",
@@ -2851,11 +2871,11 @@
       "Anti-Tank",
       "Spill Setup"
     ],
-    "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
-    "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
-    "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
-    "cost": 5,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
+    "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
+    "weakness": "It occupies both Hands; only Low Hits.",
+    "example": "A Low Hit gives Wet Floor.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -2863,16 +2883,16 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2.2,
+          "base": 1,
           "conditionFactor": 0.6,
           "lifetimeFactor": 1.5,
-          "total": 1.98
+          "total": 0.9
         }
       ],
-      "total": 4.48,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {

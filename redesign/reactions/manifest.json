@@ -245,12 +245,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -296,7 +297,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Disposable Elbow Pad",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · incoming High or Mid strike targeting you",
         "zone": "—",
@@ -486,13 +487,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -749,12 +751,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -1002,12 +1005,13 @@
               "when": "reaction",
               "base": 1.5,
               "conditionFactor": 1,
-              "total": 1.5
+              "lifetimeFactor": 0.75,
+              "total": 1.125
             }
           ],
-          "total": 2,
+          "total": 1.625,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -1259,12 +1263,13 @@
               "when": "reaction",
               "base": 2.5,
               "conditionFactor": 1,
-              "total": 2.5
+              "lifetimeFactor": 0.75,
+              "total": 1.875
             }
           ],
-          "total": 3,
+          "total": 2.375,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -1498,12 +1503,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -1753,12 +1759,13 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "lifetimeFactor": 0.75,
+              "total": 0.9
             }
           ],
-          "total": 1.7,
+          "total": 1.4,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -1985,12 +1992,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
@@ -2245,12 +2253,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -2307,9 +2316,14 @@
             "label": "Gain",
             "value": "Rush Order",
             "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
           }
         ],
-        "rules": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order.",
+        "rules": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order; then this strike gets +1 Guard.",
         "flavor": "Temporary confidence. The weak spot lasts just as long.",
         "tags": [
           "Reaction Item",
@@ -2319,10 +2333,10 @@
           "Reaction",
           "Comeback"
         ],
-        "decision": "Temporary confidence: badly hurt, book a Rush Order as the strike comes in.",
+        "decision": "Temporary confidence: badly hurt, book a Rush Order and brace a little as the strike comes in.",
         "weakness": "It needs half maximum HP or less.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order.",
+        "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order; this strike also gets +1 Guard.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE"
@@ -2413,6 +2427,12 @@
                 "target": "self",
                 "amount": 1,
                 "status": "Rush Order"
+              },
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 1,
+                "duration": "thisStrike"
               }
             ]
           }
@@ -2428,6 +2448,11 @@
           {
             "label": "Gain",
             "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
             "role": "utility"
           }
         ],
@@ -2445,6 +2470,12 @@
                 "amount": 1,
                 "target": "self",
                 "status": "Rush Order"
+              },
+              {
+                "verb": "modifyGuard",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisStrike"
               }
             ]
           }
@@ -2458,14 +2489,15 @@
           "effects": [
             {
               "when": "reaction",
-              "base": 1.5,
+              "base": 2.5,
               "conditionFactor": 0.6,
-              "total": 0.9
+              "lifetimeFactor": 0.75,
+              "total": 1.125
             }
           ],
-          "total": 1.4,
+          "total": 1.625,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -2511,7 +2543,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Witness Statement in Crayon",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · second opposing Attack, before other Reactions",
         "zone": "—",
@@ -2672,13 +2704,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -2875,12 +2908,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -3129,12 +3163,13 @@
               "when": "reaction",
               "base": 2.5,
               "conditionFactor": 1,
-              "total": 2.5
+              "lifetimeFactor": 0.75,
+              "total": 1.875
             }
           ],
-          "total": 3,
+          "total": 2.375,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -3177,7 +3212,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Rubber Stamp of Refusal",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · incoming strike",
         "zone": "—",
@@ -3348,13 +3383,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -3587,12 +3623,13 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "lifetimeFactor": 0.75,
+              "total": 0.9
             }
           ],
-          "total": 1.7,
+          "total": 1.4,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false

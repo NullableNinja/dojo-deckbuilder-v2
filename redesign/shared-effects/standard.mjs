@@ -148,7 +148,11 @@ export function compile(card){
  })];
 }
 // Lead rulings R1-R26 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
-const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1,'Defense Equipment':1,Gear:1,Consumable:0,'Reaction Item':.5}; // R27: Reaction Item base 0.5. // R34: Consumable base 0. // R1: Attack/Defense base 0. R18: Kata base 1. R22/R27 (provisional): Weapon, Armor and Gear base 1, Consumable 0.5.
+// R1: Attack/Defense base 0. R18: Kata base 1. R22/R27 (provisional): Weapon, Armor and Gear base 1. R34: Consumable base 0.
+// R42: a Reaction Item is base 0 plus 0.5 for playing outside the one-Defense limit (shown as its 0.5 base).
+const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1,'Defense Equipment':1,Gear:1,Consumable:0,'Reaction Item':.5};
+// R28/R43: standard printed Focus Value by family (Consumables print 0, as the baseline did).
+export const standardFocus=subtype=>subtype==='Consumable'?0:1;
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
 const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
@@ -200,7 +204,7 @@ export function costCheck(card){
  const stat=tidy(Number(card.stats?.[statNames[card.subtype]]??0)*statUnit),base=(familyBase[card.subtype]??card.provisionalBase)-(card.subtype==='Weapon'&&Number(card.stats.Hands)===2?.5:0),zone=card.zone==='Any'&&!equipment?(opponentsTurn(card)?1:.5):0;
  const keywordPrice=(card.keywords??[]).reduce((n,k)=>n+keywords[k].price,0);
  // R28: printed Focus Value 1 is standard; each point above or below costs or saves 0.5. (R29/R35 replaced by R39.)
- const focusAdjustment=tidy(((card.focusValue??1)-1)*.5),quality=0;
+ const focusAdjustment=tidy(((card.focusValue??standardFocus(card.subtype))-standardFocus(card.subtype))*.5),quality=0;
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
@@ -209,9 +213,9 @@ export function costCheck(card){
   const priced=a.do.map(e=>({price:effectPrice(e,card,a,provisional),factor:conditionFactor(a,card,{ignoreTrigger:counterDamage(e,a,card)})}));
   // R22 (provisional): an Equipment trigger repeats all game, so it costs x1.5 unless it is once per game (onEquip happens once per equip).
   // R33: wear comes only from Attack Bonus/Armor DEF use, so start-of-Yell and Hide riders, and every Gear trigger, cost x3.
-  // R34: a Consumable is used once, then returns to the box: its effects cost x0.75.
+  // R34/R42: a Consumable or Reaction Item is used once: its effects cost x0.75.
   // R38: a Gear whose only abilities are onEquip is priced like a Consumable.
-  const repeats=card.subtype==='Consumable'||(card.subtype==='Gear'&&card.abilities.every(x=>x.when==='onEquip'))?.75:!equipment||a.when==='onEquip'||a.limit==='oncePerGame'?1:card.subtype==='Gear'||['startOfYell','onHide'].includes(a.when)?3:1.5;
+  const repeats=['Consumable','Reaction Item'].includes(card.subtype)||(card.subtype==='Gear'&&card.abilities.every(x=>x.when==='onEquip'))?.75:!equipment||a.when==='onEquip'||a.limit==='oncePerGame'?1:card.subtype==='Gear'||['startOfYell','onHide'].includes(a.when)?3:1.5;
   return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),...(repeats!==1?{lifetimeFactor:repeats}:{}),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)*repeats),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
  });
  const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+keywordPrice+focusAdjustment+quality+cross+premium),rounded=Math.ceil(raw);
@@ -240,6 +244,8 @@ export function validate(card){
  if(equipmentTriggers[card.subtype])for(const a of card.abilities)assert.ok(equipmentTriggers[card.subtype].includes(a.when),card.subtype+' triggers are '+equipmentTriggers[card.subtype].join(', ')+': '+card.catalogId);
  for(const k of card.keywords??[])assert.ok(keywords[k]?.families.includes(card.subtype),'Unknown or misplaced keyword '+k);
  assert.ok(card.starterCopies||card.subtype==='Junk'||[0,1,2,3].includes(card.focusValue),'R28: printed Focus Value 0-3 in the source record: '+card.catalogId);
+ // R44 (writer-found): a Hit only happens once the strike has spent every opposing Barrier, so On Hit cannot remove it.
+ for(const a of card.abilities)if(a.when==='onHit'){const strips=e=>e.verb==='chooseOne'?e.options.some(strips):e.verb==='removeStatus'&&e.status==='Barrier'&&e.target==='opponent';assert.ok(!a.do.some(strips),'R44: a Hit has already spent the opposing Barrier: '+card.catalogId);}
  // R37: a Hit consumes Crumpled and tears Laminate, so on-Hit and after-strike checks cannot read them.
  for(const a of card.abilities)if(['onHit','afterStrike'].includes(a.when))assert.ok(!(a.if??[]).some(c=>c.is==='targetHasStatus'&&['Crumpled','Laminate'].includes(c.status)),'R37: a Hit consumes the '+(a.if??[]).map(c=>c.status).join('/')+' it checks: '+card.catalogId);
  // R37: Gear never wears yet, so renewable resources on Gear come only when equipped or once per game.
@@ -283,6 +289,13 @@ export function validate(card){
  // R21: never leave about 0.75+ Focus on the table to rounding; spend the slack or trim to the lower whole number.
  if(!card.starterCopies&&priced.total!==undefined){const fraction=tidy(priced.total-Math.floor(priced.total));assert.ok(fraction===0||fraction>=.25,'R21: price '+priced.total+' rounds up by '+tidy(1-fraction)+'; spend the slack or trim: '+card.catalogId);}
  // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
+ // R43: a one-shot's total Focus return (printed Focus Value plus Focus gained) is capped at its cost + 1, and a cost-1
+ // one-shot returns no Focus at all (it must not refund its own price).
+ if(card.subtype==='Consumable'||(card.subtype==='Gear'&&card.abilities.length&&card.abilities.every(a=>a.when==='onEquip'))){
+  const gained=e=>e.verb==='chooseOne'?Math.max(...e.options.map(gained)):e.verb==='gainFocus'?e.amount:0;
+  const total=(card.focusValue??0)+card.abilities.reduce((n,a)=>n+a.do.reduce((m,e)=>m+gained(e),0),0);
+  assert.ok(total<=priced.marketEquivalent+1&&(priced.marketEquivalent>1||total===0),'R43: a one-shot returns '+total+' Focus for a cost of '+priced.marketEquivalent+': '+card.catalogId);
+ }
  if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a,card)&&a.do.some(drawLike)),'R5/R12/R23: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);
  return {text:rulesText(card),effectProgram,costCheck:priced,runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};

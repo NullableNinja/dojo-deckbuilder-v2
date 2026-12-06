@@ -54,22 +54,23 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Desktop Guillotine",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
         "flavor": "Cuts paperwork. Also the meeting short.",
         "tags": [
           "Weapon",
           "Improvised",
-          "Paper Cut"
+          "Paper Cut",
+          "Crumpled"
         ],
         "archetypes": [
           "Heavy Weapon",
-          "Attack Deterrence"
+          "Anti-Tank"
         ],
-        "triggerLabel": "WHILE EQUIPPED / ON HIT",
-        "limitLabel": "NO LIMIT",
+        "triggerLabel": "WHILE EQUIPPED / ON HIT / ON HIT",
+        "limitLabel": "NO LIMIT · NO LIMIT",
         "artFile": "ddb-wpn-core-001__art-v2.png",
         "artBrief": "A two-grip desktop guillotine splits a thick binder armor stack into two visibly equal piles while one loose payment sheet enters the tray; hands remain safely outside the blade path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
@@ -78,10 +79,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
-        "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
+        "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that leaves a paper cut on every Hit and creases the opponent from above, so the next Hit slices through a protective layer.",
+        "weakness": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
+        "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -108,6 +109,26 @@
                 "target": "opponent",
                 "amount": 1,
                 "status": "Paper Cut"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "attackZone",
+                "value": "High"
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -200,6 +221,23 @@
                 "status": "Paper Cut"
               }
             ]
+          },
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "attackZone",
+                "zone": "High"
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Crumpled"
+              }
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -215,14 +253,21 @@
               "conditionFactor": 0.8,
               "lifetimeFactor": 1.5,
               "total": 1.2
+            },
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
             }
           ],
           "quality": "Industrial",
           "qualityMultiplier": 2,
-          "total": 5.7,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 6.6,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
+          "printedAcquisitionCost": 7
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6429,10 +6474,11 @@
         "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: remove 2 Barrier from the opponent.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
         "flavor": "Your equipment has been checked at the door.",
         "tags": [
-          "Weapon"
+          "Weapon",
+          "Crumpled"
         ],
         "archetypes": [
           "Anti-Tank",
@@ -6446,10 +6492,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
-        "weakness": "It occupies both Hands; it removes Barrier only, not Armor.",
+        "decision": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
+        "weakness": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+        "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -6472,10 +6518,10 @@
             "target": "self",
             "then": [
               {
-                "action": "removeStatus",
+                "action": "applyStatus",
                 "target": "opponent",
-                "amount": 2,
-                "status": "Barrier"
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -6562,10 +6608,10 @@
             "when": "onHit",
             "do": [
               {
-                "verb": "removeStatus",
-                "amount": 2,
+                "verb": "applyStatus",
+                "amount": 1,
                 "target": "opponent",
-                "status": "Barrier"
+                "status": "Crumpled"
               }
             ]
           }
@@ -6579,15 +6625,15 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1.2,
+              "base": 1,
               "conditionFactor": 0.8,
               "lifetimeFactor": 1.5,
-              "total": 1.44
+              "total": 1.2
             }
           ],
-          "total": 3.94,
+          "total": 3.7,
           "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -9472,10 +9518,10 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Mop-Handle Polearm",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
         "flavor": "The long reach is included. The deep clean costs extra.",
         "tags": [
           "Weapon",
@@ -9493,10 +9539,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
-        "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
+        "decision": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
+        "weakness": "It occupies both Hands; only Low Hits.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
+        "example": "A Low Hit gives Wet Floor.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -9524,12 +9570,6 @@
             "action": "conditional",
             "target": "self",
             "then": [
-              {
-                "action": "removeStatus",
-                "target": "opponent",
-                "amount": 2,
-                "status": "Barrier"
-              },
               {
                 "action": "applyStatus",
                 "target": "opponent",
@@ -9627,12 +9667,6 @@
             ],
             "do": [
               {
-                "verb": "removeStatus",
-                "amount": 2,
-                "target": "opponent",
-                "status": "Barrier"
-              },
-              {
                 "verb": "applyStatus",
                 "amount": 1,
                 "target": "opponent",
@@ -9650,16 +9684,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2.2,
+              "base": 1,
               "conditionFactor": 0.6,
               "lifetimeFactor": 1.5,
-              "total": 1.98
+              "total": 0.9
             }
           ],
-          "total": 4.48,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false

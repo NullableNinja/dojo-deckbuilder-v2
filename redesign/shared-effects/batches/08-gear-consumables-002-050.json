@@ -91,7 +91,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -146,7 +146,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -206,7 +206,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -275,7 +275,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -336,7 +336,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -397,7 +397,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -459,7 +459,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -512,7 +512,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -593,7 +593,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -661,7 +661,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -671,6 +671,13 @@
             "verb": "gainFocus",
             "amount": 2,
             "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -682,13 +689,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Consumable"
+      "Setup"
     ],
-    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market.",
-    "weakness": "A one-time 2 Focus.",
-    "example": "Use it during your Yell and spend the 2 Focus at Ascend.",
-    "cost": 1,
-    "text": "When you use this: gain 2 Focus.",
+    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
+    "weakness": "A one-time swing; the Power expires at Hide.",
+    "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -696,16 +703,16 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 1,
+          "base": 2,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 0.75
+          "total": 1.5
         }
       ],
-      "total": 0.75,
-      "marketEquivalent": 1,
-      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
-      "printedAcquisitionCost": 1
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {
@@ -715,7 +722,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -786,7 +793,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -847,7 +854,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -900,7 +907,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -962,7 +969,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1017,7 +1024,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1073,7 +1080,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1140,7 +1147,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1202,7 +1209,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1215,27 +1222,28 @@
             "status": "Denied"
           },
           {
-            "verb": "gainFocus",
+            "verb": "modifyAttackPower",
             "amount": 1,
-            "target": "self"
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
     ],
     "flavor": "Good news: the curse has an appeals process. Bad news: it was inside the cookie.",
     "tags": [
-      "Consumable",
-      "Focus"
+      "Consumable"
     ],
     "archetypes": [
       "Cleanse",
-      "Economy"
+      "Setup"
     ],
-    "designIntent": "The curse has an appeals process: lift your Denied before your next printed Focus and pocket 1 Focus.",
+    "designIntent": "The curse has an appeals process: lift your Denied before your next printed Focus and step into the next Attack.",
     "weakness": "Only Denied is removed.",
-    "example": "Carrying Denied, remove it before your next card play and gain 1 Focus.",
+    "example": "Carrying Denied, remove it before your next card play and give your next Attack +1 first-strike Power.",
     "cost": 1,
-    "text": "When you use this: remove 1 Denied from yourself; then gain 1 Focus.",
+    "text": "When you use this: remove 1 Denied from yourself; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -1262,7 +1270,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1324,7 +1332,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1384,7 +1392,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1444,7 +1452,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1520,7 +1528,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1588,7 +1596,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1666,7 +1674,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1726,7 +1734,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1803,7 +1811,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1873,7 +1881,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1934,7 +1942,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -1989,21 +1997,23 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
         "when": "onPlay",
         "do": [
           {
-            "verb": "discard",
-            "amount": 2,
+            "verb": "gainFocus",
+            "amount": 3,
             "target": "self"
           },
           {
-            "verb": "gainFocus",
-            "amount": 4,
-            "target": "self"
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -2015,13 +2025,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Discard"
+      "Setup"
     ],
-    "designIntent": "The last two things in your bag count as a balanced diet: cash in two cards for 4 Focus.",
-    "weakness": "Both discards are mandatory if able.",
-    "example": "Discard two Bad Habits and gain 4 Focus.",
+    "designIntent": "The last two things in your bag count as a balanced diet: 3 Focus and +1 on the next Attack.",
+    "weakness": "A one-time swing; the Power expires at Hide.",
+    "example": "Gain 3 Focus, then your next Attack gets +1 first-strike Power.",
     "cost": 2,
-    "text": "When you use this: discard 2 cards if able; then gain 4 Focus.",
+    "text": "When you use this: gain 3 Focus; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -2048,7 +2058,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2111,7 +2121,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2173,7 +2183,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2227,7 +2237,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2287,7 +2297,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2350,7 +2360,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2436,7 +2446,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2503,7 +2513,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2570,7 +2580,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2630,7 +2640,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2692,7 +2702,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2759,7 +2769,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2819,7 +2829,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2888,7 +2898,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2969,7 +2979,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -3036,7 +3046,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -3106,7 +3116,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -3167,7 +3177,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {

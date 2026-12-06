@@ -14575,23 +14575,41 @@
             "status": "Paper Cut"
           }
         ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
       }
     ],
     "flavor": "Cuts paperwork. Also the meeting short.",
     "tags": [
       "Weapon",
       "Improvised",
-      "Paper Cut"
+      "Paper Cut",
+      "Crumpled"
     ],
     "archetypes": [
       "Heavy Weapon",
-      "Attack Deterrence"
+      "Anti-Tank"
     ],
-    "designIntent": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
-    "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
-    "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
-    "cost": 6,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+    "designIntent": "Cuts paperwork, also the meeting short: an industrial two-handed blade that leaves a paper cut on every Hit and creases the opponent from above, so the next Hit slices through a protective layer.",
+    "weakness": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
+    "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
+    "cost": 7,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 4,
@@ -14603,14 +14621,21 @@
           "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
           "total": 1.2
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 1.5,
+          "total": 0.9
         }
       ],
       "quality": "Industrial",
       "qualityMultiplier": 2,
-      "total": 5.7,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 6.6,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
+      "printedAcquisitionCost": 7
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -16565,27 +16590,28 @@
         "when": "onHit",
         "do": [
           {
-            "verb": "removeStatus",
-            "amount": 2,
+            "verb": "applyStatus",
+            "amount": 1,
             "target": "opponent",
-            "status": "Barrier"
+            "status": "Crumpled"
           }
         ]
       }
     ],
     "flavor": "Your equipment has been checked at the door.",
     "tags": [
-      "Weapon"
+      "Weapon",
+      "Crumpled"
     ],
     "archetypes": [
       "Anti-Tank",
       "Weapon"
     ],
-    "designIntent": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
-    "weakness": "It occupies both Hands; it removes Barrier only, not Armor.",
-    "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+    "designIntent": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
+    "weakness": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
+    "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
     "cost": 4,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: remove 2 Barrier from the opponent.",
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -16593,15 +16619,15 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1.2,
+          "base": 1,
           "conditionFactor": 0.8,
           "lifetimeFactor": 1.5,
-          "total": 1.44
+          "total": 1.2
         }
       ],
-      "total": 3.94,
+      "total": 3.7,
       "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -17523,12 +17549,6 @@
         ],
         "do": [
           {
-            "verb": "removeStatus",
-            "amount": 2,
-            "target": "opponent",
-            "status": "Barrier"
-          },
-          {
             "verb": "applyStatus",
             "amount": 1,
             "target": "opponent",
@@ -17546,11 +17566,11 @@
       "Anti-Tank",
       "Spill Setup"
     ],
-    "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
-    "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
-    "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
-    "cost": 5,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
+    "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
+    "weakness": "It occupies both Hands; only Low Hits.",
+    "example": "A Low Hit gives Wet Floor.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -17558,16 +17578,16 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2.2,
+          "base": 1,
           "conditionFactor": 0.6,
           "lifetimeFactor": 1.5,
-          "total": 1.98
+          "total": 0.9
         }
       ],
-      "total": 4.48,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -21134,7 +21154,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -21205,7 +21225,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24102,7 +24122,7 @@
       "Slot": "Chest",
       "Quality": "Flimsy"
     },
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24110,7 +24130,7 @@
         "do": [
           {
             "verb": "gainFocus",
-            "amount": 4,
+            "amount": 3,
             "target": "self"
           }
         ]
@@ -24125,11 +24145,11 @@
       "Economy",
       "Gear"
     ],
-    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
-    "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
-    "example": "Equip it at Initiate and gain 4 Focus for the Market.",
-    "cost": 3,
-    "text": "Chest. When equipped: gain 4 Focus.",
+    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: a pure investment that pays 3 Focus once.",
+    "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38) and printed with Focus Value 0 (R43).",
+    "example": "Equip it at Initiate and gain 3 Focus for the Market.",
+    "cost": 2,
+    "text": "Chest. When equipped: gain 3 Focus.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -24137,16 +24157,18 @@
       "effects": [
         {
           "when": "onEquip",
-          "base": 2,
+          "base": 1.5,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 1.5
+          "total": 1.125
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "focusValue": 0,
+      "focusAdjustment": -0.5,
+      "total": 1.625,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.125 effects - 0.5 Focus Value 0 = 1.625 -> 2",
+      "printedAcquisitionCost": 2
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -24622,7 +24644,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24780,7 +24802,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24840,7 +24862,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24905,7 +24927,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -24979,7 +25001,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25045,7 +25067,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25111,7 +25133,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25178,7 +25200,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25236,7 +25258,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25322,7 +25344,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25395,7 +25417,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25405,6 +25427,13 @@
             "verb": "gainFocus",
             "amount": 2,
             "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -25416,13 +25445,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Consumable"
+      "Setup"
     ],
-    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market.",
-    "weakness": "A one-time 2 Focus.",
-    "example": "Use it during your Yell and spend the 2 Focus at Ascend.",
-    "cost": 1,
-    "text": "When you use this: gain 2 Focus.",
+    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
+    "weakness": "A one-time swing; the Power expires at Hide.",
+    "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -25430,16 +25459,16 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 1,
+          "base": 2,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 0.75
+          "total": 1.5
         }
       ],
-      "total": 0.75,
-      "marketEquivalent": 1,
-      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
-      "printedAcquisitionCost": 1
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -25454,7 +25483,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25530,7 +25559,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25596,7 +25625,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25654,7 +25683,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25721,7 +25750,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25781,7 +25810,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25842,7 +25871,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25914,7 +25943,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25981,7 +26010,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -25994,27 +26023,28 @@
             "status": "Denied"
           },
           {
-            "verb": "gainFocus",
+            "verb": "modifyAttackPower",
             "amount": 1,
-            "target": "self"
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
     ],
     "flavor": "Good news: the curse has an appeals process. Bad news: it was inside the cookie.",
     "tags": [
-      "Consumable",
-      "Focus"
+      "Consumable"
     ],
     "archetypes": [
       "Cleanse",
-      "Economy"
+      "Setup"
     ],
-    "designIntent": "The curse has an appeals process: lift your Denied before your next printed Focus and pocket 1 Focus.",
+    "designIntent": "The curse has an appeals process: lift your Denied before your next printed Focus and step into the next Attack.",
     "weakness": "Only Denied is removed.",
-    "example": "Carrying Denied, remove it before your next card play and gain 1 Focus.",
+    "example": "Carrying Denied, remove it before your next card play and give your next Attack +1 first-strike Power.",
     "cost": 1,
-    "text": "When you use this: remove 1 Denied from yourself; then gain 1 Focus.",
+    "text": "When you use this: remove 1 Denied from yourself; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -26046,7 +26076,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26113,7 +26143,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26178,7 +26208,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26243,7 +26273,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26324,7 +26354,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26397,7 +26427,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26480,7 +26510,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26545,7 +26575,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26627,7 +26657,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26702,7 +26732,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26768,7 +26798,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26828,21 +26858,23 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
         "when": "onPlay",
         "do": [
           {
-            "verb": "discard",
-            "amount": 2,
+            "verb": "gainFocus",
+            "amount": 3,
             "target": "self"
           },
           {
-            "verb": "gainFocus",
-            "amount": 4,
-            "target": "self"
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -26854,13 +26886,13 @@
     ],
     "archetypes": [
       "Economy",
-      "Discard"
+      "Setup"
     ],
-    "designIntent": "The last two things in your bag count as a balanced diet: cash in two cards for 4 Focus.",
-    "weakness": "Both discards are mandatory if able.",
-    "example": "Discard two Bad Habits and gain 4 Focus.",
+    "designIntent": "The last two things in your bag count as a balanced diet: 3 Focus and +1 on the next Attack.",
+    "weakness": "A one-time swing; the Power expires at Hide.",
+    "example": "Gain 3 Focus, then your next Attack gets +1 first-strike Power.",
     "cost": 2,
-    "text": "When you use this: discard 2 cards if able; then gain 4 Focus.",
+    "text": "When you use this: gain 3 Focus; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -26892,7 +26924,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -26960,7 +26992,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27027,7 +27059,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27086,7 +27118,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27151,7 +27183,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27219,7 +27251,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27310,7 +27342,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27382,7 +27414,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27454,7 +27486,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27519,7 +27551,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27586,7 +27618,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27658,7 +27690,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27723,7 +27755,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27797,7 +27829,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27883,7 +27915,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -27955,7 +27987,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28030,7 +28062,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28096,7 +28128,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28162,7 +28194,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28245,7 +28277,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28312,7 +28344,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28398,7 +28430,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28470,7 +28502,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28554,7 +28586,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28620,7 +28652,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28628,14 +28660,15 @@
         "do": [
           {
             "verb": "heal",
-            "amount": 3,
+            "amount": 2,
             "target": "self"
           },
           {
-            "verb": "removeStatus",
-            "amount": 1,
+            "verb": "modifyAttackPower",
+            "amount": 2,
             "target": "self",
-            "status": "Ink Blot"
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -28646,13 +28679,13 @@
     ],
     "archetypes": [
       "Recovery",
-      "Cleanse"
+      "Setup"
     ],
-    "designIntent": "One of each, repeating the flavor does not count: recover 3 HP and wipe an Ink Blot.",
-    "weakness": "Healing is capped by maximum HP.",
-    "example": "Recover 3 HP and remove 1 Ink Blot.",
+    "designIntent": "One of each, repeating the flavor does not count: recover 2 HP and put +2 behind the next Attack.",
+    "weakness": "Healing is capped by maximum HP; the Power expires at Hide.",
+    "example": "Recover 2 HP, then your next Attack gets +2 first-strike Power.",
     "cost": 2,
-    "text": "When you use this: heal 3 HP; then remove 1 Ink Blot from yourself.",
+    "text": "When you use this: heal 2 HP; then your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -28660,15 +28693,15 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 2.1,
+          "base": 2,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 1.575
+          "total": 1.5
         }
       ],
-      "total": 1.575,
+      "total": 1.5,
       "marketEquivalent": 2,
-      "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {
@@ -28684,7 +28717,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28753,7 +28786,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28838,7 +28871,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28846,33 +28879,27 @@
         "do": [
           {
             "verb": "modifyAttackPower",
-            "amount": 1,
+            "amount": 2,
             "target": "self",
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
-          },
-          {
-            "verb": "gainFocus",
-            "amount": 1,
-            "target": "self"
           }
         ]
       }
     ],
     "flavor": "For a clear head and a floor with fewer opinions.",
     "tags": [
-      "Consumable",
-      "Focus"
+      "Consumable"
     ],
     "archetypes": [
       "Setup",
-      "Economy"
+      "Consumable"
     ],
-    "designIntent": "For a clear head and a floor with fewer opinions: +1 on the next Attack and a Focus.",
-    "weakness": "Small and one-use.",
-    "example": "Gain 1 Focus, then your next Attack gets +1 first-strike Power.",
+    "designIntent": "For a clear head and a floor with fewer opinions: +2 on the next Attack.",
+    "weakness": "Small and one-use; the Power expires at Hide.",
+    "example": "Your next Attack gets +2 first-strike Power.",
     "cost": 1,
-    "text": "When you use this: your next Attack this turn gets +1 Power on its first strike; then gain 1 Focus.",
+    "text": "When you use this: your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -28904,7 +28931,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -28970,7 +28997,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29036,7 +29063,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29101,7 +29128,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29174,7 +29201,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29246,7 +29273,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29312,7 +29339,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29393,7 +29420,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29459,7 +29486,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -29584,12 +29611,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -29631,7 +29659,7 @@
     "designIntent": "Pierce the warranty and receive one replacement thought: +2 Guard against any strike.",
     "weakness": "One use.",
     "example": "As an Attack is declared against you, this strike gets +2 Guard.",
-    "cost": 3,
+    "cost": 2,
     "text": "In the Reaction window: this strike gets +2 Guard.",
     "costCheck": {
       "base": 0.5,
@@ -29642,13 +29670,14 @@
           "when": "reaction",
           "base": 2,
           "conditionFactor": 1,
-          "total": 2
+          "lifetimeFactor": 0.75,
+          "total": 1.5
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -29713,12 +29742,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -29778,12 +29808,13 @@
           "when": "reaction",
           "base": 1.5,
           "conditionFactor": 1,
-          "total": 1.5
+          "lifetimeFactor": 0.75,
+          "total": 1.125
         }
       ],
-      "total": 2,
+      "total": 1.625,
       "marketEquivalent": 2,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {
@@ -29841,12 +29872,13 @@
           "when": "reaction",
           "base": 2.5,
           "conditionFactor": 1,
-          "total": 2.5
+          "lifetimeFactor": 0.75,
+          "total": 1.875
         }
       ],
-      "total": 3,
+      "total": 2.375,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -29912,12 +29944,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -29983,12 +30016,13 @@
           "when": "reaction",
           "base": 2,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "lifetimeFactor": 0.75,
+          "total": 0.9
         }
       ],
-      "total": 1.7,
+      "total": 1.4,
       "marketEquivalent": 2,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {
@@ -30058,12 +30092,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
@@ -30134,12 +30169,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -30171,6 +30207,12 @@
             "amount": 1,
             "target": "self",
             "status": "Rush Order"
+          },
+          {
+            "verb": "modifyGuard",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisStrike"
           }
         ]
       }
@@ -30184,11 +30226,11 @@
       "Reaction",
       "Comeback"
     ],
-    "designIntent": "Temporary confidence: badly hurt, book a Rush Order as the strike comes in.",
+    "designIntent": "Temporary confidence: badly hurt, book a Rush Order and brace a little as the strike comes in.",
     "weakness": "It needs half maximum HP or less.",
-    "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order.",
+    "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order; this strike also gets +1 Guard.",
     "cost": 2,
-    "text": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order.",
+    "text": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order; then this strike gets +1 Guard.",
     "costCheck": {
       "base": 0.5,
       "stat": 0,
@@ -30196,14 +30238,15 @@
       "effects": [
         {
           "when": "reaction",
-          "base": 1.5,
+          "base": 2.5,
           "conditionFactor": 0.6,
-          "total": 0.9
+          "lifetimeFactor": 0.75,
+          "total": 1.125
         }
       ],
-      "total": 1.4,
+      "total": 1.625,
       "marketEquivalent": 2,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {
@@ -30252,7 +30295,7 @@
     "designIntent": "The witness is confident and has selected the purple crayon: +1 Guard and a Denied for the attacker.",
     "weakness": "One use; Denied is capped at one.",
     "example": "As an Attack is declared against you, this strike gets +1 Guard and the attacker gets Denied.",
-    "cost": 3,
+    "cost": 2,
     "text": "In the Reaction window: this strike gets +1 Guard; then give the opponent 1 Denied.",
     "costCheck": {
       "base": 0.5,
@@ -30263,13 +30306,14 @@
           "when": "reaction",
           "base": 2,
           "conditionFactor": 1,
-          "total": 2
+          "lifetimeFactor": 0.75,
+          "total": 1.5
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -30328,12 +30372,13 @@
           "when": "reaction",
           "base": 3,
           "conditionFactor": 0.8,
-          "total": 2.4
+          "lifetimeFactor": 0.75,
+          "total": 1.8
         }
       ],
-      "total": 2.9,
+      "total": 2.3,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -30393,12 +30438,13 @@
           "when": "reaction",
           "base": 2.5,
           "conditionFactor": 1,
-          "total": 2.5
+          "lifetimeFactor": 0.75,
+          "total": 1.875
         }
       ],
-      "total": 3,
+      "total": 2.375,
       "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
       "printedAcquisitionCost": 3
     },
     "runtime": {
@@ -30448,7 +30494,7 @@
     "designIntent": "Expedited rejection is still rejection: Denied and a paper cut for the attacker.",
     "weakness": "One use; Paper Cut bites on their next Attack play.",
     "example": "As an Attack is declared against you, give Denied and 1 Paper Cut: both bite that very Attack, which costs the attacker 1 HP and 1 printed Focus.",
-    "cost": 3,
+    "cost": 2,
     "text": "In the Reaction window: give the opponent 1 Denied; then give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 0.5,
@@ -30459,13 +30505,14 @@
           "when": "reaction",
           "base": 2,
           "conditionFactor": 1,
-          "total": 2
+          "lifetimeFactor": 0.75,
+          "total": 1.5
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -30529,12 +30576,13 @@
           "when": "reaction",
           "base": 2,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "lifetimeFactor": 0.75,
+          "total": 0.9
         }
       ],
-      "total": 1.7,
+      "total": 1.4,
       "marketEquivalent": 2,
-      "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {

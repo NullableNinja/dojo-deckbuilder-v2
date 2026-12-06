@@ -87,10 +87,21 @@ test('R31: at full HP, Reimburse does not spend the round; a later qualifying Hi
 test('petty cash: the first Attack’s Hit gains 1 Focus, the second does not',()=>{
  const {game,me}=setup();equip(game,me,'DDB-WPN-PPR-003');let focus=me.focus;playAttack(game,me,JAB);assert.equal(me.focus,focus+1+1);focus=me.focus;playAttack(game,me,JAB);assert.equal(me.focus,focus+1);
 });
-test('the mop-handle polearm strips Barrier and spills on a Low Hit; the spoon prepares +2 against Ink Blot',()=>{
+test('the mop-handle polearm spills on a Low Hit; the spoon prepares +2 against Ink Blot',()=>{
  const a=setup();equip(a.game,a.me,'DDB-WPN-CORE-044');a.game.giveStatus(a.them,'Barrier',2);a.me.atk=5;playAttack(a.game,a.me,SHIN);assert.equal(a.game.statusStacks(a.them,'Wet Floor'),1);
  const b=setup();equip(b.game,b.me,'DDB-WPN-CORE-028');b.game.giveStatus(b.them,'Ink Blot',1);playAttack(b.game,b.me,JAB);playAttack(b.game,b.me,JAB);assert.equal(nextPower(b.game),2);
 });
 test('R30: no Weapon gains a repeating Rush Order',()=>{
  for(const c of read('./batches/05-weapons-ppr003-001-049.json'))for(const a of c.abilities)if(a.when!=='onEquip')assert.ok(!a.do.some(e=>e.verb==='applyStatus'&&e.status==='Rush Order'&&e.target==='self'),c.catalogId);
+});
+test('R43 amendment: the Desktop Guillotine cuts on every Hit and creases only on a High Hit',()=>{
+ for(const [attack,creased] of [[JAB,1],[BODY,0]]){
+  const {game,me,them}=setupEquipped(['DDB-WPN-CORE-001']);game.rng.next=()=>0;
+  for(let i=0;game.phase!=='Yell'&&i<5;i++)game.applyAction({type:'pass',playerId:me.id});me.atk=0;them.def=0;
+  playAttack(game,me,attack);assert.equal(game.statusStacks(them,'Crumpled'),creased,attack);assert.equal(game.statusStacks(them,'Paper Cut')>0,true);
+ }
+});
+test('R44: no On Hit ability removes opposing Barrier, because the Hit has already spent it',()=>{
+ for(const n of ['01','02','03','04','05','06','07','08','09'])for(const f of fs.readdirSync(new URL('./batches/',import.meta.url)).filter(f=>f.startsWith(n+'-')&&!/checks|trials/.test(f)))
+  for(const c of read('./batches/'+f))for(const a of c.abilities)if(a.when==='onHit')assert.ok(!a.do.some(e=>e.verb==='removeStatus'&&e.status==='Barrier'&&e.target==='opponent'),c.catalogId);
 });

@@ -6369,7 +6369,7 @@
         ],
         "actions": [
           "conditional",
-          "gainFocus",
+          "modifyAttackPower",
           "removeStatus"
         ],
         "targets": [
@@ -14118,7 +14118,8 @@
         ],
         "actions": [
           "applyStatus",
-          "conditional"
+          "conditional",
+          "modifyGuard"
         ],
         "targets": [
           "self"
@@ -14528,9 +14529,12 @@
           "self"
         ],
         "statuses": [
+          "Crumpled",
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15301,16 +15305,16 @@
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "conditional",
-          "removeStatus"
+          "conditional"
         ],
         "targets": [
           "opponent",
           "self"
         ],
         "statuses": [
-          "Barrier"
+          "Crumpled"
         ],
         "conditions": [],
         "resolvers": []
@@ -15686,15 +15690,13 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "removeStatus"
+          "conditional"
         ],
         "targets": [
           "opponent",
           "self"
         ],
         "statuses": [
-          "Barrier",
           "Wet Floor"
         ],
         "conditions": [
@@ -16637,7 +16639,8 @@
         ],
         "actions": [
           "conditional",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -17117,8 +17120,8 @@
         ],
         "actions": [
           "conditional",
-          "discard",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -17712,14 +17715,12 @@
         "actions": [
           "conditional",
           "heal",
-          "removeStatus"
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [
-          "Ink Blot"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -17765,7 +17766,6 @@
         ],
         "actions": [
           "conditional",
-          "gainFocus",
           "modifyAttackPower"
         ],
         "targets": [

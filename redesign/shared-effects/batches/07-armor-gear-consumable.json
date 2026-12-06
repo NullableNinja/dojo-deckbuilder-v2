@@ -2633,7 +2633,7 @@
       "Slot": "Chest",
       "Quality": "Flimsy"
     },
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {
@@ -2641,7 +2641,7 @@
         "do": [
           {
             "verb": "gainFocus",
-            "amount": 4,
+            "amount": 3,
             "target": "self"
           }
         ]
@@ -2656,11 +2656,11 @@
       "Economy",
       "Gear"
     ],
-    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
-    "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
-    "example": "Equip it at Initiate and gain 4 Focus for the Market.",
-    "cost": 3,
-    "text": "Chest. When equipped: gain 4 Focus.",
+    "designIntent": "Buy two questionable lessons, receive the next mistake partially funded: a pure investment that pays 3 Focus once.",
+    "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38) and printed with Focus Value 0 (R43).",
+    "example": "Equip it at Initiate and gain 3 Focus for the Market.",
+    "cost": 2,
+    "text": "Chest. When equipped: gain 3 Focus.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2668,16 +2668,18 @@
       "effects": [
         {
           "when": "onEquip",
-          "base": 2,
+          "base": 1.5,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 1.5
+          "total": 1.125
         }
       ],
-      "total": 2.5,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-      "printedAcquisitionCost": 3
+      "focusValue": 0,
+      "focusAdjustment": -0.5,
+      "total": 1.625,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.125 effects - 0.5 Focus Value 0 = 1.625 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {
@@ -3118,7 +3120,7 @@
     "subtype": "Consumable",
     "zone": null,
     "stats": {},
-    "focusValue": 1,
+    "focusValue": 0,
     "rarity": "Common",
     "abilities": [
       {

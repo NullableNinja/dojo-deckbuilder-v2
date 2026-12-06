@@ -117,3 +117,7 @@ Known digital divergences: these cards print correctly for the tabletop, but the
 
 - Buckler (DEQ-004), Emergency Clipboard (DEQ-011) and Dojo Door (DEQ-010) print their Hands, but the engine does not count Armor against free Hands. Empty-Hand Expense Account (KAT-016) and Provisional Equipment Seminar (KAT-046) read free Hands, so they can see more free Hands than the tabletop would.
 - Gear has no durability.
+
+## Final amendment (2026-12-06)
+
+Under R43, the Consumables print Focus Value 0. One-shot Focus return is capped at cost + 1. See the end of BATCH-09.md for the cards rewritten.

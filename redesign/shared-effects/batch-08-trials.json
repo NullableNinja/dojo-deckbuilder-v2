@@ -10,13 +10,6 @@
   "skipped": [],
   "unexercisedEffects": [
     {
-      "catalogId": "DDB-CON-CORE-010",
-      "operations": [
-        "· applyStatus Barrier",
-        "· gainFocus"
-      ]
-    },
-    {
       "catalogId": "DDB-CON-CORE-015",
       "operations": [
         "· applyStatus Rush Order"
@@ -80,8 +73,8 @@
       "reason": "",
       "plays": [
         12,
-        13,
-        12
+        12,
+        13
       ]
     },
     {
@@ -91,7 +84,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        10,
+        8,
         8,
         8
       ]
@@ -128,7 +121,7 @@
       "reason": "",
       "plays": [
         13,
-        13,
+        14,
         13
       ]
     },
@@ -151,7 +144,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
+        10,
         8,
         8
       ]
@@ -189,11 +182,7 @@
       "plays": [
         8,
         8,
-        8
-      ],
-      "unexercised": [
-        "· applyStatus Barrier",
-        "· gainFocus"
+        10
       ]
     },
     {
@@ -204,7 +193,7 @@
       "reason": "",
       "plays": [
         8,
-        10,
+        8,
         8
       ]
     },
@@ -266,7 +255,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
+        10,
         8,
         8
       ]
@@ -291,8 +280,8 @@
       "reason": "",
       "plays": [
         8,
-        8,
-        8
+        10,
+        10
       ]
     },
     {
@@ -303,8 +292,8 @@
       "reason": "",
       "plays": [
         8,
-        9,
-        9
+        8,
+        8
       ]
     },
     {
@@ -391,8 +380,8 @@
       "reason": "",
       "plays": [
         8,
-        8,
-        8
+        10,
+        10
       ],
       "unexercised": [
         "· applyStatus Ink Blot",
@@ -408,7 +397,7 @@
       "plays": [
         8,
         8,
-        10
+        8
       ]
     },
     {
@@ -469,9 +458,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        13,
-        13,
-        14
+        8,
+        8,
+        8
       ]
     },
     {
@@ -506,7 +495,7 @@
       "reason": "",
       "plays": [
         8,
-        10,
+        8,
         8
       ]
     },
@@ -543,7 +532,7 @@
       "plays": [
         8,
         8,
-        8
+        10
       ],
       "unexercised": [
         "· removeStatus Scorch"
@@ -585,7 +574,7 @@
       "reason": "",
       "plays": [
         8,
-        8,
+        10,
         8
       ]
     },
@@ -621,7 +610,7 @@
       "reason": "",
       "plays": [
         8,
-        10,
+        8,
         8
       ]
     },
@@ -648,7 +637,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        10,
+        8,
         8,
         8
       ]
@@ -701,7 +690,7 @@
       "reason": "",
       "plays": [
         8,
-        10,
+        8,
         8
       ]
     }

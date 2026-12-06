@@ -419,7 +419,7 @@
     {
       "catalogId": "DDB-GEA-CORE-019",
       "subtype": "Gear",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

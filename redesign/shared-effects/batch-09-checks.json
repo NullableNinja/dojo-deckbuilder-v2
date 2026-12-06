@@ -196,7 +196,7 @@
     {
       "catalogId": "DDB-RIT-CORE-002",
       "subtype": "Reaction Item",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -277,7 +277,7 @@
     {
       "catalogId": "DDB-RIT-CORE-011",
       "subtype": "Reaction Item",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -304,7 +304,7 @@
     {
       "catalogId": "DDB-RIT-PPR-002",
       "subtype": "Reaction Item",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

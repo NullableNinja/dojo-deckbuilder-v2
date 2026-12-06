@@ -10,13 +10,6 @@
   "skipped": [],
   "unexercisedEffects": [
     {
-      "catalogId": "DDB-CON-CORE-054",
-      "operations": [
-        "· removeStatus Stapled",
-        "· draw"
-      ]
-    },
-    {
       "catalogId": "DDB-CON-CORE-058",
       "operations": [
         "· heal",
@@ -34,14 +27,6 @@
       "operations": [
         "· removeStatus Paper Cut",
         "· draw"
-      ]
-    },
-    {
-      "catalogId": "DDB-RIT-CORE-006",
-      "operations": [
-        "onPlay conditional",
-        "· removeStatus Rush Order",
-        "· modifyGuard"
       ]
     }
   ],
@@ -93,10 +78,6 @@
         10,
         8,
         8
-      ],
-      "unexercised": [
-        "· removeStatus Stapled",
-        "· draw"
       ]
     },
     {
@@ -158,7 +139,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        9,
+        8,
         8,
         8
       ],
@@ -175,7 +156,7 @@
       "plays": [
         8,
         8,
-        9
+        8
       ]
     },
     {
@@ -186,8 +167,8 @@
       "reason": "",
       "plays": [
         12,
-        10,
-        12
+        12,
+        14
       ]
     },
     {
@@ -297,8 +278,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        9,
-        6,
+        8,
+        7,
         7
       ]
     },
@@ -321,7 +302,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        8,
+        9,
         8,
         9
       ]
@@ -357,14 +338,9 @@
       "verdict": "pass",
       "reason": "its conditions came up in 2 of 3 matches",
       "plays": [
-        2,
+        3,
         0,
-        1
-      ],
-      "unexercised": [
-        "onPlay conditional",
-        "· removeStatus Rush Order",
-        "· modifyGuard"
+        2
       ]
     },
     {
@@ -374,9 +350,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        4,
-        4,
-        6
+        2,
+        1,
+        5
       ]
     },
     {
@@ -386,9 +362,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        7,
         8,
-        8,
-        7
+        9
       ]
     },
     {
@@ -410,8 +386,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        5,
-        6,
+        4,
+        7,
         7
       ]
     },
@@ -434,9 +410,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        3,
-        5,
-        5
+        4,
+        4,
+        6
       ]
     },
     {
@@ -470,9 +446,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        2,
         3,
-        3,
-        6
+        4
       ]
     }
   ]

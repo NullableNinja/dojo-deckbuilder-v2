@@ -3026,11 +3026,11 @@
         "sourceCatalogId": "DDB-GEA-CORE-019",
         "name": "Refillable Punch Card",
         "type": "Gear",
-        "cost": 3,
-        "focus": 1,
+        "cost": 2,
+        "focus": 0,
         "slot": "Chest",
         "timing": "Initiate · Equip; Ascend activation on active fighter",
-        "rules": "Chest. When equipped: gain 4 Focus.",
+        "rules": "Chest. When equipped: gain 3 Focus.",
         "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
         "triggerLabel": "ON EQUIP",
         "limitLabel": "NO LIMIT",
@@ -3049,10 +3049,10 @@
           "Economy",
           "Gear"
         ],
-        "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
-        "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
+        "decision": "Buy two questionable lessons, receive the next mistake partially funded: a pure investment that pays 3 Focus once.",
+        "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38) and printed with Focus Value 0 (R43).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equip it at Initiate and gain 4 Focus for the Market.",
+        "example": "Equip it at Initiate and gain 3 Focus for the Market.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
@@ -3071,7 +3071,7 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 4
+                "amount": 3
               }
             ]
           }
@@ -3100,7 +3100,7 @@
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 4,
+                "amount": 3,
                 "target": "self"
               }
             ]
@@ -3115,16 +3115,18 @@
           "effects": [
             {
               "when": "onEquip",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 1,
               "lifetimeFactor": 0.75,
-              "total": 1.5
+              "total": 1.125
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "focusValue": 0,
+          "focusAdjustment": -0.5,
+          "total": 1.625,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.125 effects - 0.5 Focus Value 0 = 1.625 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },

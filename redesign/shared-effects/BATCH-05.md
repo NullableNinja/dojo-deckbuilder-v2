@@ -109,3 +109,7 @@ Fixes in this batch:
   - The Dojo Mop example notes that its own Low Hit already satisfies the draw condition.
 - **Repricing (R29).** Desktop Guillotine goes to 7 (Industrial). Pocket Mechanical Pencil goes to 3 and Pool Noodle of Shame to 2 (Flimsy).
 - **For the balance run.** The Hide and start-of-Yell riders on 018, 025, 033 and 041 do not wear the Weapon. Eight Weapons make cards every turn (005, 011, 014, 017, 027, 043, 045, 047), so no more renewable card flow goes on Weapons.
+
+## Final amendment (2026-12-06)
+
+The Desktop Guillotine (Rare, cost 7) now creases on a High Hit. Coat-Hook Swords (cost 4) and Mop-Handle Polearm (cost 4) lose their dead On Hit Barrier removal (writer-found R44). See the end of BATCH-09.md.

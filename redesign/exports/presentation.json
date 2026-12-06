@@ -10496,10 +10496,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Two coat-hook swords pin a blank routing strip at the exact height of a struck paper target; one blue payment sheet slides beneath a deck rather than into a wastebasket. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; it removes Barrier only, not Armor.",
-      "decision": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
+      "counterplay": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
+      "decision": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+      "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -10523,10 +10523,10 @@
           "target": "self",
           "then": [
             {
-              "action": "removeStatus",
+              "action": "applyStatus",
               "target": "opponent",
-              "amount": 2,
-              "status": "Barrier"
+              "amount": 1,
+              "status": "Crumpled"
             }
           ]
         }
@@ -13131,17 +13131,17 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "WHILE EQUIPPED / ON HIT",
-      "limitLabel": "NO LIMIT",
+      "triggerLabel": "WHILE EQUIPPED / ON HIT / ON HIT",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "object",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artBrief": "A two-grip desktop guillotine splits a thick binder armor stack into two visibly equal piles while one loose payment sheet enters the tray; hands remain safely outside the blade path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; Paper Cut is capped at 2.",
-      "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
+      "counterplay": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
+      "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that leaves a paper cut on every Hit and creases the opponent from above, so the next Hit slices through a protective layer.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
+      "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -13169,6 +13169,26 @@
               "target": "opponent",
               "amount": 1,
               "status": "Paper Cut"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "attackZone",
+              "value": "High"
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Crumpled"
             }
           ]
         }
@@ -13783,6 +13803,11 @@
           "label": "Effect",
           "value": "2",
           "role": "utility"
+        },
+        {
+          "label": "Next Power",
+          "value": "+2",
+          "role": "utility"
         }
       ],
       "printedPowerLabel": null,
@@ -13792,10 +13817,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A small ivory coupon has two geometric bite-shaped notches and is held flat by a heavy rust validation punch. A single blank purchase token sits in its narrow teal redemption tray; the paper contains no marks resembling writing. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "A one-time 2 Focus.",
-      "decision": "Valid on almost everything you can already afford: 2 Focus for the Market.",
+      "counterplay": "A one-time swing; the Power expires at Hide.",
+      "decision": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Use it during your Yell and spend the 2 Focus at Ascend.",
+      "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -13808,6 +13833,12 @@
               "action": "gainFocus",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -19079,8 +19110,8 @@
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+1",
           "role": "utility"
         }
       ],
@@ -19092,9 +19123,9 @@
       "artCastIds": [],
       "artBrief": "An angular manila fortune cookie opens to release one long blank ivory exception slip. Two unmarked slate cards sit on top and bottom of a small paper deck. No writing or people; tactile cut cardstock and felt, heavy soft shadows, transparent 4:3 canvas.",
       "counterplay": "Only Denied is removed.",
-      "decision": "The curse has an appeals process: lift your Denied before your next printed Focus and pocket 1 Focus.",
+      "decision": "The curse has an appeals process: lift your Denied before your next printed Focus and step into the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying Denied, remove it before your next card play and gain 1 Focus.",
+      "example": "Carrying Denied, remove it before your next card play and give your next Attack +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -19110,9 +19141,10 @@
               "status": "Denied"
             },
             {
-              "action": "gainFocus",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -28533,12 +28565,12 @@
       "statRail": [
         {
           "label": "Effect",
-          "value": "2",
+          "value": "3",
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "4",
+          "label": "Next Power",
+          "value": "+1",
           "role": "utility"
         }
       ],
@@ -28549,10 +28581,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "Both discards are mandatory if able.",
-      "decision": "The last two things in your bag count as a balanced diet: cash in two cards for 4 Focus.",
+      "counterplay": "A one-time swing; the Power expires at Hide.",
+      "decision": "The last two things in your bag count as a balanced diet: 3 Focus and +1 on the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Discard two Bad Habits and gain 4 Focus.",
+      "example": "Gain 3 Focus, then your next Attack gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -28562,19 +28594,15 @@
           "target": "self",
           "then": [
             {
-              "action": "discard",
-              "target": "self",
-              "amount": 2,
-              "options": {
-                "from": "hand",
-                "controllerChooses": true,
-                "ifAble": true
-              }
-            },
-            {
               "action": "gainFocus",
               "target": "self",
-              "amount": 4
+              "amount": 3
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -33008,10 +33036,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A long mop-handle scraper lifts three thin layers from the lower edge of a cardboard armor panel while a blue Guard form stays untouched; two payment tokens lie beside the two-hand handle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
-      "decision": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
+      "counterplay": "It occupies both Hands; only Low Hits.",
+      "decision": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
+      "example": "A Low Hit gives Wet Floor.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -33040,12 +33068,6 @@
           "action": "conditional",
           "target": "self",
           "then": [
-            {
-              "action": "removeStatus",
-              "target": "opponent",
-              "amount": 2,
-              "status": "Barrier"
-            },
             {
               "action": "applyStatus",
               "target": "opponent",
@@ -45162,10 +45184,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
-      "counterplay": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
-      "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
+      "counterplay": "A one-time payoff when equipped (R37); priced as a Consumable (R38) and printed with Focus Value 0 (R43).",
+      "decision": "Buy two questionable lessons, receive the next mistake partially funded: a pure investment that pays 3 Focus once.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equip it at Initiate and gain 4 Focus for the Market.",
+      "example": "Equip it at Initiate and gain 3 Focus for the Market.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -45177,7 +45199,7 @@
             {
               "action": "gainFocus",
               "target": "self",
-              "amount": 4
+              "amount": 3
             }
           ]
         }
@@ -55190,6 +55212,11 @@
           "label": "Gain",
           "value": "Rush Order",
           "role": "utility"
+        },
+        {
+          "label": "Effect",
+          "value": "1",
+          "role": "utility"
         }
       ],
       "printedPowerLabel": null,
@@ -55202,9 +55229,9 @@
       ],
       "artBrief": "An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.",
       "counterplay": "It needs half maximum HP or less.",
-      "decision": "Temporary confidence: badly hurt, book a Rush Order as the strike comes in.",
+      "decision": "Temporary confidence: badly hurt, book a Rush Order and brace a little as the strike comes in.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order.",
+      "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order; this strike also gets +1 Guard.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -55225,6 +55252,12 @@
               "target": "self",
               "amount": 1,
               "status": "Rush Order"
+            },
+            {
+              "action": "modifyGuard",
+              "target": "self",
+              "amount": 1,
+              "duration": "thisStrike"
             }
           ]
         }
@@ -60522,12 +60555,12 @@
       "statRail": [
         {
           "label": "Heal",
-          "value": "3",
+          "value": "2",
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "Ink Blot",
+          "label": "Next Power",
+          "value": "+2",
           "role": "utility"
         }
       ],
@@ -60538,10 +60571,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Four different geometric paper vitamin tablets sit in a small ivory daily tray. Three nearby blank cards fold as a fist, meditation fan and little supply parcel, while one clean replacement card rests beneath the tray. No markings or text. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "Healing is capped by maximum HP.",
-      "decision": "One of each, repeating the flavor does not count: recover 3 HP and wipe an Ink Blot.",
+      "counterplay": "Healing is capped by maximum HP; the Power expires at Hide.",
+      "decision": "One of each, repeating the flavor does not count: recover 2 HP and put +2 behind the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Recover 3 HP and remove 1 Ink Blot.",
+      "example": "Recover 2 HP, then your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -60553,13 +60586,13 @@
             {
               "action": "heal",
               "target": "self",
-              "amount": 3
+              "amount": 2
             },
             {
-              "action": "removeStatus",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
-              "status": "Ink Blot"
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -60778,12 +60811,7 @@
       "statRail": [
         {
           "label": "Next Power",
-          "value": "+1",
-          "role": "utility"
-        },
-        {
-          "label": "Effect",
-          "value": "1",
+          "value": "+2",
           "role": "utility"
         }
       ],
@@ -60794,10 +60822,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "Small and one-use.",
-      "decision": "For a clear head and a floor with fewer opinions: +1 on the next Attack and a Focus.",
+      "counterplay": "Small and one-use; the Power expires at Hide.",
+      "decision": "For a clear head and a floor with fewer opinions: +2 on the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Gain 1 Focus, then your next Attack gets +1 first-strike Power.",
+      "example": "Your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -60809,13 +60837,8 @@
             {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "duration": "nextAttackThisTurnFirstStrike"
-            },
-            {
-              "action": "gainFocus",
-              "target": "self",
-              "amount": 1
             }
           ]
         }

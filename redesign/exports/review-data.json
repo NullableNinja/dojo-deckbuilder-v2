@@ -1767,7 +1767,7 @@
         "name": "Emergency Coffee",
         "type": "Consumable",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "zone": "—",
         "tags": [
@@ -6400,7 +6400,7 @@
         "sourceCatalogId": "DDB-CON-CORE-002",
         "name": "Banana Peel",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -6642,7 +6642,7 @@
         "sourceCatalogId": "DDB-CON-CORE-003",
         "name": "Bandages",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -7067,22 +7067,23 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Desktop Guillotine",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
         "flavor": "Cuts paperwork. Also the meeting short.",
         "tags": [
           "Weapon",
           "Improvised",
-          "Paper Cut"
+          "Paper Cut",
+          "Crumpled"
         ],
         "archetypes": [
           "Heavy Weapon",
-          "Attack Deterrence"
+          "Anti-Tank"
         ],
-        "triggerLabel": "WHILE EQUIPPED / ON HIT",
-        "limitLabel": "NO LIMIT",
+        "triggerLabel": "WHILE EQUIPPED / ON HIT / ON HIT",
+        "limitLabel": "NO LIMIT · NO LIMIT",
         "artFile": "ddb-wpn-core-001__art-v2.png",
         "artBrief": "A two-grip desktop guillotine splits a thick binder armor stack into two visibly equal piles while one loose payment sheet enters the tray; hands remain safely outside the blade path. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
@@ -7091,10 +7092,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that lasts and leaves a paper cut on every Hit.",
-        "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
+        "decision": "Cuts paperwork, also the meeting short: an industrial two-handed blade that leaves a paper cut on every Hit and creases the opponent from above, so the next Hit slices through a protective layer.",
+        "weakness": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equipped, every Hit gets +1 and gives the opponent 1 Paper Cut.",
+        "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -7121,6 +7122,26 @@
                 "target": "opponent",
                 "amount": 1,
                 "status": "Paper Cut"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "attackZone",
+                "value": "High"
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -7213,6 +7234,23 @@
                 "status": "Paper Cut"
               }
             ]
+          },
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "attackZone",
+                "zone": "High"
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Crumpled"
+              }
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -7228,14 +7266,21 @@
               "conditionFactor": 0.8,
               "lifetimeFactor": 1.5,
               "total": 1.2
+            },
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
             }
           ],
           "quality": "Industrial",
           "qualityMultiplier": 2,
-          "total": 5.7,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 1.2 effects = 5.7 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 6.6,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
+          "printedAcquisitionCost": 7
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -15013,7 +15058,7 @@
         "sourceCatalogId": "DDB-CON-CORE-004",
         "name": "Carbon-Knuckle Boxing Gloves",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -18294,7 +18339,7 @@
         "sourceCatalogId": "DDB-CON-CORE-005",
         "name": "Bubble Wrap",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -20743,7 +20788,7 @@
         "sourceCatalogId": "DDB-CON-CORE-006",
         "name": "Caffeinated Mochi",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -21559,7 +21604,7 @@
         "sourceCatalogId": "DDB-CON-CORE-007",
         "name": "Carbonated Confidence",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -23788,12 +23833,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -30191,7 +30237,7 @@
         "sourceCatalogId": "DDB-CON-CORE-008",
         "name": "Complimentary Fruit Cup",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -30709,7 +30755,7 @@
         "sourceCatalogId": "DDB-CON-CORE-009",
         "name": "Toner Confetti Cannon",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -36760,7 +36806,7 @@
         "sourceCatalogId": "DDB-CON-CORE-010",
         "name": "Department-Issue Trail Mix",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -38054,7 +38100,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Disposable Elbow Pad",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · incoming High or Mid strike targeting you",
         "zone": "—",
@@ -38244,13 +38290,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -38650,8 +38697,8 @@
         "artworkStatus": "Art brief only; no new artwork supplied",
         "sourceCatalogId": "DDB-CON-CORE-011",
         "name": "Dojo Coupon",
-        "cost": 1,
-        "focus": 1,
+        "cost": 2,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -38660,9 +38707,14 @@
             "label": "Effect",
             "value": "2",
             "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
           }
         ],
-        "rules": "When you use this: gain 2 Focus.",
+        "rules": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -38674,6 +38726,12 @@
                 "action": "gainFocus",
                 "target": "self",
                 "amount": 2
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -38687,13 +38745,13 @@
         ],
         "archetypes": [
           "Economy",
-          "Consumable"
+          "Setup"
         ],
         "flavor": "Valid on almost everything you can already afford.",
-        "decision": "Valid on almost everything you can already afford: 2 Focus for the Market.",
-        "weakness": "A one-time 2 Focus.",
+        "decision": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
+        "weakness": "A one-time swing; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Use it during your Yell and spend the 2 Focus at Ascend.",
+        "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A small ivory coupon has two geometric bite-shaped notches and is held flat by a heavy rust validation punch. A single blank purchase token sits in its narrow teal redemption tray; the paper contains no marks resembling writing. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -38705,6 +38763,11 @@
             "label": "Effect",
             "value": "2",
             "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
           }
         ],
         "abilities": [
@@ -38715,6 +38778,13 @@
                 "verb": "gainFocus",
                 "amount": 2,
                 "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -38728,16 +38798,16 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 1,
+              "base": 2,
               "conditionFactor": 1,
               "lifetimeFactor": 0.75,
-              "total": 0.75
+              "total": 1.5
             }
           ],
-          "total": 0.75,
-          "marketEquivalent": 1,
-          "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
-          "printedAcquisitionCost": 1
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "parentReviewPending": false
@@ -39384,12 +39454,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -39922,7 +39993,7 @@
         "sourceCatalogId": "DDB-CON-CORE-012",
         "name": "Dojo Raffle Ticket",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -44290,7 +44361,7 @@
         "sourceCatalogId": "DDB-CON-CORE-013",
         "name": "Electrolyte Popsicle",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -45116,7 +45187,7 @@
         "sourceCatalogId": "DDB-CON-CORE-014",
         "name": "Emergency Burrito",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -45357,7 +45428,7 @@
         "sourceCatalogId": "DDB-CON-CORE-015",
         "name": "Emergency Bus Fare",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -46144,12 +46215,13 @@
               "when": "reaction",
               "base": 1.5,
               "conditionFactor": 1,
-              "total": 1.5
+              "lifetimeFactor": 0.75,
+              "total": 1.125
             }
           ],
-          "total": 2,
+          "total": 1.625,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -46628,7 +46700,7 @@
         "sourceCatalogId": "DDB-CON-CORE-016",
         "name": "Emergency Ice Pack",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -46879,7 +46951,7 @@
         "sourceCatalogId": "DDB-CON-CORE-017",
         "name": "Emergency Shoelace",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -49531,7 +49603,7 @@
         "sourceCatalogId": "DDB-CON-CORE-018",
         "name": "Leaking Energy Gel",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -51594,7 +51666,7 @@
         "sourceCatalogId": "DDB-CON-CORE-019",
         "name": "Expired Protein Shake",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -53630,7 +53702,7 @@
         "sourceCatalogId": "DDB-CON-CORE-020",
         "name": "Fine-Print Fortune Cookie",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -53641,25 +53713,24 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: remove 1 Denied from yourself; then gain 1 Focus.",
+        "rules": "When you use this: remove 1 Denied from yourself; then your next Attack this turn gets +1 Power on its first strike.",
         "tags": [
-          "Consumable",
-          "Focus"
+          "Consumable"
         ],
         "archetypes": [
           "Cleanse",
-          "Economy"
+          "Setup"
         ],
         "flavor": "Good news: the curse has an appeals process. Bad news: it was inside the cookie.",
-        "decision": "The curse has an appeals process: lift your Denied before your next printed Focus and pocket 1 Focus.",
+        "decision": "The curse has an appeals process: lift your Denied before your next printed Focus and step into the next Attack.",
         "weakness": "Only Denied is removed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Carrying Denied, remove it before your next card play and gain 1 Focus.",
+        "example": "Carrying Denied, remove it before your next card play and give your next Attack +1 first-strike Power.",
         "artBrief": "An angular manila fortune cookie opens to release one long blank ivory exception slip. Two unmarked slate cards sit on top and bottom of a small paper deck. No writing or people; tactile cut cardstock and felt, heavy soft shadows, transparent 4:3 canvas.",
         "effectProgram": [
           {
@@ -53675,9 +53746,10 @@
                 "status": "Denied"
               },
               {
-                "action": "gainFocus",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -53701,8 +53773,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -53717,9 +53789,11 @@
                 "status": "Denied"
               },
               {
-                "verb": "gainFocus",
+                "verb": "modifyAttackPower",
                 "amount": 1,
-                "target": "self"
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -56995,7 +57069,7 @@
         "sourceCatalogId": "DDB-CON-CORE-021",
         "name": "Paper-Edge Foam Finger",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -60955,7 +61029,7 @@
         "sourceCatalogId": "DDB-CON-CORE-022",
         "name": "Fortune Cookie",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -61214,7 +61288,7 @@
         "sourceCatalogId": "DDB-CON-CORE-023",
         "name": "Fresh Fruit",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -61482,7 +61556,7 @@
         "sourceCatalogId": "DDB-CON-CORE-024",
         "name": "Fresh Martial Arts Gi",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -65179,7 +65253,7 @@
         "sourceCatalogId": "DDB-CON-CORE-025",
         "name": "Green Tea",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -68981,7 +69055,7 @@
         "sourceCatalogId": "DDB-CON-CORE-026",
         "name": "Herbal Carbon Tea",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -70898,10 +70972,11 @@
         "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: remove 2 Barrier from the opponent.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
         "flavor": "Your equipment has been checked at the door.",
         "tags": [
-          "Weapon"
+          "Weapon",
+          "Crumpled"
         ],
         "archetypes": [
           "Anti-Tank",
@@ -70915,10 +70990,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
-        "weakness": "It occupies both Hands; it removes Barrier only, not Armor.",
+        "decision": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
+        "weakness": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+        "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -70941,10 +71016,10 @@
             "target": "self",
             "then": [
               {
-                "action": "removeStatus",
+                "action": "applyStatus",
                 "target": "opponent",
-                "amount": 2,
-                "status": "Barrier"
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -71031,10 +71106,10 @@
             "when": "onHit",
             "do": [
               {
-                "verb": "removeStatus",
-                "amount": 2,
+                "verb": "applyStatus",
+                "amount": 1,
                 "target": "opponent",
-                "status": "Barrier"
+                "status": "Crumpled"
               }
             ]
           }
@@ -71048,15 +71123,15 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1.2,
+              "base": 1,
               "conditionFactor": 0.8,
               "lifetimeFactor": 1.5,
-              "total": 1.44
+              "total": 1.2
             }
           ],
-          "total": 3.94,
+          "total": 3.7,
           "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -72208,7 +72283,7 @@
         "sourceCatalogId": "DDB-CON-CORE-027",
         "name": "Ice Pack",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -75621,12 +75696,13 @@
               "when": "reaction",
               "base": 2.5,
               "conditionFactor": 1,
-              "total": 2.5
+              "lifetimeFactor": 0.75,
+              "total": 1.875
             }
           ],
-          "total": 3,
+          "total": 2.375,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -75774,7 +75850,7 @@
         "sourceCatalogId": "DDB-CON-CORE-028",
         "name": "Instant Noodles",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -83987,7 +84063,7 @@
         "sourceCatalogId": "DDB-CON-CORE-029",
         "name": "Kombucha",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -86201,7 +86277,7 @@
         "sourceCatalogId": "DDB-CON-CORE-030",
         "name": "Laminated Lunch Voucher",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -86458,7 +86534,7 @@
         "sourceCatalogId": "DDB-CON-CORE-031",
         "name": "Laminated Pep Talk",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -86698,23 +86774,23 @@
         "sourceCatalogId": "DDB-CON-CORE-032",
         "name": "Last-Call Electrolytes",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "3",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "4",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: discard 2 cards if able; then gain 4 Focus.",
+        "rules": "When you use this: gain 3 Focus; then your next Attack this turn gets +1 Power on its first strike.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -86723,19 +86799,15 @@
             "target": "self",
             "then": [
               {
-                "action": "discard",
-                "target": "self",
-                "amount": 2,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "ifAble": true
-                }
-              },
-              {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 4
+                "amount": 3
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -86749,13 +86821,13 @@
         ],
         "archetypes": [
           "Economy",
-          "Discard"
+          "Setup"
         ],
         "flavor": "The last two things in your bag count as a balanced diet.",
-        "decision": "The last two things in your bag count as a balanced diet: cash in two cards for 4 Focus.",
-        "weakness": "Both discards are mandatory if able.",
+        "decision": "The last two things in your bag count as a balanced diet: 3 Focus and +1 on the next Attack.",
+        "weakness": "A one-time swing; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Discard two Bad Habits and gain 4 Focus.",
+        "example": "Gain 3 Focus, then your next Attack gets +1 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -86765,12 +86837,12 @@
         "fullRail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "3",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "4",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -86779,14 +86851,16 @@
             "when": "onPlay",
             "do": [
               {
-                "verb": "discard",
-                "amount": 2,
+                "verb": "gainFocus",
+                "amount": 3,
                 "target": "self"
               },
               {
-                "verb": "gainFocus",
-                "amount": 4,
-                "target": "self"
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -92498,7 +92572,7 @@
         "sourceCatalogId": "DDB-CON-CORE-033",
         "name": "Stapled Fortune Dumpling",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -94177,7 +94251,7 @@
         "sourceCatalogId": "DDB-CON-CORE-034",
         "name": "Manager-Approved Trail Mix",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -100432,7 +100506,7 @@
         "sourceCatalogId": "DDB-CON-CORE-035",
         "name": "Solvent Muscle Ointment",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -100675,7 +100749,7 @@
         "sourceCatalogId": "DDB-CON-CORE-036",
         "name": "Muscle Relaxant",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -101351,7 +101425,7 @@
         "sourceCatalogId": "DDB-CON-CORE-037",
         "name": "Mystery Dojo Jerky",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -101609,10 +101683,10 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Mop-Handle Polearm",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
         "flavor": "The long reach is included. The deep clean costs extra.",
         "tags": [
           "Weapon",
@@ -101630,10 +101704,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
-        "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
+        "decision": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
+        "weakness": "It occupies both Hands; only Low Hits.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
+        "example": "A Low Hit gives Wet Floor.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -101661,12 +101735,6 @@
             "action": "conditional",
             "target": "self",
             "then": [
-              {
-                "action": "removeStatus",
-                "target": "opponent",
-                "amount": 2,
-                "status": "Barrier"
-              },
               {
                 "action": "applyStatus",
                 "target": "opponent",
@@ -101764,12 +101832,6 @@
             ],
             "do": [
               {
-                "verb": "removeStatus",
-                "amount": 2,
-                "target": "opponent",
-                "status": "Barrier"
-              },
-              {
                 "verb": "applyStatus",
                 "amount": 1,
                 "target": "opponent",
@@ -101787,16 +101849,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2.2,
+              "base": 1,
               "conditionFactor": 0.6,
               "lifetimeFactor": 1.5,
-              "total": 1.98
+              "total": 0.9
             }
           ],
-          "total": 4.48,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -102553,7 +102615,7 @@
         "sourceCatalogId": "DDB-CON-CORE-038",
         "name": "Night-Shift Noodles",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -106475,12 +106537,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -108548,7 +108611,7 @@
         "sourceCatalogId": "DDB-CON-CORE-039",
         "name": "Overbooked Protein Shake",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -109135,7 +109198,7 @@
         "sourceCatalogId": "DDB-CON-CORE-040",
         "name": "Overtime Espresso",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -110067,7 +110130,7 @@
         "sourceCatalogId": "DDB-CON-CORE-041",
         "name": "Painkiller",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -112671,12 +112734,13 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "lifetimeFactor": 0.75,
+              "total": 0.9
             }
           ],
-          "total": 1.7,
+          "total": 1.4,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -115725,7 +115789,7 @@
         "sourceCatalogId": "DDB-CON-CORE-042",
         "name": "Flambé Plum Wine",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -116232,7 +116296,7 @@
         "sourceCatalogId": "DDB-CON-CORE-043",
         "name": "Toner Pocket Sand",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -117270,7 +117334,7 @@
         "sourceCatalogId": "DDB-CON-CORE-044",
         "name": "Pocket Thermos of Resolve",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -117980,12 +118044,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
@@ -119722,12 +119787,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -124717,7 +124783,7 @@
         "sourceCatalogId": "DDB-CON-CORE-045",
         "name": "Receipt-Printer Ribbon",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -126603,11 +126669,11 @@
         "sourceCatalogId": "DDB-GEA-CORE-019",
         "name": "Refillable Punch Card",
         "type": "Gear",
-        "cost": 3,
-        "focus": 1,
+        "cost": 2,
+        "focus": 0,
         "slot": "Chest",
         "timing": "Initiate · Equip; Ascend activation on active fighter",
-        "rules": "Chest. When equipped: gain 4 Focus.",
+        "rules": "Chest. When equipped: gain 3 Focus.",
         "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
         "triggerLabel": "ON EQUIP",
         "limitLabel": "NO LIMIT",
@@ -126626,10 +126692,10 @@
           "Economy",
           "Gear"
         ],
-        "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 4 Focus once.",
-        "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38).",
+        "decision": "Buy two questionable lessons, receive the next mistake partially funded: a pure investment that pays 3 Focus once.",
+        "weakness": "A one-time payoff when equipped (R37); priced as a Consumable (R38) and printed with Focus Value 0 (R43).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equip it at Initiate and gain 4 Focus for the Market.",
+        "example": "Equip it at Initiate and gain 3 Focus for the Market.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
@@ -126648,7 +126714,7 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 4
+                "amount": 3
               }
             ]
           }
@@ -126677,7 +126743,7 @@
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 4,
+                "amount": 3,
                 "target": "self"
               }
             ]
@@ -126692,16 +126758,18 @@
           "effects": [
             {
               "when": "onEquip",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 1,
               "lifetimeFactor": 0.75,
-              "total": 1.5
+              "total": 1.125
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "focusValue": 0,
+          "focusAdjustment": -0.5,
+          "total": 1.625,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.125 effects - 0.5 Focus Value 0 = 1.625 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -132332,7 +132400,7 @@
         "sourceCatalogId": "DDB-CON-CORE-046",
         "name": "Rubber Chicken",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -135017,7 +135085,7 @@
         "sourceCatalogId": "DDB-CON-CORE-047",
         "name": "Seaweed Wrap",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -137528,7 +137596,7 @@
         "sourceCatalogId": "DDB-CON-CORE-048",
         "name": "Sensei's Advice",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -142387,7 +142455,7 @@
         "sourceCatalogId": "DDB-CON-CORE-049",
         "name": "Smoke Bomb",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -143405,7 +143473,7 @@
         "sourceCatalogId": "DDB-CON-CORE-050",
         "name": "Spare Wrap",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -143677,7 +143745,7 @@
         "sourceCatalogId": "DDB-CON-CORE-051",
         "name": "Sparring Dummy",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -144326,7 +144394,7 @@
         "sourceCatalogId": "DDB-CON-CORE-052",
         "name": "Sizzling Spinach",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -145519,7 +145587,7 @@
         "sourceCatalogId": "DDB-CON-CORE-053",
         "name": "Sports Drink",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -150045,7 +150113,7 @@
         "sourceCatalogId": "DDB-CON-CORE-054",
         "name": "Sweat Towel",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -150327,7 +150395,7 @@
         "sourceCatalogId": "DDB-CON-CORE-055",
         "name": "Paper-Seam Sweatband",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -154118,9 +154186,14 @@
             "label": "Gain",
             "value": "Rush Order",
             "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
           }
         ],
-        "rules": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order.",
+        "rules": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order; then this strike gets +1 Guard.",
         "flavor": "Temporary confidence. The weak spot lasts just as long.",
         "tags": [
           "Reaction Item",
@@ -154130,10 +154203,10 @@
           "Reaction",
           "Comeback"
         ],
-        "decision": "Temporary confidence: badly hurt, book a Rush Order as the strike comes in.",
+        "decision": "Temporary confidence: badly hurt, book a Rush Order and brace a little as the strike comes in.",
         "weakness": "It needs half maximum HP or less.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order.",
+        "example": "At 12 of 25 HP, as an Attack is declared against you, gain Rush Order; this strike also gets +1 Guard.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE"
@@ -154224,6 +154297,12 @@
                 "target": "self",
                 "amount": 1,
                 "status": "Rush Order"
+              },
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 1,
+                "duration": "thisStrike"
               }
             ]
           }
@@ -154239,6 +154318,11 @@
           {
             "label": "Gain",
             "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
             "role": "utility"
           }
         ],
@@ -154256,6 +154340,12 @@
                 "amount": 1,
                 "target": "self",
                 "status": "Rush Order"
+              },
+              {
+                "verb": "modifyGuard",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisStrike"
               }
             ]
           }
@@ -154269,14 +154359,15 @@
           "effects": [
             {
               "when": "reaction",
-              "base": 1.5,
+              "base": 2.5,
               "conditionFactor": 0.6,
-              "total": 0.9
+              "lifetimeFactor": 0.75,
+              "total": 1.125
             }
           ],
-          "total": 1.4,
+          "total": 1.625,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.125 effects = 1.625 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -160707,7 +160798,7 @@
         "sourceCatalogId": "DDB-CON-CORE-056",
         "name": "Tiger Balm",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -167653,23 +167744,23 @@
         "sourceCatalogId": "DDB-CON-CORE-057",
         "name": "Vitamins",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "Heal",
-            "value": "3",
+            "value": "2",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "Ink Blot",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: heal 3 HP; then remove 1 Ink Blot from yourself.",
+        "rules": "When you use this: heal 2 HP; then your next Attack this turn gets +2 Power on its first strike.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -167680,13 +167771,13 @@
               {
                 "action": "heal",
                 "target": "self",
-                "amount": 3
+                "amount": 2
               },
               {
-                "action": "removeStatus",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
-                "status": "Ink Blot"
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -167699,13 +167790,13 @@
         ],
         "archetypes": [
           "Recovery",
-          "Cleanse"
+          "Setup"
         ],
         "flavor": "One of each. Repeating the same flavor does not count.",
-        "decision": "One of each, repeating the flavor does not count: recover 3 HP and wipe an Ink Blot.",
-        "weakness": "Healing is capped by maximum HP.",
+        "decision": "One of each, repeating the flavor does not count: recover 2 HP and put +2 behind the next Attack.",
+        "weakness": "Healing is capped by maximum HP; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Recover 3 HP and remove 1 Ink Blot.",
+        "example": "Recover 2 HP, then your next Attack gets +2 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "Four different geometric paper vitamin tablets sit in a small ivory daily tray. Three nearby blank cards fold as a fist, meditation fan and little supply parcel, while one clean replacement card rests beneath the tray. No markings or text. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -167715,12 +167806,12 @@
         "fullRail": [
           {
             "label": "Heal",
-            "value": "3",
+            "value": "2",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "Ink Blot",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           }
         ],
@@ -167730,14 +167821,15 @@
             "do": [
               {
                 "verb": "heal",
-                "amount": 3,
+                "amount": 2,
                 "target": "self"
               },
               {
-                "verb": "removeStatus",
-                "amount": 1,
+                "verb": "modifyAttackPower",
+                "amount": 2,
                 "target": "self",
-                "status": "Ink Blot"
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -167751,15 +167843,15 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 2.1,
+              "base": 2,
               "conditionFactor": 1,
               "lifetimeFactor": 0.75,
-              "total": 1.575
+              "total": 1.5
             }
           ],
-          "total": 1.575,
+          "total": 1.5,
           "marketEquivalent": 2,
-          "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
           "printedAcquisitionCost": 2
         },
         "detailsPending": false,
@@ -168213,7 +168305,7 @@
         "sourceCatalogId": "DDB-CON-CORE-058",
         "name": "Warranty-Approved Ice Pop",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -168483,7 +168575,7 @@
         "sourceCatalogId": "DDB-CON-CORE-059",
         "name": "Water Balloon",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · NO LIMIT",
@@ -168782,23 +168874,18 @@
         "sourceCatalogId": "DDB-CON-CORE-060",
         "name": "Water Bottle",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "Next Power",
-            "value": "+1",
-            "role": "utility"
-          },
-          {
-            "label": "Effect",
-            "value": "1",
+            "value": "+2",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: your next Attack this turn gets +1 Power on its first strike; then gain 1 Focus.",
+        "rules": "When you use this: your next Attack this turn gets +2 Power on its first strike.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -168809,13 +168896,8 @@
               {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
+                "amount": 2,
                 "duration": "nextAttackThisTurnFirstStrike"
-              },
-              {
-                "action": "gainFocus",
-                "target": "self",
-                "amount": 1
               }
             ]
           }
@@ -168824,18 +168906,17 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "tags": [
-          "Consumable",
-          "Focus"
+          "Consumable"
         ],
         "archetypes": [
           "Setup",
-          "Economy"
+          "Consumable"
         ],
         "flavor": "For a clear head and a floor with fewer opinions.",
-        "decision": "For a clear head and a floor with fewer opinions: +1 on the next Attack and a Focus.",
-        "weakness": "Small and one-use.",
+        "decision": "For a clear head and a floor with fewer opinions: +2 on the next Attack.",
+        "weakness": "Small and one-use; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Gain 1 Focus, then your next Attack gets +1 first-strike Power.",
+        "example": "Your next Attack gets +2 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -168845,12 +168926,7 @@
         "fullRail": [
           {
             "label": "Next Power",
-            "value": "+1",
-            "role": "utility"
-          },
-          {
-            "label": "Effect",
-            "value": "1",
+            "value": "+2",
             "role": "utility"
           }
         ],
@@ -168860,15 +168936,10 @@
             "do": [
               {
                 "verb": "modifyAttackPower",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
-              },
-              {
-                "verb": "gainFocus",
-                "amount": 1,
-                "target": "self"
               }
             ]
           }
@@ -170203,7 +170274,7 @@
         "sourceCatalogId": "DDB-CON-CORE-061",
         "name": "Weighted Vest",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -172183,7 +172254,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Witness Statement in Crayon",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · second opposing Attack, before other Reactions",
         "zone": "—",
@@ -172344,13 +172415,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -173003,12 +173075,13 @@
               "when": "reaction",
               "base": 3,
               "conditionFactor": 0.8,
-              "total": 2.4
+              "lifetimeFactor": 0.75,
+              "total": 1.8
             }
           ],
-          "total": 2.9,
+          "total": 2.3,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.4 effects = 2.9 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.8 effects = 2.3 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -174830,7 +174903,7 @@
         "sourceCatalogId": "DDB-CON-CORE-062",
         "name": "Pocket Yoyo",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -175667,12 +175740,13 @@
               "when": "reaction",
               "base": 2.5,
               "conditionFactor": 1,
-              "total": 2.5
+              "lifetimeFactor": 0.75,
+              "total": 1.875
             }
           ],
-          "total": 3,
+          "total": 2.375,
           "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2.5 effects = 3 -> 3",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.875 effects = 2.375 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -175965,7 +176039,7 @@
         "sourceCatalogId": "DDB-CON-PPR-001",
         "name": "Toner Cloud",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -176124,7 +176198,7 @@
         "sourceCatalogId": "DDB-CON-PPR-002",
         "name": "Correction Fluid",
         "cost": 3,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -177314,7 +177388,7 @@
         "sourceCatalogId": "DDB-CON-PPR-003",
         "name": "Form 27-B",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -177777,7 +177851,7 @@
         "sourceCategory": "Reaction Item",
         "name": "Rubber Stamp of Refusal",
         "type": "Reaction Item",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Reaction · incoming strike",
         "zone": "—",
@@ -177948,13 +178022,14 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.5 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -178762,7 +178837,7 @@
         "sourceCatalogId": "DDB-CON-PPR-004",
         "name": "First-Aid Tape",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -178958,7 +179033,7 @@
         "sourceCatalogId": "DDB-CON-PPR-005",
         "name": "Mop Bucket",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -180248,7 +180323,7 @@
         "sourceCatalogId": "DDB-CON-PPR-006",
         "name": "Express Courier",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Ascend",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -183405,7 +183480,7 @@
         "sourceCatalogId": "DDB-CON-PPR-007",
         "name": "Margin Notes",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -184495,7 +184570,7 @@
         "sourceCatalogId": "DDB-CON-PPR-008",
         "name": "Staple Remover",
         "cost": 1,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell or Reaction to a strike targeting your fighter",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -185541,12 +185616,13 @@
               "when": "reaction",
               "base": 2,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "lifetimeFactor": 0.75,
+              "total": 0.9
             }
           ],
-          "total": 1.7,
+          "total": 1.4,
           "marketEquivalent": 2,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 1.2 effects = 1.7 -> 2",
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 0.9 effects = 1.4 -> 2",
           "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
@@ -185811,7 +185887,7 @@
         "sourceCatalogId": "DDB-CON-PPR-009",
         "name": "Clean Counter",
         "cost": 2,
-        "focus": 1,
+        "focus": 0,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",

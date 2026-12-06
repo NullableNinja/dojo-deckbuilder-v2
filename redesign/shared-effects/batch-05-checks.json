@@ -26,7 +26,7 @@
     {
       "catalogId": "DDB-WPN-CORE-001",
       "subtype": "Weapon",
-      "cost": 6,
+      "cost": 7,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -456,7 +456,7 @@
     {
       "catalogId": "DDB-WPN-CORE-044",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 4,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,

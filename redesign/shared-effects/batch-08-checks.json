@@ -106,7 +106,7 @@
     {
       "catalogId": "DDB-CON-CORE-011",
       "subtype": "Consumable",
-      "cost": 1,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
