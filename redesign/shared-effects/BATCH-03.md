@@ -64,3 +64,24 @@ Average cost: Defenses 4.0, Katas 4.0. I did not measure whether Katas are overp
 ## Next batch
 
 DDB-KAT-CORE-015 to 062, then DDB-KAT-PPR-001 and 002: the next 50 Katas in catalog order. That keeps the art-first priority. Artwork stays deferred.
+
+## Amended after review round 3 (2026-12-06)
+
+Rulings R18–R21 were added: Kata base 1, Any zone +1 on Defenses, a cross-family premium for Focus and Junk removal on Defenses, and no fractional part under 0.25. The validator enforces the rounding rule. The batch was repriced and regenerated. Katas now cost 2–4, and every unconditional draw on a cost-3 Kata was redesigned (R5).
+
+- Katas moved toward setup:
+  - Collate and Conquer: search for an Attack, +2 next Attack.
+  - Evacuation Drill: draw plus +2 against Crumpled.
+  - Lunchbox Breathing: heal 2 or +2 next Attack.
+  - Last Customer: Rush Order plus +1 next Attack.
+  - Syncopated Jam needs three Attacks (R12).
+  - Coupon Origami now discards two cards (it was the strongest Focus-per-card).
+- Defenses:
+  - Desktop Forearm Frame and Permit-Pending Posture are Rare (R10).
+  - Shin-Splint Check is Guard 3 (it was a copy of Outgoing-Mail).
+  - Inspection-Grade Tilt is a cost-2 Guard 1.
+  - Witness-Protection is an On Block Laminate at Guard 3.
+- Spent rounding slack (R21):
+  - Lunch-Tray (Scorch after the strike), Not the Face (+3), Out-of-Office (up to 3 Ink Blot).
+  - Top-Shelf and Carbon Copy recover after the strike.
+- Batches 01–02 also spent rounding slack (R21): 21 (+1 next Attack), 23 (heal 1), 40 (+1 Focus), 51 (cleanse 2), 69 (2 Ink Blot), PPR-008 (+1 next Attack), DEF-008 (recovers after the strike), DEF-014 (+3 at half HP).

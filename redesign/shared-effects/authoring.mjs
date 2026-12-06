@@ -26,6 +26,8 @@ export const equipped=(equipmentType,target='self')=>({is:'hasEquipment',equipme
 export const handAtLeast=n=>({is:'handSizeAtLeast',amount:n});
 export const handAtMost=n=>({is:'handSizeAtMost',amount:n});
 export const wounded={is:'hpAtMostHalf'};
+export const freeHands=n=>({is:'freeHands',amount:n}); // R17
+export const attackTag=tag=>({is:'incomingAttackHasTag',tag}); // R17
 
 // Provisional prices for verbs the supplied table omits (unchanged since batch 01).
 const provisional={
@@ -53,7 +55,7 @@ export function buildCards(rows){
   const usesOwnEquipment=abilities.some(a=>(a.if??[]).some(c=>c.is==='hasEquipment'&&c.target==='self'));
   const mechanicTags=abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).flatMap(e=>e.verb==='applyStatus'?[e.status]:e.verb==='draw'?['Draw']:e.verb==='destroyJunk'?['Deck-Thin']:e.verb==='returnFromDiscard'?['Recovery']:e.verb==='dealDamage'?['Direct Damage']:e.verb==='gainFocus'?['Focus']:e.verb==='searchDeck'?['Selection']:[]);
   const card={catalogId,name:base.name,type:'Technique',subtype,zone,stats:subtype==='Kata'?{}:{[statName[subtype]]:stat},focusValue:1,rarity,abilities,flavor:base.flavor,
-   tags:[...new Set([...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricingFor(abilities)};
+   tags:[...new Set([...(subtype==='Kata'?['Kata']:[]),...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear','Weapon'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricingFor(abilities)};
   const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;card.text=checked.text;card.costCheck=checked.costCheck;
   assert.ok(card.cost>=1&&card.cost<=9,catalogId);if(stat!==null)assert.ok(stat>=1&&stat<=5,catalogId);
   return card;

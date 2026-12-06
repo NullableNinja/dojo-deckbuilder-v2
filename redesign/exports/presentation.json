@@ -825,16 +825,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-024.png",
       "artworkFile": "artwork/DDB-KAT-CORE-024.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-024__apology-with-attachments__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-024__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-502-formal-apology-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -2213,16 +2213,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-031.png",
       "artworkFile": "artwork/DDB-KAT-CORE-031.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-031__bad-habit-buyback-scheme__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-031__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-29-kata-of-the-unlearned-bad-habit",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -3533,16 +3533,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-026.png",
       "artworkFile": "artwork/DDB-KAT-CORE-026.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-026__beginner-s-zoning-permit__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-026__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-2-heian-shodan",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -8525,7 +8525,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON BLOCK",
+      "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
@@ -8533,15 +8533,15 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice blocks Bob's padded Mid glove with a stiff carbon-paper sheet while lifting one fresh green training form. A second green form with the same simple folded corner slides from a discard tray into a bottom filing slot. No copied people, no text, two distinct matching papers.",
-      "counterplay": "Guard 1 needs help to Block; it needs another Defense already in the discard.",
-      "decision": "The duplicate must match the paperwork: a Block retrieves another Defense from the discard.",
+      "counterplay": "Guard 1 rarely Blocks alone; it needs another Defense already in the discard.",
+      "decision": "The duplicate must match the paperwork: after the strike, another Defense comes back from the discard.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With Character DEF, Block a Mid strike and return another discarded Defense to hand.",
+      "example": "Defend a Mid strike, then return another discarded Defense to hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onBlock",
+          "trigger": "afterResolve",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -10015,7 +10015,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON BLOCK",
+      "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
@@ -10023,15 +10023,15 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice crouches and catches Bob's padded extended ankle between the two soft covers of an open manila folder. Her other foot is braced for a low sweep. Bob balances on his one supporting leg and looks bureaucratically offended. One clear ankle catch.",
-      "counterplay": "It must Block and needs an Attack already in your discard.",
-      "decision": "The leg is received and a file is opened: a Low Block pulls an Attack back from the discard to answer with.",
+      "counterplay": "It needs an Attack already in your discard; the Guard still has to manage the strike.",
+      "decision": "The leg is received and a file is opened either way: after the strike, an Attack comes back from the discard to answer with.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block a Low kick, then return a discarded Attack to your hand.",
+      "example": "Defend a Low kick, then return a discarded Attack to your hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onBlock",
+          "trigger": "afterResolve",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -10482,9 +10482,9 @@
       ],
       "artBrief": "Bob drives a flying padded knee upward into the paper dummy's upper stack, popping a single freestanding acoustic ceiling tile into two neat paper pieces. His knee is the clear impact; no realistic injury or full ceiling scene.",
       "counterplay": "It must Hit while you have half maximum HP or less.",
-      "decision": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms.",
+      "decision": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms and a breath of recovery.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, a Hit draws two; at 13 HP it does not.",
+      "example": "At 12 of 25 HP, a Hit draws two and heals 1; at 13 HP it does neither.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -10509,6 +10509,11 @@
               "action": "draw",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -12430,7 +12435,18 @@
       "statColumns": null,
       "renderedModelMatches": true,
       "catchupDeliverablesReady": false,
-      "statRail": [],
+      "statRail": [
+        {
+          "label": "Effect",
+          "value": "1",
+          "role": "utility"
+        },
+        {
+          "label": "Next Power",
+          "value": "+2",
+          "role": "utility"
+        }
+      ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
       "triggerLabel": "ON PLAY",
@@ -12440,82 +12456,53 @@
         "ILL-FORM"
       ],
       "artBrief": "The anonymous pale paper form performs a precise two-handed kata between in-trays, gathering two matching packets while letting a mismatched crumpled sheet fall away. Keep its head featureless and the body line easy to read. Distinct sheet shapes carry the sorting instruction without text. Ivory/manila paper, slate-gray joints and strong separated layer shadows.",
-      "counterplay": "The search takes at most one card and does not reshuffle; limited once per turn.",
-      "decision": "Collate the stack: choose whether the useful form you dig for is an Attack or a Defense.",
+      "counterplay": "The search takes at most one Attack and does not reshuffle; the Power expires at Hide.",
+      "decision": "Collate and conquer: pull the right Attack from the stack and put the full weight behind it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Choose Attack, look at the top 3 cards and take one revealed Attack.",
+      "example": "Look at the top 3 cards, take an Attack, and your next Attack this turn gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
-          "action": "choice",
-          "target": "self",
-          "options": [
-            {
-              "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
-              "costs": [],
-              "effects": [
-                {
-                  "action": "inspect",
-                  "target": "self",
-                  "amount": 3,
-                  "options": {
-                    "from": "deckTop",
-                    "reshuffle": false,
-                    "choose": {
-                      "max": 1,
-                      "min": 0,
-                      "filter": {
-                        "type": "Attack"
-                      },
-                      "destination": "hand",
-                      "reveal": true,
-                      "countsAsDraw": false
-                    },
-                    "remainder": {
-                      "destination": "deckBottom",
-                      "order": "chosen"
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order",
-              "costs": [],
-              "effects": [
-                {
-                  "action": "inspect",
-                  "target": "self",
-                  "amount": 3,
-                  "options": {
-                    "from": "deckTop",
-                    "reshuffle": false,
-                    "choose": {
-                      "max": 1,
-                      "min": 0,
-                      "filter": {
-                        "type": "Defense"
-                      },
-                      "destination": "hand",
-                      "reveal": true,
-                      "countsAsDraw": false
-                    },
-                    "remainder": {
-                      "destination": "deckBottom",
-                      "order": "chosen"
-                    }
-                  }
-                }
-              ]
-            }
-          ],
           "id": "shared-ability-1",
           "trigger": "onPlay",
           "limit": {
             "per": "turn",
             "count": 1,
             "scope": "playerAndCatalog"
-          }
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "inspect",
+              "target": "self",
+              "amount": 3,
+              "options": {
+                "from": "deckTop",
+                "reshuffle": false,
+                "choose": {
+                  "max": 1,
+                  "min": 0,
+                  "filter": {
+                    "type": "Attack"
+                  },
+                  "destination": "hand",
+                  "reveal": true,
+                  "countsAsDraw": false
+                },
+                "remainder": {
+                  "destination": "deckBottom",
+                  "order": "chosen"
+                }
+              }
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
         }
       ],
       "playWindows": null,
@@ -18280,7 +18267,7 @@
       "counterplay": "Above half HP it is only Guard 2.",
       "decision": "A cubicle with no doors or benefits still gets much sturdier when the emergency is real.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 2.",
+      "example": "At 12 of 25 HP, defend any zone at Guard 5; at 13 HP, at Guard 2.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18299,7 +18286,7 @@
             {
               "action": "modifyGuard",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "duration": "thisStrike"
             }
           ]
@@ -18360,9 +18347,9 @@
       ],
       "artBrief": "Alice delivers a sharp padded elbow to the paper dummy beside a freestanding green emergency-arrow sign and a tiny hinged paper door. The arrow is a simple geometric shape with no word; no room or environmental background.",
       "counterplay": "It removes Scorch only and gives no additional movement or initiative reorder.",
-      "decision": "The fire exit: leave the burning room and put out up to two of your own Scorch on the way.",
+      "decision": "The fire exit: leave the burning room, put out up to two of your own Scorch on the way, and come back through the door swinging.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Scorch, remove both as you declare, then resolve the ordinary elbow.",
+      "example": "Carrying 2 Scorch, remove both as you declare, resolve the ordinary elbow, and your next Attack gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18376,6 +18363,12 @@
               "target": "self",
               "amount": 2,
               "status": "Scorch"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -19563,16 +19556,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-016.png",
       "artworkFile": "artwork/DDB-KAT-CORE-016.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-016__empty-hand-expense-account__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-016__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-23-empty-hand-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -20512,16 +20505,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-018.png",
       "artworkFile": "artwork/DDB-KAT-CORE-018.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-018__exhibit-a-excellent-posture__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-018__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-501-exhibit-a-your-own-footwork",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -21334,16 +21327,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-021.png",
       "artworkFile": "artwork/DDB-KAT-CORE-021.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-021__fast-lane-slow-paperwork__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-021__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-20-footwork-drill",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -22907,16 +22900,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-025.png",
       "artworkFile": "artwork/DDB-KAT-CORE-025.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-025__first-drawer-best-drawer__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-025__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-11-gekisai-dai-ichi",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -23655,16 +23648,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-020.png",
       "artworkFile": "artwork/DDB-KAT-CORE-020.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-020__fold-the-safety-manual__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-020__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-503-folding-rulebook-stance",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25292,16 +25285,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-022.png",
       "artworkFile": "artwork/DDB-KAT-CORE-022.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-022__form-27b-replace-the-problem__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-022__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-26-form-27b-administrative-fury",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25402,16 +25395,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-023.png",
       "artworkFile": "artwork/DDB-KAT-CORE-023.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-023__form-82-c-scheduled-escalation__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-023__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-504-form-82-c-controlled-escalation",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25558,41 +25551,22 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON PLAY / ON PLAY",
-      "limitLabel": "ONCE / TURN · NO LIMIT",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
       "artBrief": "Alice practices a fortress evacuation against the square paper dummy. Two separate narrow armor seams open beside a choice of one or two fresh evacuation sheets. Keep the approved silhouettes, ivory, teal, rust felt and layered paper shadows; no UI or lettering.",
-      "counterplay": "The draw is limited once per turn; the bonus needs existing Crumpled.",
-      "decision": "The evacuation drill finds the exit behind a creased opponent: draw a card, and hit harder through the fold.",
+      "counterplay": "It needs existing Crumpled on the opponent.",
+      "decision": "The evacuation drill finds the exit behind a creased opponent: a card, and a harder hit through the fold.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Against 1 Crumpled, draw 1 and your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onPlay",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
-          "action": "conditional",
-          "target": "self",
-          "then": [
-            {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "id": "shared-ability-2",
           "trigger": "onPlay",
           "conditions": [
             {
@@ -25603,9 +25577,19 @@
               "operator": ">="
             }
           ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
           "action": "conditional",
           "target": "self",
           "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            },
             {
               "action": "modifyAttackPower",
               "target": "self",
@@ -28169,16 +28153,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-001.png",
       "artworkFile": "artwork/DDB-KAT-PPR-001.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-001__hot-coffee-spill__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -29558,7 +29542,7 @@
       "statRail": [
         {
           "label": "Effect",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         },
         {
@@ -29574,10 +29558,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "An enormous blank coupon is folded into a tiny architectural crane lifting a comically heavy office chair. A single discarded sheet acts as its counterweight. Ivory and slate-teal paper with rust seals, tactile creases and felt contact shadows, no letters or frame.",
-      "counterplay": "The discard is mandatory if able and gives no Bad Habit Focus.",
-      "decision": "Fold one card until the small print becomes load-bearing: 2 Focus for the big purchase.",
+      "counterplay": "Both discards are mandatory if able and give no Bad Habit Focus.",
+      "decision": "Fold two cards until the small print becomes load-bearing: 2 Focus for the big purchase.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Discard a Bad Habit or spare card and gain 2 Focus.",
+      "example": "Discard two Bad Habits and gain 2 Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -29594,7 +29578,7 @@
             {
               "action": "discard",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "options": {
                 "from": "hand",
                 "controllerChooses": true,
@@ -30350,7 +30334,7 @@
       "statRail": [
         {
           "label": "Guard",
-          "value": 2,
+          "value": 1,
           "role": "power"
         },
         {
@@ -30369,8 +30353,8 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice tilts her head a precisely measured angle away from Bob's padded High strike, holding one blank inspection card beside a small paper protractor. A deck packet rests at her hip with its top sheet lifted for inspection. Wry measured expression, no numerals.",
-      "counterplay": "Wet Floor never reduces Armor or Guard and expires at their next-turn Hide.",
-      "decision": "The angle is acceptable: the strike slides off the tilted desk and leaves the attacker on a Wet Floor.",
+      "counterplay": "Guard 1 rarely Blocks alone; Wet Floor never reduces Armor or Guard.",
+      "decision": "The angle is acceptable: a cheap tilted desk the strike slides off, leaving the attacker on a Wet Floor.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the High strike resolves, Blocked or not, give the attacker Wet Floor.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -32918,16 +32902,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-002.png",
       "artworkFile": "artwork/DDB-KAT-PPR-002.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-002__laminating-press__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-002__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -33150,6 +33134,11 @@
           "label": "Gain",
           "value": "Rush Order",
           "role": "utility"
+        },
+        {
+          "label": "Next Power",
+          "value": "+1",
+          "role": "utility"
         }
       ],
       "printedPowerLabel": null,
@@ -33162,9 +33151,9 @@
       ],
       "artBrief": "Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.",
       "counterplay": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
-      "decision": "We close when the till stops screaming: with the hand nearly spent, book the next delivery.",
+      "decision": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With one card left, play it to gain Rush Order and an extra draw at your next Initiate.",
+      "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -33190,6 +33179,12 @@
               "target": "self",
               "amount": 1,
               "status": "Rush Order"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -34268,16 +34263,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-033.png",
       "artworkFile": "artwork/DDB-KAT-CORE-033.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-033__ledger-line-footwork__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-033__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-554-ledger-line-footwork",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -35483,16 +35478,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-032.png",
       "artworkFile": "artwork/DDB-KAT-CORE-032.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-032__look-up-file-down__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-032__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-13-kusanku",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -35691,16 +35686,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-035.png",
       "artworkFile": "artwork/DDB-KAT-CORE-035.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-035__lost-property-exchange-stance__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-035__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-505-lost-and-found-meditation",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -36325,7 +36320,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON BLOCK",
+      "triggerLabel": "AFTER STRIKE",
       "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
@@ -36333,15 +36328,15 @@
         "ILL-ALICE"
       ],
       "artBrief": "Bob lifts a cafeteria tray and its oversized paper lid against Alice's padded High strike while showing a tiny closed paper coffee cup tucked safely behind the lid. The cup is intact and visibly held in reserve. Deadpan cafeteria dignity, no labels or text.",
-      "counterplay": "It must Block; Scorch is cleansable and shares one two-Honor timer.",
-      "decision": "Soup of the day: the tray lid catches the strike and splashes the attacker with something hot.",
+      "counterplay": "Scorch is cleansable and shares one two-Honor timer.",
+      "decision": "Soup of the day: whatever the strike does, the tray lid splashes the attacker with something hot.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block a High strike to give 1 Scorch.",
+      "example": "After the High strike resolves, Blocked or not, give 1 Scorch.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onBlock",
+          "trigger": "afterResolve",
           "action": "conditional",
           "target": "self",
           "then": [
@@ -36397,9 +36392,9 @@
       ],
       "artBrief": "A featureless paper form sits in a square breathing posture beside a bento box: one open compartment spills two blank cards, the closed lid forms a little shield. Teal felt mat, ivory folds, warm contact shadows, no lettering.",
       "counterplay": "One option only; the prepared Power expires at this turn’s Hide.",
-      "decision": "Inhale the sandwich, exhale the meeting: a card now or a big breath behind the next Attack.",
+      "decision": "Inhale the sandwich, exhale the meeting: recover 2 HP, or breathe it all into the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Choose to draw 1, or have your next Attack this turn gain +2 first-strike Power.",
+      "example": "Choose to recover 2 HP, or have your next Attack this turn gain +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -36407,13 +36402,13 @@
           "target": "self",
           "options": [
             {
-              "label": "draw 1 card",
+              "label": "heal 2 HP",
               "costs": [],
               "effects": [
                 {
-                  "action": "draw",
+                  "action": "heal",
                   "target": "self",
-                  "amount": 1
+                  "amount": 2
                 }
               ]
             },
@@ -36779,16 +36774,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-036.png",
       "artworkFile": "artwork/DDB-KAT-CORE-036.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-036__mall-demonstration-waiver__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-036__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-28-mall-dojo-demonstration-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -37115,16 +37110,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-019.png",
       "artworkFile": "artwork/DDB-KAT-CORE-019.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-019__mandatory-training-video__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-019__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-560-five-minute-training-montage",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -37410,16 +37405,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-037.png",
       "artworkFile": "artwork/DDB-KAT-CORE-037.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-037__margin-of-error-insurance__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-037__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-506-margin-of-error-meditation",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -38272,16 +38267,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-038.png",
       "artworkFile": "artwork/DDB-KAT-CORE-038.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-038__mirror-the-overflowing-inbox__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-038__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-21-mirror-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -38860,16 +38855,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-039.png",
       "artworkFile": "artwork/DDB-KAT-CORE-039.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-039__morning-shift-waste-sorting__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-039__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-551-morning-shift-meditation",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -41000,7 +40995,7 @@
       "counterplay": "Above half HP it is only Guard 1.",
       "decision": "Not the face! A cheap High flinch that becomes a real guard once you are badly hurt.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, defend High at Guard 3.",
+      "example": "At 12 of 25 HP, defend High at Guard 4.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -41019,7 +41014,7 @@
             {
               "action": "modifyGuard",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "duration": "thisStrike"
             }
           ]
@@ -41291,16 +41286,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-041.png",
       "artworkFile": "artwork/DDB-KAT-CORE-041.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-041__off-peak-enlightenment__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-041__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-558-off-peak-enlightenment",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -41841,16 +41836,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-042.png",
       "artworkFile": "artwork/DDB-KAT-CORE-042.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-042__one-more-time-from-the-top__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-042__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-30-one-more-time-from-the-top",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -42510,9 +42505,9 @@
       ],
       "artBrief": "Alice slips sideways past Bob's padded High glove between two upright blank office folders, neatly sliding exactly two spare forms into a bottom filing slot. Her expression suggests she was never in the meeting. Clear head movement and two departing sheets.",
       "counterplay": "It removes Ink Blot only, after the strike.",
-      "decision": "I was not copied on this punch, or on the ink: the out-of-office slip clears up to two stains.",
+      "decision": "I was not copied on this punch, or on the ink: the out-of-office slip clears every stain.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After the High strike resolves, remove 2 of your Ink Blot before the next Honor.",
+      "example": "After the High strike resolves, remove up to 3 of your Ink Blot before the next Honor.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -42524,7 +42519,7 @@
             {
               "action": "removeStatus",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "status": "Ink Blot"
             }
           ]
@@ -42956,9 +42951,9 @@
       ],
       "artBrief": "Bob delivers a high flying kick with a small sealed overnight parcel tucked safely under one arm toward the paper dummy's upper pad. A short rush ribbon peels from his wrist toward two incoming blank forms; no courier branding or lettering.",
       "counterplay": "It needs your own Rush Order and a Hit; the draw is limited once per turn across copies.",
-      "decision": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit.",
+      "decision": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit and keeps the route moving.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2.",
+      "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2; your next Attack this turn gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -42985,6 +42980,12 @@
               "action": "draw",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -43153,9 +43154,9 @@
       ],
       "artBrief": "Alice makes a final firm open-palm strike to the paper dummy while an empty in-tray in front of her receives two fresh blank assignment sheets from a tiny spring-loaded desk chute. Alice's face mixes triumph and disbelief.",
       "counterplay": "It must Hit and the hand must be empty at declaration.",
-      "decision": "The final assignment refills an empty in-tray after a successful last-card palm.",
+      "decision": "The final assignment refills an empty in-tray and pays a Focus after a successful last-card palm.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Declare this as your last card; a Hit draws two. Holding another card denies the refill.",
+      "example": "Declare this as your last card; a Hit draws two and gains 1 Focus. Holding another card denies the refill.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -43180,6 +43181,11 @@
               "action": "draw",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -45102,16 +45108,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-043.png",
       "artworkFile": "artwork/DDB-KAT-CORE-043.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-043__parking-lot-physics-seminar__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-043__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-kata-001-parking-lot-physics",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -45549,16 +45555,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-027.png",
       "artworkFile": "artwork/DDB-KAT-CORE-027.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-027__peaceful-retirement-of-the-fist__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-027__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-31-inner-peace-outer-violence",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -46216,16 +46222,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-040.png",
       "artworkFile": "artwork/DDB-KAT-CORE-040.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-040__persistent-knocking-stance__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-040__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-5-naihanchi",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -47077,16 +47083,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-044.png",
       "artworkFile": "artwork/DDB-KAT-CORE-044.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-044__pinan-advance-deposit__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-044__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-12-pinan-nidan",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -47598,16 +47604,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-034.png",
       "artworkFile": "artwork/DDB-KAT-CORE-034.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-034__please-remain-on-this-screen__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-034__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-557-loading-screen-kata",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -48602,16 +48608,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-045.png",
       "artworkFile": "artwork/DDB-KAT-CORE-045.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-045__pocket-change-breathing__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-045__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-550-pocket-change-breathing",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -50326,16 +50332,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-046.png",
       "artworkFile": "artwork/DDB-KAT-CORE-046.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-046__provisional-equipment-seminar__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-046__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-507-provisional-equipment-seminar",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -51909,16 +51915,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-017.png",
       "artworkFile": "artwork/DDB-KAT-CORE-017.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-017__read-the-exploded-diagram__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-017__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-559-equipment-manual-mudra",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -52395,16 +52401,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-047.png",
       "artworkFile": "artwork/DDB-KAT-CORE-047.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-047__recovery-stance-desk-duty__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-047__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-32-recovery-stance",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -52740,16 +52746,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-048.png",
       "artworkFile": "artwork/DDB-KAT-CORE-048.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-048__red-stamp-graduation__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-048__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-kata-003-red-stamp-finish",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -56251,16 +56257,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-049.png",
       "artworkFile": "artwork/DDB-KAT-CORE-049.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-049__saifa-unpick-the-binder__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-049__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-10-saifa",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -56386,16 +56392,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-050.png",
       "artworkFile": "artwork/DDB-KAT-CORE-050.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-050__sanchin-lock-the-desk__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-050__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-3-sanchin",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -56782,7 +56788,7 @@
       "counterplay": "It must Hit to give either benefit, and only one option is taken.",
       "decision": "A second opinion after a successful consultation: either treat your own ink poisoning or take a fresh card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Land the straight while carrying 2 Ink Blot: choose to remove 1 of them, or draw 1 instead.",
+      "example": "Land the straight while carrying 2 Ink Blot: choose to remove both, or draw 1 instead.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -56790,13 +56796,13 @@
           "target": "self",
           "options": [
             {
-              "label": "remove 1 Ink Blot from yourself",
+              "label": "remove 2 Ink Blot from yourself",
               "costs": [],
               "effects": [
                 {
                   "action": "removeStatus",
                   "target": "self",
-                  "amount": 1,
+                  "amount": 2,
                   "status": "Ink Blot"
                 }
               ]
@@ -56844,16 +56850,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-051.png",
       "artworkFile": "artwork/DDB-KAT-CORE-051.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-051__second-wind-first-form__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-051__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-35-second-wind-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -56967,16 +56973,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-052.png",
       "artworkFile": "artwork/DDB-KAT-CORE-052.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-052__second-cup-centering__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-052__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-555-second-cup-centering",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -57084,16 +57090,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-053.png",
       "artworkFile": "artwork/DDB-KAT-CORE-053.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-053__seipai-browse-the-syllabus__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-053__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-15-seipai",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -57193,16 +57199,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-054.png",
       "artworkFile": "artwork/DDB-KAT-CORE-054.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-054__seisan-count-the-bruises__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-054__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-9-seisan",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -58355,16 +58361,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-055.png",
       "artworkFile": "artwork/DDB-KAT-CORE-055.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-055__shadowboxing-the-backlog__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-055__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-18-shadowboxing",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -58981,7 +58987,7 @@
       "statRail": [
         {
           "label": "Guard",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -59001,9 +59007,9 @@
       ],
       "artBrief": "Alice checks Bob's padded low kick with a raised shin protected by the crisp edge of a folded office folder. A tiny loose paper sliver touches his practice pad with one comic impact star. Clear shin-to-pad contact, no wound or blood.",
       "counterplay": "It must Block; Paper Cut is capped at 2.",
-      "decision": "The shin guard sharpened by expense reports: a Low Block leaves a paper cut.",
+      "decision": "The shin guard sharpened by expense reports: a sturdy Low check that leaves a paper cut.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block a Low kick to give 1 Paper Cut.",
+      "example": "Block a Low kick at Guard 3 to give 1 Paper Cut.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -59647,16 +59653,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-029.png",
       "artworkFile": "artwork/DDB-KAT-CORE-029.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-029__skylight-filing-method__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-029__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-7-kanku-dai",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -61949,10 +61955,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "A staple-lifter uppercut lifts one metal paper staple or a clear laminate flap from the trainee sleeve as the fist rises. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
-      "counterplay": "It removes one Paper Cut and one Ink Blot only; this play’s Paper Cut loss has already happened.",
+      "counterplay": "It removes one Paper Cut and up to two Ink Blot; this play’s Paper Cut loss has already happened.",
       "decision": "Remove all fasteners before raising the objection: the uppercut lifts out a sharp staple and blots up a stain before your next Attacks.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Paper Cut and 1 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and the Ink Blot.",
+      "example": "Carrying 2 Paper Cut and 2 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and both Ink Blot.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -61970,7 +61976,7 @@
             {
               "action": "removeStatus",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "status": "Ink Blot"
             }
           ]
@@ -63196,16 +63202,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-056.png",
       "artworkFile": "artwork/DDB-KAT-CORE-056.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-056__swan-lake-in-the-supply-closet__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-056__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-27-swan-lake-kata",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -63760,10 +63766,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.",
-      "counterplay": "It needs two Attacks already played this turn; limited once per turn.",
-      "decision": "The printer discovers jazz mid-sequence: after two Attacks, the jam pays out two cards.",
+      "counterplay": "It needs three Attacks already played this turn; limited once per turn.",
+      "decision": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Play two Attacks, then this Kata to draw 2.",
+      "example": "Play three Attacks, then this Kata to draw 2.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -63772,7 +63778,7 @@
           "conditions": [
             {
               "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 2,
+              "value": 3,
               "operator": ">="
             }
           ],
@@ -64088,16 +64094,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-057.png",
       "artworkFile": "artwork/DDB-KAT-CORE-057.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-057__tekki-low-drawer-rhythm__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-057__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-8-tekki-shodan",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -64772,16 +64778,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-058.png",
       "artworkFile": "artwork/DDB-KAT-CORE-058.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-058__tensho-rotate-the-in-trays__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-058__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-4-tensho",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -65134,16 +65140,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-028.png",
       "artworkFile": "artwork/DDB-KAT-CORE-028.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-028__the-patient-in-tray__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-028__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-16-jion",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -66346,16 +66352,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-059.png",
       "artworkFile": "artwork/DDB-KAT-CORE-059.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-059__three-receipt-rhythm__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-059__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-556-three-receipt-rhythm",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -66462,16 +66468,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-060.png",
       "artworkFile": "artwork/DDB-KAT-CORE-060.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-060__three-ring-attendance-form__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-060__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-508-three-ring-focus",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -67894,7 +67900,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON BLOCK",
+      "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
@@ -67902,15 +67908,15 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice raises a firm forearm block against Bob's padded High strike while lifting one blank folder from a low discard tray onto a tiny overhead shelf. The rising block and upward file movement share one clean diagonal. No words or extra shelves.",
-      "counterplay": "It must Block and needs a Kata already in your discard.",
-      "decision": "Some files rise by hitting the ceiling: a rising High Block brings a used Kata back to hand.",
+      "counterplay": "It needs a Kata already in your discard; the Guard still has to manage the strike.",
+      "decision": "Some files rise by hitting the ceiling: after the High strike, a used Kata comes back to hand.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Block a High strike, then return a discarded Kata to your hand.",
+      "example": "Defend a High strike, then return a discarded Kata to your hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onBlock",
+          "trigger": "afterResolve",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -70158,16 +70164,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-015.png",
       "artworkFile": "artwork/DDB-KAT-CORE-015.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-015__upwardly-mobile-swallow__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-015__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-17-empi",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -71393,16 +71399,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-061.png",
       "artworkFile": "artwork/DDB-KAT-CORE-061.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-061__weapon-familiarization-appendix-b__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-061__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-34-weapon-familiarization",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -71543,16 +71549,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-062.png",
       "artworkFile": "artwork/DDB-KAT-CORE-062.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-062__weapon-form-rest-the-implement__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-062__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-22-weapon-form",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -72311,16 +72317,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-CORE-030.png",
       "artworkFile": "artwork/DDB-KAT-CORE-030.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-CORE-030__where-did-i-park-my-gear__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-CORE-030__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-kata-25-kata-of-the-lost-car-keys",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -73003,7 +73009,7 @@
       "statRail": [
         {
           "label": "Guard",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -73014,7 +73020,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "AFTER STRIKE",
+      "triggerLabel": "ON BLOCK",
       "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
@@ -73023,15 +73029,15 @@
         "ILL-FORM"
       ],
       "artBrief": "Alice stands in a narrow protective posture behind a stiff blank privacy folder as Bob's padded High strike meets the cover. One small anonymous folded-paper figure is safely hidden behind a second low panel. The witness has no face, no fighter identity and no extra human features.",
-      "counterplay": "Laminate obeys its reapply lock and can be torn by a Hit.",
-      "decision": "The witness is unavailable for comment: the attacker leaves sealed in Laminate, with a weaker next Attack.",
+      "counterplay": "It must Block; Laminate obeys its reapply lock.",
+      "decision": "The witness is unavailable for comment: a sturdy Mid Block seals the attacker in Laminate.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After the Mid strike, Blocked or not, give Laminate; their next Attack declaration loses 2 first-strike Power.",
+      "example": "Block a Mid strike at Guard 3 to give Laminate; their next Attack declaration loses 2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "afterResolve",
+          "trigger": "onBlock",
           "action": "conditional",
           "target": "self",
           "then": [

@@ -1090,7 +1090,7 @@
         "sourceCatalogId": "DDB-DEF-CORE-007",
         "name": "Calculated Flinch",
         "type": "Defense",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "guard": 2,
         "zone": "Any",
@@ -1210,7 +1210,7 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "afterStrike",
@@ -1220,10 +1220,10 @@
             }
           ],
           "crossFamilyPremium": 0.5,
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects + 0.5 cross-family = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 2 stat + 1 zone + 1 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1271,9 +1271,9 @@
         "guard": 2,
         "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "AFTER STRIKE",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Block: return 1 Attack from your discard to your hand, if able. Once per turn.",
+        "rules": "After the Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
         "flavor": "We have received your leg and opened a corresponding file.",
         "artBrief": "Alice crouches and catches Bob's padded extended ankle between the two soft covers of an open manila folder. Her other foot is braced for a low sweep. Bob balances on his one supporting leg and looks bureaucratically offended. One clear ankle catch.",
         "artCastIds": [
@@ -1288,10 +1288,10 @@
           "Counter",
           "Recursion"
         ],
-        "decision": "The leg is received and a file is opened: a Low Block pulls an Attack back from the discard to answer with.",
-        "weakness": "It must Block and needs an Attack already in your discard.",
+        "decision": "The leg is received and a file is opened either way: after the strike, an Attack comes back from the discard to answer with.",
+        "weakness": "It needs an Attack already in your discard; the Guard still has to manage the strike.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a Low kick, then return a discarded Attack to your hand.",
+        "example": "Defend a Low kick, then return a discarded Attack to your hand.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "008-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -1301,7 +1301,7 @@
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
+            "trigger": "afterResolve",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -1354,7 +1354,7 @@
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "afterStrike",
             "do": [
               {
                 "verb": "returnFromDiscard",
@@ -1374,16 +1374,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
+              "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 0.8,
-              "total": 1.6
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "crossFamilyPremium": 0.5,
-          "total": 4.1,
+          "total": 4.5,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects + 0.5 cross-family = 4.1 -> 5",
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
           "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
@@ -2235,14 +2235,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-014",
         "name": "Emergency Cubicle",
         "type": "Defense",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "guard": 2,
         "zone": "Any",
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
-        "rules": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
+        "rules": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
         "flavor": "Your new office has no doors, benefits, or escape plan.",
         "artBrief": "Bob crouches behind exactly two folding cardstock cubicle panels as Alice's padded glove thumps the outside. Two blank personal forms are tucked visibly behind the panels as temporary walls. Bob's worried face peeks above the low divider. Wide compact shelter.",
         "artCastIds": [
@@ -2258,7 +2258,7 @@
         "decision": "A cubicle with no doors or benefits still gets much sturdier when the emergency is real.",
         "weakness": "Above half HP it is only Guard 2.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 2.",
+        "example": "At 12 of 25 HP, defend any zone at Guard 5; at 13 HP, at Guard 2.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "014-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -2282,7 +2282,7 @@
               {
                 "action": "modifyGuard",
                 "target": "self",
-                "amount": 2,
+                "amount": 3,
                 "duration": "thisStrike"
               }
             ]
@@ -2327,7 +2327,7 @@
             "do": [
               {
                 "verb": "modifyGuard",
-                "amount": 2,
+                "amount": 3,
                 "target": "self",
                 "duration": "thisStrike"
               }
@@ -2339,19 +2339,19 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 3,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -3546,9 +3546,9 @@
         "sourceCatalogId": "DDB-DEF-CORE-022",
         "name": "Inspection-Grade Tilt",
         "type": "Defense",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
-        "guard": 2,
+        "guard": 1,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "AFTER STRIKE",
@@ -3566,10 +3566,10 @@
         ],
         "archetypes": [
           "Spill Setup",
-          "Guard"
+          "Budget Guard"
         ],
-        "decision": "The angle is acceptable: the strike slides off the tilted desk and leaves the attacker on a Wet Floor.",
-        "weakness": "Wet Floor never reduces Armor or Guard and expires at their next-turn Hide.",
+        "decision": "The angle is acceptable: a cheap tilted desk the strike slides off, leaving the attacker on a Wet Floor.",
+        "weakness": "Guard 1 rarely Blocks alone; Wet Floor never reduces Armor or Guard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "After the High strike resolves, Blocked or not, give the attacker Wet Floor.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
@@ -3601,7 +3601,7 @@
         "rail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 1,
             "role": "power"
           },
           {
@@ -3613,7 +3613,7 @@
         "fullRail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 1,
             "role": "power"
           },
           {
@@ -3639,7 +3639,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 2,
+          "stat": 1,
           "zone": 0,
           "effects": [
             {
@@ -3649,10 +3649,10 @@
               "total": 1
             }
           ],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1 effects = 3 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 1 stat + 0 zone + 1 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -4355,9 +4355,9 @@
         "guard": 2,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "AFTER STRIKE",
         "limitLabel": "NO LIMIT",
-        "rules": "On Block: give the opponent 1 Scorch.",
+        "rules": "After the Attack resolves: give the opponent 1 Scorch.",
         "flavor": "Soup of the day: incoming consequences.",
         "artBrief": "Bob lifts a cafeteria tray and its oversized paper lid against Alice's padded High strike while showing a tiny closed paper coffee cup tucked safely behind the lid. The cup is intact and visibly held in reserve. Deadpan cafeteria dignity, no labels or text.",
         "artCastIds": [
@@ -4372,10 +4372,10 @@
           "Scorch",
           "Counter"
         ],
-        "decision": "Soup of the day: the tray lid catches the strike and splashes the attacker with something hot.",
-        "weakness": "It must Block; Scorch is cleansable and shares one two-Honor timer.",
+        "decision": "Soup of the day: whatever the strike does, the tray lid splashes the attacker with something hot.",
+        "weakness": "Scorch is cleansable and shares one two-Honor timer.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a High strike to give 1 Scorch.",
+        "example": "After the High strike resolves, Blocked or not, give 1 Scorch.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "027-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -4385,7 +4385,7 @@
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
+            "trigger": "afterResolve",
             "action": "conditional",
             "target": "self",
             "then": [
@@ -4428,7 +4428,7 @@
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "afterStrike",
             "do": [
               {
                 "verb": "applyStatus",
@@ -4447,15 +4447,15 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
+              "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 0.8,
-              "total": 1.2
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
-          "total": 3.2,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
@@ -4507,7 +4507,7 @@
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
-        "rules": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
+        "rules": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
         "flavor": "All other complaints may be submitted below the eyebrows.",
         "artBrief": "Alice shields her face with one tiny blank incident form and a desperately flat palm while Bob's padded glove stops a paper-thin distance from her nose. Her exaggerated offended expression is the joke. One tiny paper impact star crumples harmlessly.",
         "artCastIds": [
@@ -4523,7 +4523,7 @@
         "decision": "Not the face! A cheap High flinch that becomes a real guard once you are badly hurt.",
         "weakness": "Above half HP it is only Guard 1.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, defend High at Guard 3.",
+        "example": "At 12 of 25 HP, defend High at Guard 4.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "028-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -4547,7 +4547,7 @@
               {
                 "action": "modifyGuard",
                 "target": "self",
-                "amount": 2,
+                "amount": 3,
                 "duration": "thisStrike"
               }
             ]
@@ -4592,7 +4592,7 @@
             "do": [
               {
                 "verb": "modifyGuard",
-                "amount": 2,
+                "amount": 3,
                 "target": "self",
                 "duration": "thisStrike"
               }
@@ -4608,14 +4608,14 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 3,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 2.2,
+          "total": 2.8,
           "marketEquivalent": 3,
-          "arithmetic": "0 base + 1 stat + 0 zone + 1.2 effects = 2.2 -> 3",
+          "arithmetic": "0 base + 1 stat + 0 zone + 1.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": 3
         },
         "artNeedsRevision": true,
@@ -5226,7 +5226,7 @@
         "costCheck": {
           "base": 0,
           "stat": 1,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -5235,9 +5235,9 @@
               "total": 0.8
             }
           ],
-          "total": 2.3,
+          "total": 2.8,
           "marketEquivalent": 3,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 0.8 effects = 2.3 -> 3",
+          "arithmetic": "0 base + 1 stat + 1 zone + 0.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": 3
         },
         "artNeedsRevision": true,
@@ -5374,7 +5374,7 @@
         "costCheck": {
           "base": 0,
           "stat": 4,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -5384,9 +5384,9 @@
               "counterDamageAssumesBlock": true
             }
           ],
-          "total": 5.5,
+          "total": 6,
           "marketEquivalent": 6,
-          "arithmetic": "0 base + 4 stat + 0.5 zone + 1 effects = 5.5 -> 6",
+          "arithmetic": "0 base + 4 stat + 1 zone + 1 effects = 6 -> 6",
           "printedAcquisitionCost": 6
         },
         "artNeedsRevision": true,
@@ -5532,7 +5532,7 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -5541,9 +5541,9 @@
               "total": 0.8
             }
           ],
-          "total": 3.3,
+          "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 0.8 effects = 3.3 -> 4",
+          "arithmetic": "0 base + 2 stat + 1 zone + 0.8 effects = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -5592,9 +5592,9 @@
         "guard": 2,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "AFTER STRIKE",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Block: return 1 Kata from your discard to your hand, if able. Once per turn.",
+        "rules": "After the Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
         "flavor": "Some files rise through the organization by hitting the ceiling.",
         "artBrief": "Alice raises a firm forearm block against Bob's padded High strike while lifting one blank folder from a low discard tray onto a tiny overhead shelf. The rising block and upward file movement share one clean diagonal. No words or extra shelves.",
         "artCastIds": [
@@ -5609,10 +5609,10 @@
           "Kata Recovery",
           "Guard"
         ],
-        "decision": "Some files rise by hitting the ceiling: a rising High Block brings a used Kata back to hand.",
-        "weakness": "It must Block and needs a Kata already in your discard.",
+        "decision": "Some files rise by hitting the ceiling: after the High strike, a used Kata comes back to hand.",
+        "weakness": "It needs a Kata already in your discard; the Guard still has to manage the strike.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a High strike, then return a discarded Kata to your hand.",
+        "example": "Defend a High strike, then return a discarded Kata to your hand.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "035-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -5622,7 +5622,7 @@
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
+            "trigger": "afterResolve",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -5675,7 +5675,7 @@
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "afterStrike",
             "do": [
               {
                 "verb": "returnFromDiscard",
@@ -5695,16 +5695,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
+              "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 0.8,
-              "total": 1.6
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "crossFamilyPremium": 0.5,
-          "total": 4.1,
+          "total": 4.5,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects + 0.5 cross-family = 4.1 -> 5",
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
           "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
@@ -5754,7 +5754,7 @@
         "sourceCatalogId": "DDB-DEF-CORE-036",
         "name": "Rolling-Chair Retreat",
         "type": "Defense",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "guard": 1,
         "zone": "Any",
@@ -5850,7 +5850,7 @@
         "costCheck": {
           "base": 0,
           "stat": 1,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -5859,10 +5859,10 @@
               "total": 0.4
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 0.4 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.4,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
+          "printedAcquisitionCost": 3
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -6411,9 +6411,9 @@
         "sourceCatalogId": "DDB-DEF-CORE-040",
         "name": "Shin-Splint Check",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
-        "guard": 2,
+        "guard": 3,
         "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "ON BLOCK",
@@ -6433,10 +6433,10 @@
           "Attack Deterrence",
           "Anti-Kick"
         ],
-        "decision": "The shin guard sharpened by expense reports: a Low Block leaves a paper cut.",
+        "decision": "The shin guard sharpened by expense reports: a sturdy Low check that leaves a paper cut.",
         "weakness": "It must Block; Paper Cut is capped at 2.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a Low kick to give 1 Paper Cut.",
+        "example": "Block a Low kick at Guard 3 to give 1 Paper Cut.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "040-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -6466,7 +6466,7 @@
         "rail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -6478,7 +6478,7 @@
         "fullRail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -6504,7 +6504,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 2,
+          "stat": 3,
           "zone": 0,
           "effects": [
             {
@@ -6514,10 +6514,10 @@
               "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -6653,7 +6653,7 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "afterStrike",
@@ -6662,9 +6662,9 @@
               "total": 1
             }
           ],
-          "total": 3.5,
+          "total": 4,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+          "arithmetic": "0 base + 2 stat + 1 zone + 1 effects = 4 -> 4",
           "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
@@ -6716,7 +6716,7 @@
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "AFTER STRIKE",
         "limitLabel": "NO LIMIT",
-        "rules": "After the Attack resolves: remove 2 Ink Blot from yourself.",
+        "rules": "After the Attack resolves: remove 3 Ink Blot from yourself.",
         "flavor": "I was not copied on this punch.",
         "artBrief": "Alice slips sideways past Bob's padded High glove between two upright blank office folders, neatly sliding exactly two spare forms into a bottom filing slot. Her expression suggests she was never in the meeting. Clear head movement and two departing sheets.",
         "artCastIds": [
@@ -6729,10 +6729,10 @@
           "Status Recovery",
           "Guard"
         ],
-        "decision": "I was not copied on this punch, or on the ink: the out-of-office slip clears up to two stains.",
+        "decision": "I was not copied on this punch, or on the ink: the out-of-office slip clears every stain.",
         "weakness": "It removes Ink Blot only, after the strike.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "After the High strike resolves, remove 2 of your Ink Blot before the next Honor.",
+        "example": "After the High strike resolves, remove up to 3 of your Ink Blot before the next Honor.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "042-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -6749,7 +6749,7 @@
               {
                 "action": "removeStatus",
                 "target": "self",
-                "amount": 2,
+                "amount": 3,
                 "status": "Ink Blot"
               }
             ]
@@ -6789,7 +6789,7 @@
             "do": [
               {
                 "verb": "removeStatus",
-                "amount": 2,
+                "amount": 3,
                 "target": "self",
                 "status": "Ink Blot"
               }
@@ -6805,14 +6805,14 @@
           "effects": [
             {
               "when": "afterStrike",
-              "base": 1.2,
+              "base": 1.8,
               "conditionFactor": 1,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 3.2,
+          "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
@@ -6857,7 +6857,7 @@
         "sourceCatalogId": "DDB-DEF-CORE-043",
         "name": "Sprawl on the Backlog",
         "type": "Defense",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "guard": 2,
         "zone": "Low",
@@ -6970,10 +6970,11 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4,
+          "crossFamilyPremium": 0.5,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
             "destroyJunk": 2
@@ -7113,7 +7114,7 @@
         "costCheck": {
           "base": 0,
           "stat": 3,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onPlay",
@@ -7122,9 +7123,9 @@
               "total": 0.6
             }
           ],
-          "total": 4.1,
+          "total": 4.6,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 3 stat + 0.5 zone + 0.6 effects = 4.1 -> 5",
+          "arithmetic": "0 base + 3 stat + 1 zone + 0.6 effects = 4.6 -> 5",
           "printedAcquisitionCost": 5
         },
         "artNeedsRevision": true,
@@ -7192,7 +7193,7 @@
         "sourceCatalogId": "DDB-DEF-CORE-045",
         "name": "Expense-Account Wing",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "guard": 2,
         "zone": "High",
@@ -7299,10 +7300,11 @@
               "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "crossFamilyPremium": 0.5,
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects + 0.5 cross-family = 3.3 -> 4",
+          "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -7809,7 +7811,7 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -7819,9 +7821,9 @@
               "counterDamageAssumesBlock": true
             }
           ],
-          "total": 4.3,
+          "total": 4.8,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 1.8 effects = 4.3 -> 5",
+          "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
           "printedAcquisitionCost": 5
         },
         "artNeedsRevision": true,
@@ -8018,14 +8020,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-050",
         "name": "Witness-Protection Posture",
         "type": "Defense",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
-        "guard": 2,
+        "guard": 3,
         "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "AFTER STRIKE",
+        "triggerLabel": "ON BLOCK",
         "limitLabel": "NO LIMIT",
-        "rules": "After the Attack resolves: give the opponent 1 Laminate.",
+        "rules": "On Block: give the opponent 1 Laminate.",
         "flavor": "The witness saw everything and will be unavailable for comment.",
         "artBrief": "Alice stands in a narrow protective posture behind a stiff blank privacy folder as Bob's padded High strike meets the cover. One small anonymous folded-paper figure is safely hidden behind a second low panel. The witness has no face, no fighter identity and no extra human features.",
         "artCastIds": [
@@ -8039,12 +8041,12 @@
         ],
         "archetypes": [
           "Laminate Control",
-          "Guard"
+          "Heavy Guard"
         ],
-        "decision": "The witness is unavailable for comment: the attacker leaves sealed in Laminate, with a weaker next Attack.",
-        "weakness": "Laminate obeys its reapply lock and can be torn by a Hit.",
+        "decision": "The witness is unavailable for comment: a sturdy Mid Block seals the attacker in Laminate.",
+        "weakness": "It must Block; Laminate obeys its reapply lock.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "After the Mid strike, Blocked or not, give Laminate; their next Attack declaration loses 2 first-strike Power.",
+        "example": "Block a Mid strike at Guard 3 to give Laminate; their next Attack declaration loses 2 first-strike Power.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "050-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -8054,7 +8056,7 @@
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "afterResolve",
+            "trigger": "onBlock",
             "action": "conditional",
             "target": "self",
             "then": [
@@ -8074,7 +8076,7 @@
         "rail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -8086,7 +8088,7 @@
         "fullRail": [
           {
             "label": "Guard",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -8097,7 +8099,7 @@
         ],
         "abilities": [
           {
-            "when": "afterStrike",
+            "when": "onBlock",
             "do": [
               {
                 "verb": "applyStatus",
@@ -8112,20 +8114,20 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 2,
+          "stat": 3,
           "zone": 0,
           "effects": [
             {
-              "when": "afterStrike",
+              "when": "onBlock",
               "base": 2,
-              "conditionFactor": 1,
-              "total": 2
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.6,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
+          "printedAcquisitionCost": 5
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -8264,7 +8266,7 @@
         "costCheck": {
           "base": 0,
           "stat": 2,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onBlock",
@@ -8273,9 +8275,9 @@
               "total": 0.8
             }
           ],
-          "total": 3.3,
+          "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0.5 zone + 0.8 effects = 3.3 -> 4",
+          "arithmetic": "0 base + 2 stat + 1 zone + 0.8 effects = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
@@ -8317,7 +8319,7 @@
         "sourceCatalogId": "DDB-DEF-PPR-002",
         "name": "File in Triplicate",
         "type": "Defense",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "guard": 1,
         "zone": "Any",
@@ -8448,7 +8450,7 @@
         "costCheck": {
           "base": 0,
           "stat": 1,
-          "zone": 0.5,
+          "zone": 1,
           "effects": [
             {
               "when": "onPlay",
@@ -8457,10 +8459,10 @@
               "total": 2.5
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 1 stat + 1 zone + 2.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -8506,9 +8508,9 @@
         "guard": 1,
         "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "AFTER STRIKE",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Block: return 1 Defense from your discard to your hand, if able. Once per turn.",
+        "rules": "After the Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
         "flavor": "The duplicate must match the paperwork, not the person.",
         "artBrief": "Alice blocks Bob's padded Mid glove with a stiff carbon-paper sheet while lifting one fresh green training form. A second green form with the same simple folded corner slides from a discard tray into a bottom filing slot. No copied people, no text, two distinct matching papers.",
         "artCastIds": [
@@ -8523,10 +8525,10 @@
           "Defense Recovery",
           "Guard"
         ],
-        "decision": "The duplicate must match the paperwork: a Block retrieves another Defense from the discard.",
-        "weakness": "Guard 1 needs help to Block; it needs another Defense already in the discard.",
+        "decision": "The duplicate must match the paperwork: after the strike, another Defense comes back from the discard.",
+        "weakness": "Guard 1 rarely Blocks alone; it needs another Defense already in the discard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With Character DEF, Block a Mid strike and return another discarded Defense to hand.",
+        "example": "Defend a Mid strike, then return another discarded Defense to hand.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "p003-art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -8543,7 +8545,7 @@
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
+            "trigger": "afterResolve",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -8596,7 +8598,7 @@
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "afterStrike",
             "do": [
               {
                 "verb": "returnFromDiscard",
@@ -8616,16 +8618,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
+              "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 0.8,
-              "total": 1.6
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "crossFamilyPremium": 0.5,
-          "total": 3.1,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects + 0.5 cross-family = 3.1 -> 4",
+          "arithmetic": "0 base + 1 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {

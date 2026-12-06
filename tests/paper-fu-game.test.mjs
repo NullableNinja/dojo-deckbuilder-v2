@@ -174,7 +174,7 @@ test('unsupported programs fail closed without substituting original effects or 
   assert.deepEqual(data.cardEffectById.get(card.catalogId).effects,[]);
 });
 
-test('the two compiled Attack proposals use their new printed values and actual riders', () => {
+test('frozen 12-05 Attack proposals still compile on the legacy adapter with their printed values and riders', () => {
   const game=setup(), [a,b]=game.players; a.hp=20;
   const headbutt=give(game,0,'DDB-ATK-CORE-018'), headbuttModel=published.find(m=>m.sourceCatalogId===headbutt.catalogId);
   const zone=headbutt.zone==='Any'?'Mid':headbutt.zone;

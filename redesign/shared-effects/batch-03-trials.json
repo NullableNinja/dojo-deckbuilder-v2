@@ -12,6 +12,7 @@
     {
       "catalogId": "DDB-KAT-CORE-003",
       "operations": [
+        "· draw",
         "· modifyAttackPower"
       ]
     },
@@ -37,7 +38,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        13,
+        15,
         16,
         17
       ]
@@ -61,8 +62,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        15,
-        17,
+        16,
+        16,
         13
       ]
     },
@@ -87,7 +88,7 @@
       "plays": [
         13,
         7,
-        11
+        10
       ]
     },
     {
@@ -123,7 +124,7 @@
       "plays": [
         13,
         13,
-        21
+        22
       ]
     },
     {
@@ -145,8 +146,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        15,
-        13,
+        16,
+        11,
         14
       ]
     },
@@ -169,7 +170,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        21,
+        20,
         18,
         21
       ]
@@ -182,7 +183,7 @@
       "reason": "",
       "plays": [
         14,
-        15,
+        14,
         19
       ]
     },
@@ -193,7 +194,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        17,
         12,
         18
       ]
@@ -241,7 +242,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        18,
+        21,
         15,
         19
       ]
@@ -277,7 +278,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        13,
         11,
         26
       ]
@@ -301,7 +302,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        15,
         15,
         12
       ]
@@ -349,7 +350,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        23,
+        19,
         23,
         23
       ]
@@ -361,9 +362,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        14,
+        15,
         13,
-        17
+        19
       ]
     },
     {
@@ -373,7 +374,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        16,
+        15,
         10,
         33
       ]
@@ -385,7 +386,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        15,
+        16,
         12,
         20
       ]
@@ -397,7 +398,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        20,
+        21,
         21,
         18
       ]
@@ -421,7 +422,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        11,
+        10,
         11,
         19
       ]
@@ -433,7 +434,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        25,
+        27,
         35,
         27
       ]
@@ -445,7 +446,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        25,
+        24,
         25,
         26
       ]
@@ -457,8 +458,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        20,
-        11,
+        18,
+        15,
         24
       ]
     },
@@ -469,9 +470,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        16,
-        18,
-        26
+        14,
+        13,
+        17
       ]
     },
     {
@@ -481,7 +482,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        22,
+        20,
         23,
         27
       ]
@@ -493,11 +494,12 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        23,
-        19,
-        29
+        18,
+        16,
+        31
       ],
       "unexercised": [
+        "· draw",
         "· modifyAttackPower"
       ]
     },
@@ -520,8 +522,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
-        19,
+        22,
+        22,
         29
       ]
     },
@@ -556,7 +558,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        17,
+        18,
         16,
         31
       ],
@@ -586,7 +588,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        25,
+        19,
         22,
         31
       ]
@@ -610,7 +612,7 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        19,
+        20,
         21,
         28
       ]
@@ -622,9 +624,9 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
+        17,
         18,
-        19,
-        23
+        21
       ]
     },
     {
@@ -634,8 +636,8 @@
       "verdict": "pass",
       "reason": "",
       "plays": [
-        25,
-        25,
+        23,
+        24,
         33
       ]
     }

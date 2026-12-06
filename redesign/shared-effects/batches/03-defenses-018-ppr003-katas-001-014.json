@@ -9,7 +9,7 @@
       "Guard": 4
     },
     "focusValue": 1,
-    "rarity": "Common",
+    "rarity": "Rare",
     "abilities": [
       {
         "when": "onBlock",
@@ -241,7 +241,7 @@
     "subtype": "Defense",
     "zone": "High",
     "stats": {
-      "Guard": 2
+      "Guard": 1
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -264,16 +264,16 @@
     ],
     "archetypes": [
       "Spill Setup",
-      "Guard"
+      "Budget Guard"
     ],
-    "designIntent": "The angle is acceptable: the strike slides off the tilted desk and leaves the attacker on a Wet Floor.",
-    "weakness": "Wet Floor never reduces Armor or Guard and expires at their next-turn Hide.",
+    "designIntent": "The angle is acceptable: a cheap tilted desk the strike slides off, leaving the attacker on a Wet Floor.",
+    "weakness": "Guard 1 rarely Blocks alone; Wet Floor never reduces Armor or Guard.",
     "example": "After the High strike resolves, Blocked or not, give the attacker Wet Floor.",
-    "cost": 3,
+    "cost": 2,
     "text": "After the Attack resolves: give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0,
-      "stat": 2,
+      "stat": 1,
       "zone": 0,
       "effects": [
         {
@@ -283,10 +283,10 @@
           "total": 1
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1 effects = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 1 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {
@@ -541,7 +541,7 @@
     "rarity": "Common",
     "abilities": [
       {
-        "when": "onBlock",
+        "when": "afterStrike",
         "do": [
           {
             "verb": "applyStatus",
@@ -560,26 +560,26 @@
       "Scorch",
       "Counter"
     ],
-    "designIntent": "Soup of the day: the tray lid catches the strike and splashes the attacker with something hot.",
-    "weakness": "It must Block; Scorch is cleansable and shares one two-Honor timer.",
-    "example": "Block a High strike to give 1 Scorch.",
+    "designIntent": "Soup of the day: whatever the strike does, the tray lid splashes the attacker with something hot.",
+    "weakness": "Scorch is cleansable and shares one two-Honor timer.",
+    "example": "After the High strike resolves, Blocked or not, give 1 Scorch.",
     "cost": 4,
-    "text": "On Block: give the opponent 1 Scorch.",
+    "text": "After the Attack resolves: give the opponent 1 Scorch.",
     "costCheck": {
       "base": 0,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
-          "when": "onBlock",
+          "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 0.8,
-          "total": 1.2
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
-      "total": 3.2,
+      "total": 3.5,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -605,7 +605,7 @@
         "do": [
           {
             "verb": "modifyGuard",
-            "amount": 2,
+            "amount": 3,
             "target": "self",
             "duration": "thisStrike"
           }
@@ -620,9 +620,9 @@
     ],
     "designIntent": "Not the face! A cheap High flinch that becomes a real guard once you are badly hurt.",
     "weakness": "Above half HP it is only Guard 1.",
-    "example": "At 12 of 25 HP, defend High at Guard 3.",
+    "example": "At 12 of 25 HP, defend High at Guard 4.",
     "cost": 3,
-    "text": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
+    "text": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
     "costCheck": {
       "base": 0,
       "stat": 1,
@@ -630,14 +630,14 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 2,
+          "base": 3,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "total": 1.8
         }
       ],
-      "total": 2.2,
+      "total": 2.8,
       "marketEquivalent": 3,
-      "arithmetic": "0 base + 1 stat + 0 zone + 1.2 effects = 2.2 -> 3",
+      "arithmetic": "0 base + 1 stat + 0 zone + 1.8 effects = 2.8 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -853,7 +853,7 @@
     "costCheck": {
       "base": 0,
       "stat": 1,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -862,9 +862,9 @@
           "total": 0.8
         }
       ],
-      "total": 2.3,
+      "total": 2.8,
       "marketEquivalent": 3,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 0.8 effects = 2.3 -> 3",
+      "arithmetic": "0 base + 1 stat + 1 zone + 0.8 effects = 2.8 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -878,7 +878,7 @@
       "Guard": 4
     },
     "focusValue": 1,
-    "rarity": "Common",
+    "rarity": "Rare",
     "abilities": [
       {
         "when": "onBlock",
@@ -907,7 +907,7 @@
     "costCheck": {
       "base": 0,
       "stat": 4,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -917,9 +917,9 @@
           "counterDamageAssumesBlock": true
         }
       ],
-      "total": 5.5,
+      "total": 6,
       "marketEquivalent": 6,
-      "arithmetic": "0 base + 4 stat + 0.5 zone + 1 effects = 5.5 -> 6",
+      "arithmetic": "0 base + 4 stat + 1 zone + 1 effects = 6 -> 6",
       "printedAcquisitionCost": 6
     }
   },
@@ -963,7 +963,7 @@
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -972,9 +972,9 @@
           "total": 0.8
         }
       ],
-      "total": 3.3,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 0.8 effects = 3.3 -> 4",
+      "arithmetic": "0 base + 2 stat + 1 zone + 0.8 effects = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -991,7 +991,7 @@
     "rarity": "Common",
     "abilities": [
       {
-        "when": "onBlock",
+        "when": "afterStrike",
         "do": [
           {
             "verb": "returnFromDiscard",
@@ -1011,31 +1011,31 @@
       "Kata Recovery",
       "Guard"
     ],
-    "designIntent": "Some files rise by hitting the ceiling: a rising High Block brings a used Kata back to hand.",
-    "weakness": "It must Block and needs a Kata already in your discard.",
-    "example": "Block a High strike, then return a discarded Kata to your hand.",
+    "designIntent": "Some files rise by hitting the ceiling: after the High strike, a used Kata comes back to hand.",
+    "weakness": "It needs a Kata already in your discard; the Guard still has to manage the strike.",
+    "example": "Defend a High strike, then return a discarded Kata to your hand.",
     "provisionalPrices": {
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
     "cost": 5,
-    "text": "On Block: return 1 Kata from your discard to your hand, if able. Once per turn.",
+    "text": "After the Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
-          "when": "onBlock",
+          "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 0.8,
-          "total": 1.6
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "crossFamilyPremium": 0.5,
-      "total": 4.1,
+      "total": 4.5,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects + 0.5 cross-family = 4.1 -> 5",
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
       "printedAcquisitionCost": 5,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
@@ -1077,12 +1077,12 @@
     "designIntent": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
     "weakness": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
     "example": "With Character DEF 1, Block a Power-2 strike in any zone and recover 1 HP.",
-    "cost": 2,
+    "cost": 3,
     "text": "On Block: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 1,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -1091,10 +1091,10 @@
           "total": 0.4
         }
       ],
-      "total": 1.9,
-      "marketEquivalent": 2,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 0.4 effects = 1.9 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 2.4,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -1289,7 +1289,7 @@
     "subtype": "Defense",
     "zone": "Low",
     "stats": {
-      "Guard": 2
+      "Guard": 3
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -1314,14 +1314,14 @@
       "Attack Deterrence",
       "Anti-Kick"
     ],
-    "designIntent": "The shin guard sharpened by expense reports: a Low Block leaves a paper cut.",
+    "designIntent": "The shin guard sharpened by expense reports: a sturdy Low check that leaves a paper cut.",
     "weakness": "It must Block; Paper Cut is capped at 2.",
-    "example": "Block a Low kick to give 1 Paper Cut.",
-    "cost": 3,
+    "example": "Block a Low kick at Guard 3 to give 1 Paper Cut.",
+    "cost": 4,
     "text": "On Block: give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 0,
-      "stat": 2,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
@@ -1331,10 +1331,10 @@
           "total": 0.8
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1376,7 +1376,7 @@
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "afterStrike",
@@ -1385,9 +1385,9 @@
           "total": 1
         }
       ],
-      "total": 3.5,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+      "arithmetic": "0 base + 2 stat + 1 zone + 1 effects = 4 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1408,7 +1408,7 @@
         "do": [
           {
             "verb": "removeStatus",
-            "amount": 2,
+            "amount": 3,
             "target": "self",
             "status": "Ink Blot"
           }
@@ -1421,11 +1421,11 @@
       "Status Recovery",
       "Guard"
     ],
-    "designIntent": "I was not copied on this punch, or on the ink: the out-of-office slip clears up to two stains.",
+    "designIntent": "I was not copied on this punch, or on the ink: the out-of-office slip clears every stain.",
     "weakness": "It removes Ink Blot only, after the strike.",
-    "example": "After the High strike resolves, remove 2 of your Ink Blot before the next Honor.",
+    "example": "After the High strike resolves, remove up to 3 of your Ink Blot before the next Honor.",
     "cost": 4,
-    "text": "After the Attack resolves: remove 2 Ink Blot from yourself.",
+    "text": "After the Attack resolves: remove 3 Ink Blot from yourself.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -1433,14 +1433,14 @@
       "effects": [
         {
           "when": "afterStrike",
-          "base": 1.2,
+          "base": 1.8,
           "conditionFactor": 1,
-          "total": 1.2
+          "total": 1.8
         }
       ],
-      "total": 3.2,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1483,7 +1483,7 @@
       "destroyJunk": 2
     },
     "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
-    "cost": 4,
+    "cost": 5,
     "text": "As you play this: you may destroy up to 1 Junk from your hand.",
     "costCheck": {
       "base": 0,
@@ -1497,10 +1497,11 @@
           "total": 2
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4,
+      "crossFamilyPremium": 0.5,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
+      "printedAcquisitionCost": 5,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
         "destroyJunk": 2
@@ -1546,7 +1547,7 @@
     "costCheck": {
       "base": 0,
       "stat": 3,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onPlay",
@@ -1555,9 +1556,9 @@
           "total": 0.6
         }
       ],
-      "total": 4.1,
+      "total": 4.6,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 3 stat + 0.5 zone + 0.6 effects = 4.1 -> 5",
+      "arithmetic": "0 base + 3 stat + 1 zone + 0.6 effects = 4.6 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -1596,7 +1597,7 @@
     "designIntent": "Itemized reimbursement: a clean High Block banks 2 Focus for your next turn.",
     "weakness": "It must Block; the bonus is limited once per turn across copies.",
     "example": "Block a High strike to gain 2 Focus, which lasts until your own Hide.",
-    "cost": 3,
+    "cost": 4,
     "text": "On Block: gain 2 Focus. Once per turn.",
     "costCheck": {
       "base": 0,
@@ -1610,10 +1611,11 @@
           "total": 0.8
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-      "printedAcquisitionCost": 3
+      "crossFamilyPremium": 0.5,
+      "total": 3.3,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects + 0.5 cross-family = 3.3 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1794,7 +1796,7 @@
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -1804,9 +1806,9 @@
           "counterDamageAssumesBlock": true
         }
       ],
-      "total": 4.3,
+      "total": 4.8,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 1.8 effects = 4.3 -> 5",
+      "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -1870,13 +1872,13 @@
     "subtype": "Defense",
     "zone": "Mid",
     "stats": {
-      "Guard": 2
+      "Guard": 3
     },
     "focusValue": 1,
     "rarity": "Common",
     "abilities": [
       {
-        "when": "afterStrike",
+        "when": "onBlock",
         "do": [
           {
             "verb": "applyStatus",
@@ -1893,29 +1895,29 @@
     ],
     "archetypes": [
       "Laminate Control",
-      "Guard"
+      "Heavy Guard"
     ],
-    "designIntent": "The witness is unavailable for comment: the attacker leaves sealed in Laminate, with a weaker next Attack.",
-    "weakness": "Laminate obeys its reapply lock and can be torn by a Hit.",
-    "example": "After the Mid strike, Blocked or not, give Laminate; their next Attack declaration loses 2 first-strike Power.",
-    "cost": 4,
-    "text": "After the Attack resolves: give the opponent 1 Laminate.",
+    "designIntent": "The witness is unavailable for comment: a sturdy Mid Block seals the attacker in Laminate.",
+    "weakness": "It must Block; Laminate obeys its reapply lock.",
+    "example": "Block a Mid strike at Guard 3 to give Laminate; their next Attack declaration loses 2 first-strike Power.",
+    "cost": 5,
+    "text": "On Block: give the opponent 1 Laminate.",
     "costCheck": {
       "base": 0,
-      "stat": 2,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
-          "when": "afterStrike",
+          "when": "onBlock",
           "base": 2,
-          "conditionFactor": 1,
-          "total": 2
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.6,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -1959,7 +1961,7 @@
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onBlock",
@@ -1968,9 +1970,9 @@
           "total": 0.8
         }
       ],
-      "total": 3.3,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 0.8 effects = 3.3 -> 4",
+      "arithmetic": "0 base + 2 stat + 1 zone + 0.8 effects = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -2021,12 +2023,12 @@
     "designIntent": "One for now, two for later: brace this strike, or file two Barrier for what follows.",
     "weakness": "One option; Barrier expires at your next-turn Hide.",
     "example": "Choose Guard 3 now, or keep Guard 1 and gain 2 Barrier that also absorbs this strike.",
-    "cost": 4,
+    "cost": 5,
     "text": "As you play this: choose one: this strike gets +2 Guard; or gain 2 Barrier.",
     "costCheck": {
       "base": 0,
       "stat": 1,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onPlay",
@@ -2035,10 +2037,10 @@
           "total": 2.5
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 1 stat + 1 zone + 2.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2054,7 +2056,7 @@
     "rarity": "Common",
     "abilities": [
       {
-        "when": "onBlock",
+        "when": "afterStrike",
         "do": [
           {
             "verb": "returnFromDiscard",
@@ -2074,31 +2076,31 @@
       "Defense Recovery",
       "Guard"
     ],
-    "designIntent": "The duplicate must match the paperwork: a Block retrieves another Defense from the discard.",
-    "weakness": "Guard 1 needs help to Block; it needs another Defense already in the discard.",
-    "example": "With Character DEF, Block a Mid strike and return another discarded Defense to hand.",
+    "designIntent": "The duplicate must match the paperwork: after the strike, another Defense comes back from the discard.",
+    "weakness": "Guard 1 rarely Blocks alone; it needs another Defense already in the discard.",
+    "example": "Defend a Mid strike, then return another discarded Defense to hand.",
     "provisionalPrices": {
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
     "cost": 4,
-    "text": "On Block: return 1 Defense from your discard to your hand, if able. Once per turn.",
+    "text": "After the Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 1,
       "zone": 0,
       "effects": [
         {
-          "when": "onBlock",
+          "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 0.8,
-          "total": 1.6
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "crossFamilyPremium": 0.5,
-      "total": 3.1,
+      "total": 3.5,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects + 0.5 cross-family = 3.1 -> 4",
+      "arithmetic": "0 base + 1 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
       "printedAcquisitionCost": 4,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
@@ -2121,24 +2123,18 @@
         "when": "onPlay",
         "do": [
           {
-            "verb": "chooseOne",
+            "verb": "searchDeck",
+            "amount": 1,
             "target": "self",
-            "options": [
-              {
-                "verb": "searchDeck",
-                "amount": 1,
-                "target": "self",
-                "top": 3,
-                "cardType": "Attack"
-              },
-              {
-                "verb": "searchDeck",
-                "amount": 1,
-                "target": "self",
-                "top": 3,
-                "cardType": "Defense"
-              }
-            ]
+            "top": 3,
+            "cardType": "Attack"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ],
         "limit": "oncePerTurn"
@@ -2150,33 +2146,33 @@
       "Selection"
     ],
     "archetypes": [
-      "Selection",
-      "Deck Control"
+      "Attack Search",
+      "Setup"
     ],
-    "designIntent": "Collate the stack: choose whether the useful form you dig for is an Attack or a Defense.",
-    "weakness": "The search takes at most one card and does not reshuffle; limited once per turn.",
-    "example": "Choose Attack, look at the top 3 cards and take one revealed Attack.",
+    "designIntent": "Collate and conquer: pull the right Attack from the stack and put the full weight behind it.",
+    "weakness": "The search takes at most one Attack and does not reshuffle; the Power expires at Hide.",
+    "example": "Look at the top 3 cards, take an Attack, and your next Attack this turn gets +2 first-strike Power.",
     "provisionalPrices": {
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
     "cost": 4,
-    "text": "As you play this: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "text": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
         {
           "when": "onPlay",
-          "base": 2,
+          "base": 2.5,
           "conditionFactor": 1,
-          "total": 2
+          "total": 2.5
         }
       ],
-      "total": 4,
+      "total": 3.5,
       "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
       "printedAcquisitionCost": 4,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
@@ -2223,10 +2219,10 @@
       "destroyJunk": 2
     },
     "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
-    "cost": 4,
+    "cost": 3,
     "text": "As you play this: you may destroy up to 1 Junk from your hand.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2237,10 +2233,10 @@
           "total": 2
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
         "destroyJunk": 2
@@ -2260,17 +2256,6 @@
     "abilities": [
       {
         "when": "onPlay",
-        "do": [
-          {
-            "verb": "draw",
-            "amount": 1,
-            "target": "self"
-          }
-        ],
-        "limit": "oncePerTurn"
-      },
-      {
-        "when": "onPlay",
         "if": [
           {
             "is": "targetHasStatus",
@@ -2280,13 +2265,19 @@
         ],
         "do": [
           {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
             "verb": "modifyAttackPower",
             "amount": 2,
             "target": "self",
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
           }
-        ]
+        ],
+        "limit": "oncePerTurn"
       }
     ],
     "flavor": "The emergency exit is behind all that confidence.",
@@ -2295,36 +2286,30 @@
       "Draw"
     ],
     "archetypes": [
-      "Draw",
-      "Crumpled Payoff"
+      "Crumpled Payoff",
+      "Setup"
     ],
-    "designIntent": "The evacuation drill finds the exit behind a creased opponent: draw a card, and hit harder through the fold.",
-    "weakness": "The draw is limited once per turn; the bonus needs existing Crumpled.",
+    "designIntent": "The evacuation drill finds the exit behind a creased opponent: a card, and a harder hit through the fold.",
+    "weakness": "It needs existing Crumpled on the opponent.",
     "example": "Against 1 Crumpled, draw 1 and your next Attack gets +2 first-strike Power.",
-    "cost": 4,
-    "text": "As you play this: draw 1 card. Once per turn. As you play this: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
+    "cost": 3,
+    "text": "As you play this: if the opponent has 1 or more Crumpled, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
         {
           "when": "onPlay",
-          "base": 1,
-          "conditionFactor": 1,
-          "total": 1
-        },
-        {
-          "when": "onPlay",
-          "base": 1,
+          "base": 2,
           "conditionFactor": 0.8,
-          "total": 0.8
+          "total": 1.6
         }
       ],
-      "total": 3.8,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.8 effects = 3.8 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2368,10 +2353,10 @@
     "designIntent": "The fist is reclassified as an investment: deny their next printed Focus and add 2 to your budget.",
     "weakness": "Denied is capped at one; the Focus is limited once per turn.",
     "example": "Play it to give Denied and gain 2 Focus for a purchase.",
-    "cost": 4,
+    "cost": 3,
     "text": "As you play this: give the opponent 1 Denied; then gain 2 Focus. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2382,10 +2367,10 @@
           "total": 2
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2406,8 +2391,8 @@
             "target": "self",
             "options": [
               {
-                "verb": "draw",
-                "amount": 1,
+                "verb": "heal",
+                "amount": 2,
                 "target": "self"
               },
               {
@@ -2425,20 +2410,19 @@
     ],
     "flavor": "Inhale the sandwich. Exhale the meeting.",
     "tags": [
-      "Kata",
-      "Draw"
+      "Kata"
     ],
     "archetypes": [
-      "Draw",
+      "Recovery",
       "Setup"
     ],
-    "designIntent": "Inhale the sandwich, exhale the meeting: a card now or a big breath behind the next Attack.",
+    "designIntent": "Inhale the sandwich, exhale the meeting: recover 2 HP, or breathe it all into the next Attack.",
     "weakness": "One option only; the prepared Power expires at this turn’s Hide.",
-    "example": "Choose to draw 1, or have your next Attack this turn gain +2 first-strike Power.",
-    "cost": 4,
-    "text": "As you play this: choose one: draw 1 card; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+    "example": "Choose to recover 2 HP, or have your next Attack this turn gain +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: choose one: heal 2 HP; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2449,10 +2433,10 @@
           "total": 1.5
         }
       ],
-      "total": 3.5,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2497,10 +2481,10 @@
     "designIntent": "Sidestep the spill you just made: you get Rush Order, the opponent gets the wet floor.",
     "weakness": "Rush Order cannot be refreshed for a second draw; Wet Floor expires at their next-turn Hide.",
     "example": "Play it to gain Rush Order (+2 Speed, an extra Initiate draw) and give Wet Floor.",
-    "cost": 5,
+    "cost": 4,
     "text": "As you play this: gain 1 Rush Order; then give the opponent 1 Wet Floor. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2511,10 +2495,10 @@
           "total": 2.5
         }
       ],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -2558,10 +2542,10 @@
     "designIntent": "Bellows in the breakroom: fan up a burn and carry the heat into your next Attack.",
     "weakness": "Scorch can be cleansed; the prepared Power expires at this turn’s Hide.",
     "example": "Give 1 Scorch, then your next Attack this turn gets +1 first-strike Power.",
-    "cost": 4,
+    "cost": 3,
     "text": "As you play this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2572,10 +2556,10 @@
           "total": 2
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2593,7 +2577,7 @@
         "if": [
           {
             "is": "attacksThisTurn",
-            "amount": 2
+            "amount": 3
           }
         ],
         "do": [
@@ -2615,13 +2599,13 @@
       "Draw",
       "Sequence"
     ],
-    "designIntent": "The printer discovers jazz mid-sequence: after two Attacks, the jam pays out two cards.",
-    "weakness": "It needs two Attacks already played this turn; limited once per turn.",
-    "example": "Play two Attacks, then this Kata to draw 2.",
-    "cost": 4,
-    "text": "As you play this: if you have played at least 2 Attacks this turn, draw 2 cards. Once per turn.",
+    "designIntent": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
+    "weakness": "It needs three Attacks already played this turn; limited once per turn.",
+    "example": "Play three Attacks, then this Kata to draw 2.",
+    "cost": 3,
+    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2632,10 +2616,10 @@
           "total": 1.6
         }
       ],
-      "total": 3.6,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2691,10 +2675,10 @@
     "designIntent": "Listen for the footstep: set up the next Attack, and take a card when the opponent is already slipping.",
     "weakness": "The draw needs existing Wet Floor and is limited once per turn.",
     "example": "Against Wet Floor, draw 1 and your next Attack this turn gets +1 first-strike Power.",
-    "cost": 4,
+    "cost": 3,
     "text": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2711,10 +2695,10 @@
           "total": 0.8
         }
       ],
-      "total": 3.3,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.3 effects = 3.3 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.3 effects = 2.3 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2761,10 +2745,10 @@
       "destroyJunk": 2
     },
     "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
-    "cost": 5,
+    "cost": 4,
     "text": "As you play this: you may destroy up to 1 Junk from your discard; then remove 1 Ink Blot from yourself.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2775,10 +2759,10 @@
           "total": 2.6
         }
       ],
-      "total": 4.6,
-      "marketEquivalent": 5,
-      "arithmetic": "2 base + 0 stat + 0 zone + 2.6 effects = 4.6 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
         "destroyJunk": 2
@@ -2810,6 +2794,13 @@
             "amount": 1,
             "target": "self",
             "status": "Rush Order"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ],
         "limit": "oncePerTurn"
@@ -2824,27 +2815,27 @@
       "Low-Hand Combo",
       "Rush Order"
     ],
-    "designIntent": "We close when the till stops screaming: with the hand nearly spent, book the next delivery.",
+    "designIntent": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
     "weakness": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
-    "example": "With one card left, play it to gain Rush Order and an extra draw at your next Initiate.",
-    "cost": 4,
-    "text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order. Once per turn.",
+    "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
+    "cost": 3,
+    "text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.5,
+          "base": 2,
           "conditionFactor": 0.8,
-          "total": 1.2
+          "total": 1.6
         }
       ],
-      "total": 3.2,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.2 effects = 3.2 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -2888,10 +2879,10 @@
     "designIntent": "Bread, milk, a licensed elbow: one Focus for the shop and +1 for the next Attack.",
     "weakness": "Both are small; the Focus is limited once per turn.",
     "example": "Gain 1 Focus, then your next Attack this turn gets +1 first-strike Power.",
-    "cost": 3,
+    "cost": 2,
     "text": "As you play this: gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2902,10 +2893,10 @@
           "total": 1
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {
@@ -2923,7 +2914,7 @@
         "do": [
           {
             "verb": "discard",
-            "amount": 1,
+            "amount": 2,
             "target": "self"
           },
           {
@@ -2944,13 +2935,13 @@
       "Economy",
       "Discard"
     ],
-    "designIntent": "Fold one card until the small print becomes load-bearing: 2 Focus for the big purchase.",
-    "weakness": "The discard is mandatory if able and gives no Bad Habit Focus.",
-    "example": "Discard a Bad Habit or spare card and gain 2 Focus.",
-    "cost": 3,
-    "text": "As you play this: discard 1 card if able; then gain 2 Focus. Once per turn.",
+    "designIntent": "Fold two cards until the small print becomes load-bearing: 2 Focus for the big purchase.",
+    "weakness": "Both discards are mandatory if able and give no Bad Habit Focus.",
+    "example": "Discard two Bad Habits and gain 2 Focus.",
+    "cost": 2,
+    "text": "As you play this: discard 2 cards if able; then gain 2 Focus. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -2961,10 +2952,10 @@
           "total": 1
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {
@@ -3012,10 +3003,10 @@
     "designIntent": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
     "weakness": "One option; healing is capped by maximum HP and limited once per turn.",
     "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 2 HP.",
-    "cost": 4,
+    "cost": 3,
     "text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
     "costCheck": {
-      "base": 2,
+      "base": 1,
       "stat": 0,
       "zone": 0,
       "effects": [
@@ -3026,10 +3017,10 @@
           "total": 1.7
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "2 base + 0 stat + 0 zone + 1.7 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 2.7,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
+      "printedAcquisitionCost": 3
     }
   }
 ]

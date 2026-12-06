@@ -20,7 +20,7 @@
             "options": [
               {
                 "verb": "removeStatus",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "status": "Ink Blot"
               },
@@ -47,9 +47,9 @@
     ],
     "designIntent": "A second opinion after a successful consultation: either treat your own ink poisoning or take a fresh card.",
     "weakness": "It must Hit to give either benefit, and only one option is taken.",
-    "example": "Land the straight while carrying 2 Ink Blot: choose to remove 1 of them, or draw 1 instead.",
+    "example": "Land the straight while carrying 2 Ink Blot: choose to remove both, or draw 1 instead.",
     "cost": 4,
-    "text": "On Hit: choose one: remove 1 Ink Blot from yourself; or draw 1 card. Once per turn.",
+    "text": "On Hit: choose one: remove 2 Ink Blot from yourself; or draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -57,14 +57,14 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1.5,
+          "base": 1.7,
           "conditionFactor": 0.8,
-          "total": 1.2
+          "total": 1.36
         }
       ],
-      "total": 3.2,
+      "total": 3.36,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.36 effects = 3.36 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1185,7 +1185,7 @@
           },
           {
             "verb": "removeStatus",
-            "amount": 1,
+            "amount": 2,
             "target": "self",
             "status": "Ink Blot"
           }
@@ -1202,10 +1202,10 @@
       "Status Recovery"
     ],
     "designIntent": "Remove all fasteners before raising the objection: the uppercut lifts out a sharp staple and blots up a stain before your next Attacks.",
-    "weakness": "It removes one Paper Cut and one Ink Blot only; this play’s Paper Cut loss has already happened.",
-    "example": "Carrying 2 Paper Cut and 1 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and the Ink Blot.",
+    "weakness": "It removes one Paper Cut and up to two Ink Blot; this play’s Paper Cut loss has already happened.",
+    "example": "Carrying 2 Paper Cut and 2 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and both Ink Blot.",
     "cost": 4,
-    "text": "As you play this: remove 1 Paper Cut from yourself; then remove 1 Ink Blot from yourself.",
+    "text": "As you play this: remove 1 Paper Cut from yourself; then remove 2 Ink Blot from yourself.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -1213,14 +1213,14 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.2,
+          "base": 1.8,
           "conditionFactor": 1,
-          "total": 1.2
+          "total": 1.8
         }
       ],
-      "total": 3.2,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1862,6 +1862,13 @@
             "verb": "draw",
             "amount": 2,
             "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ],
         "limit": "oncePerTurn"
@@ -1877,11 +1884,11 @@
       "Rush Order Payoff",
       "Draw"
     ],
-    "designIntent": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit.",
+    "designIntent": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit and keeps the route moving.",
     "weakness": "It needs your own Rush Order and a Hit; the draw is limited once per turn across copies.",
-    "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2.",
+    "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2; your next Attack this turn gets +1 first-strike Power.",
     "cost": 5,
-    "text": "On Hit: if you have 1 or more Rush Order, draw 2 cards. Once per turn.",
+    "text": "On Hit: if you have 1 or more Rush Order, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 3,
@@ -1889,14 +1896,14 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2,
+          "base": 2.5,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "total": 1.5
         }
       ],
-      "total": 4.2,
+      "total": 4.5,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+      "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -2605,12 +2612,12 @@
     "designIntent": "A calculated flinch: whatever the strike does, you come out of it with a better-sorted hand.",
     "weakness": "The discard follows the draw and gives no Bad Habit Focus; the limit is once per turn across copies.",
     "example": "After the strike resolves in any zone, Blocked or not, draw 1 and then discard 1.",
-    "cost": 4,
+    "cost": 5,
     "text": "After the Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "afterStrike",
@@ -2620,10 +2627,10 @@
         }
       ],
       "crossFamilyPremium": 0.5,
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects + 0.5 cross-family = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 1 zone + 1 effects + 0.5 cross-family = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -2639,7 +2646,7 @@
     "rarity": "Common",
     "abilities": [
       {
-        "when": "onBlock",
+        "when": "afterStrike",
         "do": [
           {
             "verb": "returnFromDiscard",
@@ -2659,31 +2666,31 @@
       "Counter",
       "Recursion"
     ],
-    "designIntent": "The leg is received and a file is opened: a Low Block pulls an Attack back from the discard to answer with.",
-    "weakness": "It must Block and needs an Attack already in your discard.",
-    "example": "Block a Low kick, then return a discarded Attack to your hand.",
+    "designIntent": "The leg is received and a file is opened either way: after the strike, an Attack comes back from the discard to answer with.",
+    "weakness": "It needs an Attack already in your discard; the Guard still has to manage the strike.",
+    "example": "Defend a Low kick, then return a discarded Attack to your hand.",
     "provisionalPrices": {
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
     "cost": 5,
-    "text": "On Block: return 1 Attack from your discard to your hand, if able. Once per turn.",
+    "text": "After the Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
-          "when": "onBlock",
+          "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 0.8,
-          "total": 1.6
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "crossFamilyPremium": 0.5,
-      "total": 4.1,
+      "total": 4.5,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects + 0.5 cross-family = 4.1 -> 5",
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
       "printedAcquisitionCost": 5,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
@@ -3006,7 +3013,7 @@
         "do": [
           {
             "verb": "modifyGuard",
-            "amount": 2,
+            "amount": 3,
             "target": "self",
             "duration": "thisStrike"
           }
@@ -3021,25 +3028,25 @@
     ],
     "designIntent": "A cubicle with no doors or benefits still gets much sturdier when the emergency is real.",
     "weakness": "Above half HP it is only Guard 2.",
-    "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 2.",
-    "cost": 4,
-    "text": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
+    "example": "At 12 of 25 HP, defend any zone at Guard 5; at 13 HP, at Guard 2.",
+    "cost": 5,
+    "text": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
     "costCheck": {
       "base": 0,
       "stat": 2,
-      "zone": 0.5,
+      "zone": 1,
       "effects": [
         {
           "when": "onPlay",
-          "base": 2,
+          "base": 3,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {

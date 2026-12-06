@@ -7,6 +7,7 @@ export const verbs=['draw','discard','gainFocus','heal','dealDamage','modifyAtta
 export const statuses={'Ink Blot':3,Scorch:3,Laminate:1,Stapled:1,Denied:1,'Paper Cut':2,'Wet Floor':1,Barrier:3,'Rush Order':1,Crumpled:2};
 export const targets=['self','opponent','attacker','defender','allOpponents','chosenOpponent'];
 export const durations=['thisStrike','thisTurn','untilYourNextTurn','thisRound','whileEquipped'];
+export const attackTags=['Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Head','Improvised','Jump','Spin','Sweep','Thrust','Strike','Push'];
 export const limits=['oncePerTurn','oncePerRound','oncePerGame'];
 const price={draw:1,gainFocus:.5,heal:.5,dealDamage:1,modifyAttackPower:.5,modifyGuard:1,applyStatus:1,removeStatus:1};
 const statNames={Attack:'Attack Power',Defense:'Guard'};
@@ -47,6 +48,8 @@ function conditionText(c,card){
   case 'hpAtMostHalf':return 'you have half your maximum HP or less';
   case 'handSizeAtMost':return c.amount===0?'you have no cards in hand':`you have ${c.amount} or fewer cards in hand`;
   case 'handSizeAtLeast':return `you have ${c.amount} or more cards in hand`;
+  case 'incomingAttackHasTag':return `the Attack is a ${c.tag}`;
+  case 'freeHands':return `you have ${c.amount} or more free Hands`;
   default:throw Error('Undeclared shared condition '+c.is);
  }
 }
@@ -65,6 +68,8 @@ function compileCondition(c,card,ability){
   case 'hpAtMostHalf':return {kind:'currentHPAtMostHalfMax',target:'self',compare:'2*currentHP<=maxHP'};
   case 'handSizeAtMost':return {kind:'handSizeAtDeclaration',value:c.amount,operator:'<='};
   case 'handSizeAtLeast':return {kind:'handSizeAtDeclaration',value:c.amount,operator:'>='};
+  case 'incomingAttackHasTag':return {kind:'attackHasTag',value:c.tag}; // R17
+  case 'freeHands':return {kind:'freeHands',target:'self',value:c.amount,operator:'>='}; // R17
   default:throw Error('Shared condition adapter absent: '+c.is);
  }
 }
@@ -102,8 +107,8 @@ export function compile(card){
   return {...common,action:'conditional',target:'self',then:a.do.map(compileEffect)};
  });
 }
-// Lead rulings R1-R16 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
-const familyBase={Attack:0,Defense:0,Kata:2}; // R1: Attack/Defense base 0; Kata unchanged.
+// Lead rulings R1-R21 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
+const familyBase={Attack:0,Defense:0,Kata:1}; // R1: Attack/Defense base 0. R18: Kata base 1.
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
 const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
@@ -130,7 +135,7 @@ function effectPrice(e,card,a,provisional={}){
 export const renewable=e=>e.verb==='chooseOne'?e.options.some(renewable):['draw','gainFocus','heal','ready','returnFromDiscard','searchDeck'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 const drawLike=e=>e.verb==='chooseOne'?e.options.some(drawLike):['draw','searchDeck','returnFromDiscard'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 // R14: +0.5 once when a card does another family's job: an Attack that gives Barrier or Guard, a Defense that draws or loots.
-const crossFamily=card=>card.abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>card.subtype==='Attack'?e.verb==='modifyGuard'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self'):card.subtype==='Defense'?drawLike(e):false);
+const crossFamily=card=>card.abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>card.subtype==='Attack'?e.verb==='modifyGuard'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self'):card.subtype==='Defense'?drawLike(e)||['gainFocus','destroyJunk'].includes(e.verb):false); // R20: Focus and Junk removal on a Defense too.
 const tidy=n=>Math.round(n*1000)/1000;
 // R16: the published starters keep the prices they were printed with (the pre-ruling formula).
 function frozenStarterCostCheck(card){
@@ -143,7 +148,8 @@ function frozenStarterCostCheck(card){
 export function costCheck(card){
  if(card.subtype==='Junk')return {arithmetic:'Junk: no purchased stat or ability',marketEquivalent:0,printedAcquisitionCost:null,exception:'Fixed starter-only Junk; not a Market purchase.'};
  if(card.starterCopies)return frozenStarterCostCheck(card);
- const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?.5:0;
+ // R7/R19: Any zone costs +0.5 on an Attack (it picks its own zone) and +1 on a Defense or Reaction.
+ const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?(opponentsTurn(card)?1:.5):0;
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
@@ -183,12 +189,16 @@ export function validate(card){
  for(const a of card.abilities){
   assert.ok(triggers.includes(a.when),'Unknown trigger');assert.ok(a.do.length<=max,'Effect budget exceeded');
   assert.ok(!a.limit||limits.includes(a.limit),'Unknown limit');a.do.forEach(check);
+  // R17: the incoming Attack's physical tag is visible only to the side answering it.
+  for(const c of a.if??[])if(c.is==='incomingAttackHasTag'){assert.ok(opponentsTurn(card),'R17: incomingAttackHasTag is for Defenses and Reactions');assert.ok(attackTags.includes(c.tag),'R17: unknown physical Attack tag '+c.tag);}
   if(opponentsTurn(card))assert.ok(!(a.if??[]).some(c=>c.is==='handSizeAtLeast'),'R13: a large-hand condition is always true on the opponent\'s turn: '+card.catalogId);
   if(card.subtype==='Attack')assert.ok(!(a.when==='onPlay'&&a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Laminate'&&(e.target??'opponent')==='opponent')),'R15: an Attack gives Laminate after the strike, not as it is played: '+card.catalogId);
   if(a.do.some(renewable))assert.ok(a.limit,'R3: renewable resource ability requires a limit');
   else if(!card.starterCopies)assert.ok(!a.limit,'R3: non-renewable abilities carry no limit, so a second copy works: '+card.catalogId);
  }
  const priced=costCheck(card);
+ // R21: never leave about 0.75+ Focus on the table to rounding; spend the slack or trim to the lower whole number.
+ if(!card.starterCopies&&priced.total!==undefined){const fraction=tidy(priced.total-Math.floor(priced.total));assert.ok(fraction===0||fraction>=.25,'R21: price '+priced.total+' rounds up by '+tidy(1-fraction)+'; spend the slack or trim: '+card.catalogId);}
  // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
  if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a)&&a.do.some(drawLike)),'R5/R12: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);

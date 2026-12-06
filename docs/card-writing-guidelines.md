@@ -134,13 +134,13 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R16)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R21)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
 
 - **R1 Base.** Attack and Defense base is 0 (the old base of 1 priced cards about 1.2 Focus above today's printed
-  cards). Kata base is unchanged. Starter data and prices are frozen (R16).
+  cards). Kata base is 1 (R18). Starter data and prices are frozen (R16).
 - **R2 Trigger.** `onHit` takes the condition factor; `afterStrike` (Hit or Block) pays full price. A Defense's `onBlock`, the
   Defense-side equivalent of a Hit, takes the same factor (confirmed).
 - **R3 Limits.** Only renewable effects carry a limit: draw, gain Focus, heal, ready, return from discard, bounded deck
@@ -172,6 +172,16 @@ them; the batch builders cannot produce a card that breaks them.
   its own Hit would tear it at once.
 - **R16 Starters are frozen.** The published starters keep their printed text, limits and comparison prices (the
   pre-ruling formula); the validator exempts them.
+- **R17 New shared conditions.** `incomingAttackHasTag` (a physical tag such as Kick, Punch or Hand; Defenses and
+  Reactions only, since only the answering side sees the incoming Attack) and `freeHands ≥ n` (Hands not used by
+  equipped Weapons). Both are easy conditions (×0.8).
+- **R18 Kata base 1.** A Kata has no strike, so a Kata with a rider must cost less than an Attack with the same rider.
+  Katas should mostly do the Kata job: set up the next Attack.
+- **R19 Any zone on a Defense or Reaction costs +1.** A single-zone Defense misses about two thirds of strikes, while an
+  Attack picks its own zone (+0.5 stays for Attacks).
+- **R20 Cross-family, continued.** R14's premium also covers Focus gain and Junk removal on a Defense.
+- **R21 Rounding.** A price whose fractional part is under 0.25 would round up by 0.75 or more: spend the slack (a small
+  rider or +1 stat) or trim the card to the lower whole number. The validator refuses such prices.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

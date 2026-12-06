@@ -1291,6 +1291,13 @@
             "amount": 2,
             "target": "self",
             "status": "Scorch"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
           }
         ]
       }
@@ -1304,11 +1311,11 @@
       "Cleanse",
       "Anti-Status"
     ],
-    "designIntent": "The fire exit: leave the burning room and put out up to two of your own Scorch on the way.",
+    "designIntent": "The fire exit: leave the burning room, put out up to two of your own Scorch on the way, and come back through the door swinging.",
     "weakness": "It removes Scorch only and gives no additional movement or initiative reorder.",
-    "example": "Carrying 2 Scorch, remove both as you declare, then resolve the ordinary elbow.",
+    "example": "Carrying 2 Scorch, remove both as you declare, resolve the ordinary elbow, and your next Attack gets +1 first-strike Power.",
     "cost": 4,
-    "text": "As you play this: remove 2 Scorch from yourself.",
+    "text": "As you play this: remove 2 Scorch from yourself; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -1316,14 +1323,14 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.2,
+          "base": 1.7,
           "conditionFactor": 1,
-          "total": 1.2
+          "total": 1.7
         }
       ],
-      "total": 3.2,
+      "total": 3.7,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.7 effects = 3.7 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1410,6 +1417,11 @@
             "verb": "draw",
             "amount": 2,
             "target": "self"
+          },
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
           }
         ],
         "limit": "oncePerTurn"
@@ -1426,11 +1438,11 @@
       "Comeback",
       "Draw"
     ],
-    "designIntent": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms.",
+    "designIntent": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms and a breath of recovery.",
     "weakness": "It must Hit while you have half maximum HP or less.",
-    "example": "At 12 of 25 HP, a Hit draws two; at 13 HP it does not.",
+    "example": "At 12 of 25 HP, a Hit draws two and heals 1; at 13 HP it does neither.",
     "cost": 6,
-    "text": "On Hit: if you have half your maximum HP or less, draw 2 cards. Once per turn.",
+    "text": "On Hit: if you have half your maximum HP or less, draw 2 cards; then heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 4,
@@ -1438,14 +1450,14 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2,
+          "base": 2.5,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "total": 1.5
         }
       ],
-      "total": 5.2,
+      "total": 5.5,
       "marketEquivalent": 6,
-      "arithmetic": "0 base + 4 stat + 0 zone + 1.2 effects = 5.2 -> 6",
+      "arithmetic": "0 base + 4 stat + 0 zone + 1.5 effects = 5.5 -> 6",
       "printedAcquisitionCost": 6
     }
   },
@@ -2499,6 +2511,11 @@
             "verb": "draw",
             "amount": 2,
             "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
           }
         ],
         "limit": "oncePerTurn"
@@ -2514,11 +2531,11 @@
       "Low-Hand Combo",
       "Draw"
     ],
-    "designIntent": "The final assignment refills an empty in-tray after a successful last-card palm.",
+    "designIntent": "The final assignment refills an empty in-tray and pays a Focus after a successful last-card palm.",
     "weakness": "It must Hit and the hand must be empty at declaration.",
-    "example": "Declare this as your last card; a Hit draws two. Holding another card denies the refill.",
+    "example": "Declare this as your last card; a Hit draws two and gains 1 Focus. Holding another card denies the refill.",
     "cost": 5,
-    "text": "On Hit: if you have no cards in hand, draw 2 cards. Once per turn.",
+    "text": "On Hit: if you have no cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
     "costCheck": {
       "base": 0,
       "stat": 3,
@@ -2526,14 +2543,14 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2,
+          "base": 2.5,
           "conditionFactor": 0.6,
-          "total": 1.2
+          "total": 1.5
         }
       ],
-      "total": 4.2,
+      "total": 4.5,
       "marketEquivalent": 5,
-      "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+      "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
       "printedAcquisitionCost": 5
     }
   },

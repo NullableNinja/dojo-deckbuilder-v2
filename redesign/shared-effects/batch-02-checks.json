@@ -406,7 +406,7 @@
     {
       "catalogId": "DDB-DEF-CORE-007",
       "subtype": "Defense",
-      "cost": 4,
+      "cost": 5,
       "Guard": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -476,7 +476,7 @@
     {
       "catalogId": "DDB-DEF-CORE-014",
       "subtype": "Defense",
-      "cost": 4,
+      "cost": 5,
       "Guard": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,

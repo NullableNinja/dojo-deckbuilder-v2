@@ -58,19 +58,19 @@ test('the expense-account wing banks 2 Focus on a Block for the defender',()=>{
 test('file in triplicate: the Barrier option goes up before damage and absorbs this strike',()=>{
  const s=setup();s.me.tempo=false;const card=give(s.game,s.them,'DDB-DEF-PPR-002'),hp=s.them.hp;playAttack(s.game,s.me,BODY,{defense:card,pick:/Barrier/});assert.equal(s.them.hp,hp);
 });
-test('Collate and Conquer asks which kind to search and takes a revealed Defense',()=>{
- const {game,me}=setup();give(game,me,JUNK,'deck');const guardCard=give(game,me,'DDB-STA-CORE-006','deck');playKata(game,me,'DDB-KAT-CORE-001',{pick:/Defense|Center Guard/});assert.ok(me.hand.includes(guardCard));
+test('Collate and Conquer takes a revealed Attack and powers up the next Attack',()=>{
+ const {game,me}=setup();give(game,me,JUNK,'deck');const jab=give(game,me,JAB,'deck');playKata(game,me,'DDB-KAT-CORE-001',{pick:/Basic Jab/});assert.ok(me.hand.includes(jab));playAttack(game,me,jab);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value,2);
 });
-test('the syncopated jam draws 2 after two Attacks and nothing after one',()=>{
- for(const [attacks,drawn] of [[1,0],[2,2]]){const {game,me}=setup();for(let i=0;i<attacks;i++)playAttack(game,me,SHIN);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-008');assert.equal(me.hand.length,hand+drawn);}
+test('the syncopated jam draws 2 after three Attacks and nothing after two',()=>{
+ for(const [attacks,drawn] of [[2,0],[3,2]]){const {game,me}=setup();for(let i=0;i<attacks;i++)playAttack(game,me,SHIN);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-008');assert.equal(me.hand.length,hand+drawn);}
 });
 test('the evacuation drill draws 1 and prepares +2 only against Crumpled',()=>{
- for(const crumpled of [true,false]){const {game,me,them}=setup();if(crumpled)game.giveStatus(them,'Crumpled',1);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-003');assert.equal(me.hand.length,hand+1);playAttack(game,me,JAB);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value??0,crumpled?2:0);}
+ for(const crumpled of [true,false]){const {game,me,them}=setup();if(crumpled)game.giveStatus(them,'Crumpled',1);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-003');assert.equal(me.hand.length,hand+(crumpled?1:0));playAttack(game,me,JAB);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value??0,crumpled?2:0);}
 });
 test('the water-cooler sidestep gives you Rush Order and them Wet Floor',()=>{
  const {game,me,them}=setup();playKata(game,me,'DDB-KAT-CORE-006');assert.equal(game.statusStacks(me,'Rush Order'),1);assert.equal(game.statusStacks(them,'Wet Floor'),1);
 });
-test('coupon origami discards a card for 2 Focus; spring cleaning shreds Junk from the discard',()=>{
- const a=setup();give(a.game,a.me,JUNK);const before=a.me.focus;playKata(a.game,a.me,'DDB-KAT-CORE-013');assert.equal(a.me.focus,before+1+2);
+test('coupon origami discards two cards for 2 Focus; spring cleaning shreds Junk from the discard',()=>{
+ const a=setup();give(a.game,a.me,JUNK);give(a.game,a.me,JUNK);const before=a.me.focus;playKata(a.game,a.me,'DDB-KAT-CORE-013');assert.equal(a.me.focus,before+1+2);
  const b=setup();const junk=give(b.game,b.me,JUNK,'discard');playKata(b.game,b.me,'DDB-KAT-CORE-010',{pick:/Bad Habit/});assert.ok(!b.me.discard.includes(junk));assert.equal(b.game.checkInvariants().length,0);
 });

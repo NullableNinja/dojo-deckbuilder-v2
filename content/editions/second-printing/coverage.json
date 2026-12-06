@@ -1755,6 +1755,7 @@
         ],
         "actions": [
           "conditional",
+          "modifyAttackPower",
           "removeStatus"
         ],
         "targets": [
@@ -1803,7 +1804,8 @@
         ],
         "actions": [
           "conditional",
-          "draw"
+          "draw",
+          "heal"
         ],
         "targets": [
           "self"
@@ -2215,7 +2217,8 @@
         ],
         "actions": [
           "conditional",
-          "draw"
+          "draw",
+          "gainFocus"
         ],
         "targets": [
           "self"
@@ -3201,7 +3204,8 @@
         ],
         "actions": [
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -7281,7 +7285,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "afterResolve"
         ],
         "actions": [
           "choice",
@@ -7750,7 +7754,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "afterResolve"
         ],
         "actions": [
           "applyStatus",
@@ -7947,7 +7951,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "afterResolve"
         ],
         "actions": [
           "choice",
@@ -8301,7 +8305,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onBlock"
         ],
         "actions": [
           "applyStatus",
@@ -8376,7 +8380,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "afterResolve"
         ],
         "actions": [
           "choice",
@@ -10755,8 +10759,9 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "inspect"
+          "conditional",
+          "inspect",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -10854,7 +10859,7 @@
         ],
         "actions": [
           "choice",
-          "draw",
+          "heal",
           "modifyAttackPower"
         ],
         "targets": [
@@ -11006,7 +11011,8 @@
         ],
         "actions": [
           "applyStatus",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"

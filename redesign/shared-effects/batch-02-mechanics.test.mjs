@@ -44,7 +44,7 @@ test('the turnstile prepares +2 for the next Attack only while you hold Rush Ord
  for(const rush of [true,false]){const {game,me}=setup();if(rush)game.giveStatus(me,'Rush Order',1);playAttack(game,me,'DDB-ATK-CORE-068');playAttack(game,me,JAB);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value??0,rush?2:0);}
 });
 test('the second opinion asks its player on Hit: draw or cleanse',()=>{
- const {game,me}=setup();game.giveStatus(me,'Ink Blot',2);playAttack(game,me,'DDB-ATK-CORE-051',{pick:/Ink Blot/});assert.equal(game.statusStacks(me,'Ink Blot'),1);
+ const {game,me}=setup();game.giveStatus(me,'Ink Blot',2);playAttack(game,me,'DDB-ATK-CORE-051',{pick:/Ink Blot/});assert.equal(game.statusStacks(me,'Ink Blot'),0);
  const second=setup(),hand=second.me.hand.length;playAttack(second.game,second.me,'DDB-ATK-CORE-051',{pick:/draw/});assert.equal(second.me.hand.length,hand+1);
 });
 test('the staple lifter clears the Paper Cut left after its own play, and an Ink Blot',()=>{
@@ -104,5 +104,5 @@ test('the overnight delivery draws 2 on a Hit only while you hold Rush Order',()
  for(const rush of [true,false]){const {game,me}=setup();if(rush)game.giveStatus(me,'Rush Order',1);const hand=me.hand.length;playAttack(game,me,'DDB-ATK-PPR-008');assert.equal(me.hand.length,hand+(rush?2:0));}
 });
 test('the emergency cubicle adds Guard at half HP and not above it',()=>{
- for(const [hp,bonus] of [[12,2],[13,0]]){const {game,me,them}=setup();them.maxHp=25;them.hp=hp;const cubicle=give(game,them,'DDB-DEF-CORE-014');playAttack(game,me,JAB,{defense:cubicle});assert.equal(effect(game,'blockParts'),bonus,String(hp));}
+ for(const [hp,bonus] of [[12,3],[13,0]]){const {game,me,them}=setup();them.maxHp=25;them.hp=hp;const cubicle=give(game,them,'DDB-DEF-CORE-014');playAttack(game,me,JAB,{defense:cubicle});assert.equal(effect(game,'blockParts'),bonus,String(hp));}
 });

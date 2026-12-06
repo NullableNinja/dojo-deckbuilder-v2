@@ -4060,7 +4060,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
-        "rules": "As you play this: remove 2 Scorch from yourself.",
+        "rules": "As you play this: remove 2 Scorch from yourself; then your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "In the event of a meeting, break glass.",
         "artBrief": "Alice delivers a sharp padded elbow to the paper dummy beside a freestanding green emergency-arrow sign and a tiny hinged paper door. The arrow is a simple geometric shape with no word; no room or environmental background.",
         "artCastIds": [
@@ -4076,10 +4076,10 @@
           "Cleanse",
           "Anti-Status"
         ],
-        "decision": "The fire exit: leave the burning room and put out up to two of your own Scorch on the way.",
+        "decision": "The fire exit: leave the burning room, put out up to two of your own Scorch on the way, and come back through the door swinging.",
         "weakness": "It removes Scorch only and gives no additional movement or initiative reorder.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Carrying 2 Scorch, remove both as you declare, then resolve the ordinary elbow.",
+        "example": "Carrying 2 Scorch, remove both as you declare, resolve the ordinary elbow, and your next Attack gets +1 first-strike Power.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "021-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -4096,6 +4096,12 @@
                 "target": "self",
                 "amount": 2,
                 "status": "Scorch"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -4165,6 +4171,13 @@
                 "amount": 2,
                 "target": "self",
                 "status": "Scorch"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -4178,14 +4191,14 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.2,
+              "base": 1.7,
               "conditionFactor": 1,
-              "total": 1.2
+              "total": 1.7
             }
           ],
-          "total": 3.2,
+          "total": 3.7,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.7 effects = 3.7 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -4432,7 +4445,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON HIT",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Hit: if you have half your maximum HP or less, draw 2 cards. Once per turn.",
+        "rules": "On Hit: if you have half your maximum HP or less, draw 2 cards; then heal 1 HP. Once per turn.",
         "flavor": "Facilities has opened a second incident.",
         "artBrief": "Bob drives a flying padded knee upward into the paper dummy's upper stack, popping a single freestanding acoustic ceiling tile into two neat paper pieces. His knee is the clear impact; no realistic injury or full ceiling scene.",
         "artCastIds": [
@@ -4450,10 +4463,10 @@
           "Comeback",
           "Draw"
         ],
-        "decision": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms.",
+        "decision": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms and a breath of recovery.",
         "weakness": "It must Hit while you have half maximum HP or less.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, a Hit draws two; at 13 HP it does not.",
+        "example": "At 12 of 25 HP, a Hit draws two and heals 1; at 13 HP it does neither.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "023-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -4481,6 +4494,11 @@
                 "action": "draw",
                 "target": "self",
                 "amount": 2
+              },
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 1
               }
             ]
           }
@@ -4555,6 +4573,11 @@
                 "verb": "draw",
                 "amount": 2,
                 "target": "self"
+              },
+              {
+                "verb": "heal",
+                "amount": 1,
+                "target": "self"
               }
             ],
             "limit": "oncePerTurn"
@@ -4569,14 +4592,14 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "total": 1.5
             }
           ],
-          "total": 5.2,
+          "total": 5.5,
           "marketEquivalent": 6,
-          "arithmetic": "0 base + 4 stat + 0 zone + 1.2 effects = 5.2 -> 6",
+          "arithmetic": "0 base + 4 stat + 0 zone + 1.5 effects = 5.5 -> 6",
           "printedAcquisitionCost": 6
         },
         "detailsPending": false,
@@ -7787,7 +7810,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON HIT",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Hit: if you have no cards in hand, draw 2 cards. Once per turn.",
+        "rules": "On Hit: if you have no cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
         "flavor": "The shift is over. Here are two more assignments.",
         "artBrief": "Alice makes a final firm open-palm strike to the paper dummy while an empty in-tray in front of her receives two fresh blank assignment sheets from a tiny spring-loaded desk chute. Alice's face mixes triumph and disbelief.",
         "artCastIds": [
@@ -7804,10 +7827,10 @@
           "Low-Hand Combo",
           "Draw"
         ],
-        "decision": "The final assignment refills an empty in-tray after a successful last-card palm.",
+        "decision": "The final assignment refills an empty in-tray and pays a Focus after a successful last-card palm.",
         "weakness": "It must Hit and the hand must be empty at declaration.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Declare this as your last card; a Hit draws two. Holding another card denies the refill.",
+        "example": "Declare this as your last card; a Hit draws two and gains 1 Focus. Holding another card denies the refill.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "040-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -7835,6 +7858,11 @@
                 "action": "draw",
                 "target": "self",
                 "amount": 2
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
               }
             ]
           }
@@ -7910,6 +7938,11 @@
                 "verb": "draw",
                 "amount": 2,
                 "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
               }
             ],
             "limit": "oncePerTurn"
@@ -7924,14 +7957,14 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "total": 1.5
             }
           ],
-          "total": 4.2,
+          "total": 4.5,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+          "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
@@ -9954,7 +9987,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON HIT",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Hit: choose one: remove 1 Ink Blot from yourself; or draw 1 card. Once per turn.",
+        "rules": "On Hit: choose one: remove 2 Ink Blot from yourself; or draw 1 card. Once per turn.",
         "flavor": "The first opinion recommended a different fist.",
         "artBrief": "A second-opinion straight is paired with two blank medical-office forms and a small blotting cloth, showing a choice between a fresh form and wiping one ink spot. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
         "artCastIds": [
@@ -9974,7 +10007,7 @@
         "decision": "A second opinion after a successful consultation: either treat your own ink poisoning or take a fresh card.",
         "weakness": "It must Hit to give either benefit, and only one option is taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Land the straight while carrying 2 Ink Blot: choose to remove 1 of them, or draw 1 instead.",
+        "example": "Land the straight while carrying 2 Ink Blot: choose to remove both, or draw 1 instead.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "ddb-atk-core-051__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -9985,13 +10018,13 @@
             "target": "self",
             "options": [
               {
-                "label": "remove 1 Ink Blot from yourself",
+                "label": "remove 2 Ink Blot from yourself",
                 "costs": [],
                 "effects": [
                   {
                     "action": "removeStatus",
                     "target": "self",
-                    "amount": 1,
+                    "amount": 2,
                     "status": "Ink Blot"
                   }
                 ]
@@ -10095,7 +10128,7 @@
                 "options": [
                   {
                     "verb": "removeStatus",
-                    "amount": 1,
+                    "amount": 2,
                     "target": "self",
                     "status": "Ink Blot"
                   },
@@ -10119,14 +10152,14 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1.5,
+              "base": 1.7,
               "conditionFactor": 0.8,
-              "total": 1.2
+              "total": 1.36
             }
           ],
-          "total": 3.2,
+          "total": 3.36,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.36 effects = 3.36 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -13562,7 +13595,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
-        "rules": "As you play this: remove 1 Paper Cut from yourself; then remove 1 Ink Blot from yourself.",
+        "rules": "As you play this: remove 1 Paper Cut from yourself; then remove 2 Ink Blot from yourself.",
         "flavor": "Please remove all fasteners before raising the objection.",
         "artBrief": "A staple-lifter uppercut lifts one metal paper staple or a clear laminate flap from the trainee sleeve as the fist rises. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
         "artCastIds": [
@@ -13579,9 +13612,9 @@
           "Status Recovery"
         ],
         "decision": "Remove all fasteners before raising the objection: the uppercut lifts out a sharp staple and blots up a stain before your next Attacks.",
-        "weakness": "It removes one Paper Cut and one Ink Blot only; this play’s Paper Cut loss has already happened.",
+        "weakness": "It removes one Paper Cut and up to two Ink Blot; this play’s Paper Cut loss has already happened.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Carrying 2 Paper Cut and 1 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and the Ink Blot.",
+        "example": "Carrying 2 Paper Cut and 2 Ink Blot: this play costs 1 HP and spends a stack, then the uppercut removes the other Paper Cut and both Ink Blot.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "ddb-atk-core-069__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -13602,7 +13635,7 @@
               {
                 "action": "removeStatus",
                 "target": "self",
-                "amount": 1,
+                "amount": 2,
                 "status": "Ink Blot"
               }
             ]
@@ -13687,7 +13720,7 @@
               },
               {
                 "verb": "removeStatus",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "status": "Ink Blot"
               }
@@ -13703,14 +13736,14 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.2,
+              "base": 1.8,
               "conditionFactor": 1,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 3.2,
+          "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -15617,7 +15650,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON HIT",
         "limitLabel": "ONCE / TURN",
-        "rules": "On Hit: if you have 1 or more Rush Order, draw 2 cards. Once per turn.",
+        "rules": "On Hit: if you have 1 or more Rush Order, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Signed for on arrival. Read after impact.",
         "artBrief": "Bob delivers a high flying kick with a small sealed overnight parcel tucked safely under one arm toward the paper dummy's upper pad. A short rush ribbon peels from his wrist toward two incoming blank forms; no courier branding or lettering.",
         "artCastIds": [
@@ -15634,10 +15667,10 @@
           "Rush Order Payoff",
           "Draw"
         ],
-        "decision": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit.",
+        "decision": "An overnight delivery signed for on arrival: a heavy Rush Order kick that refills two cards on a Hit and keeps the route moving.",
         "weakness": "It needs your own Rush Order and a Hit; the draw is limited once per turn across copies.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2.",
+        "example": "Holding Rush Order, Hit with the Power-3 kick to draw 2; your next Attack this turn gets +1 first-strike Power.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "p008-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -15667,6 +15700,12 @@
                 "action": "draw",
                 "target": "self",
                 "amount": 2
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -15742,6 +15781,13 @@
                 "verb": "draw",
                 "amount": 2,
                 "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -15756,14 +15802,14 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 0.6,
-              "total": 1.2
+              "total": 1.5
             }
           ],
-          "total": 4.2,
+          "total": 4.5,
           "marketEquivalent": 5,
-          "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+          "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
