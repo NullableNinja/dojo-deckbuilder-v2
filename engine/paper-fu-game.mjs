@@ -66,6 +66,8 @@ function inspectOperation(op, model) {
     if (!['self', 'opponent', undefined].includes(op.target)) reject('Status must target a fighter');
   } else if (op.action === 'loseHP') {
     if (!integer(op.amount) || op.amount < 0 || !onlyKeys(op.options, [])) reject('Unsupported direct HP loss');
+    // This two-fighter adapter has no enumeration of every opponent (the Second Printing engine has).
+    if (!['self', 'opponent', undefined].includes(op.target)) reject('Direct HP loss must target self or the opponent');
   } else if (Object.hasOwn(NATIVE, op.action)) {
     if (!integer(op.amount) || (['draw', 'heal', 'gainFocus'].includes(op.action) && op.amount < 0)) reject('Native amount must be a valid integer');
     if (!['self', undefined].includes(op.target)) reject('This native action supports self only');

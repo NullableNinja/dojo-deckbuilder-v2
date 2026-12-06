@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "edition": "second-printing",
   "source": "redesign/combat-v3/published-models.json",
-  "sha256": "56d8ed756c17d393a7c756120e02619ba79ebaf70a15ac5402bc1ff881cfd1ec",
+  "sha256": "f32b5f54305459b75846d1fb9ff26d55f0fd47b78c7a1d57e87304f3e1d22e5a",
   "counts": {
     "cards": 646,
     "programs": 588,
@@ -51,7 +51,8 @@
       "self",
       "opponent",
       "source",
-      "chosenEquipment"
+      "chosenEquipment",
+      "allOpponents"
     ],
     "statuses": [
       "Ink Blot",

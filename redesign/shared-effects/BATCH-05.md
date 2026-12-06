@@ -113,3 +113,7 @@ Fixes in this batch:
 ## Final amendment (2026-12-06)
 
 The Desktop Guillotine (Rare, cost 7) now creases on a High Hit. Coat-Hook Swords (cost 4) and Mop-Handle Polearm (cost 4) lose their dead On Hit Barrier removal (writer-found R44). See the end of BATCH-09.md.
+
+## Engine gap closed (2026-12-06)
+
+Limits can be shared by player and keyword (`limit: {sharedBy: "player+keyword", keyword: "reimburse"}`). The Reimburse program uses it, so "once per round across all Reimburse sources" holds across different Reimburse cards, and `build.mjs` no longer refuses a second Reimburse catalog. Tests: `tests/engine-card-gaps.test.mjs`.

@@ -502,9 +502,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -745,9 +744,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -1324,9 +1322,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {
@@ -1768,9 +1765,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -2205,9 +2201,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {
@@ -2440,9 +2435,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "currentHPAtMostHalfMax",
@@ -3104,9 +3098,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -3328,9 +3321,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -3635,9 +3627,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -3908,9 +3899,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -4200,9 +4190,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -4451,9 +4440,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {
@@ -4711,9 +4699,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -5509,9 +5496,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -5841,9 +5827,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -6091,9 +6076,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -6829,9 +6813,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -7122,9 +7105,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -7922,9 +7904,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -8387,9 +8368,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "hasStatus",
@@ -8920,9 +8900,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -9392,9 +9371,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -9645,9 +9623,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -10274,9 +10251,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {
@@ -10538,9 +10514,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -11057,9 +11032,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               },
               {
                 "kind": "attackZone",
@@ -11340,9 +11314,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {
@@ -11611,9 +11584,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "action": "conditional",
@@ -12113,9 +12085,8 @@
             "trigger": "onBlock",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
+                "kind": "strikeRole",
+                "value": "defender"
               }
             ],
             "limit": {

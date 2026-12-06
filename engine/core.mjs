@@ -2309,17 +2309,25 @@ export class Game {
     const card = player.hand.find((candidate) => candidate?.catalogId === rule.catalogId); if (!card) return false; remove(player.hand, card); player.discard.push(card); player.focus += Number(rule.focusGain) || 0; this.telemetry.focusGenerated += Number(rule.focusGain) || 0; player.badHabitFocusUsed = true; this.emit({ type: "bad-habit-focus", player: player.id, card: card.catalogId, focus: Number(rule.focusGain) || 0 }); return true;
   }
 
-  // ---- Weapon Hands (rules Ch. 9 Weapons; definition.equipment.weaponHands) ---------------
-  /** Hands a card occupies when equipped: its printed Hands for a Weapon, 0 for anything else. */
-  weaponHands(card) {
+  // ---- Hands (rules Ch. 9 Weapons, glossary: Slot; definition.equipment.weaponHands) ---------------
+  /**
+   * Hands a card occupies when equipped: a Weapon's printed Hands; for other Equipment, the Hands its printed Slot
+   * names ("1 Hand", "2 Hands"); 0 for anything else.
+   */
+  handsOccupiedBy(card) {
     const rule = this.definition.equipment?.weaponHands;
-    if (!rule || card?.subtype !== "Weapon") return 0;
-    const printed = String(card.stats?.[rule.handsStat] ?? card.details?.[rule.handsStat] ?? "").match(/\d+/);
-    return printed ? Math.max(1, Number(printed[0])) : Number(rule.defaultHandsPerWeapon ?? 1);
+    if (!rule || !card) return 0;
+    const printed = (stat) => String(card.stats?.[stat] ?? card.details?.[stat] ?? "");
+    if (card.subtype === "Weapon") {
+      const hands = printed(rule.handsStat).match(/\d+/);
+      return hands ? Math.max(1, Number(hands[0])) : Number(rule.defaultHandsPerWeapon ?? 1);
+    }
+    const handSlot = rule.slotStat ? printed(rule.slotStat).match(/^\s*(\d+)\s+Hands?\s*$/i) : null;
+    return handSlot ? Number(handSlot[1]) : 0;
   }
 
   handsOccupied(player, ignoring = []) {
-    return player.equipment.filter((card) => !ignoring.includes(card)).reduce((total, card) => total + this.weaponHands(card), 0);
+    return player.equipment.filter((card) => !ignoring.includes(card)).reduce((total, card) => total + this.handsOccupiedBy(card), 0);
   }
 
   /** Restriction ids printed on the fighter's equipped cards (structured `equipmentRestriction` conditions). */
@@ -2329,19 +2337,21 @@ export class Game {
 
   /**
    * The ways a card can be equipped right now: [[]] when it fits; when the Hands are full, one
-   * entry per smallest set of equipped Weapons it may replace (by instance id); [] when it cannot.
+   * entry per smallest set of equipped Hand cards (Weapons, hand-slot Armor or Gear) it may replace
+   * (by instance id); [] when it cannot.
    */
   equipReplacementOptions(player, card) {
     const rule = this.definition.equipment?.weaponHands;
-    const needed = this.weaponHands(card);
+    const needed = this.handsOccupiedBy(card);
     if (!rule || !needed) return [[]];
-    const handLimits = this.equipmentRestrictions(player).map((id) => rule.restrictions?.[id]?.maxHandsPerWeapon).filter((limit) => limit !== undefined);
+    // A Weapon restriction ("no two-handed Weapons") limits Weapons only.
+    const handLimits = card.subtype !== "Weapon" ? [] : this.equipmentRestrictions(player).map((id) => rule.restrictions?.[id]?.maxHandsPerWeapon).filter((limit) => limit !== undefined);
     const capacity = Number(rule.capacity);
     if (needed > capacity || handLimits.some((limit) => needed > Number(limit))) return [];
     if (this.handsOccupied(player) + needed <= capacity) return [[]];
     if (rule.whenFull !== "replace") return [];
-    const weapons = player.equipment.filter((equipped) => this.weaponHands(equipped) > 0);
-    const subsets = weapons.reduce((all, weapon) => [...all, ...all.map((subset) => [...subset, weapon])], [[]]);
+    const handCards = player.equipment.filter((equipped) => this.handsOccupiedBy(equipped) > 0);
+    const subsets = handCards.reduce((all, held) => [...all, ...all.map((subset) => [...subset, held])], [[]]);
     const freeing = subsets.filter((subset) => subset.length && this.handsOccupied(player, subset) + needed <= capacity);
     const smallest = freeing.filter((subset) => !freeing.some((other) => other.length < subset.length && other.every((equipped) => subset.includes(equipped))));
     return smallest.map((subset) => subset.map((equipped) => equipped.instanceId));
@@ -3242,9 +3252,19 @@ export class Game {
   /** True while an allied (Friendly Fire) strike is resolving: it grants no rewards to either teammate. */
   friendlyStrikeInvolves(player) { return Boolean(this.combat?.friendly) && [this.combat.attackerId, this.combat.defenderId].includes(player?.id); }
 
-  legalTargets(player) {
+  /** Every other seat, clockwise from this player. */
+  othersClockwise(player) {
     const count = this.players.length;
-    return Array.from({ length: count - 1 }, (_, step) => this.players[(player.id + step + 1) % count]).filter((target) => this.isLegalTarget(player, target));
+    return Array.from({ length: count - 1 }, (_, step) => this.players[(player.id + step + 1) % count]);
+  }
+
+  legalTargets(player) {
+    return this.othersClockwise(player).filter((target) => this.isLegalTarget(player, target));
+  }
+
+  /** "Each opposing active fighter": opponents still in play, clockwise; never a teammate, a bench or a knocked-out fighter. */
+  activeOpponentsOf(player) {
+    return this.othersClockwise(player).filter((other) => this.isOpponent(player, other) && !other.eliminated && other.hp > 0);
   }
 
   opponentOf(player) {
@@ -3255,9 +3275,8 @@ export class Game {
     if (this.players.length === 2) return this.players[1 - player.id];
     const chosen = player.targetId !== undefined && player.targetId !== null ? this.players[player.targetId] : null;
     if (chosen && this.isLegalTarget(player, chosen)) return chosen;
-    const count = this.players.length;
-    const clockwise = Array.from({ length: count - 1 }, (_, step) => this.players[(player.id + step + 1) % count]).filter((other) => this.isOpponent(player, other));
-    return clockwise.find((other) => !other.eliminated) ?? clockwise[0] ?? this.players[(player.id + 1) % count];
+    const clockwise = this.othersClockwise(player).filter((other) => this.isOpponent(player, other));
+    return clockwise.find((other) => !other.eliminated) ?? clockwise[0] ?? this.players[(player.id + 1) % this.players.length];
   }
 
   defaultTargetId(playerId) {

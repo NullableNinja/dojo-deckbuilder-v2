@@ -130,7 +130,23 @@ parts of E-T8, E-A1, E-D8, E-E3, E-X19):
 With the two passes above and the table-option changes on `main` (`28c8388a8cfb253c91af935b`), the
 Quick Duel fingerprint is now `28bbde920723dc2a96d66806`.
 
+Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests in `tests/engine-card-gaps.test.mjs`):
+
+- **Each opposing active fighter.** `game.activeOpponentsOf(player)` is the one enumeration (clockwise; never
+  teammates, benches or knocked-out fighters). The interpreter's `loseHP` (the shared `dealDamage`) takes
+  `target: "allOpponents"` through it; never as a cost. *Reply-All Side Kick* prints its multi-opponent text.
+- **Limits shared by keyword.** `limit: { sharedBy: "player+keyword", keyword }` gives one use per player across every
+  card carrying the keyword: Reimburse is once per round across all Reimburse sources.
+- **Hand-slot Equipment takes Hands.** `definition.equipment.weaponHands.slotStat` reads a printed Slot of
+  "1 Hand" or "2 Hands" (glossary: Slot) as Hands occupied, against the same two-Hand limit and replacement rule as
+  Weapons. The "no two-handed Weapon" restriction stays Weapon-only.
+- **"When your Defense card Blocks" on Equipment** compiles to `strikeRole: "defender"` instead of "not your turn",
+  so a Blocked Reversal of the wearer no longer counts and Blocking an opponent's Reversal on your own turn does.
+
 Still open (the parity work in Phase 1 will find the rest):
+
+- **Gear never wears.** Gear has no qualifying use, so its hidden durability never moves (BATCH-06). An owner
+  decision is needed before any rule is added.
 
 - **Optional Tempo**: the engine applies Tempo whenever it is legal; the rulebook makes it optional.
 - **Location damage modifiers** and the damage-prevention layers (audit E-D6, E-L3) are not modelled.

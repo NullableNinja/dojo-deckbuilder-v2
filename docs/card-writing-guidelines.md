@@ -156,8 +156,9 @@ them; the batch builders cannot produce a card that breaks them.
 - **R7 Zone.** The +0.5 zone premium means a printed zone of Any. Rewritten cards print one zone or Any.
 - **R8 Self-cleanse must be visible.** On your own Attack, removing your Ink Blot, Scorch, Denied or Paper Cut is fine;
   never Laminate or Stapled (settled at or before declaration); Crumpled or Wet Floor only on a Defense or Reaction.
-- **R9 Targets.** Only `self` and `opponent` until the engine has a shared multi-target enumeration. A card whose
-  identity needs more prints a working self/opponent effect now and is listed as an engine gap. No multiplayer premium.
+- **R9 Targets.** `self` and `opponent`, plus `allOpponents` for direct damage: the engine's one shared enumeration of
+  opposing active fighters (never teammates, benches or knocked-out fighters). A card whose identity needs another
+  wider target prints a working self/opponent effect now and is listed as an engine gap. No multiplayer premium.
 - **R10 Rarity.** A Rare has a real hook (two abilities, a rare condition, or showpiece numbers); keep showpieces near
   10%. Keep a card's earlier rarity unless the design clearly changes its tier.
 - **R11 Counter damage.** Counter damage on a Defense's `onBlock` skips the trigger's 0.8 factor: its price of 1 per

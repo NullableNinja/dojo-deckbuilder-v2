@@ -119,9 +119,10 @@
       "self",
       "opponent",
       "source",
-      "chosenEquipment"
+      "chosenEquipment",
+      "allOpponents"
     ],
     "conditions": "Use explicit simple {kind,status?,target?,amount?,operator?,value?}; recommended kinds hasStatus,previousHadStatus,attackZone,attackTag,attackHit,attackBlocked,hasEquipment,hasJunk,hasTempo,firstAttack,firstDefense,ownTurn,cardType,missingHP. Unsupported predicates must be named in runtimeNotes, never silently ignored.",
-    "limits": "turn/round limits are player+catalog shared across copies unless explicitly specified. A program is only a proposed implementation plan until real engine tests verify it matches all rules and costs."
+    "limits": "turn/round limits are player+catalog shared across copies unless explicitly specified; {sharedBy:\"player+keyword\",keyword} shares one limit across every card of that player carrying the keyword. A program is only a proposed implementation plan until real engine tests verify it matches all rules and costs."
   }
 }

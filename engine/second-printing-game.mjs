@@ -31,6 +31,7 @@ function engineCard(card) {
   if (card.stats?.["Attack Power"] !== undefined) stats["Attack Power"] = String(card.stats["Attack Power"]);
   if (card.subtype === "Defense" && card.stats?.Guard !== undefined) stats.Guard = String(card.stats.Guard);
   if (card.stats?.Hands !== undefined) stats.Hands = String(card.stats.Hands);
+  if (card.stats?.Slot !== undefined) stats.Slot = String(card.stats.Slot);
   const zone = String(card.zone ?? "Any").split(/\s*[/,]\s*/).filter(Boolean).join(", ");
   return {
     catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
@@ -861,6 +862,7 @@ export class SecondPrintingGame extends Game {
       maxHp: (id) => seat(id)?.maxHp ?? 0,
       hasTempo: (id) => Boolean(seat(id)?.tempo),
       opponentId: (id) => game.opponentOf(seat(id))?.id ?? null,
+      opponentIds: (id) => game.activeOpponentsOf(seat(id)).map((opponent) => opponent.id),
       statusStacks: (id, name) => game.statusStacks(seat(id), name),
       periodKey: (period) => period === "round" ? `${game.round}` : `${game.round}:${game.turns}`,
       limitUses: (key) => game.sp().usage[key] ?? 0,
@@ -1077,7 +1079,7 @@ export class SecondPrintingGame extends Game {
         const player = seat(run.actorId);
         const card = player.equipment.find((entry) => entry.instanceId === instanceId);
         if (!card) return 0;
-        const hands = game.weaponHands(card);
+        const hands = game.handsOccupiedBy(card);
         // Back in hand it is no longer equipment, ready or exhausted (its durability state travels with the instance).
         if (game.equipmentIsExhausted(player, card)) game.setEquipmentReady(player, card, true);
         player.equipment = player.equipment.filter((entry) => entry !== card);

@@ -38,8 +38,6 @@ if(card.subtype==='Defense Equipment'){model.armor=card.stats['Armor DEF'];model
  if(card.subtype==='Weapon'){model.attackBonus=card.stats['Attack Bonus'];model.hands=card.stats.Hands;model.quality=card.stats.Quality;assert.equal(card.stats.Hands,base.hands,'Preserve inventory Hands');assert.equal(card.stats.Quality,base.quality,'Preserve inventory Quality');if(card.keywords)model.keywords=card.keywords;}
  models.push(model);checks.push({catalogId:card.catalogId,abilities:card.abilities.length,effects:card.abilities.map(a=>a.do.length),runtime:checked.runtime,costCheck:checked.costCheck,namePreserved:true,flavorPreserved:c.flavor===base.flavor,artMasterRetained:base.artFile,artFilesDeleted:0});
 }
-// Reimburse is shared once per round across all sources; until the engine can share a limit by keyword, only one catalog may carry it.
-assert.ok(complete.filter(c=>(c.keywords??[]).includes('Reimburse')).length<=1,'Engine gap: a second Reimburse catalog needs a keyword-shared limit');
 // R38: at most about one Gear in six may be onEquip-only (Consumable-priced).
 assert.ok(complete.filter(c=>c.subtype==='Gear'&&c.abilities.length&&c.abilities.every(a=>a.when==='onEquip')).length<=4,'R38: too many onEquip-only Gear');
 write('redesign/shared-effects/cards.json',complete);

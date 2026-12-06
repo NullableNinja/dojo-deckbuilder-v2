@@ -1671,7 +1671,7 @@
           {
             "verb": "dealDamage",
             "amount": 1,
-            "target": "opponent"
+            "target": "allOpponents"
           }
         ]
       }
@@ -1685,11 +1685,11 @@
       "Direct Damage",
       "Chip"
     ],
-    "designIntent": "The reply lands on the opponent once more after the kick. Intended design (engine gap, R9): each opposing active fighter, excluding benches, once a shared multi-opponent target exists.",
+    "designIntent": "Reply-all: after the kick, the reply lands on every opposing active fighter. In a duel that is the one opponent; benches and teammates are left off the thread.",
     "weakness": "Direct damage is not a Hit and gives no Momentum; the kick itself is a modest Power 2.",
-    "example": "After the kick resolves, Hit or Blocked, the opponent loses 1 HP directly.",
+    "example": "After the kick resolves, Hit or Blocked, each opposing active fighter loses 1 HP directly.",
     "cost": 4,
-    "text": "After this Attack resolves: deal 1 direct damage to the opponent.",
+    "text": "After this Attack resolves: deal 1 direct damage to each opposing active fighter.",
     "costCheck": {
       "base": 0,
       "stat": 2,

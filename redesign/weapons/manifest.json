@@ -14820,8 +14820,8 @@
             "limit": {
               "per": "round",
               "count": 1,
-              "scope": "playerAndCatalog",
-              "ability": "keyword-reimburse"
+              "sharedBy": "player+keyword",
+              "keyword": "reimburse"
             },
             "action": "conditional",
             "target": "self",

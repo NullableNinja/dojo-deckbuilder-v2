@@ -121,3 +121,11 @@ Known digital divergences: these cards print correctly for the tabletop, but the
 ## Final amendment (2026-12-06)
 
 Under R43, the Consumables print Focus Value 0. One-shot Focus return is capped at cost + 1. See the end of BATCH-09.md for the cards rewritten.
+
+## Engine gaps closed (2026-12-06)
+
+- **Hand-slot Armor takes Hands.** A printed Slot of "1 Hand" or "2 Hands" now occupies those Hands against the two-Hand limit, and equipping past it replaces held Hand cards, as for Weapons. Buckler, Emergency Clipboard and Dojo Door now match the tabletop, and free-Hands conditions see the same count. The two Hand-slot Gear (Scene-Change Clapperboard, Yellow Tape Measure) follow the same printed-Slot rule.
+- **The Reversal edge case is fixed.** "When your Defense card Blocks" on Equipment compiles to a `strikeRole: defender` guard. A Blocked Reversal of the wearer no longer counts; Blocking an opponent's Reversal on your own turn now does.
+- **Gear wear is still open.** It needs an owner decision, not an invented rule.
+
+Tests: `tests/engine-card-gaps.test.mjs`.

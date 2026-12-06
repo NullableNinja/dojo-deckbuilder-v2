@@ -24,3 +24,7 @@ The batch was repriced and corrected under the lead rulings R1–R10 (`docs/card
 - Should-fix items applied: 1 (Rush Order payoff), 6 (draw on Hit, R5), 7 (one merged ability), 15 (1 direct damage), 16 (+3 at the 0.6 factor), 21 (fire exit Scorch cleanse), 22 (Power 2, R5), 24 (revolving door +2 next Attack; R8 forbids an Attack cleansing your own Crumpled), 25 (Ink Blot rider dropped), 27 (zone Any), 29 (opposing Gear payoff), 32 (Power 2, R5), 33 (Power 3), 34 (one Barrier plus Paper Cut), 42 (2 Ink Blot).
 - Round 2 (R12): First Draft Jab (25) and Follow-up Memo (3) are Power 3 at cost 4.
 - Generic `check-batch.mjs` and `trial-batch.mjs` replace the batch-01-only scripts. `batch-01-trials.json` is a fresh seeded receipt on the repriced pack.
+
+## Engine gap closed (2026-12-06)
+
+The engine now has one shared enumeration of opposing active fighters (`activeOpponentsOf`), and direct damage takes `allOpponents` through it. Reply-All Side Kick (14) prints its intended text: "After this Attack resolves: deal 1 direct damage to each opposing active fighter." Teammates, benches and knocked-out fighters are never hit; in a duel it is the one opponent. Under R9 there is no multiplayer premium, so it stays cost 4. Tests: `tests/engine-card-gaps.test.mjs`.

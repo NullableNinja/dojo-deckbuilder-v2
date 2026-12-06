@@ -18,6 +18,8 @@ import { plainProgram } from "./effect-compositions.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
+/** "Each opposing active fighter": every opponent still in play (host.opponentIds), never a teammate or a bench. */
+const ALL_OPPONENTS = "allOpponents";
 const OP_KEYS = new Set(["trigger", "action", "target", "amount", "status", "conditions", "limit", "options", "then", "else", "duration", "id", "nativeEffect"]);
 const OP_DURATIONS = new Set(["thisStrike", "thisAttack", "firstStrike", "currentStrike", "afterThisStrike", "nextAttackThisTurnFirstStrike", "boundPendingAttackFirstStrike", "afterCombat"]);
 /** Durations that belong to one action and target only (anything else under them is a different rule). */
@@ -130,6 +132,8 @@ const CONDITION_FIELDS = {
   // Wave 31: Weapon ATK in the strike (the attacker's positive Weapon contributions).
   positiveWeaponContribution: ["target", "value"],
   strikeHasWeaponBonus: [],
+  // "When your Defense card Blocks": this fighter's side of the strike ("attacker" or "defender").
+  strikeRole: ["value"],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -146,6 +150,7 @@ function inspectCondition(condition, reasons) {
   if (condition.target !== undefined && !FIGHTER_TARGETS.has(condition.target)) reasons.push(`condition target ${condition.target}`);
   for (const [field, value] of Object.entries(CONDITION_EXACT[condition.kind] ?? {})) if (condition[field] !== undefined && condition[field] !== value) reasons.push(`condition ${condition.kind} ${field} ${condition[field]}`);
   if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
+  if (condition.kind === "strikeRole" && !["attacker", "defender"].includes(condition.value)) reasons.push(`condition strikeRole ${condition.value}`);
   if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
 }
 
@@ -245,6 +250,7 @@ export function conditionsPass(run, conditions = []) {
       case "positiveWeaponContribution": return compare(Boolean(ctx.attackCard) && host.positiveWeapons(opponentId(run), run.actorId).length > 0, condition);
       // "Against a strike with a Weapon ATK bonus": what the attacker's Weapons gave this strike.
       case "strikeHasWeaponBonus": return host.strikeWeaponBonus(run).length > 0;
+      case "strikeRole": return ctx.role === condition.value;
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
@@ -275,6 +281,14 @@ const paidUnder = (run, name) => run.bindings?.paid?.[name] ?? run.host.paidThis
 // ---------- Limits ----------
 
 /** A limit as { period: "action" | "turn" | "round", max, ability }, or a reason string when it is not supported. */
+const SHARED_BY_PLAYER_AND_CATALOG = new Set(["player+catalog", "playerCatalog", "playerAndCatalog", "player+catalogId", "player+sourceCatalogId"]);
+/** "Once per round across all Reimburse sources": one use per player, shared by every card carrying the keyword. */
+const SHARED_BY_PLAYER_AND_KEYWORD = "player+keyword";
+
+/**
+ * A limit as { period: "action" | "turn" | "round", max, ability, keyword? }, or a reason string when it is not
+ * supported. A limit with a keyword is shared by every card of that player carrying the keyword.
+ */
 export function normalizeLimit(limit) {
   if (!limit) return null;
   const max = limit.count ?? limit.max ?? 1;
@@ -283,13 +297,15 @@ export function normalizeLimit(limit) {
   const period = limit.period ?? limit.per ?? (["turn", "round"].includes(limit.scope) ? limit.scope : null);
   if (!["turn", "round"].includes(period)) return `limit period ${period ?? limit.scope}`;
   const shared = limit.sharedBy ?? (["turn", "round"].includes(limit.scope) ? null : limit.scope);
-  if (!["player+catalog", "playerCatalog", "playerAndCatalog", "player+catalogId", "player+sourceCatalogId"].includes(shared)) return `limit shared by ${shared}`;
+  if (shared === SHARED_BY_PLAYER_AND_KEYWORD) return typeof limit.keyword === "string" && limit.keyword ? { period, max, ability: "", keyword: limit.keyword } : "limit keyword";
+  if (!SHARED_BY_PLAYER_AND_CATALOG.has(shared)) return `limit shared by ${shared}`;
   return { period, max, ability: limit.ability ?? "" };
 }
 
 function limitKey(run, op, limit) {
   const window = limit.period === "action" ? `action:${run.actionKey}` : `${limit.period}:${run.host.periodKey(limit.period)}`;
-  return `${run.actorId}|${run.catalogId}|${limit.ability}|${window}|${limit.period === "action" ? opIndexKey(op) : ""}`;
+  const sharedBy = limit.keyword ? `keyword:${limit.keyword}` : run.catalogId;
+  return `${run.actorId}|${sharedBy}|${limit.ability}|${window}|${limit.period === "action" ? opIndexKey(op) : ""}`;
 }
 // "Once per action" belongs to each printed effect: two effects with the same trigger and action (a first stack, and a
 // second stack under a condition) each get their own use, so the key is the whole printed record.
@@ -488,7 +504,10 @@ const ACTION_RULES = {
     if (extra.length) reasons.push(`loseHP option ${extra.join(", ")}`);
     if (op.options?.preventable === true) reasons.push("loseHP preventable");
     if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("loseHP amount");
-    if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`loseHP target ${op.target}`);
+    const target = op.target ?? "self";
+    if (!FIGHTER_TARGETS.has(target) && target !== ALL_OPPONENTS) reasons.push(`loseHP target ${op.target}`);
+    // A cost is paid by one fighter, so it never names every opponent.
+    if (target === ALL_OPPONENTS && (op.options?.cost === true || op.options?.reason === "cost")) reasons.push(`loseHP cost target ${target}`);
   },
   discard: (op, reasons) => cardMove(op, reasons, "discard"),
   bottomDeck: (op, reasons) => cardMove(op, reasons, "bottomDeck"),
@@ -881,6 +900,8 @@ const opponentId = (run) => run.host.opponentId(run.actorId);
 /** A status's canonical name ("Haste" is Rush Order), as snapshots record it. */
 const statusNameOf = (run, name) => run.host.statusName?.(name) ?? name;
 const targetId = (run, target) => target === "opponent" ? opponentId(run) : run.actorId;
+/** Every fighter an operation lands on: each opposing active fighter for allOpponents, else the one target. */
+const targetIds = (run, target) => target === ALL_OPPONENTS ? run.host.opponentIds(run.actorId) : [targetId(run, target)];
 /** A starter card's kind comes from its stats and tags: Attack Power → Attack, Guard → Defense, the Kata and Junk tags. */
 function starterKind(card) {
   if (card.subtype !== "Starter") return null;
@@ -1528,7 +1549,7 @@ function step(run, task, queue) {
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false)) host.heal(run.actorId, amount); break;
-    case "loseHP": host.loseHP(run, targetId(run, op.target), amount); break;
+    case "loseHP": for (const id of targetIds(run, op.target)) host.loseHP(run, id, amount); break;
     case "modifyAttackPower": {
       if (op.duration === "nextAttackThisTurnFirstStrike") { host.modifyAttackPower(run, op, amount, "nextAttackThisTurn"); break; }
       // A Reaction's change to the Attack it answers: nothing to change outside that Attack.

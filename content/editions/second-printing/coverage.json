@@ -1181,7 +1181,7 @@
           "loseHP"
         ],
         "targets": [
-          "opponent",
+          "allOpponents",
           "self"
         ],
         "statuses": [],
@@ -8047,7 +8047,7 @@
           "Barrier"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8076,7 +8076,7 @@
           "Paper Cut"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8144,7 +8144,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8200,7 +8200,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8248,7 +8248,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8277,7 +8277,7 @@
         ],
         "conditions": [
           "currentHPAtMostHalfMax",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8356,7 +8356,7 @@
           "Wet Floor"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8385,7 +8385,7 @@
           "Denied"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8414,7 +8414,7 @@
           "Crumpled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8443,7 +8443,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8471,7 +8471,7 @@
           "Barrier"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8497,7 +8497,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8526,7 +8526,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8600,7 +8600,7 @@
           "Stapled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8629,7 +8629,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8658,7 +8658,7 @@
           "Crumpled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8730,7 +8730,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8759,7 +8759,7 @@
           "Denied"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8843,7 +8843,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8894,7 +8894,7 @@
         ],
         "conditions": [
           "hasStatus",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8948,7 +8948,7 @@
           "Crumpled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -8999,7 +8999,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9027,7 +9027,7 @@
           "Barrier"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9076,7 +9076,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9106,7 +9106,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9155,7 +9155,7 @@
         "statuses": [],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9182,7 +9182,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9211,7 +9211,7 @@
           "Stapled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9264,7 +9264,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9365,7 +9365,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9462,7 +9462,7 @@
           "Paper Cut"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9489,7 +9489,7 @@
           "Denied"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9770,7 +9770,7 @@
         ],
         "conditions": [
           "attackZone",
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }
@@ -9905,7 +9905,7 @@
           "Stapled"
         ],
         "conditions": [
-          "ownTurn"
+          "strikeRole"
         ],
         "resolvers": []
       }

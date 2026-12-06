@@ -18,10 +18,10 @@ export const qualities=['Flimsy','Office Grade','Reinforced','Industrial'];
 export const keywords={
  Reimburse:{families:['Weapon'],price:1,text:'Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).',
   // Shared definition (redesign/full-library/design-contract.json, docs/lifesteal-design.md): after an actual Attack Hit of
-  // 2 or more HP, recover 1 HP, capped at Max HP; once per round. The engine has no limit shared by keyword across catalogs,
-  // so build.mjs allows one Reimburse catalog until it does (reported engine gap). R31: at full HP it heals 0, so the
-  // existing missingHP condition keeps it from spending the round's use.
-  program:{id:'keyword-reimburse',trigger:'onHit',conditions:[{kind:'sourceStrikeHPDamage',operator:'>=',value:2},{kind:'missingHP',target:'self',operator:'>=',value:1}],limit:{per:'round',count:1,scope:'playerAndCatalog',ability:'keyword-reimburse'},action:'conditional',target:'self',then:[{action:'heal',target:'self',amount:1}]}},
+  // 2 or more HP, recover 1 HP, capped at Max HP; once per round across all of a player's Reimburse sources (a limit
+  // shared by player and keyword). R31: at full HP it heals 0, so the existing missingHP condition keeps it from
+  // spending the round's use.
+  program:{id:'keyword-reimburse',trigger:'onHit',conditions:[{kind:'sourceStrikeHPDamage',operator:'>=',value:2},{kind:'missingHP',target:'self',operator:'>=',value:1}],limit:{per:'round',count:1,sharedBy:'player+keyword',keyword:'reimburse'},action:'conditional',target:'self',then:[{action:'heal',target:'self',amount:1}]}},
 };
 // R27 (provisional): Armor (Defense Equipment), Gear and Consumables.
 const equipmentFamilies=new Set(['Weapon','Defense Equipment','Gear']);
@@ -77,7 +77,7 @@ function conditionText(c,card){
  }
 }
 function equipmentText(card){
- // Hand-slot Armor prints its Hands for the tabletop; the engine does not count them yet (known digital divergence).
+ // Hand-slot Armor prints its Hands in its Slot; the engine counts them against the two Hands (glossary: Slot).
  if(card.subtype==='Defense Equipment')return [`${card.stats.Slot}. ${card.zone} Armor DEF ${card.stats['Armor DEF']} while equipped.`];
  if(card.subtype==='Gear')return [`${card.stats.Slot}.`];
  const hands=Number(card.stats.Hands),bonus=Number(card.stats['Attack Bonus']??0);
@@ -136,8 +136,9 @@ export function compile(card){
   // A Reaction Item is played in answer to a declared strike: the engine runs its printed play there.
   if(a.when==='reaction'&&kind==='Reaction Item')trigger='onPlay';
   const per={oncePerTurn:'turn',oncePerRound:'round',oncePerGame:'game'}[a.limit];
-  // On Equipment, the engine also maps "your own Attack was Blocked" to onBlock; "When you Block" happens on the opponent's turn.
-  const guard=equipmentFamilies.has(kind)&&a.when==='onBlock'?[{kind:'ownTurn',target:'self',value:false}]:[];
+  // On Equipment, the engine also maps "your own Attack was Blocked" to onBlock (a Blocked Reversal included);
+  // "When your Defense card Blocks" needs this fighter to be the defender of the strike.
+  const guard=equipmentFamilies.has(kind)&&a.when==='onBlock'?[{kind:'strikeRole',value:'defender'}]:[];
   const conditions=[...guard,...(a.if??[]).map(c=>compileCondition(c,card,a))];
   const common={id:'shared-ability-'+(i+1),trigger,...(conditions.length?{conditions}:{}),...(per?{limit:{per,count:1,scope:'playerAndCatalog',...(card.abilities.length>1?{ability:'shared-ability-'+(i+1)}:{})}}:{})};
   // Declaration choices must be visible to the engine's precommit window.
@@ -258,7 +259,8 @@ export function validate(card){
  const check=e=>{
   assert.ok(verbs.includes(e.verb),'Unknown verb '+e.verb);
   assert.ok(targets.includes(e.target??'self'),'Unknown target');
-  assert.ok(['self','opponent'].includes(e.target??'self'),'R9: only self/opponent targets run today; list a wider target as an engine gap');
+  // R9: allOpponents runs for direct damage only (the engine's shared enumeration of opposing active fighters).
+  assert.ok(['self','opponent'].includes(e.target??'self')||(e.target==='allOpponents'&&e.verb==='dealDamage'),'R9: only self/opponent targets, or allOpponents direct damage, run today; list a wider target as an engine gap');
   if(e.duration)assert.ok(durations.includes(e.duration),'Unknown duration');
   if(e.verb==='modifyGuard')assert.equal(e.duration??'thisStrike','thisStrike','Only this-strike Guard has an adapter; a longer duration is an engine gap');
   if(e.verb==='modifyAttackPower')assert.equal(e.duration??'thisStrike',e.appliesTo==='nextAttack'?'thisTurn':'thisStrike','Power modifiers adapt this strike, or the next Attack this turn');

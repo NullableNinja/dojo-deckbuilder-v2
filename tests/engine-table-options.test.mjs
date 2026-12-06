@@ -184,7 +184,7 @@ test("Quick Duel results carry table options only when they differ, and replays 
 
 // ---- Weapon Hands ----------------------------------------------------------------------------------------
 
-test("a Weapon that fits is equipped normally, and Gear never uses a Hand", () => {
+test("a Weapon that fits is equipped normally, and Gear in a non-Hand slot uses no Hand", () => {
   const game = clash();
   const player = advanceTo(game, "Initiate");
   equipDirectly(game, player, oneHanded[0]);
@@ -193,7 +193,7 @@ test("a Weapon that fits is equipped normally, and Gear never uses a Hand", () =
   assert.deepEqual(actions.map((action) => action.cardId), player.hand.map((card) => card.instanceId));
   assert.ok(actions.every((action) => !action.replaceCardIds));
   assert.equal(game.handsOccupied(player), 1);
-  assert.equal(game.weaponHands(player.hand[1]), 0);
+  assert.equal(game.handsOccupiedBy(player.hand[1]), 0);
 });
 
 test("with both Hands full, a one-handed Weapon must replace one equipped Weapon, which is discarded", () => {
