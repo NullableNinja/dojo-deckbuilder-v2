@@ -10,6 +10,8 @@ import { costPartsOf, effectHelp, formatFocus, pricedLike } from "../app/forge-p
 import { BACKDROPS, STAGE_PRESETS, surpriseDesign, TEMPLATES, withBackdrop, withPreset } from "../app/forge-starters.ts";
 import { emptyHistory, HISTORY_LIMIT, recordEdit, redoEdit, undoEdit } from "../app/forge-history.ts";
 import { cleanScene } from "../app/forge-scene.ts";
+import { contains, opaqueBox, visibleArea, WHOLE_CANVAS } from "../app/forge-layer-geometry.ts";
+import { readdirSync } from "node:fs";
 
 const data = await loadGameData();
 const menu = data.forge;
@@ -33,6 +35,7 @@ test("the cost parts sum to the cost for every one of the menu's 3,925 designs, 
     assert.deepEqual(customCardProblems(menu, spec), [], JSON.stringify(spec));
     const parts = customCardCostParts(menu, spec);
     const sum = parts.reduce((total, part) => total + part.value, 0);
+    assert.ok(Number.isInteger(customCardCost(menu, spec)), "a whole Focus cost");
     assert.equal(sum, customCardCost(menu, spec));
     // The formula as it was written before the parts: power + base + zone + effects, rounded up, capped.
     const kind = menu.kinds[spec.kind];
@@ -41,6 +44,24 @@ test("the cost parts sum to the cost for every one of the menu's 3,925 designs, 
     assert.ok(parts.every((part) => typeof part.label === "string" && part.label.length > 0));
   }
   assert.equal(count, 3925);
+});
+
+test("a cost is always a whole number, even when a menu weight is not a half (0.3, 0.22, 0.78)", () => {
+  const synthetic = (weights) => ({ ...menu, effects: menu.effects.map((effect) => ({ ...effect, weight: weights[effect.id] ?? effect.weight, weightByKind: undefined })) });
+  // 2 + 0.78 + 0.22 is 3 on paper, but 3.0000000000000004 in floating point: rounding that up would charge 4.
+  const kata = { catalogId: "FORGE-T", name: "Hundredths", kind: "Kata", effects: [{ id: "draw", amount: 1 }, { id: "focus", amount: 1 }] };
+  assert.equal(customCardCost(synthetic({ draw: 0.78, focus: 0.22 }), kata), 3);
+  assert.equal(customCardCost(synthetic({ draw: 0.3, focus: 0.3 }), kata), 3, "2 + 0.6 rounds up to 3");
+  assert.deepEqual(customCardCostParts(synthetic({ draw: 0.3, focus: 0.3 }), kata).at(-1), { label: "Rounded up", value: 0.4 });
+  for (const weights of [{ draw: 0.3, focus: 0.3, weaken: 0.3, inkblot: 0.7 }, { draw: 0.78, focus: 0.22, inkblot: 0.39, scorch: 0.11 }]) {
+    const odd = synthetic(weights);
+    for (const spec of allSpecs()) {
+      const cost = customCardCost(odd, spec);
+      assert.ok(Number.isInteger(cost), `${JSON.stringify(spec)} costs ${cost}`);
+      const sum = customCardCostParts(odd, spec).reduce((total, part) => total + part.value, 0);
+      assert.ok(Math.abs(sum - cost) < 1e-9, `the parts add up to ${cost}, not ${sum}`);
+    }
+  }
 });
 
 test("the slip names each part: power, the kind, the zone, each effect, rounding and the cap", () => {
@@ -138,4 +159,45 @@ test("Undo and Redo: one step per edit, a whole drag as one step, at most 30 ste
   for (let step = 0; step < 50; step += 1) history = recordEdit(history, step);
   assert.equal(history.past.length, HISTORY_LIMIT);
   assert.equal(history.past[0], 20);
+});
+
+/** A point of the stage (on a 1/100 grid) where a layer's visible body can be tapped: inside it and in no layer in front. */
+function tappablePoint(layers, index) {
+  const own = visibleArea(layers[index]);
+  const front = layers.slice(index + 1).map(visibleArea);
+  for (let x = 0; x <= 1; x += 0.01) for (let y = 0; y <= 1; y += 0.01) {
+    if (contains(own, x, y) && !front.some((area) => contains(area, x, y))) return { x, y };
+  }
+  return null;
+}
+
+test("every layer of every template and stage preset can be tapped: no layer in front covers its whole body", () => {
+  const scenes = [...TEMPLATES.map((template) => [`template ${template.id}`, template.design.scene]), ...STAGE_PRESETS.map((preset) => [`preset ${preset.id}`, preset.scene])];
+  assert.ok(scenes.some(([label]) => label === "template jab") && scenes.some(([label]) => label === "preset duel") && scenes.some(([label]) => label === "preset ambush"));
+  for (const [label, scene] of scenes) {
+    scene.layers.forEach((layer, index) => assert.ok(tappablePoint(scene.layers, index), `${label}: ${layer.id} has a tappable point`));
+  }
+});
+
+test("a layer's tap area is its picture's opaque body, measured for every pose and prop, and mirrors with the layer", () => {
+  const runtime = new URL("../app/assets/forge/", import.meta.url);
+  const actors = readdirSync(new URL("actors-runtime/", runtime), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  const layers = [
+    ...readdirSync(new URL("props-runtime/", runtime)).filter((file) => file.endsWith(".webp")).map((file) => ({ kind: "prop", id: file.replace(/\.webp$/, ""), pose: null })),
+    ...actors.flatMap((actor) => readdirSync(new URL(`actors-runtime/${actor}/`, runtime)).filter((file) => file.endsWith(".webp")).map((file) => ({ kind: "cast", id: actor, pose: file.replace(/\.webp$/, "") }))),
+  ];
+  assert.ok(layers.length > 90);
+  for (const layer of layers) {
+    const box = opaqueBox(layer);
+    assert.notDeepEqual(box, WHOLE_CANVAS, `${layer.id} ${layer.pose ?? ""} has a measured box`);
+    assert.ok(box.left < box.right && box.top < box.bottom && box.left >= 0 && box.bottom <= 1, `${layer.id} ${layer.pose ?? ""} box is inside its canvas`);
+  }
+  // In the Jab template, Alice's body (the reviewer's taps at x 0.30 to 0.45, y 0.55) is no longer the dummy's.
+  const jab = TEMPLATES.find((template) => template.id === "jab").design.scene.layers;
+  const dummy = visibleArea(jab[1]);
+  for (const x of [0.3, 0.4, 0.45]) assert.ok(contains(visibleArea(jab[0]), x, 0.55) && !contains(dummy, x, 0.55), `Alice is tappable at ${x}`);
+  const layer = { kind: "cast", id: "alice", pose: "punch-high", x: 0.5, y: 1, scale: 1, flip: false };
+  const facing = visibleArea(layer), mirrored = visibleArea({ ...layer, flip: true });
+  assert.ok(Math.abs((facing.left - 0.5) + (mirrored.right - 0.5)) < 1e-9, "flipping mirrors the body about the layer's centre");
+  assert.deepEqual(opaqueBox({ kind: "cast", id: "nobody", pose: null }), WHOLE_CANVAS, "a picture without a measured box is all body");
 });

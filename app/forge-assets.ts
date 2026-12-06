@@ -6,7 +6,9 @@
 // Every actor pose and prop shares one 1536 x 1152 (4:3) canvas with the subject standing on its bottom edge, the same
 // shape as the card's art box, so layers line up by their bottom centre.
 import actorManifest from "./assets/forge/actors-runtime/manifest.json";
-import type { SceneLayer } from "./forge-scene";
+import { DEFAULT_POSE, type SceneLayer } from "./forge-scene";
+
+export { DEFAULT_POSE };
 
 const actorFiles = import.meta.glob<string>("./assets/forge/actors-runtime/*/*.webp", { eager: true, query: "?url", import: "default" });
 const standing = import.meta.glob<string>("./assets/editions/cast/*.webp", { eager: true, query: "?url", import: "default" });
@@ -17,17 +19,16 @@ const folderName = (path: string) => path.split("/").at(-2)!;
 type ActorManifest = { actors: Record<string, { name: string; poses: { id: string; name: string }[] }> };
 const NAMES = (actorManifest as ActorManifest).actors;
 const FALLBACK_NAMES: Record<string, string> = { alice: "Alice", bob: "Bob", dummy: "The paper dummy", form: "The form" };
-export const DEFAULT_POSE = "ready";
 
-export type CastMember = { id: string; name: string; url: string; poses: { id: string; name: string; url: string }[]; canvas: boolean };
-/** Each cast member, with its poses (the actor pack's) and its default picture. `canvas`: drawn on the shared 4:3 canvas. */
+export type CastMember = { id: string; name: string; url: string; poses: { id: string; name: string; url: string }[] };
+/** Each cast member, with its poses (the actor pack's) and its default picture. */
 export const CAST_MEMBERS: CastMember[] = [...new Set([...Object.keys(actorFiles).map(folderName), ...Object.keys(standing).map(fileName)])].map((id) => {
   const poses = Object.entries(actorFiles).filter(([path]) => folderName(path) === id).map(([path, url]) => ({ id: fileName(path), name: NAMES[id]?.poses.find((pose) => pose.id === fileName(path))?.name ?? titleCase(fileName(path)), url }));
   const order = NAMES[id]?.poses.map((pose) => pose.id) ?? [];
   poses.sort((a, b) => (a.id === DEFAULT_POSE ? -1 : b.id === DEFAULT_POSE ? 1 : order.indexOf(a.id) - order.indexOf(b.id)));
   const ready = poses.find((pose) => pose.id === DEFAULT_POSE) ?? poses[0];
   const legacy = Object.entries(standing).find(([path]) => fileName(path) === id)?.[1];
-  return { id, name: FALLBACK_NAMES[id] ?? NAMES[id]?.name ?? titleCase(id), url: ready?.url ?? legacy ?? "", poses, canvas: Boolean(ready) };
+  return { id, name: FALLBACK_NAMES[id] ?? NAMES[id]?.name ?? titleCase(id), url: ready?.url ?? legacy ?? "", poses };
 }).filter((member) => member.url).sort((a, b) => a.name.localeCompare(b.name));
 export const PROPS = Object.entries(props).map(([path, url]) => ({ id: fileName(path), name: titleCase(fileName(path)), url })).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -47,6 +48,3 @@ export function layerUrl(layer: SceneLayer): string | undefined {
   const member = CAST_MEMBERS.find((entry) => entry.id === layer.id);
   return (layer.pose && member?.poses.find((pose) => pose.id === layer.pose)?.url) || member?.url;
 }
-
-/** Whether a layer is drawn on the shared 4:3 canvas (actor packs and props) or is an old portrait-shaped cast image. */
-export const onCanvas = (layer: SceneLayer) => layer.kind === "prop" || Boolean(CAST_MEMBERS.find((entry) => entry.id === layer.id)?.canvas);

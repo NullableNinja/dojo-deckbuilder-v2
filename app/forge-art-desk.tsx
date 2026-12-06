@@ -20,8 +20,9 @@ type ArtDeskProps = {
 
 const BACKDROP_IDS = BACKDROPS.map((backdrop) => backdrop.id);
 const backdropLabel = (id: string) => BACKDROPS.find((backdrop) => backdrop.id === id)?.label ?? id;
-/** Text fields keep their own Ctrl+Z. */
-const ownsUndo = (target: EventTarget) => target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+/** Text-entry fields keep their own Ctrl+Z; a slider, checkbox or file field does not, so the scene's Undo runs there. */
+const TEXT_ENTRY = new Set(["text", "search", "url"]);
+const ownsUndo = (target: EventTarget) => target instanceof HTMLTextAreaElement || (target instanceof HTMLInputElement && TEXT_ENTRY.has(target.type));
 
 export function ForgeArtDesk({ design, onScene, onField, onUpload, selected, onSelect, undo, redo }: ArtDeskProps) {
   const scene = design.scene;

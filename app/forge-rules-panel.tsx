@@ -8,7 +8,7 @@ import { RadioSegment } from "./forge-segment";
 import { PricedLike, RequisitionSlip } from "./forge-slip";
 import { surpriseDesign, TEMPLATES } from "./forge-starters";
 
-const LIMIT_NOTE = `${FORGE_MENU.maxEffects === 2 ? "Two" : FORGE_MENU.maxEffects} effects at most. Remove one to add this.`;
+const LIMIT_NOTE = `At most ${FORGE_MENU.maxEffects} effects. Remove one to add this.`;
 
 type RulesPanelProps = {
   design: ForgeDesign;

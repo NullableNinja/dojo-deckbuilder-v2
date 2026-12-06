@@ -84,7 +84,7 @@
         "effect": "core.gainFocus",
         "action": "gainFocus"
       },
-      "help": "Focus is what you spend to buy cards and pay for plays."
+      "help": "Gain Focus to spend this turn on cards and plays."
     },
     {
       "id": "weaken",

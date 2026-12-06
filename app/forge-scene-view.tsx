@@ -4,33 +4,31 @@
 // Delete removes it), so every placement can be made without a mouse.
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { NATURAL_HEIGHT, SCALE_RANGE, type Scene, type SceneLayer } from "./forge-scene";
-import { CAST_MEMBERS, layerUrl, onCanvas, poseLabel, PROPS } from "./forge-assets";
+import { CAST_MEMBERS, layerUrl, poseLabel, PROPS } from "./forge-assets";
+import { layerSize, opaqueBox, visibleArea, WHOLE_CANVAS, type Box } from "./forge-layer-geometry";
 import "./forge-scene.css";
 
-/** A portrait image (an old standing cast picture) is about 3 wide for 4 tall; actor poses and props share a 4:3 canvas. */
-const PORTRAIT_WIDTH = 0.75;
-/** A layer's size as shares of the 4:3 stage: on a 4:3 stage a 4:3 image is as wide (in %) as it is tall. */
-const layerBox = (layer: SceneLayer) => {
-  const height = NATURAL_HEIGHT[layer.kind] * layer.scale;
-  return { height, width: onCanvas(layer) ? height : height * PORTRAIT_WIDTH };
-};
+const percent = (share: number) => `${share * 100}%`;
 
 /**
  * Where a layer draws on the stage. The card and the editor both use this one transform on the same 4:3 stage
  * (.forge-stage, fitted inside whatever box holds it), so the editor shows exactly what the card prints.
  */
 const layerStyle = (layer: SceneLayer): CSSProperties => {
-  const box = layerBox(layer);
+  const size = layerSize(layer);
   return {
-    left: `${layer.x * 100}%`, top: `${layer.y * 100}%`, height: `${box.height * 100}%`, width: `${box.width * 100}%`,
+    left: percent(layer.x), top: percent(layer.y), height: percent(size.height), width: percent(size.width),
     transform: `translate(-50%, -100%)${layer.flip ? " scaleX(-1)" : ""}`,
   };
 };
 
-/** The resize handle sits on the layer's top right corner, kept inside the stage (a 44 px target never off screen). */
+/** A box placed inside its holder (a layer's canvas): the tap area and outline cover the picture's opaque body only. */
+const boxStyle = (box: Box): CSSProperties => ({ left: percent(box.left), top: percent(box.top), width: percent(box.right - box.left), height: percent(box.bottom - box.top) });
+
+/** The resize handle sits on the top right corner of the layer's visible body, kept inside the stage (a 44 px target never off screen). */
 const handleStyle = (layer: SceneLayer): CSSProperties => {
-  const box = layerBox(layer);
-  return { left: `clamp(22px, ${(layer.x + box.width / 2) * 100}%, calc(100% - 22px))`, top: `clamp(22px, ${(layer.y - box.height) * 100}%, calc(100% - 22px))` };
+  const area = visibleArea(layer);
+  return { left: `clamp(22px, ${percent(area.right)}, calc(100% - 22px))`, top: `clamp(22px, ${percent(area.top)}, calc(100% - 22px))` };
 };
 
 export const layerName = (layer: SceneLayer) => layer.kind === "cast"
@@ -95,10 +93,12 @@ export function ForgeSceneEditor({ scene, selected, onSelect, onChange }: { scen
       {scene.layers.map((layer, index) => {
         const url = layerUrl(layer);
         const on = selected === index;
-        return <div key={index} className={`forge-edit-layer is-${layer.kind}${on ? " is-selected" : ""}`} style={layerStyle(layer)} role="button" tabIndex={0}
-          aria-label={`${layerName(layer)}: drag to move. Arrows move, plus and minus resize, F flips, Delete removes.`} aria-pressed={on}
-          onPointerDown={(event) => begin(event, index, "move")} onKeyDown={(event) => keys(event, index)} onFocus={() => onSelect(index)}>
+        // The layer box (the whole canvas) ignores pointers; only its body, the opaque box, takes taps and drags.
+        return <div key={index} className={`forge-edit-layer is-${layer.kind}${on ? " is-selected" : ""}`} style={layerStyle(layer)}>
           {url ? <img src={url} alt="" draggable={false} /> : <span className="forge-layer-missing">{layerName(layer)}</span>}
+          <div className="forge-edit-body" style={boxStyle(url ? opaqueBox(layer) : WHOLE_CANVAS)} role="button" tabIndex={0}
+            aria-label={`${layerName(layer)}: drag to move. Arrows move, plus and minus resize, F flips, Delete removes.`} aria-pressed={on}
+            onPointerDown={(event) => begin(event, index, "move")} onKeyDown={(event) => keys(event, index)} onFocus={() => onSelect(index)} />
         </div>;
       })}
       {active && selected !== null && <span className="forge-resize" style={handleStyle(active)} onPointerDown={(event) => begin(event, selected, "resize")} aria-hidden="true"><i /></span>}

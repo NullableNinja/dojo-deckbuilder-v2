@@ -14,11 +14,15 @@
 
 /* The editor: the same box and stage, bigger, with layers you can grab. */
 .forge-scene--editor { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: repeating-linear-gradient(45deg, var(--pf-surface) 0 12px, var(--pf-surface-dim) 12px 24px); border: 2px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); touch-action: none; }
-.forge-edit-layer { position: absolute; display: grid; place-items: end center; cursor: grab; touch-action: none; outline: none; }
-.forge-edit-layer:active { cursor: grabbing; }
-.forge-edit-layer img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: bottom center; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.forge-edit-layer.is-selected { outline: 2px dashed var(--pf-action); outline-offset: -2px; }
-.forge-edit-layer:focus-visible { outline: 3px solid var(--pf-action); outline-offset: -3px; }
+/* A layer box is its whole 4:3 canvas, mostly transparent, so it ignores pointers; its body (the picture's opaque box,
+   app/forge-layer-geometry.ts) takes taps, drags and focus, and carries the outline. A layer in front never steals a tap
+   from the visible body of the one behind it. The body sits inside the (possibly mirrored) layer box, so it flips too. */
+.forge-edit-layer { position: absolute; display: grid; place-items: end center; pointer-events: none; }
+.forge-edit-layer img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: bottom center; user-select: none; -webkit-user-drag: none; }
+.forge-edit-body { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; outline: none; }
+.forge-edit-body:active { cursor: grabbing; }
+.forge-edit-layer.is-selected .forge-edit-body { outline: 2px dashed var(--pf-action); outline-offset: 2px; }
+.forge-edit-body:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 /* A 44 px grip around a 26 px dot, kept inside the stage by its own clamp. */
 .forge-resize { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; cursor: nesw-resize; touch-action: none; }
 .forge-resize i { width: 26px; height: 26px; background: var(--pf-action); border: 3px solid var(--pf-surface-raised); border-radius: 50%; box-shadow: 0 2px 0 var(--pf-action-deep); }

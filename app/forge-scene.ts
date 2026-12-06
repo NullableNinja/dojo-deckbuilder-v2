@@ -21,6 +21,8 @@ export type SceneLayer = {
 export type Scene = { layers: SceneLayer[]; backdrop?: string };
 
 export const MAX_LAYERS = 6;
+/** The pose a cast member stands in when none is chosen (a file name in its actor pack). */
+export const DEFAULT_POSE = "ready";
 export const SCALE_RANGE = { min: 0.3, max: 2.5 };
 /** A layer's height at scale 1, as a share of the art box height. */
 export const NATURAL_HEIGHT: Record<SceneLayer["kind"], number> = { cast: 0.95, prop: 0.45 };

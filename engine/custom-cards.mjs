@@ -21,12 +21,8 @@ export function customEffectCost(menu, kindName, entry) {
   return effect ? weightOf(effect, kindName) * entry.amount : 0;
 }
 
-/**
- * The Focus cost of a spec, part by part: the power, the kind's base, the zone's cost, each effect's weight x amount,
- * then what rounding up adds and what the cap takes off. The parts always sum to customCardCost (it is their sum).
- * [{ label: "Attack Power 4", value: 4 }, { label: "Attack", value: 1 }, { label: "Weaken their next Attack ×1", value: 0.5 }, { label: "Rounded up", value: 0.5 }]
- */
-export function customCardCostParts(menu, spec) {
+/** What a spec is priced from, before rounding: the power, the kind's base, the zone's cost, each effect's weight x amount. */
+function pricedParts(menu, spec) {
   const kind = menu.kinds[spec.kind];
   const parts = [];
   if (kind?.stat) parts.push({ label: `${kind.stat} ${spec.power}`, value: spec.power });
@@ -37,17 +33,32 @@ export function customCardCostParts(menu, spec) {
     const effect = effectOf(menu, entry.id);
     if (effect) parts.push({ label: `${effect.label} ×${entry.amount}`, value: customEffectCost(menu, spec.kind, entry) });
   }
-  const raw = sumOf(parts);
-  const rounded = Math.ceil(raw);
-  if (rounded > raw) parts.push({ label: "Rounded up", value: rounded - raw });
-  if (rounded > menu.maxCost) parts.push({ label: `Capped at ${menu.maxCost}`, value: menu.maxCost - rounded });
   return parts;
 }
-const sumOf = (parts) => parts.reduce((sum, part) => sum + part.value, 0);
 
-/** The Focus cost the menu sets for a spec: the sum of its cost parts (customCardCostParts), so there is one formula. */
+/** Menu weights are decimals; sums are taken to a thousandth, so 0.1 × 3 + 0.7 is 1, not 1.0000000000000002. */
+const THOUSANDTHS = 1000;
+const toThousandths = (value) => Math.round(value * THOUSANDTHS) / THOUSANDTHS;
+const rawCostOf = (parts) => toThousandths(parts.reduce((sum, part) => sum + part.value, 0));
+
+/** The Focus cost the menu sets for a spec: its priced parts summed, rounded up to a whole number, at most maxCost. */
 export function customCardCost(menu, spec) {
-  return sumOf(customCardCostParts(menu, spec));
+  return Math.min(menu.maxCost, Math.ceil(rawCostOf(pricedParts(menu, spec))));
+}
+
+/**
+ * The Focus cost of a spec, part by part: the priced parts, then what rounding up adds and what the cap takes off, so
+ * the parts add up to customCardCost (to the thousandth).
+ * [{ label: "Attack Power 4", value: 4 }, { label: "Attack", value: 1 }, { label: "Weaken their next Attack ×1", value: 0.5 }, { label: "Rounded up", value: 0.5 }]
+ */
+export function customCardCostParts(menu, spec) {
+  const parts = pricedParts(menu, spec);
+  const raw = rawCostOf(parts);
+  const rounded = Math.ceil(raw);
+  const cost = customCardCost(menu, spec);
+  if (rounded > raw) parts.push({ label: "Rounded up", value: toThousandths(rounded - raw) });
+  if (cost < rounded) parts.push({ label: `Capped at ${menu.maxCost}`, value: cost - rounded });
+  return parts;
 }
 
 /** The rules text for a spec, written from the menu: "If this Hits, draw 1 card and gain 1 Focus." */

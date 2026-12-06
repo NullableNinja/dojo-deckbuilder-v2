@@ -99,7 +99,7 @@
 .forge-layer-remove { color: var(--pf-danger); }
 .forge-prop-shelf > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; cursor: pointer; list-style: none; }
 .forge-prop-shelf > summary::-webkit-details-marker { display: none; }
-.forge-prop-shelf > summary::before { content: "▸"; color: var(--pf-blue); transition: rotate .15s ease; }
+.forge-prop-shelf > summary::before { content: "▸"; color: var(--pf-blue); }
 .forge-prop-shelf[open] > summary::before { rotate: 90deg; }
 .forge-props { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .forge-props button { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; min-height: 44px; padding: 2px; background: var(--pf-surface); border: 1.5px solid var(--pf-line); border-radius: var(--pf-radius-small); cursor: pointer; }
@@ -114,22 +114,26 @@
 /* The proof dock (phones): fixed above the thumb bar, opaque, one tap to Save from any page. */
 .forge-dock { display: none; }
 
+/* Forge toasts never sit over the editor: from 861 px they stand in the right-hand column under the sticky preview,
+   above the Top button (phones place them above the dock, below). */
+body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px; width: min(340px, calc(100vw - 44px)); }
+
 /* Live feedback: when the cost or rules change the card settles like a dropped sheet, the cost ticks and the rules
-   show in ember ink for a moment (data-fresh). Reduced motion removes the movement and keeps the colour. */
+   show in ember ink for a moment (data-fresh). The movement runs only when motion is welcome (the system setting and
+   the player's own Motion setting); reduced motion keeps the colour. */
 @keyframes forge-settle-a { 0% { translate: 0 -4px; box-shadow: 0 10px 18px var(--pf-shadow-ink); } 100% { translate: 0 0; box-shadow: none; } }
 @keyframes forge-settle-b { 0% { translate: 0 -4px; box-shadow: 0 10px 18px var(--pf-shadow-ink); } 100% { translate: 0 0; box-shadow: none; } }
 @keyframes forge-tick-a { 40% { scale: 1.18; } }
 @keyframes forge-tick-b { 40% { scale: 1.18; } }
-:root:not([data-motion="reduced"]) .forge-preview[data-pulse="a"] .pf-face { animation: forge-settle-a .16s ease-out; }
-:root:not([data-motion="reduced"]) .forge-preview[data-pulse="b"] .pf-face { animation: forge-settle-b .16s ease-out; }
-:root:not([data-motion="reduced"]) [data-pulse="a"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-a .24s ease-out; }
-:root:not([data-motion="reduced"]) [data-pulse="b"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-b .24s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="a"] .pf-face { animation: forge-settle-a .16s ease-out; }
+  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="b"] .pf-face { animation: forge-settle-b .16s ease-out; }
+  :root:not([data-motion="reduced"]) [data-pulse="a"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-a .24s ease-out; }
+  :root:not([data-motion="reduced"]) [data-pulse="b"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-b .24s ease-out; }
+  :root:not([data-motion="reduced"]) .forge-prop-shelf > summary::before { transition: rotate .15s ease; }
+}
 .forge-preview .pf-face-rules p, .forge-dock-copy > span { transition: color .45s ease-out; }
 [data-fresh] :is(.pf-face-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  :is(.forge-preview, .forge-dock)[data-pulse] :is(.pf-face, .pf-face-coin, .forge-dock-cost) { animation: none; }
-  .forge-prop-shelf > summary::before { transition: none; }
-}
 
 @media (max-width: 860px) {
   /* The first screen is the editor: the hero keeps its eyebrow, a small title and "How it works". */
@@ -139,9 +143,9 @@
   .forge-page .forge-hero h1 { margin: 2px 0 0; font-size: 28px; }
   .forge-hero .page-hero-intro:not(.is-open) { display: none; }
   .forge-pages .page-tabs button { min-height: 46px; padding: 8px 10px; }
-  .forge-starters .forge-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .forge-starters .forge-chips button { flex: none; padding: 0 11px; }
-  .forge-starters .forge-chips small { display: none; }
+  /* The four ways to start sit as a 2 x 2 grid: all visible, nothing scrolls sideways. */
+  .forge-starters .forge-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forge-starters .forge-chips button { padding: 0 10px; }
   .forge-dock-thumb .pf-face-forged { display: none; }
   .forge-desk { grid-template-columns: minmax(0, 1fr); }
   .forge-preview { display: none; }
@@ -164,5 +168,5 @@
   body:has(.forge-page) .back-to-top { display: none; }
   /* Focus and scrolled-to controls stop clear of the dock and the thumb bar. */
   html:has(.forge-page) { scroll-padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.forge-page) .paper-toast-stack { top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 28px); }
 }

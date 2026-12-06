@@ -8,7 +8,7 @@ import { serializeRoute } from "./routing";
 export function RequisitionSlip({ design }: { design: ForgeDesign }) {
   const parts = costPartsOf(design);
   return <figure className="forge-slip" aria-label="Requisition slip: how the Forge set the Focus cost">
-    <figcaption className="forge-slip-head"><span>Requisition · Focus</span><span aria-hidden="true">No. {String(costOf(design)).padStart(2, "0")}</span></figcaption>
+    <figcaption className="forge-slip-head"><span>Requisition · Focus</span></figcaption>
     <ol className="forge-slip-lines">{parts.map((part, index) => <li key={part.label}>
       <span>{part.label}</span><i aria-hidden="true" /><b>{formatFocus(part.value, index > 0)}</b>
     </li>)}</ol>

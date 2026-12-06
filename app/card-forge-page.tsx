@@ -11,7 +11,9 @@ import { BINDER_MATCH, BINDER_SIZE, blankDesign, cleanDesign, costOf, decodeDesi
 import type { Scene } from "./forge-scene";
 import { emptyHistory, recordEdit, redoEdit, undoEdit, type History } from "./forge-history";
 import { ForgeArtDesk } from "./forge-art-desk";
-import { ForgeRulesPanel, ForgeStarters } from "./forge-rules-panel";
+import { ForgeRulesPanel } from "./forge-rules-panel";
+import { ForgePlayPanel } from "./forge-play-panel";
+import { ForgeBinderPanel } from "./forge-binder-panel";
 import { ForgeProofDock, type DockAction } from "./forge-proof-dock";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { careerStore } from "./career";
@@ -114,19 +116,27 @@ function useChangeFeedback(signature: string) {
   return { pulse: count ? (count % 2 ? "a" : "b") : undefined, fresh };
 }
 
+type ForgeToast = Omit<ToastInput, "eyebrow" | "group">;
+/** A toast as the status region says it. */
+const spoken = (input: ForgeToast) => `${input.title}. ${input.message ?? ""}`.trim();
+const NOT_KEPT: ForgeToast = { kind: "warning", title: "Not saved", message: "This browser is not keeping records (or the picture is too large).", duration: 3600 };
+
 const sameDesign = (a: ForgeDesign, b: ForgeDesign) => JSON.stringify(a) === JSON.stringify(b);
 
 export function CardForgePage({ code }: { code?: string }) {
   const pushToast = usePaperToast();
-  /**
-   * Forge news: one Forge toast at a time (the "forge" group, each replacing the last), always also said in the status
-   * region. On phones a confirmation is shown by the dock itself ("Filed ✓"), so no toast lands on the editor there;
-   * warnings still raise one.
-   */
-  const toast = (input: Omit<ToastInput, "eyebrow" | "group">) => {
-    say(`${input.title}. ${input.message ?? ""}`.trim());
-    if (input.kind === "stamp" && window.matchMedia(DOCK_MEDIA).matches) return;
+  const [message, setMessage] = useState("");
+  // A repeated message gets a trailing no-break space, so the status region still announces it.
+  const say = (text: string) => setMessage((previous) => (previous === text ? `${text}\u00a0` : text));
+  /** Forge news: one Forge toast at a time (the "forge" group, each replacing the last), always also said in the status region. */
+  const toast = (input: ForgeToast) => {
+    say(spoken(input));
     pushToast({ eyebrow: "Card Forge", group: "forge", ...input });
+  };
+  /** A save confirmed: on phones the dock already shows it ("Filed ✓"), so only the status region says it there. */
+  const confirmSaved = (input: ForgeToast) => {
+    if (window.matchMedia(DOCK_MEDIA).matches) say(spoken(input));
+    else toast(input);
   };
   const [desk, setDesk] = useState<Desk>(() => openingDesk(code));
   const { design, openId, fromShare } = desk;
@@ -134,13 +144,10 @@ export function CardForgePage({ code }: { code?: string }) {
   const [tab, chooseTab] = usePageTab(TABS, TAB_KEY, code ? "rules" : undefined);
   const [history, setHistory] = useState<History<Scene>>(emptyHistory);
   const [selected, setSelected] = useState<number | null>(null);
-  const [message, setMessage] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
   const focusName = useRef(false);
   useEffect(() => keepDraft(desk), [desk]);
 
-  // A repeated message gets a trailing no-break space, so the status region still announces it.
-  const say = (text: string) => setMessage((previous) => (previous === text ? `${text}\u00a0` : text));
   const update = (patch: Partial<ForgeDesign>) => setDesk((current) => ({ ...current, design: cleanDesign({ ...current.design, ...patch }) }));
   const load = (next: ForgeDesign, from: Omit<Desk, "design">, announcement: string) => {
     setDesk({ design: cleanDesign(next), ...from });
@@ -183,12 +190,21 @@ export function CardForgePage({ code }: { code?: string }) {
   const save = () => {
     const savedAt = new Date().toISOString();
     const entry: Saved = savedEntry ? { ...savedEntry, savedAt, design } : { id: `forge-${Date.now()}`, savedAt, design };
-    const evicts = !savedEntry && binder.length >= BINDER_SIZE;
+    const evicted = !savedEntry && binder.length >= BINDER_SIZE ? binder.at(-1) : undefined;
     const result = writeBinder(savedEntry ? binder.map((other) => other.id === entry.id ? entry : other) : [entry, ...binder]);
     setBinder(result.list);
-    if (!result.ok) { toast({ kind: "warning", title: "Not saved", message: "This browser is not keeping records (or the picture is too large).", duration: 3600 }); return; }
+    if (!result.ok) { toast(NOT_KEPT); return; }
     setDesk((current) => ({ ...current, openId: entry.id, fromShare: false }));
-    toast({ kind: "stamp", title: savedEntry ? `${design.name}: changes filed` : `${design.name} filed`, message: evicts ? "The binder was full, so the oldest design made room." : "Saved in your binder on this device.", duration: 2800 });
+    const title = savedEntry ? `${design.name}: changes filed` : `${design.name} filed`;
+    // Losing a design is never only on the dock: the warning shows on every screen.
+    if (evicted) toast({ kind: "warning", title, message: `The binder was full, so the oldest design, ${evicted.design.name}, made room.`, duration: 5200 });
+    else confirmSaved({ kind: "stamp", title, message: "Saved in your binder on this device.", duration: 2800 });
+  };
+  const removeSaved = (entry: Saved) => {
+    const result = writeBinder(binder.filter((other) => other.id !== entry.id));
+    setBinder(result.list);
+    if (!result.ok) { toast(NOT_KEPT); return; }
+    say(`${entry.design.name} removed from your binder.`);
   };
   const share = async () => {
     const link = `${window.location.origin}${window.location.pathname}#forge/${encodeDesign(design)}`;
@@ -207,34 +223,14 @@ export function CardForgePage({ code }: { code?: string }) {
   const { pulse, fresh } = useChangeFeedback(`${cost}|${rules}`);
   const announcement = useDebounced(`${design.name}: cost ${cost}. ${rules || "No effect yet."}`, ANNOUNCE_DELAY_MS);
 
+  const playBinder = () => launchForgeMatch(binder.slice(0, BINDER_MATCH.designs).map((entry) => entry.design), BINDER_MATCH.copies, fighterId);
+
   const panels: Record<ForgeTab, () => ReactNode> = {
     rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.length === 0} onStart={startFrom} say={say} />,
     art: () => <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value })} onUpload={upload} selected={selected} onSelect={setSelected}
       undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />,
-    play: () => <div className="forge-form">
-      <fieldset>
-        <legend>Test it on the mat</legend>
-        <label className="forge-wide"><span>Your fighter</span><select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select></label>
-        <button type="button" className="button primary forge-wide" onClick={() => launchForgeMatch([design], 3, fighterId)}>Test this card (three copies in your deck) <span aria-hidden="true">→</span></button>
-        <p className="forge-hint">A practice match against a random opponent. Test matches pay no Merit.</p>
-      </fieldset>
-      <fieldset>
-        <legend>Share or start again</legend>
-        <button type="button" className="button ghost forge-wide" onClick={share}>Copy a share link</button>
-        <button type="button" className="button ghost forge-wide" onClick={startOver}>Start over with a fresh card</button>
-      </fieldset>
-    </div>,
-    binder: () => <section className="forge-binder" aria-labelledby="forge-binder-title">
-      <h2 id="forge-binder-title">My binder <small>{binder.length}/{BINDER_SIZE}</small></h2>
-      {binder.length > 0 && <button type="button" className="button primary forge-binder-play" onClick={() => launchForgeMatch(binder.slice(0, BINDER_MATCH.designs).map((entry) => entry.design), BINDER_MATCH.copies, fighterId)}>Fight with my binder ({Math.min(binder.length, BINDER_MATCH.designs)} cards, {BINDER_MATCH.copies} copies each) <span aria-hidden="true">→</span></button>}
-      {binder.length === 0 ? <div className="forge-binder-empty">
-        <p className="forge-hint">Your binder is empty. Start from a template or a surprise, then Save: a playable card in two taps.</p>
-        <ForgeStarters onStart={(next, label) => { startFrom(next, label); chooseTab("rules"); }} />
-      </div> : <ul>{binder.map((entry) => <li key={entry.id} className={entry.id === openId ? "is-open" : ""}>
-        <button type="button" className="forge-binder-card" onClick={() => openSaved(entry)} aria-label={`Open ${entry.design.name}`}><CardFace card={faceOf(entry.design)} finish={entry.design.foil ? "foil" : "plain"} size="sm" /></button>
-        <button type="button" className="button ghost forge-binder-remove" onClick={() => setBinder(writeBinder(binder.filter((other) => other.id !== entry.id)).list)} aria-label={`Remove ${entry.design.name} from the binder`}>Remove</button>
-      </li>)}</ul>}
-    </section>,
+    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onShare={share} onStartOver={startOver} />,
+    binder: () => <ForgeBinderPanel binder={binder} openId={openId} onOpen={openSaved} onRemove={removeSaved} onPlay={playBinder} onStart={(next, label) => { startFrom(next, label); chooseTab("rules"); }} />,
   };
 
   return <main className="page-shell shell forge-page" aria-labelledby="forge-title">
