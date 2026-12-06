@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COVERAGES, coverageOf, deriveRates, meanUses, meanUsesWithWear, quarter } from "../redesign/shared-effects/lifetime.mjs";
-import { costByHouseRule, permanentPrice, wearPrice, wears } from "../redesign/shared-effects/standard.mjs";
+import { PERMANENT_PRICE_BAND, costByHouseRule, permanentPrice, permanentPriceFindings, wearPrice, wears } from "../redesign/shared-effects/standard.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const model = readJson("../redesign/shared-effects/lifetime-model.json");
@@ -77,4 +77,15 @@ test("Gear and every non-wearing family keep one price", () => {
     assert.equal(card.costCheck.byHouseRule, undefined, card.catalogId);
   }
   assert.ok(authored.some((card) => card.subtype === "Gear"));
+});
+
+test("R45 band findings name the band applied; a card with no known rarity is held to the Rare band", () => {
+  // Every-zone Armor at DEF 5 is far above any band, whatever the repricing step does to the printed cards.
+  const anyZoneArmor = wearing.find((card) => card.subtype === "Defense Equipment" && card.zone === "Any");
+  const outOfBand = { ...anyZoneArmor, rarity: "Common", stats: { ...anyZoneArmor.stats, "Armor DEF": 5 } };
+  const findingFor = (card) => permanentPriceFindings(card).find((finding) => finding.startsWith("R45"));
+  assert.match(findingFor(outOfBand), new RegExp(`above the ${outOfBand.rarity} band \\(${PERMANENT_PRICE_BAND[outOfBand.rarity]}\\)`));
+  assert.match(findingFor({ ...outOfBand, rarity: undefined }), /above the Rare band \(8\)/);
+  const inBand = wearing.find((card) => card.cost <= PERMANENT_PRICE_BAND.Common);
+  assert.equal(findingFor(inBand), undefined);
 });

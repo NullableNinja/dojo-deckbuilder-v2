@@ -279,9 +279,10 @@ const fractionUnderQuarter=total=>{const fraction=tidy(total-Math.floor(total));
  */
 export function permanentPriceFindings(card,priced=costCheck(card)){
  if(!wears(card))return [];
- const findings=[],fraction=fractionUnderQuarter(priced.total),band=PERMANENT_PRICE_BAND[card.rarity]??PERMANENT_PRICE_BAND.Rare;
+ // A rarity above Rare (or none) is held to the Rare band; the finding names the band actually applied.
+ const findings=[],fraction=fractionUnderQuarter(priced.total),bandRarity=Object.hasOwn(PERMANENT_PRICE_BAND,card.rarity)?card.rarity:'Rare',band=PERMANENT_PRICE_BAND[bandRarity];
  if(fraction!==null)findings.push(`R21: permanent price ${priced.total} rounds up by ${tidy(1-fraction)}`);
- if(priced.printedAcquisitionCost>band)findings.push(`R45: permanent price ${priced.printedAcquisitionCost} is above the ${card.rarity??'Common'} band (${band})`);
+ if(priced.printedAcquisitionCost>band)findings.push(`R45: permanent price ${priced.printedAcquisitionCost} is above the ${bandRarity} band (${band})`);
  return findings;
 }
 
