@@ -263,9 +263,13 @@
   .footer-inner p { margin: 0 auto 0 0; font-size: 12px; }
   .footer-inner > span { color: var(--pf-brass-on-ink); font-family: var(--pf-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
   .site-frame:has(.playtest-shell--live) .back-to-top { display: none; }
-  .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--pf-line-strong); border-radius: 50%; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); cursor: pointer; }
-  .back-to-top span { color: var(--pf-action); font-size: 18px; line-height: .8; }
-  .back-to-top b { font-family: var(--pf-mono); font-size: 7px; letter-spacing: .1em; text-transform: uppercase; }
+  /* A ghost paper tab, like .button.ghost: ink border, hard offset shadow, readable mono label. */
+  .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px 0 12px; border: 1.5px solid var(--pf-ink); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 4px 5px 0 var(--pf-line-strong); font-family: var(--pf-mono); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, background .14s ease; }
+  .back-to-top:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--pf-line-strong); background: var(--pf-surface); }
+  .back-to-top:active { transform: translate(0, 0); box-shadow: none; }
+  .back-to-top span { color: var(--pf-action-text); font-size: 16px; font-weight: 900; line-height: 1; }
+  .back-to-top b { font-size: 12px; font-weight: 850; letter-spacing: .1em; line-height: 1; text-transform: uppercase; }
+  @media (prefers-reduced-motion: reduce) { .back-to-top, .back-to-top:hover { transition: none; transform: none; } }
 
     .quick-section h2, .combat-primer h2, .quick-footer-card h2, .priority-panel h2, .rulings-heading h2, .judge-procedure h2, .new-rule-panel h2 { margin: 0; color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(34px, 4vw, 56px); line-height: .93; letter-spacing: 0; text-transform: uppercase; }
 
@@ -1603,7 +1607,9 @@
 @layer responsive {
   @media (max-width: 860px) {
     .site-footer { padding-bottom: 0; }
-    .back-to-top { bottom: 18px; }
+    /* Touch widths: a compact stacked tab (arrow over label) so it fits the 72px gutter the Play ready bar leaves. */
+    .back-to-top { bottom: 18px; width: 52px; height: 52px; flex-direction: column; gap: 4px; padding: 0; }
+    .back-to-top b { font-size: 10px; letter-spacing: .08em; }
     .profile-menu-button span { display: grid; }
     .profile-menu-button b { max-width: 110px; }
     .profile-menu-button small { font-size: 9px; }
