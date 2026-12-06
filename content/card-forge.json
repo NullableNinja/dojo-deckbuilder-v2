@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `templates` (starting designs for an empty binder), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props).",
   "kinds": {
     "Attack": {
       "stat": "Attack Power",
@@ -64,7 +64,8 @@
         "duration": "immediate",
         "effect": "core.draw",
         "action": "draw"
-      }
+      },
+      "help": "Take cards from your deck into your hand."
     },
     {
       "id": "focus",
@@ -82,7 +83,8 @@
         "duration": "immediate",
         "effect": "core.gainFocus",
         "action": "gainFocus"
-      }
+      },
+      "help": "Focus is what you spend to buy cards and pay for plays."
     },
     {
       "id": "weaken",
@@ -101,7 +103,8 @@
         "resolver": "attack.targetNextAttackPenalty",
         "effect": "combat.modifyAttackPower",
         "action": "modifyAttackPower"
-      }
+      },
+      "help": "Their next Attack this round lands softer, so it is easier to block or survive."
     },
     {
       "id": "counter",
@@ -118,7 +121,8 @@
         "duration": "immediate",
         "effect": "combat.dealDamage",
         "action": "dealDamage"
-      }
+      },
+      "help": "Damage straight to the attacker; Guard and armor do not stop it."
     },
     {
       "id": "riposte",
@@ -136,7 +140,8 @@
         "resolver": "defense.delayedAttackModifier",
         "effect": "combat.modifyAttackPower",
         "action": "modifyAttackPower"
-      }
+      },
+      "help": "Block, then hit back harder against the same fighter this round."
     },
     {
       "id": "power",
@@ -152,7 +157,8 @@
         "target": "source",
         "duration": "nextAttack",
         "action": "modifyAttackPower"
-      }
+      },
+      "help": "Your next Attack this turn hits harder."
     },
     {
       "id": "speed",
@@ -168,7 +174,8 @@
         "target": "self",
         "duration": "endOfRound",
         "action": "modifySpeed"
-      }
+      },
+      "help": "Faster fighters act first in a clash until the round ends."
     },
     {
       "id": "inkblot",
@@ -322,5 +329,220 @@
   ],
   "zoneCost": {
     "Any": 0.5
-  }
+  },
+  "templates": [
+    {
+      "id": "jab",
+      "name": "Jab",
+      "kind": "Attack",
+      "zone": "High",
+      "power": 2,
+      "effects": [
+        {
+          "id": "draw",
+          "amount": 1
+        }
+      ],
+      "flavor": "Quick, quiet, and filed before lunch.",
+      "scene": {
+        "layers": [
+          {
+            "kind": "cast",
+            "id": "alice",
+            "pose": "punch-high",
+            "x": 0.36,
+            "y": 1,
+            "scale": 1,
+            "flip": false
+          },
+          {
+            "kind": "cast",
+            "id": "dummy",
+            "pose": "hit-high",
+            "x": 0.7,
+            "y": 1,
+            "scale": 0.9,
+            "flip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "brace",
+      "name": "Brace",
+      "kind": "Defense",
+      "zone": "Mid",
+      "power": 3,
+      "effects": [
+        {
+          "id": "counter",
+          "amount": 1
+        }
+      ],
+      "flavor": "Feet planted. Elbows in. Stapler ready.",
+      "scene": {
+        "layers": [
+          {
+            "kind": "cast",
+            "id": "bob",
+            "pose": "block-mid",
+            "x": 0.5,
+            "y": 1,
+            "scale": 1.05,
+            "flip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "breathe",
+      "name": "Breathe",
+      "kind": "Kata",
+      "effects": [
+        {
+          "id": "focus",
+          "amount": 1
+        },
+        {
+          "id": "power",
+          "amount": 1
+        }
+      ],
+      "flavor": "In through the nose. Out through the inbox.",
+      "scene": {
+        "layers": [
+          {
+            "kind": "cast",
+            "id": "form",
+            "pose": "focus",
+            "x": 0.5,
+            "y": 1,
+            "scale": 1,
+            "flip": false
+          },
+          {
+            "kind": "prop",
+            "id": "coffee-mug",
+            "x": 0.82,
+            "y": 0.98,
+            "scale": 0.6,
+            "flip": false
+          }
+        ]
+      }
+    }
+  ],
+  "backdrops": [
+    {
+      "id": "plain",
+      "label": "Plain paper"
+    },
+    {
+      "id": "ink-wash",
+      "label": "Ink wash"
+    },
+    {
+      "id": "carpet",
+      "label": "Office carpet"
+    },
+    {
+      "id": "graph",
+      "label": "Graph paper"
+    },
+    {
+      "id": "blinds",
+      "label": "Window blinds"
+    },
+    {
+      "id": "burst",
+      "label": "Ember burst"
+    }
+  ],
+  "stagePresets": [
+    {
+      "id": "duel",
+      "label": "Duel",
+      "scene": {
+        "layers": [
+          {
+            "kind": "cast",
+            "id": "alice",
+            "pose": "punch-mid",
+            "x": 0.32,
+            "y": 1,
+            "scale": 1,
+            "flip": false
+          },
+          {
+            "kind": "cast",
+            "id": "bob",
+            "pose": "block-mid",
+            "x": 0.7,
+            "y": 1,
+            "scale": 1,
+            "flip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ambush",
+      "label": "Ambush",
+      "scene": {
+        "layers": [
+          {
+            "kind": "prop",
+            "id": "swivel-chair",
+            "x": 0.76,
+            "y": 1,
+            "scale": 1.3,
+            "flip": true
+          },
+          {
+            "kind": "cast",
+            "id": "bob",
+            "pose": "ready",
+            "x": 0.72,
+            "y": 0.92,
+            "scale": 0.7,
+            "flip": true
+          },
+          {
+            "kind": "cast",
+            "id": "alice",
+            "pose": "jump-kick",
+            "x": 0.3,
+            "y": 0.82,
+            "scale": 1.15,
+            "flip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "solo",
+      "label": "Solo pose",
+      "scene": {
+        "layers": [
+          {
+            "kind": "cast",
+            "id": "alice",
+            "pose": "focus",
+            "x": 0.5,
+            "y": 1,
+            "scale": 1.2,
+            "flip": false
+          },
+          {
+            "kind": "prop",
+            "id": "rubber-stamp",
+            "x": 0.16,
+            "y": 1,
+            "scale": 0.7,
+            "flip": false
+          }
+        ]
+      }
+    }
+  ]
 }

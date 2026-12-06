@@ -15,12 +15,39 @@ const int = (value) => (Number.isInteger(value) ? value : NaN);
 const effectOf = (menu, id) => menu.effects.find((effect) => effect.id === id);
 const weightOf = (effect, kind) => effect.weightByKind?.[kind] ?? effect.weight;
 
-/** The Focus cost the menu sets for a spec (power, the kind's base and the zone's cost, then each effect's weight x amount; rounded up; capped). */
-export function customCardCost(menu, spec) {
+/** What one chosen effect adds to a spec's Focus cost, before rounding: its weight for the kind times its amount. */
+export function customEffectCost(menu, kindName, entry) {
+  const effect = effectOf(menu, entry?.id);
+  return effect ? weightOf(effect, kindName) * entry.amount : 0;
+}
+
+/**
+ * The Focus cost of a spec, part by part: the power, the kind's base, the zone's cost, each effect's weight x amount,
+ * then what rounding up adds and what the cap takes off. The parts always sum to customCardCost (it is their sum).
+ * [{ label: "Attack Power 4", value: 4 }, { label: "Attack", value: 1 }, { label: "Weaken their next Attack ×1", value: 0.5 }, { label: "Rounded up", value: 0.5 }]
+ */
+export function customCardCostParts(menu, spec) {
   const kind = menu.kinds[spec.kind];
-  const effects = (spec.effects ?? []).reduce((sum, entry) => { const effect = effectOf(menu, entry.id); return sum + (effect ? weightOf(effect, spec.kind) * entry.amount : 0); }, 0);
+  const parts = [];
+  if (kind?.stat) parts.push({ label: `${kind.stat} ${spec.power}`, value: spec.power });
+  parts.push({ label: spec.kind, value: kind?.baseCost ?? 1 });
   const zone = kind?.zone ? menu.zoneCost?.[spec.zone] ?? 0 : 0;
-  return Math.min(menu.maxCost, Math.ceil((kind?.stat ? spec.power : 0) + (kind?.baseCost ?? 1) + zone + effects));
+  if (zone) parts.push({ label: `${spec.zone} zone`, value: zone });
+  for (const entry of spec.effects ?? []) {
+    const effect = effectOf(menu, entry.id);
+    if (effect) parts.push({ label: `${effect.label} ×${entry.amount}`, value: customEffectCost(menu, spec.kind, entry) });
+  }
+  const raw = sumOf(parts);
+  const rounded = Math.ceil(raw);
+  if (rounded > raw) parts.push({ label: "Rounded up", value: rounded - raw });
+  if (rounded > menu.maxCost) parts.push({ label: `Capped at ${menu.maxCost}`, value: menu.maxCost - rounded });
+  return parts;
+}
+const sumOf = (parts) => parts.reduce((sum, part) => sum + part.value, 0);
+
+/** The Focus cost the menu sets for a spec: the sum of its cost parts (customCardCostParts), so there is one formula. */
+export function customCardCost(menu, spec) {
+  return sumOf(customCardCostParts(menu, spec));
 }
 
 /** The rules text for a spec, written from the menu: "If this Hits, draw 1 card and gain 1 Focus." */
@@ -63,7 +90,7 @@ export function customCardProblems(menu, spec) {
 }
 
 const clamp = (value, min, max, fallback) => { const number = Number(value); return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback; };
-/** The designer's art scene, bounded: up to 6 layers of cast or props (presentation only). */
+/** The designer's art scene, bounded: up to 6 layers of cast or props and an optional backdrop (presentation only). */
 function cleanArt(art) {
   const layers = Array.isArray(art?.scene?.layers) ? art.scene.layers : [];
   return {
@@ -72,6 +99,8 @@ function cleanArt(art) {
         kind: layer.kind, id: String(layer.id), pose: typeof layer.pose === "string" && SLUG.test(layer.pose) ? layer.pose : null,
         x: clamp(layer.x, 0, 1, 0.5), y: clamp(layer.y, 0, 1, 1), scale: clamp(layer.scale, 0.3, 2.5, 1), flip: Boolean(layer.flip),
       })),
+      // A backdrop is a named paper (drawn by the app from its tokens); carried only when one is chosen.
+      ...(SLUG.test(String(art?.scene?.backdrop ?? "")) ? { backdrop: art.scene.backdrop } : {}),
     },
   };
 }
@@ -121,4 +150,35 @@ export function normaliseCustomCardsOption(requested) {
   if (requested === undefined || requested === null) return null;
   if (!Array.isArray(requested) || requested.length > 12 || requested.some((spec) => !spec || typeof spec !== "object")) throw new Error("Table option customCards must be an array of up to 12 card specs");
   return requested.length ? requested.map((spec) => ({ ...spec, effects: (spec.effects ?? []).map((entry) => ({ id: entry.id, amount: entry.amount })) })) : null;
+}
+
+/** The comparable part of an effect record: a status by name, anything else by its action. */
+const effectKey = (record) => (record?.status ? `status:${record.status}` : record?.action ?? "");
+const printedEffects = (data, catalogId) => {
+  const entry = data.cardEffectById instanceof Map ? data.cardEffectById.get(catalogId) : data.cardEffectById?.[catalogId];
+  return entry?.effects ?? [];
+};
+
+/**
+ * The printed cards a spec is "priced like": printed Techniques of the same kind, nearest in Focus cost, then in power
+ * (Attack Power or Guard), then sharing the most effects; ties go by catalog ID, so the answer is always the same.
+ * `data` is { forge (the menu), cards, cardEffectById (a Map or a plain object) }.
+ */
+export function nearestPrintedCards(data, spec, count = 2) {
+  const menu = data.forge;
+  const kind = menu.kinds[spec.kind];
+  const cost = customCardCost(menu, spec);
+  const wanted = new Set((spec.effects ?? []).map((entry) => effectKey(effectOf(menu, entry.id)?.record)));
+  const stat = (card) => Number(card.stats?.[kind.stat]) || 0;
+  return data.cards
+    .filter((card) => !card.custom && card.cardType === "Technique" && card.subtype === spec.kind)
+    .map((card) => ({
+      card,
+      costGap: Math.abs(Number(card.fpCost) - cost),
+      powerGap: kind?.stat ? Math.abs(stat(card) - spec.power) : 0,
+      shared: new Set(printedEffects(data, card.catalogId).map(effectKey).filter((key) => wanted.has(key))).size,
+    }))
+    .sort((a, b) => a.costGap - b.costGap || a.powerGap - b.powerGap || b.shared - a.shared || a.card.catalogId.localeCompare(b.card.catalogId))
+    .slice(0, count)
+    .map(({ card, shared }) => ({ catalogId: card.catalogId, name: card.name, fpCost: Number(card.fpCost), power: kind?.stat ? stat(card) : null, shared }));
 }

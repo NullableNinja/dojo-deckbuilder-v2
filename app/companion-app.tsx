@@ -581,7 +581,8 @@ export default function CompanionApp() {
   const pushToast = useCallback((input: ToastInput) => {
     toastSequence += 1;
     const toast = { ...input, duration: input.duration ?? Number(presentationPreferences.toastDuration), id: toastSequence };
-    setToasts((current) => [...current.filter((entry) => entry.title !== toast.title), toast].slice(-4));
+    const replaces = (entry: PaperToast) => entry.title === toast.title || (toast.group !== undefined && entry.group === toast.group);
+    setToasts((current) => [...current.filter((entry) => !replaces(entry)), toast].slice(-4));
   }, [presentationPreferences.toastDuration]);
   const dismissToast = useCallback((id: number) => setToasts((current) => current.filter((toast) => toast.id !== id)), []);
   // Once per visit, on the way in, remind the player that Booster Tickets are waiting. Never during a match or on the pages that already show them.

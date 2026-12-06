@@ -79,7 +79,7 @@ function Art({ card }: { card: FaceCard }) {
   const url = card.artUrl ?? ART.get(card.catalogId);
   if (url) return <img src={url} alt="" loading="lazy" decoding="async" />;
   // A Card Forge scene: the cast and props as the designer placed them.
-  if (card.art?.scene?.layers.length) return <ForgeScene scene={card.art.scene} />;
+  if (card.art?.scene?.layers.length || card.art?.scene?.backdrop) return <ForgeScene scene={card.art.scene} />;
   const cast = (card.art?.castIds ?? []).map((id) => CAST.get(CAST_FILE[id])).filter(Boolean).slice(0, 2) as string[];
   return <div className="pf-face-cast" data-count={cast.length} data-chosen={card.series ? "" : undefined}>
     {cast.map((src, index) => <img key={index} src={src} alt="" loading="lazy" decoding="async" />)}

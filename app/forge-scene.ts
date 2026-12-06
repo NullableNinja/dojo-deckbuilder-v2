@@ -17,7 +17,8 @@ export type SceneLayer = {
   /** Mirrored left to right. */
   flip: boolean;
 };
-export type Scene = { layers: SceneLayer[] };
+/** The layers, front last, and the paper behind them (a backdrop id from the Forge menu; none is plain). */
+export type Scene = { layers: SceneLayer[]; backdrop?: string };
 
 export const MAX_LAYERS = 6;
 export const SCALE_RANGE = { min: 0.3, max: 2.5 };
@@ -31,7 +32,9 @@ const round = (value: number) => Math.round(value * 1000) / 1000;
 /** A scene within bounds, whatever it came from; layers whose files are missing are kept (they may arrive later). */
 export function cleanScene(raw: unknown): Scene {
   const layers = Array.isArray((raw as Scene | null)?.layers) ? (raw as Scene).layers : [];
+  const backdrop = String((raw as Scene | null)?.backdrop ?? "");
   return {
+    ...(SLUG.test(backdrop) ? { backdrop } : {}),
     layers: layers.slice(0, MAX_LAYERS).filter((layer) => layer && (layer.kind === "cast" || layer.kind === "prop") && SLUG.test(String(layer.id))).map((layer) => ({
       kind: layer.kind, id: String(layer.id),
       pose: layer.kind === "cast" && typeof layer.pose === "string" && SLUG.test(layer.pose) ? layer.pose : null,
