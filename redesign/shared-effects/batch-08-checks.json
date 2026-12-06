@@ -1,6 +1,7 @@
 {
   "pass": true,
   "source": "batches/08-gear-consumables-002-050.json",
+  "priceFindings": 0,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,

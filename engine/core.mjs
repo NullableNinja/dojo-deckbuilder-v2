@@ -1,7 +1,7 @@
 import { attackPower, chooseAttack, chooseDefense, choosePractice, choosePurchase, cost, focus, guard } from "./bots.mjs";
 import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./combo-runtime.mjs";
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
-import { effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
+import { applyHouseRuleCosts, effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
 import { applyExperiments } from "./experiments.mjs";
 import { applyCustomCards } from "./custom-cards.mjs";
 
@@ -216,10 +216,12 @@ export function resolveMode(definition, requested = null) {
 export class Game {
   constructor(data, { seed = 1, strategies = ["balanced", "balanced"], characters = [], mode = null, players: playerCount = null, rosters = [], teams = null, table = {} } = {}) {
     // Table options (definition.tableOptions) are resolved first: house rules can change the definition,
-    // and experiments (engine/experiments.mjs) can add or retune cards.
-    this.tableOptions = resolveTableOptions(data.definition, table);
+    // and experiments (engine/experiments.mjs) can add or retune cards. A house rule may also set the price a card
+    // is bought at (its fpCostByHouseRule), so every later reader of fpCost (Market, discounts, bots) sees that price.
+    this.tableOptions = resolveTableOptions(data.definition, table, data.edition);
     data = applyExperiments(data, this.tableOptions.experiments);
     data = applyCustomCards(data, this.tableOptions.customCards);
+    data = applyHouseRuleCosts(data, this.tableOptions.houseRules);
     this.data = data;
     this.definition = effectiveDefinition(data.definition, this.tableOptions);
     this.cardPool = this.resolveCardPool(this.tableOptions.cardPool);
@@ -2445,6 +2447,8 @@ export class Game {
 
   purchaseCost(player, card) { return this.purchasePlan(player, card).price; }
 
+  // "Printed cost" thresholds (minimumPrintedCost) read the card's active price: under a house rule that reprices a
+  // card (applyHouseRuleCosts in engine/table-options.mjs) that is the price this table prints for it.
   discountQualifies(player, status, card) {
     if (status.cardType && ![card.cardType, card.subtype, card.category].includes(status.cardType)) return false;
     if (status.minimumPrintedCost && cost(card) < status.minimumPrintedCost) return false;
@@ -3399,7 +3403,7 @@ export class Game {
   }
 
   // Quick Duel results omit `setup` (bit-for-bit legacy output) unless a table option changed it.
-  result() { return { ...(this.legacyQuickDuel ? {} : { setup: structuredClone(this.setup), winningTeam: this.winningTeam ?? null }), ...(this.legacyQuickDuel && !tableOptionsAreDefault(this.data.definition, this.tableOptions) ? { setup: structuredClone(this.setup) } : {}), seed: this.seed, winner: this.winner, reason: this.reason, rounds: this.round, turns: this.turns, phase: this.phase, players: this.players.map((player) => ({ id: player.id, strategy: player.strategy, hp: player.hp, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], promotionHistory: structuredClone(player.promotionHistory), learnedCombos: player.learnedCombos.map((card) => card.catalogId), comboTriggered: Boolean(player.comboTriggeredThisGame), promotions: player.promotionHistory.length, purchases: player.purchases, plays: player.plays, openingPurchase: player.openingPurchase, firstMarketPurchaseRound: player.firstMarketPurchaseRound, firstNonStarterCardPlayedRound: player.firstNonStarterCardPlayedRound })), cards: [...this.cardStats.values()], telemetry: { ...this.telemetry }, invariantFailures: this.checkInvariants(), unsupportedEffects: this.telemetry.unsupportedEffects, decisions: this.decisions, events: this.events, state: this.getState() }; }
+  result() { return { ...(this.legacyQuickDuel ? {} : { setup: structuredClone(this.setup), winningTeam: this.winningTeam ?? null }), ...(this.legacyQuickDuel && !tableOptionsAreDefault(this.data.definition, this.tableOptions, this.data.edition) ? { setup: structuredClone(this.setup) } : {}), seed: this.seed, winner: this.winner, reason: this.reason, rounds: this.round, turns: this.turns, phase: this.phase, players: this.players.map((player) => ({ id: player.id, strategy: player.strategy, hp: player.hp, xp: player.xp, beltIndex: player.beltIndex, completedTasks: [...player.completedTasks], promotionHistory: structuredClone(player.promotionHistory), learnedCombos: player.learnedCombos.map((card) => card.catalogId), comboTriggered: Boolean(player.comboTriggeredThisGame), promotions: player.promotionHistory.length, purchases: player.purchases, plays: player.plays, openingPurchase: player.openingPurchase, firstMarketPurchaseRound: player.firstMarketPurchaseRound, firstNonStarterCardPlayedRound: player.firstNonStarterCardPlayedRound })), cards: [...this.cardStats.values()], telemetry: { ...this.telemetry }, invariantFailures: this.checkInvariants(), unsupportedEffects: this.telemetry.unsupportedEffects, decisions: this.decisions, events: this.events, state: this.getState() }; }
 }
 
 export const createGame = (data, config = {}) => new Game(data, config);

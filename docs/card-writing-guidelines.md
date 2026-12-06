@@ -109,7 +109,7 @@ Cost every card with one formula, the way the Card Forge does, and publish the t
 Ranges that keep matches readable:
 
 - **Fighter HP 25.** A single card should not deal more than **8** damage, and a whole turn should rarely pass **12**
-  (about half of a fighter). Today's matches last about 6 rounds; aim to keep that.
+  (about half of a fighter). Today's matches last about 6 rounds (measured 6.3 across the whole roster, Dec 6); aim to keep that.
 - **Power 1–5, Guard 1–5, cost 1–9.** Power above 5 only on Legendary cards with a real cost.
 - **Card advantage is the strongest thing in the game.** Keep "draw" at 1–2 and never unconditional on a cheap card.
 - **Each family has a job.** Attacks deal damage; Defenses prevent it and punish; Katas set up the next Attack;
@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R44)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R46)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -243,6 +243,22 @@ them; the batch builders cannot produce a card that breaks them.
   damage, and a Hit needs damage left over, so by the time On Hit runs the defender has no Barrier left. An On Hit
   `removeStatus` of opposing Barrier is dead text and the validator refuses it. Use Crumpled (it adds damage before
   Barrier absorbs), a start-of-Yell removal, or an Attack's As you play.
+- **R45 Permanent Equipment price (Durability house rule plan, step 1).** Item wear (Durability) is an optional house
+  rule, off by default, so a Weapon or Armor normally lasts the whole match and prints its permanent price as its cost:
+  base, plus its lasting stat × the permanent rate per point for its coverage, plus its `onHit`/`onBlock` riders × the
+  permanent rider factor for its coverage (Reimburse likewise, scaled from its ×1.5 price), plus every other term as
+  before (start-of-Yell and Hide riders ×3, `onEquip` and once-per-game ×1, Focus Value, cross-family). Quality has no
+  effect on it. The rates are never hand-set: `node redesign/shared-effects/balance-probe.mjs --lifetime` measures how
+  often items are used per match when they never break (400 seeded Master matches across the whole roster) and writes
+  `redesign/shared-effects/lifetime-model.json`; `lifetime.mjs` derives the rates from its histograms (today: Weapon 3
+  per point and rider ×2.25; Armor one zone 1.25 and ×1.75, two zones 2.75 and ×2.5, every zone 4.25 and ×3, capped at
+  Gear's ×3). Band: at most 7 for a Common and 8 for a Rare. R21 and R32 are read at this price. Until the repricing
+  step, R21 and the band are reported (`check-batch.mjs`, `checks.json`), not enforced.
+- **R46 Wear price.** Derived, never authored: the price a table pays under the Durability house rule, printed beside
+  the permanent one (`costByHouseRule.durability`; `fpCostByHouseRule` in the edition pack, which the engine charges
+  while the rule is on). It is the R22/R27/R33/R39 price, except that Quality's multiplier never prices a stat point
+  above the permanent rate (an item never costs more because it can break), clamped to 1..the permanent price. R22,
+  R27, R33 and R39 now define this price. Gear never wears and has one price.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

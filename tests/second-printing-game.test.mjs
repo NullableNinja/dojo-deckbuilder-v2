@@ -23,8 +23,10 @@ const base = await loadGameData();
 const data = createSecondPrintingData(base, pack);
 const fighters = base.cards.filter((card) => card.cardType === "Character");
 
-function newGame(seed = 7) {
-  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]] });
+/** Durability (item wear) is a house rule, off by default: tests about wear and breaks switch it on. */
+const DURABILITY = { houseRules: ["durability"] };
+function newGame(seed = 7, table = {}) {
+  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]], table });
   for (const player of game.players) { player.deck.push(...player.hand.splice(0)); }
   return game;
 }
@@ -215,7 +217,7 @@ test("Denied trims the next own-turn printed Focus by 1", () => {
 });
 
 test("durability: an item used in an action wears once and can break, from the game's seeded dice", () => {
-  const game = newGame();
+  const game = newGame(7, DURABILITY);
   const me = game.players[0];
   const item = game.cardInstance({ ...data.byId.get(base.definition.starterDeck[0].catalogId), catalogId: "TEST-ITEM", subtype: "Weapon", quality: "Flimsy" });
   me.equipment.push(item);
@@ -668,7 +670,7 @@ const equip = (game, seat, catalogId) => { const card = game.cardInstance(data.b
 const useIt = (pending) => pending.options.find((option) => /use it/i.test(option.label))?.id;
 
 for (const seed of [61, 64, 65]) test(`Phase 4 wave 9: Coat-Hook Swords staples the opponent at the zone of the strike that Hit (seed ${seed})`, () => {
-  const game = newGame(seed);
+  const game = newGame(seed, DURABILITY);
   const me = toYell(game);
   equip(game, me.id, "DDB-WPN-CORE-030");
   const guard = give(game, me.id, "DDB-STA-CORE-009");

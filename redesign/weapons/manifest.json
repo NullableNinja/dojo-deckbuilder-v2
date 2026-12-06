@@ -193,6 +193,9 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-wpn-core-001__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -244,30 +247,59 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 4,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             },
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "quality": "Industrial",
-          "qualityMultiplier": 2,
-          "total": 6.6,
+          "total": 6.65,
           "marketEquivalent": 7,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
-          "printedAcquisitionCost": 7
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3.15 effects = 6.65 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 3,
+              "statPerPoint": 3,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                },
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 5.6,
+              "marketEquivalent": 6,
+              "arithmetic": "0.5 base + 3 lasting Attack Bonus (x2 Industrial, capped at the permanent 3) + 0 zone + 2.1 effects = 5.6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Industrial",
+              "qualityMultiplier": 2
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -312,7 +344,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Telescoping Presentation Pointer",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Denied.",
@@ -435,6 +467,9 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-wpn-core-002__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -475,21 +510,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.4,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.85,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.4,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -534,7 +593,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Thumbtack Dispenser",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Stapled, recording High.",
@@ -658,6 +717,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-003__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -699,21 +761,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -758,7 +844,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Proofreader's Ruler",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Denied.",
@@ -879,6 +965,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-004__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -919,21 +1008,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -978,7 +1091,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Binder-Ring Knuckles",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card. Once per turn.",
@@ -1106,6 +1219,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-005__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -1145,21 +1261,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1204,7 +1344,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Chipped Coffee Mug",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
@@ -1325,6 +1465,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-006__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -1365,21 +1508,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.25,
+              "total": 2.025
             }
           ],
-          "total": 4.35,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.025,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 4.35,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1424,7 +1591,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Badge-Reel Flail",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
@@ -1538,6 +1705,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-007__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -1573,7 +1743,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -1584,10 +1755,33 @@
               "total": 3
             }
           ],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 6,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1632,7 +1826,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Folding Desk Scissors",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your hand.",
@@ -1756,6 +1950,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-008__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -1795,26 +1992,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
             "destroyJunk": 2
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+              "provisionalPrices": {
+                "destroyJunk": 2
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1859,7 +2085,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Queue-Belt Chain",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Stapled, recording this strike's zone.",
@@ -1977,6 +2203,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-009__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -2012,21 +2241,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.7,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2071,7 +2324,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Rubber Mallet of Calibration",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
@@ -2192,6 +2445,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-010__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -2232,21 +2488,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2291,7 +2571,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Collapsible Queue Pole",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, draw 1 card. Once per turn.",
@@ -2419,6 +2699,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-011__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -2460,21 +2743,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2519,7 +2826,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Letter-Sorter Saber",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Ink Blot.",
@@ -2640,6 +2947,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-012__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -2679,21 +2989,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2738,7 +3072,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Staple-Remover Antlers",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Stapled from yourself.",
@@ -2852,6 +3186,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-013__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -2886,7 +3223,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -2897,10 +3235,33 @@
               "total": 1.8
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.8,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2945,7 +3306,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Dojo Mop",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
@@ -3095,6 +3456,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-014__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -3153,28 +3517,59 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             },
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 4.3,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.2,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                },
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3219,7 +3614,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Boardroom Dragon Gavel",
-        "cost": 6,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +2 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
@@ -3334,6 +3729,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-015__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -3369,7 +3767,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 4,
+          "stat": 6,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -3380,10 +3779,33 @@
               "total": 1.5
             }
           ],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.5 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 8,
+          "marketEquivalent": 8,
+          "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 8 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 4,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 6,
+              "marketEquivalent": 6,
+              "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3428,7 +3850,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Telescoping Desk Leg",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Crumpled.",
@@ -3552,6 +3974,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-016__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -3592,21 +4017,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.4,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.85,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.4,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3651,7 +4100,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Inbox Snow-Shovel Paddle",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card; then discard 1 card if able. Once per turn.",
@@ -3786,6 +4235,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-017__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -3830,21 +4282,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.4,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.85,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.4,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3889,7 +4365,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Emotional Support Brick",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 1 HP. Once per turn.",
@@ -4007,6 +4483,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-018__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -4041,7 +4520,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -4052,10 +4532,33 @@
               "total": 1.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHide",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 4.5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4100,7 +4603,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Paired Highlighters",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Laminate.",
@@ -4221,6 +4724,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-019__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -4260,21 +4766,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4319,7 +4849,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Executive Foam Sword",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: gain 1 Focus. Once per turn.",
@@ -4438,6 +4968,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-020__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -4472,21 +5005,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 0.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 0.6
+              "lifetimeFactor": 2.25,
+              "total": 0.9
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.9,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.9 effects = 4.9 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 0.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.6
+                }
+              ],
+              "total": 3.6,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.6 effects = 3.6 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4531,7 +5088,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Extension-Cord Nunchaku",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
@@ -4646,6 +5203,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-021__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -4680,21 +5240,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.3,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.2,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4739,7 +5323,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Folding Payroll Fan",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have 2 or fewer cards in hand, gain 2 Focus. Once per turn.",
@@ -4866,6 +5450,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-022__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -4906,21 +5493,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4965,7 +5576,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Folding Chair of Destiny",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +2 Power.",
@@ -5065,6 +5676,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-023__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -5087,13 +5701,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 4,
+          "stat": 6,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.5,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0 effects = 6.5 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 4,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [],
+              "total": 4.5,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0 effects = 4.5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5138,7 +5768,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Folding-Sign Staff",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
@@ -5253,6 +5883,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-024__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -5287,7 +5920,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -5298,10 +5932,33 @@
               "total": 3
             }
           ],
-          "total": 5.5,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 6.5,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 6.5 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 5.5,
+              "marketEquivalent": 6,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 5.5 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5346,7 +6003,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Frozen Burrito",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 2 HP. Once per turn.",
@@ -5464,6 +6121,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-025__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -5498,7 +6158,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -5509,10 +6170,33 @@
               "total": 3
             }
           ],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHide",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 6,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5557,7 +6241,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Giant Foam Finger",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +2 Power on its first strike.",
@@ -5677,6 +6361,9 @@
         "artSource": "included image_gen precise reference correction",
         "artVersion": "ddb-wpn-core-026__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -5717,21 +6404,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5776,7 +6487,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Inbox-Divider Gladius",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
@@ -5920,6 +6631,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-027__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -5961,26 +6675,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.25,
+              "total": 2.025
             }
           ],
-          "total": 4.35,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 6.025,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+          "printedAcquisitionCost": 7,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 4.35,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+              "printedAcquisitionCost": 5,
+              "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+              "provisionalPrices": {
+                "searchDeck": 1.5
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6025,7 +6768,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Grandma's Wooden Spoon",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, your next Attack this turn gets +2 Power on its first strike.",
@@ -6148,6 +6891,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-028__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -6190,21 +6936,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6249,7 +7019,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Fire-Door Hatchet",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch.",
@@ -6371,6 +7141,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-029__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -6412,21 +7185,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.25,
+              "total": 2.025
             }
           ],
-          "total": 4.35,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.025,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 4.35,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6471,7 +7268,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Coat-Hook Swords",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
@@ -6586,6 +7383,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-030__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -6620,21 +7420,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.7,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6679,7 +7503,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Letter-Opening Foil",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 2 Paper Cut.",
@@ -6800,6 +7624,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-031__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -6840,21 +7667,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6899,7 +7750,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Whiteboard Marker Staff",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Ink Blot.",
@@ -7015,6 +7866,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-032__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -7049,21 +7903,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.7,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7108,7 +7986,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Correction-Tape Batons",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Ink Blot from yourself.",
@@ -7223,6 +8101,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-033__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -7257,7 +8138,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -7268,10 +8150,33 @@
               "total": 1.8
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.8,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7316,7 +8221,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Staple-Lifter Sickle",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, your next Attack this turn gets +2 Power on its first strike.",
@@ -7441,6 +8346,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-034__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -7483,21 +8391,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7542,7 +8474,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Breakroom Bench Plank",
-        "cost": 6,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: if the opponent has 1 or more Wet Floor, give the opponent 1 Crumpled.",
@@ -7669,6 +8601,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-035__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -7710,21 +8645,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 4,
+          "stat": 6,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 5.4,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.9 effects = 5.4 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7.85,
+          "marketEquivalent": 8,
+          "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 7.85 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 4,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 5.4,
+              "marketEquivalent": 6,
+              "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 5.4 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7769,7 +8728,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Box-Cutter Hook",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Paper Cut.",
@@ -7893,6 +8852,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-036__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -7934,21 +8896,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7993,7 +8979,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Boardroom Paper Katana",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
@@ -8107,6 +9093,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-037__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -8142,7 +9131,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -8153,10 +9143,33 @@
               "total": 3
             }
           ],
-          "total": 5.5,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 6.5,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 6.5 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 5.5,
+              "marketEquivalent": 6,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 5.5 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8201,7 +9214,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Ribbon-Cutting Scissors",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
@@ -8324,6 +9337,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-038__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -8365,21 +9381,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8424,7 +9464,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Keychain Kubotan",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have half your maximum HP or less, heal 2 HP. Once per turn.",
@@ -8549,6 +9589,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-039__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -8588,21 +9631,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8647,7 +9714,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Pushpin Throwing Kit",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Ink Blot.",
@@ -8768,6 +9835,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-040__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -8808,21 +9878,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8867,7 +9961,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Suspended Desk Pendulum",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Barrier from the opponent.",
@@ -8983,6 +10077,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-041__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -9017,7 +10114,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -9028,10 +10126,33 @@
               "total": 1.8
             }
           ],
-          "total": 4.3,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9076,7 +10197,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Parking-Lot Patience Stick",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order.",
@@ -9191,6 +10312,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-042__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -9225,7 +10349,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -9235,10 +10360,32 @@
               "total": 1.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onEquip",
+                  "base": 1.5,
+                  "conditionFactor": 1,
+                  "total": 1.5
+                }
+              ],
+              "total": 4.5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9283,7 +10430,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Municipal Training Tonfa",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
@@ -9414,6 +10561,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-043__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -9454,26 +10604,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
             "returnFromDiscard": 2
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+              "provisionalPrices": {
+                "returnFromDiscard": 2
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9518,7 +10697,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Mop-Handle Polearm",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
@@ -9639,6 +10818,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-044__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -9679,21 +10861,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.4,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.85,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.4,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9738,7 +10944,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Telephone-Cord Nunchaku",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Denied; then draw 1 card. Once per turn.",
@@ -9870,6 +11076,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-045__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -9915,21 +11124,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9974,7 +11207,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Orange Permit Puncher",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Scorch.",
@@ -10095,6 +11328,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-046__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -10135,21 +11371,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.25,
+              "total": 2.025
             }
           ],
-          "total": 4.35,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.025,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 4.35,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -10194,7 +11454,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Pocket Mechanical Pencil",
-        "cost": 3,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
@@ -10322,6 +11582,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-047__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -10363,23 +11626,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -10424,7 +11709,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Pool Noodle of Shame",
-        "cost": 2,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power.",
@@ -10524,6 +11809,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-048__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 2
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -10546,15 +11834,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [],
+              "total": 2,
+              "marketEquivalent": 2,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
+              "printedAcquisitionCost": 2,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -10599,7 +11901,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Retractable Laser Pointer",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Laminate.",
@@ -10722,6 +12024,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-049__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -10762,21 +12067,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.3,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.2,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -10821,7 +12150,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Receipt-Spindle Sai",
-        "cost": 3,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Stapled, recording Mid.",
@@ -10945,6 +12274,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-050__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -10986,23 +12318,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -11047,7 +12401,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Rolled-Up Rulebook",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Denied.",
@@ -11168,6 +12522,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-051__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -11208,21 +12565,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -11267,7 +12648,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Charging-Cable Rope Dart",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
@@ -11388,6 +12769,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-052__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -11428,21 +12812,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.4,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.85,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.4,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -11487,7 +12895,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Binder-Clip Trident",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Laminate.",
@@ -11608,6 +13016,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-053__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -11648,21 +13059,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -11707,7 +13142,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Paper-Ream Scythe",
-        "cost": 4,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your discard.",
@@ -11831,6 +13266,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-054__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -11870,28 +13308,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 3.3,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 6.2,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+          "printedAcquisitionCost": 7,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
             "destroyJunk": 2
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 3.3,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
+              "printedAcquisitionCost": 4,
+              "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+              "provisionalPrices": {
+                "destroyJunk": 2
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -11936,7 +13401,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Three-Section Tripod Staff",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
@@ -12051,6 +13516,9 @@
         "artSource": "included image_gen exact reference background correction",
         "artVersion": "ddb-wpn-core-055__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -12085,21 +13553,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.7,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -12144,7 +13636,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Utility-Knife Shortsword",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 2 Paper Cut.",
@@ -12265,6 +13757,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-056__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -12305,21 +13800,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -12364,7 +13883,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Bulldog-Clip Throwing Star",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Stapled, recording Low.",
@@ -12488,6 +14007,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-057__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -12529,21 +14051,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -12588,7 +14134,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Staff of Questionable Lineage",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
@@ -12732,6 +14278,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-058__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -12773,26 +14322,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.25,
+              "total": 2.025
             }
           ],
-          "total": 3.85,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 3.85 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 5.525,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 5.525 -> 6",
+          "printedAcquisitionCost": 6,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 3.85,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 3.85 -> 4",
+              "printedAcquisitionCost": 4,
+              "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+              "provisionalPrices": {
+                "searchDeck": 1.5
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -12837,7 +14415,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Tactical Baguette",
-        "cost": 3,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: heal 1 HP. Once per turn.",
@@ -12955,6 +14533,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-059__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -12989,23 +14570,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 0.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 0.6
+              "lifetimeFactor": 2.25,
+              "total": 0.9
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.6,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 4.9,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.9 effects = 4.9 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 0.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.6
+                }
+              ],
+              "total": 2.6,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13050,7 +14653,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Capped Letter Opener",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Laminate from yourself.",
@@ -13164,6 +14767,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-060__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -13198,7 +14804,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -13209,10 +14816,33 @@
               "total": 1.8
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.8,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13257,7 +14887,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Stapler-Grip Tekko",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
@@ -13375,6 +15005,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-061__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -13409,21 +15042,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.8,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13468,7 +15125,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Stapler-Handle Tonfa",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Crumpled.",
@@ -13591,6 +15248,9 @@
         "artSource": "included image_gen exact reference prop-connection correction",
         "artVersion": "ddb-wpn-core-062__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -13630,21 +15290,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13689,7 +15373,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Traffic Cone",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Wet Floor.",
@@ -13810,6 +15494,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-063__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -13850,21 +15537,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 3.9,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13909,7 +15620,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Retractable Lanyard Whip",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Denied.",
@@ -14024,6 +15735,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-064__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -14058,21 +15772,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0.5,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.25,
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.3,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.7,
+              "marketEquivalent": 4,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -14117,7 +15855,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Badge-Reel Yo-Yo",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
@@ -14231,6 +15969,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-core-065__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -14266,7 +16007,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -14277,10 +16019,33 @@
               "total": 1.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 4.5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -14321,7 +16086,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Leaky Fountain Pen",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Ink Blot.",
@@ -14436,6 +16201,9 @@
         "artSource": "included image_gen exact reference prop correction",
         "artVersion": "ddb-wpn-ppr-001__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -14470,7 +16238,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
@@ -14481,10 +16250,33 @@
               "total": 3
             }
           ],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 6,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -14525,7 +16317,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Envelope Edge",
-        "cost": 4,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Paper Cut; then draw 1 card. Once per turn.",
@@ -14657,6 +16449,9 @@
         "artSource": "included image_gen exact reference prop correction",
         "artVersion": "ddb-wpn-ppr-002__art-v3.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -14703,23 +16498,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 2,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 2.25,
+              "total": 2.7
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 3.8,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 3.8,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -14760,7 +16577,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Petty Cash Letter Opener",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
@@ -14918,6 +16735,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-ppr-003__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -14957,25 +16777,53 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 0.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.45
+              "lifetimeFactor": 2.25,
+              "total": 0.675
             }
           ],
           "keywords": [
             "Reimburse"
           ],
-          "keywordPrice": 1,
-          "total": 4.45,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
-          "printedAcquisitionCost": 5
+          "keywordPrice": 1.5,
+          "total": 6.175,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.675 effects + 1.5 Reimburse = 6.175 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 0.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.45
+                }
+              ],
+              "keywords": [
+                "Reimburse"
+              ],
+              "keywordPrice": 1,
+              "total": 4.45,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false,
@@ -15019,7 +16867,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Red Pen",
-        "cost": 3,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Crumpled.",
@@ -15143,6 +16991,9 @@
         "artSource": "included image_gen reference-based illustration",
         "artVersion": "ddb-wpn-ppr-004__art-v2.png",
         "zone": "—",
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ATK BONUS",
@@ -15184,23 +17035,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 3,
+          "statPerPoint": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 2.25,
+              "total": 1.35
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 5.35,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false

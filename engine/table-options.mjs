@@ -32,10 +32,19 @@ function resolveBoolean(declared, id, requested) {
   return requested;
 }
 
-function resolveHouseRules(definition, requested = []) {
+/** Every data set without an edition stamp is the First Printing (createSecondPrintingData stamps its own). */
+export const DEFAULT_EDITION = "first-printing";
+
+/** Whether a house-rule variant may be played in this edition: a variant without `editions` fits every edition. */
+const variantFitsEdition = (variant, edition) => !variant.editions || variant.editions.includes(edition);
+
+function resolveHouseRules(definition, requested = [], edition = DEFAULT_EDITION) {
   if (!Array.isArray(requested)) throw new Error("Table option houseRules must be an array of house-rule ids");
   const variants = houseRuleVariants(definition);
-  for (const id of requested) if (!variants.has(id)) throw new Error(`House rule ${id} has no engine variant in definition.tableOptions`);
+  for (const id of requested) {
+    if (!variants.has(id)) throw new Error(`House rule ${id} has no engine variant in definition.tableOptions`);
+    if (!variantFitsEdition(variants.get(id), edition)) throw new Error(`House rule ${id} is not part of the ${edition} (it plays only in ${variants.get(id).editions.join(", ")})`);
+  }
   // Canonical order, no duplicates: the same set of rules always produces the same setup.
   return [...variants.keys()].filter((id) => requested.includes(id));
 }
@@ -60,16 +69,17 @@ function resolveCardPool(requested) {
 
 /**
  * Merge the requested table options with the canonical defaults.
- * Unknown option ids are rejected so a typo never silently plays a different game.
+ * Unknown option ids are rejected so a typo never silently plays a different game, and so is a house rule that is
+ * not part of the table's edition (a variant's `editions`).
  */
-export function resolveTableOptions(definition, requested = {}) {
+export function resolveTableOptions(definition, requested = {}, edition = DEFAULT_EDITION) {
   const declared = optionDefinitions(definition);
   for (const id of Object.keys(requested ?? {})) if (!TABLE_OPTION_IDS.includes(id)) throw new Error(`Unknown table option ${id}`);
   const options = {
     tempo: resolveBoolean(declared, "tempo", requested?.tempo),
     locations: resolveBoolean(declared, "locations", requested?.locations),
     balancedMarket: resolveBoolean(declared, "balancedMarket", requested?.balancedMarket),
-    houseRules: resolveHouseRules(definition, requested?.houseRules ?? declared.get("houseRules")?.default ?? []),
+    houseRules: resolveHouseRules(definition, requested?.houseRules ?? declared.get("houseRules")?.default ?? [], edition),
   };
   // The full catalog is recorded by leaving the pool out, so setups, results and fingerprints of
   // tables without a pool stay exactly as they were before pools existed.
@@ -85,8 +95,8 @@ export function resolveTableOptions(definition, requested = {}) {
 }
 
 /** True when every option equals its canonical default. */
-export function tableOptionsAreDefault(definition, options) {
-  return JSON.stringify(options) === JSON.stringify(resolveTableOptions(definition, {}));
+export function tableOptionsAreDefault(definition, options, edition = DEFAULT_EDITION) {
+  return JSON.stringify(options) === JSON.stringify(resolveTableOptions(definition, {}, edition));
 }
 
 function setPath(target, path, value) {
@@ -125,7 +135,7 @@ export function effectiveDefinition(definition, options) {
   const effective = structuredClone(definition);
   const variants = houseRuleVariants(definition);
   for (const id of options.houseRules) {
-    const { id: _id, ...changes } = variants.get(id);
+    const { id: _id, editions: _editions, ...changes } = variants.get(id);
     for (const [kind, parameters] of Object.entries(changes)) {
       const apply = VARIANT_APPLIERS[kind];
       if (!apply) throw new Error(`House rule ${id} uses unsupported variant kind ${kind}`);
@@ -133,4 +143,35 @@ export function effectiveDefinition(definition, options) {
     }
   }
   return effective;
+}
+
+const repricedByRules = new WeakMap();
+
+/**
+ * The cards a table buys at the price its house rules set. A card may print a price per house rule
+ * (`fpCostByHouseRule`, e.g. a Second Printing Weapon's smaller Wear price under Durability); while that rule is on,
+ * its `fpCost` is that price and `printedFpCost` keeps the printed one, so the Market, purchase discounts, bots and
+ * effect programs all read the active price with no other change. Returns the canonical data unchanged when no card
+ * is repriced; otherwise a cached copy. The canonical data is never mutated. Two active rules repricing one card is
+ * refused, since no rule says which price wins.
+ */
+export function applyHouseRuleCosts(data, houseRules) {
+  const active = new Set(houseRules ?? []);
+  const priceFor = (card) => {
+    const rules = Object.keys(card.fpCostByHouseRule ?? {}).filter((id) => active.has(id));
+    if (rules.length > 1) throw new Error(`House rules ${rules.join(" and ")} both reprice ${card.catalogId}`);
+    return rules.length ? card.fpCostByHouseRule[rules[0]] : undefined;
+  };
+  if (!data.cards.some((card) => priceFor(card) !== undefined)) return data;
+  const key = [...active].sort().join("+");
+  const cached = repricedByRules.get(data)?.get(key);
+  if (cached) return cached;
+  const cards = data.cards.map((card) => {
+    const price = priceFor(card);
+    return price === undefined ? card : { ...card, fpCost: price, printedFpCost: card.fpCost };
+  });
+  const repriced = { ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])) };
+  if (!repricedByRules.has(data)) repricedByRules.set(data, new Map());
+  repricedByRules.get(data).set(key, repriced);
+  return repriced;
 }

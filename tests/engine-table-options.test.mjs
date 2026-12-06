@@ -75,7 +75,8 @@ test("unknown options, unknown house rules and non-boolean switches are rejected
 });
 
 test("house rules are de-duplicated into canonical order", () => {
-  const ids = tableOption(definition, "houseRules").variants.map((variant) => variant.id);
+  // Every variant this (First Printing) table may play: an edition-scoped one such as Durability is refused here.
+  const ids = tableOption(definition, "houseRules").variants.filter((variant) => !variant.editions || variant.editions.includes("first-printing")).map((variant) => variant.id);
   const game = new Game(data, { table: { houseRules: [...ids].reverse().concat(ids) } });
   assert.deepEqual(game.tableOptions.houseRules, ids);
 });

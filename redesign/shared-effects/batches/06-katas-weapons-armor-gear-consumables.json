@@ -327,27 +327,52 @@
     "designIntent": "Please retain the original receipt: Mid Hits spindle the opponent to the Mid lane.",
     "weakness": "Flimsy; only Mid Hits; Stapled can be removed by discarding a card.",
     "example": "A Mid Hit gives Stapled recording Mid.",
-    "cost": 3,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 3
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Stapled, recording Mid.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2.9,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 2.9,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+          "printedAcquisitionCost": 3,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -394,25 +419,52 @@
     "designIntent": "Page one: stop hitting the person who just hit you. Low Hits deny their next printed Focus.",
     "weakness": "Only Low Hits; Denied is capped at one.",
     "example": "A Low Hit gives Denied.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Denied.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -459,25 +511,52 @@
     "designIntent": "Unplug the charger or lose your footing: Low Hits wrap the ankle and spill the floor.",
     "weakness": "It occupies both Hands; only Low Hits.",
     "example": "A Low Hit gives Wet Floor.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.4,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.85,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -524,25 +603,52 @@
     "designIntent": "Your application has been clipped, folded and returned: Mid Hits seal the opponent in Laminate.",
     "weakness": "Only Mid Hits; Laminate obeys its reapply lock, and your next Hit tears it.",
     "example": "A Mid Hit gives Laminate.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Laminate.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -592,32 +698,62 @@
       "destroyJunk": 2
     },
     "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
-    "cost": 4,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your discard.",
     "costCheck": {
       "base": 0.5,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 3.3,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 6.2,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+      "printedAcquisitionCost": 7,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
         "destroyJunk": 2
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+          "provisionalPrices": {
+            "destroyJunk": 2
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -658,25 +794,52 @@
     "designIntent": "Fold the tripod, reopen the department: every Hit leaves a crease.",
     "weakness": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
     "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -723,25 +886,52 @@
     "designIntent": "The spare blade is the plan you just discarded: Low Hits leave two paper cuts.",
     "weakness": "Only Low Hits; Paper Cut is capped at 2.",
     "example": "A Low Hit gives 2 Paper Cut.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 2 Paper Cut.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -789,25 +979,52 @@
     "designIntent": "Throw one tool, catch up on procurement: Low Hits clip the opponent to the Low lane.",
     "weakness": "Only Low Hits; Stapled can be removed by discarding a card.",
     "example": "A Low Hit gives Stapled recording Low.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Stapled, recording Low.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -860,30 +1077,62 @@
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.25,
+          "total": 2.025
         }
       ],
-      "total": 3.85,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 3.85 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 5.525,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 5.525 -> 6",
+      "printedAcquisitionCost": 6,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
         "searchDeck": 1.5
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 3.85,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 3.85 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -923,27 +1172,52 @@
     "designIntent": "Half for offense, half for the complaint department: a Hit grants a 1-HP snack, once per turn.",
     "weakness": "Flimsy; healing is capped by maximum HP and limited once per turn.",
     "example": "Hit once this turn to recover 1 HP.",
-    "cost": 3,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 3
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 0.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 0.6
+          "lifetimeFactor": 2.25,
+          "total": 0.9
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2.6,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 4.9,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.9 effects = 4.9 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 0.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 0.6
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -983,11 +1257,15 @@
     "designIntent": "The cap goes on and the demonstration goes quiet: at the start of your Yell, peel off your Laminate before you declare.",
     "weakness": "It removes your Laminate only, before your first Attack declaration.",
     "example": "Laminated by their Defense, start your Yell without the −2 first-strike penalty.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Laminate from yourself.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -998,10 +1276,33 @@
           "total": 1.8
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.8,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1043,25 +1344,52 @@
     "designIntent": "Technically office supplies, technically a fist: every Hit leaves a Scorch.",
     "weakness": "Scorch shares one two-Honor timer and can be cleansed.",
     "example": "A Hit gives 1 Scorch.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1107,25 +1435,52 @@
     "designIntent": "The handle pivots faster than the committee: the opening Hit leaves a crease.",
     "weakness": "Only the first Attack’s Hit.",
     "example": "Your first Attack Hits: give 1 Crumpled; your second Hit gains +1 damage.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1172,25 +1527,52 @@
     "designIntent": "Please merge into the torso lane: Mid Hits knock the opponent onto a Wet Floor.",
     "weakness": "Only Mid Hits; Wet Floor never reduces Armor or Guard.",
     "example": "A Mid Hit gives Wet Floor.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1231,25 +1613,52 @@
     "designIntent": "Your transfer is cancelled or paid in paperwork: every Hit denies their next printed Focus.",
     "weakness": "It occupies both Hands; Denied is capped at one.",
     "example": "A Hit gives Denied.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Denied.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1290,11 +1699,15 @@
     "designIntent": "The first complaint always comes back around: each turn opens with +1 prepared for the first Attack.",
     "weakness": "The prepared Power expires at Hide.",
     "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1305,10 +1718,33 @@
           "total": 1.5
         }
       ],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.5,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1349,11 +1785,15 @@
     "designIntent": "The signature is temporary, the stain professionally persistent: at the start of each Yell the pen leaks 1 Ink Blot onto the opponent.",
     "weakness": "Ink Blot decays at Honor and can be cleansed; it caps at 3.",
     "example": "At the start of your Yell give 1 Ink Blot, Hit or not.",
-    "cost": 6,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Ink Blot.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1364,10 +1804,33 @@
           "total": 3
         }
       ],
-      "total": 6,
-      "marketEquivalent": 6,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 3
+            }
+          ],
+          "total": 6,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1421,27 +1884,52 @@
     "designIntent": "The envelope contains your next regrettable decision: High Hits slice a paper cut and bring a card.",
     "weakness": "Flimsy; only High Hits; the draw is limited once per turn.",
     "example": "A High Hit gives 1 Paper Cut and draws 1.",
-    "cost": 4,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Paper Cut; then draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 3.8,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 1.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -1489,27 +1977,52 @@
     "designIntent": "The correction grants an appeal and takes your afternoon: Hitting an opponent already marked with a Paper Cut leaves a crease.",
     "weakness": "Flimsy; it needs existing Paper Cut, which a Hit does not consume.",
     "example": "Hit an opponent with 1 Paper Cut: give 1 Crumpled.",
-    "cost": 3,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 3
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2.9,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 2.9,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+          "printedAcquisitionCost": 3,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -1537,17 +2050,36 @@
     "designIntent": "The files are confidential, the bruises public record: a Guard-free Mid fortress of three filed copies.",
     "weakness": "High and Low are open; it does nothing else.",
     "example": "Equipped, every Mid strike against you meets +3 Armor DEF.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Chest. Mid Armor DEF 3 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 3,
+      "stat": 3.75,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.75,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 3.75 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 4.75 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 3,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 3 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1589,10 +2121,14 @@
     "weakness": "Healing is capped by maximum HP and limited once per turn.",
     "example": "End your turn at 20 HP and recover to 21.",
     "cost": 4,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Chest. Mid Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -1603,10 +2139,33 @@
           "total": 1.5
         }
       ],
-      "total": 3.5,
+      "total": 3.75,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects = 3.5 -> 4",
-      "printedAcquisitionCost": 4
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 3.75 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1647,27 +2206,52 @@
     "designIntent": "Every pop is a tiny resignation letter: Armor DEF 1 in every zone, and a Block pops up a Barrier.",
     "weakness": "Flimsy; Barrier absorbs strike damage only.",
     "example": "Block in any zone to gain 1 Barrier against the next strike.",
-    "cost": 4,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 1.25,
+      "stat": 4.25,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 3,
+          "total": 2.4
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 3.45,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 7.65,
+      "marketEquivalent": 8,
+      "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.45,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -1708,27 +2292,52 @@
     "designIntent": "Small enough to leave room for a pointed reply: sturdy Armor DEF 1 in every zone, and a Block cuts the attacker.",
     "weakness": "Paper Cut is capped at 2.",
     "example": "Block with a Defense card to give the attacker 1 Paper Cut.",
-    "cost": 6,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 1,
-      "stat": 3.125,
+      "stat": 4.25,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 3,
+          "total": 2.4
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 5.325,
-      "marketEquivalent": 6,
-      "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 7.65,
+      "marketEquivalent": 8,
+      "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 3.125,
+          "statPerPoint": 3.125,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 5.325,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -1756,17 +2365,36 @@
     "designIntent": "The ventilation holes also admit a second opinion: a cheap High Armor DEF 1.",
     "weakness": "Only High strikes; nothing else.",
     "example": "Equipped, High strikes against you meet +1 Armor DEF.",
-    "cost": 2,
+    "cost": 3,
+    "costByHouseRule": {
+      "durability": 2
+    },
     "text": "Head. High Armor DEF 1 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [],
-      "total": 2,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [],
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 2 -> 2",
+          "printedAcquisitionCost": 2,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1794,19 +2422,36 @@
     "designIntent": "Two-ply confidence, one-ply future: Mid Armor DEF 2 that wears out fast.",
     "weakness": "Flimsy quality breaks quickly; only Mid strikes.",
     "example": "Equipped, Mid strikes against you meet +2 Armor DEF.",
-    "cost": 2,
+    "cost": 4,
+    "costByHouseRule": {
+      "durability": 2
+    },
     "text": "Chest. Mid Armor DEF 2 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 2.5,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 0.5,
+          "zone": 0,
+          "effects": [],
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
+          "printedAcquisitionCost": 2,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -1847,27 +2492,52 @@
     "designIntent": "The defense is supported by a very flat witness: Armor DEF 1 everywhere, and a Block brings a card.",
     "weakness": "Flimsy; the draw is limited once per turn.",
     "example": "Block in any zone to draw 1.",
-    "cost": 4,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1.25,
+      "stat": 4.25,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 3,
+          "total": 2.4
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 3.45,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 7.65,
+      "marketEquivalent": 8,
+      "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.45,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -1909,10 +2579,14 @@
     "weakness": "The Rush Order comes once, when equipped (R30).",
     "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
     "cost": 5,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order.",
     "costCheck": {
       "base": 1,
       "stat": 2.5,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -1922,12 +2596,32 @@
           "total": 1.5
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
       "total": 5,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
-      "printedAcquisitionCost": 5
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 5 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onEquip",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "total": 1.5
+            }
+          ],
+          "total": 5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -1974,27 +2668,52 @@
     "designIntent": "Please allow the weapon to cool: High and Mid Armor DEF 1, and a High Block on the hot sheet leaves a Scorch.",
     "weakness": "The Scorch needs a High Block; it can be cleansed.",
     "example": "Block a High strike to give the attacker 1 Scorch.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 2.188,
+      "stat": 2.75,
+      "statPerPoint": 2.75,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.5,
+          "total": 2.25
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 4.538,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2.25 effects = 6 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.188,
+          "statPerPoint": 2.188,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 4.538,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2022,19 +2741,36 @@
     "designIntent": "The door is very secure except for the doorway: industrial Armor DEF 1 above and below, nothing in the Mid.",
     "weakness": "Mid strikes walk straight in; it does nothing else.",
     "example": "Equipped, High and Low strikes meet +1 Armor DEF; Mid strikes meet none.",
-    "cost": 5,
+    "cost": 4,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. High / Low Armor DEF 1 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 3.5,
+      "stat": 2.75,
+      "statPerPoint": 2.75,
       "zone": 0,
       "effects": [],
-      "quality": "Industrial",
-      "qualityMultiplier": 2,
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 3.5 lasting Armor DEF (x2 Industrial) + 0 zone + 0 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.75,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 0 effects = 3.75 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
+          "zone": 0,
+          "effects": [],
+          "total": 3.75,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (x2 Industrial, capped at the permanent 2.75) + 0 zone + 0 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Industrial",
+          "qualityMultiplier": 2
+        }
+      }
     }
   },
   {
@@ -2081,25 +2817,52 @@
     "designIntent": "In an emergency, release the entire paperwork: a High Block pays a Focus and a card.",
     "weakness": "Only High strikes; limited once per turn.",
     "example": "Block a High strike to gain 1 Focus and draw 1.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Focus; then draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 1.75,
+          "total": 2.1
         }
       ],
-      "total": 3.8,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.35,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.1 effects = 4.35 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2145,25 +2908,52 @@
     "designIntent": "Leave calmly, bring the furniture you were wearing: Armor DEF 1 everywhere, and a Block raises a Barrier when the emergency is real.",
     "weakness": "The Barrier needs half maximum HP or less.",
     "example": "At 12 of 25 HP, Block with a Defense card to gain 1 Barrier.",
-    "cost": 5,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: if you have half your maximum HP or less, gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 4.25,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 3,
+          "total": 1.8
         }
       ],
-      "total": 4.4,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects = 4.4 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 7.05,
+      "marketEquivalent": 8,
+      "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.8 effects = 7.05 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.5,
+          "statPerPoint": 2.5,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 4.4,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2203,11 +2993,15 @@
     "designIntent": "A soft place to put a hard decision: Armor DEF 1 everywhere and 1 HP back at each Hide.",
     "weakness": "Flimsy; healing is limited once per turn.",
     "example": "End your turn at 20 HP and recover to 21.",
-    "cost": 4,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1.25,
+      "stat": 4.25,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
@@ -2218,12 +3012,33 @@
           "total": 1.5
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 3.75,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 6.75,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.5 effects = 6.75 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 3.75,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -2263,11 +3078,15 @@
     "designIntent": "The fire drill now includes the person on fire: Mid and Low Armor DEF 1, and one Scorch put out at the start of your Yell.",
     "weakness": "It removes one Scorch, after Honor has ticked.",
     "example": "Carrying 2 Scorch after Honor, start your Yell and remove 1.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 1 Scorch from yourself.",
     "costCheck": {
       "base": 1,
-      "stat": 1.75,
+      "stat": 2.75,
+      "statPerPoint": 2.75,
       "zone": 0,
       "effects": [
         {
@@ -2278,10 +3097,33 @@
           "total": 1.8
         }
       ],
-      "total": 4.55,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.8 effects = 4.55 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.55,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.75,
+          "statPerPoint": 1.75,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.8
+            }
+          ],
+          "total": 4.55,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 4.55 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2324,26 +3166,51 @@
     "weakness": "A Block with a Defense card is needed.",
     "example": "Block a Low strike to give the attacker Wet Floor.",
     "cost": 4,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 1,
       "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 1.75,
+          "total": 1.4
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 3.45,
+      "total": 3.65,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
-      "printedAcquisitionCost": 4
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.4 effects = 3.65 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.45,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2384,27 +3251,52 @@
     "designIntent": "Supporting documentation on both forearms: High and Mid Armor DEF 1, and a Block denies their next printed Focus.",
     "weakness": "Denied is capped at one.",
     "example": "Block with a Defense card to give Denied.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
     "costCheck": {
       "base": 1,
-      "stat": 2.188,
+      "stat": 2.75,
+      "statPerPoint": 2.75,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.5,
+          "total": 2
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 4.388,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.75,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.188,
+          "statPerPoint": 2.188,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 4.388,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2446,26 +3338,51 @@
     "weakness": "Crumpled is consumed on their next actual Hit taken.",
     "example": "Block a Low strike to give 1 Crumpled; your next Hit gains +1 damage.",
     "cost": 4,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
       "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 1.75,
+          "total": 1.4
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 3.45,
+      "total": 3.65,
       "marketEquivalent": 4,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
-      "printedAcquisitionCost": 4
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.4 effects = 3.65 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.45,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2513,25 +3430,52 @@
     "designIntent": "Safety is helmets all the way down: High Armor DEF 3, and a High Block stacks one more helmet as Barrier.",
     "weakness": "Only High strikes; Barrier absorbs strike damage only.",
     "example": "Equipped, High strikes meet +3 Armor DEF; Block one with a Defense card to gain 1 Barrier.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks: if the Attack is High, gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 3,
+      "stat": 3.75,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 1.75,
+          "total": 1.05
         }
       ],
-      "total": 4.9,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0.9 effects = 4.9 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.8,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3.75 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 5.8 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 3,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 4.9,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 3 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.9 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2572,27 +3516,52 @@
     "designIntent": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, and a Block inflates a Barrier, in a suit that pops easily.",
     "weakness": "Flimsy quality, worn on every strike, breaks quickly.",
     "example": "Equipped, every strike meets +2 Armor DEF; Block with a Defense card to gain 1 Barrier.",
-    "cost": 5,
+    "cost": 12,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Chest. Any Armor DEF 2 while equipped. When your Defense card Blocks: gain 1 Barrier.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
+      "stat": 8.5,
+      "statPerPoint": 4.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 3,
+          "total": 2.4
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 4.7,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 11.9,
+      "marketEquivalent": 12,
+      "arithmetic": "1 base + 8.5 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 11.9 -> 12",
+      "printedAcquisitionCost": 12,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 4.7,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -2639,30 +3608,62 @@
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 1.75,
+          "total": 2.1
         }
       ],
-      "total": 3.8,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
-      "printedAcquisitionCost": 4,
+      "total": 4.35,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.1 effects = 4.35 -> 5",
+      "printedAcquisitionCost": 5,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
         "searchDeck": 1.5
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2710,26 +3711,51 @@
     "weakness": "Only Mid strikes; Barrier absorbs strike damage only.",
     "example": "Block a Mid strike to gain 1 Barrier.",
     "cost": 5,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
     "costCheck": {
       "base": 1,
       "stat": 2.5,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 1.75,
+          "total": 1.05
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 4.4,
+      "total": 4.55,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
-      "printedAcquisitionCost": 5
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 4.55 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 4.4,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2771,10 +3797,14 @@
     "weakness": "The prepared Power expires at Hide.",
     "example": "Each turn, your first Attack gets +1 first-strike Power.",
     "cost": 5,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Head. High Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 2.5,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [
         {
@@ -2785,12 +3815,33 @@
           "total": 1.5
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
       "total": 5,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
-      "printedAcquisitionCost": 5
+      "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 5 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {
@@ -2819,17 +3870,36 @@
     "designIntent": "Failure hurts less with a professional landing: a cheap Low Armor DEF 1.",
     "weakness": "Only Low strikes; nothing else.",
     "example": "Equipped, Low strikes against you meet +1 Armor DEF.",
-    "cost": 2,
+    "cost": 3,
+    "costByHouseRule": {
+      "durability": 2
+    },
     "text": "Legs. Low Armor DEF 1 while equipped.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 1.25,
+      "statPerPoint": 1.25,
       "zone": 0,
       "effects": [],
-      "total": 2,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [],
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 2 -> 2",
+          "printedAcquisitionCost": 2,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2871,27 +3941,52 @@
     "designIntent": "The gloves are padded and the paperwork binding: High and Mid Armor DEF 1, and a Block staples the attacker to that lane.",
     "weakness": "Stapled can be removed by discarding a card.",
     "example": "Block a Mid strike to give Stapled recording Mid.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
     "costCheck": {
       "base": 1,
-      "stat": 2.188,
+      "stat": 2.75,
+      "statPerPoint": 2.75,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.5,
+          "total": 2
         }
       ],
-      "quality": "Reinforced",
-      "qualityMultiplier": 1.25,
-      "total": 4.388,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.75,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2.188,
+          "statPerPoint": 2.188,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 4.388,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Reinforced",
+          "qualityMultiplier": 1.25
+        }
+      }
     }
   },
   {

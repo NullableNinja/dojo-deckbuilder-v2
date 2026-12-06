@@ -6,7 +6,9 @@
 //     Honor ticks (Ink Blot, Scorch), Rush Order's draw at Initiate, Denied on printed Focus, Stapled before an Attack;
 //   - effect programs (engine/effect-program.mjs) instead of the canonical effect registry for every card that has
 //     one; this class is the interpreter's host;
-//   - hidden equipment durability (engine/paper-fu-durability.mjs), rolled with the game's own seeded RNG (D5).
+//   - hidden equipment durability (engine/paper-fu-durability.mjs), rolled with the game's own seeded RNG (D5), when
+//     the table plays the Durability house rule (definition.equipment.durability.enabled); without it, Weapons and
+//     Armor last the whole match.
 //
 // Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
 // canonical cards and abilities. Learned Combos and Locations stay out until their programs run (Phases 4 and 5).
@@ -36,6 +38,8 @@ function engineCard(card) {
   return {
     catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
     deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
+    // The price a house rule sets instead (a Weapon's or Armor's Wear price under Durability; engine/table-options.mjs).
+    ...(card.fpCostByHouseRule ? { fpCostByHouseRule: { ...card.fpCostByHouseRule } } : {}),
     zone: zone || "Any", timing: card.timing, tags: [...(card.tags ?? [])], stats, rulesText: card.rulesText, flavorText: card.flavorText,
     quality: card.stats?.Quality ?? null, edition: "second-printing",
     // Presentation only (the digital card face): no rule reads these.
@@ -79,7 +83,7 @@ export function createSecondPrintingData(base, pack) {
   for (const card of playable) effects.set(card.catalogId, { name: card.name, effects: [] });
   const definition = withHandSlotEquipment(clone(base.definition));
   return {
-    ...base, definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
+    ...base, edition: "second-printing", definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
     cardEffects: { ...base.cardEffects, cards: Object.fromEntries(effects) }, cardEffectById: effects,
     comboRequirements: { ...base.comboRequirements, cards: {} },
     secondPrinting: { rules, programs, support },
@@ -799,33 +803,11 @@ export class SecondPrintingGame extends Game {
 
   // ---------- Durability ----------
 
-  itemState(card) {
-    const items = this.sp().items;
-    const quality = QUALITY[card.quality];
-    if (!quality) return null;
-    return items[card.instanceId] ??= createDurabilityState({ instanceId: card.instanceId, quality, zone: "Equipped" });
-  }
-  markUse(player, card) { if (this.itemState(card)) this.sp().used[card.instanceId] = player.id; }
-
+  /** How this table treats item wear, chosen from its rules (see ITEM_WEAR and PERMANENT_ITEMS below). */
+  get wear() { return this.definition.equipment?.durability?.enabled ? ITEM_WEAR : PERMANENT_ITEMS; }
+  markUse(player, card) { this.wear.markUse(this, player, card); }
   /** After every action: each item used in it wears once and may break (one d100 from the game's RNG). */
-  settleWear() {
-    const used = this.sp().used;
-    this.sp().used = {};
-    for (const [instanceId, playerId] of Object.entries(used)) {
-      const player = this.players[playerId];
-      const card = player.equipment.find((entry) => entry.instanceId === instanceId);
-      const state = this.sp().items[instanceId];
-      if (!card || !state || state.broken) continue;
-      const settled = settleDurabilityUse(state, { actionId: `action-${this.sp().action}`, qualifies: true, effectResolved: true }, () => 1 + Math.floor(this.rng.next() * 100));
-      this.sp().items[instanceId] = settled.state;
-      if (settled.transition?.broke) {
-        player.equipment = player.equipment.filter((entry) => entry !== card);
-        this.destroyCard(player, card);
-        this.emit({ type: "equipment-broke", player: player.id, card: card.catalogId });
-        this.withdrawOfferFrom(card);
-      }
-    }
-  }
+  settleWear() { this.wear.settle(this); }
 
   /** A queued "Use it?" that an earlier use made unpayable (a shared once-a-round limit, a spent cost) is not shown. */
   refreshChoice(choice) {
@@ -1139,7 +1121,7 @@ export class SecondPrintingGame extends Game {
       handAtDeclaration: (id) => game.sp().declaredHand[id] ?? null,
       cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
       /** Ready, unbroken equipped items of a type (any type when none is named). */
-      readyItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => !game.equipmentIsExhausted(seat(id), card) && !game.sp().items[card.instanceId]?.broken && (!type || card.subtype === type || card.designType === type)),
+      readyItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => !game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card) && (!type || card.subtype === type || card.designType === type)),
       /** Exhaust a chosen item as a cost; a "qualifying use" wears it like any use. */
       exhaustItem: (run, instanceId, wears) => {
         const player = seat(run.actorId);
@@ -1179,15 +1161,7 @@ export class SecondPrintingGame extends Game {
           if (destination === "deckTop") player.deck.push(card); else player.deck.unshift(card);
         }
       },
-      repair: (run, amount, options) => {
-        const player = seat(run.actorId);
-        const types = options.types ?? ["Weapon", "Defense Equipment"];
-        const target = player.equipment.find((card) => types.includes(card.subtype) && game.sp().items[card.instanceId] && !game.sp().items[card.instanceId].broken);
-        if (!target) return undefined;
-        const state = game.sp().items[target.instanceId];
-        game.sp().items[target.instanceId] = Object.freeze({ ...state, condition: Math.min(options.cap ?? 100, state.condition + amount) });
-        return state.condition;
-      },
+      repair: (run, amount, options) => game.wear.repair(game, seat(run.actorId), amount, options),
     };
   }
 
@@ -1209,6 +1183,62 @@ export class SecondPrintingGame extends Game {
     return failures;
   }
 }
+
+// ---------- Wear policies ----------
+// Durability is a house rule: the table's effective definition picks one of these two policies (SecondPrintingGame.wear).
+// Neither holds a game or any state of its own: item wear lives in the game's sp() record, so a cloned or saved game
+// carries it.
+
+/** The quality key an item wears by (engine/paper-fu-durability.mjs), or null for an item that never wears (Gear). */
+const wearQuality = (card) => QUALITY[card.quality] ?? null;
+
+/** Durability on: Weapons and Armor wear with each qualifying use and may break (today's seeded combat-v3 rule). */
+const ITEM_WEAR = Object.freeze({
+  itemState(game, card) {
+    const quality = wearQuality(card);
+    if (!quality) return null;
+    return game.sp().items[card.instanceId] ??= createDurabilityState({ instanceId: card.instanceId, quality, zone: "Equipped" });
+  },
+  markUse(game, player, card) { if (this.itemState(game, card)) game.sp().used[card.instanceId] = player.id; },
+  /** Each item used in the action just resolved wears once and may break: one d100 from the game's RNG per item. */
+  settle(game) {
+    const used = game.sp().used;
+    game.sp().used = {};
+    for (const [instanceId, playerId] of Object.entries(used)) {
+      const player = game.players[playerId];
+      const card = player.equipment.find((entry) => entry.instanceId === instanceId);
+      const state = game.sp().items[instanceId];
+      if (!card || !state || state.broken) continue;
+      const settled = settleDurabilityUse(state, { actionId: `action-${game.sp().action}`, qualifies: true, effectResolved: true }, () => 1 + Math.floor(game.rng.next() * 100));
+      game.sp().items[instanceId] = settled.state;
+      if (settled.transition?.broke) {
+        player.equipment = player.equipment.filter((entry) => entry !== card);
+        game.destroyCard(player, card);
+        game.emit({ type: "equipment-broke", player: player.id, card: card.catalogId });
+        game.withdrawOfferFrom(card);
+      }
+    }
+  },
+  isBroken(game, card) { return Boolean(game.sp().items[card.instanceId]?.broken); },
+  /** Restore condition to the first worn, unbroken item of the named types; the condition it had, or undefined. */
+  repair(game, player, amount, options) {
+    const types = options.types ?? ["Weapon", "Defense Equipment"];
+    const target = player.equipment.find((card) => types.includes(card.subtype) && game.sp().items[card.instanceId] && !game.sp().items[card.instanceId].broken);
+    if (!target) return undefined;
+    const state = game.sp().items[target.instanceId];
+    game.sp().items[target.instanceId] = Object.freeze({ ...state, condition: Math.min(options.cap ?? 100, state.condition + amount) });
+    return state.condition;
+  },
+});
+
+/** Durability off (the default): items last the whole match. No wear state, no d100, no break. */
+const PERMANENT_ITEMS = Object.freeze({
+  markUse() {},
+  settle() {},
+  isBroken() { return false; },
+  /** Nothing is worn, so nothing is repaired. */
+  repair() { return undefined; },
+});
 
 /** A Kata, the starter Katas included (they print subtype "Starter" and a Kata tag). */
 const isKataCard = (card) => Boolean(card) && (card.subtype === "Kata" || card.designType === "Kata" || (card.subtype === "Starter" && Boolean(card.tags?.includes("Kata"))));

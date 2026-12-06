@@ -46,29 +46,60 @@
     "designIntent": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
     "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
     "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 0.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.45
+          "lifetimeFactor": 2.25,
+          "total": 0.675
         }
       ],
       "keywords": [
         "Reimburse"
       ],
-      "keywordPrice": 1,
-      "total": 4.45,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
-      "printedAcquisitionCost": 5
+      "keywordPrice": 1.5,
+      "total": 6.175,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.675 effects + 1.5 Reimburse = 6.175 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 0.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.45
+            }
+          ],
+          "keywords": [
+            "Reimburse"
+          ],
+          "keywordPrice": 1,
+          "total": 4.45,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -129,33 +160,65 @@
     "weakness": "It occupies both Hands; the crease needs a High Hit and is spent on the next actual Hit taken.",
     "example": "Equipped, every Hit gets +1 and gives 1 Paper Cut; a High Hit also gives 1 Crumpled, so the next Hit deals 1 more before Barrier.",
     "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
-      "stat": 4,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         },
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "quality": "Industrial",
-      "qualityMultiplier": 2,
-      "total": 6.6,
+      "total": 6.65,
       "marketEquivalent": 7,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus (x2 Industrial) + 0 zone + 2.1 effects = 6.6 -> 7",
-      "printedAcquisitionCost": 7
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3.15 effects = 6.65 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 3,
+          "statPerPoint": 3,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            },
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 5.6,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 3 lasting Attack Bonus (x2 Industrial, capped at the permanent 3) + 0 zone + 2.1 effects = 5.6 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Industrial",
+          "qualityMultiplier": 2
+        }
+      }
     }
   },
   {
@@ -202,25 +265,52 @@
     "designIntent": "The presentation has one final, extremely pointed slide: High Hits with the pointer deny the opponent’s next printed Focus.",
     "weakness": "It occupies both Hands; only High Hits; Denied is capped at one.",
     "example": "A High Hit gives Denied.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Denied.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.4,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.85,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -268,25 +358,52 @@
     "designIntent": "The agenda is pinned at forehead height: High Hits staple the opponent to the High lane.",
     "weakness": "Only High Hits staple; Stapled can be removed by discarding a card.",
     "example": "A High Hit gives Stapled recording High.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Stapled, recording High.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -333,25 +450,52 @@
     "designIntent": "The error is underlined violently: Mid Hits deny the opponent’s next printed Focus.",
     "weakness": "Only Mid Hits; Denied is capped at one.",
     "example": "A Mid Hit gives Denied.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Denied.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -398,25 +542,52 @@
     "designIntent": "Three rings, two copies: the opening Hit of each turn files a fresh card.",
     "weakness": "Only the first Attack of the turn qualifies, and it must Hit.",
     "example": "Your first Attack this turn Hits: draw 1.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -463,25 +634,52 @@
     "designIntent": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
     "weakness": "Only Mid Hits; Scorch can be cleansed.",
     "example": "A Mid Hit gives 1 Scorch.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.25,
+          "total": 2.025
         }
       ],
-      "total": 4.35,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.025,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -522,11 +720,15 @@
     "designIntent": "Your security deposit is on a retractable cord: each turn it snaps back for +2 on the next Attack.",
     "weakness": "The prepared Power is used by your first Attack and expires at Hide.",
     "example": "Each turn, your first Attack gets +1 (Weapon) and +2 first-strike Power.",
-    "cost": 6,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -537,10 +739,33 @@
           "total": 3
         }
       ],
-      "total": 6,
-      "marketEquivalent": 6,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 3
+            }
+          ],
+          "total": 6,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -590,30 +815,62 @@
       "destroyJunk": 2
     },
     "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your hand.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
       "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
       "provisionalPrices": {
         "destroyJunk": 2
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+          "provisionalPrices": {
+            "destroyJunk": 2
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -655,25 +912,52 @@
     "designIntent": "Please remain between the belts: every Hit staples the opponent to the zone it landed in.",
     "weakness": "It occupies both Hands; Stapled can be removed by discarding a card.",
     "example": "A Low Hit gives Stapled recording Low.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Stapled, recording this strike's zone.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -720,25 +1004,52 @@
     "designIntent": "Tap gently until the protection falls off: Mid Hits leave a crease for the next one.",
     "weakness": "Only Mid Hits; Crumpled is consumed on their next actual Hit taken.",
     "example": "A Mid Hit gives 1 Crumpled; your next Hit gains +1 damage.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -786,25 +1097,52 @@
     "designIntent": "The line reforms immediately: Hitting a stapled opponent keeps the queue moving with a card.",
     "weakness": "It needs existing Stapled on the opponent.",
     "example": "Hit a Stapled opponent: draw 1.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -850,25 +1188,52 @@
     "designIntent": "Urgent mail reclassified as later: the opening Hit of each turn stamps two ink marks.",
     "weakness": "Only the first Attack’s Hit; Ink Blot decays and can be cleansed.",
     "example": "Your first Attack Hits: give 2 Ink Blot.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Ink Blot.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -908,11 +1273,15 @@
     "designIntent": "Antlers for removing bureaucracy: at the start of your Yell, pull out the staple before you have to choose a lane.",
     "weakness": "It removes only your Stapled token, before your first Attack declaration.",
     "example": "Stapled to Low by their Defense, start your Yell free to attack any zone.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Stapled from yourself.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -923,10 +1292,33 @@
           "total": 1.8
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.8,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -992,32 +1384,66 @@
     "designIntent": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
     "weakness": "It occupies both Hands; the draw is limited once per turn.",
     "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         },
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 4.3,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.2,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            },
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1058,11 +1484,15 @@
     "designIntent": "The motion carries, and so does the desk: +2 on every Attack and +1 more prepared each turn.",
     "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
     "example": "Each turn your first Attack gets +2 (Weapon) and +1 first-strike Power.",
-    "cost": 6,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "2 Hands. While equipped: your Attacks get +2 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0.5,
-      "stat": 4,
+      "stat": 6,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1073,10 +1503,33 @@
           "total": 1.5
         }
       ],
-      "total": 6,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.5 effects = 6 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 8,
+      "marketEquivalent": 8,
+      "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 8 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 4,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 6,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 6 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1124,25 +1577,52 @@
     "designIntent": "Adjust until the table stops wobbling: Low Hits leave the opponent creased.",
     "weakness": "It occupies both Hands; only Low Hits.",
     "example": "A Low Hit gives 1 Crumpled.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.4,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.85,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1193,25 +1673,52 @@
     "designIntent": "The oldest request is finally addressed with a shovel: the opening Hit cycles a card.",
     "weakness": "It occupies both Hands; only the first Attack’s Hit; the discard gives no Bad Habit Focus.",
     "example": "Your first Attack Hits: draw 1, then discard 1.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card; then discard 1 card if able. Once per turn.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.4,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.85,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1251,11 +1758,15 @@
     "designIntent": "It does not solve the problem, but it is reassuring to hold: recover 1 HP at each Hide.",
     "weakness": "Healing is capped by maximum HP and limited once per turn.",
     "example": "End your turn at 20 HP and recover to 21.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1266,10 +1777,33 @@
           "total": 1.5
         }
       ],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.5,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.5
+            }
+          ],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1315,25 +1849,52 @@
     "designIntent": "Yellow means urgent, pink means duck: the turn’s opening Hit seals the opponent in Laminate.",
     "weakness": "Only the first Attack’s Hit; Laminate obeys its reapply lock, and your next Hit tears it for +1.",
     "example": "Your first Attack Hits: give Laminate.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Laminate.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1374,25 +1935,52 @@
     "designIntent": "A decisive action with strictly symbolic consequences: a Hit earns 1 Focus, once per turn.",
     "weakness": "The bonus is limited once per turn across copies.",
     "example": "Hit once this turn to gain 1 Focus.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: gain 1 Focus. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 0.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 0.6
+          "lifetimeFactor": 2.25,
+          "total": 0.9
         }
       ],
-      "total": 3.6,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.9,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0.9 effects = 4.9 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 0.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 0.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1433,25 +2021,52 @@
     "designIntent": "The warranty excludes becoming the circuit: every Hit leaves a Scorch.",
     "weakness": "It occupies both Hands; Scorch shares one two-Honor timer and can be cleansed.",
     "example": "A Hit gives 1 Scorch; reapplying refreshes the timer.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.3,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.2,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1499,25 +2114,52 @@
     "designIntent": "A refreshing breeze of wages: Hits late in the turn, with your hand spent, pay 2 Focus.",
     "weakness": "It needs 2 or fewer other cards in hand at the Hit; limited once per turn.",
     "example": "With two cards left, Hit to gain 2 Focus.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have 2 or fewer cards in hand, gain 2 Focus. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1545,17 +2187,36 @@
     "designIntent": "One seat, no second motions: a plain two-handed +2 that makes every Attack heavier.",
     "weakness": "It occupies both Hands and does nothing else.",
     "example": "Equipped, a Power-2 kick strikes at 4.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "2 Hands. While equipped: your Attacks get +2 Power.",
     "costCheck": {
       "base": 0.5,
-      "stat": 4,
+      "stat": 6,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.5,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0 effects = 6.5 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 4,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1596,11 +2257,15 @@
     "designIntent": "New incident, same portable sign: each Yell starts with the opponent standing on a fresh Wet Floor.",
     "weakness": "It occupies both Hands; Wet Floor expires at their next-turn Hide and never reduces Armor or Guard.",
     "example": "At the start of your Yell give Wet Floor: their Character DEF is 1 lower against your Attacks this turn.",
-    "cost": 6,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1611,10 +2276,33 @@
           "total": 3
         }
       ],
-      "total": 5.5,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 6.5,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 6.5 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 3
+            }
+          ],
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 5.5 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1654,11 +2342,15 @@
     "designIntent": "A blunt instrument until lunch: recover 2 HP at each Hide.",
     "weakness": "Healing is capped by maximum HP and limited once per turn.",
     "example": "End your turn at 18 HP and recover to 20.",
-    "cost": 6,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 2 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -1669,10 +2361,33 @@
           "total": 3
         }
       ],
-      "total": 6,
-      "marketEquivalent": 6,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 3
+            }
+          ],
+          "total": 6,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 6 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1718,25 +2433,52 @@
     "designIntent": "The direction is helpful, the size mandatory: the opening Hit points the next Attack at +2.",
     "weakness": "Only the first Attack’s Hit; the prepared Power expires at Hide.",
     "example": "Your first Attack Hits: your next Attack gets +2 first-strike Power.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1789,30 +2531,62 @@
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.25,
+          "total": 2.025
         }
       ],
-      "total": 4.35,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 6.025,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+      "printedAcquisitionCost": 7,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
         "searchDeck": 1.5
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1860,25 +2634,52 @@
     "designIntent": "We will keep practicing until the lesson sticks: Hitting an inked opponent prepares +2 for the next Attack.",
     "weakness": "It needs existing Ink Blot on the opponent at the Hit; the Power expires at Hide.",
     "example": "Hit an opponent with Ink Blot: your next Attack gets +2 first-strike Power.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1926,25 +2727,52 @@
     "designIntent": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch.",
     "weakness": "It needs equipped Armor on the opponent.",
     "example": "Hit an opponent wearing Armor: give 1 Scorch.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.25,
+          "total": 2.025
         }
       ],
-      "total": 4.35,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.025,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -1985,25 +2813,52 @@
     "designIntent": "Your equipment is checked at the door: every Hit hooks a crease into the opponent, so the next one tears through a protective layer.",
     "weakness": "It occupies both Hands; Crumpled is capped at 2 and is spent on the next actual Hit taken.",
     "example": "A Hit gives 1 Crumpled; the next Hit deals 1 more before Barrier absorbs it.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2050,25 +2905,52 @@
     "designIntent": "A sharp reply, enclosed with tomorrow’s exercise: High Hits leave two paper cuts.",
     "weakness": "Only High Hits; Paper Cut is capped at 2.",
     "example": "A High Hit gives 2 Paper Cut.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 2 Paper Cut.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2110,25 +2992,52 @@
     "designIntent": "Two new ideas, one assigned to next week: every Hit leaves an ink mark.",
     "weakness": "It occupies both Hands; Ink Blot decays and can be cleansed.",
     "example": "A Hit gives 1 Ink Blot.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Ink Blot.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.8,
-          "lifetimeFactor": 1.5,
-          "total": 1.2
+          "lifetimeFactor": 2.25,
+          "total": 1.8
         }
       ],
-      "total": 3.7,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2169,11 +3078,15 @@
     "designIntent": "To retain the correction, erase the stain: at the start of your Yell, tape over one Ink Blot.",
     "weakness": "It removes one of your Ink Blot; Honor damage already taken stays taken.",
     "example": "Carrying 2 Ink Blot after Honor, start your Yell and remove 1.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Ink Blot from yourself.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -2184,10 +3097,33 @@
           "total": 1.8
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.8,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.8 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2235,25 +3171,52 @@
     "designIntent": "Safety is detachable, ambition has a hook: Hitting a stapled opponent prepares +2 for the next Attack.",
     "weakness": "It needs existing Stapled on the opponent.",
     "example": "Hit a Stapled opponent: your next Attack gets +2 first-strike Power.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2301,25 +3264,52 @@
     "designIntent": "It takes a while to get moving, so does the furniture: +2 on every Attack, and a crease on a slipping opponent.",
     "weakness": "It occupies both Hands; the crease needs existing Wet Floor.",
     "example": "Hit an opponent on a Wet Floor: give 1 Crumpled.",
-    "cost": 6,
+    "cost": 8,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: if the opponent has 1 or more Wet Floor, give the opponent 1 Crumpled.",
     "costCheck": {
       "base": 0.5,
-      "stat": 4,
+      "stat": 6,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 5.4,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.9 effects = 5.4 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 7.85,
+      "marketEquivalent": 8,
+      "arithmetic": "0.5 base + 6 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 7.85 -> 8",
+      "printedAcquisitionCost": 8,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 4,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 5.4,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 5.4 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2367,25 +3357,52 @@
     "designIntent": "We can settle the paperwork now or leave it outstanding: Hits on a cut opponent add another cut.",
     "weakness": "It needs existing Paper Cut; the cap is 2.",
     "example": "Hit an opponent with 1 Paper Cut: they now have 2.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2426,11 +3443,15 @@
     "designIntent": "The agenda contains one motion and no discussion: each turn opens with +2 prepared for the first Attack.",
     "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
     "example": "Each turn, your first Attack gets +1 (Weapon) and +2 first-strike Power.",
-    "cost": 6,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 6
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -2441,10 +3462,33 @@
           "total": 3
         }
       ],
-      "total": 5.5,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
-      "printedAcquisitionCost": 6
+      "total": 6.5,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 3 effects = 6.5 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 3
+            }
+          ],
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 3 effects = 5.5 -> 6",
+          "printedAcquisitionCost": 6,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2491,25 +3535,52 @@
     "designIntent": "The grand opening is postponed at both ends: Hitting a rushing opponent cancels their Rush Order.",
     "weakness": "It needs existing Rush Order on the opponent.",
     "example": "Hit an opponent with Rush Order: remove it, cancelling its Speed and pending draw.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2554,25 +3625,52 @@
     "designIntent": "The spare key is for the guard you left behind: wounded, a Hit recovers 2 HP.",
     "weakness": "It needs half maximum HP or less; limited once per turn.",
     "example": "At 11 of 25 HP, Hit to recover to 13.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have half your maximum HP or less, heal 2 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2619,25 +3717,52 @@
     "designIntent": "One free sample unless you show proof of protection: High Hits pin an ink mark.",
     "weakness": "Only High Hits; Ink Blot decays and can be cleansed.",
     "example": "A High Hit gives 1 Ink Blot.",
-    "cost": 4,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Ink Blot.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2677,11 +3802,15 @@
     "designIntent": "It goes around the partition: at the start of your Yell, one opposing Barrier swings away.",
     "weakness": "It occupies both Hands; only one Barrier, and not Armor.",
     "example": "Facing 2 Barrier at the start of your Yell, remove 1 before you attack.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Barrier from the opponent.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -2692,10 +3821,33 @@
           "total": 1.8
         }
       ],
-      "total": 4.3,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.3,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.8 effects = 5.3 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "lifetimeFactor": 3,
+              "total": 1.8
+            }
+          ],
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2736,11 +3888,15 @@
     "designIntent": "Your next appointment is with the same extremely patient stick: strapping it on books a Rush Order.",
     "weakness": "The Rush Order comes once, when equipped (R30).",
     "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
-    "cost": 5,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
@@ -2750,10 +3906,32 @@
           "total": 1.5
         }
       ],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 5.5,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.5 effects = 5.5 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onEquip",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "total": 1.5
+            }
+          ],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2804,30 +3982,62 @@
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
         "returnFromDiscard": 2
       },
-      "publishedFormulaComplete": false
+      "publishedFormulaComplete": false,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2874,25 +4084,52 @@
     "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit leaves the floor wet.",
     "weakness": "It occupies both Hands; only Low Hits.",
     "example": "A Low Hit gives Wet Floor.",
-    "cost": 4,
+    "cost": 5,
+    "costByHouseRule": {
+      "durability": 4
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "total": 3.4,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.85,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 4.85 -> 5",
+      "printedAcquisitionCost": 5,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.9 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -2945,25 +4182,52 @@
     "designIntent": "Your previous call is returned with interest: the opening Hit denies their Focus and brings a card.",
     "weakness": "Only the first Attack’s Hit; Denied is capped at one; limited once per turn.",
     "example": "Your first Attack Hits: give Denied and draw 1.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Denied; then draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.7 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.8,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -3010,25 +4274,52 @@
     "designIntent": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch.",
     "weakness": "Only Low Hits; Scorch can be cleansed.",
     "example": "A Low Hit gives 1 Scorch.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1.5,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.35
+          "lifetimeFactor": 2.25,
+          "total": 2.025
         }
       ],
-      "total": 4.35,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.025,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.025 effects = 6.025 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.35
+            }
+          ],
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   },
   {
@@ -3076,27 +4367,52 @@
     "designIntent": "The eraser is small because the Department is optimistic: Hitting an inked opponent writes you a card.",
     "weakness": "Flimsy quality wears quickly; it needs existing Ink Blot; limited once per turn.",
     "example": "Hit an opponent with Ink Blot: draw 1.",
-    "cost": 3,
+    "cost": 6,
+    "costByHouseRule": {
+      "durability": 3
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 0.9
+          "lifetimeFactor": 2.25,
+          "total": 1.35
         }
       ],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2.9,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 5.35,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 1.35 effects = 5.35 -> 6",
+      "printedAcquisitionCost": 6,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 0.9
+            }
+          ],
+          "total": 2.9,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+          "printedAcquisitionCost": 3,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -3124,19 +4440,36 @@
     "designIntent": "The lesson is humility, the attendance excellent: a cheap flimsy +1 that wears out fast.",
     "weakness": "Flimsy quality breaks quickly under the existing wear rules.",
     "example": "Equipped, every Attack gets +1 until the noodle gives out.",
-    "cost": 2,
+    "cost": 4,
+    "costByHouseRule": {
+      "durability": 2
+    },
     "text": "1 Hand. While equipped: your Attacks get +1 Power.",
     "costCheck": {
       "base": 1,
-      "stat": 1,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [],
-      "quality": "Flimsy",
-      "qualityMultiplier": 0.5,
-      "total": 2,
-      "marketEquivalent": 2,
-      "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 0 effects = 4 -> 4",
+      "printedAcquisitionCost": 4,
+      "byHouseRule": {
+        "durability": {
+          "base": 1,
+          "stat": 1,
+          "statPerPoint": 1,
+          "zone": 0,
+          "effects": [],
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 1 lasting Attack Bonus (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
+          "printedAcquisitionCost": 2,
+          "quality": "Flimsy",
+          "qualityMultiplier": 0.5
+        }
+      }
     }
   },
   {
@@ -3183,25 +4516,52 @@
     "designIntent": "Everyone follow the dot: High Hits seal the opponent in Laminate.",
     "weakness": "It occupies both Hands; only High Hits; Laminate obeys its reapply lock.",
     "example": "A High Hit gives Laminate; their next Attack declaration loses 2 first-strike Power.",
-    "cost": 5,
+    "cost": 7,
+    "costByHouseRule": {
+      "durability": 5
+    },
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Laminate.",
     "costCheck": {
       "base": 0.5,
-      "stat": 2,
+      "stat": 3,
+      "statPerPoint": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 2,
           "conditionFactor": 0.6,
-          "lifetimeFactor": 1.5,
-          "total": 1.8
+          "lifetimeFactor": 2.25,
+          "total": 2.7
         }
       ],
-      "total": 4.3,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 6.2,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3 lasting Attack Bonus (3 per point, never breaks) + 0 zone + 2.7 effects = 6.2 -> 7",
+      "printedAcquisitionCost": 7,
+      "byHouseRule": {
+        "durability": {
+          "base": 0.5,
+          "stat": 2,
+          "statPerPoint": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 1.5,
+              "total": 1.8
+            }
+          ],
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
+          "quality": "Office Grade",
+          "qualityMultiplier": 1
+        }
+      }
     }
   }
 ]

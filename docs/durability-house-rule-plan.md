@@ -1,6 +1,10 @@
 # Durability as a house rule: plan
 
-Status: plan for owner review. Nothing in the game has changed yet.
+Status: step 1 (engine option and dual pricing) is built on branch `durability-house-rule`; steps 2 and 3 are not
+started. The engine plays without wear unless a table asks for `houseRules: ["durability"]`, and every Weapon and Armor
+now prints its permanent price with its Wear price beside it. Until step 3 there is no switch in Play setup (the rule is
+marked "planned" in `content/rules.json`, so the app does not offer it yet), and the 12 out-of-band cards in 2.8 A
+print their permanent price as measured (up to 12).
 
 Owner request (Tommy): "I just decided, durability should be a house rule, not a mandatory thing, so unfortunately this
 means a toggle of some kind (easy) and variable card costs? (More difficult). That means for attack AND defense cards

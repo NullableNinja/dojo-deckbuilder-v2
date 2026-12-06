@@ -657,6 +657,14 @@
         "modifyDefenseContribution",
         "untargetable"
       ]
+    },
+    "durability": {
+      "source": "content/rules.json houseRules: durability; engine/paper-fu-durability.mjs",
+      "summary": "Second Printing only; the First Printing engine never reads this. Off: Weapons and Armor last the whole match and cost their printed price. On (the Durability house rule): they wear with each qualifying use, may break on a seeded d100, and cost their Wear price (fpCostByHouseRule.durability).",
+      "enabled": false,
+      "editions": [
+        "second-printing"
+      ]
     }
   },
   "progression": {
@@ -890,7 +898,7 @@
       "type": "house-rule-list",
       "label": "House rules",
       "default": [],
-      "description": "Optional house rules from content/rules.json houseRules. Only rules with an engine variant below can be enabled.",
+      "description": "Optional house rules from content/rules.json houseRules. Only rules with an engine variant below can be enabled. A variant that lists editions plays only in those editions; any other table refuses it.",
       "variants": [
         {
           "id": "market-scramble",
@@ -916,6 +924,15 @@
             "fromBelt": "Orange",
             "reduceBy": 3,
             "minimumAbovePrevious": 1
+          }
+        },
+        {
+          "id": "durability",
+          "editions": [
+            "second-printing"
+          ],
+          "set": {
+            "equipment.durability.enabled": true
           }
         }
       ]

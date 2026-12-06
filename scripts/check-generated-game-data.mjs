@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { expectedCardEffectAggregate } from "./card-effect-registry.mjs";
 import { buildRulesProjection, rulesProjectionMarkdown } from "./rules-projection.mjs";
 
@@ -210,6 +210,14 @@ const houseRuleIds = new Set((canonicalRules.houseRules ?? []).map((rule) => rul
 const variantIds = new Set((tableOptions.find((option) => option.id === "houseRules")?.variants ?? []).map((variant) => variant.id));
 for (const id of variantIds) if (!houseRuleIds.has(id)) fail(`House-rule variant ${id} has no canonical house rule in content/rules.json`);
 for (const rule of canonicalRules.houseRules ?? []) if (rule.quickDuel?.status === "supported" && !variantIds.has(rule.id)) fail(`House rule ${rule.id} is marked supported but has no engine variant in definition.tableOptions`);
+// Edition-scoped rules: every `editions` value names a real edition (the First Printing, or a pack under
+// content/editions/), and a rule and its engine variant agree on where it plays.
+const knownEditions = new Set(["first-printing", ...(await readdir(new URL("content/editions/", root), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name)]);
+const variants = new Map((tableOptions.find((option) => option.id === "houseRules")?.variants ?? []).map((variant) => [variant.id, variant]));
+for (const [where, editions] of [...(canonicalRules.houseRules ?? []).map((rule) => [`House rule ${rule.id}`, rule.editions]), ...[...variants.values()].map((variant) => [`House-rule variant ${variant.id}`, variant.editions]), ["definition.equipment.durability", source.definition?.equipment?.durability?.editions]]) {
+  for (const edition of editions ?? []) if (!knownEditions.has(edition)) fail(`${where} names unknown edition ${edition}`);
+}
+for (const rule of canonicalRules.houseRules ?? []) if (variants.has(rule.id) && !sameJson(rule.editions ?? null, variants.get(rule.id).editions ?? null)) fail(`House rule ${rule.id} and its engine variant disagree on editions`);
 
 if (failures.length) {
   console.error("Dojo canonical-source check FAILED:\n");

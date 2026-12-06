@@ -1,6 +1,7 @@
 {
   "pass": true,
   "source": "batches/09-consumables-reaction-items.json",
+  "priceFindings": 0,
   "cards": 34,
   "jsonComplete": 34,
   "namesAndFlavorPreserved": 34,

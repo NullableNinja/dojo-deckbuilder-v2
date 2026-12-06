@@ -54,7 +54,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Personnel File Fortress",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Mid Armor DEF 3 while equipped.",
@@ -161,6 +161,9 @@
         "artAcceptance": "Pass: exact existing Personnel File Fortress composition/cast retained; two forms held above two empty filing slots and Alice points at them.",
         "artSource": "included image_gen exact reference cast/prop illustration",
         "artVersion": "ddb-deq-core-001__art-v2.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -183,13 +186,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 3,
+          "stat": 3.75,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.75,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 3.75 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 4.75 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 3,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [],
+              "total": 4,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 3 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 4 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -393,7 +412,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -404,10 +424,33 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
+          "total": 3.75,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHide",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 3.5,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.5 effects = 3.5 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -452,7 +495,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Bubble Wrap Gi",
-        "cost": 4,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
@@ -579,6 +622,9 @@
         "artAcceptance": "Pass: exact adult Alice identity/stance; tactile bubble-wrap overshirt unfolds two protective tabs from one popped pocket and one form pays to discard.",
         "artSource": "included image_gen exact reference cast/prop illustration",
         "artVersion": "ddb-deq-core-003__art-v2.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -613,23 +659,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.25,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 3.45,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.45,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -694,7 +762,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Buckler",
-        "cost": 6,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
@@ -821,6 +889,9 @@
         "artAcceptance": "Pass: v3 gives all props transparent breathing room and replaces cropped red arrow with folded rust reply form through two armor layers; exact buckler/paper hand retained.",
         "artSource": "included image_gen reference-based framing correction",
         "artVersion": "ddb-deq-core-004__art-v3.png",
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -855,23 +926,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 3.125,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 5.325,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 3.125,
+              "statPerPoint": 3.125,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 5.325,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -916,7 +1009,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Budget Bike Helmet",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Head. High Armor DEF 1 while equipped.",
@@ -1020,6 +1113,9 @@
         "artAcceptance": "Pass: folded budget bike helmet and one crumpled gray inspected form below ivory deck, one crisp rust sheet above; complete tactile-paper props.",
         "artSource": "included image_gen reference-based prop illustration",
         "artVersion": "ddb-deq-core-005__art-v2.png",
+        "costByHouseRule": {
+          "durability": 2
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -1042,13 +1138,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "total": 2,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.25,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 2.25 -> 3",
+          "printedAcquisitionCost": 3,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [],
+              "total": 2,
+              "marketEquivalent": 2,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 2 -> 2",
+              "printedAcquisitionCost": 2,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1093,7 +1205,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Cardboard Chestplate",
-        "cost": 2,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Mid Armor DEF 2 while equipped.",
@@ -1197,6 +1309,9 @@
         "artAcceptance": "Pass: one removed cardboard front panel with two pale protective folds, separate empty navy straps and incoming practice glove; no wearer or extra armor.",
         "artSource": "included image_gen reference-based prop illustration",
         "artVersion": "ddb-deq-core-006__art-v2.png",
+        "costByHouseRule": {
+          "durability": 2
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -1219,15 +1334,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 0.5,
+              "zone": 0,
+              "effects": [],
+              "total": 2,
+              "marketEquivalent": 2,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2 -> 2",
+              "printedAcquisitionCost": 2,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1272,7 +1401,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Cardboard Cutout of Yourself",
-        "cost": 4,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
@@ -1403,6 +1532,9 @@
         "artAcceptance": "Pass: v3 restores normal skin-colored hand holding one rectangular blue Defense card; same Bob/cutout/glove preserved.",
         "artSource": "included image_gen exact reference prop correction",
         "artVersion": "ddb-deq-core-007__art-v3.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -1437,23 +1569,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.25,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 3.45,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.45,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 3.45 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1654,6 +1808,7 @@
         "costCheck": {
           "base": 1,
           "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -1663,12 +1818,32 @@
               "total": 1.5
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
           "total": 5,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 5 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onEquip",
+                  "base": 1.5,
+                  "conditionFactor": 1,
+                  "total": 1.5
+                }
+              ],
+              "total": 5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1713,7 +1888,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Cookie Sheet Bracer",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
@@ -1846,6 +2021,9 @@
         "artAcceptance": "Pass: existing cast identities, one cookie-sheet forearm bracer stops one oversized tool; second small tool remains clearly outside reach.",
         "artSource": "included image_gen reference-based cast illustration",
         "artVersion": "ddb-deq-core-009__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -1886,23 +2064,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.188,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.35
+              "lifetimeFactor": 2.5,
+              "total": 2.25
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.538,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2.25 effects = 6 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.188,
+              "statPerPoint": 2.188,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.35
+                }
+              ],
+              "total": 4.538,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.35 effects = 4.538 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1947,7 +2147,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Dojo Door",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "2 Hands. High / Low Armor DEF 1 while equipped.",
@@ -2077,15 +2277,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 3.5,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [],
-          "quality": "Industrial",
-          "qualityMultiplier": 2,
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 3.5 lasting Armor DEF (x2 Industrial) + 0 zone + 0 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.75,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 0 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.75,
+              "statPerPoint": 2.75,
+              "zone": 0,
+              "effects": [],
+              "total": 3.75,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2.75 lasting Armor DEF (x2 Industrial, capped at the permanent 2.75) + 0 zone + 0 effects = 3.75 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Industrial",
+              "qualityMultiplier": 2
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2150,7 +2364,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Emergency Clipboard",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Focus; then draw 1 card. Once per turn.",
@@ -2287,6 +2501,9 @@
         "artAcceptance": "Pass: single connected paper hand releases clipboard into discard; exactly two freed forms, one rises toward hand and the other crumples into tray.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-011__art-v2.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -2326,21 +2543,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 1.75,
+              "total": 2.1
             }
           ],
-          "total": 3.8,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.1 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 3.8,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2385,7 +2626,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Emergency Exit Sign",
-        "cost": 5,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: if you have half your maximum HP or less, gain 1 Barrier.",
@@ -2517,6 +2758,9 @@
         "artAcceptance": "Pass: adult Alice sacrifices blank muted-green sign against glove while intact manila chestplate returns to separate navy tray; both arms connected.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-012__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -2556,21 +2800,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 4.4,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 7.05,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.8 effects = 7.05 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2615,7 +2883,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Emotional Support Pillow",
-        "cost": 4,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
@@ -2737,6 +3005,9 @@
         "artAcceptance": "Pass: single soft paper pillow pocket stores one hidden-face blue rectangular form, modest folded protective corners; no added stage or characters.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-013__art-v2.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -2771,7 +3042,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.25,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
@@ -2782,12 +3054,33 @@
               "total": 1.5
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 3.75,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 6.75,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.5 effects = 6.75 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHide",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 3.75,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.5 effects = 3.75 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2832,7 +3125,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Fire-Code Padded Vest",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 1 Scorch from yourself.",
@@ -2953,6 +3246,9 @@
         "artAcceptance": "Pass: exact adult Bob wears padded vest and pats two rust paper embers; one ivory discard payment and two inspected future sheets.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-014__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -2987,7 +3283,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.75,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
@@ -2998,10 +3295,33 @@
               "total": 1.8
             }
           ],
-          "total": 4.55,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.8 effects = 4.55 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.55,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.75,
+              "statPerPoint": 1.75,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.55,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 4.55 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3210,22 +3530,44 @@
         "costCheck": {
           "base": 1,
           "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 1.75,
+              "total": 1.4
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 3.45,
+          "total": 3.65,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
-          "printedAcquisitionCost": 4
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.4 effects = 3.65 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.45,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3270,7 +3612,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Forearm Guards",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
@@ -3398,6 +3740,9 @@
         "artAcceptance": "Pass: two connected paper forearms in paired guards, ordinary ivory fingers reveal two visibly distinct blue rectangular cards, one blunt paper practice dart held off; no discarded card.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-016__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -3432,23 +3777,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.188,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.5,
+              "total": 2
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.388,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.75,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.188,
+              "statPerPoint": 2.188,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.388,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3691,22 +4058,44 @@
         "costCheck": {
           "base": 1,
           "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 1.75,
+              "total": 1.4
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 3.45,
+          "total": 3.65,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
-          "printedAcquisitionCost": 4
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.4 effects = 3.65 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.45,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 3.45 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -3752,7 +4141,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Helmet Made of Smaller Helmets",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; once at your Initiate after equipping",
         "slot": "Head",
@@ -3932,6 +4321,9 @@
         "artAcceptance": "Pass: whole helmet made from distinct nested miniature helmets; one smaller teal helmet enters one front socket, clear paper/corrugated boundaries.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-018__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -3972,21 +4364,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 3,
+          "stat": 3.75,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "total": 4.9,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0.9 effects = 4.9 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.8,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3.75 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 5.8 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 3,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.9,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 3 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.9 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -4032,7 +4448,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Inflatable Sumo Suit",
         "type": "Armor",
-        "cost": 5,
+        "cost": 12,
         "focus": 1,
         "timing": "Initiate · Equip and your Initiate mode choice",
         "slot": "Chest",
@@ -4219,6 +4635,9 @@
         "artAcceptance": "Pass: exact adult Bob in inflated paper sumo shell with teal release valve, one empty deflated sleeve and connected hand pump; same head/face identity.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-019__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -4253,23 +4672,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 8.5,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 4.7,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 11.9,
+          "marketEquivalent": 12,
+          "arithmetic": "1 base + 8.5 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 11.9 -> 12",
+          "printedAcquisitionCost": 12,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.7,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 1.2 effects = 4.7 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -4315,7 +4756,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Inspection-Grade Headgear",
         "type": "Armor",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; inspection at your Initiate",
         "slot": "Head",
@@ -4491,6 +4932,9 @@
         "artAcceptance": "Pass: complete folded inspection helmet and magnifying visor enlarge blue Defense shield; one blue inspected card forward to small attached hand tray, rust card stays above deck.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-020__art-v2.png",
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -4527,26 +4971,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1.5,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.8
+              "lifetimeFactor": 1.75,
+              "total": 2.1
             }
           ],
-          "total": 3.8,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 4.35,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.1 effects = 4.35 -> 5",
+          "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1.5,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 3.8,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
+              "printedAcquisitionCost": 4,
+              "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+              "provisionalPrices": {
+                "searchDeck": 1.5
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -4773,22 +5246,44 @@
         "costCheck": {
           "base": 1,
           "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.4,
+          "total": 4.55,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 4.55 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0.9 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -5015,6 +5510,7 @@
         "costCheck": {
           "base": 1,
           "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -5025,12 +5521,33 @@
               "total": 1.5
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
           "total": 5,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 5 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -5076,7 +5593,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Knee Pads",
         "type": "Armor",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "timing": "Initiate · Equip; after your Low Kick finishes Blocked",
         "slot": "Legs",
@@ -5232,6 +5749,9 @@
         "artAcceptance": "Pass: exact adult Alice in plausible padded-knee landing after Low Kick at approved square dummy; spent rust Attack below deck and one new ivory draw.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-023__art-v2.png",
+        "costByHouseRule": {
+          "durability": 2
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -5254,13 +5774,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "total": 2,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.25,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 2.25 -> 3",
+          "printedAcquisitionCost": 3,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [],
+              "total": 2,
+              "marketEquivalent": 2,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 2 -> 2",
+              "printedAcquisitionCost": 2,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -5306,7 +5842,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Kote",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; incoming Weapon strike Reaction Window",
         "slot": "Arms",
@@ -5528,6 +6064,9 @@
         "artAcceptance": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
         "artSource": "included image_gen reference-based cast/prop illustration",
         "artVersion": "ddb-deq-core-024__art-v2.png",
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -5563,23 +6102,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.188,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.5,
+              "total": 2
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.388,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.75,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.188,
+              "statPerPoint": 2.188,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.388,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -5625,7 +6186,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Layers of Hoodies",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; incoming Mid strike Reaction Window",
         "slot": "Chest",
@@ -5854,6 +6415,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -5894,23 +6458,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 0.5,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.4,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 0.5,
+              "statPerPoint": 0.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.4,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -5956,7 +6542,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Leather Bracers",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike Reaction Window",
         "slot": "Arms",
@@ -6099,6 +6685,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -6133,23 +6722,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.188,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.5,
+              "total": 2
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.388,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.75,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.188,
+              "statPerPoint": 2.188,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.388,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -6195,7 +6806,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Mom's Tupperware Lid",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; your Hide before hand cleanup",
         "slot": "1 Hand",
@@ -6349,6 +6960,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -6371,13 +6985,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.75,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [],
-          "total": 2.75,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects = 2.75 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.75,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 0 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.75,
+              "statPerPoint": 1.75,
+              "zone": 0,
+              "effects": [],
+              "total": 2.75,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 2.75 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -6423,7 +7053,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Mouthguard",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; replacement before your last forced hand discard",
         "slot": "Accessory",
@@ -6564,6 +7194,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -6586,13 +7219,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects = 3 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [],
+              "total": 3,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 2 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 3 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -6638,7 +7287,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Museum Rope Barrier",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip and zone choice; chosen-zone Reaction Window",
         "slot": "Accessory",
@@ -6843,6 +7492,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -6884,21 +7536,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -6964,7 +7640,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "No Soliciting Sign",
         "type": "Armor",
-        "cost": 5,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike Reaction Window",
         "slot": "1 Hand",
@@ -7128,6 +7804,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -7162,21 +7841,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "total": 4.7,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.7,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.2 effects = 4.7 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -7222,7 +7925,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Padded Gi",
         "type": "Armor",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; activation at your Initiate",
         "slot": "Chest",
@@ -7376,6 +8079,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -7416,7 +8122,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
@@ -7427,10 +8134,33 @@
               "total": 1.44
             }
           ],
-          "total": 4.94,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.44 effects = 4.94 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.69,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.44 effects = 6.69 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.6,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 3,
+                  "total": 1.44
+                }
+              ],
+              "total": 4.94,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.44 effects = 4.94 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -7476,7 +8206,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Participation Trophy Shield",
         "type": "Armor",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; after normal Defense XP on a Hit",
         "slot": "1 Hand",
@@ -7642,6 +8372,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -7681,7 +8414,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
@@ -7692,10 +8426,33 @@
               "total": 0.9
             }
           ],
-          "total": 4.4,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 6.15,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 0.9 effects = 6.15 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHide",
+                  "base": 0.5,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 3,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -7761,7 +8518,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Phone Book Chest Guard",
         "type": "Armor",
-        "cost": 3,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; activation during your Yell",
         "slot": "Chest",
@@ -7931,6 +8688,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -7971,23 +8731,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 4.55,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 4.55 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 0.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -8033,7 +8815,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Pool Noodle Shield",
         "type": "Armor",
-        "cost": 3,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; activation during your Yell",
         "slot": "1 Hand",
@@ -8157,6 +8939,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -8179,15 +8964,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.25,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.25,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2.25 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 5.25,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 0 effects = 5.25 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [],
+              "total": 2.25,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0 effects = 2.25 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -8233,7 +9032,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Reflective Safety Vest",
         "type": "Armor",
-        "cost": 5,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike using Tempo Reaction Window",
         "slot": "Chest",
@@ -8398,6 +9197,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -8439,21 +9241,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 4.4,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 7.05,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 1.8 effects = 7.05 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -8671,6 +9497,7 @@
         "costCheck": {
           "base": 1,
           "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -8680,12 +9507,32 @@
               "total": 1.5
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
           "total": 3.75,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 3.75 -> 4",
-          "printedAcquisitionCost": 4
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 3.75 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onEquip",
+                  "base": 1.5,
+                  "conditionFactor": 1,
+                  "total": 1.5
+                }
+              ],
+              "total": 3.75,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 3.75 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -8731,7 +9578,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Sensei's Disapproving Stare",
         "type": "Armor",
-        "cost": 5,
+        "cost": 9,
         "focus": 1,
         "timing": "Initiate · Equip; after your Attack's first strike is Blocked",
         "slot": "Accessory",
@@ -8923,6 +9770,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -8957,21 +9807,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1.2,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.44
+              "lifetimeFactor": 3,
+              "total": 2.88
             }
           ],
-          "total": 4.94,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.44 effects = 4.94 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 8.13,
+          "marketEquivalent": 9,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.88 effects = 8.13 -> 9",
+          "printedAcquisitionCost": 9,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1.2,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.44
+                }
+              ],
+              "total": 4.94,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.44 effects = 4.94 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -9205,14 +10079,28 @@
         "costCheck": {
           "base": 1,
           "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
           "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 0 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [],
+              "total": 3.5,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 0 effects = 3.5 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -9258,7 +10146,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Sparring Headgear",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip and your Initiate partner choice",
         "slot": "Head",
@@ -9398,6 +10286,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -9438,21 +10329,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.9,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 2.9 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -9498,7 +10413,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Stunt Double",
         "type": "Armor",
-        "cost": 5,
+        "cost": 11,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike Reaction Window",
         "slot": "Accessory",
@@ -9646,6 +10561,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -9680,23 +10598,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.25,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 2,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 2.4
+              "lifetimeFactor": 3,
+              "total": 4.8
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 4.65,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 2.4 effects = 4.65 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 10.05,
+          "marketEquivalent": 11,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 4.8 effects = 10.05 -> 11",
+          "printedAcquisitionCost": 11,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.25,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 2,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 2.4
+                }
+              ],
+              "total": 4.65,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 1.25 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 2.4 effects = 4.65 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -9959,6 +10899,7 @@
         "costCheck": {
           "base": 1,
           "stat": 2.5,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -9969,12 +10910,33 @@
               "total": 1.5
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
           "total": 5,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.5 effects = 5 -> 5",
+          "printedAcquisitionCost": 5,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 1.25,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 0.5,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 1.5
+                }
+              ],
+              "total": 5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.5 effects = 5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -10020,7 +10982,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Three-Ring Binder Cuirass",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip and type choice; after a matching Yell play",
         "slot": "Chest",
@@ -10269,6 +11231,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -10318,26 +11283,55 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 2,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 2.4
+              "lifetimeFactor": 1.75,
+              "total": 2.8
             }
           ],
-          "total": 4.4,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 2.4 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 5.05,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.8 effects = 5.05 -> 6",
+          "printedAcquisitionCost": 6,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
           },
-          "publishedFormulaComplete": false
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 2,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 2.4
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 2.4 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+              "provisionalPrices": {
+                "searchDeck": 1.5
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -10383,7 +11377,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Traffic Cone Helmet",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; incoming High strike Reaction Window",
         "slot": "Head",
@@ -10541,6 +11535,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 3
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -10581,23 +11578,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 0.5,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 1.75,
+              "total": 1.05
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 2.4,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.3,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 1.05 effects = 3.3 -> 4",
+          "printedAcquisitionCost": 4,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 0.5,
+              "statPerPoint": 0.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 0.9
+                }
+              ],
+              "total": 2.4,
+              "marketEquivalent": 3,
+              "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 0.9 effects = 2.4 -> 3",
+              "printedAcquisitionCost": 3,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -10643,7 +11662,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Trash Can Lid",
         "type": "Armor",
-        "cost": 6,
+        "cost": 10,
         "focus": 1,
         "timing": "Initiate · Equip; activation during your Yell",
         "slot": "1 Hand",
@@ -10787,6 +11806,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -10809,13 +11831,29 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 5,
+          "stat": 8.5,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 9.5,
+          "marketEquivalent": 10,
+          "arithmetic": "1 base + 8.5 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 0 effects = 9.5 -> 10",
+          "printedAcquisitionCost": 10,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [],
+              "total": 6,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0 effects = 6 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -10881,7 +11919,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Two-Way Mirror Bracer",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike Reaction Window",
         "slot": "Arms",
@@ -11058,6 +12096,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -11097,24 +12138,47 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.188,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "lifetimeFactor": 1.5,
-              "total": 1.2,
+              "lifetimeFactor": 2.5,
+              "total": 2,
               "counterDamageAssumesBlock": true
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 4.388,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.75,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.188,
+              "statPerPoint": 2.188,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2,
+                  "counterDamageAssumesBlock": true
+                }
+              ],
+              "total": 4.388,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.188 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 4.388 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -11160,7 +12224,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Yoga Mat Cape",
         "type": "Armor",
-        "cost": 4,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; after a passive Block",
         "slot": "Accessory",
@@ -11351,6 +12415,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 4
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -11390,21 +12457,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 1.75,
+          "stat": 2.75,
+          "statPerPoint": 2.75,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 2.5,
+              "total": 2
             }
           ],
-          "total": 3.95,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects = 3.95 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 5.75,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.75 lasting Armor DEF (2.75 per point, never breaks) + 0 zone + 2 effects = 5.75 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1.75,
+              "statPerPoint": 1.75,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 3.95,
+              "marketEquivalent": 4,
+              "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.2 effects = 3.95 -> 4",
+              "printedAcquisitionCost": 4,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -11446,7 +12537,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Bureaucratic Wall",
         "type": "Armor",
-        "cost": 5,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; after an opponent completes a paid Market purchase",
         "slot": "1 Hand",
@@ -11610,6 +12701,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -11645,21 +12739,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "total": 4.7,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 4.7,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.2 effects = 4.7 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -11701,7 +12819,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Accordion Folder",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; activation at your Initiate",
         "slot": "1 Hand",
@@ -11854,6 +12972,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -11888,7 +13009,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 0.5,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
           "zone": 0,
           "effects": [
             {
@@ -11899,12 +13021,33 @@
               "total": 3
             }
           ],
-          "quality": "Flimsy",
-          "qualityMultiplier": 0.5,
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 3 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 5.25,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 3 effects = 5.25 -> 6",
+          "printedAcquisitionCost": 6,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 0.5,
+              "statPerPoint": 0.5,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "startOfYell",
+                  "base": 1,
+                  "conditionFactor": 1,
+                  "lifetimeFactor": 3,
+                  "total": 3
+                }
+              ],
+              "total": 4.5,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 0.5 lasting Armor DEF (x0.5 Flimsy) + 0 zone + 3 effects = 4.5 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Flimsy",
+              "qualityMultiplier": 0.5
+            }
+          }
         },
         "runtimeImplemented": false
       },
@@ -11946,7 +13089,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Expense Report Buckler",
         "type": "Armor",
-        "cost": 6,
+        "cost": 8,
         "focus": 1,
         "timing": "Initiate · Equip; after your Defense Blocks",
         "slot": "1 Hand",
@@ -12117,6 +13260,9 @@
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 6
+        },
         "fullRail": [
           {
             "label": "ARMOR DEF",
@@ -12156,23 +13302,45 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 3.125,
+          "stat": 4.25,
+          "statPerPoint": 4.25,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "lifetimeFactor": 1.5,
-              "total": 1.2
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "quality": "Reinforced",
-          "qualityMultiplier": 1.25,
-          "total": 5.325,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
-          "printedAcquisitionCost": 6
+          "total": 7.65,
+          "marketEquivalent": 8,
+          "arithmetic": "1 base + 4.25 lasting Armor DEF (4.25 per point, never breaks) + 0 zone + 2.4 effects = 7.65 -> 8",
+          "printedAcquisitionCost": 8,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 3.125,
+              "statPerPoint": 3.125,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 1,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.2
+                }
+              ],
+              "total": 5.325,
+              "marketEquivalent": 6,
+              "arithmetic": "1 base + 3.125 lasting Armor DEF (x1.25 Reinforced) + 0 zone + 1.2 effects = 5.325 -> 6",
+              "printedAcquisitionCost": 6,
+              "quality": "Reinforced",
+              "qualityMultiplier": 1.25
+            }
+          }
         },
         "runtimeImplemented": false
       },

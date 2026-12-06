@@ -79,7 +79,10 @@ for (const model of models) {
   if (!type) { fail(catalogId, `unmapped type ${model.type}`); continue; }
   const card = {
     catalogId, id: model.id, name: model.name, cardType: type[0], subtype: type[1], designType: model.type,
-    fpCost: model.cost ?? null, focusValue: model.focus ?? null, zone: model.zone ?? null, timing: model.timing ?? null,
+    fpCost: model.cost ?? null,
+    // R45/R46: a Weapon's or Armor's Wear price, charged instead under the Durability house rule (only where it differs).
+    ...(model.costByHouseRule ? { fpCostByHouseRule: { ...model.costByHouseRule } } : {}),
+    focusValue: model.focus ?? null, zone: model.zone ?? null, timing: model.timing ?? null,
     stats: stats(model), rail: [...(model.rail ?? model.fullRail ?? [])].map(({ label, value, role }) => ({ label, value, role })), tags: model.tags ?? [], archetypes: model.archetypes ?? [],
     triggerLabel: model.triggerLabel ?? null, limitLabel: model.limitLabel ?? null,
     rulesText: model.rules ?? "", reminder: model.reminder ?? null, flavorText: model.flavor ?? null,

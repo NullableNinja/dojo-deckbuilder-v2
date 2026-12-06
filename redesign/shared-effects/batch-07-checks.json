@@ -1,6 +1,7 @@
 {
   "pass": true,
   "source": "batches/07-armor-gear-consumable.json",
+  "priceFindings": 9,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,
@@ -16,112 +17,155 @@
     {
       "catalogId": "DDB-DEQ-CORE-025",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-026",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-027",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-028",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-029",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-030",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-031",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 7,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-032",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 7,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 6.15 rounds up by 0.85"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-033",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 5,
       "Armor DEF": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-034",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-035",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 7.05 rounds up by 0.95",
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-036",
@@ -131,17 +175,27 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-037",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 9,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 8.13 rounds up by 0.87",
+        "R45: permanent price 9 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-038",
@@ -151,27 +205,40 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-039",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-040",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 11,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 10.05 rounds up by 0.95",
+        "R45: permanent price 11 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-041",
@@ -181,87 +248,126 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-042",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": true
+      "provisionalPricing": true,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 5.05 rounds up by 0.95"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-043",
-      "subtype": "Defense Equipment",
-      "cost": 3,
-      "Armor DEF": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-044",
-      "subtype": "Defense Equipment",
-      "cost": 6,
-      "Armor DEF": 2,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-045",
-      "subtype": "Defense Equipment",
-      "cost": 5,
-      "Armor DEF": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-046",
       "subtype": "Defense Equipment",
       "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
-      "catalogId": "DDB-DEQ-PPR-001",
+      "catalogId": "DDB-DEQ-CORE-044",
       "subtype": "Defense Equipment",
-      "cost": 5,
-      "Armor DEF": 1,
+      "cost": 10,
+      "Armor DEF": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 6
+      },
+      "priceFindings": [
+        "R45: permanent price 10 is above the Common band (7)"
+      ]
     },
     {
-      "catalogId": "DDB-DEQ-PPR-002",
-      "subtype": "Defense Equipment",
-      "cost": 5,
-      "Armor DEF": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-DEQ-PPR-003",
+      "catalogId": "DDB-DEQ-CORE-045",
       "subtype": "Defense Equipment",
       "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "subtype": "Defense Equipment",
+      "cost": 6,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "subtype": "Defense Equipment",
+      "cost": 8,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "subtype": "Defense Equipment",
+      "cost": 6,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "subtype": "Defense Equipment",
+      "cost": 8,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 6
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-GEA-CORE-002",

@@ -3023,6 +3023,21 @@
       }
     },
     {
+      "name": "Durability",
+      "category": "Equipment",
+      "summary": "Weapons and Armor wear out with use and can break; they cost their smaller Wear price.",
+      "rule": "Second Printing only. Each Weapon and Armor has a hidden condition of 100. Each time one is used (its Attack Bonus or Armor DEF counts, or a printed use), it loses condition by its Quality (Flimsy 20, Office Grade 10, Reinforced 5, Industrial 2), then a d100 is rolled: above the remaining condition, the item breaks and goes to Scrap. Every Weapon and Armor costs its Wear price, the smaller price printed beside its normal one. Gear never wears.",
+      "notes": "Without this rule Weapons and Armor last the whole match and cost their normal printed price. The First Printing never has item wear.",
+      "id": "durability",
+      "editions": [
+        "second-printing"
+      ],
+      "quickDuel": {
+        "status": "planned",
+        "reason": "The engine plays it (table option houseRules: [\"durability\"], Second Printing only); the Play setup switch and the Wear price on the card face arrive with the Durability UI step."
+      }
+    },
+    {
       "name": "Scroll Shopping",
       "category": "Combo Control",
       "summary": "Pay extra to browse three future mistakes.",

@@ -8,8 +8,9 @@ import {stapledZone} from '../../engine/status-service.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8'));
 const base=await loadGameData(),data=createSecondPrintingData(base,{cards:read('../../content/editions/second-printing/cards.json').cards,programs:read('../../content/editions/second-printing/effects.json').programs,statuses:read('../../content/editions/second-printing/statuses.json')});
 const fighters=base.cards.filter(c=>c.cardType==='Character');
-function setup(){
- const game=new SecondPrintingGame(data,{seed:7,characters:[fighters[0],fighters[1]]});
+// table: the house rules a test plays under (Durability, item wear, is off by default).
+function setup(table={}){
+ const game=new SecondPrintingGame(data,{seed:7,characters:[fighters[0],fighters[1]],table});
  for(const p of game.players)p.deck.push(...p.hand.splice(0));
  for(let i=0;game.phase!=='Yell'&&i<20;i++){if(game.phase==='Honor')game.advanceAutomaticEvents();else game.applyAction({type:'pass',playerId:game.activePlayer});}
  assert.equal(game.phase,'Yell');const me=game.players[game.activePlayer],them=game.opponentOf(me);me.atk=0;them.def=0;return {game,me,them};
@@ -51,7 +52,7 @@ test('Reimburse does not heal through a Block',()=>{
  const {game,me,them}=setup();me.tempo=false;equip(game,me,'DDB-WPN-PPR-003');me.hp=20;them.def=50;playAttack(game,me,BODY);assert.equal(event(game).damage,0);assert.equal(me.hp,20);
 });
 test('the lasting Attack Bonus is the shared Weapon contribution and marks a qualifying use for wear',()=>{
- const {game,me}=setup();me.tempo=false;const item=equip(game,me,'DDB-WPN-CORE-023');playAttack(game,me,JAB);assert.equal(event(game).attack,Number(data.byId.get(JAB).stats['Attack Power'])+2);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Equipment')?.value,2);assert.ok(game.sp().items[item.instanceId],'durability state tracked');
+ const {game,me}=setup({houseRules:['durability']});me.tempo=false;const item=equip(game,me,'DDB-WPN-CORE-023');playAttack(game,me,JAB);assert.equal(event(game).attack,Number(data.byId.get(JAB).stats['Attack Power'])+2);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Equipment')?.value,2);assert.ok(game.sp().items[item.instanceId],'durability state tracked');
 });
 test('a first-Attack Hit condition: the binder rings draw on the opening Hit only',()=>{
  const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-005');let hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand+1);hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand);

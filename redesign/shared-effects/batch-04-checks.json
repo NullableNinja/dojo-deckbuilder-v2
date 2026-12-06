@@ -1,6 +1,7 @@
 {
   "pass": true,
   "source": "batches/04-katas-015-ppr002.json",
+  "priceFindings": 0,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,

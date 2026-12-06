@@ -8,8 +8,9 @@ import {stapledZone} from '../../engine/status-service.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8'));
 const base=await loadGameData(),data=createSecondPrintingData(base,{cards:read('../../content/editions/second-printing/cards.json').cards,programs:read('../../content/editions/second-printing/effects.json').programs,statuses:read('../../content/editions/second-printing/statuses.json')});
 const fighters=base.cards.filter(c=>c.cardType==='Character');
-function setup(){
- const game=new SecondPrintingGame(data,{seed:7,characters:[fighters[0],fighters[1]]});
+// table: the house rules a test plays under (Durability, item wear, is off by default).
+function setup(table={}){
+ const game=new SecondPrintingGame(data,{seed:7,characters:[fighters[0],fighters[1]],table});
  for(const p of game.players)p.deck.push(...p.hand.splice(0));
  for(let i=0;game.phase!=='Yell'&&i<20;i++){if(game.phase==='Honor')game.advanceAutomaticEvents();else game.applyAction({type:'pass',playerId:game.activePlayer});}
  assert.equal(game.phase,'Yell');const me=game.players[game.activePlayer],them=game.opponentOf(me);me.atk=0;them.def=0;return {game,me,them};
@@ -38,7 +39,7 @@ function setupEquipped(ids,onSeat='active'){
 }
 
 test('Armor DEF is the shared armor contribution, only in its zones, and it is tracked for wear',()=>{
- for(const [attack,blocked] of [[BODY,true],[JAB,false]]){const {game,me,them}=setup();me.tempo=false;const armor=equip(game,them,'DDB-DEQ-CORE-001');const hp=them.hp;playAttack(game,me,attack);
+ for(const [attack,blocked] of [[BODY,true],[JAB,false]]){const {game,me,them}=setup({houseRules:['durability']});me.tempo=false;const armor=equip(game,them,'DDB-DEQ-CORE-001');const hp=them.hp;playAttack(game,me,attack);
   const power=event(game).attack;assert.equal(hp-them.hp,blocked?Math.max(0,power-3):power,data.byId.get(attack).zone);if(blocked)assert.ok(game.sp().items[armor.instanceId],'durability tracked');}
 });
 test('two-zone Armor covers both zones and not the third',()=>{

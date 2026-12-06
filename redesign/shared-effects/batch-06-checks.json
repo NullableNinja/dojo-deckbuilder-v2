@@ -1,6 +1,7 @@
 {
   "pass": true,
   "source": "batches/06-katas-weapons-armor-gear-consumables.json",
+  "priceFindings": 6,
   "cards": 50,
   "jsonComplete": 50,
   "namesAndFlavorPreserved": 50,
@@ -52,202 +53,265 @@
     {
       "catalogId": "DDB-WPN-CORE-050",
       "subtype": "Weapon",
-      "cost": 3,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-051",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-052",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-053",
-      "subtype": "Weapon",
-      "cost": 5,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-054",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": true
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-055",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-056",
-      "subtype": "Weapon",
-      "cost": 5,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-057",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-058",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": true
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-059",
-      "subtype": "Weapon",
-      "cost": 3,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-060",
-      "subtype": "Weapon",
-      "cost": 5,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-061",
-      "subtype": "Weapon",
-      "cost": 5,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-062",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-063",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-064",
-      "subtype": "Weapon",
-      "cost": 4,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-065",
-      "subtype": "Weapon",
-      "cost": 5,
-      "Attack Bonus": 1,
-      "nameAndFlavorPreserved": true,
-      "printedTextMatchesData": true,
-      "engineBlockers": [],
-      "provisionalPricing": false
-    },
-    {
-      "catalogId": "DDB-WPN-PPR-001",
       "subtype": "Weapon",
       "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "subtype": "Weapon",
+      "cost": 7,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "subtype": "Weapon",
+      "cost": 7,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true,
+      "costByHouseRule": {
+        "durability": 4
+      },
+      "priceFindings": [
+        "R21: permanent price 6.2 rounds up by 0.8"
+      ]
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "subtype": "Weapon",
+      "cost": 7,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "subtype": "Weapon",
+      "cost": 7,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "subtype": "Weapon",
+      "cost": 7,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 6
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-002",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 7,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-004",
       "subtype": "Weapon",
-      "cost": 3,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 3
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-001",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 5,
       "Armor DEF": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-002",
@@ -257,57 +321,84 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-003",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-004",
       "subtype": "Defense Equipment",
-      "cost": 6,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 6
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-005",
       "subtype": "Defense Equipment",
-      "cost": 2,
+      "cost": 3,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 2
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-006",
       "subtype": "Defense Equipment",
-      "cost": 2,
+      "cost": 4,
       "Armor DEF": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 2
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-007",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      },
+      "priceFindings": [
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-008",
@@ -317,67 +408,92 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-009",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-010",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-011",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 5,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-012",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 8,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R21: permanent price 7.05 rounds up by 0.95",
+        "R45: permanent price 8 is above the Common band (7)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-013",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 7,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-014",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-015",
@@ -387,17 +503,23 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-016",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-017",
@@ -407,37 +529,52 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-018",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-019",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 12,
       "Armor DEF": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "priceFindings": [
+        "R45: permanent price 12 is above the Rare band (8)"
+      ]
     },
     {
       "catalogId": "DDB-DEQ-CORE-020",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 5,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": true
+      "provisionalPricing": true,
+      "costByHouseRule": {
+        "durability": 4
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-021",
@@ -447,7 +584,10 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-022",
@@ -457,27 +597,36 @@
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-023",
       "subtype": "Defense Equipment",
-      "cost": 2,
+      "cost": 3,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 2
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-024",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
-      "provisionalPricing": false
+      "provisionalPricing": false,
+      "costByHouseRule": {
+        "durability": 5
+      }
     },
     {
       "catalogId": "DDB-GEA-CORE-001",
