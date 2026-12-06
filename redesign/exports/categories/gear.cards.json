@@ -69,46 +69,42 @@
         "Card Type": "Item",
         "Subtype": "Gear",
         "Category": "Gear",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; Yell activation on active fighter",
-        "Rules Text": "Once per round across copies during your Yell, after one effect actually draws at least 2 cards and finishes all its instructions, you may exhaust this and bottom-deck 1 of those drawn physical cards still in your hand to gain 2 Focus.",
+        "Rules Text": "Accessory. When equipped: draw 2 cards; then discard 1 card if able. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
         "Flavor Text": "Keep one useful idea. Clip the rest to the expense account.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert part of a real multi-card draw into buying power after seeing all filtering costs.",
-        "Playtest Focus": "Inspection, retrieval and two separate one-card draw effects do not qualify; no drawn card left in hand means no activation.",
-        "Trigger / Requirement": "CLIP ONE REAL DRAWN CARD",
-        "Limit": "PRINTED EVENT · SHARED LIMIT",
-        "Slot": "Accessory",
-        "Quality": "Office Grade"
+        "Design Purpose": "Keep one useful idea, clip the rest to the expense account: clipping it on draws two and keeps one, and each opening Hit clips +1 onto the next Attack.",
+        "Playtest Focus": "The draw comes once, when equipped (R37).",
+        "Trigger / Requirement": "ON EQUIP / ON HIT",
+        "Limit": "NO LIMIT · NO LIMIT",
+        "Slot": "Accessory"
       },
       "buildPaths": [
-        "Draw Economy",
-        "Hand Conversion"
+        "Cycling",
+        "Combo"
       ],
       "rulesVersion": "v2.3",
       "name": "Binder Clip",
       "cardType": "Item",
       "subtype": "Gear",
       "category": "Gear",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; Yell activation on active fighter",
-      "rulesText": "Once per round across copies during your Yell, after one effect actually draws at least 2 cards and finishes all its instructions, you may exhaust this and bottom-deck 1 of those drawn physical cards still in your hand to gain 2 Focus.",
+      "rulesText": "Accessory. When equipped: draw 2 cards; then discard 1 card if able. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
       "flavorText": "Keep one useful idea. Clip the rest to the expense account.",
       "tags": [
-        "Exhaust",
-        "Draw Provenance",
-        "Bottom-Deck",
-        "Focus"
+        "Gear",
+        "Draw"
       ],
       "stats": {
-        "Slot": "Accessory",
-        "Quality": "Office Grade"
+        "Slot": "Accessory"
       },
       "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
       "deck": "Item Deck",

@@ -1,0 +1,709 @@
+{
+  "pass": true,
+  "source": "Actual generated Second Printing pack: batches/08-gear-consumables-002-050.json",
+  "cards": 50,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "skipped": [],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "operations": [
+        "· applyStatus Barrier",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "operations": [
+        "· applyStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "operations": [
+        "· draw",
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "operations": [
+        "· applyStatus Ink Blot",
+        "· choice"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "operations": [
+        "· removeStatus Scorch"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "operations": [
+        "· draw",
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "operations": [
+        "· modifyAttackPower",
+        "· applyStatus Paper Cut"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "operations": [
+        "· removeStatus Paper Cut",
+        "· gainFocus"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-GEA-PPR-002",
+      "name": "Binder Clip",
+      "type": "Gear",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        13,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "name": "Banana Peel",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "name": "Bandages",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "name": "Carbon-Knuckle Boxing Gloves",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "name": "Bubble Wrap",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "name": "Caffeinated Mochi",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "name": "Carbonated Confidence",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "name": "Toner Confetti Cannon",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "name": "Department-Issue Trail Mix",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· applyStatus Barrier",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "name": "Dojo Coupon",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        10,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "name": "Emergency Burrito",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "name": "Emergency Bus Fare",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· applyStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "name": "Emergency Ice Pack",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "name": "Emergency Shoelace",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "name": "Leaking Energy Gel",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "name": "Expired Protein Shake",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        9,
+        9
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "name": "Paper-Edge Foam Finger",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "name": "Fortune Cookie",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "name": "Fresh Fruit",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "name": "Fresh Martial Arts Gi",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "name": "Green Tea",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· draw",
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· applyStatus Ink Blot",
+        "· choice"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "name": "Ice Pack",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        10
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "name": "Instant Noodles",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "name": "Kombucha",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "name": "Laminated Lunch Voucher",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "name": "Laminated Pep Talk",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "name": "Last-Call Electrolytes",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "name": "Stapled Fortune Dumpling",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "name": "Manager-Approved Trail Mix",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "name": "Solvent Muscle Ointment",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        10,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "name": "Muscle Relaxant",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "name": "Mystery Dojo Jerky",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "name": "Night-Shift Noodles",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· removeStatus Scorch"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· draw",
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "name": "Overtime Espresso",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "name": "Painkiller",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flambé Plum Wine",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "name": "Toner Pocket Sand",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "name": "Pocket Thermos of Resolve",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        10,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "name": "Receipt-Printer Ribbon",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· modifyAttackPower",
+        "· applyStatus Paper Cut"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "name": "Rubber Chicken",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "name": "Seaweed Wrap",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ],
+      "unexercised": [
+        "· removeStatus Paper Cut",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "name": "Sensei's Advice",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "name": "Smoke Bomb",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "name": "Spare Wrap",
+      "type": "Consumable",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        8,
+        10,
+        8
+      ]
+    }
+  ]
+}

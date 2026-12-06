@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 415,
-    "blocked": 173,
+    "runs": 431,
+    "blocked": 157,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 49,
-      "blocked": 22,
+      "runs": 64,
+      "blocked": 7,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -86,8 +86,8 @@
     },
     "Gear": {
       "total": 26,
-      "runs": 25,
-      "blocked": 1,
+      "runs": 26,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -273,19 +273,19 @@
       "cardsBlocked": 3
     },
     {
-      "piece": "choice operation takeRevealedIntoHand",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "limit period sourcePreparation",
-      "cardsBlocked": 3
-    },
-    {
       "piece": "procedure exhaustRecordedTargetEquipmentSlot",
       "cardsBlocked": 2
     },
     {
       "piece": "modifyAttackPower option check",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "native effect economy.modifyCost",
       "cardsBlocked": 2
     }
   ],
@@ -306,69 +306,54 @@
       "runnableAfter": 8
     },
     {
-      "piece": "choice operation registerNextAttackPreparation",
-      "finishes": 2,
-      "runnableAfter": 10
-    },
-    {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 11
+      "runnableAfter": 9
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 12
+      "runnableAfter": 10
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 13
+      "runnableAfter": 11
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 12
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 13
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 14
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 15
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 18
+      "runnableAfter": 16
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 19
+      "runnableAfter": 17
     },
     {
-      "piece": "resolver markEquipmentForNextHit",
+      "piece": "choice operation registerNextAttackPreparation",
       "finishes": 1,
-      "runnableAfter": 20
-    },
-    {
-      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
-      "finishes": 1,
-      "runnableAfter": 21
-    },
-    {
-      "piece": "choice operation preventPendingStatusHPLoss",
-      "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 18
     }
   ],
   "contractExtensions": [
@@ -499,12 +484,6 @@
         "resolver": "location.v3.settleExactCardBet",
         "cards": [
           "DDB-LOC-CORE-046"
-        ]
-      },
-      {
-        "resolver": "reduceStagger",
-        "cards": [
-          "DDB-CON-CORE-016"
         ]
       },
       {
@@ -775,12 +754,6 @@
         ]
       },
       {
-        "resolver": "markEquipmentForNextHit",
-        "cards": [
-          "DDB-CON-CORE-045"
-        ]
-      },
-      {
         "resolver": "ultimate.v3.dualWeaponDefenseRecovery",
         "cards": [
           "DDB-CMB-CORE-051"
@@ -974,12 +947,6 @@
         "resolver": "location.v3.prepareNextPlayedDefenseGuard",
         "cards": [
           "DDB-LOC-CORE-048"
-        ]
-      },
-      {
-        "resolver": "removeGuardBreak",
-        "cards": [
-          "DDB-CON-CORE-016"
         ]
       },
       {
@@ -6489,28 +6456,24 @@
       "catalogId": "DDB-CON-CORE-016",
       "name": "Emergency Ice Pack",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "resolver reduceStagger",
-        "resolver removeGuardBreak"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [],
-        "resolvers": [
-          "reduceStagger",
-          "removeGuardBreak"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -6524,16 +6487,15 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "inspect",
+          "conditional",
+          "gainFocus",
           "removeStatus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [
-          "Denied",
-          "Stapled"
+          "Denied"
         ],
         "conditions": [],
         "resolvers": []
@@ -6543,25 +6505,28 @@
       "catalogId": "DDB-CON-CORE-045",
       "name": "Receipt-Printer Ribbon",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "resolver markEquipmentForNextHit"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
-          "opponent"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": [
-          "markEquipmentForNextHit"
-        ]
+        "statuses": [
+          "Paper Cut"
+        ],
+        "conditions": [
+          "equipmentCount"
+        ],
+        "resolvers": []
       }
     },
     {
@@ -6575,15 +6540,16 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "discard",
-          "repair"
+          "applyStatus",
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "chosenEquipment",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -10076,29 +10042,26 @@
       "catalogId": "DDB-GEA-PPR-002",
       "name": "Binder Clip",
       "type": "Gear",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck filter physicalCardsActuallyDrawnByBoundEffect",
-        "bottomDeck option stillInHand, preselectBeforeActivation",
-        "gear event afterSingleMultiCardDrawEffectFullyResolves",
-        "optionalGearUse option minimumActualCardsDrawnByOneEffect, waitForAllEffectInstructions, bindDrawnInstanceSet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onEquip",
+          "onHit"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
-          "exhaustSource",
-          "gainFocus"
+          "conditional",
+          "discard",
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -16702,16 +16665,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "source"
+          "self"
         ],
         "statuses": [
           "Wet Floor"
@@ -16728,17 +16690,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "heal",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
@@ -16751,31 +16711,27 @@
       "catalogId": "DDB-CON-CORE-004",
       "name": "Carbon-Knuckle Boxing Gloves",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation registerNextAttackPreparation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
-          "onAttackDeclared",
-          "onHit",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "freeHands"
+        ],
         "resolvers": []
       }
     },
@@ -16787,17 +16743,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
+          "conditional",
           "discard"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier"
@@ -16814,22 +16768,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "discard"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -16837,24 +16790,19 @@
       "catalogId": "DDB-CON-CORE-007",
       "name": "Carbonated Confidence",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "duration nextUnarmedAttackThisTurnFirstStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "destroySource",
+          "conditional",
           "gainFocus",
-          "loseHP",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16869,18 +16817,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
           "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16895,17 +16839,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional"
         ],
         "targets": [
           "opponent",
-          "source"
+          "self"
         ],
         "statuses": [
           "Denied",
@@ -16925,22 +16867,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "draw"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier"
         ],
-        "conditions": [],
+        "conditions": [
+          "equipmentCount"
+        ],
         "resolvers": []
       }
     },
@@ -16952,14 +16894,14 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16970,35 +16912,22 @@
       "catalogId": "DDB-CON-CORE-012",
       "name": "Dojo Raffle Ticket",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck amount",
-        "bottomDeck from raffleCards",
-        "choice operation takeRevealedIntoHand",
-        "condition revealedCount",
-        "condition revealedPrintedTypesDistinct",
-        "inspect option reveal, upTo, bind"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
           "conditional",
-          "destroySource",
           "inspect"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "revealedCount",
-          "revealedPrintedTypesDistinct"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -17011,17 +16940,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "grantFlow",
+          "conditional",
+          "modifyAttackPower",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -17038,25 +16965,17 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
           "conditional",
           "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Laminate"
-        ],
-        "conditions": [
-          "canNewlyApplyStatus"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17068,23 +16987,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "removeStatus"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order",
           "Wet Floor"
         ],
-        "conditions": [],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -17092,29 +17010,23 @@
       "catalogId": "DDB-CON-CORE-017",
       "name": "Emergency Shoelace",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation preventPendingWeaponMovement",
-        "condition pendingWeaponMove"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional",
-          "discard"
+          "applyStatus",
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "pendingWeaponMove"
+        "statuses": [
+          "Barrier"
         ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17126,24 +17038,23 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "discard",
+          "conditional",
           "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
         ],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -17151,29 +17062,20 @@
       "catalogId": "DDB-CON-CORE-019",
       "name": "Expired Protein Shake",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition preparedNextAttackFirstHit",
-        "duration thisTurnOnly",
-        "limit period sourcePreparation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
-          "onHide",
-          "onHit",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "loseHP",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -17186,35 +17088,25 @@
       "catalogId": "DDB-CON-CORE-021",
       "name": "Paper-Edge Foam Finger",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option bind",
-        "condition nextAttackAgainstBoundFighter",
-        "limit period sourcePreparation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
-          "onAttackDeclared",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "chooseZone",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [
-          "attackZone"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17222,33 +17114,22 @@
       "catalogId": "DDB-CON-CORE-022",
       "name": "Fortune Cookie",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck from revealed",
-        "choice operation takeRevealedIntoHand",
-        "choice shape",
-        "condition cardType",
-        "inspect option reveal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
           "conditional",
-          "gainFocus",
-          "inspect"
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "cardType"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -17261,27 +17142,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
           "heal"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Wet Floor"
         ],
-        "conditions": [
-          "costPaid"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17293,23 +17168,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "destroyJunk",
-          "draw",
-          "removeStatus"
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Crumpled"
+        "statuses": [],
+        "conditions": [
+          "handSizeAtDeclaration"
         ],
-        "conditions": [],
         "resolvers": []
       }
     },
@@ -17321,17 +17193,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
@@ -17346,14 +17216,10 @@
       "catalogId": "DDB-CON-CORE-026",
       "name": "Herbal Carbon Tea",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option snapshot",
-        "condition statusCountIncreased"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
@@ -17363,13 +17229,13 @@
         ],
         "targets": [
           "opponent",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
         ],
         "conditions": [
-          "statusCountIncreased"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -17382,21 +17248,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "heal",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Ink Blot",
-          "Scorch"
+          "Ink Blot"
         ],
         "conditions": [],
         "resolvers": []
@@ -17410,22 +17273,19 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw",
           "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [
-          "handCountExcludingSource"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -17438,18 +17298,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "destroyJunk",
-          "draw",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
@@ -17462,28 +17319,23 @@
       "catalogId": "DDB-CON-CORE-030",
       "name": "Laminated Lunch Voucher",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation bindMarketOfferAndFighter",
-        "condition purchasedBoundOfferThisAscend",
-        "duration thisAscend"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "conditional"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
           "opponent",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Laminate"
+          "Denied"
         ],
         "conditions": [],
         "resolvers": []
@@ -17497,27 +17349,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "conditional",
-          "draw"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Denied",
           "Laminate"
         ],
-        "conditions": [
-          "hasStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17525,37 +17370,22 @@
       "catalogId": "DDB-CON-CORE-032",
       "name": "Last-Call Electrolytes",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "condition paidCardCount",
-        "condition paidCardTypesDistinct",
-        "discard amount",
-        "discard option snapshotTypes",
-        "gainFocus amount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
           "conditional",
           "discard",
           "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Rush Order"
-        ],
-        "conditions": [
-          "paidCardCount",
-          "paidCardTypesDistinct"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17563,27 +17393,22 @@
       "catalogId": "DDB-CON-CORE-033",
       "name": "Stapled Fortune Dumpling",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation revealHandDefenseAsCost",
-        "chooseZone zones"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "chooseZone"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
+          "Paper Cut",
           "Stapled"
         ],
         "conditions": [],
@@ -17598,27 +17423,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "conditional",
-          "gainFocus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier",
           "Denied"
         ],
-        "conditions": [
-          "hasStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17630,22 +17449,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "draw",
+          "conditional",
           "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Barrier",
-          "Laminate"
+          "Barrier"
         ],
         "conditions": [],
         "resolvers": []
@@ -17659,16 +17474,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier"
@@ -17681,28 +17495,19 @@
       "catalogId": "DDB-CON-CORE-037",
       "name": "Mystery Dojo Jerky",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation prepareNextUnarmedAgainstChosenFighter",
-        "condition boundPreparedAttackFirstHit",
-        "condition boundPreparedAttackHadNoHit",
-        "limit period sourcePreparation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
-          "onHit",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "loseHP"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot",
@@ -17720,19 +17525,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -17751,22 +17553,17 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Denied"
-        ],
+        "statuses": [],
         "conditions": [
           "actualAttackCardsPlayedThisTurn"
         ],
@@ -17781,23 +17578,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "draw",
-          "loseHP"
+          "conditional",
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -17805,22 +17601,23 @@
       "catalogId": "DDB-CON-CORE-041",
       "name": "Painkiller",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "choice operation preventPendingStatusHPLoss"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice"
+          "conditional",
+          "heal",
+          "removeStatus"
         ],
         "targets": [
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Ink Blot"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -17833,22 +17630,19 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Crumpled",
-          "Scorch"
+          "Crumpled"
         ],
         "conditions": [],
         "resolvers": []
@@ -17862,29 +17656,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
           "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Barrier",
           "Ink Blot",
           "Rush Order"
         ],
-        "conditions": [
-          "chosenMode",
-          "statusActuallyRemoved"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17896,17 +17683,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "gainFocus",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Denied"
@@ -17923,27 +17708,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
-          "chooseZone",
           "conditional",
-          "discard",
           "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Stapled"
         ],
         "conditions": [
-          "previousHadStatus"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -17956,24 +17736,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "gainFocus",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
         "conditions": [
-          "statusActuallyRemoved"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -17986,17 +17763,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "conditional",
           "destroyJunk",
           "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -18011,27 +17786,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "applyStatus",
           "conditional",
-          "discard",
-          "draw",
-          "modifyAttackPower"
+          "discard"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Rush Order"
+          "Barrier"
         ],
-        "conditions": [
-          "hasStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },

@@ -4188,111 +4188,85 @@
       "card": {
         "id": "PF-GP002",
         "artFile": "ddb-gea-ppr-002__art-v1.png",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCatalogId": "DDB-GEA-PPR-002",
         "name": "Binder Clip",
         "type": "Gear",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "slot": "Accessory",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "Once per round across copies during your Yell, after one effect actually draws at least 2 cards and finishes all its instructions, you may exhaust this and bottom-deck 1 of those drawn physical cards still in your hand to gain 2 Focus.",
+        "rules": "Accessory. When equipped: draw 2 cards; then discard 1 card if able. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "Keep one useful idea. Clip the rest to the expense account.",
-        "triggerLabel": "CLIP ONE REAL DRAWN CARD",
-        "limitLabel": "PRINTED EVENT · SHARED LIMIT",
+        "triggerLabel": "ON EQUIP / ON HIT",
+        "limitLabel": "NO LIMIT · NO LIMIT",
         "rail": [
           {
-            "label": "Slot",
+            "label": "SLOT",
             "value": "Accessory",
-            "role": "utility"
-          },
-          {
-            "label": "Quality",
-            "value": "Office Grade",
             "role": "zone"
           }
         ],
         "tags": [
-          "Exhaust",
-          "Draw Provenance",
-          "Bottom-Deck",
-          "Focus"
+          "Gear",
+          "Draw"
         ],
         "archetypes": [
-          "Draw Economy",
-          "Hand Conversion"
+          "Cycling",
+          "Combo"
         ],
-        "decision": "Convert part of a real multi-card draw into buying power after seeing all filtering costs.",
-        "weakness": "Inspection, retrieval and two separate one-card draw effects do not qualify; no drawn card left in hand means no activation.",
-        "ruling": "Collect actual draw provenance across this one resolving effect, then wait until its entire resolution, including discard, bottoming and reservation, is complete. Preselect a qualifying drawn instance still in hand, exhaust and bottom it before gaining bonus Focus. A selected or retrieved card is never a draw. This consumes one hand card for two Focus and generates no Equip Focus; Denied cannot reduce the bonus. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
-        "example": "A Kata draws three and bottoms two. If one of those three drawn cards remains in hand, exhaust the clip and bottom it for 2 Focus. A top-three inspection alone cannot trigger the clip.",
+        "decision": "Keep one useful idea, clip the rest to the expense account: clipping it on draws two and keeps one, and each opening Hit clips +1 onto the next Attack.",
+        "weakness": "The draw comes once, when equipped (R37).",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Equip it: draw 2, discard 1; later, your first Hit each turn prepares +1.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "An ordinary oversized binder clip pinches one fresh blank sheet away from a three-sheet fan and lowers it beneath a neat stack, releasing two brass disks from its wire handles. Black-navy paper metal, ivory fibers, rust accents, teal felt and heavy soft shadows, no text.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "CLIP ONE REAL DRAWN CARD",
         "window": "after one effect that drew at least 2 cards during your Yell fully resolves",
         "effectProgram": [
           {
-            "trigger": "afterResolve",
-            "action": "choice",
+            "id": "shared-ability-1",
+            "trigger": "onEquip",
+            "action": "conditional",
             "target": "self",
-            "limit": {
-              "scope": "player+catalog",
-              "period": "round",
-              "max": 1,
-              "ability": "use",
-              "survivesTagsMovesReadyAndReplay": true
-            },
-            "options": {
-              "kind": "optionalGearUse",
-              "event": "afterSingleMultiCardDrawEffectFullyResolves",
-              "window": "printedEventOnly",
-              "optional": true,
-              "sourceMustBeEquipped": true,
-              "wearerMustBeActive": true,
-              "requireReady": true,
-              "costs": [
-                {
-                  "action": "exhaustSource",
-                  "target": "source"
-                },
-                {
-                  "action": "bottomDeck",
-                  "target": "self",
-                  "amount": 1,
-                  "options": {
-                    "from": "hand",
-                    "controllerChooses": true,
-                    "order": "controller",
-                    "filter": {
-                      "physicalCardsActuallyDrawnByBoundEffect": true
-                    },
-                    "stillInHand": true,
-                    "preselectBeforeActivation": true
-                  }
-                }
-              ],
-              "atomic": true,
-              "preflightTargetsCostsAndLimit": true,
-              "consumeLimitOnCommitOnly": true,
-              "qualifyingNaturalWear": true,
-              "trigger": "afterResolve",
-              "requireOwnYell": true,
-              "minimumActualCardsDrawnByOneEffect": 2,
-              "waitForAllEffectInstructions": true,
-              "bindDrawnInstanceSet": "boundEffectDrawnCards"
-            },
             "then": [
               {
-                "action": "gainFocus",
+                "action": "draw",
                 "target": "self",
-                "amount": 2,
+                "amount": 2
+              },
+              {
+                "action": "discard",
+                "target": "self",
+                "amount": 1,
                 "options": {
-                  "printed": false
+                  "from": "hand",
+                  "controllerChooses": true,
+                  "ifAble": true
                 }
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -4304,10 +4278,78 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification.",
-          "The trigger requires actual draw provenance for one complete effect, not inspection or two independent one-card effects. The selected physical payment must survive in hand through all earlier instructions."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": true,
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "SLOT",
+            "value": "Accessory",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onEquip",
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "discard",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          },
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/08-gear-consumables-002-050.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onEquip",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            },
+            {
+              "when": "onHit",
+              "base": 0.5,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 3,
+              "total": 0.9
+            }
+          ],
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.9 effects = 3.9 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,

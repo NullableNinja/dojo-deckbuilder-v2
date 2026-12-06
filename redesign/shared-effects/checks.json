@@ -1,8 +1,8 @@
 {
   "pass": true,
-  "scope": 361,
+  "scope": 411,
   "coreRuleOnly": 1,
-  "interpreterSupported": 360,
+  "interpreterSupported": 410,
   "blocked": 0,
   "perCardResolversAdded": 0,
   "artFilesDeleted": 0,
@@ -12373,6 +12373,1770 @@
       "namePreserved": true,
       "flavorPreserved": true,
       "artMasterRetained": "ddb-con-ppr-003__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-002",
+      "abilities": 2,
+      "effects": [
+        2,
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onEquip",
+            "base": 2,
+            "conditionFactor": 1,
+            "total": 2
+          },
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 3,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-gea-ppr-002__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 0.75,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-002__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.65
+          }
+        ],
+        "total": 1.65,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-003__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-004__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 2.25
+          }
+        ],
+        "total": 2.25,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-005__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.9
+          }
+        ],
+        "total": 0.9,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-006__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-007__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 0.75,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-008__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "abilities": 2,
+      "effects": [
+        1,
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.6
+          },
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 1.35,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-009__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-010__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 0.75,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-011__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.9
+          }
+        ],
+        "total": 0.9,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+        "printedAcquisitionCost": 1,
+        "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+        "provisionalPrices": {
+          "searchDeck": 1.5
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-012__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.7,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.275
+          }
+        ],
+        "total": 1.275,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.275 effects = 1.275 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-013__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-014__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.9
+          }
+        ],
+        "total": 0.9,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-015__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.9
+          }
+        ],
+        "total": 0.9,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-016__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 0.75,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-017__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.8
+          }
+        ],
+        "total": 1.8,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.8 effects = 1.8 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-018__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-019__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.825
+          }
+        ],
+        "total": 0.825,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-020__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-021__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.6
+          }
+        ],
+        "total": 0.6,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.6 effects = 0.6 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-022__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-023__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 4,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 2.4
+          }
+        ],
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.4 effects = 2.4 -> 3",
+        "printedAcquisitionCost": 3,
+        "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+        "provisionalPrices": {
+          "destroyJunk": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-024__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-025__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.8
+          }
+        ],
+        "total": 1.8,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.8 effects = 1.8 -> 2",
+        "printedAcquisitionCost": 2,
+        "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+        "provisionalPrices": {
+          "returnFromDiscard": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-026__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.65
+          }
+        ],
+        "total": 1.65,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-027__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "abilities": 2,
+      "effects": [
+        1,
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          },
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 0.75,
+            "total": 0.9
+          }
+        ],
+        "total": 1.65,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-028__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3.8,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 2.85
+          }
+        ],
+        "total": 2.85,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.85 effects = 2.85 -> 3",
+        "printedAcquisitionCost": 3,
+        "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+        "provisionalPrices": {
+          "destroyJunk": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-029__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-030__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-031__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-032__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-033__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-034__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.8,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.35
+          }
+        ],
+        "total": 1.35,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-035__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-036__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 2.25
+          }
+        ],
+        "total": 2.25,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-037__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "abilities": 2,
+      "effects": [
+        1,
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.125
+          },
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 2.625,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.625 effects = 2.625 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-038__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-039__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-040__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.575
+          }
+        ],
+        "total": 1.575,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-041__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-042__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-043__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.575
+          }
+        ],
+        "total": 1.575,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-044__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-045__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "abilities": 2,
+      "effects": [
+        1,
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.6
+          },
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          }
+        ],
+        "total": 1.35,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-046__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-047__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 3,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 2.25
+          }
+        ],
+        "total": 2.25,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+        "printedAcquisitionCost": 3,
+        "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+        "provisionalPrices": {
+          "destroyJunk": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-048__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-049__art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.5
+          }
+        ],
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-con-core-050__art-v1.png",
       "artFilesDeleted": 0
     }
   ]

@@ -1,0 +1,3224 @@
+[
+  {
+    "catalogId": "DDB-GEA-PPR-002",
+    "name": "Binder Clip",
+    "type": "Item",
+    "subtype": "Gear",
+    "zone": null,
+    "stats": {
+      "Slot": "Accessory",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onEquip",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Keep one useful idea. Clip the rest to the expense account.",
+    "tags": [
+      "Gear",
+      "Draw"
+    ],
+    "archetypes": [
+      "Cycling",
+      "Combo"
+    ],
+    "designIntent": "Keep one useful idea, clip the rest to the expense account: clipping it on draws two and keeps one, and each opening Hit clips +1 onto the next Attack.",
+    "weakness": "The draw comes once, when equipped (R37).",
+    "example": "Equip it: draw 2, discard 1; later, your first Hit each turn prepares +1.",
+    "cost": 4,
+    "text": "Accessory. When equipped: draw 2 cards; then discard 1 card if able. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onEquip",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        },
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 3,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-002",
+    "name": "Banana Peel",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "The floor has submitted its own combat plan.",
+    "tags": [
+      "Consumable",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Consumable"
+    ],
+    "designIntent": "The floor has submitted its own combat plan: one Wet Floor for the opponent.",
+    "weakness": "Wet Floor expires at their next-turn Hide and never reduces Armor or Guard.",
+    "example": "Use it before your Attacks: the opponent’s Character DEF is 1 lower against them.",
+    "cost": 1,
+    "text": "When you use this: give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 0.75,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-003",
+    "name": "Bandages",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "timing": "Yell or Reaction to a strike targeting your fighter",
+    "flavor": "For injuries too small to explain and too annoying to ignore.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Cleanse"
+    ],
+    "designIntent": "For injuries too small to explain: clear your Paper Cuts and recover 2 HP, on your turn or as a strike comes in.",
+    "weakness": "It removes Paper Cut only; healing is capped by maximum HP.",
+    "example": "Carrying 2 Paper Cut, use it to remove both and recover 2 HP.",
+    "cost": 2,
+    "text": "When you use this: remove 2 Paper Cut from yourself; then heal 2 HP.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.65
+        }
+      ],
+      "total": 1.65,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-004",
+    "name": "Carbon-Knuckle Boxing Gloves",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "freeHands",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 3,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Soft padding. Unnecessarily crisp seams.",
+    "tags": [
+      "Consumable",
+      "Unarmed",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Unarmed",
+      "Setup"
+    ],
+    "designIntent": "Soft padding, unnecessarily crisp seams: empty-handed, your next Attack hits much harder and the opponent gets a paper cut.",
+    "weakness": "It needs both Hands free of Weapons.",
+    "example": "Unarmed, use it: give 1 Paper Cut and your next Attack gets +3 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: if you have 2 or more free Hands, your next Attack this turn gets +3 Power on its first strike; then give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-005",
+    "name": "Bubble Wrap",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 3,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "timing": "Yell or Reaction to a strike targeting your fighter",
+    "flavor": "Three tiny promises, all destined to disappoint loudly.",
+    "tags": [
+      "Consumable",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Consumable"
+    ],
+    "designIntent": "Three tiny promises, all destined to disappoint loudly: give up a card for three Barrier.",
+    "weakness": "The discard is mandatory if able; Barrier absorbs strike damage only.",
+    "example": "As a strike comes in, discard a card and gain 3 Barrier.",
+    "cost": 3,
+    "text": "When you use this: discard 1 card if able; then gain 3 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 2.25
+        }
+      ],
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-006",
+    "name": "Caffeinated Mochi",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ]
+      }
+    ],
+    "flavor": "Chewy now. Extremely punctual later.",
+    "tags": [
+      "Consumable",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "Chewy now, extremely punctual later: with the hand nearly spent, book a Rush Order.",
+    "weakness": "It needs 2 or fewer other cards in hand.",
+    "example": "With two cards left, gain Rush Order for an extra draw at your next Initiate.",
+    "cost": 1,
+    "text": "When you use this: if you have 2 or fewer cards in hand, gain 1 Rush Order.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.9
+        }
+      ],
+      "total": 0.9,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-007",
+    "name": "Carbonated Confidence",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Contains enough courage to make the invoice somebody else's problem.",
+    "tags": [
+      "Consumable",
+      "Unarmed",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Setup"
+    ],
+    "designIntent": "Enough courage to make the invoice somebody else’s problem: 2 Focus and +2 on the next Attack.",
+    "weakness": "The Power expires at Hide.",
+    "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-008",
+    "name": "Complimentary Fruit Cup",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Complimentary only after you have dealt with the spill.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Consumable"
+    ],
+    "designIntent": "Complimentary only after you have dealt with the spill: recover 2 HP.",
+    "weakness": "Healing is capped by maximum HP.",
+    "example": "At 20 HP, recover to 22.",
+    "cost": 1,
+    "text": "When you use this: heal 2 HP.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 0.75,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-009",
+    "name": "Toner Confetti Cannon",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Ink Blot",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "Congratulations. Your appeal has been decorated.",
+    "tags": [
+      "Consumable",
+      "Denied",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Focus Pressure"
+    ],
+    "designIntent": "Congratulations, your appeal has been decorated: an inked opponent also gets Denied, and everyone gets ink.",
+    "weakness": "The Denied needs existing Ink Blot before this use.",
+    "example": "Against 1 Ink Blot, give Denied and a second Ink Blot.",
+    "cost": 2,
+    "text": "When you use this: if the opponent has 1 or more Ink Blot, give the opponent 1 Denied. When you use this: give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.6
+        },
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 1.35,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-010",
+    "name": "Department-Issue Trail Mix",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Any",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "A balanced mixture of nuts, bolts and officially scheduled downtime.",
+    "tags": [
+      "Consumable",
+      "Barrier",
+      "Focus"
+    ],
+    "archetypes": [
+      "Equipment",
+      "Fortress"
+    ],
+    "designIntent": "Nuts, bolts and scheduled downtime: with permanent Equipment, two Barrier and a Focus.",
+    "weakness": "It needs permanent Equipment.",
+    "example": "With Armor equipped, gain 2 Barrier and 1 Focus.",
+    "cost": 2,
+    "text": "When you use this: if you have permanent Equipment, gain 2 Barrier; then gain 1 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-011",
+    "name": "Dojo Coupon",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Valid on almost everything you can already afford.",
+    "tags": [
+      "Consumable",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Consumable"
+    ],
+    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market.",
+    "weakness": "A one-time 2 Focus.",
+    "example": "Use it during your Yell and spend the 2 Focus at Ascend.",
+    "cost": 1,
+    "text": "When you use this: gain 2 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 0.75,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-012",
+    "name": "Dojo Raffle Ticket",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Attack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Every ticket wins a prize. Some prizes are another form.",
+    "tags": [
+      "Consumable",
+      "Selection"
+    ],
+    "archetypes": [
+      "Attack Search",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "Every ticket wins a prize: with the hand nearly spent, draw an Attack from the top three.",
+    "weakness": "It needs 2 or fewer other cards in hand; the search takes at most one Attack.",
+    "example": "With two cards left, look at the top 3 cards and take an Attack.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 1,
+    "text": "When you use this: if you have 2 or fewer cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.9
+        }
+      ],
+      "total": 0.9,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+      "printedAcquisitionCost": 1,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-013",
+    "name": "Electrolyte Popsicle",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Scorch"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "For the athlete whose paperwork is literally smoking.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Setup"
+    ],
+    "designIntent": "For the athlete whose paperwork is literally smoking: put out two Scorch and step into the next Attack.",
+    "weakness": "It removes Scorch only.",
+    "example": "Carrying 2 Scorch, remove both and your next Attack gets +1 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: remove 2 Scorch from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.7,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.275
+        }
+      ],
+      "total": 1.275,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.275 effects = 1.275 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-014",
+    "name": "Emergency Burrito",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 4,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "The emergency is over. The wrapper is now in charge.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Consumable"
+    ],
+    "designIntent": "The emergency is over, the wrapper is now in charge: recover 4 HP.",
+    "weakness": "Healing is capped by maximum HP.",
+    "example": "At 15 HP, recover to 19.",
+    "cost": 2,
+    "text": "When you use this: heal 4 HP.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-015",
+    "name": "Emergency Bus Fare",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ]
+      }
+    ],
+    "flavor": "Exact change for an extremely approximate timetable.",
+    "tags": [
+      "Consumable",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Comeback"
+    ],
+    "designIntent": "Exact change for an approximate timetable: still slipping from their turn, catch the Rush Order out.",
+    "weakness": "It needs your own Wet Floor, left over from their turn.",
+    "example": "On a Wet Floor at the start of your Yell, gain Rush Order.",
+    "cost": 1,
+    "text": "When you use this: if you have 1 or more Wet Floor, gain 1 Rush Order.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.9
+        }
+      ],
+      "total": 0.9,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-016",
+    "name": "Emergency Ice Pack",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "timing": "Reaction to a strike targeting your fighter",
+    "flavor": "Apply to the part of the meeting that keeps throbbing.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Crumpled Answer",
+      "Reaction"
+    ],
+    "designIntent": "Apply to the part of the meeting that keeps throbbing: as a strike comes in, smooth out two creases.",
+    "weakness": "Only Crumpled, and only as a Reaction to a strike.",
+    "example": "As an Attack is declared against you, remove 2 Crumpled so the Hit gains no Crumpled damage.",
+    "cost": 1,
+    "text": "When you use this: remove 2 Crumpled from yourself.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.9
+        }
+      ],
+      "total": 0.9,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.9 effects = 0.9 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-017",
+    "name": "Emergency Shoelace",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "timing": "Reaction to a strike targeting your fighter",
+    "flavor": "The last line of defense is, embarrassingly, a shoelace.",
+    "tags": [
+      "Consumable",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Reaction"
+    ],
+    "designIntent": "The last line of defense is, embarrassingly, a shoelace: one Barrier as a strike comes in.",
+    "weakness": "Only as a Reaction; Barrier absorbs strike damage only.",
+    "example": "As an Attack is declared against you, gain 1 Barrier.",
+    "cost": 1,
+    "text": "When you use this: gain 1 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 0.75,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.75 effects = 0.75 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-018",
+    "name": "Leaking Energy Gel",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The useful ingredients are mostly on the outside now.",
+    "tags": [
+      "Consumable",
+      "Draw",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Draw",
+      "Poison"
+    ],
+    "designIntent": "The useful ingredients are mostly on the outside now: with the hand nearly spent, two cards and an ink splash.",
+    "weakness": "It needs 2 or fewer other cards in hand.",
+    "example": "With two cards left, draw 2 and give 1 Ink Blot.",
+    "cost": 2,
+    "text": "When you use this: if you have 2 or fewer cards in hand, draw 2 cards; then give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.8
+        }
+      ],
+      "total": 1.8,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.8 effects = 1.8 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-019",
+    "name": "Expired Protein Shake",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "Best before the current management structure.",
+    "tags": [
+      "Consumable",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Setup"
+    ],
+    "designIntent": "Best before the current management structure: +2 on the next Attack and a Scorch for the opponent.",
+    "weakness": "The Power expires at Hide; Scorch can be cleansed.",
+    "example": "Give 1 Scorch, then your next Attack gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: your next Attack this turn gets +2 Power on its first strike; then give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.875
+        }
+      ],
+      "total": 1.875,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-020",
+    "name": "Fine-Print Fortune Cookie",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Denied"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Good news: the curse has an appeals process. Bad news: it was inside the cookie.",
+    "tags": [
+      "Consumable",
+      "Focus"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Economy"
+    ],
+    "designIntent": "The curse has an appeals process: lift your Denied before your next printed Focus and pocket 1 Focus.",
+    "weakness": "Only Denied is removed.",
+    "example": "Carrying Denied, remove it before your next card play and gain 1 Focus.",
+    "cost": 1,
+    "text": "When you use this: remove 1 Denied from yourself; then gain 1 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.825
+        }
+      ],
+      "total": 0.825,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-021",
+    "name": "Paper-Edge Foam Finger",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The encouragement has a surprisingly vicious paper seam.",
+    "tags": [
+      "Consumable",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Setup"
+    ],
+    "designIntent": "The encouragement has a vicious paper seam: a paper cut and +2 on the next Attack.",
+    "weakness": "Paper Cut is capped at 2; the Power expires at Hide.",
+    "example": "Give 1 Paper Cut, then your next Attack gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: give the opponent 1 Paper Cut; then your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-022",
+    "name": "Fortune Cookie",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your future contains either violence or a modest refund.",
+    "tags": [
+      "Consumable",
+      "Draw"
+    ],
+    "archetypes": [
+      "Catch-Up",
+      "Consumable"
+    ],
+    "designIntent": "Your future contains either violence or a modest refund: on your last card, one more.",
+    "weakness": "It needs 1 or fewer other cards in hand.",
+    "example": "With one card left, draw 1.",
+    "cost": 1,
+    "text": "When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.6
+        }
+      ],
+      "total": 0.6,
+      "marketEquivalent": 1,
+      "arithmetic": "0 base + 0 stat + 0 zone + 0.6 effects = 0.6 -> 1",
+      "printedAcquisitionCost": 1
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-023",
+    "name": "Fresh Fruit",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 3,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "Freshly sliced. Poorly contained.",
+    "tags": [
+      "Consumable",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Spill Setup"
+    ],
+    "designIntent": "Freshly sliced, poorly contained: recover 3 HP and leave the peel for the opponent.",
+    "weakness": "Healing is capped; Wet Floor expires at their next-turn Hide.",
+    "example": "Recover 3 HP and give Wet Floor.",
+    "cost": 2,
+    "text": "When you use this: heal 3 HP; then give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.875
+        }
+      ],
+      "total": 1.875,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-024",
+    "name": "Fresh Martial Arts Gi",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "hand"
+          },
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "A clean uniform begins with a very small bonfire of excuses.",
+    "tags": [
+      "Consumable",
+      "Deck-Thin",
+      "Draw"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Draw"
+    ],
+    "designIntent": "A clean uniform begins with a very small bonfire of excuses: shred a Bad Habit and draw two.",
+    "weakness": "It needs 2 or fewer other cards in hand.",
+    "example": "With a Bad Habit and one other card, destroy the Bad Habit and draw 2.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 3,
+    "text": "When you use this: if you have 2 or fewer cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 4,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 2.4
+        }
+      ],
+      "total": 2.4,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.4 effects = 2.4 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-025",
+    "name": "Green Tea",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Steep the present. Arrange the next five minutes.",
+    "tags": [
+      "Consumable",
+      "Draw"
+    ],
+    "archetypes": [
+      "Rush Order Payoff",
+      "Draw"
+    ],
+    "designIntent": "Steep the present, arrange the next five minutes: holding Rush Order, two cards and a lift.",
+    "weakness": "It needs your own Rush Order.",
+    "example": "Holding Rush Order, draw 2 and your next Attack gets +1 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: if you have 1 or more Rush Order, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-026",
+    "name": "Herbal Carbon Tea",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Ink Blot",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          },
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Kata"
+          }
+        ]
+      }
+    ],
+    "flavor": "The leaves predict yesterday's paperwork with excellent accuracy.",
+    "tags": [
+      "Consumable",
+      "Ink Blot",
+      "Recovery"
+    ],
+    "archetypes": [
+      "Poison",
+      "Kata Recovery"
+    ],
+    "designIntent": "The leaves predict yesterday’s paperwork: against an inked opponent, more ink and a used Kata back.",
+    "weakness": "It needs existing Ink Blot and a Kata in your discard.",
+    "example": "Against 1 Ink Blot, give another and return a discarded Kata to hand.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 2,
+    "text": "When you use this: if the opponent has 1 or more Ink Blot, give the opponent 1 Ink Blot; then return 1 Kata from your discard to your hand, if able.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.8
+        }
+      ],
+      "total": 1.8,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.8 effects = 1.8 -> 2",
+      "printedAcquisitionCost": 2,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-027",
+    "name": "Ice Pack",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Ink Blot"
+          },
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "timing": "Yell or Reaction to a strike targeting your fighter",
+    "flavor": "Cold enough to make even toner reconsider its career.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Cleanse"
+    ],
+    "designIntent": "Cold enough to make even toner reconsider its career: clear two Ink Blot and recover 2 HP.",
+    "weakness": "It removes Ink Blot only; healing is capped.",
+    "example": "As a strike comes in, remove 2 Ink Blot and recover 2 HP.",
+    "cost": 2,
+    "text": "When you use this: remove 2 Ink Blot from yourself; then heal 2 HP.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.65
+        }
+      ],
+      "total": 1.65,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-028",
+    "name": "Instant Noodles",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 0
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Ready in the time it takes to run out of better options.",
+    "tags": [
+      "Consumable",
+      "Draw"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Catch-Up"
+    ],
+    "designIntent": "Ready in the time it takes to run out of better options: 2 HP, and two cards if it was your last.",
+    "weakness": "The draw needs no other cards in hand.",
+    "example": "As your last card, recover 2 HP and draw 2.",
+    "cost": 2,
+    "text": "When you use this: heal 2 HP. When you use this: if you have no cards in hand, draw 2 cards.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        },
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "lifetimeFactor": 0.75,
+          "total": 0.9
+        }
+      ],
+      "total": 1.65,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.65 effects = 1.65 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-029",
+    "name": "Kombucha",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "discard"
+          },
+          {
+            "verb": "removeStatus",
+            "amount": 3,
+            "target": "self",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "Something in the bottle is finally processing your bad decisions.",
+    "tags": [
+      "Consumable",
+      "Deck-Thin"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Cleanse"
+    ],
+    "designIntent": "Something in the bottle is finally processing your bad decisions: shred a Bad Habit from the discard and clear all your ink.",
+    "weakness": "The Junk must be in your discard.",
+    "example": "Destroy a Bad Habit from your discard and remove up to 3 Ink Blot.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 3,
+    "text": "When you use this: you may destroy up to 1 Junk from your discard; then remove 3 Ink Blot from yourself.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3.8,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 2.85
+        }
+      ],
+      "total": 2.85,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.85 effects = 2.85 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-030",
+    "name": "Laminated Lunch Voucher",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "Redeem one lunch. Preserve one grievance indefinitely enough.",
+    "tags": [
+      "Consumable",
+      "Focus",
+      "Denied"
+    ],
+    "archetypes": [
+      "Economy",
+      "Focus Pressure"
+    ],
+    "designIntent": "Redeem one lunch, preserve one grievance: 2 Focus for you, Denied for them.",
+    "weakness": "Denied is capped at one.",
+    "example": "Gain 2 Focus and give Denied.",
+    "cost": 2,
+    "text": "When you use this: gain 2 Focus; then give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-031",
+    "name": "Laminated Pep Talk",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "You are valued. Please remain flat until the sentiment cools.",
+    "tags": [
+      "Consumable",
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Consumable"
+    ],
+    "designIntent": "You are valued; please remain flat until the sentiment cools: Laminate the opponent.",
+    "weakness": "Best used after your last Attack (your own next Hit would tear it); Laminate obeys its reapply lock.",
+    "example": "After your last Attack, give Laminate; their next Attack declaration loses 2 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-032",
+    "name": "Last-Call Electrolytes",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 4,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "The last two things in your bag count as a balanced diet.",
+    "tags": [
+      "Consumable",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Discard"
+    ],
+    "designIntent": "The last two things in your bag count as a balanced diet: cash in two cards for 4 Focus.",
+    "weakness": "Both discards are mandatory if able.",
+    "example": "Discard two Bad Habits and gain 4 Focus.",
+    "cost": 2,
+    "text": "When you use this: discard 2 cards if able; then gain 4 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-033",
+    "name": "Stapled Fortune Dumpling",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Low"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your fortune is inside. Your opponent already knows the ending.",
+    "tags": [
+      "Consumable",
+      "Stapled",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Attack Deterrence"
+    ],
+    "designIntent": "Your fortune is inside, and your opponent already knows the ending: a Low staple and a paper cut.",
+    "weakness": "Stapled can be removed by discarding a card; Paper Cut is capped at 2.",
+    "example": "Give Stapled recording Low and 1 Paper Cut.",
+    "cost": 2,
+    "text": "When you use this: give the opponent 1 Stapled, recording Low; then give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-034",
+    "name": "Manager-Approved Trail Mix",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Approved calories. Rejected reimbursement.",
+    "tags": [
+      "Consumable",
+      "Denied",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Fortress"
+    ],
+    "designIntent": "Approved calories, rejected reimbursement: Denied for them and a Barrier for you.",
+    "weakness": "Denied is capped at one; Barrier absorbs strike damage only.",
+    "example": "Give Denied and gain 1 Barrier.",
+    "cost": 2,
+    "text": "When you use this: give the opponent 1 Denied; then gain 1 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-035",
+    "name": "Solvent Muscle Ointment",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 3,
+            "target": "opponent",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Loosens tense muscles and several load-bearing adhesives.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Anti-Tank",
+      "Consumable"
+    ],
+    "designIntent": "Loosens several load-bearing adhesives: strip up to three opposing Barrier.",
+    "weakness": "It removes Barrier only, not Armor.",
+    "example": "Facing 3 Barrier, remove them all before your Attacks.",
+    "cost": 2,
+    "text": "When you use this: remove 3 Barrier from the opponent.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.8,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.35
+        }
+      ],
+      "total": 1.35,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-036",
+    "name": "Muscle Relaxant",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          },
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "The fist will be available again after a short administrative pause.",
+    "tags": [
+      "Consumable",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Recovery"
+    ],
+    "designIntent": "The fist will be available again after a short pause: two Barrier and 1 HP.",
+    "weakness": "Barrier absorbs strike damage only.",
+    "example": "Gain 2 Barrier and recover 1 HP.",
+    "cost": 2,
+    "text": "When you use this: gain 2 Barrier; then heal 1 HP.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.875
+        }
+      ],
+      "total": 1.875,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-037",
+    "name": "Mystery Dojo Jerky",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Ink Blot"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Nobody can identify the meat. The wrapper leaves a clear impression.",
+    "tags": [
+      "Consumable",
+      "Unarmed",
+      "Ink Blot",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Poison",
+      "Attack Deterrence"
+    ],
+    "designIntent": "Nobody can identify the meat; the wrapper leaves a clear impression: two ink and a paper cut.",
+    "weakness": "Statuses cap; Ink Blot can be cleansed.",
+    "example": "Give 2 Ink Blot and 1 Paper Cut.",
+    "cost": 3,
+    "text": "When you use this: give the opponent 2 Ink Blot; then give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 2.25
+        }
+      ],
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-038",
+    "name": "Night-Shift Noodles",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Scorch",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Scorch"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "Still hot after three meetings and one change of management.",
+    "tags": [
+      "Consumable",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Cleanse"
+    ],
+    "designIntent": "Still hot after three meetings: a Scorch for them, and if you are burning, pass one of yours along too.",
+    "weakness": "The second part needs your own Scorch.",
+    "example": "Carrying Scorch, remove 1 of yours and give the opponent 2 Scorch in total.",
+    "cost": 3,
+    "text": "When you use this: give the opponent 1 Scorch. When you use this: if you have 1 or more Scorch, remove 1 Scorch from yourself; then give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.125
+        },
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 2.625,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.625 effects = 2.625 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-039",
+    "name": "Overbooked Protein Shake",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The schedule says there is room for two more fists.",
+    "tags": [
+      "Consumable",
+      "Draw"
+    ],
+    "archetypes": [
+      "Sequence",
+      "Draw"
+    ],
+    "designIntent": "The schedule says there is room for two more fists: after three Attacks, two cards and a lift.",
+    "weakness": "It needs three Attacks already played this turn.",
+    "example": "After three Attacks, draw 2 and your fourth Attack gets +1 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: if you have played at least 3 Attacks this turn, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-040",
+    "name": "Overtime Espresso",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "The office is closed. Your pulse has not received the memo.",
+    "tags": [
+      "Consumable",
+      "Rush Order",
+      "Draw"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Catch-Up"
+    ],
+    "designIntent": "The office is closed, your pulse has not received the memo: on your last card, one card now and a Rush Order.",
+    "weakness": "It needs 1 or fewer other cards in hand.",
+    "example": "With one card left, draw 1 and gain Rush Order.",
+    "cost": 2,
+    "text": "When you use this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then draw 1 card.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-041",
+    "name": "Painkiller",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 3,
+            "target": "self"
+          },
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "timing": "Reaction to a strike targeting your fighter",
+    "flavor": "The problem is still there. It has become slightly less persuasive.",
+    "tags": [
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Reaction"
+    ],
+    "designIntent": "The problem is still there, it has become less persuasive: as a strike comes in, recover 3 HP and wipe an Ink Blot.",
+    "weakness": "Only as a Reaction; healing is capped by maximum HP.",
+    "example": "As an Attack is declared against you at 15 HP, recover to 18 and remove 1 Ink Blot.",
+    "cost": 2,
+    "text": "When you use this: heal 3 HP; then remove 1 Ink Blot from yourself.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.575
+        }
+      ],
+      "total": 1.575,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-042",
+    "name": "Flambé Plum Wine",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "A bold finish, followed by a small internal fire.",
+    "tags": [
+      "Consumable",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Setup"
+    ],
+    "designIntent": "A bold finish followed by a small internal fire: crease the opponent and put +2 behind the next Attack.",
+    "weakness": "Crumpled is consumed on their next actual Hit taken.",
+    "example": "Give 1 Crumpled; your next Attack gets +2 first-strike Power and +1 damage from the crease.",
+    "cost": 2,
+    "text": "When you use this: give the opponent 1 Crumpled; then your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-043",
+    "name": "Toner Pocket Sand",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "applyStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Ink Blot"
+              },
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Rush Order"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flavor": "The pocket was intended to be a toner cartridge.",
+    "tags": [
+      "Consumable",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Anti-Tempo"
+    ],
+    "designIntent": "The pocket was meant to be a toner cartridge: two Ink Blot, or cancel the opponent’s Rush Order.",
+    "weakness": "One option only.",
+    "example": "Choose 2 Ink Blot, or remove an opposing Rush Order and its pending draw.",
+    "cost": 2,
+    "text": "When you use this: choose one: give the opponent 2 Ink Blot; or remove 1 Rush Order from the opponent.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.875
+        }
+      ],
+      "total": 1.875,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-044",
+    "name": "Pocket Thermos of Resolve",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Denied"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 3,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "Keeps determination warm and approval pleasantly oversteeped.",
+    "tags": [
+      "Consumable",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Cleanse"
+    ],
+    "designIntent": "Keeps determination warm: lift your Denied and gain 3 Focus.",
+    "weakness": "Only Denied is removed.",
+    "example": "Carrying Denied, remove it and gain 3 Focus.",
+    "cost": 2,
+    "text": "When you use this: remove 1 Denied from yourself; then gain 3 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.575
+        }
+      ],
+      "total": 1.575,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.575 effects = 1.575 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-045",
+    "name": "Receipt-Printer Ribbon",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Any",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 3,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "A complete history of every time this thing should have been replaced.",
+    "tags": [
+      "Consumable",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Anti-Equipment",
+      "Setup"
+    ],
+    "designIntent": "A complete history of every time this thing should have been replaced: against an equipped opponent, +3 on the next Attack and a paper cut.",
+    "weakness": "It needs permanent Equipment on the opponent.",
+    "example": "Against an opponent with Armor, give 1 Paper Cut and your next Attack gets +3 first-strike Power.",
+    "cost": 2,
+    "text": "When you use this: if the opponent has permanent Equipment, your next Attack this turn gets +3 Power on its first strike; then give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-046",
+    "name": "Rubber Chicken",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Stapled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Mid"
+          }
+        ]
+      }
+    ],
+    "flavor": "The squeak is legally binding in three departments.",
+    "tags": [
+      "Consumable",
+      "Draw",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Draw"
+    ],
+    "designIntent": "The squeak is legally binding in three departments: staple them to Mid, and draw if they were already stapled.",
+    "weakness": "The draw needs an existing Stapled before this use.",
+    "example": "Against a Stapled opponent, draw 1 and staple them to Mid.",
+    "cost": 2,
+    "text": "When you use this: if the opponent has 1 or more Stapled, draw 1 card. When you use this: give the opponent 1 Stapled, recording Mid.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.6
+        },
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 0.75
+        }
+      ],
+      "total": 1.35,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.35 effects = 1.35 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-047",
+    "name": "Seaweed Wrap",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Paper Cut",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 3,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "A surprisingly profitable way to stop bleeding paperwork.",
+    "tags": [
+      "Consumable",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Cleanse"
+    ],
+    "designIntent": "A surprisingly profitable way to stop bleeding paperwork: carrying a Paper Cut, remove it and gain 3 Focus.",
+    "weakness": "It needs your own Paper Cut.",
+    "example": "Carrying 1 Paper Cut, remove it and gain 3 Focus.",
+    "cost": 2,
+    "text": "When you use this: if you have 1 or more Paper Cut, remove 1 Paper Cut from yourself; then gain 3 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-048",
+    "name": "Sensei's Advice",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "hand"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "flavor": "The first lesson is to stop filing the same mistake.",
+    "tags": [
+      "Consumable",
+      "Deck-Thin",
+      "Focus"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Economy"
+    ],
+    "designIntent": "The first lesson is to stop filing the same mistake: shred a Bad Habit and gain 2 Focus.",
+    "weakness": "The Junk must be in hand.",
+    "example": "Destroy a Bad Habit from hand and gain 2 Focus.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 3,
+    "text": "When you use this: you may destroy up to 1 Junk from your hand; then gain 2 Focus.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 2.25
+        }
+      ],
+      "total": 2.25,
+      "marketEquivalent": 3,
+      "arithmetic": "0 base + 0 stat + 0 zone + 2.25 effects = 2.25 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-049",
+    "name": "Smoke Bomb",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "timing": "Reaction to a strike targeting your fighter",
+    "flavor": "The smoke has excellent coverage and no jurisdiction.",
+    "tags": [
+      "Consumable",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Reaction"
+    ],
+    "designIntent": "The smoke has excellent coverage and no jurisdiction: as a strike comes in, give up a card for two Barrier.",
+    "weakness": "Only as a Reaction; the discard is mandatory if able.",
+    "example": "As an Attack is declared against you, discard a card and gain 2 Barrier.",
+    "cost": 2,
+    "text": "When you use this: discard 1 card if able; then gain 2 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-050",
+    "name": "Spare Wrap",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "timing": "Yell or Reaction to a strike targeting your fighter",
+    "flavor": "It is not new. It is newly defensible.",
+    "tags": [
+      "Consumable",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Fortress"
+    ],
+    "designIntent": "It is not new, it is newly defensible: recover 2 HP and gain a Barrier, on your turn or as a strike comes in.",
+    "weakness": "Healing is capped; Barrier absorbs strike damage only.",
+    "example": "As a strike comes in, recover 2 HP and gain 1 Barrier.",
+    "cost": 2,
+    "text": "When you use this: heal 2 HP; then gain 1 Barrier.",
+    "costCheck": {
+      "base": 0,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "lifetimeFactor": 0.75,
+          "total": 1.5
+        }
+      ],
+      "total": 1.5,
+      "marketEquivalent": 2,
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  }
+]
