@@ -6,7 +6,17 @@ import {Game} from '../engine/core.mjs';
 import {PaperFuGame, createPaperFuData, inspectPaperFuModel, normalizePaperFuStatus} from '../engine/paper-fu-game.mjs';
 
 const base = await loadGameData();
-const published = JSON.parse(fs.readFileSync(new URL('../redesign/combat-v3/published-models.json', import.meta.url))).models;
+// Rewritten Second Printing identities use the fixed 2026-12-05 examples (tests/fixtures/SECOND-PRINTING-REGRESSION.md),
+// so these legacy-adapter scenarios keep their meaning while the live card designs change.
+const frozenPack = JSON.parse(fs.readFileSync(new URL('./fixtures/second-printing-programs-2026-12-05.json', import.meta.url)));
+const frozenCards = new Map(frozenPack.cards.map(card => [card.catalogId, card]));
+const rewrittenIds = new Set(JSON.parse(fs.readFileSync(new URL('../redesign/shared-effects/cards.json', import.meta.url))).filter(card => !card.starterCopies).map(card => card.catalogId));
+const frozenModel = (model) => {
+  const card = frozenCards.get(model.sourceCatalogId), stat = (name) => card.stats?.[name] === undefined ? undefined : Number(card.stats[name]);
+  return { ...model, effectProgram: frozenPack.programs[model.sourceCatalogId], power: stat('Attack Power') ?? model.power, guard: stat('Guard') ?? model.guard, zone: card.zone, rules: card.rulesText, cost: card.fpCost, focus: card.focusValue, tags: card.tags };
+};
+const published = JSON.parse(fs.readFileSync(new URL('../redesign/combat-v3/published-models.json', import.meta.url))).models
+  .map(model => rewrittenIds.has(model.sourceCatalogId) && frozenCards.has(model.sourceCatalogId) ? frozenModel(model) : model);
 const fixture = (id, type, extra) => ({sourceCatalogId:id, id, name:id, type, cost:1, focus:0, timing:'Yell', rules:'Runtime scenario fixture', ...extra});
 const attack = fixture('SCENARIO-ATTACK', 'Attack', {power:3, zone:'Mid', effectProgram:[{trigger:'onHit', action:'gainFocus', amount:0, target:'self'}]});
 const defense = fixture('SCENARIO-DEFENSE', 'Defense', {guard:8, zone:'Mid', focus:2, effectProgram:[{trigger:'onBlock', action:'gainFocus', amount:0, target:'self'}]});
