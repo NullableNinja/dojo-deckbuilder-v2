@@ -210,11 +210,14 @@ export function dockButtons(state: DockState): MatButton[] {
   return buttons;
 }
 
-/** Equipment that can act now: an answer to the open window, or an Exhaust on your own turn. */
-export function dockExtras({ legal, handChoice, act, choose, findCard }: Pick<DockState, "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[] } {
+/** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, or the
+ * current Location's action (Second Printing). */
+export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[] } {
   const answers = (handChoice?.options ?? []).filter((option) => option.id.startsWith("activate:")).map((option) => ({ id: option.id, kicker: "Equipment", label: option.label, title: findCard(option.id.slice("activate:".length))?.rulesText ?? undefined, run: () => choose(option.id) }));
   const exhausts = legal.filter((action) => action.type === "activate-equipment").map((action) => { const item = findCard(action.cardId!); return { id: action.cardId!, kicker: "Exhaust", label: item?.name ?? "Equipment", title: item?.rulesText ?? undefined, run: () => act(action) }; });
-  return { answers, exhausts };
+  const location = game.currentLocation;
+  const scene = location ? legal.filter((action) => action.type === "use-location" && action.cardId === location.instanceId).map((action) => ({ id: action.cardId!, kicker: "Use scene", label: location.name, title: location.rulesText ?? undefined, run: () => act(action) })) : [];
+  return { answers, exhausts, scene };
 }
 
 /** A dock button; `prefix` names its classes (`qd-pill-primary` on the table, `pm-dock-primary` on the phone). */

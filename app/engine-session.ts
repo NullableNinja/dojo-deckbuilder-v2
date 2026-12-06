@@ -101,19 +101,24 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
 
 /**
  * The meaning of a table's options, newest last. 1 (Dec 2026): item wear became the optional Durability house rule; a
- * Second Printing table made before it always wore its Weapons and Armor.
+ * Second Printing table made before it always wore its Weapons and Armor. 2 (Dec 2026): Second Printing Locations
+ * follow the table's Locations switch; a Second Printing table made before it never had a Location.
  */
-export const TABLE_REVISION = 1;
+export const TABLE_REVISION = 2;
 
 /**
  * A saved setup brought up to the current table revision, so it rebuilds the game it was played in: an older Second
- * Printing setup plays with Durability. A setup already at the current revision is returned as it is.
+ * Printing setup plays with Durability, and without Locations. A setup already at the current revision is returned as
+ * it is.
  */
 export function currentSetup(setup: SessionSetup): SessionSetup {
-  if ((setup.tableRevision ?? 0) >= TABLE_REVISION) return setup;
+  const revision = setup.tableRevision ?? 0;
+  if (revision >= TABLE_REVISION) return setup;
   if (!playsSecondPrinting(setup)) return { ...setup, tableRevision: TABLE_REVISION };
-  const houseRules = [...new Set([...(setup.table?.houseRules ?? []), DURABILITY])];
-  return { ...setup, tableRevision: TABLE_REVISION, table: { ...setup.table, houseRules } };
+  let table = { ...setup.table };
+  if (revision < 1) table = { ...table, houseRules: [...new Set([...(table.houseRules ?? []), DURABILITY])] };
+  if (revision < 2) table = { ...table, locations: false };
+  return { ...setup, tableRevision: TABLE_REVISION, table };
 }
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */

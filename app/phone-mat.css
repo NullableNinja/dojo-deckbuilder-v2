@@ -226,6 +226,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-chips button span { color: var(--pf-brass-on-ink); font: 800 10px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
 .phone-mat .pm-chips button b { font-size: 13px; }
 .phone-mat .pm-chips button.is-tag { border-style: solid; border-color: var(--pf-action); }
+/* The current Location's action: a double brass rule (shape, not colour alone, tells it from Equipment). */
+.phone-mat .pm-chips button.is-scene { border-style: double; border-width: 4px; border-color: var(--pf-brass-on-ink); }
 
 /* ---------- Menu (a native dialog: focus trap and Escape come with it) ---------- */
 .pm-menu { width: 100%; max-width: 520px; max-height: 92dvh; margin: auto auto 0; padding: 0; color: var(--pf-ink); background: transparent; border: 0; }

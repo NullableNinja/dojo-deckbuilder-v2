@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 448,
-    "blocked": 140,
+    "runs": 455,
+    "blocked": 133,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 0,
-      "blocked": 56,
+      "runs": 7,
+      "blocked": 49,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,28 +129,20 @@
   },
   "nextMostWanted": [
     {
-      "piece": "condition locationEvent",
-      "cardsBlocked": 56
-    },
-    {
       "piece": "native effect core.choice",
       "cardsBlocked": 37
     },
     {
-      "piece": "resolver location.v3.countSceneEvents",
-      "cardsBlocked": 35
-    },
-    {
-      "piece": "resolver location.v3.payCosts",
-      "cardsBlocked": 27
+      "piece": "condition locationEvent attack",
+      "cardsBlocked": 21
     },
     {
       "piece": "choice operation select",
       "cardsBlocked": 19
     },
     {
-      "piece": "resolver location.v3.forEachPlayer",
-      "cardsBlocked": 17
+      "piece": "resolver location.v3.payCosts",
+      "cardsBlocked": 14
     },
     {
       "piece": "choice operation playPhysicalAttack",
@@ -165,7 +157,11 @@
       "cardsBlocked": 11
     },
     {
-      "piece": "resolver location.v3.requestSceneChange",
+      "piece": "condition locationEvent afterAttack",
+      "cardsBlocked": 10
+    },
+    {
+      "piece": "condition locationEvent strikeResult",
       "cardsBlocked": 10
     },
     {
@@ -185,11 +181,11 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "choice operation moveCards",
-      "cardsBlocked": 5
+      "piece": "condition locationEvent block",
+      "cardsBlocked": 6
     },
     {
-      "piece": "resolver location.v3.moveCards",
+      "piece": "moveCards shape",
       "cardsBlocked": 5
     },
     {
@@ -206,6 +202,10 @@
     },
     {
       "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
+      "cardsBlocked": 4
+    },
+    {
+      "piece": "condition locationEvent defense",
       "cardsBlocked": 4
     },
     {
@@ -253,6 +253,10 @@
       "cardsBlocked": 3
     },
     {
+      "piece": "condition locationEvent purchasePrice",
+      "cardsBlocked": 3
+    },
+    {
       "piece": "resolver location.v3.setSceneState",
       "cardsBlocked": 3
     },
@@ -261,7 +265,15 @@
       "cardsBlocked": 3
     },
     {
+      "piece": "condition locationEvent equipmentEquip",
+      "cardsBlocked": 3
+    },
+    {
       "piece": "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "condition locationEvent attackResolved",
       "cardsBlocked": 3
     },
     {
@@ -274,18 +286,6 @@
     },
     {
       "piece": "condition targetControllerHandSizeAtDeclaration",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "modifyAttackPower option eventAttack",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "heal option cap",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "limit shared by eventPlayer+catalogId",
       "cardsBlocked": 2
     }
   ],
@@ -5220,9 +5220,9 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation moveCards",
         "choice operation select",
         "heal option consciousOriginalSourceOnly",
+        "moveCards shape",
         "native effect core.choice",
         "native effect core.moveCard"
       ],
@@ -5375,9 +5375,9 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation moveCards",
         "choice operation playPhysicalAttack",
         "choice operation select",
+        "moveCards shape",
         "native effect core.choice",
         "native effect core.moveCard"
       ],
@@ -5497,8 +5497,8 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation moveCards",
         "choice operation select",
+        "moveCards shape",
         "native effect core.choice",
         "native effect core.moveCard"
       ],
@@ -5726,8 +5726,8 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation moveCards",
         "choice operation select",
+        "moveCards shape",
         "native effect core.choice",
         "native effect core.moveCard"
       ],
@@ -5756,9 +5756,9 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation moveCards",
         "choice operation playPhysicalAttack",
         "choice operation select",
+        "moveCards shape",
         "native effect core.choice",
         "native effect core.moveCard"
       ],
@@ -11647,10 +11647,8 @@
       "status": "blocked",
       "blockers": [
         "condition exhaustWasPaidCost",
-        "condition locationEvent",
+        "condition locationEvent equipmentExhaust",
         "gainFocus option kind, ownTurnOnly, firstOpportunity, window, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.readyEquipment"
       ],
       "needs": {
@@ -11685,12 +11683,10 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent comboComplete",
         "inspect choose shape",
         "inspect from ownDeckTop",
         "inspect option optional",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.moveCards"
       ],
       "needs": {
@@ -11723,11 +11719,9 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
-        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.payCosts"
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
+        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
       ],
       "needs": {
         "triggers": [
@@ -11762,13 +11756,10 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent purchasePrice",
         "condition promotedThisTurn",
         "condition purchaseUsedThisLocationDiscount",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.modifyPurchaseCost",
-        "resolver location.v3.payCosts"
+        "resolver location.v3.modifyPurchaseCost"
       ],
       "needs": {
         "triggers": [
@@ -11808,11 +11799,11 @@
       "blockers": [
         "condition attackHadFlowAtPlay",
         "condition attackHasFlowAtPlay",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "condition playedKataEarlierThisYell",
         "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.countSceneEvents"
+        "modifyAttackPower scope eventAttackFirstStrike"
       ],
       "needs": {
         "triggers": [
@@ -11847,7 +11838,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent attack",
         "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.claimZoneMarker",
         "resolver location.v3.setSceneState"
@@ -11882,12 +11873,10 @@
       "blockers": [
         "condition actualDrawEarlierThisYell",
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.markEventAttack",
-        "resolver location.v3.payCosts"
+        "resolver location.v3.markEventAttack"
       ],
       "needs": {
         "triggers": [
@@ -11928,10 +11917,10 @@
       "blockers": [
         "condition defenseCardPlayedForStrike",
         "condition handSizeAfterDefenseCosts",
-        "condition locationEvent",
+        "condition locationEvent block",
+        "condition locationEvent defense",
         "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents"
+        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation"
       ],
       "needs": {
         "triggers": [
@@ -11964,10 +11953,10 @@
       "status": "blocked",
       "blockers": [
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
         "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.recordAttackSequence",
-        "resolver location.v3.requestSceneChange"
+        "resolver location.v3.recordAttackSequence"
       ],
       "needs": {
         "triggers": [
@@ -12005,11 +11994,10 @@
       "blockers": [
         "condition actualStrikeHPLoss",
         "condition eventStrikeUsedBinding",
-        "condition locationEvent",
+        "condition locationEvent strikeResult",
         "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.payCosts",
-        "resolver location.v3.registerNextAttack",
-        "resolver location.v3.requestSceneChange"
+        "resolver location.v3.registerNextAttack"
       ],
       "needs": {
         "triggers": [
@@ -12047,7 +12035,8 @@
       "status": "blocked",
       "blockers": [
         "condition attackZoneEqualsBinding",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
         "piercing option component, scope, firstOpportunity, requireCurrentLocation",
         "resolver location.v3.collectSceneValues",
         "resolver location.v3.simultaneousZoneChoices"
@@ -12084,7 +12073,8 @@
       "status": "blocked",
       "blockers": [
         "condition equippedOrUsedConsumableEarlierThisTurn",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn, firstOpportunity, requireCurrentLocation",
         "resolver location.v3.countSceneEvents"
       ],
@@ -12117,13 +12107,8 @@
       "catalogId": "DDB-LOC-CORE-013",
       "name": "Surplus Supply Grand Reopening",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.moveCards",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12153,13 +12138,8 @@
       "catalogId": "DDB-LOC-CORE-014",
       "name": "Shredding Bay Behind Records",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.moveCards",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12194,11 +12174,11 @@
       "status": "blocked",
       "blockers": [
         "condition attackZoneEqualsSceneState",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "modifyAttackPower option requireCurrentLocation",
         "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.advanceSceneCycle",
-        "resolver location.v3.countSceneEvents",
         "resolver location.v3.setSceneState"
       ],
       "needs": {
@@ -12231,8 +12211,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
+        "condition locationEvent comboComplete",
         "resolver location.v3.payCosts"
       ],
       "needs": {
@@ -12266,7 +12245,7 @@
       "status": "blocked",
       "blockers": [
         "condition consumableLegallyPreflighted",
-        "condition locationEvent",
+        "condition locationEvent consumableUseCommit",
         "heal option chooseFrom",
         "resolver location.v3.afterBoundAction",
         "resolver location.v3.countIfSourceEntryCurrent",
@@ -12309,8 +12288,8 @@
         "condition actorIsDefender",
         "condition attackIsNormalReversal",
         "condition defenseCardPlayedForStrike",
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
+        "condition locationEvent afterAttack",
+        "condition locationEvent block",
         "resolver location.v3.payCosts"
       ],
       "needs": {
@@ -12347,10 +12326,10 @@
       "status": "blocked",
       "blockers": [
         "condition activeHasArmorCoveringIncomingZone",
-        "condition locationEvent",
+        "condition locationEvent block",
+        "condition locationEvent defense",
         "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents"
+        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation"
       ],
       "needs": {
         "triggers": [
@@ -12379,12 +12358,8 @@
       "catalogId": "DDB-LOC-CORE-020",
       "name": "Night-Shift Reception Kiosk",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12419,8 +12394,7 @@
       "status": "blocked",
       "blockers": [
         "condition equippedType",
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
+        "condition locationEvent equipmentEquip",
         "resolver location.v3.equipFromHand",
         "resolver location.v3.payCosts"
       ],
@@ -12455,12 +12429,8 @@
       "catalogId": "DDB-LOC-CORE-022",
       "name": "Basement Lost-Property Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12494,12 +12464,12 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent consumableResolve",
         "condition playedKataEarlierThisTurn",
         "condition usedConsumableEarlierThisTurn",
         "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.countSceneEvents"
+        "modifyAttackPower scope eventAttackFirstStrike"
       ],
       "needs": {
         "triggers": [
@@ -12533,9 +12503,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.payCosts",
+        "condition locationEvent defense",
         "resolver location.v3.replaceDefenseDiscard"
       ],
       "needs": {
@@ -12573,9 +12541,9 @@
         "condition actualStrikeHPLoss",
         "condition firstStrikeBlocked",
         "condition legalLearnedComboFinishingAttackAnnounced",
-        "condition locationEvent",
-        "resolver location.v3.optionalEffects",
-        "resolver location.v3.requestSceneChange"
+        "condition locationEvent afterAttack",
+        "condition locationEvent strikeResult",
+        "resolver location.v3.optionalEffects"
       ],
       "needs": {
         "triggers": [
@@ -12612,10 +12580,8 @@
       "status": "blocked",
       "blockers": [
         "condition equippedType",
-        "condition locationEvent",
+        "condition locationEvent equipmentEquip",
         "gainFocus option kind, ownTurnOnly, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.moveCards"
       ],
       "needs": {
@@ -12650,9 +12616,8 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent consumableReturned",
         "condition returnedConsumableUsedByActor",
-        "resolver location.v3.countSceneEvents",
         "resolver location.v3.payCosts"
       ],
       "needs": {
@@ -12688,12 +12653,10 @@
       "status": "blocked",
       "blockers": [
         "condition eventAttackUsedBinding",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
         "condition playedAnyAttackThisTurn",
         "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.registerNextAttack",
-        "resolver location.v3.requestSceneChange"
+        "resolver location.v3.registerNextAttack"
       ],
       "needs": {
         "triggers": [
@@ -12733,10 +12696,10 @@
       "blockers": [
         "condition differentAttackCardBlockedAgainstSameFighterEarlierThisYell",
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
         "condition targetZoneHasEquippedArmor",
         "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.countSceneEvents",
         "resolver location.v3.markEventAttack"
       ],
       "needs": {
@@ -12775,10 +12738,9 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent purchasePrice",
         "condition purchaseUsedThisLocationDiscount",
-        "resolver location.v3.costedPurchaseDiscount",
-        "resolver location.v3.countSceneEvents"
+        "resolver location.v3.costedPurchaseDiscount"
       ],
       "needs": {
         "triggers": [
@@ -12813,11 +12775,10 @@
       "status": "blocked",
       "blockers": [
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "condition targetHasStatusAtDeclaration",
         "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.markEventAttack",
         "resolver location.v3.payCosts"
       ],
@@ -12858,10 +12819,8 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent purchasePrice",
         "condition purchaseType",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.modifyPurchaseCost",
         "resolver location.v3.replaceMarketCard"
       ],
@@ -12900,10 +12859,10 @@
         "condition equippedWeaponCount",
         "condition freeHandsAfterEquip",
         "condition freeHandsBeforeEquip",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent equipmentEquip",
         "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.requestSceneChange"
+        "modifyAttackPower scope eventAttackFirstStrike"
       ],
       "needs": {
         "triggers": [
@@ -12939,9 +12898,9 @@
       "blockers": [
         "condition boundCoverageCount",
         "condition eventAttackMarked",
-        "condition locationEvent",
-        "resolver location.v3.limitMatchingArmorContributors",
-        "resolver location.v3.requestSceneChange"
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
+        "resolver location.v3.limitMatchingArmorContributors"
       ],
       "needs": {
         "triggers": [
@@ -12973,13 +12932,8 @@
       "catalogId": "DDB-LOC-CORE-035",
       "name": "Rail Archive Mezzanine",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.moveCards",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13013,11 +12967,11 @@
       "status": "blocked",
       "blockers": [
         "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent block",
         "condition priorAttackExistsAgainstSameFighterThisYell",
         "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.chooseAttackZone",
-        "resolver location.v3.countSceneEvents"
+        "resolver location.v3.chooseAttackZone"
       ],
       "needs": {
         "triggers": [
@@ -13056,9 +13010,9 @@
       "blockers": [
         "condition actualCardsDrawn",
         "condition cardType",
-        "condition locationEvent",
+        "condition locationEvent coreFlowDraw",
+        "condition locationEvent focusGeneration",
         "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
-        "resolver location.v3.countSceneEvents",
         "resolver location.v3.replacePrintedFocusForFlow"
       ],
       "needs": {
@@ -13097,10 +13051,9 @@
         "action modifySpeed",
         "condition attackerFasterAtDeclaration",
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent afterAttack",
+        "condition locationEvent attack",
         "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.markEventAttack",
         "resolver location.v3.payCosts"
       ],
@@ -13141,14 +13094,11 @@
       "status": "blocked",
       "blockers": [
         "condition comboDeckHasAvailableTopCard",
-        "condition locationEvent",
         "condition normalComboAttemptUsedThisTurn",
         "inspect from ownDeckTop",
         "inspect from sharedComboDeckTop",
         "inspect option optional, returnAll",
         "inspect option privateToActor, returnAll",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.payCosts"
       ],
       "needs": {
@@ -13190,10 +13140,11 @@
         "condition eventAttackMarked",
         "condition eventTargetStillConscious",
         "condition firstActualHitOfThisAttack",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent block",
+        "condition locationEvent strikeResult",
         "resolver location.v3.markEventAttack",
         "resolver location.v3.payCosts",
-        "resolver location.v3.requestSceneChange",
         "resolver location.v3.setSceneState"
       ],
       "needs": {
@@ -13243,7 +13194,8 @@
         "condition eventDefenderIsPlayerControlled",
         "condition eventTargetStillConscious",
         "condition firstActualHitOfThisAttack",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
         "resolver location.v3.markEventAttack",
         "resolver location.v3.offerDefenderPayment"
       ],
@@ -13288,12 +13240,13 @@
       "status": "blocked",
       "blockers": [
         "condition eventAttackMarked",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
+        "condition locationEvent tempoSpent",
         "condition tempoSpendWasLegal",
         "loseHP option koCredit",
         "resolver location.v3.markEventAttack",
         "resolver location.v3.replaceTempoAttackBonus",
-        "resolver location.v3.requestSceneChange",
         "resolver location.v3.resolveEffects"
       ],
       "needs": {
@@ -13334,8 +13287,7 @@
       "status": "blocked",
       "blockers": [
         "condition firstActualBlockByPlayedDefenseCard",
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
+        "condition locationEvent block",
         "resolver location.v3.revealDistinctHighAndLowDefenses"
       ],
       "needs": {
@@ -13372,8 +13324,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
+        "condition locationEvent beforeKataEffect",
         "resolver location.v3.offerSkipKataForBonusFocus"
       ],
       "needs": {
@@ -13409,12 +13360,13 @@
         "condition actorSlowerThanTargetAtDeclaration",
         "condition declarationSpeedsTied",
         "condition defenderFasterAtDeclaration",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent attackResolved",
+        "condition locationEvent defense",
         "modifyAttackPower option firstOpportunity, requireCurrentLocation",
         "modifyAttackPower scope eventAttackFirstStrike",
         "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.requestSceneChange"
+        "modifyGuard option scope, firstOpportunity, requireCurrentLocation"
       ],
       "needs": {
         "triggers": [
@@ -13450,9 +13402,7 @@
       "status": "blocked",
       "blockers": [
         "condition eventCardIsOwnMarkedBet",
-        "condition locationEvent",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
+        "condition locationEvent attackResolved",
         "resolver location.v3.markRevealedHandAttackBet",
         "resolver location.v3.settleExactCardBet"
       ],
@@ -13490,11 +13440,11 @@
       "status": "blocked",
       "blockers": [
         "condition ignoredArmorAtLeast",
-        "condition locationEvent",
+        "condition locationEvent attack",
+        "condition locationEvent strikeResult",
         "condition paidArmorInspection",
         "resolver location.v3.ignoreMatchingArmorForStrike",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.requestSceneChange"
+        "resolver location.v3.payCosts"
       ],
       "needs": {
         "triggers": [
@@ -13530,7 +13480,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent kataResolved",
         "resolver location.v3.prepareNextPlayedDefenseGuard"
       ],
       "needs": {
@@ -13562,10 +13512,8 @@
       "status": "blocked",
       "blockers": [
         "condition changedExhaustedToReady",
-        "condition locationEvent",
+        "condition locationEvent equipmentReadied",
         "condition outsideInitiate",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.payCosts",
         "resolver location.v3.readyEquipment"
       ],
@@ -13608,10 +13556,9 @@
       "status": "blocked",
       "blockers": [
         "condition firstStrikeBlocked",
-        "condition locationEvent",
+        "condition locationEvent attackResolved",
         "condition targetIsPlayerControlled",
         "loseHP option koCredit",
-        "resolver location.v3.countSceneEvents",
         "resolver location.v3.taxOverequippedBlockedTarget"
       ],
       "needs": {
@@ -13647,10 +13594,8 @@
       "status": "blocked",
       "blockers": [
         "condition consumableActuallyUsed",
-        "condition locationEvent",
-        "gainFocus option kind, ownTurnOnly",
-        "resolver location.v3.countSceneEvents",
-        "resolver location.v3.payCosts"
+        "condition locationEvent consumableResolved",
+        "gainFocus option kind, ownTurnOnly"
       ],
       "needs": {
         "triggers": [
@@ -13685,7 +13630,6 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
         "resolver location.v3.payCosts",
         "resolver location.v3.returnReservedAfterHide"
       ],
@@ -13720,13 +13664,8 @@
       "catalogId": "DDB-LOC-CORE-053",
       "name": "Wellness Stretch Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "removeStatus option recordActualRemoved",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13763,10 +13702,9 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent",
+        "condition locationEvent attack",
         "condition targetHasStatus",
-        "removeStatus option recordActualRemoved, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.forEachPlayer",
+        "removeStatus option firstOpportunity, requireCurrentLocation",
         "resolver location.v3.payCosts"
       ],
       "needs": {
@@ -13804,14 +13742,8 @@
       "catalogId": "DDB-LOC-PPR-002",
       "name": "Break Room Sink",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent",
-        "removeStatus option recordActualRemoved",
-        "resolver location.v3.chooseSinkCleanse",
-        "resolver location.v3.forEachPlayer",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13848,10 +13780,8 @@
       "status": "blocked",
       "blockers": [
         "condition actualJunkDestroyed",
-        "condition locationEvent",
         "inspect chooseTop shape",
         "inspect from ownDeckTop",
-        "resolver location.v3.forEachPlayer",
         "resolver location.v3.optionalCycle"
       ],
       "needs": {

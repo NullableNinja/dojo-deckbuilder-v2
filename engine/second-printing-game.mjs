@@ -11,17 +11,21 @@
 //     Armor last the whole match.
 //
 // Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
-// canonical cards and abilities. Learned Combos and Locations stay out until their programs run (Phases 4 and 5).
+// canonical cards and abilities. Learned Combos stay out until their programs run (Phase 5). Locations whose programs
+// run form the Location deck: the current Location hears the scene events its program answers (locationEvent), and
+// its Scene Change rules move the fight on (sceneCount, requestSceneChange; normal Honor and K.O. changes still apply).
 // It never branches on a card's name or ID.
 import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
-import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
 const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment", "Reaction Item"]);
+/** Cards dealt to the shared Location deck, not the Market. */
+const LOCATION = "Location";
 const TECHNIQUES = new Set(["Attack", "Defense", "Kata"]);
 const QUALITY = { Flimsy: "Flimsy", "Office Grade": "OfficeGrade", OfficeGrade: "OfficeGrade", Reinforced: "Reinforced", Industrial: "Industrial" };
 const ZONES = ["High", "Mid", "Low"];
@@ -37,7 +41,7 @@ function engineCard(card) {
   const zone = String(card.zone ?? "Any").split(/\s*[/,]\s*/).filter(Boolean).join(", ");
   return {
     catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
-    deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
+    deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : card.subtype === LOCATION ? "Location Deck" : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
     // The price a house rule sets instead (a Weapon's or Armor's Wear price under Durability; engine/table-options.mjs).
     ...(card.fpCostByHouseRule ? { fpCostByHouseRule: { ...card.fpCostByHouseRule } } : {}),
     zone: zone || "Any", timing: card.timing, tags: [...(card.tags ?? [])], stats, rulesText: card.rulesText, flavorText: card.flavorText,
@@ -72,7 +76,7 @@ export function createSecondPrintingData(base, pack) {
     if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
     const program = pack.programs[card.catalogId];
     const reasons = program ? inspectCardProgram(card, program) : ["no effect program"];
-    const runs = !reasons.length && MARKET_SUBTYPES.has(card.subtype);
+    const runs = !reasons.length && (MARKET_SUBTYPES.has(card.subtype) || card.subtype === LOCATION);
     support.push({ catalogId: card.catalogId, name: card.name, type: card.designType, runs, reasons: runs || reasons.length ? reasons : [`not dealt yet: ${card.designType}`] });
     if (!runs) continue;
     programs.set(card.catalogId, clone(program));
@@ -123,7 +127,9 @@ const isLabelled = (op) => Array.isArray(op.options) || Array.isArray(op.options
 export class SecondPrintingGame extends Game {
   constructor(data, config = {}) {
     if (!data.secondPrinting) throw new TypeError("Build Second Printing data with createSecondPrintingData first");
-    super(data, { ...config, table: { ...(config.table ?? {}), locations: false } });
+    // Locations follow the table's switch once a Second Printing Location runs; with none, the table has no scenes.
+    const hasLocations = data.cards.some((card) => card.cardType === LOCATION);
+    super(data, { ...config, table: { ...(config.table ?? {}), locations: hasLocations ? config.table?.locations : false } });
     this.sp();
     // What the mat reads to draw a fighter's statuses (never cloned or saved: it is derived from the ledger).
     for (const player of this.players) Object.defineProperty(player, "arena", { enumerable: false, configurable: true, get: () => ({ effects: statusesOf(this.sp().ledger, player.id).map((token) => ({ id: MAT_ID[token.name], name: token.name, stacks: token.stacks, turns: null })), armed: null, reimburse: false, lastZone: null }) });
@@ -594,7 +600,85 @@ export class SecondPrintingGame extends Game {
     const plan = this.purchasePlan(player, card);
     const bought = super.buy(player, card);
     if (bought && plan.spDiscount) this.sp().discounts = this.sp().discounts.filter((entry) => entry !== plan.spDiscount);
+    // After the purchase and the Market's refill, the current Location hears it (the bought card is the event's card).
+    if (bought) this.locationEvent("purchase", player, { eventCard: card });
     return bought;
+  }
+
+  // ---------- Locations ----------
+  // Rules (Locations and Scene Changes): one Location is current for everyone. It changes at every Honor, after a K.O.,
+  // and when its own Scene Change rule fires; that change waits until the enclosing action (a whole Attack included)
+  // is over, and a K.O. change at the same time is the same change. Counters belong to one scene entry.
+
+  /** The scene of the current Location: its entry number, its shared counters and whether it has asked to change. */
+  scene() { return this.sp().scene ??= { entry: 0, counts: {}, exitRequested: false }; }
+
+  /** A Scene Change (core) also starts a new scene entry and resolves the new Location's On Reveal for each player. */
+  revealLocation() {
+    const revealed = super.revealLocation();
+    if (!revealed) return revealed;
+    // The Location names itself on the event: its catalog ID is shared with a First Printing Location.
+    const change = this.events.findLast((event) => event.type === "scene-change");
+    if (change) change.name = this.currentLocation.name;
+    this.sp().scene = { entry: this.scene().entry + 1, counts: {}, exitRequested: false };
+    this.sp().sceneExitPending = false;
+    this.locationEvent("sceneReveal", this.players[this.activePlayer] ?? this.players[0]);
+    return revealed;
+  }
+
+  /** The current Location's program answers one scene event, as `player` (the event's actor). */
+  locationEvent(event, player, context = {}) {
+    const location = this.currentLocation;
+    const program = this.program(location);
+    if (!program || !player) return;
+    const outcome = runTrigger(this.runFor(player, location, "passive", this.sceneContext(player, location, event, context)), program, "passive");
+    if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+  }
+
+  sceneContext(player, location, event, context = {}) {
+    return { player, opponent: opponentSeat(this, player), sourceCard: location, attackCard: null, ...context, locationEvent: event };
+  }
+
+  /** "Each player, in turn": conscious active players who are not Bosses, clockwise from the active player. */
+  scenePlayers() {
+    const count = this.players.length;
+    return Array.from({ length: count }, (_, offset) => this.players[(this.activePlayer + offset) % count]).filter((player) => player.hp > 0 && !player.eliminated && !player.isBoss);
+  }
+
+  /** The current Location's action, offered during its player's own Yell when using it would do something. */
+  locationActions(player) {
+    const location = this.currentLocation;
+    const program = this.program(location);
+    if (!program || this.phase !== "Yell" || player?.id !== this.activePlayer || this.pendingChoice) return [];
+    const run = this.runFor(player, location, "passive", this.sceneContext(player, location, "manualSceneAction"));
+    return eventActionUsable(run, program) ? [{ type: "use-location", playerId: player.id, cardId: location.instanceId }] : [];
+  }
+
+  useLocation(action) {
+    const player = this.players[action.playerId ?? this.activePlayer];
+    if (!this.locationActions(player).some((legal) => legal.cardId === action.cardId)) return false;
+    this.emit({ type: "location-used", player: player.id, location: this.currentLocation.catalogId, name: this.currentLocation.name });
+    this.locationEvent("manualSceneAction", player);
+    return true;
+  }
+
+  /** Whether this run belongs to the Location now in play. */
+  isCurrentScene(run) { return Boolean(this.currentLocation) && run.sourceId === this.currentLocation.instanceId; }
+
+  /** "Scene Change" from a Location's own rule: once per scene entry, after the enclosing action is over. */
+  requestSceneChange() {
+    const scene = this.scene();
+    if (scene.exitRequested) return;
+    scene.exitRequested = true;
+    this.sp().sceneExitPending = true;
+    this.emit({ type: "scene-exit-requested", location: this.currentLocation?.catalogId ?? null });
+  }
+
+  /** The requested Scene Change happens once nothing is left of the action that caused it (choices, an Attack). */
+  settleSceneExit() {
+    if (!this.sp().sceneExitPending || this.winner !== null || this.pendingChoice || this.choiceQueue.length || this.combat || this.declaredAttack || this.sp().attack) return;
+    this.sp().sceneExitPending = false;
+    if (!this.revealLocation()) this.emit({ type: "scene-kept", location: this.currentLocation?.catalogId ?? null, reason: "no other Location" });
   }
 
   // ---------- Effect programs ----------
@@ -703,7 +787,7 @@ export class SecondPrintingGame extends Game {
   baseLegalActions(playerId) {
     // An Initiate activation is offered only when it would do something now.
     const legal = super.getLegalActions(playerId).filter((action) => action.type !== "activate-equipment" || this.activationUsable(this.players[playerId], this.players[playerId].equipment.find((card) => card.instanceId === action.cardId)));
-    const extra = this.yellActivations(this.players[playerId]);
+    const extra = [...this.yellActivations(this.players[playerId]), ...this.locationActions(this.players[playerId])];
     return extra.length ? [...legal.filter((action) => action.type !== "pass"), ...extra, ...legal.filter((action) => action.type === "pass")] : legal;
   }
 
@@ -716,7 +800,9 @@ export class SecondPrintingGame extends Game {
     const options = request.kind === "option"
       ? request.options.map((option) => ({ id: `option:${option.index}`, label: option.label }))
       : [...request.cards.map((id) => ({ id, label: this.cardByInstance(player.id, id)?.name ?? this.lookedCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
-    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: request.prompt, continuation, options });
+    // A choice the current Location asks names it ("Night-Shift Reception Kiosk: Discard 2").
+    const scene = this.currentLocation?.instanceId === continuation.sourceId ? this.currentLocation.name : null;
+    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: scene ? `${scene}: ${request.prompt}` : request.prompt, continuation, options });
   }
 
   lookedCard(player, id) { return player.spLooked?.find((card) => card.instanceId === id) ?? null; }
@@ -839,12 +925,18 @@ export class SecondPrintingGame extends Game {
     const yell = action?.type === "activate-equipment" && this.yellActivations(player).some((legal) => legal.cardId === action.cardId);
     const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
     this.settleWear();
+    this.settleSceneExit();
     return result;
+  }
+  applyActionInner(action) {
+    if (action?.type === "use-location" && !this.pendingChoice) return this.useLocation(action);
+    return super.applyActionInner(action);
   }
   resolveChoice(choice) {
     this.sp().action += 1;
     const result = super.resolveChoice(choice);
     this.settleWear();
+    this.settleSceneExit();
     return result;
   }
 
@@ -998,7 +1090,30 @@ export class SecondPrintingGame extends Game {
       destroySource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { game.withdrawContribution(run, card); player.equipment = player.equipment.filter((entry) => entry !== card); game.destroyCard(player, card); } },
       discard: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) game.discardCard(player, card); } },
       bottomDeck: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.hand.find((entry) => entry.instanceId === instanceId); if (card) { player.hand.splice(player.hand.indexOf(card), 1); player.deck.unshift(card); } } },
-      destroyJunk: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = game.findInstance(player, instanceId); if (card) game.destroyCard(player, card); } },
+      destroyJunk: (id, ids) => {
+        const player = seat(id);
+        const cards = ids.map((instanceId) => game.findInstance(player, instanceId)).filter(Boolean);
+        for (const card of cards) game.destroyCard(player, card);
+        if (cards.length) game.locationEvent("junkDestroyed", player, { junkCount: cards.length });
+      },
+      /** A Location's shared count for this scene entry; at its threshold the scene asks to change. Only the current
+       * Location counts (an effect of a Location that has just left play changes nothing). */
+      countSceneEvent: (run, key, amount, threshold) => {
+        if (!game.isCurrentScene(run)) return;
+        const scene = game.scene();
+        scene.counts[key] = (scene.counts[key] ?? 0) + amount;
+        game.emit({ type: "scene-count", location: run.catalogId, key, count: scene.counts[key], threshold });
+        if (scene.counts[key] >= threshold) game.requestSceneChange();
+      },
+      requestSceneChange: (run) => { if (game.isCurrentScene(run)) game.requestSceneChange(); },
+      /** The follow-up once for each player in turn, each as its own actor (their choices queue in that order). */
+      forEachPlayer: (run, ops) => {
+        const location = game.currentLocation;
+        for (const player of game.scenePlayers()) {
+          const outcome = runOps({ host: game.host(), actorId: player.id, sourceId: run.sourceId, catalogId: run.catalogId, ctx: game.sceneContext(player, location, run.ctx.locationEvent), actionKey: game.sp().action, trigger: run.trigger }, ops);
+          if (!outcome.done) game.queueProgramChoice(outcome.continuation);
+        }
+      },
       lookAtTop: (id, amount) => {
         // The deck draws from its end: the top card is the last one.
         const player = seat(id);

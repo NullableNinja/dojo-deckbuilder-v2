@@ -62,11 +62,18 @@ const backdropModules = import.meta.glob<string>("./assets/locations/backdrops/*
 const BACKDROPS = new Map(Object.entries(backdropModules).map(([path, url]) => [path.split("/").at(-1)!.replace(/\.[a-z]+$/i, "").toLowerCase(), url]));
 
 /** The fight's backdrop for a Location: its dedicated backdrop when there is one, else the Location card's art. */
+/**
+ * The backdrop keys a Location may use: its catalog ID, then its name. A Second Printing Location reuses a First
+ * Printing catalog ID for a different place, so it is looked up by its own name only.
+ */
+const backdropKeys = (card: ArtCard) => card.edition === "second-printing" ? [presentationSlug(card.name)] : [card.catalogId.toLowerCase(), presentationSlug(card.name)];
+const backdropOf = (card: ArtCard) => backdropKeys(card).map((key) => BACKDROPS.get(key)).find(Boolean);
+
 export function locationBackdropUrl(card: ArtCard | null | undefined): string | undefined {
   if (!card) return undefined;
-  return BACKDROPS.get(card.catalogId.toLowerCase()) ?? BACKDROPS.get(presentationSlug(card.name)) ?? artistUrl(card);
+  return backdropOf(card) ?? artistUrl(card);
 }
-export const hasLocationBackdrop = (card: ArtCard | null | undefined) => Boolean(card && (BACKDROPS.has(card.catalogId.toLowerCase()) || BACKDROPS.has(presentationSlug(card.name))));
+export const hasLocationBackdrop = (card: ArtCard | null | undefined) => Boolean(card && backdropOf(card));
 
 /** Colour family for a Location's stage lighting. */
 export function locationTheme(card: { name: string } | null | undefined) {

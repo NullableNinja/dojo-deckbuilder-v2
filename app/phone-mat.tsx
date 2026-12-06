@@ -85,7 +85,7 @@ export type PhoneMatProps = {
   names: { me: string; meKicker?: string; them: string; themKicker?: string };
   crowd: { on: boolean; attacker: number | null; target: (seat: number) => void };
   hand: PhoneHand;
-  dock: { status: string; buttons: MatButton[]; extras: { answers: MatExtra[]; exhausts: MatExtra[] }; tags: { action: EngineAction; name: string }[]; tag: (action: EngineAction) => void };
+  dock: { status: string; buttons: MatButton[]; extras: { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[] }; tags: { action: EngineAction; name: string }[]; tag: (action: EngineAction) => void };
   arena: { incoming: EngineCard | null; exchange: Exchange | null; latest: string | null; coach: string | null; takeTheHit: PreviewLine | null; thinking: string | null; vfx: Vfx | null; location: MatCard | null };
   open: { inspect: (card: MatCard) => void; loadout: (seat: number) => void; desk: (view: DeskView) => void; log: () => void; exit: () => void; tableLayout: () => void };
   sound: { on: boolean; toggle: () => void };
@@ -411,8 +411,9 @@ function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps[
   const chips = [...extras.answers, ...extras.exhausts];
   const shown = buttons.filter((button) => button.tone !== "cancel");
   return <footer className="pm-dock" aria-label="Next legal action">
-    {(chips.length > 0 || tags.length > 0) && <div className="pm-chips" role="group" aria-label="Equipment and tags you can use now">
+    {(chips.length > 0 || tags.length > 0 || extras.scene.length > 0) && <div className="pm-chips" role="group" aria-label="Equipment, scene and tags you can use now">
       {chips.map((chip) => <button type="button" key={chip.id} onClick={chip.run} title={chip.title}><span>{chip.kicker}</span><b>{chip.label}</b></button>)}
+      {extras.scene.map((chip) => <button type="button" key={chip.id} className="is-scene" onClick={chip.run} title={chip.title} aria-label={`Use the scene: ${chip.label}. ${chip.title ?? ""}`}><span>{chip.kicker}</span><b>{chip.label}</b></button>)}
       {tags.map(({ action, name }) => <button type="button" key={`tag-${action.fighterIndex}`} className="is-tag" onClick={() => tag(action)}><span>Tag in</span><b>{name}</b></button>)}
     </div>}
     <p className="pm-dock-status"><span>{PHASE_WORD[phase]}</span>{status}</p>

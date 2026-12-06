@@ -186,6 +186,8 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
   const name = (id: unknown) => typeof id === "number" && game.players[id] ? (id === human ? "You" : game.players[id].character.name) : "Someone";
   const possessive = (id: unknown) => id === human ? "your" : `${name(id)}'s`;
   const verb = (id: unknown, you: string, other: string) => id === human ? you : other;
+  // A Second Printing Location shares its catalog ID with a First Printing one, so its events carry its own name.
+  const placeName = (event: EngineEvent) => typeof event.name === "string" ? event.name : cardName(event.location);
   const lines: string[] = [];
   for (const event of game.events.slice(-160)) {
     const line = describe(event);
@@ -201,7 +203,9 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "knockout": return `K.O.! ${name(event.player)} ${verb(event.player, "are", "is")} down.`;
       case "promotion": return `${name(event.player)} ${verb(event.player, "promote", "promotes")} to ${event.belt} Belt.`;
       case "belt-exam": return `${name(event.player)} ${verb(event.player, "complete", "completes")} a Belt Exam.`;
-      case "scene-change": return `Scene Change: ${cardName(event.location)}.`;
+      case "scene-change": return `Scene Change: ${placeName(event)}.`;
+      case "location-used": return `${name(event.player)} ${verb(event.player, "use", "uses")} the scene: ${placeName(event)}.`;
+      case "scene-exit-requested": return "The scene is wrapping up: it changes once this action is done.";
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;

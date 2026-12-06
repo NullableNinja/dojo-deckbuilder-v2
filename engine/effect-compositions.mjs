@@ -1,3 +1,5 @@
+import { LOCATION_COMPOSITIONS } from "./location-compositions.mjs";
+
 /**
  * Named compositions: many Second Printing resolvers are an exact combination of pieces the interpreter already runs
  * ("you may discard 1 Junk to draw 1", "remove Stapled or Wet Floor for +2 Guard"). Each one here rewrites a resolver
@@ -262,6 +264,8 @@ const COMPOSITIONS = {
   // "If this Blocks, apply Stapled to the attacker. Record High or Low."
   chooseRecordedZoneAndApplyStatus: (op, o) => exactly(o, { status: "Stapled", amount: 1, zones: ["High", "Low"], target: "opponent" })
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
+  // Locations: scene counts, scene changes, each player in turn, paid scene actions and card moves.
+  ...LOCATION_COMPOSITIONS,
 };
 
 /** "Apply Stapled ... Record High or Low for Stapled": the zone is chosen first and bound, then the status records it. */

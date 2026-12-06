@@ -114,6 +114,21 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   (the deck's bottom card into hand, a hand card onto the deck, the resolved Punch or the blocking Defense back from
   play or discard). Fixes: X-Ray Paper's window was never recognised as a strike window (it could not be played); a
   Weapon paid away at declaration takes back only the Weapon ATK it actually gave: 238 cards.
+  Locations wave 1 (2026-12-06, after the card rewrite brought the total to 448): Locations enter the Second Printing.
+  The Location deck holds every Second Printing Location that runs (never the Market); the table's Locations switch
+  decides whether scenes appear, as in the First Printing. The current Location hears the scene events the game reports
+  (`LOCATION_EVENTS` in `engine/effect-program.mjs`: `sceneReveal`, `manualSceneAction`, `purchase`, `junkDestroyed`);
+  an effect answering any other event keeps its card blocked under `condition locationEvent <event>`. A Location's
+  own action is a legal action (`use-location`) in its player's Yell, offered only when it would do something. Its
+  `location.v3.*` resolvers are compositions (`engine/location-compositions.mjs`): `payCosts` (costs paid together
+  before the effects; "Not now" except on a manual action; a first opportunity spent by the first event, paid or
+  not), `countSceneEvents` (a count shared by every player for this scene entry), `requestSceneChange`,
+  `forEachPlayer` (each conscious active non-Boss player in turn, as that player) and `moveCards` (three printed
+  shapes), plus `chooseSinkCleanse`. A requested Scene Change waits until the enclosing action (choices, a whole
+  Attack) is over, happens once per entry, and is the same change as a K.O. or Honor change at that moment. 455
+  cards: Surplus Supply Grand Reopening, Shredding Bay Behind Records, Night-Shift Reception Kiosk, Basement
+  Lost-Property Office, Rail Archive Mezzanine, Wellness Stretch Office, Break Room Sink. Computer opponents use a
+  scene action while above half HP. The trials stage a Location under test as the current scene.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
@@ -162,7 +177,9 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: the Second Printing table turns Locations off. Their 56 cards share a scene-event system
-  (`condition locationEvent`, `location.v3.*` resolvers); the first 40 pieces finish 24 of them.
+- **Locations**: 7 of 56 run (Locations wave 1). The rest wait on scene events the game does not report yet (most
+  often `attack`, `afterAttack`, `strikeResult`, `block`, `defense`: strike-time effects that mark an Attack or change
+  its first strike) and on their own one-card resolvers. `markEventAttack` and `eventAttackMarked` belong with those
+  strike events, in a later wave.
 - **Learned Combos**: waiting on the combo redesign (Tommy and ChatGPT). 16 have no program yet.
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

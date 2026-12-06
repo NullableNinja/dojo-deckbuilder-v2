@@ -134,7 +134,21 @@ const CONDITION_FIELDS = {
   strikeHasWeaponBonus: [],
   // "When your Defense card Blocks": this fighter's side of the strike ("attacker" or "defender").
   strikeRole: ["value"],
+  // Locations: the scene event a Location's effect answers (LOCATION_EVENTS), and "that exact card is still in your
+  // discard pile" (the event's card, written by engine/location-compositions.mjs).
+  locationEvent: ["value"],
+  eventCardInDiscard: [],
 };
+/**
+ * The scene events the game reports to the current Location (SecondPrintingGame.locationEvent). A Location effect
+ * answering any other event cannot run yet, so it keeps blocking its card under "condition locationEvent <event>".
+ *   sceneReveal         the Location has just entered play (each player is then visited in turn)
+ *   manualSceneAction   a player uses the Location's action during their own Yell (a legal action, "use-location")
+ *   purchase            a player completed a Market purchase (the bought card is the event's card)
+ *   junkDestroyed       Junk was destroyed (the event counts the cards)
+ */
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed"]);
+const KNOWN_LOCATION_EVENTS = new Set(LOCATION_EVENTS);
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
   currentHPAtMostHalfMax: { compare: "2*currentHP<=maxHP" },
@@ -151,6 +165,7 @@ function inspectCondition(condition, reasons) {
   for (const [field, value] of Object.entries(CONDITION_EXACT[condition.kind] ?? {})) if (condition[field] !== undefined && condition[field] !== value) reasons.push(`condition ${condition.kind} ${field} ${condition[field]}`);
   if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
   if (condition.kind === "strikeRole" && !["attacker", "defender"].includes(condition.value)) reasons.push(`condition strikeRole ${condition.value}`);
+  if (condition.kind === "locationEvent" && !KNOWN_LOCATION_EVENTS.has(condition.value)) reasons.push(`condition locationEvent ${condition.value}`);
   if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
 }
 
@@ -288,6 +303,8 @@ export function conditionsPass(run, conditions = []) {
       // "Against a strike with a Weapon ATK bonus": what the attacker's Weapons gave this strike.
       case "strikeHasWeaponBonus": return host.strikeWeaponBonus(run).length > 0;
       case "strikeRole": return ctx.role === condition.value;
+      case "locationEvent": return ctx.locationEvent === condition.value;
+      case "eventCardInDiscard": { const id = ctx.eventCard?.instanceId ?? ctx.eventCardId; return Boolean(id) && host.cards(run.actorId, "discard").some((card) => card.instanceId === id); }
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
@@ -548,8 +565,10 @@ const ACTION_RULES = {
   },
   removeStatus: (op, reasons) => {
     // preserveRemainingCounter: the stacks left keep their timer (the ledger never resets it on a removal).
-    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount"]);
+    // recordActualRemoved: the stacks actually removed are recorded (the interpreter always records them).
+    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount", "recordActualRemoved"]);
     if (extra.length) reasons.push(`removeStatus option ${extra.join(", ")}`);
+    if (op.options?.recordActualRemoved !== undefined && op.options.recordActualRemoved !== true) reasons.push("removeStatus recordActualRemoved");
     if (op.amount !== "all" && (!Number.isInteger(op.amount) || op.amount < 1)) reasons.push("removeStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`removeStatus target ${op.target}`);
   },
@@ -837,6 +856,23 @@ const ACTION_RULES = {
       if (only(op.options, ["operation", "afterSourceCardResolution"]).length) reasons.push("returnSourceToSupply shape");
       return;
     }
+    // Scene pieces (engine/location-compositions.mjs): a Location's own counts, scene changes, each player in turn, moves.
+    if (op.options?.kind === "sceneCount") {
+      const options = op.options;
+      if (only(options, ["kind", "key", "amount", "threshold", "amountFrom"]).length || typeof options.key !== "string" || options.amount !== 1 || !Number.isInteger(options.threshold) || (options.amountFrom !== undefined && options.amountFrom !== "eventJunkCount") || op.target !== "source") reasons.push("sceneCount shape");
+      return;
+    }
+    if (op.options?.kind === "sceneChange") { if (only(op.options, ["kind"]).length || op.target !== "source") reasons.push("sceneChange shape"); return; }
+    if (op.options?.kind === "forEachPlayer") {
+      if (only(op.options, ["kind"]).length || op.target !== "source" || !op.then) reasons.push("forEachPlayer shape");
+      for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons);
+      return;
+    }
+    if (op.options?.operation === "moveCards") {
+      const { from, to } = op.options;
+      if (only(op.options, ["operation", "from", "to"]).length || !["discardTop", "eventCard"].includes(from) || to !== "deckTop" || (op.target ?? "self") !== "self") reasons.push("moveCards shape");
+      return;
+    }
     reasons.push(handler ? `handler ${handler}` : op.options?.resolver ? `resolver ${op.options.resolver}` : op.options?.kind ? `choice kind ${op.options.kind}` : op.options?.operation ? `choice operation ${op.options.operation}` : "choice shape");
   },
   chooseZone: (op, reasons) => {
@@ -1092,6 +1128,14 @@ export function activationUsable(run, program) {
   });
 }
 
+/**
+ * Whether a scene event would do something now (the manual action of the current Location is offered only then): an
+ * operation whose conditions hold, whose limit is unused and, for a labelled choice, with an option that can be taken.
+ */
+export function eventActionUsable(run, program) {
+  return program.some((op) => conditionsPass(run, op.conditions) && limitOpen(run, op) && (!labelledOptions(op) || choiceOptions(run, op).length > 0));
+}
+
 /** Whether a use already offered could still be paid: its limit unused and every cost payable (the window was judged
  * when it was offered). */
 export function offeredUseStillPayable(run, op) {
@@ -1171,13 +1215,16 @@ function drain(run, queue) {
     const task = queue.shift();
     const outcome = step(run, task, queue);
     if (outcome === PENDING) {
-      // The strike's facts (zone, damage, role) travel with a waiting choice, so its effects still know the strike.
-      const strike = Object.fromEntries(["zone", "damage", "role", "blocked"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
+      // The strike's facts (zone, damage, role) travel with a waiting choice, so its effects still know the strike; so do
+      // a scene event's (which event, how many Junk), so a Location's later effects still answer the same event.
+      const strike = Object.fromEntries(["zone", "damage", "role", "blocked", "locationEvent", "junkCount"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
       // Which Attack it answers (a change to that strike still lands once the choice is answered).
       if (run.ctx?.attackCard?.instanceId) strike.attackCardId = run.ctx.attackCard.instanceId;
       // The cards of the event it answers (the resolved Attack, the Defense that Blocked), by instance.
       if (run.ctx?.resolvedCard?.instanceId) strike.resolvedCardId = run.ctx.resolvedCard.instanceId;
       if (run.ctx?.defenseCard?.instanceId) strike.defenseCardId = run.ctx.defenseCard.instanceId;
+      // The card of a scene event (the card just bought), by instance.
+      if (run.ctx?.eventCard?.instanceId) strike.eventCardId = run.ctx.eventCard.instanceId;
       return { done: false, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
     }
   }
@@ -1573,6 +1620,21 @@ function step(run, task, queue) {
         if (picked.length < Math.max(1, min)) return null;
         host.moveFromHand(run.actorId, picked, options.destination);
         after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (op.options?.kind === "sceneCount") {
+        const amount = op.options.amountFrom === "eventJunkCount" ? Number(run.ctx.junkCount) || 0 : op.options.amount;
+        if (amount > 0) host.countSceneEvent(run, op.options.key, amount, op.options.threshold);
+        break;
+      }
+      if (op.options?.kind === "sceneChange") { host.requestSceneChange(run); break; }
+      // The follow-up is run once for each player, each as its own actor (the host visits them in turn order).
+      if (op.options?.kind === "forEachPlayer") { host.forEachPlayer(run, [].concat(op.then ?? [])); return null; }
+      if (op.options?.operation === "moveCards") {
+        const { from, to } = op.options;
+        const card = from === "discardTop" ? host.cards(run.actorId, "discard").at(-1) : host.cards(run.actorId, "discard").find((entry) => entry.instanceId === (run.ctx.eventCard?.instanceId ?? run.ctx.eventCardId));
+        if (!card) return null;
+        host.moveCard(run, run.actorId, card.instanceId, "discard", to);
         break;
       }
       const labelled = labelledOptions(op);
