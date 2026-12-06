@@ -8,7 +8,7 @@
  */
 
 /** The incoming-strike windows a Reaction Item may print (the zone it answers, or any strike). */
-export const REACTION_WINDOWS = ["incomingStrike", "incomingLowStrikeReaction", "incomingMidStrikeReaction", "incomingHighStrikeReaction", "incomingHighOrMidStrikeReaction"];
+export const REACTION_WINDOWS = ["incomingStrike", "incomingLowStrikeReaction", "incomingMidStrikeReaction", "incomingHighStrikeReaction", "incomingHighOrMidStrikeReaction", "incomingWeaponEnhancedStrike"];
 const STATUS_LIST = ["Ink Blot", "Scorch", "Laminate", "Stapled", "Denied", "Paper Cut", "Wet Floor", "Crumpled"];
 
 /** True when `options` holds exactly these fields (besides `resolver`) with these values. */
@@ -213,7 +213,34 @@ const COMPOSITIONS = {
   // "Cap that strike's damage at 2 before Barrier" (the strike in whose Reaction Window this was used).
   "v3.capBoundStrikeDamage": (op, o) => exactly(o, { maximum: o.maximum, afterComparisonAndDamageModifiers: true, beforeBarrier: true, scope: "boundIncomingStrike" }) && Number.isInteger(o.maximum)
     && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "capStrikeDamage", cap: o.maximum } },
+  // "Ignore up to 3 total Weapon ATK bonus for that strike. Its printed Power, Character ATK and other effects remain."
+  "v3.ignoreContributingWeaponAttackBonus": (op, o) => exactly(o, { maximumTotal: o.maximumTotal, preserveAllOtherComponents: true, preserveCommittedWeaponUse: true }) && Number.isInteger(o.maximumTotal)
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "ignoreWeaponAtk", total: o.maximumTotal } },
+  // "Against a strike with a Weapon ATK bonus, this gets +1 Guard."
+  guardAgainstContributingWeapon: (op, o) => exactly(o, { guard: o.guard }) && Number.isInteger(o.guard) && op.trigger === "onDefenseDeclared"
+    && { trigger: op.trigger, action: "conditional", conditions: [{ kind: "strikeHasWeaponBonus" }], then: [guardThisStrike(o.guard)] },
+  // "If this Blocks, choose 1 contributing Weapon; it gives no ATK bonus against your fighter for the rest of this turn."
+  suppressOneContributingWeaponAgainstSelf: (op, o) => exactly(o, { expires: "thisTurnEnd", attributionRequired: true }) && op.trigger === "onBlock"
+    && { trigger: op.trigger, action: "choice", target: "self", options: { kind: "suppressWeaponAgainstSelf" } },
+  // "Replace your Character ATK with the target's printed Character ATK, maximum 4. Your Weapons add no Attack Bonus."
+  reverseCharacterContribution: (op, o) => op.action === "modifyAttackPower" && op.target === "source" && op.duration === "thisStrike" && exactly(o, { copy: "opponentPrintedCharacterATK", cap: o.cap, replaceSelfCharacterATK: true, suppressOwnWeaponBonus: true }) && Number.isInteger(o.cap)
+    && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { kind: "borrowCharacterAttack", cap: o.cap, withoutOwnWeapons: true } },
   // Handlers (options.handler) are read the same way.
+  // "Ignore up to 2 positive Weapon ATK from one attacking Weapon for that strike."
+  "paperfu.ignoreWeaponContribution": (op, o) => exactly(o, { handler: o.handler, maximum: o.maximum, chosenInstances: 1, scope: "incomingStrike", positiveOnly: true }) && Number.isInteger(o.maximum)
+    && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "ignoreWeaponAtk", perWeapon: o.maximum } },
+  // "Move the selected card": a card from hand onto the deck, the bottom card of the deck into hand, or the card of the
+  // event this use answers (that Punch, that Defense) from play or discard.
+  "paperfu.moveSelectedCard": (op, o) => {
+    const rest = { mustStillExist: true, neverFromScrapOrDestroyed: true, isDraw: false, isPlay: false };
+    const head = { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self" };
+    if (exactly(o, { handler: o.handler, origin: "hand", destination: "deckTop", count: 1, filter: {}, ...rest })) return { ...head, options: { operation: "moveHandCard", amount: 1, destinations: ["deckTop"] } };
+    if (exactly(o, { handler: o.handler, origin: "deckBottom", destination: "hand", count: 1, filter: {}, ...rest, noReshuffle: true, ifUnavailable: "skip" })) return { ...head, options: { operation: "takeDeckBottom" } };
+    const fromEvent = JSON.stringify(o.origin) === '["play","discard"]' && ["hand", "deckTop"].includes(o.destination);
+    if (fromEvent && exactly(o, { handler: o.handler, origin: o.origin, destination: o.destination, count: 1, filter: { eventCard: true, tag: o.filter?.tag }, ...rest }) && typeof o.filter.tag === "string") return { ...head, options: { operation: "moveEventCard", event: "resolved", destination: o.destination, tag: o.filter.tag } };
+    if (fromEvent && exactly(o, { handler: o.handler, origin: o.origin, destination: o.destination, count: 1, filter: { eventDefense: true }, ...rest })) return { ...head, options: { operation: "moveEventCard", event: "defense", destination: o.destination } };
+    return null;
+  },
   // "Cap its first strike's damage at 1 before Barrier."
   "paperfu.strikeDamageCap": (op, o) => exactly(o, { handler: o.handler, cap: o.cap, strike: "currentFirst", stage: "afterBonusesBeforeBarrier" }) && Number.isInteger(o.cap)
     && { ...(op.trigger ? { trigger: op.trigger } : {}), action: "choice", target: "self", options: { kind: "capStrikeDamage", cap: o.cap } },

@@ -108,6 +108,12 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   bottom of the deck; "if you paid that cost" and named modes read as labelled options. Fixes: a Weapon paid away as
   its Attack is declared no longer gives that strike its Weapon ATK; "destroy this" is a payable item cost (it was never
   offered); the audit now records "after combat" effects that happen: 230 cards.
+  Wave 31 (2026-12-06): Weapon ATK as part of the strike: what each attacking Weapon gives is recorded, a Reaction or
+  item can ignore one Weapon's (up to 2) or a total (up to 3), a Block can shut a Weapon off against that fighter for
+  the turn, and an Attack can borrow the target's printed Character ATK without its own Weapons; items that move a card
+  (the deck's bottom card into hand, a hand card onto the deck, the resolved Punch or the blocking Defense back from
+  play or discard). Fixes: X-Ray Paper's window was never recognised as a strike window (it could not be played); a
+  Weapon paid away at declaration takes back only the Weapon ATK it actually gave: 238 cards.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

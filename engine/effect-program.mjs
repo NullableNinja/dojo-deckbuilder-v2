@@ -127,6 +127,9 @@ const CONDITION_FIELDS = {
   paidBoundItemUse: ["binding"],
   defenderSpentTempoOnThisStrike: [],
   tempoSpentOnSource: [],
+  // Wave 31: Weapon ATK in the strike (the attacker's positive Weapon contributions).
+  positiveWeaponContribution: ["target", "value"],
+  strikeHasWeaponBonus: [],
 };
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -213,7 +216,7 @@ export function conditionsPass(run, conditions = []) {
       // A Reaction answering a strike: the strike targets this fighter, in the zone the window names.
       case "incomingAttackTargetsSelf": return compare(Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard), condition);
       case "incomingStrikeWindow": {
-        const zones = { incomingStrike: ZONES, incomingLowStrikeReaction: ["Low"], incomingMidStrikeReaction: ["Mid"], incomingHighStrikeReaction: ["High"], incomingHighOrMidStrikeReaction: ["High", "Mid"] }[condition.value] ?? [];
+        const zones = { incomingStrike: ZONES, incomingLowStrikeReaction: ["Low"], incomingMidStrikeReaction: ["Mid"], incomingHighStrikeReaction: ["High"], incomingHighOrMidStrikeReaction: ["High", "Mid"], incomingWeaponEnhancedStrike: ZONES }[condition.value] ?? [];
         return Boolean(ctx.incomingAttackTargetsSelf) && Boolean(ctx.attackCard) && zones.includes(ctx.zone);
       }
       case "handHasType": return host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && (condition.value === null || isType(card, condition.value)));
@@ -238,6 +241,10 @@ export function conditionsPass(run, conditions = []) {
       case "paidBoundCard": case "paidBoundItemUse": return paidUnder(run, condition.binding).length > 0;
       case "defenderSpentTempoOnThisStrike": return host.defenderSpentTempoOnStrike(run);
       case "tempoSpentOnSource": return host.tempoSpentOnStrike(run);
+      // "A strike targeting you with a positive Weapon ATK contribution": the attacker's Weapons that would add to it.
+      case "positiveWeaponContribution": return compare(Boolean(ctx.attackCard) && host.positiveWeapons(opponentId(run), run.actorId).length > 0, condition);
+      // "Against a strike with a Weapon ATK bonus": what the attacker's Weapons gave this strike.
+      case "strikeHasWeaponBonus": return host.strikeWeaponBonus(run).length > 0;
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
@@ -355,6 +362,9 @@ const ELIGIBILITY = {
   ownPriorActualAttackCardThisYell: (run) => run.host.attackFacts(run.actorId).length > 0,
   ownLowAttackDeclared: (run) => run.ctx.zone === "Low",
   // "Your fighter is the current target" (the strike in whose Reaction Window this is used).
+  attackerHasPositiveWeaponATK: (run) => Boolean(run.ctx.attackCard) && run.host.positiveWeapons(opponentId(run), run.actorId).length > 0,
+  // "After your Defense card Blocks" and that Defense is still in your play area or discard pile.
+  playedDefenseBlockedAndEventDefenseMovable: (run) => defending(run) && run.ctx.damage === 0 && Boolean(run.ctx.defenseCard) && ["played", "discard"].some((zone) => run.host.cards(run.actorId, zone).some((card) => card.instanceId === run.ctx.defenseCard.instanceId)),
   sourceFighterIsCurrentTarget: (run) => Boolean(run.ctx.incomingAttackTargetsSelf) && Boolean(run.ctx.attackCard),
   currentTargetHasRushOrder: (run) => run.host.statusStacks(opponentId(run), "Rush Order") > 0,
   currentFighterBlockedIncomingMidStrikeThisRound: (run) => run.host.blocksThisRound(run.actorId).some((fact) => fact.incomingZone === "Mid"),
@@ -471,7 +481,9 @@ const ACTION_RULES = {
   heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
     // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
-    const extra = only(op.options, ["damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement"]);
+    // mustRemainConscious: as a cost it needs more HP than it takes (as every HP cost here already does).
+    if (op.options?.mustRemainConscious !== undefined && (op.options.mustRemainConscious !== true || op.options.reason !== "cost")) reasons.push("loseHP mustRemainConscious");
+    const extra = only(op.options, ["mustRemainConscious", "damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement"]);
     if (op.options?.reason !== undefined && op.options.reason !== "cost") reasons.push(`loseHP reason ${op.options.reason}`);
     if (extra.length) reasons.push(`loseHP option ${extra.join(", ")}`);
     if (op.options?.preventable === true) reasons.push("loseHP preventable");
@@ -583,7 +595,11 @@ const ACTION_RULES = {
     if (handler === "paperfu.optionalCostedUse") {
       // beforeNormalReversalChoice: Block triggers already resolve before the Reversal window opens.
       // noExtraPriority: using it opens no further Reaction priority (the engine has none to open).
-      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility", "snapshotBeforePayment", "beforeNormalReversalChoice", "noExtraPriority"]);
+      // validateTargetsBeforePayment / paymentExcludesEventCard / reserveMandatoryHandCard: what the use moves is checked
+      // before paying (its eligibility says so), and its cost never takes that card.
+      const flags = ["validateTargetsBeforePayment", "paymentExcludesEventCard", "reserveMandatoryHandCard"];
+      const extra = only(op.options, ["handler", "optional", "costs", "validateAllCostsBeforePayment", "reserveLimitAtCommit", "window", "eligibility", "snapshotBeforePayment", "beforeNormalReversalChoice", "noExtraPriority", ...flags]);
+      for (const flag of flags) if (op.options[flag] !== undefined && op.options[flag] !== true) reasons.push(`optionalCostedUse ${flag}`);
       if (op.options.noExtraPriority !== undefined && op.options.noExtraPriority !== true) reasons.push("optionalCostedUse noExtraPriority");
       if (extra.length) reasons.push(`optionalCostedUse option ${extra.join(", ")}`);
       if (op.options.snapshotBeforePayment !== undefined && JSON.stringify(op.options.snapshotBeforePayment) !== '["opponentDenied"]') reasons.push("optionalCostedUse snapshotBeforePayment");
@@ -670,6 +686,11 @@ const ACTION_RULES = {
     if (op.options?.operation === "nextKataBonus") { if (only(op.options, ["operation", "focus"]).length || !Number.isInteger(op.options.focus)) reasons.push("nextKataBonus shape"); return; }
     if (op.options?.kind === "ignoreCharacterDefense") { if (only(op.options, ["kind", "amount"]).length || !Number.isInteger(op.options.amount) || op.options.amount < 1) reasons.push("ignoreCharacterDefense shape"); return; }
     if (op.options?.kind === "capStrikeDamage") { if (only(op.options, ["kind", "cap"]).length || !Number.isInteger(op.options.cap) || op.options.cap < 0) reasons.push("capStrikeDamage shape"); return; }
+    if (op.options?.kind === "ignoreWeaponAtk") { if (only(op.options, ["kind", "perWeapon", "total"]).length || (op.options.perWeapon === undefined) === (op.options.total === undefined)) reasons.push("ignoreWeaponAtk shape"); return; }
+    if (op.options?.kind === "suppressWeaponAgainstSelf") { if (only(op.options, ["kind"]).length) reasons.push("suppressWeaponAgainstSelf shape"); return; }
+    if (op.options?.kind === "borrowCharacterAttack") { if (only(op.options, ["kind", "cap", "withoutOwnWeapons"]).length || !Number.isInteger(op.options.cap) || op.options.withoutOwnWeapons !== true) reasons.push("borrowCharacterAttack shape"); return; }
+    if (op.options?.operation === "takeDeckBottom") { if (only(op.options, ["operation"]).length) reasons.push("takeDeckBottom shape"); return; }
+    if (op.options?.operation === "moveEventCard") { if (only(op.options, ["operation", "event", "destination", "tag"]).length || !["resolved", "defense"].includes(op.options.event) || !["hand", "deckTop"].includes(op.options.destination)) reasons.push("moveEventCard shape"); return; }
     if (op.options?.kind === "afterThisStrike") { if (only(op.options, ["kind"]).length || !op.then) reasons.push("afterThisStrike shape"); return; }
     if (op.options?.kind === "powerFromPriorZones") { if (only(op.options, ["kind", "max"]).length) reasons.push("powerFromPriorZones shape"); return; }
     if (op.options?.kind === "powerFromPaidWeapon") { if (only(op.options, ["kind", "binding", "cap"]).length) reasons.push("powerFromPaidWeapon shape"); return; }
@@ -1056,6 +1077,9 @@ function drain(run, queue) {
       const strike = Object.fromEntries(["zone", "damage", "role", "blocked"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
       // Which Attack it answers (a change to that strike still lands once the choice is answered).
       if (run.ctx?.attackCard?.instanceId) strike.attackCardId = run.ctx.attackCard.instanceId;
+      // The cards of the event it answers (the resolved Attack, the Defense that Blocked), by instance.
+      if (run.ctx?.resolvedCard?.instanceId) strike.resolvedCardId = run.ctx.resolvedCard.instanceId;
+      if (run.ctx?.defenseCard?.instanceId) strike.defenseCardId = run.ctx.defenseCard.instanceId;
       return { done: false, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
     }
   }
@@ -1205,6 +1229,39 @@ function step(run, task, queue) {
       // "Ignore up to N Character DEF for this strike" / "cap this strike's damage at N before Barrier".
       if (op.options?.kind === "ignoreCharacterDefense") { if (!host.adjustStrike(run, { ignoreCharacterDefense: op.options.amount })) return null; break; }
       if (op.options?.kind === "capStrikeDamage") { if (!host.adjustStrike(run, { cap: op.options.cap })) return null; break; }
+      // "Ignore up to 2 positive Weapon ATK from one attacking Weapon" / "up to 3 total Weapon ATK" for that strike.
+      if (op.options?.kind === "ignoreWeaponAtk") {
+        if (op.options.total !== undefined) { if (!host.adjustStrike(run, { ignoreWeaponTotal: op.options.total })) return null; break; }
+        const weapons = host.positiveWeapons(opponentId(run), run.actorId);
+        if (!weapons.length) return null;
+        const answer = weapons.length === 1 ? [weapons[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Ignore which Weapon?", min: 1, max: 1, cards: weapons.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = weapons.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked || !host.adjustStrike(run, { ignoreWeapon: { id: picked.instanceId, amount: op.options.perWeapon } })) return null;
+        break;
+      }
+      // "Choose 1 contributing Weapon; it gives no ATK bonus against your fighter for the rest of this turn."
+      if (op.options?.kind === "suppressWeaponAgainstSelf") {
+        const given = host.strikeWeaponBonus(run);
+        if (!given.length) return null;
+        const answer = given.length === 1 ? [given[0]] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Which Weapon gives you no ATK this turn?", min: 1, max: 1, cards: given });
+        if (answer === PENDING) return PENDING;
+        const picked = given.find((id) => [].concat(answer).includes(id));
+        if (!picked) return null;
+        host.suppressWeapon(run, picked);
+        break;
+      }
+      // "Replace your Character ATK with the target's printed Character ATK (maximum N); your Weapons add nothing."
+      if (op.options?.kind === "borrowCharacterAttack") { if (!host.borrowCharacterAttack(run, op.options.cap)) return null; break; }
+      if (op.options?.operation === "takeDeckBottom") { if (!host.takeDeckBottom(run)) return null; break; }
+      // "Return that Punch / that Defense from play or discard": the card of the event this use answers.
+      if (op.options?.operation === "moveEventCard") {
+        const id = op.options.event === "resolved" ? run.ctx.resolvedCard?.instanceId ?? run.ctx.resolvedCardId : run.ctx.defenseCard?.instanceId ?? run.ctx.defenseCardId;
+        const card = id && ["played", "discard"].flatMap((zone) => host.cards(run.actorId, zone)).find((entry) => entry.instanceId === id && !host.equipment(run.actorId).includes(entry));
+        if (!card || (op.options.tag && !card.tags?.includes(op.options.tag))) return null;
+        host.moveOwnCard(run, card.instanceId, op.options.destination);
+        break;
+      }
       // "After this strike, ...": the follow-up waits for the strike and reads its outcome (Hit? Blocked?).
       if (op.options?.kind === "afterThisStrike") { host.runAfterStrike(run, [].concat(op.then ?? [])); break; }
       if (op.options?.kind === "powerFromPriorZones") {

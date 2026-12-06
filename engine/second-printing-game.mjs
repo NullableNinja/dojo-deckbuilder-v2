@@ -121,7 +121,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [] };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -265,8 +265,9 @@ export class SecondPrintingGame extends Game {
     delete this.sp().kataBonus[player.id];
     // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
     this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
-    // Changes held for a strike that never resolved end with the turn.
+    // Changes held for a strike that never resolved end with the turn, and so does "for the rest of this turn".
     this.sp().strikeMods = {};
+    this.sp().weaponSuppressions = [];
     this.sp().blockedSinceHide[player.id] = false;
     this.sp().blockingDefenses[player.id] = [];
     // A returned card's bonus lasts for that turn only.
@@ -480,13 +481,29 @@ export class SecondPrintingGame extends Game {
     }
   }
 
+  /** A Weapon's printed Weapon ATK: what its program contributes while equipped. */
+  printedWeaponAtk(card) { return (this.program(card) ?? []).filter((op) => op.trigger === "passive" && op.options?.handler === "paperfu.weaponContribution").reduce((total, op) => total + op.options.amount, 0); }
+  /** "It gives no ATK bonus against your fighter for the rest of this turn." */
+  weaponSuppressed(card, targetId) { return this.sp().weaponSuppressions.some((entry) => entry.weaponId === card.instanceId && entry.against === targetId); }
+
+  /** The Weapon ATK a Weapon gives this strike, after what the strike ignores (one Weapon's, or a total across them);
+   * recorded per Weapon for what reads it later ("a contributing Weapon"). */
+  weaponAtkGiven(player, card, amount, ctx) {
+    const mods = this.sp().strikeMods[ctx.attackCard.instanceId] ??= {};
+    let given = this.weaponSuppressed(card, ctx.opponent?.id) ? 0 : amount;
+    if (given > 0 && mods.ignoreWeapon?.[card.instanceId]) given -= Math.min(given, mods.ignoreWeapon[card.instanceId]);
+    if (given > 0 && mods.ignoreWeaponTotal) { const ignored = Math.min(given, mods.ignoreWeaponTotal); given -= ignored; mods.ignoreWeaponTotal -= ignored; }
+    (mods.weaponGiven ??= {})[card.instanceId] = given;
+    return given;
+  }
+
   /** A Weapon paid away as its own Attack is declared ("discard this equipped Weapon: ...") is no longer equipped when
    * the strike's Power is counted: the Weapon ATK it gave this strike is taken back. */
   withdrawContribution(run, card) {
     const player = this.players[run.actorId];
     const attack = this.sp().attack;
     if (!attack || attack.attackerId !== player.id || run.ctx.role !== "attacker" || run.ctx.attackCard?.instanceId !== attack.cardId || !player.equipment.includes(card)) return;
-    const given = (this.program(card) ?? []).filter((op) => op.trigger === "passive" && op.options?.handler === "paperfu.weaponContribution").reduce((total, op) => total + op.options.amount, 0);
+    const given = this.sp().strikeMods[attack.cardId]?.weaponGiven?.[card.instanceId] ?? 0;
     if (given) run.ctx.attackPowerModifier = (run.ctx.attackPowerModifier ?? 0) - given;
   }
 
@@ -863,13 +880,39 @@ export class SecondPrintingGame extends Game {
         });
       },
       /** Changes to the strike of the Attack in this run's context: Character DEF ignored, a damage cap before Barrier. */
-      adjustStrike: (run, { ignoreCharacterDefense = 0, cap }) => {
+      adjustStrike: (run, { ignoreCharacterDefense = 0, cap, ignoreWeaponTotal = 0, ignoreWeapon = null }) => {
         const id = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
         if (!id) return false;
         const mods = game.sp().strikeMods[id] ??= {};
         if (ignoreCharacterDefense) mods.ignoreCharacterDefense = (mods.ignoreCharacterDefense ?? 0) + ignoreCharacterDefense;
+        if (ignoreWeaponTotal) mods.ignoreWeaponTotal = (mods.ignoreWeaponTotal ?? 0) + ignoreWeaponTotal;
+        if (ignoreWeapon) (mods.ignoreWeapon ??= {})[ignoreWeapon.id] = (mods.ignoreWeapon[ignoreWeapon.id] ?? 0) + ignoreWeapon.amount;
         if (cap !== undefined) mods.cap = Math.min(mods.cap ?? Infinity, cap);
         return true;
+      },
+      /** The attacker's equipped Weapons whose Weapon ATK would be positive against this target. */
+      positiveWeapons: (attackerId, targetId) => (seat(attackerId)?.equipment ?? []).filter((card) => game.printedWeaponAtk(card) > 0 && !game.weaponSuppressed(card, targetId)),
+      /** The Weapons (instance ids) that gave this strike a positive Weapon ATK. */
+      strikeWeaponBonus: (run) => Object.entries(game.sp().strikeMods[run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId]?.weaponGiven ?? {}).filter(([, amount]) => amount > 0).map(([id]) => id),
+      suppressWeapon: (run, weaponId) => { game.sp().weaponSuppressions.push({ weaponId, against: run.actorId }); },
+      borrowCharacterAttack: (run, cap) => {
+        const ctx = run.ctx;
+        const attacker = seat(run.actorId), target = seat(game.sp().attack?.defenderId ?? game.opponentOf(attacker)?.id);
+        if (!ctx.attackCard || !target) return false;
+        const printed = Number(target.character?.stats?.ATK ?? target.atk) || 0;
+        const ownWeapons = Object.values(game.sp().strikeMods[ctx.attackCard.instanceId]?.weaponGiven ?? {}).reduce((total, amount) => total + amount, 0);
+        ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + Math.min(cap, printed) - attacker.atk - ownWeapons;
+        return true;
+      },
+      takeDeckBottom: (run) => { const player = seat(run.actorId); if (!player.deck.length) return false; player.hand.push(player.deck.shift()); return true; },
+      /** One of the player's own cards, from play or discard, to hand or the top of the deck. */
+      moveOwnCard: (run, instanceId, destination) => {
+        const player = seat(run.actorId);
+        const zone = ["played", "discard"].find((name) => player[name].some((card) => card.instanceId === instanceId));
+        if (!zone) return;
+        const card = player[zone].find((entry) => entry.instanceId === instanceId);
+        player[zone].splice(player[zone].indexOf(card), 1);
+        if (destination === "hand") player.hand.push(card); else player.deck.push(card);
       },
       /** What this card paid under a name earlier in this strike (a Defense's cost, read again when it Blocks). */
       rememberPaid: (run, name, paid) => { if (game.sp().attack) game.sp().attack.paid[`${run.sourceId}|${name}`] = paid; },
@@ -902,7 +945,10 @@ export class SecondPrintingGame extends Game {
         const card = game.findInstance(player, run.sourceId);
         if (!card || !player.equipment.includes(card) || !ctx.attackCard) return;
         const defending = ctx.defensePlayed !== undefined;
-        if (op.options.handler === "paperfu.weaponContribution" && !defending) { ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + op.options.amount; game.markUse(player, card); }
+        if (op.options.handler === "paperfu.weaponContribution" && !defending) {
+          const amount = game.weaponAtkGiven(player, card, op.options.amount, ctx);
+          if (amount) { ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount; game.markUse(player, card); }
+        }
         if (op.options.handler === "paperfu.armorContribution" && defending && (op.options.zones.includes(ctx.zone) || op.options.zones.includes("Any"))) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
       },
       applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),

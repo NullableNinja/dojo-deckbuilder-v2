@@ -1725,3 +1725,93 @@ test("Phase 4 wave 30: Fresh Fruit adds Wet Floor only if its discard was paid; 
   assert.equal(game.statusStacks(them, "Rush Order"), 0);
   assert.equal(game.statusStacks(me, "Barrier"), 1);
 });
+
+// ---------- Phase 4 wave 31: Weapon ATK in the strike, and cards moved by an item's use ----------
+
+/** A game whose attacker wields a +2 Weapon (Folding Chair; its declaration use is declined). */
+function armedStrike(seed, setup, { attackId = "DDB-STA-CORE-003", answer = () => undefined, chair = true } = {}) {
+  const game = newGame(seed);
+  const me = toYell(game);
+  const defender = game.players[1 - me.id];
+  me.tempo = false; defender.tempo = false;
+  if (chair) equip(game, me.id, "DDB-WPN-CORE-023");
+  const extra = setup?.(game, me, defender) ?? {};
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: give(game, me.id, attackId).instanceId }));
+  answerAll(game, (pending) => pending.kind === "sp-declare-use" ? "skip" : answer(pending, extra) ?? (pending.kind === "reaction" || pending.kind === "defense" || pending.kind === "reversal" ? "pass" : undefined));
+  return { game, me, defender, event: lastAttack(game), ...extra };
+}
+
+test("Phase 4 wave 31: Cookie Sheet Bracer ignores 2 Weapon ATK of the attacking Weapon; X-Ray Paper up to 3 in total", () => {
+  const plain = armedStrike(321, (game, me, defender) => ({ bracer: equip(game, defender.id, "DDB-DEQ-CORE-009") }));
+  const used = armedStrike(321, (game, me, defender) => ({ bracer: equip(game, defender.id, "DDB-DEQ-CORE-009") }), { answer: (pending, { bracer }) => pending.kind === "reaction" ? `activate:${bracer.instanceId}` : undefined });
+  assert.equal(plain.event.attack - used.event.attack, 2);
+  assert.ok(used.game.equipmentIsExhausted(used.defender, used.bracer));
+  const unarmed = armedStrike(322, (game, me, defender) => ({ bracer: equip(game, defender.id, "DDB-DEQ-CORE-009") }), { chair: false });
+  assert.equal(unarmed.game.events.some((event) => event.type === "reaction"), false, "not offered without a positive Weapon ATK");
+  const xray = armedStrike(323, (game, me, defender) => ({ paper: give(game, defender.id, "DDB-RIT-CORE-012") }), { answer: (pending, { paper }) => pending.kind === "reaction" ? paper.instanceId : undefined });
+  const noXray = armedStrike(323, () => ({}));
+  assert.equal(noXray.event.attack - xray.event.attack, 2, "the chair's +2, all of it within the 3");
+  assert.ok(xray.defender.destroyed.includes(xray.paper));
+});
+
+test("Phase 4 wave 31: Reverse-Charge Punch borrows the target's printed ATK (max 4) and drops its own Weapon ATK", () => {
+  const base = armedStrike(324, (game, me) => { me.atk = 1; }, { attackId: "DDB-STA-CORE-002" });
+  const punch = armedStrike(324, (game, me) => { me.atk = 1; }, { attackId: "DDB-ATK-CORE-049" });
+  const printed = Number(punch.defender.character?.stats?.ATK ?? 0);
+  assert.equal(punch.event.attack, base.event.attack - 1 - 2 + Math.min(4, printed));
+});
+
+test("Phase 4 wave 31: Clipboard Cover gets +1 Guard against a Weapon strike and, on a Block, shuts that Weapon off for the turn", () => {
+  const run = (chair) => armedStrike(325, (game, me, defender) => { defender.def = 20; return { cover: give(game, defender.id, "DDB-DEF-CORE-009") }; }, { chair, answer: (pending, { cover }) => pending.kind === "defense" ? cover.instanceId : undefined });
+  const armed = run(true), bare = run(false);
+  assert.equal(armed.event.block - bare.event.block, 1);
+  assert.equal(armed.event.damage, 0);
+  const first = armed.event.attack;
+  assert.ok(armed.game.applyAction({ type: "play-attack", playerId: armed.me.id, cardId: give(armed.game, armed.me.id, "DDB-STA-CORE-003").instanceId }));
+  answerAll(armed.game, (pending) => pending.kind === "sp-declare-use" ? "skip" : "pass");
+  assert.equal(lastAttack(armed.game).attack, first - 2, "the chair gives nothing more against this fighter this turn");
+});
+
+test("Phase 4 wave 31: Snow-Shovel Paddle swaps the bottom card into hand; Leaky Fountain Pen inks and topdecks", () => {
+  const game = newGame(326);
+  const me = toYell(game);
+  const shovel = equip(game, me.id, "DDB-WPN-CORE-017");
+  const bottom = me.deck[0];
+  const spare = give(game, me.id, "DDB-STA-CORE-001");
+  assert.ok(game.applyAction({ type: "activate-equipment", playerId: me.id, cardId: shovel.instanceId }));
+  answerAll(game, (pending) => pending.options.some((option) => option.id === spare.instanceId) ? spare.instanceId : undefined);
+  assert.ok(me.hand.includes(bottom), "the bottom card came to hand");
+  assert.equal(me.deck[0], spare, "a hand card went to the bottom");
+  const pen = newGame(327);
+  const writer = toYell(pen);
+  const item = equip(pen, writer.id, "DDB-WPN-PPR-001");
+  const card = give(pen, writer.id, "DDB-STA-CORE-001");
+  const hp = writer.hp;
+  assert.ok(pen.applyAction({ type: "activate-equipment", playerId: writer.id, cardId: item.instanceId }));
+  answerAll(pen, (pending) => pending.options.some((option) => option.id === card.instanceId) ? card.instanceId : undefined);
+  assert.equal(writer.hp, hp - 1);
+  assert.equal(pen.statusStacks(pen.players[1 - writer.id], "Ink Blot"), 1);
+  assert.equal(writer.deck.at(-1), card, "on top of the deck");
+});
+
+test("Phase 4 wave 31: Binder-Ring Knuckles returns the resolved Punch; Collapsible Queue Pole topdecks the Defense that Blocked", () => {
+  const game = newGame(328);
+  const me = toYell(game);
+  equip(game, me.id, "DDB-WPN-CORE-005");
+  const kick = give(game, me.id, "DDB-STA-CORE-002");
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  answerAll(game, (pending) => pending.kind === "sp-program" ? (pending.options.some((option) => option.id === kick.instanceId) ? kick.instanceId : "option:0") : "pass");
+  assert.ok(me.hand.includes(jab), "the Punch came back");
+  assert.equal(me.deck[0], kick, "paid with a different Attack on the bottom");
+  const pole = newGame(329);
+  const attacker = toYell(pole);
+  const defender = pole.players[1 - attacker.id];
+  defender.def = 20;
+  equip(pole, defender.id, "DDB-WPN-CORE-011");
+  const guard = give(pole, defender.id, "DDB-STA-CORE-009");
+  assert.ok(pole.applyAction({ type: "play-attack", playerId: attacker.id, cardId: give(pole, attacker.id, "DDB-STA-CORE-003").instanceId }));
+  answerAll(pole, (pending) => pending.kind === "defense" ? guard.instanceId : pending.kind === "sp-program" ? "option:0" : "pass");
+  assert.equal(lastAttack(pole).damage, 0);
+  assert.equal(defender.deck.at(-1), guard, "the Defense is on top of the deck");
+});
