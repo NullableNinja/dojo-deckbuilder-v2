@@ -36,6 +36,8 @@ const effectParam = (effect, kind) => (effect.conditions ?? []).find((condition)
 // the owner's own Attack, Defense or card.
 const INCOMING_ATTACK_CONDITIONS = new Set(["incomingAttackTargetsSelf", "firstIncomingAttackThisRound", "incomingZones", "incomingAttackZone", "incomingAttackUsesWeapon", "incomingAttackIsUnarmed"]);
 const answersIncomingAttack = (effect) => (effect.conditions ?? []).some((condition) => INCOMING_ATTACK_CONDITIONS.has(conditionKind(condition)));
+const ATTACKED_THIS_TURN_CONDITIONS = new Set(["attackedThisTurn", "playedAttackThisTurn"]);
+const needsAnAttackThisTurn = (effect) => (effect.conditions ?? []).some((condition) => ATTACKED_THIS_TURN_CONDITIONS.has(conditionKind(condition)) && condition?.value !== false);
 // Context keys an effect resolution writes for the combat totals.
 const COMBAT_MODIFIER_KEYS = ["attackPowerModifier", "opponentAttackPowerModifier", "guardModifier", "defenseModifier", "damagePrevention", "piercing"];
 const isZoneCall = (choiceKind) => choiceKind === "incoming-zone" || choiceKind === "next-attack-zone";
@@ -2544,6 +2546,11 @@ export class Game {
     if (card.timing !== "Reaction") return true;
     const answers = new Set(this.definition.equipment?.consumableWindows?.incomingAttackActions ?? []);
     return this.cardEffects(card, "onPlay").some((effect) => [...effectMeanings(effect)].some((meaning) => answers.has(meaning)));
+  }
+
+  /** A Yell card whose printed play needs an Attack this turn that the player has not made yet: bots play it after attacking. */
+  cardWantsAttacksFirst(player, card) {
+    return !player.turnStats.attacked && this.cardEffects(card, "onPlay").some(needsAnAttackThisTurn);
   }
 
   comboSetupCard(player) {

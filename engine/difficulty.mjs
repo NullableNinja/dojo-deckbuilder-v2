@@ -8,7 +8,8 @@
  *
  * - Student learns the mat: it attacks in a shuffled order, sometimes forgets to defend,
  *   defends with its biggest card, buys whatever looks expensive and rarely uses Reactions.
- * - Certified is solid: it plays its support cards before attacking, orders attacks and picks
+ * - Certified is solid: it plays its support cards before attacking (holding those the engine says
+ *   pay off only after this turn's Attacks), orders attacks and picks
  *   zones around the defender's open guard, blocks efficiently, uses Reactions when they
  *   matter and buys for a balanced deck.
  * - Master plans: it looks ahead on a copy of the table to choose attack order, targets and
@@ -316,10 +317,14 @@ function initiateAction(game, player, legal, profile) {
   return activation || passOrHide(legal);
 }
 
-/** Support cards are played before attacks so their bonuses land; lockouts wait until after. */
+/** Cards played once attacking is done: lockouts, and plays the engine says pay off only after more Attacks this turn. */
+const waitsForAttacks = (game, player, card) => locksOwnAttacks(game, card)
+  || (typeof game.cardWantsAttacksFirst === "function" && game.cardWantsAttacksFirst(player, card));
+
+/** Support cards are played before attacks so their bonuses land; cards that wait for attacks are played after. */
 function supportCardAction(game, player, legal, { afterAttacks }) {
   const options = legal.filter((action) => action.type === "play-card").map((action) => ({ action, card: cardFor(player, action) }))
-    .filter(({ card }) => card && locksOwnAttacks(game, card) === afterAttacks && player.hp > selfDamageAtHide(game, card) + 3);
+    .filter(({ card }) => card && waitsForAttacks(game, player, card) === afterAttacks && player.hp > selfDamageAtHide(game, card) + 3);
   if (!options.length) return null;
   const setup = typeof game.comboSetupCard === "function" ? game.comboSetupCard(player) : null;
   const setupOption = setup && options.find((entry) => entry.card === setup);

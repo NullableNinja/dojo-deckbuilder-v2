@@ -100,3 +100,15 @@ Changes in this batch and in batch 03:
 - **R24 repricing:** Peaceful Retirement heals 2, Emergency Oxygen heals 3. Rolling-Chair Retreat (batch 03) is now Guard 2 Any.
 
 Unconditional card-making Katas: 12 of the 64 done. The four remaining Katas (KAT-PPR-003 to 006) are in batch 06.
+
+## Probe re-run after the bot Kata-order fix (2026-12-06)
+
+The Certified and Master bots now hold a Kata whose play needs Attacks this turn (023, 033, 048, 059, 060) until those Attacks are made. The engine answers `game.cardWantsAttacksFirst(player, card)` from the card's program; the bot names no card. The probe was re-run on the same seeds before and after the fix, with the full current pack (434 rewritten cards, 68 of them Katas):
+
+| Family | Before the fix | After the fix |
+|---|---|---|
+| Attack | 0.77 | 0.77 |
+| Kata | 0.17 | 0.17 |
+| Defense | 0.26 | 0.25 |
+
+The table above (Kata 0.33) predates later engine and pack changes; the drop to 0.17 was already there before this fix. The Kata family rate did not move, and the five gated Katas won 0 of 8 both before and after. So "Master plays Katas first" was not what held the Kata number down. Deck dilution remains the likely confound. `balance-probe.json` now holds the after-fix run.

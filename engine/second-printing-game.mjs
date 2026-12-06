@@ -15,7 +15,7 @@ import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
-import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -659,6 +659,13 @@ export class SecondPrintingGame extends Game {
     if (!super.canPlayCard(player, card)) return false;
     const program = this.program(card);
     return !program || card.subtype === "Attack" || attackPower(card) > 0 || preflightPasses(this.runFor(player, card, "onPlay", { attackCard: null }), program);
+  }
+
+  /** A card with a program waits for the Attacks its printed play counts; other cards answer from the registry. */
+  cardWantsAttacksFirst(player, card) {
+    const program = this.program(card);
+    if (!program) return super.cardWantsAttacksFirst(player, card);
+    return playAwaitsMoreAttacks(program, this.host().attacksThisTurn(player.id));
   }
 
   equipmentHasManualActivation(card) { return Boolean(this.program(card)?.some((op) => op.trigger === "activate")) || super.equipmentHasManualActivation(card); }

@@ -166,6 +166,31 @@ function compare(actual, condition, fallback = true) {
   }
 }
 
+// ---------- Play timing ----------
+
+/** Conditions that count the Attack cards their player has played this turn. */
+const ATTACK_COUNT_CONDITIONS = new Set(["actualAttackCardsPlayedThisTurn"]);
+
+/** Fails at `attacksMade`, and some later count up to the printed value (plus one, for ">") would pass. */
+function opensWithMoreAttacks(condition, attacksMade) {
+  if (compare(attacksMade, condition)) return false;
+  const lastCount = Math.max(attacksMade, Number(condition.value) || 0) + 1;
+  for (let count = attacksMade + 1; count <= lastCount; count += 1) if (compare(count, condition)) return true;
+  return false;
+}
+
+const opsWithin = (ops) => [].concat(ops ?? []).flatMap((op) => [op, ...opsWithin(op.then), ...opsWithin(op.else)]);
+
+/**
+ * True when a card's printed play pays off only after more of this turn's Attacks than `attacksMade`
+ * ("if you have played 3 or more Attack cards this turn"). It reads the program alone, so a policy can hold
+ * the card until its Attacks are made without knowing any card.
+ */
+export function playAwaitsMoreAttacks(printed, attacksMade) {
+  const onPlay = (printed ?? []).filter((op) => op.trigger === "onPlay");
+  return opsWithin(onPlay).some((op) => (op.conditions ?? []).some((condition) => ATTACK_COUNT_CONDITIONS.has(condition.kind) && opensWithMoreAttacks(condition, attacksMade)));
+}
+
 /** True when every condition holds for this run. */
 export function conditionsPass(run, conditions = []) {
   const { host, ctx } = run;
