@@ -337,7 +337,7 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
         return <li key={card.instanceId} className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${hand.answering && playable ? " is-answer" : ""}${isSelected ? " is-selected" : ""}`} style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
           <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={isSelected} aria-label={label}
             onClick={() => { if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }}>
-            <CardPicture card={card} />
+            {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}<CardPicture card={card} lazy={false} />
             <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>
             {action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
           </button>
