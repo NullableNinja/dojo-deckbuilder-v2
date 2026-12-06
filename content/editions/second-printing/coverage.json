@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 289,
-    "blocked": 299,
+    "runs": 317,
+    "blocked": 271,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -93,8 +93,8 @@
     },
     "Kata": {
       "total": 70,
-      "runs": 41,
-      "blocked": 29,
+      "runs": 69,
+      "blocked": 1,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -213,31 +213,11 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "selectCards from personalDiscard",
-      "cardsBlocked": 6
-    },
-    {
-      "piece": "inspect choose shape",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "choice operation moveCards",
       "cardsBlocked": 5
     },
     {
-      "piece": "draw amount",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "inspect remainder \"deckTopControllerOrder\"",
-      "cardsBlocked": 5
-    },
-    {
-      "piece": "chooseZone zones",
-      "cardsBlocked": 5
-    },
-    {
-      "piece": "selectCards destination hand",
       "cardsBlocked": 5
     },
     {
@@ -257,11 +237,11 @@
       "cardsBlocked": 4
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
+      "piece": "inspect choose shape",
       "cardsBlocked": 4
     },
     {
-      "piece": "gainFocus amount",
+      "piece": "inspect option origin, handler, select, rest",
       "cardsBlocked": 4
     },
     {
@@ -286,6 +266,26 @@
     },
     {
       "piece": "modifyAttackPower strike each",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "condition eventTargetIsSourceBoss",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "procedure retainedCoreBossStage",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "heal option consciousOriginalSourceOnly",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "bottomDeck option bind, to, mandatoryPayment",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "resolver ultimate.v3.playHandAttack",
       "cardsBlocked": 3
     }
   ],
@@ -396,59 +396,49 @@
       "runnableAfter": 29
     },
     {
-      "piece": "choice kind improveSharedComboMarketAttempt",
+      "piece": "handler paperfu.nextAttackArmorTransform",
       "finishes": 1,
       "runnableAfter": 30
     },
     {
-      "piece": "choice kind prepareTwoAttackZoneSequence",
+      "piece": "inspect option origin, handler, select",
       "finishes": 1,
       "runnableAfter": 31
     },
     {
-      "piece": "handler paperfu.nextAttackArmorTransform",
+      "piece": "eligibility ownAttackHitTargetStillHasArmor",
       "finishes": 1,
       "runnableAfter": 32
     },
     {
-      "piece": "inspect option origin, handler, select",
+      "piece": "eligibility ownNormalReversalHit",
       "finishes": 1,
       "runnableAfter": 33
     },
     {
-      "piece": "eligibility ownAttackHitTargetStillHasArmor",
+      "piece": "handler paperfu.attackPlayBudget",
       "finishes": 1,
       "runnableAfter": 34
     },
     {
-      "piece": "eligibility ownNormalReversalHit",
+      "piece": "handler paperfu.ignoreGuardComponent",
       "finishes": 1,
       "runnableAfter": 35
     },
     {
-      "piece": "handler paperfu.attackPlayBudget",
+      "piece": "handler paperfu.removeStatusAndRemember",
       "finishes": 1,
       "runnableAfter": 36
     },
     {
-      "piece": "handler paperfu.ignoreGuardComponent",
+      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
       "finishes": 1,
       "runnableAfter": 37
     },
     {
-      "piece": "handler paperfu.removeStatusAndRemember",
-      "finishes": 1,
-      "runnableAfter": 38
-    },
-    {
-      "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
-      "finishes": 1,
-      "runnableAfter": 39
-    },
-    {
       "piece": "choice operation preventPendingStatusHPLoss",
       "finishes": 1,
-      "runnableAfter": 40
+      "runnableAfter": 38
     }
   ],
   "contractExtensions": [
@@ -471,13 +461,6 @@
       "name": "sameLegalAttacker",
       "cards": [
         "DDB-GEA-CORE-020"
-      ]
-    },
-    {
-      "kind": "target",
-      "name": "eventDefender",
-      "cards": [
-        "DDB-KAT-CORE-032"
       ]
     }
   ],
@@ -11109,9 +11092,9 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -11119,9 +11102,7 @@
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11129,29 +11110,23 @@
       "catalogId": "DDB-KAT-CORE-016",
       "name": "Empty-Hand Expense Account",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "condition freeHands (amount)",
-        "play condition freeHands",
-        "restrictActions actions equipWeapon",
-        "restrictActions option allEquipRoutes"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "freeHands",
-          "ownTurn"
+          "freeHands"
         ],
         "resolvers": []
       }
@@ -11160,26 +11135,26 @@
       "catalogId": "DDB-KAT-CORE-017",
       "name": "Read the Exploded Diagram",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind exhaustChosenEquipment",
-        "choice kind optionalEquipFromHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "modifyAttackPower",
+          "removeStatus"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [
-          "ownTurn"
+          "equipmentCount"
         ],
         "resolvers": []
       }
@@ -11196,9 +11171,8 @@
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
           "conditional",
-          "draw"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11207,9 +11181,7 @@
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11224,17 +11196,15 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11251,7 +11221,6 @@
         "actions": [
           "applyStatus",
           "conditional",
-          "discard",
           "inspect"
         ],
         "targets": [
@@ -11261,9 +11230,7 @@
         "statuses": [
           "Laminate"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11280,9 +11247,7 @@
         "actions": [
           "applyStatus",
           "conditional",
-          "discard",
-          "draw",
-          "inspect"
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -11290,10 +11255,7 @@
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [
-          "ownTurn",
-          "tempoSpentThisRound"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11301,26 +11263,25 @@
       "catalogId": "DDB-KAT-CORE-022",
       "name": "Form 27B: Replace the Problem",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind optionalReplaceMarketCard",
-        "choice kind registerPurchaseDestination"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "applyStatus",
+          "conditional",
+          "discard"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "ownTurn"
+        "statuses": [
+          "Crumpled"
         ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11328,17 +11289,13 @@
       "catalogId": "DDB-KAT-CORE-023",
       "name": "Form 82-C: Scheduled Escalation",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind revealOrderedHandCards",
-        "registerFiniteEffect event orderedAttackScheduleCompleted"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw",
           "gainFocus"
@@ -11348,7 +11305,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -11365,11 +11322,8 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
-          "draw",
-          "removeStatus"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11378,9 +11332,7 @@
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11395,17 +11347,16 @@
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
           "conditional",
-          "draw",
-          "inspect"
+          "inspect",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -11414,22 +11365,15 @@
       "catalogId": "DDB-KAT-CORE-026",
       "name": "Beginner's Zoning Permit",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus Stapled without a printed zone",
-        "applyStatus option recordedZoneBinding",
-        "chooseZone zones",
-        "inspect choose shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "chooseZone",
-          "conditional",
-          "inspect"
+          "choice"
         ],
         "targets": [
           "opponent",
@@ -11438,9 +11382,7 @@
         "statuses": [
           "Stapled"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11455,9 +11397,8 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
+          "heal",
           "removeStatus"
         ],
         "targets": [
@@ -11466,9 +11407,7 @@
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11476,25 +11415,25 @@
       "catalogId": "DDB-KAT-CORE-028",
       "name": "The Patient In-Tray",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind reserveHandCards",
-        "choice kind returnBoundCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "applyStatus",
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -11510,16 +11449,18 @@
           "onPlay"
         ],
         "actions": [
+          "applyStatus",
           "conditional",
           "inspect"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "ownTurn"
+        "statuses": [
+          "Wet Floor"
         ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11527,28 +11468,22 @@
       "catalogId": "DDB-KAT-CORE-030",
       "name": "Where Did I Park My Gear?",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind discardBoundCardIfInHand",
-        "registerFiniteEffect event thisYellEnd",
-        "selectCards destination hand",
-        "selectCards from personalDiscard",
-        "selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "hasEquipment"
         ],
         "resolvers": []
       }
@@ -11564,7 +11499,6 @@
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
           "conditional",
           "destroyJunk",
           "draw"
@@ -11573,9 +11507,7 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11583,31 +11515,21 @@
       "catalogId": "DDB-KAT-CORE-032",
       "name": "Look Up, File Down",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "duration thisYell",
-        "piercing option nextAttackInZone, target, firstStrikeOnly, consumeOnDeclaration",
-        "registerFiniteEffect event afterOwnHighAttackWithPlayedDefenseResolves"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
-          "piercing"
+          "modifyAttackPower"
         ],
         "targets": [
-          "eventDefender",
-          "opponent",
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11615,19 +11537,13 @@
       "catalogId": "DDB-KAT-CORE-033",
       "name": "Ledger-Line Footwork",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "chooseZone zones",
-        "gainFocus amount",
-        "registerFiniteEffect event thisYellEnd"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "chooseZone",
           "conditional",
           "gainFocus"
         ],
@@ -11636,7 +11552,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -11652,16 +11568,18 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Stapled"
+        ],
         "conditions": [
-          "ownTurn"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -11670,30 +11588,22 @@
       "catalogId": "DDB-KAT-CORE-035",
       "name": "Lost-Property Exchange Stance",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind discardChosenEquipment",
-        "choice kind equipBoundCard",
-        "selectCards destination hand",
-        "selectCards filter permanentEquipment, unbroken",
-        "selectCards from personalDiscard",
-        "selectCards option excludeZones, requiredForLegality, bind, preserveConditionAndReadiness"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "choice",
-          "conditional"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11709,9 +11619,8 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "draw"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
@@ -11720,9 +11629,7 @@
         "statuses": [
           "Denied"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11730,31 +11637,21 @@
       "catalogId": "DDB-KAT-CORE-037",
       "name": "Margin-of-Error Insurance",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind registerStrikePrevention",
-        "choice kind spendFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
-          "conditional"
+          "conditional",
+          "heal"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [
-          "Barrier"
-        ],
-        "conditions": [
-          "ownTurn",
-          "registerStrikePrevention",
-          "spendFocus"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11762,17 +11659,13 @@
       "catalogId": "DDB-KAT-CORE-038",
       "name": "Mirror the Overflowing Inbox",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind chooseOpponent",
-        "draw amount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw"
         ],
@@ -11781,7 +11674,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -11790,22 +11683,16 @@
       "catalogId": "DDB-KAT-CORE-039",
       "name": "Morning-Shift Waste Sorting",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "condition boundCardActuallyDiscarded",
-        "discard option bindActuallyDiscarded"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
-          "draw",
-          "gainFocus"
+          "discard"
         ],
         "targets": [
           "opponent",
@@ -11814,9 +11701,7 @@
         "statuses": [
           "Ink Blot"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11824,31 +11709,23 @@
       "catalogId": "DDB-KAT-CORE-040",
       "name": "Persistent Knocking Stance",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind chooseOpponent",
-        "loseHP option targetBinding",
-        "registerFiniteEffect option sharedRewardBudget",
-        "registerFiniteEffect timing"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw",
-          "loseHP"
+          "loseHP",
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11864,17 +11741,14 @@
         ],
         "actions": [
           "conditional",
-          "draw",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "tempoSpentThisRound"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11882,28 +11756,20 @@
       "catalogId": "DDB-KAT-CORE-042",
       "name": "One More Time From the Top",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "selectCards destination hand",
-        "selectCards from personalDiscard",
-        "selectCards option excludeZones, requiredForLegality"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
-          "conditional"
+          "choice"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11911,21 +11777,15 @@
       "catalogId": "DDB-KAT-CORE-043",
       "name": "Parking-Lot Physics Seminar",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option targetFromEvent, skipIfNoLivingTarget",
-        "condition allAttackStrikesBlocked",
-        "registerFiniteEffect event afterOwnNormalReversalResolves"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "draw",
           "heal"
         ],
         "targets": [
@@ -11935,9 +11795,7 @@
         "statuses": [
           "Wet Floor"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11953,7 +11811,6 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "gainFocus"
         ],
@@ -11963,9 +11820,7 @@
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -11980,15 +11835,16 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "conditional",
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -11997,27 +11853,26 @@
       "catalogId": "DDB-KAT-CORE-046",
       "name": "Provisional Equipment Seminar",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind optionalEquipFromHand",
-        "condition bindingSucceeded",
-        "draw amount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "applyStatus",
           "conditional",
-          "draw"
+          "modifyAttackPower"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [
-          "ownTurn"
+          "freeHands"
         ],
         "resolvers": []
       }
@@ -12033,7 +11888,6 @@
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw",
           "heal"
@@ -12042,9 +11896,7 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12052,18 +11904,14 @@
       "catalogId": "DDB-KAT-CORE-048",
       "name": "Red-Stamp Graduation",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option targetFromEvent, skipIfNoLivingTarget",
-        "registerFiniteEffect event afterKnownComboPayoffResolves"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "draw",
           "gainFocus"
@@ -12076,7 +11924,7 @@
           "Crumpled"
         ],
         "conditions": [
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -12085,27 +11933,24 @@
       "catalogId": "DDB-KAT-CORE-049",
       "name": "Saifa: Unpick the Binder",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind chooseEquipment",
-        "choice kind ignoreBoundArmorContribution"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "discard",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "hasEquipment"
         ],
         "resolvers": []
       }
@@ -12122,7 +11967,6 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
           "discard"
         ],
@@ -12132,9 +11976,7 @@
         "statuses": [
           "Barrier"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12158,8 +12000,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "currentHPAtMostHalfMax",
-          "ownTurn"
+          "currentHPAtMostHalfMax"
         ],
         "resolvers": []
       }
@@ -12175,21 +12016,15 @@
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
           "conditional",
-          "discard",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
-          "opponent",
           "self"
         ],
-        "statuses": [
-          "Scorch"
-        ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "statuses": [],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12197,25 +12032,22 @@
       "catalogId": "DDB-KAT-CORE-053",
       "name": "Seipai: Browse the Syllabus",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind improveSharedComboMarketAttempt"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "conditional"
+          "conditional",
+          "inspect",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12231,16 +12063,16 @@
         ],
         "actions": [
           "conditional",
-          "discard",
           "draw"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [
-          "activeFighterHitSinceLastOwnHide",
-          "ownTurn"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -12249,31 +12081,22 @@
       "catalogId": "DDB-KAT-CORE-055",
       "name": "Shadowboxing the Backlog",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind reserveOneActuallyDrawnCard",
-        "condition paidCardsContainType",
-        "discard amount",
-        "draw amount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "discard",
-          "draw"
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn",
-          "paidCardsContainType"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12281,25 +12104,23 @@
       "catalogId": "DDB-KAT-CORE-056",
       "name": "Swan Lake in the Supply Closet",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind prepareTwoAttackZoneSequence"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "draw"
+          "draw",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -12308,14 +12129,8 @@
       "catalogId": "DDB-KAT-CORE-057",
       "name": "Tekki: Low Drawer Rhythm",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "duration thisYell",
-        "grantFlow option nextQualifyingAttackOnly, finalDeclaredZone, sharedFlowDrawLimit, drawAfterEntireAttack",
-        "selectCards filter printedZone",
-        "selectCards from personalDiscard",
-        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, optional"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12323,16 +12138,13 @@
         "actions": [
           "choice",
           "conditional",
-          "draw",
-          "grantFlow"
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12340,31 +12152,25 @@
       "catalogId": "DDB-KAT-CORE-058",
       "name": "Tensho: Rotate the In-Trays",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option bindMoved",
-        "condition movedCardsContainType"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
           "conditional",
-          "draw"
+          "discard"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [
-          "Barrier"
+          "Crumpled"
         ],
-        "conditions": [
-          "movedCardsContainType",
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12388,9 +12194,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "completedActualAttackThisYell",
-          "completedConsumableUseThisYell",
-          "ownTurn"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -12399,28 +12203,25 @@
       "catalogId": "DDB-KAT-CORE-060",
       "name": "Three-Ring Attendance Form",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "condition resolvedThreeZonesSameFighterThisYell",
-        "registerFiniteEffect event hideBeforeCleanup",
-        "registerFiniteEffect option survivesSourceMovement"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
+          "applyStatus",
           "conditional",
           "draw"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [
-          "ownTurn",
-          "resolvedThreeZonesSameFighterThisYell"
+          "actualAttackCardsPlayedThisTurn"
         ],
         "resolvers": []
       }
@@ -12429,27 +12230,23 @@
       "catalogId": "DDB-KAT-CORE-061",
       "name": "Weapon Familiarization: Appendix B",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "choice kind equipFromHand",
-        "condition equipSucceeded"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
-          "inspect"
+          "inspect",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "equipSucceeded",
-          "ownTurn"
+          "hasEquipment"
         ],
         "resolvers": []
       }
@@ -12458,17 +12255,13 @@
       "catalogId": "DDB-KAT-CORE-062",
       "name": "Weapon Form: Rest the Implement",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "atomicCost costs",
-        "draw amount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
-          "choice",
           "conditional",
           "draw"
         ],
@@ -12477,7 +12270,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "hasEquipment"
         ],
         "resolvers": []
       }
@@ -12494,10 +12287,8 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
-          "draw"
+          "discard"
         ],
         "targets": [
           "opponent",
@@ -12506,9 +12297,7 @@
         "statuses": [
           "Scorch"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12516,20 +12305,15 @@
       "catalogId": "DDB-KAT-PPR-002",
       "name": "Laminating Press",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "discard filter equipmentFamily",
-        "play condition canApplyStatus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
           "draw"
         ],
         "targets": [
@@ -12539,10 +12323,7 @@
         "statuses": [
           "Laminate"
         ],
-        "conditions": [
-          "canApplyStatus",
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },

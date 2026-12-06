@@ -1,0 +1,467 @@
+{
+  "pass": true,
+  "source": "batches/04-katas-015-ppr002.json",
+  "cards": 50,
+  "jsonComplete": 50,
+  "namesAndFlavorPreserved": 50,
+  "generatedWordingMatches": 50,
+  "sharedEffectsOnly": 50,
+  "perCardResolversAdded": 0,
+  "pricingExceptions": 9,
+  "interpreterSupported": 50,
+  "engineGaps": [],
+  "artworkWorkDeferred": true,
+  "balanceVerified": false,
+  "checks": [
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-016",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-018",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-019",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-020",
+      "subtype": "Kata",
+      "cost": 5,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-021",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-023",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-025",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-026",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-028",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-029",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-033",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-035",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-037",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-040",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-041",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-043",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-044",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-045",
+      "subtype": "Kata",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-051",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-055",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "subtype": "Kata",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "subtype": "Kata",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    }
+  ]
+}

@@ -28,13 +28,13 @@ Verified canonical content/cards.json still contains EXACTLY 597 records and ver
 
 The whole review library is 646 identities: 597 canonical plus 49 candidates. The current shared-effects rewrite scope is 445 identities: 11 starters plus 434 Market cards in Attack, Defense, Kata, Weapon, Defense Equipment, Gear, Consumable and Reaction Item. Fighters, Bosses, Locations and Learned Combos are outside this rewrite scope. Preserve the 41 fighters and their existing assets/abilities.
 
-COMPLETED JSON: 161 of 445 (batches 01-03: all 83 Attacks, all 53 Defenses, DDB-KAT-CORE-001..014; see redesign/shared-effects/BATCH-0*.md). Remaining: 284. Lead rulings R1-R16 (docs/card-writing-guidelines.md section 8) govern pricing, limits, targets, timing and self-cleanse; new batches use redesign/shared-effects/authoring.mjs.
+COMPLETED JSON: 211 of 445 (batches 01-04: all 83 Attacks, 53 Defenses and 64 Katas; see redesign/shared-effects/BATCH-0*.md). Remaining: 234 (Weapons, Defense Equipment, Gear, Consumables, Reaction Items). Lead rulings R1-R21 (docs/card-writing-guidelines.md section 8) govern pricing, limits, targets, timing, rounding and self-cleanse; new batches use redesign/shared-effects/authoring.mjs. A coarse seeded balance probe is redesign/shared-effects/balance-probe.mjs.
 
 - The 11 starter identities form a fixed 15-card deck. Completed data, independent illustrations, fronts and comparisons were committed as 9b56ff9 and published with upstream integration at ea34727. Starter package: redesign/starters-v2/.
 - First Market batch: 50 Attacks, DDB-ATK-CORE-001 through DDB-ATK-CORE-050. Source: redesign/shared-effects/batches/01-attacks-001-050.json. Their names, flavor and IDs are preserved; effects, costs, wording and examples are individually authored. No replacement art is required to continue the JSON work.
 - Do NOT say all 646 cards are rewritten to the shared standard. The remaining proposals still include their earlier effects.
 
-Next batch (04): DDB-KAT-CORE-015..062, DDB-KAT-PPR-001..002, for exactly 50. Use check-batch.mjs and trial-batch.mjs with the batch file.
+Next batch (05): DDB-WPN-CORE-001..050. Weapons need the equipment model builder (Hands/Quality/slot, hidden durability 100) and a Weapon family base; Petty Cash Letter Opener (DDB-WPN-PPR-003) gets the owner-requested Reimburse keyword, added once to the shared vocabulary.
 
 ## Authoritative files
 

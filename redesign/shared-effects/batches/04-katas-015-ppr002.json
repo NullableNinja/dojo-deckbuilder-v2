@@ -1,0 +1,3234 @@
+[
+  {
+    "catalogId": "DDB-KAT-CORE-015",
+    "name": "Upwardly Mobile Swallow",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Career development has a surprisingly literal ceiling.",
+    "tags": [
+      "Kata",
+      "Draw",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Setup"
+    ],
+    "designIntent": "Career development with a literal ceiling: a card now, a Rush Order for later, and a lift for the next Attack.",
+    "weakness": "Each piece is small; the draw and Rush Order are limited once per turn.",
+    "example": "Draw 1, gain Rush Order, and your next Attack this turn gets +1 first-strike Power.",
+    "cost": 4,
+    "text": "As you play this: draw 1 card; then gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "total": 3
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-016",
+    "name": "Empty-Hand Expense Account",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "freeHands",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "No weapon. No reimbursement form. Incredible savings.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Unarmed",
+      "Setup"
+    ],
+    "designIntent": "No weapon, no reimbursement form, incredible savings: with both Hands free, a card and a big empty-handed swing.",
+    "weakness": "Any equipped Weapon that occupies a Hand turns it off.",
+    "example": "With no Weapon equipped, draw 1 and your next Attack gets +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: if you have 2 or more free Hands, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-017",
+    "name": "Read the Exploded Diagram",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Any",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Some assembly required. Most dignity optional.",
+    "tags": [
+      "Kata",
+      "Equipment"
+    ],
+    "archetypes": [
+      "Equipment",
+      "Anti-Tank"
+    ],
+    "designIntent": "Read the exploded diagram: owning Equipment shows you how the opponent’s protection comes apart.",
+    "weakness": "Without permanent Equipment it does nothing; Barrier removal does not touch Armor.",
+    "example": "With an Armor equipped, remove up to 2 opposing Barrier and give your next Attack +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: if you have permanent Equipment, your next Attack this turn gets +2 Power on its first strike; then remove 2 Barrier from the opponent.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.2,
+          "conditionFactor": 0.8,
+          "total": 1.76
+        }
+      ],
+      "total": 2.76,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.76 effects = 2.76 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-018",
+    "name": "Exhibit A: Excellent Posture",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The evidence was defensive. Counsel found it very moving.",
+    "tags": [
+      "Kata",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Setup"
+    ],
+    "designIntent": "Exhibit A: excellent posture, sharp evidence. A paper cut for them and a lift for your next Attack.",
+    "weakness": "Paper Cut is capped at 2; the prepared Power expires at Hide.",
+    "example": "Give 1 Paper Cut, then your next Attack gets +1 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Paper Cut; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-019",
+    "name": "Mandatory Training Video",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The fast-forward button has been promoted beyond your authority.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Draw",
+      "Setup"
+    ],
+    "designIntent": "The mandatory training video: two cards and one lesson for the next Attack, whether you wanted them or not.",
+    "weakness": "Limited once per turn; the prepared Power expires at Hide.",
+    "example": "Draw 2, then your next Attack gets +1 first-strike Power.",
+    "cost": 4,
+    "text": "As you play this: draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-020",
+    "name": "Fold the Safety Manual",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          },
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Defense"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Safety improves dramatically when the manual is between you and the foot.",
+    "tags": [
+      "Kata",
+      "Laminate",
+      "Selection"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Defense Search"
+    ],
+    "designIntent": "Fold the safety manual between you and the foot: laminate the opponent and find a Defense for their turn.",
+    "weakness": "Laminate obeys its reapply lock; the search takes at most one Defense.",
+    "example": "Give Laminate, then look at the top 3 cards and take a Defense.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 5,
+    "text": "As you play this: give the opponent 1 Laminate; then look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3.5,
+          "conditionFactor": 1,
+          "total": 3.5
+        }
+      ],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-021",
+    "name": "Fast Lane, Slow Paperwork",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The queue is imaginary. The permit is not.",
+    "tags": [
+      "Kata",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Tempo",
+      "Setup"
+    ],
+    "designIntent": "Fast lane, slow paperwork: book a Rush Order and put the speed into the next Attack.",
+    "weakness": "Rush Order cannot be refreshed for a second draw; the Power expires at Hide.",
+    "example": "Gain Rush Order, then your next Attack gets +2 first-strike Power.",
+    "cost": 4,
+    "text": "As you play this: gain 1 Rush Order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-022",
+    "name": "Form 27B: Replace the Problem",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The form has been corrected by removing the subject.",
+    "tags": [
+      "Kata",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Discard"
+    ],
+    "designIntent": "Form 27B replaces the problem: discard one card and put a crease in the opponent for your next Hit.",
+    "weakness": "The discard is mandatory if able; Crumpled is consumed on their next actual Hit taken.",
+    "example": "Discard a Bad Habit and give 1 Crumpled; your next Hit gains +1 damage.",
+    "cost": 2,
+    "text": "As you play this: discard 1 card if able; then give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "total": 1
+        }
+      ],
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-023",
+    "name": "Form 82-C: Scheduled Escalation",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Violence will proceed according to the circulated agenda.",
+    "tags": [
+      "Kata",
+      "Draw",
+      "Focus"
+    ],
+    "archetypes": [
+      "Sequence",
+      "Draw"
+    ],
+    "designIntent": "Violence proceeds according to the circulated agenda: after the third scheduled Attack, the escalation pays out.",
+    "weakness": "It needs three Attacks already played this turn.",
+    "example": "Play three Attacks, then this Kata: draw 2 and gain 1 Focus.",
+    "cost": 3,
+    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-024",
+    "name": "Apology With Attachments",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please find enclosed the punch we will no longer be sending.",
+    "tags": [
+      "Kata",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Setup"
+    ],
+    "designIntent": "Please find enclosed the punch we will no longer be sending: a crease now and a lift for the one we will.",
+    "weakness": "Crumpled is consumed on their next actual Hit taken; the Power expires at Hide.",
+    "example": "Give 1 Crumpled, then your next Attack gets +1 first-strike Power (and +1 damage from the crease if it Hits).",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Crumpled; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-025",
+    "name": "First Drawer, Best Drawer",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Attack"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Open decisively. Close before the contents acquire opinions.",
+    "tags": [
+      "Kata",
+      "Selection"
+    ],
+    "archetypes": [
+      "Low-Hand Combo",
+      "Attack Search"
+    ],
+    "designIntent": "First drawer, best drawer: when the hand runs low, open it decisively for an Attack and swing.",
+    "weakness": "It needs 2 or fewer other cards in hand; the search takes at most one Attack.",
+    "example": "With two cards left, look at the top 3 cards, take an Attack, and give your next Attack +1 first-strike Power.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 3,
+    "text": "As you play this: if you have 2 or fewer cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-026",
+    "name": "Beginner's Zoning Permit",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Stapled",
+                "zone": "High"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Stapled",
+                "zone": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flavor": "Your first application may be submitted at any convenient kneecap.",
+    "tags": [
+      "Kata",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Zone Control"
+    ],
+    "designIntent": "A beginner’s zoning permit: staple the opponent to the top floor or the basement for their next Attack.",
+    "weakness": "Stapled can be removed by the normal discard choice and grants no new zone permission.",
+    "example": "Choose Low: the opponent gets Stapled recording Low.",
+    "cost": 3,
+    "text": "As you play this: choose one: give the opponent 1 Stapled, recording High; or give the opponent 1 Stapled, recording Low.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-027",
+    "name": "Peaceful Retirement of the Fist",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Inner peace is paid in discontinued elbows.",
+    "tags": [
+      "Kata"
+    ],
+    "archetypes": [
+      "Status Recovery",
+      "Recovery"
+    ],
+    "designIntent": "The fist retires peacefully: pull out the paper cuts and recover a little.",
+    "weakness": "It removes Paper Cut only; healing is limited once per turn.",
+    "example": "Carrying 2 Paper Cut, remove both before your next Attack play and recover 1 HP.",
+    "cost": 3,
+    "text": "As you play this: remove 2 Paper Cut from yourself; then heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.7,
+          "conditionFactor": 1,
+          "total": 1.7
+        }
+      ],
+      "total": 2.7,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-028",
+    "name": "The Patient In-Tray",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtLeast",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Not ignored. Strategically awaiting a more convenient disaster.",
+    "tags": [
+      "Kata",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Tempo",
+      "Setup"
+    ],
+    "designIntent": "Strategically awaiting a more convenient disaster: a patient, well-stocked hand books a Rush Order and leans into the next Attack.",
+    "weakness": "It needs 3 or more other cards in hand; Rush Order cannot be refreshed.",
+    "example": "With three other cards in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
+    "cost": 3,
+    "text": "As you play this: if you have 3 or more cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-029",
+    "name": "Skylight Filing Method",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Defense"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "See the whole sky. File most of it downstairs.",
+    "tags": [
+      "Kata",
+      "Selection",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Defense Search",
+      "Spill Setup"
+    ],
+    "designIntent": "See the whole sky, file most of it downstairs: find a Defense for their turn and leave the floor wet.",
+    "weakness": "The search takes at most one Defense; Wet Floor expires at their next-turn Hide.",
+    "example": "Look at the top 3 cards, take a Defense, and give Wet Floor.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 4,
+    "text": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order; then give the opponent 1 Wet Floor. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-030",
+    "name": "Where Did I Park My Gear?",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Gear",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The keys were inside the ceremonial helmet. Again.",
+    "tags": [
+      "Kata",
+      "Gear",
+      "Focus"
+    ],
+    "archetypes": [
+      "Gear Synergy",
+      "Economy"
+    ],
+    "designIntent": "The keys were inside the ceremonial helmet again: owning Gear finds 2 Focus.",
+    "weakness": "No equipped Gear means no Focus.",
+    "example": "With a Gear equipped, gain 2 Focus.",
+    "cost": 2,
+    "text": "As you play this: if you have an equipped Gear, gain 2 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "total": 0.8
+        }
+      ],
+      "total": 1.8,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-031",
+    "name": "Bad-Habit Buyback Scheme",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "hand"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your worst habit now has a surprisingly competitive trade-in value.",
+    "tags": [
+      "Kata",
+      "Deck-Thin",
+      "Draw"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Draw"
+    ],
+    "designIntent": "Your worst habit has a competitive trade-in value: shred a Bad Habit and draw its replacement.",
+    "weakness": "The draw happens even without Junk; Junk removal gives no Bad Habit Focus.",
+    "example": "Destroy a Bad Habit from hand, then draw 1.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 4,
+    "text": "As you play this: you may destroy up to 1 Junk from your hand; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "total": 3
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-032",
+    "name": "Look Up, File Down",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Upper management has created an opening in the basement.",
+    "tags": [
+      "Kata"
+    ],
+    "archetypes": [
+      "Setup",
+      "Kata"
+    ],
+    "designIntent": "Upper management has created an opening in the basement: the next Attack lands harder.",
+    "weakness": "Only the next Attack this turn gains it; it expires at Hide.",
+    "example": "Play it, then your next Attack this turn gets +2 first-strike Power.",
+    "cost": 2,
+    "text": "As you play this: your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "total": 1
+        }
+      ],
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-033",
+    "name": "Ledger-Line Footwork",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Every footfall goes in the same column. Auditors adore a stance.",
+    "tags": [
+      "Kata",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Sequence"
+    ],
+    "designIntent": "Every footfall in the same column: two Attacks in, the ledger pays 2 Focus.",
+    "weakness": "It needs two Attacks already played this turn.",
+    "example": "Play two Attacks, then this Kata to gain 2 Focus.",
+    "cost": 2,
+    "text": "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "total": 0.8
+        }
+      ],
+      "total": 1.8,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-034",
+    "name": "Please Remain on This Screen",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Stapled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your next inconvenience is being prepared.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Stapled Payoff",
+      "Draw"
+    ],
+    "designIntent": "Please remain on this screen: while the opponent is stapled in place, you draw two.",
+    "weakness": "It needs existing Stapled on the opponent.",
+    "example": "After stapling the opponent, play this to draw 2.",
+    "cost": 3,
+    "text": "As you play this: if the opponent has 1 or more Stapled, draw 2 cards. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-035",
+    "name": "Lost-Property Exchange Stance",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Kata"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Take a number. Leave a stapler. Collect a different problem.",
+    "tags": [
+      "Kata",
+      "Recovery"
+    ],
+    "archetypes": [
+      "Kata Recovery",
+      "Setup"
+    ],
+    "designIntent": "Take a number, leave a stapler, collect a different problem: a used Kata comes back and the next Attack lands harder.",
+    "weakness": "It needs another Kata already in your discard.",
+    "example": "Return a discarded Breathing Drill and give your next Attack +1 first-strike Power.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 4,
+    "text": "As you play this: return 1 Kata from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-036",
+    "name": "Mall Demonstration Waiver",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "A balanced curriculum attracts a balanced number of security guards.",
+    "tags": [
+      "Kata",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Setup"
+    ],
+    "designIntent": "A balanced curriculum attracts security: Denied for the opponent and a lift for your next Attack.",
+    "weakness": "Denied is capped at one; the prepared Power expires at Hide.",
+    "example": "Give Denied, then your next Attack this turn gets +1 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-037",
+    "name": "Margin-of-Error Insurance",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 3,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your deductible is one extremely embarrassing stance.",
+    "tags": [
+      "Kata"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Kata"
+    ],
+    "designIntent": "Your deductible is one embarrassing stance: the insurance pays out 3 HP.",
+    "weakness": "Healing is capped by maximum HP and limited once per turn.",
+    "example": "At 20 of 25 HP, recover to 23.",
+    "cost": 3,
+    "text": "As you play this: heal 3 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-038",
+    "name": "Mirror the Overflowing Inbox",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Comparison is the thief of joy and the supplier of stationery.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Catch-Up",
+      "Draw"
+    ],
+    "designIntent": "Mirror the overflowing inbox: when your hand has run dry, catch up by two.",
+    "weakness": "It needs 1 or fewer other cards in hand.",
+    "example": "With one card left in hand, play this to draw 2.",
+    "cost": 3,
+    "text": "As you play this: if you have 1 or fewer cards in hand, draw 2 cards. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-039",
+    "name": "Morning-Shift Waste Sorting",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The first mug is optimism. The second is recycling.",
+    "tags": [
+      "Kata",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Discard"
+    ],
+    "designIntent": "The first mug is optimism, the second is recycling: sort one card out and ink the opponent.",
+    "weakness": "The discard is mandatory if able; Ink Blot decays and can be cleansed.",
+    "example": "Discard a Bad Habit and give 1 Ink Blot.",
+    "cost": 2,
+    "text": "As you play this: discard 1 card if able; then give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 1,
+          "total": 1
+        }
+      ],
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-040",
+    "name": "Persistent Knocking Stance",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "dealDamage",
+            "amount": 1,
+            "target": "opponent"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "We can do this politely for exactly two more knocks.",
+    "tags": [
+      "Kata",
+      "Direct Damage"
+    ],
+    "archetypes": [
+      "Direct Damage",
+      "Setup"
+    ],
+    "designIntent": "Two more polite knocks: one direct knock now, and a harder one on the next Attack.",
+    "weakness": "The direct damage is not a Hit; the prepared Power expires at Hide.",
+    "example": "The opponent loses 1 HP directly, then your next Attack gets +1 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: deal 1 direct damage to the opponent; then your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-041",
+    "name": "Off-Peak Enlightenment",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Rush hour is over. You may now understand the timetable.",
+    "tags": [
+      "Kata",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Setup"
+    ],
+    "designIntent": "Rush hour is over: bank 2 Focus and understand the timetable for the next Attack.",
+    "weakness": "The Focus is limited once per turn; the prepared Power expires at Hide.",
+    "example": "Gain 2 Focus, then your next Attack gets +1 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-042",
+    "name": "One More Time From the Top",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Attack"
+              },
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              }
+            ]
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The rehearsal notes are simply a smaller pile of mistakes.",
+    "tags": [
+      "Kata",
+      "Recovery"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Combat Selection"
+    ],
+    "designIntent": "One more time from the top: rehearse a discarded Attack or Defense back into hand.",
+    "weakness": "It needs a matching card already in your discard; one option only.",
+    "example": "Choose Attack and return a discarded Basic Jab to hand.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 4,
+    "text": "As you play this: choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-043",
+    "name": "Parking-Lot Physics Seminar",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          },
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Every action has an equal and inconvenient insurance claim.",
+    "tags": [
+      "Kata",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Recovery"
+    ],
+    "designIntent": "Parking-lot physics: an inconvenient spill for them, an insurance claim for you.",
+    "weakness": "Wet Floor expires at their next-turn Hide; healing is limited once per turn.",
+    "example": "Give Wet Floor and recover 2 HP.",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Wet Floor; then heal 2 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-044",
+    "name": "Pinan: Advance Deposit",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The peaceful mind pays tomorrow's inconvenience today.",
+    "tags": [
+      "Kata",
+      "Focus",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Economy",
+      "Rush Order"
+    ],
+    "designIntent": "Pinan: the peaceful mind pays tomorrow’s inconvenience today with 2 Focus and a Rush Order.",
+    "weakness": "Rush Order cannot be refreshed for a second draw; limited once per turn.",
+    "example": "Gain 2 Focus and Rush Order.",
+    "cost": 4,
+    "text": "As you play this: gain 2 Focus; then gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-045",
+    "name": "Pocket-Change Breathing",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Inhale. Exhale. Check the other pocket.",
+    "tags": [
+      "Kata",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "Check the other pocket: when the hand is light, a little change and a little extra for the next Attack.",
+    "weakness": "It needs 2 or fewer other cards in hand.",
+    "example": "Late in the turn with two cards left, gain 1 Focus and +1 first-strike Power on your next Attack.",
+    "cost": 2,
+    "text": "As you play this: if you have 2 or fewer cards in hand, gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "total": 0.8
+        }
+      ],
+      "total": 1.8,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-046",
+    "name": "Provisional Equipment Seminar",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "freeHands",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Attendance includes assembly. Weapons sold separately.",
+    "tags": [
+      "Kata",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Unarmed",
+      "Setup"
+    ],
+    "designIntent": "Weapons sold separately: with a free Hand, the seminar teaches a crease and a better next swing.",
+    "weakness": "A two-Handed Weapon occupying both Hands turns it off.",
+    "example": "With a free Hand, give 1 Crumpled and your next Attack gets +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: if you have 1 or more free Hands, your next Attack this turn gets +2 Power on its first strike; then give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-047",
+    "name": "Recovery Stance: Desk Duty",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 3,
+            "target": "self"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Draw"
+    ],
+    "designIntent": "Desk duty, doctor’s orders: 3 HP and a card while you rest.",
+    "weakness": "Healing is capped by maximum HP; limited once per turn.",
+    "example": "At 18 HP recover to 21 and draw 1.",
+    "cost": 4,
+    "text": "As you play this: heal 3 HP; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-048",
+    "name": "Red-Stamp Graduation",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The syllabus has been successfully applied to a colleague.",
+    "tags": [
+      "Kata",
+      "Draw",
+      "Focus",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Sequence",
+      "Showpiece"
+    ],
+    "designIntent": "Red-stamp graduation after a full sequence: two cards, a Focus and a crease on the classmate.",
+    "weakness": "It needs three Attacks already played this turn.",
+    "example": "After three Attacks, draw 2, gain 1 Focus and give 1 Crumpled.",
+    "cost": 4,
+    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus; then give the opponent 1 Crumpled. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3.5,
+          "conditionFactor": 0.8,
+          "total": 2.8
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-049",
+    "name": "Saifa: Unpick the Binder",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Armor",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A fortress is often just a folder with ambitious fasteners.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Anti-Armor",
+      "Setup"
+    ],
+    "designIntent": "Saifa unpicks the binder: against equipped Armor, find the seam with a card and +2 on the next Attack.",
+    "weakness": "It needs equipped Armor on the opponent.",
+    "example": "Against Armor, draw 1 and your next Attack gets +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: if the opponent has an equipped Armor, your next Attack this turn gets +2 Power on its first strike; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-050",
+    "name": "Sanchin: Lock the Desk",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Three battles: the door, the drawer and the urge to answer email.",
+    "tags": [
+      "Kata",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Kata"
+    ],
+    "designIntent": "Sanchin locks the desk: give up a card to brace two layers for their turn.",
+    "weakness": "The discard is mandatory if able; Barrier absorbs strike damage only and expires at your next-turn Hide.",
+    "example": "Discard a spare Attack and gain 2 Barrier.",
+    "cost": 3,
+    "text": "As you play this: discard 1 card if able; then gain 2 Barrier.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-051",
+    "name": "Second Wind, First Form",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hpAtMostHalf"
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Still breathing. Unfortunately, that means the seminar continues.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Comeback",
+      "Draw"
+    ],
+    "designIntent": "Second wind: badly hurt, the first form draws two and recovers 1 HP.",
+    "weakness": "It needs half maximum HP or less.",
+    "example": "At 12 of 25 HP draw 2 and recover to 13.",
+    "cost": 3,
+    "text": "As you play this: if you have half your maximum HP or less, draw 2 cards; then heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.6,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-052",
+    "name": "Second-Cup Centering",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 3,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The first cup made you awake. The second made you a department.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Draw",
+      "Setup"
+    ],
+    "designIntent": "The second cup makes you a department: a card and a lot of caffeine behind the next Attack.",
+    "weakness": "The draw is limited once per turn; the Power expires at Hide.",
+    "example": "Draw 1, then your next Attack gets +3 first-strike Power.",
+    "cost": 4,
+    "text": "As you play this: draw 1 card; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-053",
+    "name": "Seipai: Browse the Syllabus",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Kata"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Eighteen techniques. One enrollment form. No refunds.",
+    "tags": [
+      "Kata",
+      "Selection"
+    ],
+    "archetypes": [
+      "Kata Search",
+      "Setup"
+    ],
+    "designIntent": "Browse the syllabus: pick a training form from the top of the deck and carry the lesson into the next Attack.",
+    "weakness": "The search takes at most one Kata and does not reshuffle.",
+    "example": "Look at the top 3 cards, take a Kata, and your next Attack gets +2 first-strike Power.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 4,
+    "text": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-054",
+    "name": "Seisan: Count the Bruises",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "selfHasStatus",
+            "status": "Crumpled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Thirteen lessons, most of them learned the hard way.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Comeback",
+      "Draw"
+    ],
+    "designIntent": "Count the bruises: still creased from their last turn, you learn two lessons the hard way.",
+    "weakness": "It needs your own Crumpled, which expires at your Hide.",
+    "example": "Carrying 1 Crumpled from the opponent’s turn, draw 2.",
+    "cost": 3,
+    "text": "As you play this: if you have 1 or more Crumpled, draw 2 cards. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-055",
+    "name": "Shadowboxing the Backlog",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 3,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The imaginary opponent has filed a very real complaint.",
+    "tags": [
+      "Kata"
+    ],
+    "archetypes": [
+      "Setup",
+      "Discard"
+    ],
+    "designIntent": "Shadowbox the backlog: throw one card at the imaginary opponent and the real one feels the next Attack.",
+    "weakness": "The discard is mandatory if able; the prepared Power expires at Hide.",
+    "example": "Discard a Bad Habit, then your next Attack gets +3 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: discard 1 card if able; then your next Attack this turn gets +3 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-056",
+    "name": "Swan Lake in the Supply Closet",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The ballet was elegant until someone opened the stationery cupboard.",
+    "tags": [
+      "Kata",
+      "Draw"
+    ],
+    "archetypes": [
+      "Setup",
+      "Sequence"
+    ],
+    "designIntent": "Swan Lake in the supply closet: always elegant, and a card for dancing it deep in a sequence.",
+    "weakness": "The draw needs three Attacks already played this turn.",
+    "example": "After three Attacks, draw 1 and your next Attack gets +1 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 3 Attacks this turn, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "total": 0.5
+        },
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "total": 0.8
+        }
+      ],
+      "total": 2.3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.3 effects = 2.3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-057",
+    "name": "Tekki: Low Drawer Rhythm",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Attack"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Root the stance. Open the lowest drawer with intent.",
+    "tags": [
+      "Kata",
+      "Recovery"
+    ],
+    "archetypes": [
+      "Attack Recovery",
+      "Setup"
+    ],
+    "designIntent": "Open the lowest drawer with intent: an old Attack comes back, ready to land harder.",
+    "weakness": "It needs an Attack already in your discard.",
+    "example": "Return a discarded Low kick to hand and give your next Attack +1 first-strike Power.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 4,
+    "text": "As you play this: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 1,
+          "total": 2.5
+        }
+      ],
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-058",
+    "name": "Tensho: Rotate the In-Trays",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Circular hands. Rectangular paperwork. Predictable disagreement.",
+    "tags": [
+      "Kata",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Discard"
+    ],
+    "designIntent": "Rotate the in-trays: two cards out, two creases into the opponent for the next Hit.",
+    "weakness": "You must discard two if able; Crumpled is consumed on their next actual Hit taken.",
+    "example": "Discard 2 Bad Habits and give 2 Crumpled; your next Hit gains +2 damage.",
+    "cost": 3,
+    "text": "As you play this: discard 2 cards if able; then give the opponent 2 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-059",
+    "name": "Three-Receipt Rhythm",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Combat, refreshments, training. All three must be itemized.",
+    "tags": [
+      "Kata",
+      "Draw",
+      "Focus"
+    ],
+    "archetypes": [
+      "Sequence",
+      "Economy"
+    ],
+    "designIntent": "Combat, refreshments, training, all itemized: after three Attacks, a card and 2 Focus.",
+    "weakness": "It needs three Attacks already played this turn.",
+    "example": "After three Attacks, draw 1 and gain 2 Focus.",
+    "cost": 3,
+    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-060",
+    "name": "Three-Ring Attendance Form",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "attacksThisTurn",
+            "amount": 3
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Attendance has been taken at every available height.",
+    "tags": [
+      "Kata",
+      "Draw",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Sequence",
+      "Draw"
+    ],
+    "designIntent": "Attendance taken at every height: after three Attacks, two cards now and a Rush Order for next turn.",
+    "weakness": "It needs three Attacks already played this turn; Rush Order cannot be refreshed.",
+    "example": "After three Attacks, draw 2 and gain Rush Order.",
+    "cost": 4,
+    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3.5,
+          "conditionFactor": 0.8,
+          "total": 2.8
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-061",
+    "name": "Weapon Familiarization: Appendix B",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Weapon",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Attack"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Read the manual before swinging the manual's recommended implement.",
+    "tags": [
+      "Kata",
+      "Weapon",
+      "Selection"
+    ],
+    "archetypes": [
+      "Weapon Synergy",
+      "Attack Search"
+    ],
+    "designIntent": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack to use it with.",
+    "weakness": "No equipped Weapon means no search.",
+    "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give it +1 first-strike Power.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 3,
+    "text": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-062",
+    "name": "Weapon Form: Rest the Implement",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Weapon",
+            "target": "self"
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A resting weapon remains a weapon. A resting clerk remains underpaid.",
+    "tags": [
+      "Kata",
+      "Weapon",
+      "Draw"
+    ],
+    "archetypes": [
+      "Weapon Synergy",
+      "Draw"
+    ],
+    "designIntent": "A resting weapon remains a weapon: with one equipped, the form draws two.",
+    "weakness": "No equipped Weapon means no draw.",
+    "example": "With a Weapon equipped, draw 2.",
+    "cost": 3,
+    "text": "As you play this: if you have an equipped Weapon, draw 2 cards. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-001",
+    "name": "Hot Coffee Spill",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "The meeting was too calm. The coffee fixed that.",
+    "tags": [
+      "Kata",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Discard"
+    ],
+    "designIntent": "The meeting was too calm; the coffee fixed that. Spill one card’s worth into 2 Scorch.",
+    "weakness": "The discard is mandatory if able; Scorch can be cleansed.",
+    "example": "Discard a spare card and give 2 Scorch.",
+    "cost": 4,
+    "text": "As you play this: discard 1 card if able; then give the opponent 2 Scorch.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "total": 3
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-002",
+    "name": "Laminating Press",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Permanent record. Temporary mobility.",
+    "tags": [
+      "Kata",
+      "Laminate",
+      "Draw"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Draw"
+    ],
+    "designIntent": "Permanent record, temporary mobility: laminate the opponent and take a card.",
+    "weakness": "Laminate obeys its reapply lock; the draw is limited once per turn.",
+    "example": "Give Laminate, then draw 1.",
+    "cost": 4,
+    "text": "As you play this: give the opponent 1 Laminate; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "total": 3
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  }
+]

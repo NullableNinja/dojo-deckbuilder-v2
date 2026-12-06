@@ -2561,7 +2561,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Upwardly Mobile Swallow",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: draw 1 card; then gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
@@ -2691,7 +2691,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -2702,10 +2702,10 @@
               "total": 3
             }
           ],
-          "total": 5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 3 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2749,10 +2749,10 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Empty-Hand Expense Account",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have 2 or more free Hands, draw 2 cards. Once per turn.",
+        "rules": "As you play this: if you have 2 or more free Hands, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "flavor": "No weapon. No reimbursement form. Incredible savings.",
         "tags": [
           "Kata",
@@ -2760,7 +2760,7 @@
         ],
         "archetypes": [
           "Unarmed",
-          "Draw"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -2769,10 +2769,10 @@
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, the expense account pays two cards.",
+        "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, a card and a big empty-handed swing.",
         "weakness": "Any equipped Weapon that occupies a Hand turns it off.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With no Weapon equipped, draw 2.",
+        "example": "With no Weapon equipped, draw 1 and your next Attack gets +2 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -2796,7 +2796,13 @@
               {
                 "action": "draw",
                 "target": "self",
-                "amount": 2
+                "amount": 1
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -2823,14 +2829,24 @@
         "rail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           }
         ],
@@ -2846,8 +2862,15 @@
             "do": [
               {
                 "verb": "draw",
-                "amount": 2,
+                "amount": 1,
                 "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -2856,7 +2879,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -2867,10 +2890,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2914,32 +2937,30 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Read the Exploded Diagram",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have permanent Equipment, draw 1 card; then gain 1 Focus. Once per turn.",
+        "rules": "As you play this: if you have permanent Equipment, your next Attack this turn gets +2 Power on its first strike; then remove 2 Barrier from the opponent.",
         "flavor": "Some assembly required. Most dignity optional.",
         "tags": [
           "Kata",
-          "Equipment",
-          "Draw",
-          "Focus"
+          "Equipment"
         ],
         "archetypes": [
           "Equipment",
-          "Draw"
+          "Anti-Tank"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-017__art-v1.png",
         "artBrief": "Bob rests a ready padded office tool on a hook while reading two fresh diagram sheets, with one intact replacement tool waiting on a hand tray. Red, navy and ivory paper, teal felt and soft shadows; no repaired breakage or text.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Read the exploded diagram: owning permanent Equipment turns the manual into a card and a Focus.",
-        "weakness": "Without permanent Equipment it does nothing.",
+        "decision": "Read the exploded diagram: owning Equipment shows you how the opponent’s protection comes apart.",
+        "weakness": "Without permanent Equipment it does nothing; Barrier removal does not touch Armor.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With an Armor equipped, draw 1 and gain 1 Focus.",
+        "example": "With an Armor equipped, remove up to 2 opposing Barrier and give your next Attack +2 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -2952,23 +2973,20 @@
                 "operator": ">="
               }
             ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "draw",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               },
               {
-                "action": "gainFocus",
-                "target": "self",
-                "amount": 1
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Barrier"
               }
             ]
           }
@@ -2994,25 +3012,25 @@
         "zone": "—",
         "rail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           },
           {
             "label": "Effect",
-            "value": "1",
+            "value": "Barrier",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           },
           {
             "label": "Effect",
-            "value": "1",
+            "value": "Barrier",
             "role": "utility"
           }
         ],
@@ -3028,37 +3046,39 @@
             ],
             "do": [
               {
-                "verb": "draw",
-                "amount": 1,
-                "target": "self"
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               },
               {
-                "verb": "gainFocus",
-                "amount": 1,
-                "target": "self"
+                "verb": "removeStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Barrier"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 2.2,
               "conditionFactor": 0.8,
-              "total": 1.2
+              "total": 1.76
             }
           ],
-          "total": 3.2,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.2 effects = 3.2 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.76,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.76 effects = 2.76 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3102,40 +3122,34 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Exhibit A: Excellent Posture",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: give the opponent 1 Paper Cut; then draw 1 card. Once per turn.",
+        "rules": "As you play this: give the opponent 1 Paper Cut; then your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "The evidence was defensive. Counsel found it very moving.",
         "tags": [
           "Kata",
-          "Paper Cut",
-          "Draw"
+          "Paper Cut"
         ],
         "archetypes": [
           "Attack Deterrence",
-          "Draw"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-018__art-v1.png",
         "artBrief": "Keep the anonymous form demonstrating posture; a crisp shield-shaped Defense exhibit files underneath a stack while one narrow paper-edge nick tab curls toward the opposing paperwork.",
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "Exhibit A: excellent posture, sharp evidence. A paper cut for them and a card for you.",
-        "weakness": "Paper Cut is capped at 2; the draw is limited once per turn.",
+        "decision": "Exhibit A: excellent posture, sharp evidence. A paper cut for them and a lift for your next Attack.",
+        "weakness": "Paper Cut is capped at 2; the prepared Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Give 1 Paper Cut and draw 1.",
+        "example": "Give 1 Paper Cut, then your next Attack gets +1 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
             "trigger": "onPlay",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
@@ -3146,9 +3160,10 @@
                 "status": "Paper Cut"
               },
               {
-                "action": "draw",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -3179,8 +3194,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -3191,8 +3206,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -3207,32 +3222,33 @@
                 "status": "Paper Cut"
               },
               {
-                "verb": "draw",
+                "verb": "modifyAttackPower",
                 "amount": 1,
-                "target": "self"
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 1.5
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3279,7 +3295,7 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: draw 2 cards. Once per turn.",
+        "rules": "As you play this: draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "The fast-forward button has been promoted beyond your authority.",
         "tags": [
           "Kata",
@@ -3287,7 +3303,7 @@
         ],
         "archetypes": [
           "Draw",
-          "Kata"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -3296,10 +3312,10 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "The mandatory training video: two cards, whether you wanted them or not.",
-        "weakness": "A plain draw with no setup for the next Attack; limited once per turn.",
+        "decision": "The mandatory training video: two cards and one lesson for the next Attack, whether you wanted them or not.",
+        "weakness": "Limited once per turn; the prepared Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Play it to draw 2.",
+        "example": "Draw 2, then your next Attack gets +1 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -3316,6 +3332,12 @@
                 "action": "draw",
                 "target": "self",
                 "amount": 2
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -3344,12 +3366,22 @@
             "label": "Effect",
             "value": "2",
             "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
           }
         ],
         "fullRail": [
           {
             "label": "Effect",
             "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -3361,6 +3393,13 @@
                 "verb": "draw",
                 "amount": 2,
                 "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -3369,20 +3408,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 2.5
             }
           ],
-          "total": 4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -3427,7 +3466,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Fold the Safety Manual",
-        "cost": 6,
+        "cost": 5,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: give the opponent 1 Laminate; then look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
@@ -3561,7 +3600,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -3572,10 +3611,10 @@
               "total": 3.5
             }
           ],
-          "total": 5.5,
-          "marketEquivalent": 6,
-          "arithmetic": "2 base + 0 stat + 0 zone + 3.5 effects = 5.5 -> 6",
-          "printedAcquisitionCost": 6,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
@@ -3627,7 +3666,7 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: choose one: gain 1 Rush Order; or your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+        "rules": "As you play this: gain 1 Rush Order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "flavor": "The queue is imaginary. The permit is not.",
         "tags": [
           "Kata",
@@ -3644,47 +3683,35 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Fast lane or slow paperwork: book a Rush Order, or put everything into the next Attack.",
-        "weakness": "One option only; the prepared Power expires at this turn’s Hide.",
+        "decision": "Fast lane, slow paperwork: book a Rush Order and put the speed into the next Attack.",
+        "weakness": "Rush Order cannot be refreshed for a second draw; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Choose Rush Order, or +2 first-strike Power on your next Attack this turn.",
+        "example": "Gain Rush Order, then your next Attack gets +2 first-strike Power.",
         "effectProgram": [
           {
-            "action": "choice",
-            "target": "self",
-            "options": [
-              {
-                "label": "gain 1 Rush Order",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "applyStatus",
-                    "target": "self",
-                    "amount": 1,
-                    "status": "Rush Order"
-                  }
-                ]
-              },
-              {
-                "label": "your next Attack this turn gets +2 Power on its first strike",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "modifyAttackPower",
-                    "target": "self",
-                    "amount": 2,
-                    "duration": "nextAttackThisTurnFirstStrike"
-                  }
-                ]
-              }
-            ],
             "id": "shared-ability-1",
             "trigger": "onPlay",
             "limit": {
               "per": "turn",
               "count": 1,
               "scope": "playerAndCatalog"
-            }
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -3706,30 +3733,46 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-kat-core-021__art-v1.png",
         "zone": "—",
-        "rail": [],
-        "fullRail": [],
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
         "abilities": [
           {
             "when": "onPlay",
             "do": [
               {
-                "verb": "chooseOne",
+                "verb": "applyStatus",
+                "amount": 1,
                 "target": "self",
-                "options": [
-                  {
-                    "verb": "applyStatus",
-                    "amount": 1,
-                    "target": "self",
-                    "status": "Rush Order"
-                  },
-                  {
-                    "verb": "modifyAttackPower",
-                    "amount": 2,
-                    "target": "self",
-                    "duration": "thisTurn",
-                    "appliesTo": "nextAttack"
-                  }
-                ]
+                "status": "Rush Order"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -3738,20 +3781,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 2.5
             }
           ],
-          "total": 4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -3796,39 +3839,34 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Form 27B: Replace the Problem",
-        "cost": 4,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: discard 1 card if able; then look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "As you play this: discard 1 card if able; then give the opponent 1 Crumpled.",
         "flavor": "The form has been corrected by removing the subject.",
         "tags": [
           "Kata",
-          "Selection"
+          "Crumpled"
         ],
         "archetypes": [
-          "Selection",
-          "Attack Search"
+          "Vulnerability Setup",
+          "Discard"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-022__art-v1.png",
         "artBrief": "Bob politely removes one troublesome office-prop pedestal through a trapdoor while a replacement rises on a spring-loaded platform. He holds a blank approval folder like a magic wand. Brick red, navy, ivory cardstock, felt floor and soft shadows, no labels.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Form 27B replaces the problem: discard one card and dig for an Attack to replace it.",
-        "weakness": "The discard is mandatory if able; the search takes at most one Attack.",
+        "decision": "Form 27B replaces the problem: discard one card and put a crease in the opponent for your next Hit.",
+        "weakness": "The discard is mandatory if able; Crumpled is consumed on their next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Discard a Bad Habit, then look at the top 3 cards and take an Attack.",
+        "example": "Discard a Bad Habit and give 1 Crumpled; your next Hit gains +1 damage.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
             "trigger": "onPlay",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
@@ -3843,27 +3881,10 @@
                 }
               },
               {
-                "action": "inspect",
-                "target": "self",
-                "amount": 3,
-                "options": {
-                  "from": "deckTop",
-                  "reshuffle": false,
-                  "choose": {
-                    "max": 1,
-                    "min": 0,
-                    "filter": {
-                      "type": "Attack"
-                    },
-                    "destination": "hand",
-                    "reveal": true,
-                    "countsAsDraw": false
-                  },
-                  "remainder": {
-                    "destination": "deckBottom",
-                    "order": "chosen"
-                  }
-                }
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -3894,8 +3915,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
@@ -3906,8 +3927,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
@@ -3921,39 +3942,32 @@
                 "target": "self"
               },
               {
-                "verb": "searchDeck",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self",
-                "top": 3,
-                "cardType": "Attack"
+                "target": "opponent",
+                "status": "Crumpled"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 1,
               "conditionFactor": 1,
-              "total": 1.5
+              "total": 1
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4,
-          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-          "provisionalPrices": {
-            "searchDeck": 1.5
-          },
-          "publishedFormulaComplete": false
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3997,7 +4011,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Form 82-C: Scheduled Escalation",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus. Once per turn.",
@@ -4125,7 +4139,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -4136,10 +4150,10 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4183,56 +4197,48 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Apology With Attachments",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: discard 1 card if able; then draw 2 cards. Once per turn.",
+        "rules": "As you play this: give the opponent 1 Crumpled; then your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "Please find enclosed the punch we will no longer be sending.",
         "tags": [
           "Kata",
-          "Draw"
+          "Crumpled"
         ],
         "archetypes": [
-          "Cycling",
-          "Draw"
+          "Vulnerability Setup",
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-024__art-v1.png",
         "artBrief": "Keep Bob with the apology packet; add a single visibly crumpled attachment passed toward the opposing paperwork while a smooth replacement remains beside Bob.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Please find enclosed the punch we will no longer be sending: trade a card for two.",
-        "weakness": "The discard comes first and gives no Bad Habit Focus.",
+        "decision": "Please find enclosed the punch we will no longer be sending: a crease now and a lift for the one we will.",
+        "weakness": "Crumpled is consumed on their next actual Hit taken; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Discard an Attack you cannot use this turn, then draw 2.",
+        "example": "Give 1 Crumpled, then your next Attack gets +1 first-strike Power (and +1 damage from the crease if it Hits).",
         "effectProgram": [
           {
             "id": "shared-ability-1",
             "trigger": "onPlay",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "discard",
-                "target": "self",
+                "action": "applyStatus",
+                "target": "opponent",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "ifAble": true
-                }
+                "status": "Crumpled"
               },
               {
-                "action": "draw",
+                "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 2
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -4261,25 +4267,25 @@
         "zone": "—",
         "rail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "2",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "2",
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -4288,37 +4294,39 @@
             "when": "onPlay",
             "do": [
               {
-                "verb": "discard",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self"
+                "target": "opponent",
+                "status": "Crumpled"
               },
               {
-                "verb": "draw",
-                "amount": 2,
-                "target": "self"
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 1.5
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4362,18 +4370,18 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "First Drawer, Best Drawer",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "As you play this: if you have 2 or fewer cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Open decisively. Close before the contents acquire opinions.",
         "tags": [
           "Kata",
           "Selection"
         ],
         "archetypes": [
-          "Selection",
-          "Deck Control"
+          "Low-Hand Combo",
+          "Attack Search"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -4382,81 +4390,59 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "First drawer, best drawer: open decisively for an Attack or a training form.",
-        "weakness": "The search takes at most one card and does not reshuffle.",
+        "decision": "First drawer, best drawer: when the hand runs low, open it decisively for an Attack and swing.",
+        "weakness": "It needs 2 or fewer other cards in hand; the search takes at most one Attack.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Choose Kata, look at the top 3 cards and take a revealed Kata.",
+        "example": "With two cards left, look at the top 3 cards, take an Attack, and give your next Attack +1 first-strike Power.",
         "effectProgram": [
           {
-            "action": "choice",
-            "target": "self",
-            "options": [
-              {
-                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "inspect",
-                    "target": "self",
-                    "amount": 3,
-                    "options": {
-                      "from": "deckTop",
-                      "reshuffle": false,
-                      "choose": {
-                        "max": 1,
-                        "min": 0,
-                        "filter": {
-                          "type": "Attack"
-                        },
-                        "destination": "hand",
-                        "reveal": true,
-                        "countsAsDraw": false
-                      },
-                      "remainder": {
-                        "destination": "deckBottom",
-                        "order": "chosen"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "inspect",
-                    "target": "self",
-                    "amount": 3,
-                    "options": {
-                      "from": "deckTop",
-                      "reshuffle": false,
-                      "choose": {
-                        "max": 1,
-                        "min": 0,
-                        "filter": {
-                          "type": "Kata"
-                        },
-                        "destination": "hand",
-                        "reveal": true,
-                        "countsAsDraw": false
-                      },
-                      "remainder": {
-                        "destination": "deckBottom",
-                        "order": "chosen"
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
             "id": "shared-ability-1",
             "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 2,
+                "operator": "<="
+              }
+            ],
             "limit": {
               "per": "turn",
               "count": 1,
               "scope": "playerAndCatalog"
-            }
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "inspect",
+                "target": "self",
+                "amount": 3,
+                "options": {
+                  "from": "deckTop",
+                  "reshuffle": false,
+                  "choose": {
+                    "max": 1,
+                    "min": 0,
+                    "filter": {
+                      "type": "Attack"
+                    },
+                    "destination": "hand",
+                    "reveal": true,
+                    "countsAsDraw": false
+                  },
+                  "remainder": {
+                    "destination": "deckBottom",
+                    "order": "chosen"
+                  }
+                }
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -4478,31 +4464,53 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-kat-core-025__art-v2.png",
         "zone": "—",
-        "rail": [],
-        "fullRail": [],
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
         "abilities": [
           {
             "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 2
+              }
+            ],
             "do": [
               {
-                "verb": "chooseOne",
+                "verb": "searchDeck",
+                "amount": 1,
                 "target": "self",
-                "options": [
-                  {
-                    "verb": "searchDeck",
-                    "amount": 1,
-                    "target": "self",
-                    "top": 3,
-                    "cardType": "Attack"
-                  },
-                  {
-                    "verb": "searchDeck",
-                    "amount": 1,
-                    "target": "self",
-                    "top": 3,
-                    "cardType": "Kata"
-                  }
-                ]
+                "top": 3,
+                "cardType": "Attack"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -4511,21 +4519,21 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 1,
-              "total": 2
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
@@ -4597,7 +4605,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Beginner's Zoning Permit",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: choose one: give the opponent 1 Stapled, recording High; or give the opponent 1 Stapled, recording Low.",
@@ -4713,7 +4721,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -4724,10 +4732,10 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4771,7 +4779,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Peaceful Retirement of the Fist",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: remove 2 Paper Cut from yourself; then heal 1 HP. Once per turn.",
@@ -4888,7 +4896,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -4899,10 +4907,10 @@
               "total": 1.7
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.7 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.7,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -4946,65 +4954,60 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "The Patient In-Tray",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: choose one: gain 1 Rush Order; or gain 2 Focus. Once per turn.",
+        "rules": "As you play this: if you have 3 or more cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Not ignored. Strategically awaiting a more convenient disaster.",
         "tags": [
           "Kata",
-          "Rush Order",
-          "Focus"
+          "Rush Order"
         ],
         "archetypes": [
           "Tempo",
-          "Economy"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
         "artFile": "ddb-kat-core-028__art-v2.png",
         "artBrief": "Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.",
         "artCastIds": [],
-        "decision": "Strategically awaiting a more convenient disaster: an extra card next turn, or 2 Focus now.",
-        "weakness": "One option only; limited once per turn.",
+        "decision": "Strategically awaiting a more convenient disaster: a patient, well-stocked hand books a Rush Order and leans into the next Attack.",
+        "weakness": "It needs 3 or more other cards in hand; Rush Order cannot be refreshed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Choose Rush Order for an extra draw at your next Initiate, or gain 2 Focus.",
+        "example": "With three other cards in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
         "effectProgram": [
           {
-            "action": "choice",
-            "target": "self",
-            "options": [
-              {
-                "label": "gain 1 Rush Order",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "applyStatus",
-                    "target": "self",
-                    "amount": 1,
-                    "status": "Rush Order"
-                  }
-                ]
-              },
-              {
-                "label": "gain 2 Focus",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "gainFocus",
-                    "target": "self",
-                    "amount": 2
-                  }
-                ]
-              }
-            ],
             "id": "shared-ability-1",
             "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 3,
+                "operator": ">="
+              }
+            ],
             "limit": {
               "per": "turn",
               "count": 1,
               "scope": "playerAndCatalog"
-            }
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -5026,28 +5029,52 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-kat-core-028__art-v2.png",
         "zone": "—",
-        "rail": [],
-        "fullRail": [],
+        "rail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
         "abilities": [
           {
             "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtLeast",
+                "amount": 3
+              }
+            ],
             "do": [
               {
-                "verb": "chooseOne",
+                "verb": "applyStatus",
+                "amount": 1,
                 "target": "self",
-                "options": [
-                  {
-                    "verb": "applyStatus",
-                    "amount": 1,
-                    "target": "self",
-                    "status": "Rush Order"
-                  },
-                  {
-                    "verb": "gainFocus",
-                    "amount": 2,
-                    "target": "self"
-                  }
-                ]
+                "status": "Rush Order"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -5056,21 +5083,21 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 1,
-              "total": 2
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5117,16 +5144,16 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order; then gain 1 Focus. Once per turn.",
+        "rules": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order; then give the opponent 1 Wet Floor. Once per turn.",
         "flavor": "See the whole sky. File most of it downstairs.",
         "tags": [
           "Kata",
           "Selection",
-          "Focus"
+          "Wet Floor"
         ],
         "archetypes": [
           "Defense Search",
-          "Economy"
+          "Spill Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -5135,10 +5162,10 @@
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "See the whole sky, file most of it downstairs: dig for a Defense and pocket a Focus.",
-        "weakness": "The search takes at most one Defense and does not reshuffle.",
+        "decision": "See the whole sky, file most of it downstairs: find a Defense for their turn and leave the floor wet.",
+        "weakness": "The search takes at most one Defense; Wet Floor expires at their next-turn Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Look at the top 3 cards, take a Defense, and gain 1 Focus.",
+        "example": "Look at the top 3 cards, take a Defense, and give Wet Floor.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -5175,9 +5202,10 @@
                 }
               },
               {
-                "action": "gainFocus",
-                "target": "self",
-                "amount": 1
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
               }
             ]
           }
@@ -5208,8 +5236,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Wet Floor",
             "role": "utility"
           }
         ],
@@ -5220,8 +5248,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Wet Floor",
             "role": "utility"
           }
         ],
@@ -5237,9 +5265,10 @@
                 "cardType": "Defense"
               },
               {
-                "verb": "gainFocus",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self"
+                "target": "opponent",
+                "status": "Wet Floor"
               }
             ],
             "limit": "oncePerTurn"
@@ -5248,20 +5277,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 2.5
             }
           ],
-          "total": 4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
@@ -5334,7 +5363,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Where Did I Park My Gear?",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have an equipped Gear, gain 2 Focus. Once per turn.",
@@ -5442,7 +5471,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -5453,10 +5482,10 @@
               "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "2 base + 0 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.8,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5500,7 +5529,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Bad-Habit Buyback Scheme",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: you may destroy up to 1 Junk from your hand; then draw 1 card. Once per turn.",
@@ -5619,7 +5648,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -5630,10 +5659,10 @@
               "total": 3
             }
           ],
-          "total": 5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 3 effects = 5 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
           "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
           "provisionalPrices": {
             "destroyJunk": 2
@@ -5705,7 +5734,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Look Up, File Down",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: your next Attack this turn gets +2 Power on its first strike.",
@@ -5795,7 +5824,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -5806,10 +5835,10 @@
               "total": 1
             }
           ],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5853,7 +5882,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Ledger-Line Footwork",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus. Once per turn.",
@@ -5959,7 +5988,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -5970,10 +5999,10 @@
               "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "2 base + 0 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.8,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6017,7 +6046,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Please Remain on This Screen",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if the opponent has 1 or more Stapled, draw 2 cards. Once per turn.",
@@ -6124,7 +6153,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -6135,10 +6164,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6185,7 +6214,7 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: return 1 Kata from your discard to your hand, if able. Once per turn.",
+        "rules": "As you play this: return 1 Kata from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Take a number. Leave a stapler. Collect a different problem.",
         "tags": [
           "Kata",
@@ -6193,7 +6222,7 @@
         ],
         "archetypes": [
           "Kata Recovery",
-          "Kata"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -6202,10 +6231,10 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Take a number, leave a stapler, collect a different problem: return a used Kata to hand.",
+        "decision": "Take a number, leave a stapler, collect a different problem: a used Kata comes back and the next Attack lands harder.",
         "weakness": "It needs another Kata already in your discard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Return a discarded Breathing Drill to your hand.",
+        "example": "Return a discarded Breathing Drill and give your next Attack +1 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -6228,6 +6257,12 @@
                   "optional": false,
                   "otherThanSource": true
                 }
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -6256,12 +6291,22 @@
             "label": "Effect",
             "value": "1",
             "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
           }
         ],
         "fullRail": [
           {
             "label": "Effect",
             "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -6274,6 +6319,13 @@
                 "amount": 1,
                 "target": "self",
                 "cardType": "Kata"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -6282,20 +6334,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 2.5
             }
           ],
-          "total": 4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
@@ -6345,7 +6397,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Mall Demonstration Waiver",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
@@ -6457,7 +6509,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -6468,10 +6520,10 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6515,7 +6567,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Margin-of-Error Insurance",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: heal 3 HP. Once per turn.",
@@ -6605,7 +6657,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -6616,10 +6668,10 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6663,7 +6715,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Mirror the Overflowing Inbox",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have 1 or fewer cards in hand, draw 2 cards. Once per turn.",
@@ -6770,7 +6822,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -6781,10 +6833,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -6828,47 +6880,37 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Morning-Shift Waste Sorting",
-        "cost": 4,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: draw 2 cards; then discard 1 card if able. Once per turn.",
+        "rules": "As you play this: discard 1 card if able; then give the opponent 1 Ink Blot.",
         "flavor": "The first mug is optimism. The second is recycling.",
         "tags": [
           "Kata",
-          "Draw"
+          "Ink Blot"
         ],
         "archetypes": [
-          "Cycling",
-          "Draw"
+          "Poison",
+          "Discard"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-039__art-v2.png",
         "artBrief": "Bob sorts a crumpled ink-stained blank form away from two clean sheets. A small dark ink bead falls toward an opposing paper target while one brass salvage disk sits in an alternate tray. Red, navy, ivory and tactile felt; no electricity or text.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "The first mug is optimism, the second is recycling: draw two, sort out one.",
-        "weakness": "The discard follows the draw and gives no Bad Habit Focus.",
+        "decision": "The first mug is optimism, the second is recycling: sort one card out and ink the opponent.",
+        "weakness": "The discard is mandatory if able; Ink Blot decays and can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Draw 2, then discard a Bad Habit.",
+        "example": "Discard a Bad Habit and give 1 Ink Blot.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
             "trigger": "onPlay",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
-              {
-                "action": "draw",
-                "target": "self",
-                "amount": 2
-              },
               {
                 "action": "discard",
                 "target": "self",
@@ -6878,6 +6920,12 @@
                   "controllerChooses": true,
                   "ifAble": true
                 }
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Ink Blot"
               }
             ]
           }
@@ -6904,24 +6952,24 @@
         "rail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Ink Blot",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Gain",
+            "value": "Ink Blot",
             "role": "utility"
           }
         ],
@@ -6930,37 +6978,37 @@
             "when": "onPlay",
             "do": [
               {
-                "verb": "draw",
-                "amount": 2,
-                "target": "self"
-              },
-              {
                 "verb": "discard",
                 "amount": 1,
                 "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Ink Blot"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 1,
               "conditionFactor": 1,
-              "total": 2
+              "total": 1
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1 effects = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7004,7 +7052,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Persistent Knocking Stance",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: deal 1 direct damage to the opponent; then your next Attack this turn gets +1 Power on its first strike.",
@@ -7115,7 +7163,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -7126,10 +7174,10 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7193,19 +7241,18 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Off-Peak Enlightenment",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: choose one: draw 1 card; or gain 2 Focus. Once per turn.",
+        "rules": "As you play this: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Rush hour is over. You may now understand the timetable.",
         "tags": [
           "Kata",
-          "Draw",
           "Focus"
         ],
         "archetypes": [
           "Economy",
-          "Draw"
+          "Setup"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -7214,45 +7261,34 @@
         "artCastIds": [
           "ILL-FORM"
         ],
-        "decision": "Rush hour is over: understand the timetable with a card, or bank 2 Focus.",
-        "weakness": "One option only; limited once per turn.",
+        "decision": "Rush hour is over: bank 2 Focus and understand the timetable for the next Attack.",
+        "weakness": "The Focus is limited once per turn; the prepared Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Choose to draw 1, or gain 2 Focus for a purchase.",
+        "example": "Gain 2 Focus, then your next Attack gets +1 first-strike Power.",
         "effectProgram": [
           {
-            "action": "choice",
-            "target": "self",
-            "options": [
-              {
-                "label": "draw 1 card",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "draw",
-                    "target": "self",
-                    "amount": 1
-                  }
-                ]
-              },
-              {
-                "label": "gain 2 Focus",
-                "costs": [],
-                "effects": [
-                  {
-                    "action": "gainFocus",
-                    "target": "self",
-                    "amount": 2
-                  }
-                ]
-              }
-            ],
             "id": "shared-ability-1",
             "trigger": "onPlay",
             "limit": {
               "per": "turn",
               "count": 1,
               "scope": "playerAndCatalog"
-            }
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -7274,27 +7310,45 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-kat-core-041__art-v2.png",
         "zone": "—",
-        "rail": [],
-        "fullRail": [],
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
         "abilities": [
           {
             "when": "onPlay",
             "do": [
               {
-                "verb": "chooseOne",
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
                 "target": "self",
-                "options": [
-                  {
-                    "verb": "draw",
-                    "amount": 1,
-                    "target": "self"
-                  },
-                  {
-                    "verb": "gainFocus",
-                    "amount": 2,
-                    "target": "self"
-                  }
-                ]
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -7303,7 +7357,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -7314,10 +7368,10 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7361,7 +7415,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "One More Time From the Top",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
@@ -7484,7 +7538,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -7495,10 +7549,10 @@
               "total": 2.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
             "returnFromDiscard": 2
@@ -7547,7 +7601,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Parking-Lot Physics Seminar",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: give the opponent 1 Wet Floor; then heal 2 HP. Once per turn.",
@@ -7663,7 +7717,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -7674,10 +7728,10 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7721,7 +7775,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Pinan: Advance Deposit",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: gain 2 Focus; then gain 1 Rush Order. Once per turn.",
@@ -7837,7 +7891,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -7848,10 +7902,10 @@
               "total": 2.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -7895,10 +7949,10 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Pocket-Change Breathing",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have 2 or fewer cards in hand, gain 2 Focus. Once per turn.",
+        "rules": "As you play this: if you have 2 or fewer cards in hand, gain 1 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Inhale. Exhale. Check the other pocket.",
         "tags": [
           "Kata",
@@ -7915,10 +7969,10 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "Check the other pocket: when the hand is light, a little change turns up.",
+        "decision": "Check the other pocket: when the hand is light, a little change and a little extra for the next Attack.",
         "weakness": "It needs 2 or fewer other cards in hand.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Late in the turn with two cards left, gain 2 Focus.",
+        "example": "Late in the turn with two cards left, gain 1 Focus and +1 first-strike Power on your next Attack.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -7941,7 +7995,13 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 2
+                "amount": 1
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -7968,14 +8028,24 @@
         "rail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -7991,8 +8061,15 @@
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 2,
+                "amount": 1,
                 "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -8001,7 +8078,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -8012,10 +8089,10 @@
               "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "2 base + 0 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.8,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8059,30 +8136,30 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Provisional Equipment Seminar",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have 1 or more free Hands, draw 1 card; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "rules": "As you play this: if you have 1 or more free Hands, your next Attack this turn gets +2 Power on its first strike; then give the opponent 1 Crumpled.",
         "flavor": "Attendance includes assembly. Weapons sold separately.",
         "tags": [
           "Kata",
-          "Draw"
+          "Crumpled"
         ],
         "archetypes": [
           "Unarmed",
           "Setup"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-kat-core-046__art-v2.png",
         "artBrief": "Bob solemnly wears a newly assembled tiny desk gadget as a Head attachment while presenting both empty palms to an empty seminar room. Two clean sheets descend onto the palms. Brick red, navy, ivory paper and teal felt, broad soft shadows, no text.",
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "Weapons sold separately: with a free Hand, the seminar teaches a card and a better next swing.",
+        "decision": "Weapons sold separately: with a free Hand, the seminar teaches a crease and a better next swing.",
         "weakness": "A two-Handed Weapon occupying both Hands turns it off.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With a free Hand, draw 1 and your next Attack gets +1 first-strike Power.",
+        "example": "With a free Hand, give 1 Crumpled and your next Attack gets +2 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -8095,24 +8172,20 @@
                 "operator": ">="
               }
             ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "draw",
-                "target": "self",
-                "amount": 1
-              },
-              {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
+                "amount": 2,
                 "duration": "nextAttackThisTurnFirstStrike"
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Crumpled"
               }
             ]
           }
@@ -8138,25 +8211,25 @@
         "zone": "—",
         "rail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
         "fullRail": [
           {
-            "label": "Effect",
-            "value": "1",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+1",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
@@ -8171,39 +8244,39 @@
             ],
             "do": [
               {
-                "verb": "draw",
-                "amount": 1,
-                "target": "self"
-              },
-              {
                 "verb": "modifyAttackPower",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Crumpled"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 2,
               "conditionFactor": 0.8,
-              "total": 1.2
+              "total": 1.6
             }
           ],
-          "total": 3.2,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.2 effects = 3.2 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8247,7 +8320,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Recovery Stance: Desk Duty",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: heal 3 HP; then draw 1 card. Once per turn.",
@@ -8360,7 +8433,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -8371,10 +8444,10 @@
               "total": 2.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8418,7 +8491,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Red-Stamp Graduation",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus; then give the opponent 1 Crumpled. Once per turn.",
@@ -8559,7 +8632,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -8570,10 +8643,10 @@
               "total": 2.8
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8617,7 +8690,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Saifa: Unpick the Binder",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if the opponent has an equipped Armor, your next Attack this turn gets +2 Power on its first strike; then draw 1 card. Once per turn.",
@@ -8748,7 +8821,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -8759,10 +8832,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8806,7 +8879,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Sanchin: Lock the Desk",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: discard 1 card if able; then gain 2 Barrier.",
@@ -8920,7 +8993,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -8931,10 +9004,10 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -8978,7 +9051,7 @@
         "sourceCategory": "Kata",
         "type": "Kata",
         "name": "Second Wind, First Form",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have half your maximum HP or less, draw 2 cards; then heal 1 HP. Once per turn.",
@@ -9103,7 +9176,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -9114,10 +9187,10 @@
               "total": 1.5
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -9164,7 +9237,7 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: draw 1 card; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "rules": "As you play this: draw 1 card; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
         "flavor": "The first cup made you awake. The second made you a department.",
         "tags": [
           "Kata",
@@ -9181,10 +9254,10 @@
         "artCastIds": [
           "ILL-BOB"
         ],
-        "decision": "The second cup makes you a department: a card and a lift for the next Attack.",
-        "weakness": "Both are small; limited once per turn.",
+        "decision": "The second cup makes you a department: a card and a lot of caffeine behind the next Attack.",
+        "weakness": "The draw is limited once per turn; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Draw 1, then your next Attack gets +1 first-strike Power.",
+        "example": "Draw 1, then your next Attack gets +3 first-strike Power.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -9205,7 +9278,7 @@
               {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
+                "amount": 3,
                 "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
@@ -9238,7 +9311,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+1",
+            "value": "+3",
             "role": "utility"
           }
         ],
@@ -9250,7 +9323,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+1",
+            "value": "+3",
             "role": "utility"
           }
         ],
@@ -9265,7 +9338,7 @@
               },
               {
                 "verb": "modifyAttackPower",
-                "amount": 1,
+                "amount": 3,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
@@ -9277,20 +9350,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 1.5
+              "total": 2.5
             }
           ],
           "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -9339,7 +9412,7 @@
         "cost": 4,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "rules": "As you play this: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "flavor": "Eighteen techniques. One enrollment form. No refunds.",
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -9351,7 +9424,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+1",
+            "value": "+2",
             "role": "utility"
           }
         ],
@@ -9366,7 +9439,7 @@
         "decision": "Browse the syllabus: pick a training form from the top of the deck and carry the lesson into the next Attack.",
         "weakness": "The search takes at most one Kata and does not reshuffle.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Look at the top 3 cards, take a Kata, and your next Attack gets +1 first-strike Power.",
+        "example": "Look at the top 3 cards, take a Kata, and your next Attack gets +2 first-strike Power.",
         "artMode": "instruction",
         "artCastIds": [
           "ILL-FORM"
@@ -9413,7 +9486,7 @@
               {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
+                "amount": 2,
                 "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
@@ -9444,7 +9517,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+1",
+            "value": "+2",
             "role": "utility"
           }
         ],
@@ -9461,7 +9534,7 @@
               },
               {
                 "verb": "modifyAttackPower",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
@@ -9473,20 +9546,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 2.5,
               "conditionFactor": 1,
-              "total": 2
+              "total": 2.5
             }
           ],
-          "total": 4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
@@ -9536,7 +9609,7 @@
         "sourceCatalogId": "DDB-KAT-CORE-054",
         "name": "Seisan: Count the Bruises",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have 1 or more Crumpled, draw 2 cards. Once per turn.",
@@ -9646,7 +9719,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -9657,10 +9730,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -9707,7 +9780,7 @@
         "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: discard 1 card if able; then your next Attack this turn gets +2 Power on its first strike.",
+        "rules": "As you play this: discard 1 card if able; then your next Attack this turn gets +3 Power on its first strike.",
         "flavor": "The imaginary opponent has filed a very real complaint.",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
@@ -9719,7 +9792,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+2",
+            "value": "+3",
             "role": "utility"
           }
         ],
@@ -9733,7 +9806,7 @@
         "decision": "Shadowbox the backlog: throw one card at the imaginary opponent and the real one feels the next Attack.",
         "weakness": "The discard is mandatory if able; the prepared Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Discard a Bad Habit, then your next Attack gets +2 first-strike Power.",
+        "example": "Discard a Bad Habit, then your next Attack gets +3 first-strike Power.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE"
@@ -9762,7 +9835,7 @@
               {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 2,
+                "amount": 3,
                 "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
@@ -9793,7 +9866,7 @@
           },
           {
             "label": "Next Power",
-            "value": "+2",
+            "value": "+3",
             "role": "utility"
           }
         ],
@@ -9808,7 +9881,7 @@
               },
               {
                 "verb": "modifyAttackPower",
-                "amount": 2,
+                "amount": 3,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
@@ -9819,20 +9892,20 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1,
+              "base": 1.5,
               "conditionFactor": 1,
-              "total": 1
+              "total": 1.5
             }
           ],
-          "total": 3,
+          "total": 2.5,
           "marketEquivalent": 3,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1 effects = 3 -> 3",
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
           "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
@@ -9900,10 +9973,10 @@
         "sourceCatalogId": "DDB-KAT-CORE-056",
         "name": "Swan Lake in the Supply Closet",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 2 Attacks this turn, draw 1 card. Once per turn.",
+        "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 3 Attacks this turn, draw 1 card. Once per turn.",
         "flavor": "The ballet was elegant until someone opened the stationery cupboard.",
         "triggerLabel": "ON PLAY / ON PLAY",
         "limitLabel": "NO LIMIT · ONCE / TURN",
@@ -9927,10 +10000,10 @@
           "Setup",
           "Sequence"
         ],
-        "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it mid-sequence.",
-        "weakness": "The draw needs two Attacks already played this turn.",
+        "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it deep in a sequence.",
+        "weakness": "The draw needs three Attacks already played this turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "After two Attacks, draw 1 and your next Attack gets +1 first-strike Power.",
+        "example": "After three Attacks, draw 1 and your next Attack gets +1 first-strike Power.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE",
@@ -9961,7 +10034,7 @@
             "conditions": [
               {
                 "kind": "actualAttackCardsPlayedThisTurn",
-                "value": 2,
+                "value": 3,
                 "operator": ">="
               }
             ],
@@ -10029,7 +10102,7 @@
             "if": [
               {
                 "is": "attacksThisTurn",
-                "amount": 2
+                "amount": 3
               }
             ],
             "do": [
@@ -10045,7 +10118,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -10062,10 +10135,10 @@
               "total": 0.8
             }
           ],
-          "total": 3.3,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.3 effects = 3.3 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.3 effects = 2.3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -10109,7 +10182,7 @@
         "sourceCatalogId": "DDB-KAT-CORE-057",
         "name": "Tekki: Low Drawer Rhythm",
         "type": "Kata",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
@@ -10233,7 +10306,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -10244,10 +10317,10 @@
               "total": 2.5
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
             "returnFromDiscard": 2
@@ -10296,13 +10369,13 @@
         "sourceCatalogId": "DDB-KAT-CORE-058",
         "name": "Tensho: Rotate the In-Trays",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: draw 2 cards; then discard 2 cards if able. Once per turn.",
+        "rules": "As you play this: discard 2 cards if able; then give the opponent 2 Crumpled.",
         "flavor": "Circular hands. Rectangular paperwork. Predictable disagreement.",
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "Effect",
@@ -10310,23 +10383,23 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "2",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
         "tags": [
           "Kata",
-          "Draw"
+          "Crumpled"
         ],
         "archetypes": [
-          "Cycling",
-          "Deck Control"
+          "Vulnerability Setup",
+          "Discard"
         ],
-        "decision": "Rotate the in-trays: two cards in, two cards out, a better hand with the same size.",
-        "weakness": "You must discard two if able; it gives no Bad Habit Focus.",
+        "decision": "Rotate the in-trays: two cards out, two creases into the opponent for the next Hit.",
+        "weakness": "You must discard two if able; Crumpled is consumed on their next actual Hit taken.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Draw 2, then discard 2 Bad Habits.",
+        "example": "Discard 2 Bad Habits and give 2 Crumpled; your next Hit gains +2 damage.",
         "artMode": "instruction",
         "artCastIds": [
           "ILL-FORM"
@@ -10339,19 +10412,9 @@
           {
             "id": "shared-ability-1",
             "trigger": "onPlay",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
-              {
-                "action": "draw",
-                "target": "self",
-                "amount": 2
-              },
               {
                 "action": "discard",
                 "target": "self",
@@ -10361,6 +10424,12 @@
                   "controllerChooses": true,
                   "ifAble": true
                 }
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Crumpled"
               }
             ]
           }
@@ -10389,8 +10458,8 @@
             "role": "utility"
           },
           {
-            "label": "Effect",
-            "value": "2",
+            "label": "Gain",
+            "value": "Crumpled",
             "role": "utility"
           }
         ],
@@ -10399,23 +10468,23 @@
             "when": "onPlay",
             "do": [
               {
-                "verb": "draw",
+                "verb": "discard",
                 "amount": 2,
                 "target": "self"
               },
               {
-                "verb": "discard",
+                "verb": "applyStatus",
                 "amount": 2,
-                "target": "self"
+                "target": "opponent",
+                "status": "Crumpled"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -10426,10 +10495,10 @@
               "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -10473,10 +10542,10 @@
         "sourceCatalogId": "DDB-KAT-CORE-059",
         "name": "Three-Receipt Rhythm",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell; after playing an Attack and using a Consumable this Yell",
-        "rules": "As you play this: if you have played at least 2 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
+        "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
         "flavor": "Combat, refreshments, training. All three must be itemized.",
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -10501,10 +10570,10 @@
           "Sequence",
           "Economy"
         ],
-        "decision": "Combat, refreshments, training, all itemized: two Attacks in, a card and 2 Focus.",
-        "weakness": "It needs two Attacks already played this turn.",
+        "decision": "Combat, refreshments, training, all itemized: after three Attacks, a card and 2 Focus.",
+        "weakness": "It needs three Attacks already played this turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "After two Attacks, draw 1 and gain 2 Focus.",
+        "example": "After three Attacks, draw 1 and gain 2 Focus.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-BOB"
@@ -10520,7 +10589,7 @@
             "conditions": [
               {
                 "kind": "actualAttackCardsPlayedThisTurn",
-                "value": 2,
+                "value": 3,
                 "operator": ">="
               }
             ],
@@ -10580,7 +10649,7 @@
             "if": [
               {
                 "is": "attacksThisTurn",
-                "amount": 2
+                "amount": 3
               }
             ],
             "do": [
@@ -10601,7 +10670,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -10612,10 +10681,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -10659,7 +10728,7 @@
         "sourceCatalogId": "DDB-KAT-CORE-060",
         "name": "Three-Ring Attendance Form",
         "type": "Kata",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Rush Order. Once per turn.",
@@ -10790,7 +10859,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -10801,10 +10870,10 @@
               "total": 2.8
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 2.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -10848,10 +10917,10 @@
         "sourceCatalogId": "DDB-KAT-CORE-061",
         "name": "Weapon Familiarization: Appendix B",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Read the manual before swinging the manual's recommended implement.",
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -10859,6 +10928,11 @@
           {
             "label": "Effect",
             "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
             "role": "utility"
           }
         ],
@@ -10874,7 +10948,7 @@
         "decision": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack to use it with.",
         "weakness": "No equipped Weapon means no search.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With a Weapon equipped, look at the top 3 cards and take an Attack.",
+        "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give it +1 first-strike Power.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-BOB"
@@ -10924,6 +10998,12 @@
                     "order": "chosen"
                   }
                 }
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -10950,6 +11030,11 @@
             "label": "Effect",
             "value": "1",
             "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
           }
         ],
         "abilities": [
@@ -10969,6 +11054,13 @@
                 "target": "self",
                 "top": 3,
                 "cardType": "Attack"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -10977,21 +11069,21 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 2,
               "conditionFactor": 0.8,
-              "total": 1.2
+              "total": 1.6
             }
           ],
-          "total": 3.2,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.2 effects = 3.2 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
@@ -11040,7 +11132,7 @@
         "sourceCatalogId": "DDB-KAT-CORE-062",
         "name": "Weapon Form: Rest the Implement",
         "type": "Kata",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: if you have an equipped Weapon, draw 2 cards. Once per turn.",
@@ -11149,7 +11241,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -11160,10 +11252,10 @@
               "total": 1.6
             }
           ],
-          "total": 3.6,
-          "marketEquivalent": 4,
-          "arithmetic": "2 base + 0 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -11204,7 +11296,7 @@
         "sourceCatalogId": "DDB-KAT-PPR-001",
         "name": "Hot Coffee Spill",
         "type": "Kata",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: discard 1 card if able; then give the opponent 2 Scorch.",
@@ -11318,7 +11410,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -11329,10 +11421,10 @@
               "total": 3
             }
           ],
-          "total": 5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 3 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -11373,7 +11465,7 @@
         "sourceCatalogId": "DDB-KAT-PPR-002",
         "name": "Laminating Press",
         "type": "Kata",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell",
         "rules": "As you play this: give the opponent 1 Laminate; then draw 1 card. Once per turn.",
@@ -11490,7 +11582,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/04-katas-015-ppr002.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 2,
+          "base": 1,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -11501,10 +11593,10 @@
               "total": 3
             }
           ],
-          "total": 5,
-          "marketEquivalent": 5,
-          "arithmetic": "2 base + 0 stat + 0 zone + 3 effects = 5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },

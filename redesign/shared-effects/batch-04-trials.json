@@ -1,0 +1,698 @@
+{
+  "pass": true,
+  "source": "Actual generated Second Printing pack: batches/04-katas-015-ppr002.json",
+  "cards": 50,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "skipped": [],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-KAT-CORE-023",
+      "operations": [
+        "· draw",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "operations": [
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "operations": [
+        "· draw",
+        "· gainFocus",
+        "· applyStatus Crumpled"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "operations": [
+        "· draw",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "operations": [
+        "· draw",
+        "· applyStatus Rush Order"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-016",
+      "name": "Empty-Hand Expense Account",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        20,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-018",
+      "name": "Exhibit A: Excellent Posture",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        15,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-019",
+      "name": "Mandatory Training Video",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        21,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-020",
+      "name": "Fold the Safety Manual",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-021",
+      "name": "Fast Lane, Slow Paperwork",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        20,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        22,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-023",
+      "name": "Form 82-C: Scheduled Escalation",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        22
+      ],
+      "unexercised": [
+        "· draw",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        15,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-025",
+      "name": "First Drawer, Best Drawer",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        26,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-026",
+      "name": "Beginner's Zoning Permit",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        24,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        32,
+        26,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-028",
+      "name": "The Patient In-Tray",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        20,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-029",
+      "name": "Skylight Filing Method",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        20,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "name": "Where Did I Park My Gear?",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        27,
+        22
+      ],
+      "unexercised": [
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        22,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        13,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-033",
+      "name": "Ledger-Line Footwork",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        27,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "name": "Please Remain on This Screen",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        22
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-035",
+      "name": "Lost-Property Exchange Stance",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        35,
+        37,
+        35
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        21,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-037",
+      "name": "Margin-of-Error Insurance",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        36,
+        26,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        26,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        20,
+        27
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-040",
+      "name": "Persistent Knocking Stance",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        13,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-041",
+      "name": "Off-Peak Enlightenment",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        23,
+        24,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        24,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-043",
+      "name": "Parking-Lot Physics Seminar",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        24,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-044",
+      "name": "Pinan: Advance Deposit",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        24,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-045",
+      "name": "Pocket-Change Breathing",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        19,
+        26,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        9,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        27,
+        29,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "name": "Red-Stamp Graduation",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        22
+      ],
+      "unexercised": [
+        "· draw",
+        "· gainFocus",
+        "· applyStatus Crumpled"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "name": "Sanchin: Lock the Desk",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        21,
+        30,
+        35
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-051",
+      "name": "Second Wind, First Form",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        34,
+        30,
+        25
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        18,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "name": "Seipai: Browse the Syllabus",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        21,
+        28,
+        23
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        22
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-055",
+      "name": "Shadowboxing the Backlog",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        21,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "name": "Swan Lake in the Supply Closet",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        23,
+        16,
+        24
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "name": "Tekki: Low Drawer Rhythm",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        20,
+        23,
+        18
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "name": "Tensho: Rotate the In-Trays",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        21,
+        23,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        32,
+        27,
+        22
+      ],
+      "unexercised": [
+        "· draw",
+        "· gainFocus"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "name": "Three-Ring Attendance Form",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        26,
+        22
+      ],
+      "unexercised": [
+        "· draw",
+        "· applyStatus Rush Order"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        25,
+        25,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "name": "Weapon Form: Rest the Implement",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        27,
+        24
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "name": "Hot Coffee Spill",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        17,
+        22
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "name": "Laminating Press",
+      "type": "Kata",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        23,
+        18,
+        23
+      ]
+    }
+  ]
+}
