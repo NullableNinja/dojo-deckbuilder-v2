@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "edition": "second-printing",
   "source": "redesign/combat-v3/published-models.json",
-  "sha256": "df0b838a0e540be4162677c674fd025519754dbead62f40de9c2944b6183441c",
+  "sha256": "161d79b531b5f4f063b2e02667ded588f7722e875a2e97a9f23c12be0e8ed4db",
   "counts": {
     "cards": 646,
     "programs": 588,
-    "customResolvers": 95
+    "customResolvers": 92
   },
   "vocabulary": {
     "triggers": [

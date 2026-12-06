@@ -905,19 +905,19 @@
       "lineage": null,
       "fpCost": 3,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Once per turn across copies. Draw 3 cards. Set this aside. At this Hide, draw 1 fewer card for your new hand, then return this to Supply.",
+      "rulesText": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
       "flavorText": "Not approved for human consumption. Approved for this deadline.",
       "tags": [
         "Consumable",
         "Draw",
-        "Crash"
+        "Focus"
       ],
       "buildPaths": [
         "Burst Draw",
-        "Combo Setup"
+        "Catch-Up"
       ],
       "stats": {
         "Value": "—"
@@ -932,18 +932,18 @@
         "Subtype": "Consumable",
         "Category": "Consumable",
         "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Once per turn across copies. Draw 3 cards. Set this aside. At this Hide, draw 1 fewer card for your new hand, then return this to Supply.",
+        "Rules Text": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
         "Flavor Text": "Not approved for human consumption. Approved for this deadline.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend tomorrow’s opening card to find an immediate chain or enough Focus to buy.",
-        "Playtest Focus": "A duplicate cannot be played for another burst this turn; the smaller next hand is real debt.",
-        "Trigger / Requirement": "BORROW FROM TOMORROW",
-        "Limit": "ONCE PER TURN · THREE NOW, ONE LATER",
+        "Design Purpose": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
+        "Playtest Focus": "It needs 1 or fewer other cards in hand; limited once per turn.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "deck": "Item Deck",
@@ -3791,22 +3791,20 @@
       "category": "Consumable",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Apply 2 Ink Blot to one opposing active fighter, up to the shared cap of 3. Then lose 1 HP.",
+      "rulesText": "When you use this: give the opponent 2 Ink Blot.",
       "flavorText": "The cartridge is empty. The room is not.",
       "tags": [
         "Consumable",
-        "Ink Blot",
-        "Self Damage"
+        "Ink Blot"
       ],
       "buildPaths": [
         "Poison",
-        "Status Setup",
-        "Risk Aggro"
+        "Status Setup"
       ],
       "stats": {
         "Value": "—"
@@ -3820,19 +3818,19 @@
         "Card Type": "Item",
         "Subtype": "Consumable",
         "Category": "Consumable",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 3,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Apply 2 Ink Blot to one opposing active fighter, up to the shared cap of 3. Then lose 1 HP.",
+        "Rules Text": "When you use this: give the opponent 2 Ink Blot.",
         "Flavor Text": "The cartridge is empty. The room is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Seed a delayed poison threat through a strong guard, accepting an immediate one-HP cost.",
-        "Playtest Focus": "No Attack Hit or Momentum. The target can cleanse before Honor, and adding stacks beyond three wastes them.",
-        "Trigger / Requirement": "BURST THE TONER",
-        "Limit": "POISON · CAP THREE · SELF HP −1",
+        "Design Purpose": "The cartridge is empty, the room is not: two Ink Blot through any Guard.",
+        "Playtest Focus": "No Hit or Momentum; the target can cleanse before Honor, and stacks above 3 are wasted.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Value": "—"
       },
       "deck": "Item Deck",

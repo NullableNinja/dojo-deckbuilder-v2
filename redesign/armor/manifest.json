@@ -452,7 +452,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Bubble Wrap Gi",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
@@ -625,10 +625,12 @@
               "total": 1.2
             }
           ],
-          "total": 4.7,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
-          "printedAcquisitionCost": 5
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -696,14 +698,14 @@
         "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
-        "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
         "flavor": "Small enough to leave room for a pointed reply.",
         "tags": [
           "Armor",
           "Paper Cut"
         ],
         "archetypes": [
-          "Counter",
+          "Anti-Weapon",
           "Armor"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
@@ -716,10 +718,10 @@
         "artMode": "instruction",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Small enough to leave room for a pointed reply: Armor DEF 1 in every zone, and a Block cuts the attacker.",
-        "weakness": "Paper Cut is capped at 2; the Armor slot is a Hand.",
+        "decision": "Small enough to leave room for a pointed reply: Armor DEF 1 in every zone, and Blocking an armed attacker cuts them.",
+        "weakness": "Paper Cut needs an equipped Weapon on the attacker; the Armor slot is a Hand.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block in any zone to give the attacker 1 Paper Cut.",
+        "example": "Block an attacker with a Weapon equipped to give 1 Paper Cut.",
         "effectProgram": [
           {
             "id": "lasting-armor-def",
@@ -746,6 +748,11 @@
                 "kind": "ownTurn",
                 "target": "self",
                 "value": false
+              },
+              {
+                "kind": "hasEquipment",
+                "target": "opponent",
+                "value": "Weapon"
               }
             ],
             "action": "conditional",
@@ -841,6 +848,13 @@
         "abilities": [
           {
             "when": "onBlock",
+            "if": [
+              {
+                "is": "hasEquipment",
+                "equipmentType": "Weapon",
+                "target": "opponent"
+              }
+            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -861,14 +875,16 @@
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.8,
+              "conditionFactor": 0.6,
               "equipmentRepeatFactor": 1.5,
-              "total": 1.2
+              "total": 0.9
             }
           ],
-          "total": 4.7,
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.9,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.9 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
@@ -1091,7 +1107,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Cardboard Chestplate",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Chest. Mid Armor DEF 2 while equipped.",
@@ -1220,10 +1236,12 @@
           "stat": 2,
           "zone": 0,
           "effects": [],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects = 3 -> 3",
-          "printedAcquisitionCost": 3
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1268,7 +1286,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Cardboard Cutout of Yourself",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
@@ -1445,10 +1463,12 @@
               "total": 1.2
             }
           ],
-          "total": 4.7,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
-          "printedAcquisitionCost": 5
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -1496,7 +1516,7 @@
         "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
-        "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: gain 1 Rush Order. Once per turn.",
+        "rules": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
         "flavor": "The target circles are also revision circles.",
         "tags": [
           "Armor",
@@ -1506,7 +1526,7 @@
           "Tempo",
           "Armor"
         ],
-        "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
+        "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "artFile": "ddb-deq-core-008__art-v2.png",
         "artBrief": "Alice checks one centerline target circle on a padded chest protector as one red attack sheet goes out and two fresh forms enter an inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
@@ -1516,10 +1536,10 @@
         "artMode": "scene",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The target circles are also revision circles: Mid Armor DEF 2, and a Block books a Rush Order.",
-        "weakness": "Rush Order cannot be refreshed for a second draw; limited once per turn.",
+        "decision": "The target circles are also revision circles: Mid Armor DEF 2, and strapping it on books a Rush Order.",
+        "weakness": "The Rush Order comes once, when equipped (R30).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a Mid strike to gain Rush Order for your next turn.",
+        "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
         "effectProgram": [
           {
             "id": "lasting-armor-def",
@@ -1540,14 +1560,7 @@
           },
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
-              }
-            ],
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -1645,7 +1658,7 @@
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "onEquip",
             "do": [
               {
                 "verb": "applyStatus",
@@ -1665,16 +1678,17 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
+              "when": "onEquip",
               "base": 1.5,
-              "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.8
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
-          "total": 4.8,
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 5,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.8 effects = 4.8 -> 5",
+          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
@@ -1723,7 +1737,7 @@
         "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
-        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Scorch.",
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
         "flavor": "Please allow the weapon to cool before removing.",
         "tags": [
           "Armor",
@@ -1744,10 +1758,10 @@
         "artMode": "scene",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Please allow the weapon to cool: High and Mid Armor DEF 1, and a Block on the hot sheet leaves a Scorch.",
-        "weakness": "Scorch can be cleansed.",
+        "decision": "Please allow the weapon to cool: High and Mid Armor DEF 1, and a High Block on the hot sheet leaves a Scorch.",
+        "weakness": "The Scorch needs a High Block; it can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a High or Mid strike to give the attacker 1 Scorch.",
+        "example": "Block a High strike to give the attacker 1 Scorch.",
         "effectProgram": [
           {
             "id": "lasting-armor-def",
@@ -1775,6 +1789,10 @@
                 "kind": "ownTurn",
                 "target": "self",
                 "value": false
+              },
+              {
+                "kind": "attackZone",
+                "value": "High"
               }
             ],
             "action": "conditional",
@@ -1870,6 +1888,12 @@
         "abilities": [
           {
             "when": "onBlock",
+            "if": [
+              {
+                "is": "attackZone",
+                "zone": "High"
+              }
+            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -1890,14 +1914,16 @@
             {
               "when": "onBlock",
               "base": 1.5,
-              "conditionFactor": 0.8,
+              "conditionFactor": 0.6,
               "equipmentRepeatFactor": 1.5,
-              "total": 1.8
+              "total": 1.35
             }
           ],
-          "total": 4.55,
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.6,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.8 effects = 4.55 -> 5",
+          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.5 Reinforced = 4.6 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
@@ -1943,7 +1969,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Dojo Door",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "2 Hands. High / Low Armor DEF 2 while equipped.",
@@ -2076,10 +2102,12 @@
           "stat": 3.5,
           "zone": 0,
           "effects": [],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "quality": "Industrial",
+          "qualityAdjustment": 1,
+          "total": 5.5,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1 Industrial = 5.5 -> 6",
+          "printedAcquisitionCost": 6
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -2606,7 +2634,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Emotional Support Pillow",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
@@ -2773,10 +2801,12 @@
               "total": 0.75
             }
           ],
-          "total": 4.25,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.75 effects = 4.25 -> 5",
-          "printedAcquisitionCost": 5
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 3.25,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.75 effects - 1 Flimsy = 3.25 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3035,7 +3065,7 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Foot Guards",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
         "rules": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Wet Floor.",
@@ -3220,10 +3250,12 @@
               "total": 0.9
             }
           ],
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3268,10 +3300,10 @@
         "sourceCategory": "Defense Equipment",
         "type": "Armor",
         "name": "Forearm Guards",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed triggers",
-        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Denied.",
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
         "flavor": "Supporting documentation belongs on both forearms.",
         "tags": [
           "Armor",
@@ -3291,10 +3323,10 @@
         "artMode": "instruction",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Supporting documentation on both forearms: High and Mid Armor DEF 1, and a High Block denies their next printed Focus.",
-        "weakness": "The Denied needs a High Block.",
+        "decision": "Supporting documentation on both forearms: High and Mid Armor DEF 1, and a Block denies their next printed Focus.",
+        "weakness": "Denied is capped at one.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a High strike to give Denied.",
+        "example": "Block with a Defense card to give Denied.",
         "effectProgram": [
           {
             "id": "lasting-armor-def",
@@ -3322,10 +3354,6 @@
                 "kind": "ownTurn",
                 "target": "self",
                 "value": false
-              },
-              {
-                "kind": "attackZone",
-                "value": "High"
               }
             ],
             "action": "conditional",
@@ -3421,12 +3449,6 @@
         "abilities": [
           {
             "when": "onBlock",
-            "if": [
-              {
-                "is": "attackZone",
-                "zone": "High"
-              }
-            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -3447,15 +3469,17 @@
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.6,
+              "conditionFactor": 0.8,
               "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "total": 1.2
             }
           ],
-          "total": 3.65,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0.9 effects = 3.65 -> 4",
-          "printedAcquisitionCost": 4
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.45,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -3502,7 +3526,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Groin Guard",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; after an incoming Low Hit",
         "slot": "Accessory",
@@ -3719,10 +3743,12 @@
               "total": 0.9
             }
           ],
-          "total": 2.9,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects = 2.9 -> 3",
-          "printedAcquisitionCost": 3
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -3997,7 +4023,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Inflatable Sumo Suit",
         "type": "Armor",
-        "cost": 6,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip and your Initiate mode choice",
         "slot": "Chest",
@@ -4188,10 +4214,12 @@
           "stat": 5,
           "zone": 0,
           "effects": [],
-          "total": 6,
-          "marketEquivalent": 6,
-          "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects = 6 -> 6",
-          "printedAcquisitionCost": 6
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 5 -> 5",
+          "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
       },
@@ -4508,7 +4536,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Kendo Do",
         "type": "Armor",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; passive round history",
         "slot": "Chest",
@@ -4700,10 +4728,12 @@
               "total": 0.9
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.4,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.4 -> 5",
+          "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
       },
@@ -4749,7 +4779,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Kendo Men",
         "type": "Armor",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; activation during your Yell",
         "slot": "Head",
@@ -4940,10 +4970,12 @@
               "total": 0.75
             }
           ],
-          "total": 3.75,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects = 3.75 -> 4",
-          "printedAcquisitionCost": 4
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.25,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects + 0.5 Reinforced = 4.25 -> 5",
+          "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
       },
@@ -5219,7 +5251,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Kote",
         "type": "Armor",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; incoming Weapon strike Reaction Window",
         "slot": "Arms",
@@ -5245,20 +5277,20 @@
             "role": "utility"
           }
         ],
-        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Stapled, recording this strike's zone.",
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
         "flavor": "The gloves are padded. The paperwork is binding.",
         "tags": [
           "Armor",
           "Stapled"
         ],
         "archetypes": [
-          "Anti-Weapon",
-          "Stapled"
+          "Stapled",
+          "Armor"
         ],
-        "decision": "The gloves are padded and the paperwork binding: High and Mid Armor DEF 1, and a Block against an armed attacker staples them to that lane.",
-        "weakness": "It needs an equipped Weapon on the attacker; Stapled can be removed by discarding a card.",
+        "decision": "The gloves are padded and the paperwork binding: High and Mid Armor DEF 1, and a Block staples the attacker to that lane.",
+        "weakness": "Stapled can be removed by discarding a card.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block an armed attacker’s Mid strike to give Stapled recording Mid.",
+        "example": "Block a Mid strike to give Stapled recording Mid.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE",
@@ -5412,11 +5444,6 @@
                 "kind": "ownTurn",
                 "target": "self",
                 "value": false
-              },
-              {
-                "kind": "hasEquipment",
-                "target": "opponent",
-                "value": "Weapon"
               }
             ],
             "action": "conditional",
@@ -5467,13 +5494,6 @@
         "abilities": [
           {
             "when": "onBlock",
-            "if": [
-              {
-                "is": "hasEquipment",
-                "equipmentType": "Weapon",
-                "target": "opponent"
-              }
-            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -5495,15 +5515,17 @@
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.6,
+              "conditionFactor": 0.8,
               "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "total": 1.2
             }
           ],
-          "total": 3.65,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0.9 effects = 3.65 -> 4",
-          "printedAcquisitionCost": 4
+          "quality": "Reinforced",
+          "qualityAdjustment": 0.5,
+          "total": 4.45,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+          "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
       },

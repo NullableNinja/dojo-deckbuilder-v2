@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 344,
-    "blocked": 244,
+    "runs": 370,
+    "blocked": 218,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -65,8 +65,8 @@
     },
     "Consumable": {
       "total": 71,
-      "runs": 48,
-      "blocked": 23,
+      "runs": 49,
+      "blocked": 22,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -79,22 +79,22 @@
     },
     "Armor": {
       "total": 49,
-      "runs": 12,
-      "blocked": 37,
+      "runs": 28,
+      "blocked": 21,
       "unprogrammed": 0,
       "locked": 0
     },
     "Gear": {
       "total": 26,
-      "runs": 0,
-      "blocked": 26,
+      "runs": 1,
+      "blocked": 25,
       "unprogrammed": 0,
       "locked": 0
     },
     "Kata": {
       "total": 70,
-      "runs": 69,
-      "blocked": 1,
+      "runs": 70,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 62,
-      "blocked": 7,
+      "runs": 69,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -146,7 +146,7 @@
     },
     {
       "piece": "native effect core.moveCard",
-      "cardsBlocked": 21
+      "cardsBlocked": 20
     },
     {
       "piece": "choice operation select",
@@ -161,10 +161,6 @@
       "cardsBlocked": 13
     },
     {
-      "piece": "cost choice",
-      "cardsBlocked": 13
-    },
-    {
       "piece": "modifyAttackPower scope eventAttackFirstStrike",
       "cardsBlocked": 12
     },
@@ -173,24 +169,16 @@
       "cardsBlocked": 10
     },
     {
+      "piece": "cost choice",
+      "cardsBlocked": 9
+    },
+    {
       "piece": "condition eventAttackMarked",
       "cardsBlocked": 9
     },
     {
       "piece": "resolver v3.reactionTransaction",
       "cardsBlocked": 9
-    },
-    {
-      "piece": "native effect equipment.modifyDefenseContribution",
-      "cardsBlocked": 8
-    },
-    {
-      "piece": "resolver v3.armorContribution",
-      "cardsBlocked": 8
-    },
-    {
-      "piece": "resolver v3.deferBoundEvent",
-      "cardsBlocked": 7
     },
     {
       "piece": "resolver location.v3.markEventAttack",
@@ -205,15 +193,15 @@
       "cardsBlocked": 6
     },
     {
+      "piece": "resolver v3.deferBoundEvent",
+      "cardsBlocked": 6
+    },
+    {
       "piece": "resolver v3.moveSelectedCard",
       "cardsBlocked": 6
     },
     {
       "piece": "choice operation moveCards",
-      "cardsBlocked": 5
-    },
-    {
-      "piece": "inspect remainder \"deckTopControllerOrder\"",
       "cardsBlocked": 5
     },
     {
@@ -233,7 +221,11 @@
       "cardsBlocked": 4
     },
     {
-      "piece": "action modifySpeed",
+      "piece": "native effect equipment.modifyDefenseContribution",
+      "cardsBlocked": 4
+    },
+    {
+      "piece": "resolver v3.armorContribution",
       "cardsBlocked": 4
     },
     {
@@ -281,11 +273,19 @@
       "cardsBlocked": 3
     },
     {
-      "piece": "optionalCostedUse option period",
+      "piece": "inspect from ownDeckTop",
       "cardsBlocked": 3
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
+      "piece": "resolver location.v3.setSceneState",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "modifyGuard component eventPlayedDefense",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
       "cardsBlocked": 3
     }
   ],
@@ -306,104 +306,89 @@
       "runnableAfter": 8
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
+      "piece": "choice operation registerNextAttackPreparation",
       "finishes": 2,
       "runnableAfter": 10
     },
     {
-      "piece": "choice operation registerNextAttackPreparation",
-      "finishes": 2,
-      "runnableAfter": 12
-    },
-    {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 13
+      "runnableAfter": 11
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 12
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 13
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 14
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 15
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 18
+      "runnableAfter": 16
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 19
+      "runnableAfter": 17
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 20
+      "runnableAfter": 18
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 21
-    },
-    {
-      "piece": "resolver coffeeDebt",
-      "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 19
     },
     {
       "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 20
     },
     {
       "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
       "finishes": 1,
-      "runnableAfter": 24
+      "runnableAfter": 21
     },
     {
       "piece": "resolver v3.preventFirstBoundStatusApplication",
       "finishes": 1,
-      "runnableAfter": 25
+      "runnableAfter": 22
     },
     {
       "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 23
     },
     {
       "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
-      "runnableAfter": 27
-    },
-    {
-      "piece": "handler paperfu.removeStatusAndRemember",
-      "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 24
     },
     {
       "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
       "finishes": 1,
-      "runnableAfter": 29
+      "runnableAfter": 25
     },
     {
       "piece": "choice operation preventPendingStatusHPLoss",
       "finishes": 1,
-      "runnableAfter": 30
+      "runnableAfter": 26
     }
   ],
   "contractExtensions": [
@@ -431,12 +416,6 @@
   ],
   "resolverShapes": {
     "other": [
-      {
-        "resolver": "coffeeDebt",
-        "cards": [
-          "DDB-CON-CORE-001"
-        ]
-      },
       {
         "resolver": "location.v3.advanceSceneCycle",
         "cards": [
@@ -589,10 +568,6 @@
       {
         "resolver": "v3.armorContribution",
         "cards": [
-          "DDB-DEQ-CORE-018",
-          "DDB-DEQ-CORE-019",
-          "DDB-DEQ-CORE-021",
-          "DDB-DEQ-CORE-024",
           "DDB-DEQ-CORE-025",
           "DDB-DEQ-CORE-044",
           "DDB-DEQ-CORE-046",
@@ -618,15 +593,8 @@
         ]
       },
       {
-        "resolver": "v3.choosePersistentMode",
-        "cards": [
-          "DDB-DEQ-CORE-019"
-        ]
-      },
-      {
         "resolver": "v3.deferBoundEvent",
         "cards": [
-          "DDB-DEQ-CORE-024",
           "DDB-DEQ-CORE-025",
           "DDB-DEQ-CORE-027",
           "DDB-RIT-CORE-002",
@@ -693,7 +661,6 @@
       {
         "resolver": "v3.returnStoredCard",
         "cards": [
-          "DDB-DEQ-CORE-018",
           "DDB-RIT-CORE-003",
           "DDB-RIT-CORE-007"
         ]
@@ -876,12 +843,6 @@
       {
         "resolver": "v3.optionalCostedUse",
         "cards": [
-          "DDB-DEQ-CORE-017",
-          "DDB-DEQ-CORE-018",
-          "DDB-DEQ-CORE-020",
-          "DDB-DEQ-CORE-022",
-          "DDB-DEQ-CORE-023",
-          "DDB-DEQ-CORE-024",
           "DDB-DEQ-CORE-025",
           "DDB-DEQ-CORE-026",
           "DDB-DEQ-CORE-027",
@@ -963,12 +924,6 @@
         "resolver": "v3.ignoreContributingWeaponAttackBonus",
         "cards": [
           "DDB-RIT-CORE-012"
-        ]
-      },
-      {
-        "resolver": "v3.opponentChooseDiscardWeaponOrHand",
-        "cards": [
-          "DDB-DEQ-CORE-024"
         ]
       }
     ],
@@ -1149,7 +1104,6 @@
       {
         "resolver": "v3.storeHandCard",
         "cards": [
-          "DDB-DEQ-CORE-018",
           "DDB-RIT-CORE-007"
         ]
       },
@@ -6661,27 +6615,25 @@
       "catalogId": "DDB-CON-CORE-001",
       "name": "Emergency Coffee",
       "type": "Consumable",
-      "status": "blocked",
-      "blockers": [
-        "resolver coffeeDebt"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onHide",
           "onPlay"
         ],
         "actions": [
-          "choice",
-          "draw"
+          "conditional",
+          "draw",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
-        "resolvers": [
-          "coffeeDebt"
-        ]
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
+        "resolvers": []
       }
     },
     {
@@ -6826,7 +6778,7 @@
         ],
         "actions": [
           "applyStatus",
-          "loseHP"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -8346,15 +8298,10 @@
       "catalogId": "DDB-DEQ-CORE-001",
       "name": "Personnel File Fortress",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.replaceFiledCards",
-        "optionalCostedUse option period",
-        "paperfu.armorContribution shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate",
           "passive"
         ],
         "actions": [
@@ -8376,16 +8323,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onHide",
           "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -8400,23 +8347,23 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier"
         ],
-        "conditions": [],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8424,27 +8371,29 @@
       "catalogId": "DDB-DEQ-CORE-004",
       "name": "Buckler",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "eligibility playedDefenseBlockedAndNormalReversalAvailable",
-        "piercing option scope, component"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource",
-          "piercing"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Paper Cut"
+        ],
+        "conditions": [
+          "hasEquipment",
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8452,23 +8401,17 @@
       "catalogId": "DDB-DEQ-CORE-005",
       "name": "Budget Bike Helmet",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, handler, select, rest"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
           "passive"
         ],
         "actions": [
-          "choice",
-          "exhaustSource",
-          "inspect"
+          "choice"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -8483,21 +8426,15 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
           "passive"
         ],
         "actions": [
-          "applyStatus",
-          "choice",
-          "discard"
+          "choice"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Barrier"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -8506,28 +8443,25 @@
       "catalogId": "DDB-DEQ-CORE-007",
       "name": "Cardboard Cutout of Yourself",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "destroySource option reason",
-        "handler paperfu.revealHandCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onBlock",
+          "passive"
         ],
         "actions": [
           "choice",
-          "destroySource",
-          "modifyAttackPower"
+          "conditional",
+          "draw"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8539,20 +8473,20 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onEquip",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "discard",
-          "draw",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Rush Order"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -8565,19 +8499,25 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Scorch"
+        ],
+        "conditions": [
+          "attackZone",
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8585,21 +8525,14 @@
       "catalogId": "DDB-DEQ-CORE-010",
       "name": "Dojo Door",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "action modifySpeed",
-        "armor contribution zones",
-        "handler paperfu.chooseArmorOpening"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip",
-          "onInitiate",
           "passive"
         ],
         "actions": [
-          "choice",
-          "modifySpeed"
+          "choice"
         ],
         "targets": [
           "self"
@@ -8617,20 +8550,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
           "choice",
-          "discard",
-          "draw"
+          "conditional",
+          "draw",
+          "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8638,28 +8573,27 @@
       "catalogId": "DDB-DEQ-CORE-012",
       "name": "Emergency Exit Sign",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "destroySource option reason",
-        "handler paperfu.afterCurrentStrike",
-        "handler paperfu.afterWearOptionalArmorReturn"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHide",
+          "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "destroySource",
-          "modifyAttackPower"
+          "conditional"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Barrier"
+        ],
+        "conditions": [
+          "currentHPAtMostHalfMax"
+        ],
         "resolvers": []
       }
     },
@@ -8667,23 +8601,17 @@
       "catalogId": "DDB-DEQ-CORE-013",
       "name": "Emotional Support Pillow",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "eligibility pillowEmptyAndHandHasCard",
-        "handler paperfu.returnStoredAtNextInitiate",
-        "handler paperfu.storeHandCard",
-        "optionalCostedUse option period",
-        "paperfu.armorContribution option requiresAttachment",
-        "window hideBeforeHandCleanup"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHide",
           "passive"
         ],
         "actions": [
-          "choice"
+          "choice",
+          "conditional",
+          "heal"
         ],
         "targets": [
           "self"
@@ -8697,12 +8625,8 @@
       "catalogId": "DDB-DEQ-CORE-014",
       "name": "Fire-Code Padded Vest",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin",
-        "inspect remainder \"deckTopControllerOrder\"",
-        "optionalCostedUse option period"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onInitiate",
@@ -8710,14 +8634,11 @@
         ],
         "actions": [
           "choice",
-          "discard",
-          "exhaustSource",
-          "inspect",
+          "conditional",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -8734,19 +8655,25 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Wet Floor"
+        ],
+        "conditions": [
+          "attackZone",
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8754,28 +8681,28 @@
       "catalogId": "DDB-DEQ-CORE-016",
       "name": "Forearm Guards",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "eligibility incomingNormalPiercingPositive",
-        "handler paperfu.reduceIncomingPiercing",
-        "handler paperfu.revealHandCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8787,48 +8714,36 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onBlock",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Crumpled"
         ],
         "conditions": [
-          "attackHit",
           "attackZone",
-          "conscious"
+          "ownTurn"
         ],
-        "resolvers": [
-          "v3.optionalCostedUse"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-018",
       "name": "Helmet Made of Smaller Helmets",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "condition attachmentEmpty",
-        "cost choice",
-        "native effect equipment.modifyDefenseContribution",
-        "resolver v3.armorContribution",
-        "resolver v3.returnStoredCard",
-        "resolver v3.storeHandCard",
-        "window ownInitiateAfterEquipAndStoredReturn"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate",
           "passive"
         ],
         "actions": [
@@ -8838,224 +8753,156 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "attachmentEmpty"
-        ],
-        "resolvers": [
-          "v3.armorContribution",
-          "v3.optionalCostedUse",
-          "v3.returnStoredCard",
-          "v3.storeHandCard"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-019",
       "name": "Inflatable Sumo Suit",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "action modifySpeed",
-        "condition sourceMode",
-        "native effect combat.modifySpeed",
-        "native effect equipment.modifyDefenseContribution",
-        "resolver v3.armorContribution",
-        "resolver v3.choosePersistentMode"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onEquip",
-          "onInitiate",
           "passive"
         ],
         "actions": [
-          "choice",
-          "conditional",
-          "modifySpeed"
+          "choice"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [
-          "sourceMode"
-        ],
-        "resolvers": [
-          "v3.armorContribution",
-          "v3.choosePersistentMode"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-020",
       "name": "Inspection-Grade Headgear",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, availableOnly, select",
-        "inspect remainder \"deckTopControllerOrder\""
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
+          "conditional",
           "inspect"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
-        "resolvers": [
-          "v3.optionalCostedUse"
-        ]
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-021",
       "name": "Kendo Do",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "condition attackPlaysThisRound",
-        "native effect equipment.modifyDefenseContribution",
-        "resolver v3.armorContribution"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
+          "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
           "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "attackPlaysThisRound"
+        "statuses": [
+          "Barrier"
         ],
-        "resolvers": [
-          "v3.armorContribution"
-        ]
+        "conditions": [
+          "attackZone",
+          "ownTurn"
+        ],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-022",
       "name": "Kendo Men",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "condition playedDefenseSinceLastHide",
-        "grantFlow option sharedFirstFlowDrawPerTurn, scope, requiredZone, consumeOnAnyNextAttack, expires",
-        "native effect combat.grantFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
-          "grantFlow"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "playedDefenseSinceLastHide"
-        ],
-        "resolvers": [
-          "v3.optionalCostedUse"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-023",
       "name": "Knee Pads",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option mustStillExist, replacesNormalDiscard",
-        "bottomDeck origin boundResolvingAttack",
-        "condition allStrikesBlocked",
-        "condition attackTag (target)",
-        "condition boundAttackMovable",
-        "native effect core.moveCard",
-        "window afterOwnFullAttackBeforeNormalDiscard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "passive"
         ],
         "actions": [
-          "bottomDeck",
-          "choice",
-          "draw",
-          "exhaustSource"
+          "choice"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "allStrikesBlocked",
-          "attackTag",
-          "attackZone",
-          "boundAttackMovable"
-        ],
-        "resolvers": [
-          "v3.optionalCostedUse"
-        ]
+        "conditions": [],
+        "resolvers": []
       }
     },
     {
       "catalogId": "DDB-DEQ-CORE-024",
       "name": "Kote",
       "type": "Armor",
-      "status": "blocked",
-      "blockers": [
-        "condition incomingPositiveWeaponATK",
-        "condition operator in",
-        "native effect equipment.modifyDefenseContribution",
-        "resolver v3.armorContribution",
-        "resolver v3.deferBoundEvent",
-        "resolver v3.opponentChooseDiscardWeaponOrHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onBlock",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Stapled"
+        ],
         "conditions": [
-          "attackZone",
-          "incomingPositiveWeaponATK"
+          "ownTurn"
         ],
-        "resolvers": [
-          "v3.armorContribution",
-          "v3.deferBoundEvent",
-          "v3.opponentChooseDiscardWeaponOrHand",
-          "v3.optionalCostedUse"
-        ]
+        "resolvers": []
       }
     },
     {
@@ -9914,24 +9761,18 @@
       "catalogId": "DDB-GEA-CORE-001",
       "name": "Carbon Copy Clip",
       "type": "Gear",
-      "status": "blocked",
-      "blockers": [
-        "gainFocus amount",
-        "gear event afterActualHandKataFullyResolves",
-        "optionalGearUse option qualifyingCardType, from"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onInitiate"
         ],
         "actions": [
-          "choice",
-          "exhaustSource",
+          "conditional",
           "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -12308,22 +12149,17 @@
         ],
         "actions": [
           "applyStatus",
-          "choice",
           "conditional",
-          "discard",
-          "draw"
+          "modifyAttackPower"
         ],
         "targets": [
           "opponent",
           "self"
         ],
         "statuses": [
-          "Rush Order",
           "Wet Floor"
         ],
-        "conditions": [
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12338,7 +12174,7 @@
           "onPlay"
         ],
         "actions": [
-          "conditional",
+          "choice",
           "inspect"
         ],
         "targets": [
@@ -12346,7 +12182,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -12355,14 +12191,8 @@
       "catalogId": "DDB-KAT-PPR-005",
       "name": "Archive Dive",
       "type": "Kata",
-      "status": "blocked",
-      "blockers": [
-        "condition boundCardType",
-        "selectCards destination hand",
-        "selectCards filter notType",
-        "selectCards from personalDiscard",
-        "selectCards option countsAsPlay, preservePhysicalInstance, preserveConditionAndReadiness, excludeZones, bind, snapshotType, requiredForPlayLegality"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay"
@@ -12370,8 +12200,7 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "discard"
+          "conditional"
         ],
         "targets": [
           "self"
@@ -12379,10 +12208,7 @@
         "statuses": [
           "Barrier"
         ],
-        "conditions": [
-          "boundCardType",
-          "ownTurn"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -12399,14 +12225,14 @@
         "actions": [
           "conditional",
           "draw",
-          "inspect"
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
         "conditions": [
-          "ownTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -16752,30 +16578,28 @@
       "catalogId": "DDB-WPN-CORE-050",
       "name": "Receipt-Spindle Sai",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin",
-        "inspect remainder \"deckTopControllerOrder\""
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "inspect"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Stapled"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16787,25 +16611,23 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "exhaustSource",
-          "gainFocus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Denied"
         ],
         "conditions": [
-          "previousHadStatus"
+          "attackZone"
         ],
         "resolvers": []
       }
@@ -16818,24 +16640,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared",
+          "onHit",
           "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Wet Floor"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16847,23 +16669,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Laminate"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16871,30 +16694,25 @@
       "catalogId": "DDB-WPN-CORE-054",
       "name": "Paper-Ream Scythe",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility junkDestroyedFromOwnHandOrDiscardByOwnEffect",
-        "window ownYellAfterOwnEffectDestroyedJunk"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onHit",
+          "passive"
         ],
         "actions": [
-          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional",
+          "destroyJunk"
         ],
         "targets": [
-          "opponent",
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Ink Blot"
+        "statuses": [],
+        "conditions": [
+          "firstAttack"
         ],
-        "conditions": [],
         "resolvers": []
       }
     },
@@ -16906,20 +16724,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onHit",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "discard",
-          "draw",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -16932,23 +16751,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16960,22 +16780,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Stapled"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16983,27 +16805,25 @@
       "catalogId": "DDB-WPN-CORE-058",
       "name": "Staff of Questionable Lineage",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, handler, select, rest"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onHit",
           "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource",
+          "conditional",
           "inspect"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -17015,22 +16835,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
-          "applyStatus",
-          "bottomDeck",
           "choice",
-          "discard",
+          "conditional",
           "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Rush Order"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -17043,18 +16859,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "draw",
-          "exhaustSource",
+          "conditional",
           "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Laminate"
@@ -17077,13 +16891,11 @@
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -17100,24 +16912,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
           "choice",
-          "exhaustSource",
-          "heal"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -17125,30 +16937,27 @@
       "catalogId": "DDB-WPN-CORE-063",
       "name": "Traffic Cone",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.removeStatusAndRemember",
-        "inspect option origin, handler, select, rest"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "conditional",
-          "exhaustSource",
-          "inspect"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
         "statuses": [
           "Wet Floor"
         ],
         "conditions": [
-          "statusActuallyRemoved"
+          "attackZone"
         ],
         "resolvers": []
       }
@@ -17157,27 +16966,25 @@
       "catalogId": "DDB-WPN-CORE-064",
       "name": "Retractable Lanyard Whip",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "discard option excludesEventCard",
-        "handler paperfu.moveSelectedCard",
-        "handler paperfu.restrictRecordedCardPlay"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
+          "onHit",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Denied"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -17186,28 +16993,22 @@
       "catalogId": "DDB-WPN-CORE-065",
       "name": "Badge-Reel Yo-Yo",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownFighterArmorActuallyReturnedToHand",
-        "window ownYellAfterOwnArmorReturnedFromEquippedToHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
-          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Rush Order"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -17220,18 +17021,17 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "exhaustSource",
-          "loseHP"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
@@ -17248,23 +17048,25 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
+          "conditional",
           "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -17301,34 +17103,27 @@
       "catalogId": "DDB-WPN-PPR-004",
       "name": "Red Pen",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin",
-        "inspect remainder \"deckTopControllerOrder\"",
-        "optionalCostedUse snapshotBeforePayment"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "discard",
-          "exhaustSource",
-          "inspect"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Crumpled"
         ],
         "conditions": [
-          "previousHadStatus"
+          "hasStatus"
         ],
         "resolvers": []
       }

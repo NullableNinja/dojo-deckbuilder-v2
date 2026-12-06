@@ -1,0 +1,3048 @@
+[
+  {
+    "catalogId": "DDB-KAT-PPR-003",
+    "name": "Carpet Shuffle",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          },
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Socks, wool carpet, intent.",
+    "tags": [
+      "Kata",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Setup"
+    ],
+    "designIntent": "Socks, wool carpet, intent: shuffle the opponent onto a slick floor and build up a charge for the next Attack.",
+    "weakness": "Wet Floor expires at their next-turn Hide; the prepared Power expires at Hide.",
+    "example": "Give Wet Floor, then your next Attack gets +2 first-strike Power.",
+    "cost": 3,
+    "text": "As you play this: give the opponent 1 Wet Floor; then your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-004",
+    "name": "Index Finger Feng Shui",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "chooseOne",
+            "target": "self",
+            "options": [
+              {
+                "verb": "searchDeck",
+                "amount": 1,
+                "target": "self",
+                "top": 3,
+                "cardType": "Attack"
+              },
+              {
+                "verb": "searchDeck",
+                "amount": 1,
+                "target": "self",
+                "top": 3,
+                "cardType": "Defense"
+              }
+            ]
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The whole deck moved two inches and became spiritually organized.",
+    "tags": [
+      "Kata",
+      "Selection"
+    ],
+    "archetypes": [
+      "Selection",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "The whole deck moves two inches and becomes spiritually organized: with the hand nearly spent, pick the right kind of card from the top.",
+    "weakness": "It needs 2 or fewer other cards in hand; the search takes at most one card and does not reshuffle.",
+    "example": "With two cards left, choose Defense, look at the top 3 cards and take a revealed Defense.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 3,
+    "text": "As you play this: if you have 2 or fewer cards in hand, choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-005",
+    "name": "Archive Dive",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Defense"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Full of things you swore you had thrown away.",
+    "tags": [
+      "Kata",
+      "Recovery",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Defense Recovery",
+      "Fortress"
+    ],
+    "designIntent": "Full of things you swore you threw away: dig a Defense out of the archive and keep one Barrier from the dive.",
+    "weakness": "It needs a Defense already in your discard; Barrier absorbs strike damage only.",
+    "example": "Return a discarded Center Guard to hand and gain 1 Barrier.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 5,
+    "text": "As you play this: return 1 Defense from your discard to your hand, if able; then gain 1 Barrier. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 3,
+          "conditionFactor": 1,
+          "total": 3
+        }
+      ],
+      "crossFamilyPremium": 0.5,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 0 stat + 0 zone + 3 effects + 0.5 cross-family = 4.5 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-006",
+    "name": "Open-Hand Ledger",
+    "type": "Technique",
+    "subtype": "Kata",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "An open hand is empty only until the accounts arrive.",
+    "tags": [
+      "Kata",
+      "Focus",
+      "Draw"
+    ],
+    "archetypes": [
+      "Economy",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "An open hand is empty only until the accounts arrive: with the hand spent, 2 Focus and a card.",
+    "weakness": "It needs 1 or fewer other cards in hand; limited once per turn.",
+    "example": "Play it as your last card: gain 2 Focus and draw 1.",
+    "cost": 3,
+    "text": "As you play this: if you have 1 or fewer cards in hand, gain 2 Focus; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 0.8,
+          "total": 1.6
+        }
+      ],
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-050",
+    "name": "Receipt-Spindle Sai",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Mid"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please retain the original receipt until service resumes.",
+    "tags": [
+      "Weapon",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Zone Control"
+    ],
+    "designIntent": "Please retain the original receipt: Mid Hits spindle the opponent to the Mid lane.",
+    "weakness": "Flimsy; only Mid Hits; Stapled can be removed by discarding a card.",
+    "example": "A Mid Hit gives Stapled recording Mid.",
+    "cost": 3,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Stapled, recording Mid.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2.9,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-051",
+    "name": "Rolled-Up Rulebook",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "Page one: stop hitting the person who just hit you.",
+    "tags": [
+      "Weapon",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Weapon"
+    ],
+    "designIntent": "Page one: stop hitting the person who just hit you. Low Hits deny their next printed Focus.",
+    "weakness": "Only Low Hits; Denied is capped at one.",
+    "example": "A Low Hit gives Denied.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-052",
+    "name": "Charging-Cable Rope Dart",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "Unplug the charger or lose your ergonomic advantage.",
+    "tags": [
+      "Weapon",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Reach"
+    ],
+    "designIntent": "Unplug the charger or lose your footing: Low Hits wrap the ankle and spill the floor.",
+    "weakness": "It occupies both Hands; only Low Hits.",
+    "example": "A Low Hit gives Wet Floor.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-053",
+    "name": "Binder-Clip Trident",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your application has been clipped, folded and returned.",
+    "tags": [
+      "Weapon",
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Weapon"
+    ],
+    "designIntent": "Your application has been clipped, folded and returned: Mid Hits seal the opponent in Laminate.",
+    "weakness": "Only Mid Hits; Laminate obeys its reapply lock, and your next Hit tears it.",
+    "example": "A Mid Hit gives Laminate.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-054",
+    "name": "Paper-Ream Scythe",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "discard"
+          }
+        ]
+      }
+    ],
+    "flavor": "The sweep is broad. The paper budget is not.",
+    "tags": [
+      "Weapon",
+      "Deck-Thin"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Reach"
+    ],
+    "designIntent": "The sweep is broad, the paper budget is not: the opening Hit reaps one Bad Habit from your discard.",
+    "weakness": "Flimsy and two-Handed; only the first Attack’s Hit; the Junk must be in your discard.",
+    "example": "Your first Attack Hits: you may destroy a Bad Habit from your discard.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your discard.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 3.3,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.3 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-055",
+    "name": "Three-Section Tripod Staff",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Fold the tripod. Reopen the department.",
+    "tags": [
+      "Weapon",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Weapon"
+    ],
+    "designIntent": "Fold the tripod, reopen the department: every Hit leaves a crease.",
+    "weakness": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
+    "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-056",
+    "name": "Utility-Knife Shortsword",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "The spare blade is the plan you just discarded.",
+    "tags": [
+      "Weapon",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Weapon"
+    ],
+    "designIntent": "The spare blade is the plan you just discarded: Low Hits leave two paper cuts.",
+    "weakness": "Only Low Hits; Paper Cut is capped at 2.",
+    "example": "A Low Hit gives 2 Paper Cut.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 2 Paper Cut.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-057",
+    "name": "Bulldog-Clip Throwing Star",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "Low"
+          }
+        ]
+      }
+    ],
+    "flavor": "Throw one tool. Catch up on procurement.",
+    "tags": [
+      "Weapon",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Zone Control"
+    ],
+    "designIntent": "Throw one tool, catch up on procurement: Low Hits clip the opponent to the Low lane.",
+    "weakness": "Only Low Hits; Stapled can be removed by discarding a card.",
+    "example": "A Low Hit gives Stapled recording Low.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Stapled, recording Low.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-058",
+    "name": "Staff of Questionable Lineage",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Kata"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Its ancient lineage is currently locked in the filing tube.",
+    "tags": [
+      "Weapon",
+      "Kata",
+      "Selection"
+    ],
+    "archetypes": [
+      "Kata Search",
+      "Weapon"
+    ],
+    "designIntent": "Its ancient lineage is locked in the filing tube: the opening Hit finds a training form.",
+    "weakness": "It occupies both Hands; only the first Attack’s Hit; the search takes at most one Kata.",
+    "example": "Your first Attack Hits: look at the top 3 cards and take a Kata.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.35
+        }
+      ],
+      "total": 3.85,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 3.85 -> 4",
+      "printedAcquisitionCost": 4,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-059",
+    "name": "Tactical Baguette",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Half for offense. Half for the complaint department.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Weapon"
+    ],
+    "designIntent": "Half for offense, half for the complaint department: a Hit grants a 1-HP snack, once per turn.",
+    "weakness": "Flimsy; healing is capped by maximum HP and limited once per turn.",
+    "example": "Hit once this turn to recover 1 HP.",
+    "cost": 3,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.6
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2.6,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects - 1 Flimsy = 2.6 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-060",
+    "name": "Capped Letter Opener",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "The cap goes on. The demonstration goes quiet.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Control Escape"
+    ],
+    "designIntent": "The cap goes on and the demonstration goes quiet: at the start of your Yell, peel off your Laminate before you declare.",
+    "weakness": "It removes your Laminate only, before your first Attack declaration.",
+    "example": "Laminated by their Defense, start your Yell without the −2 first-strike penalty.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Laminate from yourself.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.6,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-061",
+    "name": "Stapler-Grip Tekko",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "Technically office supplies. Technically a fist.",
+    "tags": [
+      "Weapon",
+      "Punch",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Punch"
+    ],
+    "designIntent": "Technically office supplies, technically a fist: every Hit leaves a Scorch.",
+    "weakness": "Scorch shares one two-Honor timer and can be cleansed.",
+    "example": "A Hit gives 1 Scorch.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-062",
+    "name": "Stapler-Handle Tonfa",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The handle pivots faster than the committee.",
+    "tags": [
+      "Weapon",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Combo"
+    ],
+    "designIntent": "The handle pivots faster than the committee: the opening Hit leaves a crease.",
+    "weakness": "Only the first Attack’s Hit.",
+    "example": "Your first Attack Hits: give 1 Crumpled; your second Hit gains +1 damage.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-063",
+    "name": "Traffic Cone",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please merge into the torso lane.",
+    "tags": [
+      "Weapon",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Weapon"
+    ],
+    "designIntent": "Please merge into the torso lane: Mid Hits knock the opponent onto a Wet Floor.",
+    "weakness": "Only Mid Hits; Wet Floor never reduces Armor or Guard.",
+    "example": "A Mid Hit gives Wet Floor.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-064",
+    "name": "Retractable Lanyard Whip",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your transfer is either cancelled or paid in paperwork.",
+    "tags": [
+      "Weapon",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Reach"
+    ],
+    "designIntent": "Your transfer is cancelled or paid in paperwork: every Hit denies their next printed Focus.",
+    "weakness": "It occupies both Hands; Denied is capped at one.",
+    "example": "A Hit gives Denied.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-065",
+    "name": "Badge-Reel Yo-Yo",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The first complaint always comes back around.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Setup",
+      "Weapon"
+    ],
+    "designIntent": "The first complaint always comes back around: each turn opens with +1 prepared for the first Attack.",
+    "weakness": "The prepared Power expires at Hide.",
+    "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 3.75,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-PPR-001",
+    "name": "Leaky Fountain Pen",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The signature is temporary. The stain is professionally persistent.",
+    "tags": [
+      "Weapon",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Weapon"
+    ],
+    "designIntent": "The signature is temporary, the stain professionally persistent: at the start of each Yell the pen leaks 1 Ink Blot onto the opponent.",
+    "weakness": "Ink Blot decays at Honor and can be cleansed; it caps at 3.",
+    "example": "At the start of your Yell give 1 Ink Blot, Hit or not.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.5
+        }
+      ],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-PPR-002",
+    "name": "Envelope Edge",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The envelope contains your next regrettable decision.",
+    "tags": [
+      "Weapon",
+      "Paper Cut",
+      "Draw"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Draw"
+    ],
+    "designIntent": "The envelope contains your next regrettable decision: High Hits slice a paper cut and bring a card.",
+    "weakness": "Flimsy; only High Hits; the draw is limited once per turn.",
+    "example": "A High Hit gives 1 Paper Cut and draws 1.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Paper Cut; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects - 1 Flimsy = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-PPR-004",
+    "name": "Red Pen",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Crumpled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The correction grants an appeal and takes away your afternoon.",
+    "tags": [
+      "Weapon",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Crumpled Payoff",
+      "Weapon"
+    ],
+    "designIntent": "The correction grants an appeal and takes your afternoon: Hits on a creased opponent add another crease.",
+    "weakness": "Flimsy; it needs existing Crumpled, cap 2.",
+    "example": "Hit an opponent with 1 Crumpled: they now have 2.",
+    "cost": 3,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Crumpled, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2.9,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-001",
+    "name": "Personnel File Fortress",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid",
+    "stats": {
+      "Armor DEF": 3,
+      "Slot": "Chest",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [],
+    "flavor": "The files are confidential. The bruises are public record.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "The files are confidential, the bruises public record: a Guard-free Mid fortress of three filed copies.",
+    "weakness": "High and Low are open; it does nothing else.",
+    "example": "Equipped, every Mid strike against you meets +3 Armor DEF.",
+    "cost": 4,
+    "text": "Chest. Mid Armor DEF 3 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 3,
+      "zone": 0,
+      "effects": [],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-002",
+    "name": "Breakroom Apron Plating",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Chest",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The pocket is for leftovers, including tomorrow's defense.",
+    "tags": [
+      "Armor",
+      "Consumable"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Armor"
+    ],
+    "designIntent": "The pocket is for leftovers: Mid Armor DEF 1 and a snack at every Hide.",
+    "weakness": "Healing is capped by maximum HP and limited once per turn.",
+    "example": "End your turn at 20 HP and recover to 21.",
+    "cost": 3,
+    "text": "Chest. Mid Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 2.75,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.75 effects = 2.75 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-003",
+    "name": "Bubble Wrap Gi",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Chest",
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Every pop is a tiny resignation letter.",
+    "tags": [
+      "Armor",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "Every pop is a tiny resignation letter: Armor DEF 1 in every zone, and a Block pops up a Barrier.",
+    "weakness": "Flimsy; Barrier absorbs strike damage only.",
+    "example": "Block in any zone to gain 1 Barrier against the next strike.",
+    "cost": 4,
+    "text": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2.5,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-004",
+    "name": "Buckler",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "1 Hand",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Weapon",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Small enough to leave room for a pointed reply.",
+    "tags": [
+      "Armor",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Anti-Weapon",
+      "Armor"
+    ],
+    "designIntent": "Small enough to leave room for a pointed reply: Armor DEF 1 in every zone, and Blocking an armed attacker cuts them.",
+    "weakness": "Paper Cut needs an equipped Weapon on the attacker; the Armor slot is a Hand.",
+    "example": "Block an attacker with a Weapon equipped to give 1 Paper Cut.",
+    "cost": 5,
+    "text": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2.5,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.9,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.9 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-005",
+    "name": "Budget Bike Helmet",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Head",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "The ventilation holes also admit a second opinion.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Budget Armor",
+      "Armor"
+    ],
+    "designIntent": "The ventilation holes also admit a second opinion: a cheap High Armor DEF 1.",
+    "weakness": "Only High strikes; nothing else.",
+    "example": "Equipped, High strikes against you meet +1 Armor DEF.",
+    "cost": 2,
+    "text": "Head. High Armor DEF 1 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [],
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-006",
+    "name": "Cardboard Chestplate",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "Chest",
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "Two-ply confidence. One-ply future.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Budget Armor",
+      "Armor"
+    ],
+    "designIntent": "Two-ply confidence, one-ply future: Mid Armor DEF 2 that wears out fast.",
+    "weakness": "Flimsy quality breaks quickly; only Mid strikes.",
+    "example": "Equipped, Mid strikes against you meet +2 Armor DEF.",
+    "cost": 2,
+    "text": "Chest. Mid Armor DEF 2 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-007",
+    "name": "Cardboard Cutout of Yourself",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Accessory",
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The defense is supported by a very flat witness.",
+    "tags": [
+      "Armor",
+      "Draw"
+    ],
+    "archetypes": [
+      "Draw",
+      "Armor"
+    ],
+    "designIntent": "The defense is supported by a very flat witness: Armor DEF 1 everywhere, and a Block brings a card.",
+    "weakness": "Flimsy; the draw is limited once per turn.",
+    "example": "Block in any zone to draw 1.",
+    "cost": 4,
+    "text": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2.5,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-008",
+    "name": "Chest Protector",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "Chest",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onEquip",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The target circles are also revision circles.",
+    "tags": [
+      "Armor",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Tempo",
+      "Armor"
+    ],
+    "designIntent": "The target circles are also revision circles: Mid Armor DEF 2, and strapping it on books a Rush Order.",
+    "weakness": "The Rush Order comes once, when equipped (R30).",
+    "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
+    "cost": 5,
+    "text": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onEquip",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "total": 1.5
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-009",
+    "name": "Cookie Sheet Bracer",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High / Mid",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Arms",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please allow the weapon to cool before removing.",
+    "tags": [
+      "Armor",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Counter",
+      "Scorch"
+    ],
+    "designIntent": "Please allow the weapon to cool: High and Mid Armor DEF 1, and a High Block on the hot sheet leaves a Scorch.",
+    "weakness": "The Scorch needs a High Block; it can be cleansed.",
+    "example": "Block a High strike to give the attacker 1 Scorch.",
+    "cost": 5,
+    "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1.75,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.35
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.6,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.5 Reinforced = 4.6 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-010",
+    "name": "Dojo Door",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High / Low",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "2 Hands",
+      "Quality": "Industrial"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "The door is very secure except for the doorway.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "The door is very secure except for the doorway: Armor DEF 2 above and below, nothing in the Mid.",
+    "weakness": "Mid strikes walk straight in; it does nothing else.",
+    "example": "Equipped, High and Low strikes meet +2 Armor DEF; Mid strikes meet none.",
+    "cost": 6,
+    "text": "2 Hands. High / Low Armor DEF 2 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 3.5,
+      "zone": 0,
+      "effects": [],
+      "quality": "Industrial",
+      "qualityAdjustment": 1,
+      "total": 5.5,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1 Industrial = 5.5 -> 6",
+      "printedAcquisitionCost": 6
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-011",
+    "name": "Emergency Clipboard",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "1 Hand",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "In an emergency, release the entire paperwork.",
+    "tags": [
+      "Armor",
+      "Focus",
+      "Draw"
+    ],
+    "archetypes": [
+      "Economy",
+      "Draw"
+    ],
+    "designIntent": "In an emergency, release the entire paperwork: a High Block pays a Focus and a card.",
+    "weakness": "Only High strikes; limited once per turn.",
+    "example": "Block a High strike to gain 1 Focus and draw 1.",
+    "cost": 4,
+    "text": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Focus; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-012",
+    "name": "Emergency Exit Sign",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Accessory",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "if": [
+          {
+            "is": "hpAtMostHalf"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Leave calmly. Bring the furniture you were wearing.",
+    "tags": [
+      "Armor",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Comeback",
+      "Armor"
+    ],
+    "designIntent": "Leave calmly, bring the furniture you were wearing: Armor DEF 1 everywhere, and a Barrier at Hide when the emergency is real.",
+    "weakness": "The Barrier needs half maximum HP or less at your Hide.",
+    "example": "At 12 of 25 HP, end your turn with 1 Barrier for their turn.",
+    "cost": 5,
+    "text": "Accessory. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, gain 1 Barrier.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2.5,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 4.4,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects = 4.4 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-013",
+    "name": "Emotional Support Pillow",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Accessory",
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A soft place to put a very hard decision.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Armor"
+    ],
+    "designIntent": "A soft place to put a hard decision: Armor DEF 1 everywhere and 1 HP back at each Hide.",
+    "weakness": "Flimsy; healing is limited once per turn.",
+    "example": "End your turn at 20 HP and recover to 21.",
+    "cost": 4,
+    "text": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2.5,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 3.25,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.75 effects - 1 Flimsy = 3.25 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-014",
+    "name": "Fire-Code Padded Vest",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid / Low",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Chest",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "The fire drill now includes the person on fire.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Armor"
+    ],
+    "designIntent": "The fire drill now includes the person on fire: Mid and Low Armor DEF 1, and up to two Scorch put out at the start of your Yell.",
+    "weakness": "It removes Scorch only, after Honor has ticked.",
+    "example": "Carrying 2 Scorch after Honor, start your Yell and remove both.",
+    "cost": 5,
+    "text": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 2 Scorch from yourself.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1.75,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1.2,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.55,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.8 effects = 4.55 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-015",
+    "name": "Foot Guards",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Low",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Feet",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      }
+    ],
+    "flavor": "The paperwork begins at the sole.",
+    "tags": [
+      "Armor",
+      "Kick",
+      "Wet Floor"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Armor"
+    ],
+    "designIntent": "The paperwork begins at the sole: Low Armor DEF 1, and a Low Block leaves the attacker slipping.",
+    "weakness": "Only Low strikes.",
+    "example": "Block a Low strike to give the attacker Wet Floor.",
+    "cost": 4,
+    "text": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Wet Floor.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-016",
+    "name": "Forearm Guards",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High / Mid",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Arms",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "Supporting documentation belongs on both forearms.",
+    "tags": [
+      "Armor",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Armor"
+    ],
+    "designIntent": "Supporting documentation on both forearms: High and Mid Armor DEF 1, and a Block denies their next printed Focus.",
+    "weakness": "Denied is capped at one.",
+    "example": "Block with a Defense card to give Denied.",
+    "cost": 5,
+    "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1.75,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.45,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-017",
+    "name": "Groin Guard",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Low",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Accessory",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The complaint will be pursued with extraordinary focus.",
+    "tags": [
+      "Armor",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Counter",
+      "Armor"
+    ],
+    "designIntent": "The complaint will be pursued with extraordinary focus: Low Armor DEF 1, and a Low Block creases the attacker.",
+    "weakness": "Only Low strikes; Crumpled is consumed on their next actual Hit taken.",
+    "example": "Block a Low strike to give 1 Crumpled; your next Hit gains +1 damage.",
+    "cost": 4,
+    "text": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-018",
+    "name": "Helmet Made of Smaller Helmets",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High",
+    "stats": {
+      "Armor DEF": 3,
+      "Slot": "Head",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [],
+    "flavor": "Safety is helmets all the way down.",
+    "tags": [
+      "Armor",
+      "Head"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "Safety is helmets all the way down: High Armor DEF 3.",
+    "weakness": "Only High strikes; it does nothing else.",
+    "example": "Equipped, High strikes against you meet +3 Armor DEF.",
+    "cost": 4,
+    "text": "Head. High Armor DEF 3 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 3,
+      "zone": 0,
+      "effects": [],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-019",
+    "name": "Inflatable Sumo Suit",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Any",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "Chest",
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [],
+    "flavor": "Please choose between mobility and being a sofa.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, in a suit that pops easily.",
+    "weakness": "Flimsy quality breaks quickly under the existing wear rules.",
+    "example": "Equipped, every strike against you meets +2 Armor DEF.",
+    "cost": 5,
+    "text": "Chest. Any Armor DEF 2 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 5,
+      "zone": 0,
+      "effects": [],
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 5 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-020",
+    "name": "Inspection-Grade Headgear",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Head",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Defense"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The inspector can see a guard coming. Sometimes.",
+    "tags": [
+      "Armor",
+      "Selection"
+    ],
+    "archetypes": [
+      "Defense Search",
+      "Armor"
+    ],
+    "designIntent": "The inspector can see a guard coming: High Armor DEF 1, and each Yell starts by finding a Defense.",
+    "weakness": "The search takes at most one Defense and is limited once per turn.",
+    "example": "At the start of your Yell, look at the top 3 cards and take a Defense.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 5,
+    "text": "Head. High Armor DEF 1 while equipped. At the start of your Yell: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 2.25
+        }
+      ],
+      "total": 4.25,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 2.25 effects = 4.25 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-021",
+    "name": "Kendo Do",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Mid",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "Chest",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "A perfect centerline is easier without the lunging.",
+    "tags": [
+      "Armor",
+      "Barrier"
+    ],
+    "archetypes": [
+      "Fortress",
+      "Armor"
+    ],
+    "designIntent": "A perfect centerline is easier without the lunging: Mid Armor DEF 2, and a Mid Block raises a Barrier.",
+    "weakness": "Only Mid strikes; Barrier absorbs strike damage only.",
+    "example": "Block a Mid strike to gain 1 Barrier.",
+    "cost": 5,
+    "text": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.4,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.4 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-022",
+    "name": "Kendo Men",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High",
+    "stats": {
+      "Armor DEF": 2,
+      "Slot": "Head",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The grille filters out everything except follow-through.",
+    "tags": [
+      "Armor"
+    ],
+    "archetypes": [
+      "Setup",
+      "Armor"
+    ],
+    "designIntent": "The grille filters out everything except follow-through: High Armor DEF 2, and +1 prepared for your first Attack each turn.",
+    "weakness": "The prepared Power expires at Hide.",
+    "example": "Each turn, your first Attack gets +1 first-strike Power.",
+    "cost": 5,
+    "text": "Head. High Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.25,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects + 0.5 Reinforced = 4.25 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-023",
+    "name": "Knee Pads",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "Low",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Legs",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "Failure hurts less with a professional landing.",
+    "tags": [
+      "Armor",
+      "Kick"
+    ],
+    "archetypes": [
+      "Budget Armor",
+      "Armor"
+    ],
+    "designIntent": "Failure hurts less with a professional landing: a cheap Low Armor DEF 1.",
+    "weakness": "Only Low strikes; nothing else.",
+    "example": "Equipped, Low strikes against you meet +1 Armor DEF.",
+    "cost": 2,
+    "text": "Legs. Low Armor DEF 1 while equipped.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1,
+      "zone": 0,
+      "effects": [],
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0 effects = 2 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-024",
+    "name": "Kote",
+    "type": "Item",
+    "subtype": "Defense Equipment",
+    "zone": "High / Mid",
+    "stats": {
+      "Armor DEF": 1,
+      "Slot": "Arms",
+      "Quality": "Reinforced"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onBlock",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "recordedZone": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "The gloves are padded. The paperwork is binding.",
+    "tags": [
+      "Armor",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Armor"
+    ],
+    "designIntent": "The gloves are padded and the paperwork binding: High and Mid Armor DEF 1, and a Block staples the attacker to that lane.",
+    "weakness": "Stapled can be removed by discarding a card.",
+    "example": "Block a Mid strike to give Stapled recording Mid.",
+    "cost": 5,
+    "text": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
+    "costCheck": {
+      "base": 1,
+      "stat": 1.75,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onBlock",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "quality": "Reinforced",
+      "qualityAdjustment": 0.5,
+      "total": 4.45,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+      "printedAcquisitionCost": 5
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-001",
+    "name": "Carbon Copy Clip",
+    "type": "Item",
+    "subtype": "Gear",
+    "zone": null,
+    "stats": {
+      "Slot": "Accessory",
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A second opinion, held together under pressure.",
+    "tags": [
+      "Gear",
+      "Kata",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Gear"
+    ],
+    "designIntent": "A second opinion held together under pressure: the clip copies 1 Focus at the start of every Yell.",
+    "weakness": "Gear has no stat; the Focus is limited once per turn; the Accessory slot is exclusive.",
+    "example": "Each turn, start your Yell with 1 extra Focus.",
+    "cost": 2,
+    "text": "Accessory. At the start of your Yell: gain 1 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 1.75,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
+      "printedAcquisitionCost": 2
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-001",
+    "name": "Emergency Coffee",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Not approved for human consumption. Approved for this deadline.",
+    "tags": [
+      "Consumable",
+      "Draw",
+      "Focus"
+    ],
+    "archetypes": [
+      "Burst Draw",
+      "Catch-Up"
+    ],
+    "designIntent": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
+    "weakness": "It needs 1 or fewer other cards in hand; limited once per turn.",
+    "example": "Down to your last card, drink it: draw 2 and gain 1 Focus.",
+    "cost": 3,
+    "text": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2.5,
+          "conditionFactor": 0.8,
+          "total": 2
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  },
+  {
+    "catalogId": "DDB-CON-PPR-001",
+    "name": "Toner Cloud",
+    "type": "Item",
+    "subtype": "Consumable",
+    "zone": null,
+    "stats": {},
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onPlay",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "The cartridge is empty. The room is not.",
+    "tags": [
+      "Consumable",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Status Setup"
+    ],
+    "designIntent": "The cartridge is empty, the room is not: two Ink Blot through any Guard.",
+    "weakness": "No Hit or Momentum; the target can cleanse before Honor, and stacks above 3 are wasted.",
+    "example": "A clean target gets 2 Ink Blot: they lose 2 HP at the next Honor, then 1.",
+    "cost": 3,
+    "text": "When you use this: give the opponent 2 Ink Blot.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 0,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onPlay",
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
+        }
+      ],
+      "total": 2.5,
+      "marketEquivalent": 3,
+      "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
+      "printedAcquisitionCost": 3
+    }
+  }
+]
