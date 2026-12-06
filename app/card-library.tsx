@@ -14,6 +14,8 @@ import { dayNumber, isFeaturable, pickBySeed } from "./daily-card";
 import { prefersReducedMotion, usePaperToast, type ToastInput } from "./paper-toast-context";
 import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./personal-record";
 import { navigate, replaceRoute } from "./routing";
+import { EDITION_POLICY } from "./edition-policy";
+import type { Edition } from "./editions";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
@@ -293,15 +295,17 @@ function SealedEnvelope({ card, hint, rip }: { card: CardEntry; hint: string; ri
   </div>;
 }
 
-/** The Card Library's two printings: the First Printing catalog and the Second Printing's digital cards. */
-function PrintingSwitch({ edition }: { edition: "first-printing" | "second-printing" }) {
+/** The Card Library's two printings: the Second Printing (the main catalog) first, then the First Printing. */
+const PRINTING_TABS: [Edition, string, string][] = [["second-printing", "Second Printing", "The main catalog: redesigned digital cards"], ["first-printing", "First Printing", "The original printed catalog"]];
+function PrintingSwitch({ edition }: { edition: Edition }) {
+  const tabs = [...PRINTING_TABS].sort(([a], [b]) => Number(b === EDITION_POLICY.libraryEdition) - Number(a === EDITION_POLICY.libraryEdition));
   return <nav className="library-printings" aria-label="Printing">
-    {([["first-printing", "First Printing", "The printed catalog"], ["second-printing", "Second Printing", "Redesigned digital cards and packs"]] as const).map(([id, label, note]) =>
-      <button type="button" key={id} aria-current={edition === id ? "page" : undefined} onClick={() => navigate(id === "first-printing" ? { page: "cards" } : { page: "printing" })}><b>{label}</b><small>{note}</small></button>)}
+    {tabs.map(([id, label, note]) =>
+      <button type="button" key={id} aria-current={edition === id ? "page" : undefined} onClick={() => navigate({ page: "cards", edition: id })}><b>{label}</b><small>{note}</small></button>)}
   </nav>;
 }
 
-export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, edition = "first-printing" }: { cardId?: string; headerArt: string; edition?: "first-printing" | "second-printing" } & CardArt) {
+export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, edition = EDITION_POLICY.libraryEdition }: { cardId?: string; headerArt: string; edition?: Edition } & CardArt) {
   const art = useMemo<CardArt>(() => ({ imageUrlFor, hasArt }), [imageUrlFor, hasArt]);
   const [query, setQuery] = useState(""); const [type, setType] = useState(ALL); const [deck, setDeck] = useState(ALL);
   const [subtype, setSubtype] = useState(ALL); const [timing, setTiming] = useState(ALL); const [focusCost, setFocusCost] = useState(ALL);
@@ -374,7 +378,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   const filtersActive = Boolean(query || sourceFilter || binderOnly) || [type, deck, subtype, timing, focusCost].some((value) => value !== ALL);
   const openCard = (card: CardEntry) => navigate({ page: "cards", cardId: card.catalogId });
   const stepCard = (card: CardEntry | null) => { if (card) replaceRoute({ page: "cards", cardId: card.catalogId }); };
-  const closeCard = () => replaceRoute({ page: "cards" });
+  const closeCard = () => replaceRoute({ page: "cards", edition: "first-printing" });
   const openRandom = () => {
     const pool = filtered.length ? filtered : ALL_CARDS;
     openCard(pool[Math.floor(Math.random() * pool.length)]);
@@ -463,11 +467,12 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   const ledgerSnapshot: CollectionSnapshot = snapshot.mode === "preview" ? { ...snapshot, owns: (catalogId) => snapshot.owns(catalogId) || unsealed.has(catalogId) } : snapshot;
   const ceremonyRemaining = !ceremony ? 0 : ceremony.reprint ? ceremony.source.catalogIds.filter((catalogId) => !snapshot.foil(catalogId)).length : ceremony.source.catalogIds.filter(isSealedId).length;
 
-  if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><SectionHeader eyebrow="Card Library" title="The Second Printing. Same dojo, new paperwork." intro="Every redesigned card as a digital card. Collect them in their own booster series with the same Booster Tickets; every card is playable either way." art={headerArt} />
+  if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><SectionHeader eyebrow="Card Library · Second Printing" title="The Second Printing. Same dojo, new paperwork." intro={`Every redesigned card as a digital card, collected in its own booster series with the same Booster Tickets. ${EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs on the engine." : "Matches deal the First Printing until the rewritten cards are cleared for play."}`} art={headerArt} />
     <PrintingSwitch edition={edition} />
-    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded /></Suspense>
+    {pendingKits > 0 && <p className="library-printing-note" role="status">A Starter Kit is waiting for you on the First Printing tab. <button type="button" className="text-link" onClick={() => navigate({ page: "cards", edition: "first-printing" })}>Choose it →</button></p>}
+    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} /></Suspense>
   </main>;
-  return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
+  return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library · First Printing" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
     <PrintingSwitch edition={edition} />
     <div className="library-desk">
       <DailyFiling card={featured} art={art} onOpen={() => openCard(featured)} onRandom={openRandom} />

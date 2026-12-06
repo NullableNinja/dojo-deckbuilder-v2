@@ -1,4 +1,5 @@
 import cardsJson from "./data/cards.json";
+import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
 import { CANONICAL_RULES } from "./canonical-presentation";
 import type { SiteRoute } from "./routing";
 
@@ -165,20 +166,36 @@ const ruleResults = (term: string): SearchResult[] => ruleChapters.flatMap((chap
   return results;
 });
 
+/** Second Printing cards for search (names and families; full rules load with the Card Library). */
+const SECOND_PRINTING_CARDS = (secondPrintingCollectible as unknown as { cards: { sourceCatalogId: string; name: string; designType: string }[] }).cards;
+
 export function searchDojo(query: string): SearchResult[] {
   const term = normalizeSearchQuery(query);
   if (term.length < 2) return [];
 
-  const cards: SearchResult[] = cardData.cards
+  // The Second Printing is the Card Library's main catalog; its cards share catalog IDs with the First Printing, so each
+  // result names its printing and opens that printing's tab.
+  const secondPrinting: SearchResult[] = SECOND_PRINTING_CARDS
+    .filter((card) => normalizeSearchQuery(`${card.sourceCatalogId} ${card.name} ${card.designType}`).includes(term))
+    .map((card) => ({
+      type: "card",
+      title: card.name,
+      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}`,
+      body: `${card.name} ${card.designType}`,
+      identifier: `second-printing/${card.sourceCatalogId}`,
+      route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
+    }));
+  const firstPrinting: SearchResult[] = cardData.cards
     .filter((card) => cardSearchText(card).includes(term))
     .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `${card.catalogId} · ${card.cardType} · ${card.subtype}`,
+      detail: `First Printing · ${card.catalogId} · ${card.cardType} · ${card.subtype}`,
       body: cardSearchText(card),
       identifier: card.catalogId,
       route: { page: "cards", cardId: card.catalogId },
     }));
+  const cards = [...secondPrinting, ...firstPrinting];
 
   const glossary: SearchResult[] = ALL_GLOSSARY_ENTRIES
     .filter((entry) => normalizeSearchQuery(`${entry.term} ${entry.meaning}`).includes(term))

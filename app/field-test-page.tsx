@@ -12,7 +12,7 @@ import { matchReceipt } from "./career-match";
 import { PayrollReceipt } from "./career-payroll";
 import { useFaceOffBanter } from "./banter-runtime";
 import { readCollection } from "./collection";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer } from "./field-test";
@@ -30,9 +30,9 @@ type Card = { catalogId: string; name: string; cardType: string; stats?: Record<
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
 const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
-// The Field Test is dealt from the First Printing: its finds, Locker and shredder use that catalog, which the Second
-// Printing table does not carry yet, so a run plays the same whichever edition the rest of the site is set to.
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
+// The edition policy names the Field Test's printing (content/edition-policy.json): the First Printing until its finds,
+// Locker and shredder are rewritten for the Second Printing (docs/second-printing-backlog.md).
+const TABLE = () => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_CAP = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle")?.dailyMeritCap ?? 0;
 const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];

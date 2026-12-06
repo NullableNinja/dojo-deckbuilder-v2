@@ -6,7 +6,7 @@ import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { careerStore, economy, type Payroll } from "./career";
 import { PayrollReceipt } from "./career-payroll";
 import { readCollection } from "./collection";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { queueLaunch } from "./launch-queue";
 import { attemptsLeft, fileDamage, readReview, REVIEW, reviewFor, reviewSetup, spendAttempt, weekKey } from "./quarterly-review";
 import { navigate } from "./routing";
@@ -19,8 +19,8 @@ const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fig
 const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];
 const MILESTONES = economy.packs.earnRules.weeklyBoss?.milestones ?? [];
 const paidMilestone = (week: string, damage: number) => Boolean(careerStore.get().state?.receipts.some((entry) => entry.matchId === `weekly:${week}:${damage}`));
-// The review is dealt from the First Printing, like the Corporate Ladder: the same table for everyone.
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
+// The review is dealt in the printing the edition policy names for it (content/edition-policy.json): the same table for everyone.
+const TABLE = () => matchTable("weekly", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 
 function Milestones({ week, best }: { week: string; best: number }) {
   const top = MILESTONES.at(-1)?.damage ?? 1;

@@ -7,7 +7,7 @@ export const DAY_MS = 86_400_000;
 /** Daily Bout #1 is Nov 29, 2026 (UTC). */
 export const DAILY_EPOCH_DAY = Math.floor(Date.UTC(2026, 10, 29) / DAY_MS);
 export const DAILY_DIFFICULTY = "certified";
-/** The Daily Bout is the same fight for everyone, so it is pinned to the First Printing table (app/editions.ts). */
+/** The Daily Bout is the same fight for everyone: one table, in the printing the edition policy names (app/edition-policy.ts). */
 export const DAILY_TABLE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 
 export const utcDay = (now = Date.now()) => Math.floor(now / DAY_MS);

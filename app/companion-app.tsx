@@ -18,6 +18,8 @@ import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events
 import { paperScrollBehavior, ToastContext, usePaperToast, type ToastInput, type ToastKind } from "./paper-toast-context";
 import { SectionHeader } from "./section-header";
 import { CardLibrary } from "./card-library";
+import { libraryEditionFor } from "./edition-policy";
+import { HomeCardOfTheDay } from "./home-card-of-the-day";
 import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
 import { DetailModal } from "./detail-modal";
@@ -26,7 +28,7 @@ import { QuickstartSetup } from "./quickstart-setup";
 import { StoryPage } from "./story-page";
 import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
-import { dayNumber, isFeaturable, pickBySeed } from "./daily-card";
+import { dayNumber } from "./daily-card";
 import SearchPage from "./search-page";
 import DesignLab from "./design-lab";
 import SettingsPage from "./settings-page";
@@ -37,7 +39,6 @@ import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
-import { DailyClaim } from "./daily-claim";
 import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-ui";
 import { ModeCard } from "./mode-card";
 import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute } from "./routing";
@@ -212,7 +213,6 @@ const VIEW_LABELS: Record<SitePage, string> = {
   cases: "Case Files",
   personnel: "Personnel Files",
   kata: "Kata Problems",
-  printing: "Card Library",
   fieldtest: "The Corporate Ladder",
   jobs: "The Job Board",
   fundamentals: "The Fundamentals",
@@ -348,7 +348,6 @@ type HomeFighter = { card: CardEntry; art: string };
 const HOME_FIGHTERS: HomeFighter[] = cardData.cards
   .filter((card) => card.cardType === "Character")
   .flatMap((card) => { const art = FIGHTER_CUTOUTS[fighterSlug(card.name)]; return art ? [{ card, art }] : []; });
-const PRINTED_CARDS = cardData.cards.filter((card) => hasCardArt(card) && isFeaturable(card));
 // Today's pairing is the Daily Bout (app/daily-bout.ts); a shuffled pairing is an exhibition.
 const boutFor = (seed: number): [number, number] => boutPair(seed, HOME_FIGHTERS.length);
 const fighterStat = (card: CardEntry, key: string) => card.stats?.[key] ?? "—";
@@ -368,10 +367,8 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
   const careerSummary = useCareerSummary();
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
   const [boutSeed, setBoutSeed] = useState(dayNumber);
-  const [cardSeed, setCardSeed] = useState(dayNumber);
   const [left, right] = boutFor(boutSeed);
   const daily = boutSeed === dayNumber();
-  const featuredCard = pickBySeed(PRINTED_CARDS, cardSeed);
   if (!HOME_FIGHTERS.length) return null;
   return <main className="home-v3">
     {/* 1. The bout: two paper standees face off on a cut-paper stage. */}
@@ -390,7 +387,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
         <button type="button" className="bout-fight" onClick={() => daily ? launchDailyBout() : goTo("playtest")}>{daily ? "Fight the Daily Bout" : "Fight now"} <span aria-hidden="true">→</span></button>
         <button type="button" className="bout-shuffle" onClick={() => setBoutSeed((seed) => seed + 1)}><span aria-hidden="true">↻</span> Shuffle the bout</button>
         {daily && <button type="button" className="bout-daily-link" onClick={() => navigate({ page: "daily" })}>Daily #{dailyNumber(dayNumber())} · streaks and receipts</button>}
-        <p className="bout-note">{HOME_FIGHTERS.length} fighters on file · {cardData.total} cards · 4 formats · one very tired clipboard</p>
+        <p className="bout-note">{HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard</p>
       </div>
       <p className="sr-only" aria-live="polite">{HOME_FIGHTERS[left].card.name} versus {HOME_FIGHTERS[right].card.name}</p>
     </section>
@@ -407,18 +404,8 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* Card of the day + the paperwork pitch. */}
-    <section className="shell home-block cotd" aria-labelledby="cotd-title">
-      <div className="cotd-card"><button type="button" className="cotd-print" key={featuredCard.catalogId} data-card-motion="fold-in" onClick={() => navigate({ page: "cards", cardId: featuredCard.catalogId })} aria-label={`Open ${featuredCard.name} in the Card Library`}><img src={cardImageUrl(featuredCard)} alt="" decoding="async" /></button><span className="cotd-pin" aria-hidden="true" /></div>
-      <div className="cotd-copy">
-        <span className="home-block-tab" aria-hidden="true" />
-        <h2 id="cotd-title">Card of the day: <em>{featuredCard.name}</em></h2>
-        <p>{featuredCard.flavorText || featuredCard.rulesText || "Filed, stamped and ready for the mat."}</p>
-        <dl><div><dt>Type</dt><dd>{featuredCard.cardType}{featuredCard.subtype ? ` · ${featuredCard.subtype}` : ""}</dd></div><div><dt>Filing</dt><dd>{featuredCard.catalogId}</dd></div></dl>
-        {cardSeed === dayNumber() && <DailyClaim card={featuredCard} imageUrlFor={cardImageUrl} />}
-        <div className="cotd-actions"><button type="button" className="button primary" onClick={() => setCardSeed((seed) => seed + 1)}>Draw another <span aria-hidden="true">↻</span></button><button type="button" className="button ghost" onClick={() => goTo("cards")}>Browse all {cardData.total}</button></div>
-      </div>
-    </section>
+    {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
+    <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
 
     {/* Send them to the mat. */}
     <section className="home-final" aria-labelledby="final-title">
@@ -574,7 +561,7 @@ export default function CompanionApp() {
   // Once per visit, on the way in, remind the player that Booster Tickets are waiting. Never during a match or on the pages that already show them.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
   useEffect(() => {
-    if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "printing" || route.page === "collection") return;
+    if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "collection") return;
     try {
       if (window.sessionStorage.getItem("dojo-deckbuilder-v2:ddb-ticket-toast")) return;
       window.sessionStorage.setItem("dojo-deckbuilder-v2:ddb-ticket-toast", "1");
@@ -909,7 +896,7 @@ export default function CompanionApp() {
       {globalResults.length > 0 ? renderGlobalResults("global-results", "dojo-global-results") : <div className="search-palette-empty">{globalSearch.trim().length >= 2 ? <p>No matching filing number. Try a shorter search.</p> : <><span>Try a filing</span><div>{["Basic Jab", "Tempo", "Combo", "Belt", "Reaction"].map((hint) => <button type="button" key={hint} onClick={() => { setGlobalSearch(hint); searchInputRef.current?.focus(); }}>{hint}</button>)}</div></>}</div>}
       <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
     </div></div>}
-    <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage /></Suspense>}{route.page === "printing" && <CardLibrary edition="second-printing" headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && internalLabAvailable && <DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} />}{route.page === "lab" && !internalLabAvailable && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} theme={theme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onToggleTheme={toggleTheme} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
+    <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && internalLabAvailable && <DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} />}{route.page === "lab" && !internalLabAvailable && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} theme={theme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onToggleTheme={toggleTheme} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
     <nav className="thumb-bar" aria-label="Quick navigation">{MOBILE_BOTTOM_NAVIGATION.map((item) => { const active = navigationItemIsActive(item, route); return <button type="button" key={item.page} className={`thumb-bar-item${item.page === "playtest" ? " is-play" : ""}${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}><span aria-hidden="true">{item.mobileBottomIcon}</span><b>{item.shortLabel}</b></button>; })}</nav>
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
     {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}

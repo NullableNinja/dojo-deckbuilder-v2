@@ -1,0 +1,105 @@
+# Second Printing backlog: work that waits for the rewritten cards
+
+Status: **open**. Owner decision (Dec 6): build the plumbing now, move the matches later. The Second Printing's cards may be rewritten to the standards in `docs/card-writing-guidelines.md` (only 238 of 646 run today), so everything below waits for the rewritten set. Anything written against today's Second Printing card IDs or effects could be thrown away.
+
+## How the switch works
+
+- `content/edition-policy.json` → `"secondPrintingPlayable": false` is the one switch. `app/edition-policy.ts` reads it; every page that starts a match asks `app/match-edition.ts`, which asks the policy.
+- Setting it to `true` moves Quick Duel, the Play formats the Second Printing engine runs (`secondPrintingModes`, Quick Duel today), Fight a Friend, Personnel sparring, campaign chapters, the Daily Bout, the weekly Incident, Orientation and The Fundamentals to the Second Printing. It also locks the First Printing behind Clearance Level 5 for the player's own matches.
+- Activities whose content still names First Printing cards stay on the First Printing whatever the switch says. Their rule in the policy is `"first-printing"`, with a `waitsFor` pointing at an item below. When an item is done, change that activity's rule to `"main"`. That is the whole migration step for it.
+- Kata Problems stay on the First Printing for good (owner decision). Second Printing puzzles are a new set (item 1).
+- Saves, replays and postcards never ask the policy. They replay in the printing stamped on their setup.
+
+Each item lists where it lives, what it depends on, and what "done" looks like.
+
+---
+
+<a id="kata-problems"></a>
+## 1. Second Printing Kata Problems (at least 18)
+
+- **Where:** `content/kata-problems.json` (18 First Printing problems: positions built from First Printing catalog IDs), `app/kata-problems.ts` (setup and solver), `app/kata-page.tsx`, `app/kata-mat.tsx`, the ladder of rewards in `content/cosmetics.json` (`kata` and `clean` counts), the Bulletin's featured problem (`app/bulletin-board.tsx`).
+- **Depends on:** the rewritten Second Printing cards and their effect programs running in `engine/second-printing-game.mjs`. The solver (`solveProblem`) has to walk Second Printing positions, so `SecondPrintingGame` must support positions with every card a puzzle names (`engine/positions.mjs` looks cards up by catalog ID).
+- **Done looks like:** at least 18 new problems in their own set (for example `content/kata-problems-second-printing.json`, or an `edition` field on each problem), each solved by the solver in a test, with target HP equal to the best line. The Kata page shows the two sets as two tabs. The First Printing set stays playable and never locks. A new policy activity (for example `kata-second-printing`, rule `"main"`) decides the printing of the new set, and `problemSetup` stamps it. Reward counts decide whether both sets count toward the ladder.
+
+<a id="fundamentals"></a>
+## 2. The Fundamentals: Second Printing practice and techniques
+
+- **Where:** `content/fundamentals.json` (`kataIds` per examiner: links to the 18 First Printing problems), `app/fundamentals.ts` (`practiceFor`, `techniquesFor`: the First Printing cards those positions use, linked to the First Printing tab of the Card Library), `app/fundamentals-page.tsx`.
+- **Depends on:** item 1 (the Second Printing problems), and the rewritten cards for the technique lists.
+- **Done looks like:** each examiner recommends Second Printing practice (problems from item 1) and Second Printing techniques (links to `#cards/second-printing/<id>`) when the exam is dealt in the Second Printing (`editionFor("exam")`). First Printing exams keep today's links. The exam bouts themselves already follow the switch (rule `"main"`); they were checked to play to a finish on a Second Printing table.
+
+<a id="daily-tables"></a>
+## 3. The Daily Bout and weekly Incident tables
+
+- **Where:** `app/daily-bout.ts` (`DAILY_TABLE`, the day's seed and pairing), `app/daily-launch.ts`, `app/bulletin.ts` (`INCIDENTS`: house-rule and table variants), `app/bulletin-board.tsx`, the Daily page and its result strip.
+- **Depends on:** the rewritten cards. The tables are plain table options, and they already follow the switch (rule `"main"`). Every Incident was checked to play to a finish on today's Second Printing table. But the house rules (`market-scramble`, `fast-belts`, the balanced opening Market) were tuned on First Printing Markets, and the Second Printing Market is "every card that runs".
+- **Done looks like:** each Incident is re-checked on the rewritten Market: it still means what its notice says, and the notice is reworded where it doesn't. Decide whether the Daily Bout alternates printings or offers both (`docs/second-printing-plan.md`, Phase 8). If it does, add that rule to the policy rather than to the page. The Daily Bout's history keeps each result's printing, because sessions are stamped.
+
+<a id="corporate-ladder"></a>
+## 4. The Corporate Ladder (Field Test)
+
+- **Where:** `app/field-test.ts` (`MARKET`, `EQUIPMENT`, finds, Locker, shredder, `eliteReward`, incidents that deal cards: all First Printing catalog IDs), `content/field-test.json`, `app/field-test-page.tsx` (bout table), `app/field-test-story.ts` and `app/bout-reel.ts` (card names from the First Printing catalog).
+- **Depends on:** the rewritten cards. The Second Printing reuses First Printing catalog IDs for different cards, so a find named by ID would deal a different card, or none.
+- **Done looks like:** the run's finds, Locker, elite rewards and shredder draw from the printing the run is dealt in, recorded on the run when it starts, so a run never mixes printings. Stories and reels name cards from that printing's catalog. Then policy activity `field-test` changes to rule `"main"`, and `tests/field-test.test.mjs` runs a whole seeded run on each printing.
+
+<a id="quarterly-review"></a>
+## 5. The Quarterly Review
+
+- **Where:** `content/quarterly-review.json` (the boss's Equipment by First Printing catalog ID), `app/quarterly-review.ts` (`reviewSetup` position), `app/quarterly-review-panel.tsx`.
+- **Depends on:** the rewritten cards (Second Printing Equipment that runs).
+- **Done looks like:** the review's Equipment list names cards of the printing it is dealt in, for example a list per printing. Every week's setup builds a session on that printing in a test. Then `weekly` changes to rule `"main"`. Today's check: the review's Equipment is unknown to the Second Printing (`Position seat 1 equipment: unknown card`).
+
+<a id="job-board"></a>
+## 6. The Job Board (fought and dispatched)
+
+- **Where:** `content/job-board.json` (twists with `opponentEquipment` and `yourEquipment` by First Printing catalog ID; 7 of the twisted contracts name cards the Second Printing does not deal at all, and the rest would deal different cards under the same ID), `app/job-board.ts` (`contractSetup`, `twistLines` names cards from the First Printing), `app/job-dispatch.ts` and `app/job-dispatch-panel.tsx` (field kits from First Printing booster packs, kit card names).
+- **Depends on:** the rewritten cards.
+- **Done looks like:** twists and dispatch kits name cards of the printing the contract is dealt in, and their brief text matches. A test builds every contract (fought and dispatched) on each printing. Then `contract` and `dispatch` change to rule `"main"`.
+
+<a id="card-forge"></a>
+## 7. The Card Forge test bench
+
+- **Where:** `app/card-forge-page.tsx` (test bench table with `customCards` and the `status-effects` module), `app/forge-*.ts`, `engine/custom-cards.mjs`, `content/card-forge.json`.
+- **Depends on:** a decision on what a forged Second Printing card is: an effect program from the closed lists in `docs/card-writing-guidelines.md`, run by `engine/effect-program.mjs`. It also needs `SecondPrintingGame` to accept custom cards.
+- **Done looks like:** the Forge builds Second Printing card programs (the same menu, written as triggers, conditions and effects), the test bench deals them on the Second Printing engine, and forged codes record their printing. Then `forge` changes to rule `"main"`. First Printing forged codes keep opening on the First Printing.
+
+<a id="orientation"></a>
+## 8. Orientation Day and the Quick Start
+
+- **Where:** `app/orientation.ts` (seed 5 is chosen for "two Attacks and three Defenses in the opening hand"; lessons on Practice, Junk, Combos and the Market), `app/orientation-coach.tsx`, `app/quickstart-setup.tsx` and Quick Start in `app/companion-app.tsx` (examples).
+- **Depends on:** the rewritten cards and Second Printing Combos (`comboRequirements` is empty in the Second Printing data today, so the Combo lesson never appears).
+- **Done looks like:** Orientation's seed is re-chosen so the opening hand teaches the same things on the Second Printing, every lesson's trigger is reachable there (a test plays the scripted path), and Quick Start examples name Second Printing cards where they name any. Orientation already follows the switch (rule `"main"`); until this lands, check it by hand before flipping.
+
+<a id="starter-and-rules-copy"></a>
+## 9. Starter-deck lessons, glossary and rules examples
+
+- **Where:** `content/rules.json` and `app/data/rules.json` (examples name *Parking Lot Behind the Dojo*, *Swan Song*, *Wild Swing* and *Witness Protection Stance*, plus the starter cards), the glossary in `app/canonical-presentation.ts`, the starter deck in `content/dojo-game.json` (canonical in both printings today, as `createSecondPrintingData` keeps starters and fighters), story copy in `content/world-story.json` and `app/data/living-dojo/` (card lore links by First Printing catalog ID, `cardLore` in Personnel Files).
+- **Depends on:** the rewritten cards, and whether the Second Printing keeps the First Printing starter deck.
+- **Done looks like:** every rules example and glossary entry that names a non-starter card either names a card in both printings or says which printing it means. Card lore links open the printing they describe (`#cards/<id>` is the First Printing; `#cards/second-printing/<id>` is the Second). If the starter deck changes, the starter lessons are rewritten with it.
+
+<a id="collection"></a>
+## 10. Collection, packs and the Card of the Day
+
+- **Where:** `content/packs.json` (`secondPrinting` mirror series: each First Printing booster mirrored by catalog ID), `content/editions/second-printing/collectible.json` (generated), `engine/collection.mjs`, `app/home-card-of-the-day.tsx` (Home's Card of the Day is drawn from the Second Printing and claimed as `SP:<id>`), `app/daily-claim.tsx`, the First Printing tab's own Card of the Day (`app/card-library.tsx`).
+- **Depends on:** the rewritten card list. Mirror series follow First Printing booster membership by ID, so a rewrite that changes IDs or families changes which pack holds what.
+- **Done looks like:** Second Printing series are defined by the rewritten set (their own list, not mirrors by ID, if the IDs stop lining up). Cards already claimed as `SP:<id>` keep a home through `app/data/catalog-migrations.json` or an equivalent, so no collection loses cards. Search (`app/search.ts`) reads the rewritten card list, including rules text, not only names.
+
+<a id="other-modes"></a>
+## 11. Other formats on the Second Printing engine
+
+- **Where:** `engine/second-printing-game.mjs` (Quick Duel only), `content/edition-policy.json` (`secondPrintingModes`), `app/engine-session.ts`.
+- **Depends on:** the engine learning Tag Team, Free-for-All (Standard Clash) and Boss Fight (Dojo Drama, which also runs Case Files) with the rewritten cards, and the 45 Boss pieces' programs.
+- **Done looks like:** each mode is added to `secondPrintingModes` once it runs with tests (seeded matches repeat exactly; saves replay). Until then those formats deal the First Printing even when the Second Printing is picked, and Play's Step 3 says so. The v1.7 module preview is retired, so there is no in-between.
+
+<a id="card-ids-in-code"></a>
+## 12. Other places wired to First Printing card IDs or effects
+
+Each of these reads the First Printing catalog (`app/data/cards.json`) and keeps working on the First Printing, but would show the wrong card for a Second Printing match:
+
+- `app/bulletin-board.tsx`: the featured Kata Problem (follows item 1).
+- `app/personnel-page.tsx`: favourite filings and card lore (`clashCardByCatalogId`, `#cards/<id>`).
+- `app/career-match.ts` / `engine/card-stamps.mjs`: stamps use `SP:` keys only for Second Printing Quick Duel (`playsSecondPrinting`). Any new mode on the Second Printing engine must stamp `SP:` keys too.
+- The classic mat (`app/playtest.tsx`, the retiring "Classic mat" engine) and its runtime modules (`app/defense-effect-resolvers.ts`, `app/equipment-structured.ts`) are First Printing by design. They should be retired, not ported.
+- `scripts/balance-report.mjs` and `docs/BALANCE.md` measure the First Printing. A Second Printing balance pass belongs to Phase 7 of `docs/second-printing-plan.md`.
+
+**Done looks like:** each of these either reads the printing of the match or card it shows, or is retired.

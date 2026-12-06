@@ -1,6 +1,7 @@
 // Orientation Day's launch hand-off and its "done" flag, kept light so Home and Quick Start can import it.
 import { ORIENTATION } from "./orientation.ts";
 import { queueLaunch } from "./launch-queue.ts";
+import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
@@ -21,7 +22,7 @@ export function completeOrientation(won: boolean) {
 }
 
 export function launchOrientation() {
-  queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: { ...ORIENTATION.table, houseRules: [] }, difficulty: ORIENTATION.difficulty, event: { kind: "orientation" } });
+  queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" } });
   navigate({ page: "playtest" });
 }
 

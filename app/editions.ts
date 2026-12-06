@@ -1,21 +1,26 @@
 // Editions (docs/second-printing-plan.md): one engine, two printings of the game.
 // - First Printing: the canonical 597 cards and rules, with none of the v1.7 test modules (no status effects, no
 //   durability, no v1.7 cards or retunes).
-// - Second Printing (preview): today, the canonical game with every v1.7 module on; it becomes the combat-v3 card
-//   pack (redesign/combat-v3) as the engine learns to run it.
+// - Second Printing: the redesigned combat-v3 cards on their own engine (engine/second-printing-game.mjs), which runs
+//   Quick Duel today. A mode it cannot run yet plays the First Printing; the edition policy decides that
+//   (app/edition-policy.ts). The v1.7 "module preview" (First Printing cards with every v1.7 module on) is retired
+//   (owner decision, Dec 6); older saves played on it still replay, because their table carries its modules.
 // An edition is a data and rules switch recorded in the session setup, so saves, replays, postcards and shared
-// events always rebuild the same game. Shared events (Daily Bout, the weekly Incident, Kata Problems, Orientation)
-// are pinned to First Printing so everyone plays the same table. The player's choice lives on this device.
+// events always rebuild the same game. Which printing a new match deals is decided by the edition policy
+// (app/edition-policy.ts, content/edition-policy.json), never here. The player's pick lives on this device.
 import { useSyncExternalStore } from "react";
 import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 
 export type Edition = "first-printing" | "second-printing";
 export const EDITION_IDS: Edition[] = ["first-printing", "second-printing"];
-export const DEFAULT_EDITION: Edition = "first-printing";
+/** The printing of a save, invite or table that carries no label: everything before editions was First Printing. */
+export const LEGACY_EDITION: Edition = "first-printing";
+/** The card pack a Second Printing table names (`table.printing`). */
+export const SECOND_PRINTING_PACK = "combat-v3";
 
 export const EDITIONS: Record<Edition, { name: string; short: string; blurb: string; preview: boolean }> = {
   "first-printing": { name: "First Printing", short: "1st", blurb: "The original cards and rules. No status effects or item wear: the classic game.", preview: false },
-  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned game. Quick Duel deals the redesigned cards that already run on the engine, with status effects like Ink Blot and Scorch and item wear; other modes preview the statuses on the original cards. In preview while the rest of the new set is wired in.", preview: true },
+  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch and item wear. Quick Duel for now; the other formats deal the First Printing until the engine runs them.", preview: true },
 };
 
 export const editionName = (edition: Edition) => `${EDITIONS[edition].name}${EDITIONS[edition].preview ? " (preview)" : ""}`;
@@ -23,48 +28,52 @@ export const isEdition = (value: unknown): value is Edition => value === "first-
 
 type Table = { experiments?: { modules: string[]; exclude?: string[] }; printing?: string } & Record<string, unknown>;
 
-/** The v1.7 modules an edition switches on (undefined: none). */
-export const editionExperiments = (edition: Edition) => edition === "second-printing" ? { ...STANDARD_EXPERIMENTS, modules: [...STANDARD_EXPERIMENTS.modules] } : undefined;
-
 /**
- * A table for this edition: the same options, with the edition's modules on (or removed for First Printing).
- * Second Printing also names its card pack (`printing: "combat-v3"`): Quick Duel then plays the redesigned cards that
- * run on the engine (engine/second-printing-game.mjs); other modes keep the v1.7 modules until they are ported.
+ * A table for this edition: the same options, with any v1.7 modules removed. A Second Printing table names its card
+ * pack (`printing: "combat-v3"`), which the Second Printing engine plays. A page that wants a module on purpose (the
+ * Card Forge's status layer) adds it after this call.
  */
 export function withEdition<T extends Table>(table: T, edition: Edition): T {
   const { experiments: _drop, printing: _printing, ...rest } = table;
-  const experiments = editionExperiments(edition);
-  return (experiments ? { ...rest, experiments, printing: "combat-v3" } : rest) as T;
+  return (edition === "second-printing" ? { ...rest, printing: SECOND_PRINTING_PACK } : rest) as T;
 }
 
-/** The edition a setup was played in. Older saves have no label: a table with v1.7 modules on was Second Printing. */
-export function editionOf(setup: { edition?: unknown; table?: { experiments?: { modules?: string[] }; printing?: unknown } | null }): Edition {
+type SetupLike = { edition?: unknown; mode?: string; variant?: unknown; table?: { experiments?: { modules?: string[] }; printing?: unknown } | null };
+
+/** Whether a setup is played by the Second Printing engine: its pack at a mode that engine runs (Quick Duel today). */
+export const playsSecondPrintingPack = (setup: SetupLike) => setup.table?.printing === SECOND_PRINTING_PACK && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
+
+/**
+ * The edition a setup was played in. A stamped label wins (older module-preview saves keep theirs). Unlabelled: the
+ * Second Printing pack at a mode its engine runs, or (older saves) a table with the whole v1.7 module set on, was
+ * Second Printing; anything else, including a First Printing table with one module (the Card Forge), is First Printing.
+ */
+export function editionOf(setup: SetupLike): Edition {
   if (isEdition(setup.edition)) return setup.edition;
-  // A First Printing table may switch on a single module (the Card Forge's status layer); the Second Printing names its
-  // card pack, and older saves switched on the whole standard set.
-  if (setup.table?.printing === "combat-v3") return "second-printing";
+  if (playsSecondPrintingPack(setup)) return "second-printing";
   const modules = new Set(setup.table?.experiments?.modules ?? []);
-  return modules.size && STANDARD_EXPERIMENTS.modules.every((id) => modules.has(id)) ? "second-printing" : "first-printing";
+  return modules.size && STANDARD_EXPERIMENTS.modules.every((id) => modules.has(id)) ? "second-printing" : LEGACY_EDITION;
 }
 
-// ---------- The player's choice on this device ----------
+// ---------- The player's pick on this device ----------
+// Only a pick: the edition policy decides whether it applies (app/match-edition.ts). null: no pick yet.
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-edition-v1";
 const listeners = new Set<() => void>();
-let cached: Edition | null = null;
+let cached: Edition | null | undefined;
 
-export function readEdition(): Edition {
-  if (cached) return cached;
-  try { const saved = window.localStorage.getItem(KEY); cached = isEdition(saved) ? saved : DEFAULT_EDITION; } catch { cached = DEFAULT_EDITION; }
+export function readEditionPick(): Edition | null {
+  if (cached !== undefined) return cached;
+  try { const saved = window.localStorage.getItem(KEY); cached = isEdition(saved) ? saved : null; } catch { cached = null; }
   return cached;
 }
 
 export function saveEdition(edition: Edition) {
   cached = edition;
-  try { window.localStorage.setItem(KEY, edition); } catch { /* storage blocked: the choice lasts this visit */ }
+  try { window.localStorage.setItem(KEY, edition); } catch { /* storage blocked: the pick lasts this visit */ }
   for (const listener of listeners) listener();
 }
 
-export function useEdition(): Edition {
-  return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readEdition, () => DEFAULT_EDITION);
+export function useEditionPick(): Edition | null {
+  return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readEditionPick, () => null);
 }

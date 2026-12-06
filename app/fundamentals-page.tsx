@@ -6,7 +6,7 @@ import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
 import { certified, EXAMINERS, examOpen, examSetup, FUNDAMENTALS, passedCount, practiceFor, readFundamentals, techniquesFor, type Examiner } from "./fundamentals";
 import { launchKata } from "./kata-launch";
@@ -17,8 +17,8 @@ import "./fundamentals.css";
 
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-// Exams are dealt from the First Printing with Locations off: a plain table for learning.
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
+// Exams are dealt with Locations off (a plain table for learning), in the printing the edition policy names.
+const TABLE = () => matchTable("exam", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 
 function ExaminerCard({ examiner, index, fighterId, open, passed, attempts }: { examiner: Examiner; index: number; fighterId: string; open: boolean; passed: boolean; attempts: number }) {
   const portrait = fighterIllustrationUrl({ name: examiner.name, catalogId: "" });
