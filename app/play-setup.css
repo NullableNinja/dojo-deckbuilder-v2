@@ -231,6 +231,9 @@
   .play-switch-list { display: grid; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
   .play-switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 10px 12px; border: 0; background: transparent; color: var(--pf-ink); text-align: left; cursor: pointer; }
   .play-switch + .play-switch { border-top: 1px solid var(--pf-line); }
+  /* The Forge Five row: a brass-ruled switch (the player's own cards in the Market) and its link to the Card Forge. */
+  .play-forge-five { display: grid; margin-top: 12px; border: 1px solid var(--pf-line); border-left: 4px solid var(--pf-brass); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+  .play-forge-five__edit { justify-self: start; margin: 0 12px 8px; }
   .play-switch:hover { background: var(--pf-surface-raised); }
   .play-switch:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: -3px; }
   .play-switch[aria-disabled="true"] { cursor: not-allowed; }

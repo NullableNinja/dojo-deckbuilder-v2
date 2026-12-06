@@ -66,6 +66,8 @@ export function createEconomy(packs, cards, stamps = null) {
   // Printings cleared for play on the level track (an "unlock-edition" reward); a printing with no such reward needs none.
   const editionLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-edition" && !editionLevel.has(reward.edition)) editionLevel.set(reward.edition, level);
+  // Forge Five slots opened on the level track (a "forge-slot" reward), in slot order: the level each slot opens at.
+  const forgeSlotLevels = levels.flatMap(({ level, rewards }) => rewards.filter((reward) => reward.kind === "forge-slot").map(() => level));
 
   // ---- Levels -------------------------------------------------------------------------------
   /** Clearance Level for a Merit total. */
@@ -134,6 +136,16 @@ export function createEconomy(packs, cards, stamps = null) {
   function editionUnlocked(state, edition) {
     if (unlockEverything || !editionLevel.has(edition)) return true;
     return levelFor(state.merit) >= editionLevel.get(edition);
+  }
+
+  /**
+   * The Forge Five slots this profile has opened: one for each "forge-slot" reward at or below its Clearance Level
+   * (every one when everything is unlocked). Derived from Merit, like a cleared printing. No profile (null): Level 1's.
+   */
+  function forgeSlotsOpen(state) {
+    if (unlockEverything) return forgeSlotLevels.length;
+    const level = state ? levelFor(state.merit) : levels[0].level;
+    return forgeSlotLevels.filter((opensAt) => opensAt <= level).length;
   }
 
   /** How a card, Character or Boss is obtained, for sealed envelopes and the Dossier. */
@@ -682,7 +694,7 @@ export function createEconomy(packs, cards, stamps = null) {
 
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
-    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, unlockSource,
+    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
     collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };

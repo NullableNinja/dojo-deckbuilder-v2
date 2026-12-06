@@ -123,7 +123,7 @@ export function buildCustomCard(menu, spec) {
   const kind = menu.kinds[spec.kind];
   const card = {
     catalogId: spec.catalogId, id: spec.catalogId.toLowerCase(), name: spec.name.trim(), cardType: "Technique", subtype: spec.kind, category: spec.kind,
-    // Its own deck: never in the Market, and never filtered by a career card pool.
+    // Its own deck: never filtered by a career card pool, and in the Market only when the table places it there.
     deck: "Forge", fpCost: customCardCost(menu, spec), focusValue: menu.focusValue, zone: kind.zone ? spec.zone : null, timing: kind.timing,
     rulesText: customCardText(menu, spec), flavorText: typeof spec.flavor === "string" ? spec.flavor.slice(0, 140) : "",
     stats: kind.stat ? { [kind.stat]: String(spec.power) } : {}, tags: [spec.kind, "Forge"], custom: true, image: null, art: cleanArt(spec.art),
@@ -156,11 +156,28 @@ export function applyCustomCards(data, specs) {
   return patched;
 }
 
-/** The table option: up to 12 specs, or null. Their content is checked when the table is built. */
-export function normaliseCustomCardsOption(requested) {
+/** Where a table's custom cards go: "deck" (a seat's deck, by position: the Forge's test bench) or "market". */
+export const CUSTOM_CARD_PLACEMENTS = Object.freeze(["deck", "market"]);
+/** The menu's Market numbers (content/card-forge.json `market`), with the plan's defaults for an older menu. */
+export const marketRules = (menu) => ({ copiesEach: 1, openingRow: 1, maxCards: 5, ...(menu?.market ?? {}) });
+
+/** The placement option: "deck" unless the table asks for "market"; anything else is refused. */
+export function normaliseCustomCardPlacement(requested) {
+  if (requested === undefined || requested === null) return "deck";
+  if (!CUSTOM_CARD_PLACEMENTS.includes(requested)) throw new Error(`Table option customCardPlacement must be one of ${CUSTOM_CARD_PLACEMENTS.join(", ")}`);
+  return requested;
+}
+
+const MAX_TABLE_SPECS = 12;
+/**
+ * The table option: up to 12 specs, or null. Their content is checked when the table is built. A Market-placed table
+ * keeps only the first `market.maxCards` (the Forge Five): any more are cut, in the order they came.
+ */
+export function normaliseCustomCardsOption(requested, placement = "deck", menu = null) {
   if (requested === undefined || requested === null) return null;
-  if (!Array.isArray(requested) || requested.length > 12 || requested.some((spec) => !spec || typeof spec !== "object")) throw new Error("Table option customCards must be an array of up to 12 card specs");
-  return requested.length ? requested.map((spec) => ({ ...spec, effects: (spec.effects ?? []).map((entry) => ({ id: entry.id, amount: entry.amount })) })) : null;
+  if (!Array.isArray(requested) || requested.length > MAX_TABLE_SPECS || requested.some((spec) => !spec || typeof spec !== "object")) throw new Error(`Table option customCards must be an array of up to ${MAX_TABLE_SPECS} card specs`);
+  const kept = placement === "market" ? requested.slice(0, marketRules(menu).maxCards) : requested;
+  return kept.length ? kept.map((spec) => ({ ...spec, effects: (spec.effects ?? []).map((entry) => ({ id: entry.id, amount: entry.amount })) })) : null;
 }
 
 /** The comparable part of an effect record: a status by name, anything else by its action. */

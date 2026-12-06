@@ -6,9 +6,9 @@
  */
 
 import { normaliseExperimentsOption } from "./experiments.mjs";
-import { normaliseCustomCardsOption } from "./custom-cards.mjs";
+import { normaliseCustomCardPlacement, normaliseCustomCardsOption } from "./custom-cards.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "houseRules", "cardPool", "experiments", "customCards"]);
+export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "houseRules", "cardPool", "experiments", "customCards", "customCardPlacement"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -70,9 +70,10 @@ function resolveCardPool(requested) {
 /**
  * Merge the requested table options with the canonical defaults.
  * Unknown option ids are rejected so a typo never silently plays a different game, and so is a house rule that is
- * not part of the table's edition (a variant's `editions`).
+ * not part of the table's edition (a variant's `editions`). `forgeMenu` (content/card-forge.json, data.forge) caps how
+ * many custom cards a Market-placed table brings.
  */
-export function resolveTableOptions(definition, requested = {}, edition = DEFAULT_EDITION) {
+export function resolveTableOptions(definition, requested = {}, edition = DEFAULT_EDITION, forgeMenu = null) {
   const declared = optionDefinitions(definition);
   for (const id of Object.keys(requested ?? {})) if (!TABLE_OPTION_IDS.includes(id)) throw new Error(`Unknown table option ${id}`);
   const options = {
@@ -88,9 +89,12 @@ export function resolveTableOptions(definition, requested = {}, edition = DEFAUL
   // Experiments (engine/experiments.mjs) are recorded only when some are on, for the same reason.
   const experiments = normaliseExperimentsOption(requested?.experiments);
   if (experiments) options.experiments = experiments;
-  // Custom cards (engine/custom-cards.mjs, the Card Forge's) likewise only when a table brings some.
-  const customCards = normaliseCustomCardsOption(requested?.customCards);
+  // Custom cards (engine/custom-cards.mjs, the Card Forge's) likewise only when a table brings some, and their
+  // placement only when it is the Market: a table that deals them into a deck records exactly what it did before.
+  const placement = normaliseCustomCardPlacement(requested?.customCardPlacement);
+  const customCards = normaliseCustomCardsOption(requested?.customCards, placement, forgeMenu);
   if (customCards) options.customCards = customCards;
+  if (customCards && placement === "market") options.customCardPlacement = placement;
   return options;
 }
 

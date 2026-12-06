@@ -1,9 +1,12 @@
 // The profile bundle: everything this browser keeps for the player in one portable package (career, card stamps and
 // foils, Personnel, Kata, Field Test, Living Dojo, banter memory, settings, the Forge binder...). It travels three
 // ways: a save file, a transfer code (and QR), and automatic backups kept on this device. Loading a bundle merges
-// the career (nothing is ever removed from it) and replaces the rest, after backing this browser up first.
+// the career (nothing is ever removed from it) and replaces the rest, after backing this browser up first. The Forge
+// binder travels as text (store v3; an older bundle's v1 binder is migrated as it loads). Pictures uploaded to forged
+// cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
 import { CAREER_KEY, careerStore, crc32, economy, parseStoredRecord } from "./career.ts";
+import { withBinderV3 } from "./forge-binder.ts";
 
 export const PREFIX = "dojo-deckbuilder-v2:";
 /** Never carried: one-shot hand-offs, caches, internal tools and the career's own backup copy. */
@@ -117,7 +120,7 @@ export async function loadBundle(bundle: ProfileBundle, storage: Storage = windo
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
   await saveBackup("before-load");
   // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
-  const writes = Object.entries(bundle.keys).filter(([key]) => key !== CAREER && !SKIP.has(key));
+  const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && !SKIP.has(key));
   const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);
   try {
     for (const [key, value] of writes) storage.setItem(PREFIX + key, value);

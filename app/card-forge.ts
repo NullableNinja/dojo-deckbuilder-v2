@@ -15,7 +15,8 @@ export type ForgeDesign = {
   v: 2;
   name: string; kind: ForgeKind; zone: string; power: number; effects: ForgeEffect[];
   flavor: string; scene: Scene; foil: boolean;
-  /** An uploaded picture as a small data URL (this device only; never in a share code). */
+  /** An uploaded picture: a small data URL while on the desk, or `idb:<uid>` once the binder has stored it in
+   * IndexedDB (app/forge-pictures.ts). This device only; never in a share code or a binder file. */
   picture?: string | null;
 };
 export type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string; status?: string; help?: string };
@@ -53,6 +54,9 @@ export function blankDesign(): ForgeDesign {
   return { v: 2, name: "Unpaid Overtime Uppercut", kind: "Attack", zone: "High", power: 3, effects: [{ id: "draw", amount: 1 }], flavor: "Clocked out. Swung anyway.", scene: sceneFromCast(["ILL-ALICE", "ILL-DUMMY"]), foil: false, picture: null };
 }
 
+/** An uploaded picture as a data URL, or a binder's stored picture ref; anything else is dropped. */
+const cleanPicture = (picture: unknown) => typeof picture === "string" && ((picture.startsWith("data:image/") && picture.length < 400_000) || /^idb:[A-Z0-9]{8}$/.test(picture)) ? picture : null;
+
 type Legacy = { designType?: string; rail?: { label?: string; value?: string }[]; cast?: string[] };
 /** Keep a design within the menu, whatever it came from (a share code, an old free-text design, an old save). */
 export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefined): ForgeDesign {
@@ -81,13 +85,16 @@ export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefi
     // Designs from before scenes picked up to two cast members: they become a scene of the two, facing each other.
     scene: raw.scene ? cleanScene(raw.scene) : sceneFromCast(Array.isArray(raw.cast) ? raw.cast : []),
     foil: Boolean(raw.foil),
-    picture: typeof raw.picture === "string" && raw.picture.startsWith("data:image/") && raw.picture.length < 400_000 ? raw.picture : null,
+    picture: cleanPicture(raw.picture),
   };
 }
 
-/** The design as the engine's card spec (engine/custom-cards.mjs). `slot` keeps several forged cards apart. */
-export const specOf = (design: ForgeDesign, slot = 1) => ({
-  catalogId: `FORGE-${slot}`, name: design.name, kind: design.kind, effects: design.effects, flavor: design.flavor, art: { scene: design.scene },
+/**
+ * The design as the engine's card spec (engine/custom-cards.mjs). `uid` keeps several forged cards apart: a binder
+ * design's own uid (app/forge-binder.ts), or a slot number on the test bench.
+ */
+export const specOf = (design: ForgeDesign, uid: string | number = 1) => ({
+  catalogId: `FORGE-${uid}`, name: design.name, kind: design.kind, effects: design.effects, flavor: design.flavor, art: { scene: design.scene },
   ...(FORGE_MENU.kinds[design.kind].zone ? { zone: design.zone, power: design.power } : {}),
 });
 /** Whether these designs need the status layer on their table (a status effect among them). */
@@ -95,17 +102,20 @@ export const needsStatuses = (designs: ForgeDesign[]) => customCardsNeedStatuses
 export const costOf = (design: ForgeDesign) => customCardCost(FORGE_MENU, specOf(design)) as number;
 export const rulesOf = (design: ForgeDesign) => customCardText(FORGE_MENU, specOf(design)) as string;
 
-/** The design as a CardFace card: the very card the engine builds, with your art. */
-export function faceOf(design: ForgeDesign) {
+/** The design as a CardFace card: the very card the engine builds, with your art (`pictureUrl`: a stored picture, loaded). */
+export function faceOf(design: ForgeDesign, pictureUrl?: string | null) {
   const { card } = buildCustomCard(FORGE_MENU, specOf(design)) as { card: { fpCost: number; focusValue: number; rulesText: string } };
   const kind = FORGE_MENU.kinds[design.kind];
   return {
     catalogId: "FORGE", name: design.name, designType: design.kind, fpCost: card.fpCost, focusValue: card.focusValue,
     rail: railOf(design.kind, String(design.power), design.zone),
     triggerLabel: design.effects.length ? kind.triggerLabel : null, limitLabel: null, rulesText: card.rulesText, flavorText: design.flavor || null,
-    art: { scene: design.scene }, artUrl: design.picture ?? null, series: "Card Forge",
+    art: { scene: design.scene }, artUrl: pictureUrl ?? (design.picture?.startsWith("data:") ? design.picture : null), series: "Card Forge",
   };
 }
+
+/** A design as a card face, with its stored picture once loaded (`pictures` by uid), else any inline one. */
+export const faceFor = (design: ForgeDesign, pictures: Record<string, string>) => faceOf(design, design.picture?.startsWith("idb:") ? pictures[design.picture.slice(4)] ?? null : undefined);
 
 /** The stat rail: power and zone for an Attack or Defense; a Kata names its timing instead. */
 function railOf(kind: ForgeKind, power: string, zone: string | null | undefined) {
@@ -141,18 +151,7 @@ export function decodeDesign(code: string): ForgeDesign | null {
   try { return cleanDesign(JSON.parse(fromBase64Url(code.slice(3)))); } catch { return null; }
 }
 
-// ---------- The binder on this device ----------
+// ---------- Test matches ----------
 
-const KEY = "dojo-deckbuilder-v2:paper-fu-forge-v1";
-export const BINDER_SIZE = 24;
-/** How many binder designs a binder match deals, and how many copies of each. */
+/** How many binder designs a binder test match deals, and how many copies of each. */
 export const BINDER_MATCH = { designs: 6, copies: 2 };
-export type Saved = { id: string; savedAt: string; design: ForgeDesign };
-export function readBinder(): Saved[] {
-  try { const list = JSON.parse(window.localStorage.getItem(KEY) ?? "[]"); return Array.isArray(list) ? list.map((entry) => ({ id: String(entry.id), savedAt: String(entry.savedAt), design: cleanDesign(entry.design) })).slice(0, BINDER_SIZE) : []; } catch { return []; }
-}
-export function writeBinder(list: Saved[]): { ok: boolean; list: Saved[] } {
-  const trimmed = list.slice(0, BINDER_SIZE);
-  try { window.localStorage.setItem(KEY, JSON.stringify(trimmed)); return { ok: true, list: trimmed }; }
-  catch { return { ok: false, list: readBinder() }; }
-}

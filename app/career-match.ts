@@ -4,22 +4,29 @@ import { usageKey } from "../engine/card-stamps.mjs";
 import { careerStore, matchIdFor, type CareerStore, type MatchReceipt, type Payroll } from "./career.ts";
 import { playsSecondPrinting, type EngineSession } from "./engine-session.ts";
 import { eventPays } from "./match-events.ts";
-
+import { forgedCardIds, marketForged } from "./forge-five.ts";
 
 type SeatFacts = { id: number; team?: number | string; isBoss?: boolean };
 type BossFacts = { stageIndex?: number; bossRules?: { stages: { id: string }[] } };
 
-/** What the earn rules need to know about a finished match, or null while it is still running. */
+/**
+ * The Card Forge's test bench: forged cards dealt into a deck. It never pays. Forged cards placed in the Market (the
+ * Forge Five, app/forge-five.ts) are part of an ordinary match, and it pays as usual.
+ */
+export const isTestBench = (table: SessionSetupTable) => Boolean(table?.customCards?.length) && !marketForged(table);
+type SessionSetupTable = EngineSession["setup"]["table"];
+
 /** The cards a seat played in this match (Attacks and support cards; not the starter deck), by card-stamp key. */
 export function cardsPlayed(session: EngineSession, seat: number): Record<string, number> {
   // A class name would not survive minification; the setup says which cards were on the table.
   const edition = playsSecondPrinting(session.setup) ? "second-printing" : "first-printing";
   const played: Record<string, number> = {};
+  const forged = forgedCardIds(session.setup.table);
   for (const decision of session.decisions ?? []) {
     if (decision.kind !== "action" || decision.action.playerId !== seat || !decision.action.cardId) continue;
     if (decision.action.type !== "play-attack" && decision.action.type !== "play-card") continue;
     const catalogId = decision.action.cardId.split("#")[0];
-    if (catalogId.startsWith("DDB-STA-")) continue;
+    if (catalogId.startsWith("DDB-STA-") || forged.has(catalogId)) continue;
     const key = usageKey(catalogId, edition);
     played[key] = (played[key] ?? 0) + 1;
   }
@@ -44,8 +51,9 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     mode: setup.mode,
     // A table with a card pool is a career table; without one it is Open Dojo (earns nothing).
     // The Daily Bout and Orientation Day use the full catalog (the same table for everyone) and still pay.
-    // A table with forged cards (the Card Forge's test bench) never pays: it files as Open Dojo.
-    table: setup.table?.customCards?.length ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || eventPays(setup.event?.kind) ? "vs-bots" : "open-dojo",
+    // The Card Forge's test bench (forged cards dealt into a deck) never pays: it files as Open Dojo. The Forge Five in
+    // the Market pay like any other match, Ladder auto-battles on the auto-battle table (decision 209).
+    table: isTestBench(setup.table) ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || eventPays(setup.event?.kind) ? "vs-bots" : "open-dojo",
     played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
     result: won ? "win" : "loss",

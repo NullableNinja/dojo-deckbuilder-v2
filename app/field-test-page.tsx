@@ -15,7 +15,8 @@ import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer } from "./field-test";
+import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer } from "./field-test";
+import { currentForgeFive } from "./forge-five";
 import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
@@ -33,7 +34,8 @@ const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
 const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 // The edition policy names the Field Test's printing (content/edition-policy.json): the First Printing until its finds,
 // Locker and shredder are rewritten for the Second Printing (docs/second-printing-backlog.md).
-const TABLE = () => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
+/** A bout's table: the run's own copy of the Forge Five joins its Market (app/forge-five.ts). */
+const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
 const AUTO_CAP = AUTO_TABLE?.dailyMeritCap ?? 0;
@@ -63,7 +65,7 @@ function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
 function autoBattle(run: FieldRun) {
   const setup = boutSetup(run);
   const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(setup.difficulty) as BotPolicy);
-  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "field-test", table: TABLE(), difficulty: setup.difficulty, position: setup.position, event: setup.event }, policy);
+  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "field-test", table: TABLE(run), difficulty: setup.difficulty, position: setup.position, event: setup.event }, policy);
   const game = session.game as unknown as { winner: number | null; reason: string; round: number; players: { hp: number; maxHp: number }[]; events: StoryEvent[] & ReelEvent[] };
   // HP after every step (a step stops at each visible beat), so the reel can show HP as the bout unfolds.
   const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
@@ -71,7 +73,10 @@ function autoBattle(run: FieldRun) {
   const snapshots: HpSnapshot[] = [];
   for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: hpNow() }); }
   const ids: [string, string] = [setup.fighterId, setup.opponentId];
-  const story = boutStory({ events: game.events, ids, names: [shortName(ids[0]), shortName(ids[1])], cardName, place: FLOORS[currentStop(run)!.floor].name, winner: game.winner, reason: game.reason, seed: setup.seed });
+  // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
+  const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
+  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? cardName(catalogId);
+  const story = boutStory({ events: game.events, ids, names: [shortName(ids[0]), shortName(ids[1])], cardName: nameOf, place: FLOORS[currentStop(run)!.floor].name, winner: game.winner, reason: game.reason, seed: setup.seed });
   const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place: FLOORS[currentStop(run)!.floor].name };
   return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, story, reel, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };
 }
@@ -87,6 +92,7 @@ function Kit({ run }: { run: FieldRun }) {
     <dl className="field-perks">
       <div><dt>Reroll</dt><dd>{rerollsLeft(run) ? `${rerollsLeft(run)} left: swap all three finds at a stop for new ones` : "Used this run"}</dd></div>
       <div><dt>Spare Uniform</dt><dd>{run.spares ? `${run.spares} packed: your next knockout sends you back in at half HP` : "None left: the next knockout ends the run"}</dd></div>
+      {run.forge?.specs.length ? <div><dt>Forge Five</dt><dd>Forge Five on this run: {run.forge.specs.length} ({run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market</dd></div> : null}
       {(run.references ?? 0) > 0 && <div><dt>References</dt><dd>+{run.references} Max HP from fighters who vouched for you</dd></div>}
       {run.focus > 0 && <div><dt>Pep Talk</dt><dd>+{run.focus} Focus at the start of each bout</dd></div>}
       {run.equipment.length > 0 && <div><dt>Locker</dt><dd>{run.equipment.map(cardName).join(", ")}</dd></div>}
@@ -227,11 +233,11 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = (fighterId: string) => { setCommendation(null); save(newRun(fighterId, (Math.random() * 2 ** 31) >>> 0 || 1, undefined, references(saved.best).bonusHp)); };
+  const start = (fighterId: string) => { setCommendation(null); save(newRun(fighterId, (Math.random() * 2 ** 31) >>> 0 || 1, undefined, references(saved.best).bonusHp, currentForgeFive())); };
   const fightYourself = () => {
     if (!run) return;
     const setup = boutSetup(run);
-    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(), difficulty: setup.difficulty, event: setup.event, position: setup.position });
+    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position });
     navigate({ page: "playtest" });
   };
   const auto = () => {

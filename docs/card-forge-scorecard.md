@@ -282,3 +282,50 @@ plan's 75.2 after M2 still holds.
   thumbnail.
 - **12 Delight: 7.** Feedback motion 0 → 2: the preview settles (160 ms), the cost ticks and the rules turn ember
   when the card changes; under reduced motion only the colour changes (checked with `reducedMotion: "reduce"`).
+
+## Re-score after M1 (your binder and your Forge Five in real matches)
+
+Measured 2026-12-06 on branch `card-forge-v4` with M2 and M1 in place, including the owner's change that the Forge
+Five fill up with the Clearance Level (one slot from the start, slots 2 to 5 at Levels 5, 10, 15 and 20). Production
+build served with `vite preview`, iPhone 13 and 1440×900, light and dark, empty profiles. Screenshots:
+`/tmp/forge-shots/v4-m1/`. Light and dark gave the same numbers.
+
+| # | Measure | Weight | Baseline | After M2 | After M1 | Points |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Effort to a saved, playable card (phone) | 10 | 4 | 9 | 9 | 9.0 |
+| 2 | Menu breadth | 8 | 3.5 | 3.5 | 3.5 | 2.8 |
+| 3 | Binder | 8 | 2 | 2 | 10 | 8.0 |
+| 4 | Your cards in real games | 14 | 1 | 1 | 10 | 14.0 |
+| 5 | Discoverability | 8 | 2 | 2 | 4 | 3.2 |
+| 6 | Cost and balance explained | 8 | 2 | 10 | 10 | 8.0 |
+| 7 | Art tools | 8 | 6 | 10 | 10 | 8.0 |
+| 8 | Sharing | 6 | 4 | 4 | 4 | 2.4 |
+| 9 | Seeing how your card performs | 8 | 0 | 0 | 0 | 0.0 |
+| 10 | Mobile layout issues | 8 | 3 (7 issues) | 9 (1) | 9 (1) | 7.2 |
+| 11 | Accessibility issues | 8 | 4 (6 issues) | 9 (1) | 10 (0) | 8.0 |
+| 12 | Delight | 6 | 5 | 7 | 9 | 5.4 |
+| | **Total** | **100** | **28.8** | **53.4** | | **76.0** |
+
+M1 and M2 together take the total from 28.8 to **76.0 (2.64×)**, past the plan's 75.2 for this point.
+
+- **3 Binder: 10.** Unlimited (store v3, about 1 KB a design; 1,000 designs are under 1.5 MB in the test) 4; Export and
+  Import under Binder tools, merging, skipping duplicates and renaming colliding uids 2; nothing is evicted: a save
+  that does not fit changes nothing and offers Export 1; sort (Newest, Name, Focus cost), filter (All, Attack,
+  Defense, Kata, ★ Forge Five) and the ★ favourite 2; opening a design and saving goes over it, "Save as a copy"
+  makes a new one 1. The old 24-design store migrates with stable uids, merging the "same Kata twice".
+- **4 Real games: 10.** Quick Duel and the other Play formats plus career matches (Personnel sparring, the Job Board)
+  2; the Corporate Ladder, fought and auto-battled, from a copy taken when the run starts 2; Story Mode chapters 2;
+  one copy of each card in the Market Deck and one guaranteed in the opening row, bought by either side, bots
+  included (the desktop walkthrough's Acquisition Desk showed "Stapler Parry" at its Forge price of 6) 2; those
+  matches pay as usual and Ladder auto-battles file on the auto-battle table 2. The shared tables never get them
+  (a test walks every activity and every event kind). With one slot open, one card plays.
+- **5 Discoverability: 4.** Index 2 and the Play setup 2: a "Card Forge · ★ 1 of 1" link in Step 1 and the Forge Five
+  switch on Step 3. Home, Collection and search wait for M3.
+- **11 Accessibility: 0 issues.** #5 fixed: Remove is undone from the Binder page's Undo strip (it waits 6 s and
+  survives a tab switch) or the toast's Undo button. Automated pass on the Rules, Play and Binder pages: 0 controls
+  under 44 px, 0 unnamed controls, no sideways scroll, no console errors, in all four contexts. The swap sheet traps
+  focus and returns it to the ★ toggle on Escape; the toggles are `aria-pressed`.
+- **12 Delight: 9.** Payoff 0 → 2: your card turns up in your matches' Market, the computer buys it too, and the
+  payroll slip names it and who bought it ("Forge Five in the Market: Stapler Parry (bought by your opponent)").
+  Earning slots on the level track adds a goal.
+

@@ -1,9 +1,11 @@
 // The edition policy in the browser: the player's pick (app/editions.ts) and their Clearance Level (app/career.ts)
 // fed to app/edition-policy.ts. Every page that starts a match asks here which printing to deal; none decides itself.
+// The same call adds the player's Forge Five to the Market where the activity takes them (app/forge-five.ts).
 import { careerStore, economy, editionCleared, type CareerSnapshot } from "./career";
 import { EDITION_POLICY, editionFor, printingLock, type Activity, type PlayerPrinting } from "./edition-policy.ts";
 import { EDITION_IDS, readEditionPick, useEditionPick, withEdition, type Edition } from "./editions.ts";
 import { useCareer } from "./use-career";
+import { currentForgeFive, withForgeFive, type ForgeFiveHand } from "./forge-five";
 
 type Table = Parameters<typeof withEdition>[0];
 
@@ -12,8 +14,12 @@ const playerPrinting = (pick: Edition | null, snapshot: CareerSnapshot): PlayerP
 /** The printing a new match of this activity deals, in a session mode (Quick Duel unless said). */
 export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, playerPrinting(readEditionPick(), careerStore.get()), EDITION_POLICY, mode);
 
-/** A table for a new match of this activity, in the printing the policy decides. */
-export const matchTable = <T extends Table>(activity: Activity, table: T, mode = "quick-duel"): T => withEdition(table, matchEdition(activity, mode));
+/**
+ * A table for a new match of this activity, in the printing the policy decides, with the Forge Five in its Market when
+ * the activity takes them. `five` defaults to this device's Forge Five; a Corporate Ladder run passes the copy it took
+ * when it started, so editing the binder mid-run changes nothing.
+ */
+export const matchTable = <T extends Table>(activity: Activity, table: T, mode = "quick-duel", five: ForgeFiveHand = currentForgeFive()): T => withForgeFive(activity, withEdition(table, matchEdition(activity, mode)), five, mode);
 
 /** The printing a new Quick Duel of this activity deals, kept current as the pick or the career changes. For another
  * mode, pass the result through editionForMode (app/edition-policy.ts). */

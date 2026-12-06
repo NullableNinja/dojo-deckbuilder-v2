@@ -259,6 +259,7 @@ function checkLevelTrack(ctx, fail) {
     const times = unlocks.filter((id) => id === pack.id).length;
     if (times !== 1) fail(`booster "${pack.id}" is unlocked ${times} times by the level track; expected exactly once`);
   }
+  checkForgeSlots(levels, fail);
   for (const [group, members] of choiceGroups(ctx.packs)) {
     const choices = rewards.filter(({ reward }) => reward.kind === "starter-kit-choice" && reward.choiceGroup === group).length;
     if (choices < 1 || choices > members.length) fail(`choice group "${group}" is offered ${choices} times; expected 1..${members.length}`);
@@ -278,10 +279,17 @@ const allRewards = (packs) => [
 const REWARD_FIELDS = {
   "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
-  "unlock-edition": ["edition", "name"],
+  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"],
 };
 const EDITION_IDS = new Set(["first-printing", "second-printing"]);
 const UNLOCK_KINDS = { "unlock-character": "characters", "unlock-boss": "bosses" };
+
+/** Forge Five slots (forge-slot rewards) open in order, 1, 2, 3..., each on one level, the first at Level 1. */
+function checkForgeSlots(levels, fail) {
+  const opened = levels.flatMap((entry) => entry.rewards.filter((reward) => reward.kind === "forge-slot").map((reward) => ({ slot: reward.slot, level: entry.level })));
+  opened.forEach((entry, index) => { if (entry.slot !== index + 1) fail(`forge-slot rewards must open slots 1, 2, 3... in level order; slot ${entry.slot} at level ${entry.level}`); });
+  if (opened.length && opened[0].level !== 1) fail("forge-slot 1 must open at level 1, so every player has a Forge Five slot");
+}
 
 function checkReward(ctx, reward, where, fail) {
   const needs = REWARD_FIELDS[reward.kind];

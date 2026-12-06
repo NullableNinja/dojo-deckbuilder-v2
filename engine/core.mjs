@@ -3,7 +3,7 @@ import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
 import { applyHouseRuleCosts, effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
 import { applyExperiments } from "./experiments.mjs";
-import { applyCustomCards } from "./custom-cards.mjs";
+import { applyCustomCards, marketRules } from "./custom-cards.mjs";
 
 import { Rng } from "./rng.mjs";
 
@@ -218,7 +218,7 @@ export class Game {
     // Table options (definition.tableOptions) are resolved first: house rules can change the definition,
     // and experiments (engine/experiments.mjs) can add or retune cards. A house rule may also set the price a card
     // is bought at (its fpCostByHouseRule), so every later reader of fpCost (Market, discounts, bots) sees that price.
-    this.tableOptions = resolveTableOptions(data.definition, table, data.edition);
+    this.tableOptions = resolveTableOptions(data.definition, table, data.edition, data.forge);
     data = applyExperiments(data, this.tableOptions.experiments);
     data = applyCustomCards(data, this.tableOptions.customCards);
     data = applyHouseRuleCosts(data, this.tableOptions.houseRules);
@@ -296,19 +296,36 @@ export class Game {
     return !this.cardPool || card.experiment?.kind === "card" || !this.cardPool.decks.has(card.deck) || this.cardPool.ids.has(card.catalogId);
   }
 
-  /** Market cards for this table: every card in the Market decks that is in the card pool. */
+  /** Whether this table deals its custom cards (the Forge Five) into the Market rather than into a seat's deck. */
+  customCardsInMarket() { return this.tableOptions.customCardPlacement === "market"; }
+
+  /**
+   * Market cards for this table: every card in the Market decks that is in the card pool, then, when the table places
+   * its custom cards in the Market, `market.copiesEach` copies of each (content/card-forge.json).
+   */
   marketPool() {
-    return this.data.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck) && this.inCardPool(card));
+    const printed = this.data.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck) && this.inCardPool(card));
+    if (!this.customCardsInMarket()) return printed;
+    const { copiesEach } = marketRules(this.data.forge);
+    const custom = this.data.cards.filter((card) => card.custom === true);
+    return [...printed, ...custom.flatMap((card) => Array.from({ length: copiesEach }, () => card))];
   }
 
-  /** The opening row. A balanced Market first pulls one affordable card of each guaranteed kind, in draw order. */
+  /** The guarantees the opening row pulls in draw order: a balanced Market's kinds, then a Market-placed custom card. */
+  openingRowGuarantees() {
+    const balanced = this.tableOptions.balancedMarket ? tableOption(this.definition, "balancedMarket")?.whenOn?.openingRowGuarantees ?? [] : [];
+    const kinds = balanced.map((guarantee) => (card) => cardIsKind(card, guarantee.kind) && cost(card) <= Number(guarantee.maxCost ?? Infinity));
+    const custom = this.customCardsInMarket() ? Array.from({ length: marketRules(this.data.forge).openingRow }, () => (card) => card.custom === true) : [];
+    return [...kinds, ...custom];
+  }
+
+  /** The opening row: each guarantee pulls the first matching card in draw order (no extra random draws), then it fills. */
   dealOpeningMarket() {
-    const guarantees = this.tableOptions.balancedMarket ? tableOption(this.definition, "balancedMarket")?.whenOn?.openingRowGuarantees ?? [] : [];
     const rowSize = this.definition.economy.market.rowSize;
-    for (const guarantee of guarantees) {
+    for (const matches of this.openingRowGuarantees()) {
       if (this.market.length >= rowSize) break;
       const drawOrder = [...this.marketDeck].reverse(); // refillMarket draws from the end of the deck
-      const card = drawOrder.find((candidate) => cardIsKind(candidate, guarantee.kind) && cost(candidate) <= Number(guarantee.maxCost ?? Infinity));
+      const card = drawOrder.find(matches);
       if (!card) continue;
       remove(this.marketDeck, card); this.market.push(card); this.track(card, "offered");
     }

@@ -32,11 +32,11 @@ type Unlock = { catalogId: string; name: string; level: number | null; kind: "fi
 
 /** Reward chips for one level, by importance: tickets, fighters, Bosses, series, the rest. */
 function rewardChips(rewards: Reward[]) {
-  const order = (reward: Reward) => ["unlock-edition", "booster-ticket", "unlock-character", "unlock-boss", "unlock-booster", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
+  const order = (reward: Reward) => ["unlock-edition", "booster-ticket", "unlock-character", "unlock-boss", "unlock-booster", "forge-slot", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
   return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-booster" ? `${rewardLabel(reward)}` : rewardLabel(reward) }));
 }
 
-const KIND_ICON: Record<string, string> = { "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", title: "★", cosmetic: "◇" };
+const KIND_ICON: Record<string, string> = { "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", title: "★", cosmetic: "◇" };
 
 function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | null): Unlock[] {
   return useMemo(() => {

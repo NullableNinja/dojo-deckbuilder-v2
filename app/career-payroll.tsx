@@ -6,7 +6,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
 import { careerStore, economy, walletOf, type Payroll, type PayrollLine } from "./career";
-import { recordSessionResult } from "./career-match";
+import { isTestBench, recordSessionResult } from "./career-match";
+import { forgeFiveReport, forgeFiveSentence } from "./forge-five";
 import { eventLabel } from "./match-events";
 import type { EngineSession } from "./engine-session";
 import { navigate } from "./routing";
@@ -101,9 +102,14 @@ function stampCardName(key: string) {
 
 export function PayrollSlip({ session, motion, startDelay = 450 }: { session: EngineSession; motion?: string; startDelay?: number }) {
   const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
-  // A match with forged cards is the Card Forge's test bench: say so, rather than the Open Dojo note.
-  const forged = Boolean(session.setup.table?.customCards?.length);
-  return <PayrollReceipt payroll={payroll && forged && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />;
+  // The Card Forge's test bench (forged cards dealt into a deck): say so, rather than the Open Dojo note.
+  const testBench = isTestBench(session.setup.table);
+  // The Forge Five in the Market: name them and who bought them, paid or not.
+  const forgeFive = forgeFiveSentence(forgeFiveReport(session.setup, session.game.events as never));
+  return <>
+    <PayrollReceipt payroll={payroll && testBench && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />
+    {forgeFive && <p className="payroll-forge-five"><b aria-hidden="true">★ </b>{forgeFive}.</p>}
+  </>;
 }
 
 /** The slip for a payroll already filed elsewhere (a Corporate Ladder auto-battle or run commendation). */

@@ -7,6 +7,8 @@ import { createModeGame } from "../engine/game-factory.mjs";
 import { applyPosition } from "../engine/positions.mjs";
 import { buildCustomCard, customCardCost, customCardProblems, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
 import { trialCard, trialMatch } from "../engine/card-trials.mjs";
+import { difficultyPolicy } from "../engine/difficulty.mjs";
+import { createHash } from "node:crypto";
 
 const data = await loadGameData();
 const menu = data.forge;
@@ -60,7 +62,7 @@ test("the designer's scene rides on the card, bounded, and never reaches the rul
   assert.equal(card.art.scene.layers[1].x, 1);
 });
 
-test("a table with custom cards deals them like any other card, and the Market never shows them", () => {
+test("a deck-placed table deals its custom cards like any other card, and the Market never shows them", () => {
   const g = applyPosition(game([attack, defense]), { seats: [{ deck: ["FORGE-A1", "FORGE-A1", "FORGE-D1"] }] });
   const zones = [...g.players[0].deck, ...g.players[0].hand];
   assert.equal(zones.filter((card) => card.catalogId === "FORGE-A1").length, 2);
@@ -142,4 +144,78 @@ test("an Any-zone Attack or Defense costs a little more and plays: the Attack pi
     }
     assert.ok(fired > 0, `${kind} with Any zone triggers in play`);
   }
+});
+
+// ---- The Forge Five: custom cards placed in the Market (customCardPlacement "market") ----
+
+const market = menu.market;
+/** A Market-placed table: these specs join the Market Deck; nobody's deck changes. */
+const marketGame = (specs, seed = 5, table = {}) => createModeGame(data, { seed, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: specs, customCardPlacement: "market", ...table, ...(customCardsNeedStatuses(menu, specs) ? { experiments: { modules: ["status-effects"] } } : {}) } });
+const fiveSpecs = (count) => Array.from({ length: count }, (_, index) => ({ ...attack, catalogId: `FORGE-M${index + 1}`, name: `Market Card ${index + 1}` }));
+const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
+
+test("the Forge's Market numbers are menu data", () => {
+  assert.deepEqual(market, { copiesEach: 1, openingRow: 1, maxCards: 5 });
+});
+
+test("a Market-placed table offers a forged card in the opening row, for every seed, and keeps it out of the decks", () => {
+  for (const seed of [1, 2, 3, 5, 8, 13, 21, 34]) {
+    const g = marketGame([attack, defense], seed);
+    const offered = g.market.filter((card) => card.custom);
+    assert.equal(offered.length >= market.openingRow, true, `seed ${seed}: a forged card is in the opening row`);
+    assert.equal(g.market.length, data.definition.economy.market.rowSize, "the row is still full");
+    const everywhere = [...g.market, ...g.marketDeck].filter((card) => card.custom);
+    assert.equal(everywhere.length, 2 * market.copiesEach, "copiesEach of each forged card, in the row or the Market Deck");
+    for (const player of g.players) assert.ok(![...player.deck, ...player.hand].some((card) => card.custom), "no seat starts with one");
+  }
+});
+
+test("either seat can buy a Market-placed forged card at the Forge's price", () => {
+  for (const seat of [0, 1]) {
+    const g = marketGame([attack], 9);
+    const card = g.market.find((entry) => entry.custom);
+    const player = g.players[seat];
+    player.focus = 20;
+    assert.equal(g.buy(player, card), true, `seat ${seat} buys it`);
+    assert.ok(player.discard.includes(card));
+    assert.equal(20 - player.focus, customCardCost(menu, attack));
+    assert.ok(g.events.some((event) => event.type === "purchase" && event.player === seat && event.card === attack.catalogId));
+  }
+});
+
+test("the bots buy Market-placed forged cards in full seeded matches", () => {
+  let bought = 0;
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const g = marketGame([{ ...attack, effects: [{ id: "draw", amount: 1 }] }, defense], seed);
+    const result = g.run({ policy: difficultyPolicy("master") });
+    assert.ok(result.winner !== null, `seed ${seed} finishes`);
+    assert.deepEqual(result.invariantFailures, [], `seed ${seed} stays legal`);
+    bought += result.events.filter((event) => event.type === "purchase" && String(event.card).startsWith("FORGE-")).length;
+  }
+  assert.ok(bought > 0, "forged cards in the Market get bought");
+});
+
+test("the same seed gives the same Market-placed match twice", () => {
+  const play = () => { const g = marketGame([attack, defense], 23); const result = g.run({ policy: difficultyPolicy("master") }); return digest({ setup: g.setup, events: result.events, winner: result.winner }); };
+  assert.equal(play(), play());
+});
+
+test("golden: a deck-placed table (only the customCards array) plays and records exactly as before Market placement", () => {
+  const g = createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: [attack, defense] } });
+  applyPosition(g, { seats: [{ deck: ["FORGE-A1", "FORGE-A1", "FORGE-D1"], redeal: true }] });
+  const result = g.run({ policy: difficultyPolicy("master") });
+  assert.equal("customCardPlacement" in g.setup.table, false, "the placement is not recorded for a deck table");
+  assert.equal(digest({ setup: g.setup, events: result.events, winner: result.winner }), "246dc772b2e644d8", "same setup, same event log, same winner");
+  const said = createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: [attack, defense], customCardPlacement: "deck" } });
+  assert.deepEqual(said.setup, createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: [attack, defense] } }).setup, "saying \"deck\" records nothing");
+});
+
+test("a Market-placed table brings at most the Forge Five: a sixth card is cut", () => {
+  const g = marketGame(fiveSpecs(6));
+  assert.equal(g.setup.table.customCards.length, market.maxCards);
+  assert.equal(g.setup.table.customCardPlacement, "market");
+  assert.ok(!g.data.byId.has("FORGE-M6"), "the sixth is not on the table");
+  assert.equal(createModeGame(data, { seed: 5, characters: [FIGHTERS[0], FIGHTERS[1]], table: { customCards: fiveSpecs(6) } }).setup.table.customCards.length, 6, "a deck table keeps them all");
+  assert.throws(() => marketGame([attack], 5, { customCardPlacement: "hand" }), /customCardPlacement/);
+  assert.equal("customCardPlacement" in createModeGame(data, { seed: 5, characters: [FIGHTERS[0], FIGHTERS[1]], table: { customCardPlacement: "market" } }).setup.table, false, "no cards, nothing placed");
 });

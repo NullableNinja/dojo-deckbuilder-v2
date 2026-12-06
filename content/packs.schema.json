@@ -292,7 +292,8 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition"] },
+        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot"] },
+        "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts). Slot 1 opens at Level 1; a slot past content/card-forge.json market.maxCards adds nothing." },
         "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
         "pack": { "$ref": "#/$defs/id" },

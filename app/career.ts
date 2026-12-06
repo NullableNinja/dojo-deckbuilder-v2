@@ -48,7 +48,7 @@ export type CareerState = {
   /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
   capped?: Record<string, { day: string | null; merit: number }>;
 };
-export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string };
+export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
 export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
@@ -96,6 +96,9 @@ export type Economy = {
   unlockedRoster(state: CareerState): { characters: Set<string>; bosses: Set<string> };
   editionUnlockLevel(edition: string): number | null;
   editionUnlocked(state: CareerState, edition: string): boolean;
+  /** The Clearance Level each Forge Five slot opens at, in slot order ("forge-slot" rewards). */
+  forgeSlotLevels: number[];
+  forgeSlotsOpen(state: CareerState | null): number;
   unlockSource(catalogId: string): UnlockSourceInfo;
   collectionComplete(state: CareerState): boolean;
   settle(state: CareerState): { state: CareerState };

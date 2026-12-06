@@ -11,6 +11,7 @@ export function rewardLabel(reward: Reward) {
   if (reward.kind === "unlock-character") return `${reward.name} cleared for duty`;
   if (reward.kind === "unlock-boss") return `New Boss: ${reward.name}`;
   if (reward.kind === "unlock-edition") return `${reward.name} cleared for play`;
+  if (reward.kind === "forge-slot") return reward.slot === 1 ? "Forge Five slot 1: a card you forge joins your matches' Market" : `Forge Five slot ${reward.slot} opens: one more forged card in your Market`;
   if (reward.kind === "starter-kit-choice") return "Another Starter Kit to choose in the Card Library";
   if (reward.kind === "title") return `Title: ${titleCase((reward.id ?? "").replace(/^title:/, ""))}`;
   const [slot, name] = (reward.id ?? "").split(":");

@@ -2,8 +2,12 @@
 import { createContext, useContext } from "react";
 
 export type ToastKind = "note" | "success" | "warning" | "stamp" | "critical";
-/** `group`: a new toast replaces any earlier one of the same group (a page that wants one toast of its own at a time). */
-export type ToastInput = { kind?: ToastKind; eyebrow?: string; title: string; message?: string; duration?: number; variant?: number; group?: string };
+/**
+ * `group`: a new toast replaces any earlier one of the same group (a page that wants one toast of its own at a time).
+ * `action`: one button on the toast (Undo, Export); pressing it runs `onAct` and dismisses the toast. A page that
+ * offers an action this way also offers it on the page itself: a toast is never the only way to it.
+ */
+export type ToastInput = { kind?: ToastKind; eyebrow?: string; title: string; message?: string; duration?: number; variant?: number; group?: string; action?: { label: string; onAct: () => void } };
 
 export const ToastContext = createContext<(toast: ToastInput) => void>(() => undefined);
 export const usePaperToast = () => useContext(ToastContext);

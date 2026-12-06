@@ -12,7 +12,7 @@
 .forge-page fieldset :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) { min-height: 44px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .forge-hint { grid-column: 1 / -1; margin: 0; color: var(--pf-muted); font-size: 13px; }
 .forge-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.forge-chips button { min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.forge-chips button { min-width: 44px; min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .forge-chips button small { color: var(--pf-muted); font-weight: 600; }
 .forge-chips button:disabled { opacity: .5; cursor: not-allowed; }
 .forge-page .forge-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
@@ -27,17 +27,58 @@
 .forge-preview-act { width: 100%; }
 .is-done:is(.forge-preview-act, .forge-dock-act) { color: var(--pf-ink); background: var(--pf-surface); border-color: var(--pf-brass); box-shadow: none; cursor: default; }
 
-/* The binder page. */
-.forge-binder { display: grid; gap: 12px; }
+/* The binder page: the Forge Five slots, the filter and sort bar, the grid, and the binder tools. */
+.forge-binder { display: grid; gap: 14px; }
 .forge-binder h2 { margin: 0; font-family: var(--pf-display); }
 .forge-binder h2 small { color: var(--pf-muted); font-family: var(--pf-sans); font-size: 14px; }
-.forge-binder ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.forge-binder li { display: grid; gap: 8px; }
-.forge-binder li.is-open .forge-binder-card { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
+.forge-binder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.forge-binder-grid li { position: relative; display: grid; gap: 6px; }
+.forge-binder-grid li.is-open .forge-binder-card { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
 .forge-binder-card { padding: 0; background: none; border: 0; cursor: pointer; border-radius: 10px; }
-.forge-binder-remove { justify-self: center; }
-.forge-binder-play { justify-self: start; }
+/* The serial stamp: a small rubber stamp in brass ink, owned by the card it numbers. */
+.forge-serial { justify-self: start; padding: 1px 6px; color: var(--pf-brass-text); border: 1.5px solid var(--pf-brass); border-radius: 3px; font: 800 11px/1.4 var(--pf-mono); letter-spacing: .06em; transform: rotate(-2deg); }
+.forge-binder-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.forge-star { min-height: 44px; padding: 0 8px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 800 13px/1 var(--pf-sans); cursor: pointer; }
+.forge-star span { color: var(--pf-brass-text); font-size: 16px; }
+.forge-star.is-on { color: var(--pf-ink); background: var(--pf-brass-soft); border-color: var(--pf-brass); }
+.forge-binder-remove { padding: 0 8px; }
+.forge-binder-play, .forge-binder-more { justify-self: start; }
 .forge-binder-empty { display: grid; gap: 10px; }
+.forge-binder-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; }
+.forge-chips button[aria-pressed="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
+.forge-binder-sort { display: grid; gap: 4px; font-size: 12px; font-weight: 800; color: var(--pf-ink-soft); }
+.forge-binder-sort select { min-height: 44px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-size: 15px; font-weight: 400; }
+.forge-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 6px 6px 6px 12px; background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-blue); border-radius: var(--pf-radius-small); }
+.forge-binder-tools-panel { padding: 0 12px; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
+.forge-binder-tools-panel > summary { display: flex; align-items: center; min-height: 44px; font-weight: 800; cursor: pointer; }
+.forge-binder-tools-panel[open] { padding-bottom: 12px; }
+.forge-binder-tools-panel > .forge-hint { margin-bottom: 8px; }
+.forge-binder-files { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* The Forge Five: brass, never green. Open slots hold a card or wait empty; locked ones name the level that opens them. */
+.forge-five { display: grid; gap: 8px; padding: 12px; background: var(--pf-surface); border: 1.5px solid var(--pf-brass); border-radius: var(--pf-radius-small); box-shadow: 3px 4px 0 var(--pf-shadow-ink); }
+.forge-five h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font: 400 18px/1.2 var(--pf-display); }
+.forge-five h3 > span { color: var(--pf-brass-text); }
+.forge-five h3 small { color: var(--pf-brass-text); font: 800 12px/1.3 var(--pf-mono); letter-spacing: .04em; }
+.forge-five-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.forge-five-slot { display: grid; gap: 2px; align-content: start; min-height: 64px; padding: 8px 10px; background: var(--pf-surface-raised); border: 1.5px solid var(--pf-brass); border-radius: var(--pf-radius-small); }
+.forge-five-slot b { color: var(--pf-brass-text); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+.forge-five-slot span { font-size: 13px; }
+.forge-five-slot.is-empty { border-style: dashed; color: var(--pf-muted); }
+.forge-five-slot.is-locked { color: var(--pf-muted); background: transparent; border: 1.5px dashed var(--pf-line-strong); }
+.forge-five-slot.is-locked b { color: var(--pf-muted); }
+.forge-five-name { overflow: hidden; font: 400 15px/1.25 var(--pf-display); white-space: nowrap; text-overflow: ellipsis; }
+.forge-five-tools { display: flex; gap: 4px; margin-top: 4px; }
+.forge-five-tools button { width: 44px; height: 44px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 800 16px/1 var(--pf-sans); cursor: pointer; }
+.forge-five-tools button:disabled { opacity: .4; cursor: not-allowed; }
+.forge-swap-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.forge-swap-list .button { width: 100%; justify-content: flex-start; gap: 10px; }
+.forge-swap-list .button span { color: var(--pf-brass-text); font: 800 11px/1 var(--pf-mono); text-transform: uppercase; }
+/* The Play page's Forge Five slot. */
+.forge-star-wide { color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-brass); }
+.forge-star-wide.is-on { background: var(--pf-brass-soft); }
+.forge-star-wide[aria-disabled="true"] { color: var(--pf-muted); border-style: dashed; cursor: not-allowed; }
+.forge-preview-slots { margin: -4px 0 0; color: var(--pf-brass-text); font: 700 12px/1.35 var(--pf-mono); text-align: center; }
 
 /* The menu: segmented choices (type, zone, power), effect toggles with what they do and add, steppers. */
 .forge-segment { display: flex; gap: 0; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); overflow: hidden; }
@@ -153,7 +194,11 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-pages .page-tabpanel { padding: 12px 10px; }
   .forge-price, .forge-proof { grid-template-columns: minmax(0, 1fr); }
   .forge-proof .pf-face { max-width: 300px; margin: 0 auto; }
-  .forge-binder ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forge-binder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .forge-five-slots { grid-template-columns: minmax(0, 1fr); }
+  .forge-five-slot.is-filled { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .forge-five-slot.is-filled b { grid-column: 1 / -1; }
+  .forge-five-slot.is-filled .forge-five-tools { margin-top: 0; }
   /* Room under the pages for the dock, the thumb bar and the safe area. */
   .forge-page { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .forge-dock { position: fixed; z-index: 55; inset: auto 0 calc(66px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 76px; padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
@@ -164,6 +209,9 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-dock-copy > span { display: -webkit-box; overflow: hidden; color: var(--pf-ink-soft); font-size: 12px; line-height: 1.3; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
   .forge-dock-cost { display: inline-block; padding: 0 5px; color: var(--pf-brass-text); border: 1px solid var(--pf-brass); border-radius: 999px; font: 700 11px/1.5 var(--pf-mono); }
   .forge-dock-act { min-width: 88px; white-space: nowrap; }
+  /* Once the card is filed the dock names the Forge Five slots in place of the rules, and the next slot to earn. */
+  .forge-dock-slots { color: var(--pf-brass-text); font-weight: 800; }
+  .forge-dock-next { overflow: hidden; color: var(--pf-ink-soft); font-size: 11.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
   /* The dock owns the bottom: the Top button steps aside, and Forge toasts sit just above the dock. */
   body:has(.forge-page) .back-to-top { display: none; }
   /* Focus and scrolled-to controls stop clear of the dock and the thumb bar. */

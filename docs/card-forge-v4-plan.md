@@ -7,8 +7,9 @@ systems and economy, creative delight, and mobile-first flow. Every score below 
 ## Decision for the owner
 
 Yes: build it. Players will be able to keep as many card designs as they like in a binder on their device, and
-save or load that binder as a file. They pick up to five favourites, the **Forge Five**. Those five cards are
-added to the Market in the player's own matches against the computer: Quick Duel, career matches, the Job Board,
+save or load that binder as a file. They pick up to five favourites, the **Forge Five**. The Forge Five fill up as
+the player levels (owner change, 2026-12-06): one slot from the start, and slots 2 to 5 as Clearance Level rewards at
+Levels 5, 10, 15 and 20. Those cards are added to the Market in the player's own matches against the computer: Quick Duel, career matches, the Job Board,
 Personnel sparring, the Corporate Ladder and Story Mode chapters. Either side can buy them, at the same Focus price
 the Forge already shows, and these matches pay Merit as usual. Shared and competitive tables stay the same for
 everyone: the Daily Bout, the Weekly Incident, Orientation Day, the Fundamentals exam, the Quarterly Review, Case
@@ -240,6 +241,47 @@ type BinderFile = { format: "paper-fu-forge-binder"; v: 3; exportedAt: string; d
     - a deck-placed table still files as Open Dojo.
   - A field-test unit test: editing the binder after a run starts does not change the run's specs.
 
+### Owner change: Forge slots are earned on the Clearance Level track
+
+The owner asked: "Maybe we only have 1 slot initially and your level opens up additional slots?" So:
+
+- **The slots are level rewards, in the data.** A new reward kind, `forge-slot` (`{ "kind": "forge-slot", "slot": n }`),
+  sits on the level track in `content/packs.json`: slot 1 at Level 1 (every player has one), slot 2 at Level 5, slot 3
+  at Level 10, slot 4 at Level 15 and slot 5 at Level 20. Moving a slot is a one-line data change; no code holds the
+  levels. `scripts/check-packs.mjs` checks the slots open in order and the first one at Level 1.
+- **The engine reads it like a cleared printing.** `engine/collection.mjs` adds `forgeSlotLevels` and
+  `forgeSlotsOpen(state)`, derived from Merit, so a career past a level has its slot at once (Open Dojo and
+  `unlockEverything` included).
+- **It shows where the other rewards show.** `app/career-labels.ts` names it ("Forge Five slot 2 opens: one more forged
+  card in your Market"), so the level track on the Collection page, the "coming up" strip and the payroll's level-up
+  list all carry it, with its own ⚒ chip.
+- **The binder stays unlimited.** Only the open slots play: `forgeFiveHand` takes the first `open` cards of the five.
+  Starring a card with every open slot filled opens the "Swap one out" sheet, which also names the next slot.
+- **It is still the Forge Five.** The Forge (the Five panel on the Binder page, the Play page and the sticky preview),
+  the proof dock and the Play setup all read "Forge slots 1 of 1" (filled of open) and the next unlock ("Slot 2 at
+  Clearance Level 5"). Locked slots show on the Binder page with the level that opens them.
+
+### M1 as built: deviations and notes
+
+- **Every Play format, not only Quick Duel.** The Play mat's call (`withForgeFiveOnMat` in `app/forge-five.ts`, used by
+  `app/playtest.tsx`) adds the five to any match started from the Play setup (Quick Duel, Tag Team, Free-for-All, Boss
+  Fight) and never to an event launch or a resumed match. A test plays each format to the end with the five in the
+  Market.
+- **Forged cards are told apart by the table, not by the ID prefix.** `cardsPlayed` (card stamps) and Personnel
+  favourites skip the catalog IDs the table's own `customCards` list, so a saved session is judged the same way.
+- **Pictures.** A design's uploaded picture goes to IndexedDB (`app/forge-pictures.ts`) on save and the design keeps
+  `idb:<uid>`. Old inline pictures move across in the background the first time the Forge opens. "Save as a copy"
+  copies the picture to the new uid. A removed design's picture is deleted only once its Undo window has passed.
+- **Toasts can carry one action.** `ToastInput.action` (Undo, Export) adds one 44 px button to a paper toast. The page
+  always offers the same action itself (the Undo strip on the Binder page; Export under Binder tools).
+- **The Play page's Card Forge entry** is a link in Step 1's "Or jump to" row with a badge ("Card Forge · ★ 1 of 1");
+  the switch is on Step 3's Table tab.
+- **The Ladder.** A run copies the Forge Five when it starts (`run.forge`); every bout, fought or auto-battled, uses that
+  copy; the Kit lists "Forge Five on this run"; the bout story names forged cards from the copy.
+- **Not done in M1:** the Market tile on the mat draws a forged card as a plain printed-card frame (name, rules, cost),
+  not its forged face with the scene; and the phone mat's Market desk was not opened in the walkthrough (the saved
+  table and the engine tests show the card in the opening row). Both belong with the full game-mat phase.
+
 ### Scorecard movement in M1
 
 | Measure | Change | Points |
@@ -337,13 +379,13 @@ price.
   shadow. The cost chip ticks, and the rules line flashes ember.
 - **Reduced motion.** Under `prefers-reduced-motion`, only the colour changes.
 
-### M2 as built: deviations and what waits for M1
+### M2 as built: deviations and what waited for M1
 
-- **Sequencing.** M2 was built before M1. It is not released to players until M1 lands: until then the binder is
-  still capped at 24 designs, and a save into a full binder removes the oldest one (with a warning that always
-  shows, on every screen).
-- **The Forge Five.** The dock's "★ Forge Five (3/5)" state and the Play page's Forge Five slot arrive with M1's
-  binder store; M2's dock offers Save · Save changes · Keep · Filed ✓.
+- **Sequencing.** M2 was built before M1. Until M1 landed the binder was still capped at 24 designs. M1 has landed:
+  the binder is unlimited and nothing is evicted.
+- **The Forge Five.** M1 wired the dock's "★ Forge Five (n/open)" state (then "★ Forge Five ✓" once starred), the Play
+  page's Forge Five slot and Undo after a removal. With the owner's slot change the dock counts against the open
+  slots, not five.
 - **The dock thumbnail is 46 px, not 56 px.** A card is about 1.4 times as tall as it is wide, so a 56 px card is 78 px
   tall and would not fit the 76 px dock; 46 px (64 px tall) fits inside its 6 px padding. Tapping it opens the full proof.
 - **Toasts.** On phones the dock confirms a save ("Filed ✓"), so that one confirmation raises no toast there; every
@@ -351,7 +393,8 @@ price.
   stand in the right-hand column, never over the editor.
 - **Tap areas.** A layer takes taps on its picture's opaque box (measured when the pictures are built), not on its
   whole 4:3 canvas, so the layer behind can still be picked and dragged by touch.
-- **The slip's serial.** The requisition slip carries no "No." until M1's serial stamps give each design a real one.
+- **The slip's serial.** The requisition slip carries no "No." yet. Since M1 every binder design has a serial, stamped
+  on its card in the binder ("No. 0007") and read out when it opens; the slip takes it with M3's filing ceremony.
 
 ### Scorecard movement in M2
 

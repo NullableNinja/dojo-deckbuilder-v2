@@ -2,7 +2,7 @@
 // through positions (engine/positions.mjs), and a run that ends on a loss or after the last boss.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { boutSetup, chooseIncident, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
+import { boutSetup, chooseIncident, currentStop, eliteReward, incidentFor, isFight, canAfford, endingFor, floorsCleared, FLOORS, newRun, nextBest, offersFor, rerollOffers, rerollsLeft, grantReroll, opponentFor, passStop, recordBout, references, runForgeFive, shreddable, STOPS, takeOffer } from "../app/field-test.ts";
 import { boutStory } from "../app/field-test-story.ts";
 import { reelBeats } from "../app/bout-reel.ts";
 import { EngineSession } from "../app/engine-session.ts";
@@ -239,4 +239,15 @@ test("an elite plays harder and drops its Locker Key; a vending machine charges 
   assert.ok(offer.cost > 0);
   assert.equal(takeOffer(vend, offer).hp, vend.hp - offer.cost);
   assert.equal(takeOffer({ ...vend, hp: offer.cost }, offer).stop, vend.stop, "not with your last HP");
+});
+
+test("a run copies the Forge Five when it starts: editing the binder afterwards changes no bout's Market", () => {
+  const specs = [{ catalogId: "FORGE-RUNCOPY1", name: "Stapler Parry", kind: "Defense", zone: "Mid", power: 3, effects: [{ id: "counter", amount: 2 }] }];
+  const run = newRun(FIGHTER, 51, undefined, 0, { specs, on: true });
+  specs[0].name = "Renamed later";
+  specs.push({ ...specs[0], catalogId: "FORGE-RUNCOPY2" });
+  assert.deepEqual(runForgeFive(run).specs.map((spec) => [spec.catalogId, spec.name]), [["FORGE-RUNCOPY1", "Stapler Parry"]]);
+  assert.equal(runForgeFive(run).on, true);
+  assert.equal(newRun(FIGHTER, 52, undefined, 0, { specs, on: false }).forge, null, "the Play switch off: the run brings none");
+  assert.deepEqual(runForgeFive(newRun(FIGHTER, 53)), { specs: [], on: false }, "an older run or no Forge Five");
 });

@@ -2,6 +2,7 @@
 // fastest win, favourite cards) and the mastery seals it earns. The reducer is pure; the store is localStorage.
 import { useSyncExternalStore } from "react";
 import type { EngineEvent, SavedSession } from "./engine-session.ts";
+import { forgedCardIds } from "./forge-five.ts";
 
 export type FighterRecord = { matches: number; wins: number; damage: number; biggest: number; fastestWin: number | null; cards: Record<string, number>; lastPlayed: string };
 export type Personnel = { version: 1; fighters: Record<string, FighterRecord>; filed: string[] };
@@ -18,13 +19,14 @@ export function fileMatch(personnel: Personnel, input: { id: string; saved: Save
   const record = { ...blank(), ...personnel.fighters[fighter], cards: { ...personnel.fighters[fighter]?.cards } };
   const won = input.winner === input.seat;
   let damage = 0; let biggest = 0;
+  const forged = forgedCardIds(input.saved.setup.table);
   for (const event of input.events) if (event.type === "attack" && event.attacker === input.seat) { const amount = Math.max(0, Number(event.damage) || 0); damage += amount; biggest = Math.max(biggest, amount); }
   for (const decision of input.saved.decisions) {
     if (decision.kind !== "action" || decision.action.playerId !== input.seat || !decision.action.cardId) continue;
     if (decision.action.type !== "play-attack" && decision.action.type !== "play-card") continue;
     const catalogId = decision.action.cardId.split("#")[0];
-    // Starter cards and forged cards (Card Forge test matches) are not favourites to file.
-    if (!catalogId.startsWith("DDB-STA-") && !catalogId.startsWith("FORGE-")) record.cards[catalogId] = (record.cards[catalogId] ?? 0) + 1;
+    // Starter cards and the table's forged cards (the Forge Five, a Forge test match) are not favourites to file.
+    if (!catalogId.startsWith("DDB-STA-") && !forged.has(catalogId)) record.cards[catalogId] = (record.cards[catalogId] ?? 0) + 1;
   }
   record.matches += 1;
   if (won) { record.wins += 1; record.fastestWin = record.fastestWin === null ? input.rounds : Math.min(record.fastestWin, input.rounds); }

@@ -422,6 +422,10 @@
           {
             "kind": "booster-ticket",
             "count": 1
+          },
+          {
+            "kind": "forge-slot",
+            "slot": 1
           }
         ]
       },
@@ -504,6 +508,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-012",
             "name": "Flaming Monk Dude Broski"
+          },
+          {
+            "kind": "forge-slot",
+            "slot": 2
           }
         ]
       },
@@ -613,6 +621,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-016",
             "name": "Ink Fist"
+          },
+          {
+            "kind": "forge-slot",
+            "slot": 3
           }
         ]
       },
@@ -697,6 +709,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-025",
             "name": "Miss Direction"
+          },
+          {
+            "kind": "forge-slot",
+            "slot": 4
           }
         ]
       },
@@ -781,6 +797,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-037",
             "name": "Three Squirrels in One Gi"
+          },
+          {
+            "kind": "forge-slot",
+            "slot": 5
           }
         ]
       },

@@ -358,6 +358,32 @@ test("a finished engine table becomes one receipt and pays once", async () => {
   assert.equal(matchReceipt({ ...openDojo, game: { ...openDojo.game, winner: 0, round: 9, events: [], players: openDojo.game.players }, setup: openDojo.setup }).table, "open-dojo");
 });
 
+test("forged cards in the Market (the Forge Five) pay like any match; forged cards in a deck (the test bench) still file as Open Dojo", async () => {
+  const { EngineSession } = await import("../app/engine-session.ts");
+  const { matchReceipt } = await import("../app/career-match.ts");
+  const fighters = cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
+  const pool = economy.resolveMatchPool([economy.manifest(fresh())]);
+  const spec = { catalogId: "FORGE-PAYS0001", name: "Stapler Parry", kind: "Defense", zone: "Mid", power: 3, effects: [{ id: "counter", amount: 2 }] };
+  const finish = (session) => { for (let guard = 0; guard < 4000 && !session.over; guard += 1) session.stepBots(200); return session; };
+  const humanSeat = (table) => {
+    const session = new EngineSession({ mode: "quick-duel", seed: 43, fighters: [fighters[0], fighters[1]], humanSeats: [0], rulesVersion: "test", difficulty: "certified", table });
+    for (let step = 0; step < 20000 && !session.over; step += 1) {
+      if (!session.humanToAct()) { session.stepBots(200); continue; }
+      if (session.game.pendingChoice) session.choose(session.game.defaultChoice().optionId);
+      else session.act(session.game.defaultAction(session.legalFor(0)));
+    }
+    return session;
+  };
+  const market = humanSeat({ cardPool: pool, customCards: [spec], customCardPlacement: "market" });
+  const paid = matchReceipt(market);
+  assert.equal(paid.table, "vs-bots", "a vs-bots career table with the Forge Five pays");
+  assert.ok(Object.keys(paid.played).every((key) => !key.includes("FORGE")), "forged cards earn no card stamps");
+  const auto = finish(new EngineSession({ mode: "quick-duel", seed: 44, fighters: [fighters[0], fighters[1]], humanSeats: [], rulesVersion: "test", difficulty: "certified", event: { kind: "field-test", id: "run:1:0" }, table: { cardPool: null, customCards: [spec], customCardPlacement: "market" } }));
+  assert.equal(matchReceipt(auto, { auto: true }).table, "auto-battle", "a Ladder auto-battle with the Forge Five files on the auto-battle table (decision 209)");
+  const bench = humanSeat({ cardPool: pool, customCards: [spec] });
+  assert.equal(matchReceipt(bench).table, "open-dojo", "the Forge's test bench still pays nothing");
+});
+
 // ---- Card of the Day -----------------------------------------------------------------------
 
 test("claiming a card files it without spending a ticket, once", () => {

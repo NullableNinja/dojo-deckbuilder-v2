@@ -10,6 +10,7 @@ import cardsJson from "./data/cards.json" with { type: "json" };
 import gameDefinition from "./data/game-definition.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
+import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 
 type SeededRng = { next(): number; pick<T>(array: T[]): T | undefined };
 
@@ -42,6 +43,11 @@ export type FieldRun = {
   eventsSeen?: string[];
   /** What the last incident or elite bout left you with, shown at stop `at`. */
   notice?: { at: number; title: string; text: string };
+  /**
+   * The Forge Five this run brings to every bout's Market (app/forge-five.ts), copied when the run starts, so editing
+   * the binder mid-run changes nothing. Null or missing: none (the switch was off, nothing was starred, or an older run).
+   */
+  forge?: { specs: ForgeSpec[] } | null;
 };
 
 type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string; fpCost?: number | string | null; rulesText?: string };
@@ -63,11 +69,18 @@ const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => {
   return rng;
 };
 
-/** `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. */
-export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0): FieldRun {
+/**
+ * `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. `forge`: the Forge Five
+ * that join this run's Markets (app/forge-five.ts), or null; the run keeps its own copy.
+ */
+export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0, forge: ForgeFiveHand | null = null): FieldRun {
   const hp = config.startingHp + Math.max(0, bonusHp);
-  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0 };
+  const specs = forge?.on ? structuredClone(forge.specs) : [];
+  return { version: 1, id: `field-${seed}`, seed, fighterId, startedAt: now, stop: 0, hp, maxHp: hp, references: Math.max(0, bonusHp), rerolls: config.rerollsPerRun, rerolled: {}, plan: config.plan, eventsSeen: [], added: [], removed: [], focus: 0, equipment: [], bouts: [], picks: [], status: "active", spares: config.spareUniforms ?? 0, forge: specs.length ? { specs } : null };
 }
+
+/** The Forge Five every bout of this run brings: the copy taken when it started. */
+export const runForgeFive = (run: FieldRun): ForgeFiveHand => ({ specs: run.forge?.specs ?? [], on: Boolean(run.forge?.specs.length) });
 
 export const currentStop = (run: FieldRun) => STOPS[run.stop] ?? null;
 /** Floors fully cleared: all of them for a passed run, otherwise every floor before the one the run stands on. */
