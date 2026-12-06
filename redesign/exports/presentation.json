@@ -1077,9 +1077,9 @@
       ],
       "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "Denied is capped at one; the prepared Power expires at this turn’s Hide.",
-      "decision": "File the rejection and immediately file again: Denied lands even on a Block and your next Attack comes in stronger.",
+      "decision": "Escalate the appeal: Denied lands even on a Block, and the next Attack files the appeal at +2.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After this resolves, even if Blocked, give Denied and prepare +1 first-strike Power for your next Attack this turn.",
+      "example": "After this resolves, even if Blocked, give Denied and prepare +2 first-strike Power for your next Attack this turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -1097,7 +1097,7 @@
             {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
@@ -14047,7 +14047,7 @@
       "counterplay": "The discard is mandatory if able and gives no Bad Habit Focus.",
       "decision": "Two boxes, both saying absolutely not: discard a card to cross the High lane out at Guard 4.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Discard a spare card as you defend High; this strike gets +2 Guard.",
+      "example": "Discard a spare card as you defend High; this strike gets +2 Guard. With an empty hand the +2 still applies.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18432,7 +18432,7 @@
       "statRail": [
         {
           "label": "Guard",
-          "value": 3,
+          "value": 2,
           "role": "power"
         },
         {
@@ -18451,10 +18451,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Bob crouches behind exactly two folding cardstock cubicle panels as Alice's padded glove thumps the outside. Two blank personal forms are tucked visibly behind the panels as temporary walls. Bob's worried face peeks above the low divider. Wide compact shelter.",
-      "counterplay": "Above half HP it is only Guard 3.",
-      "decision": "A cubicle with no doors or benefits still gets sturdier when the emergency is real.",
+      "counterplay": "Above half HP it is only Guard 2.",
+      "decision": "A cubicle with no doors or benefits still gets much sturdier when the emergency is real.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 3.",
+      "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 2.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18473,7 +18473,7 @@
             {
               "action": "modifyGuard",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "duration": "thisStrike"
             }
           ]
@@ -22386,10 +22386,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Bob curls into a compact defensive shell behind a final small manila notice folder while Alice's padded glove stops against it. His two remaining blank forms are clearly visible beside him. Empty file tray and absurdly determined expression; no words.",
-      "counterplay": "With 3 or more other cards in hand it is Guard 1.",
-      "decision": "Every appeal is exhausted except curling into a ball: the shell hardens when your hand is nearly empty.",
+      "counterplay": "Without your own Crumpled it is Guard 1; Crumpled still adds its damage if the strike Hits.",
+      "decision": "Every appeal is exhausted except curling into a ball: the shell hardens around your creases.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With 2 or fewer other cards in hand, defend Mid at Guard 3.",
+      "example": "Carrying 1 Crumpled, defend Mid at Guard 3.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -22397,9 +22397,11 @@
           "trigger": "onDefenseDeclared",
           "conditions": [
             {
-              "kind": "handSizeAtDeclaration",
-              "value": 2,
-              "operator": "<="
+              "kind": "hasStatus",
+              "target": "self",
+              "status": "Crumpled",
+              "amount": 1,
+              "operator": ">="
             }
           ],
           "action": "conditional",
@@ -23100,7 +23102,7 @@
       "statRail": [
         {
           "label": "Power",
-          "value": 1,
+          "value": 3,
           "role": "power"
         },
         {
@@ -23110,7 +23112,7 @@
         }
       ],
       "printedPowerLabel": null,
-      "basePrintedPower": 1,
+      "basePrintedPower": 3,
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
@@ -23119,8 +23121,8 @@
         "ILL-DUMMY"
       ],
       "artBrief": "A first-draft jab flicks one ink droplet from a rough blank form while a fresh sheet replaces a rejected sheet in a bottom tray. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
-      "counterplay": "The draw requires your first Attack; printed Power is only 1.",
-      "decision": "The first draft opens the turn with a fresh card.",
+      "counterplay": "The draw requires your first Attack, which the player controls, so it is priced as card draw at cost 4.",
+      "decision": "The first draft opens the turn with a fresh card and a solid Power-3 jab.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Play it as your first Attack to draw one before combat.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -24910,7 +24912,7 @@
       "statRail": [
         {
           "label": "Power",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -24920,7 +24922,7 @@
         }
       ],
       "printedPowerLabel": null,
-      "basePrintedPower": 2,
+      "basePrintedPower": 3,
       "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
@@ -24932,7 +24934,7 @@
       "counterplay": "It needs a prior Attack this turn; playing it first gives no draw.",
       "decision": "The follow-up memo brings another card when it follows an earlier Attack, without copying numbers or zones.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Play another Attack, then this memo; after it resolves, draw one.",
+      "example": "Play another Attack, then this Power-3 memo; after it resolves, draw one.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -59618,7 +59620,7 @@
       "counterplay": "You must discard a card if able; it gives no Bad Habit Focus, so a hand of good cards pays a real price.",
       "decision": "Feed one sheet into the shredder and the vortex spins harder.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4.",
+      "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4. With an empty hand the +2 still applies.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -69160,10 +69162,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "A turn-the-page side kick rotates one binder armor page while an alternative clear sealing sheet curls above the dummy; exactly one panel moves. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
-      "counterplay": "Only one option; Laminate obeys its reapply lock and Barrier removal does not touch Armor.",
-      "decision": "Turn the page before the kick: strip two protective sheets, or sleeve the target so this Hit tears the film.",
+      "counterplay": "Only one option; Barrier removal does not touch Armor, and Wet Floor never reduces Guard.",
+      "decision": "Turn the page before the kick: strip two protective sheets, or spill the next page’s coffee under their feet.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Against 2 Barrier choose to remove both; otherwise choose Laminate, which a Hit tears for +1 damage.",
+      "example": "Against 2 Barrier choose to remove both; otherwise choose Wet Floor (Speed −2, Character DEF −1) before the strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -69183,14 +69185,14 @@
               ]
             },
             {
-              "label": "give the opponent 1 Laminate",
+              "label": "give the opponent 1 Wet Floor",
               "costs": [],
               "effects": [
                 {
                   "action": "applyStatus",
                   "target": "opponent",
                   "amount": 1,
-                  "status": "Laminate"
+                  "status": "Wet Floor"
                 }
               ]
             }
@@ -69533,10 +69535,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Bob braces both forearms horizontally against Alice's padded Mid strike. Exactly two blue-gray folders reinforce the forearms, one per arm; extra forms are tucked neatly at his belt. His expression is excessively official. Two forearms, two folders, one incoming glove.",
-      "counterplay": "The hand is counted without this card; a nearly empty hand leaves Guard 2.",
-      "decision": "One supporting document per forearm: holding two more cards in hand proves the guard.",
+      "counterplay": "A dry attacker faces only Guard 2.",
+      "decision": "Both forearms file the slipping attacker’s strike: against an opponent on a Wet Floor the guard doubles.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With 2 other cards in hand, defend Mid at Guard 4.",
+      "example": "Against an attacker on a Wet Floor, defend Mid at Guard 4.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -69544,8 +69546,10 @@
           "trigger": "onDefenseDeclared",
           "conditions": [
             {
-              "kind": "handSizeAtDeclaration",
-              "value": 2,
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Wet Floor",
+              "amount": 1,
               "operator": ">="
             }
           ],

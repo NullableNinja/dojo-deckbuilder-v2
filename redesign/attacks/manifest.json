@@ -199,7 +199,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -379,7 +380,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 2.8,
@@ -428,11 +430,11 @@
         "sourceCatalogId": "DDB-ATK-CORE-003",
         "name": "Follow-up Memo",
         "type": "Attack",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Yell · after an Attack",
         "zone": "Mid",
-        "power": 2,
+        "power": 3,
         "tags": [
           "Hand",
           "Improvised",
@@ -456,7 +458,7 @@
         "artMode": "scene",
         "artBrief": "Alice repeats a compact strike at the same height against a pad held by Bob, with a folded memo attached to the lead forearm. One translucent paper after-pose and a trailing attachment strip show the repeated message. Alice is earnest; Bob looks increasingly unimpressed. Preserve both cast masters, warm paper relief and strong contact shadows; no roster fighter or lettering.",
         "artFile": "003-art-v1.png",
-        "example": "Play another Attack, then this memo; after it resolves, draw one.",
+        "example": "Play another Attack, then this Power-3 memo; after it resolves, draw one.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "approvedPrototype": true,
         "sourceCategory": "Attack",
@@ -499,7 +501,7 @@
         "rail": [
           {
             "label": "Power",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -535,7 +537,7 @@
         "fullRail": [
           {
             "label": "Power",
-            "value": 2,
+            "value": 3,
             "role": "power"
           },
           {
@@ -567,19 +569,20 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 2,
+          "stat": 3,
           "zone": 0,
           "effects": [
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -810,7 +813,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 4.5,
@@ -986,7 +990,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 4,
@@ -1181,7 +1186,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 2.8,
@@ -1385,7 +1391,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 2.5,
@@ -1594,7 +1601,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -1770,7 +1778,8 @@
             {
               "when": "onPlay",
               "base": 1.8,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.8
             }
           ],
           "total": 3.8,
@@ -1980,7 +1989,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3,
@@ -2160,7 +2170,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 3.8,
@@ -2394,12 +2405,14 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 4.6,
@@ -2587,7 +2600,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -2765,7 +2779,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -2939,7 +2954,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 2.5,
@@ -3144,7 +3160,8 @@
             {
               "when": "onPlay",
               "base": 3,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 1.8
             }
           ],
           "total": 3.8,
@@ -3336,7 +3353,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3,
@@ -3568,17 +3586,20 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             },
             {
               "when": "afterStrike",
               "base": 0.5,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 0.3
             }
           ],
-          "total": 3.3,
+          "crossFamilyPremium": 0.5,
+          "total": 3.8,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects = 3.3 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects + 0.5 cross-family = 3.8 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -3764,7 +3785,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -3981,7 +4003,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 3.5,
@@ -4156,7 +4179,8 @@
             {
               "when": "onPlay",
               "base": 1.2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.2
             }
           ],
           "total": 3.2,
@@ -4351,7 +4375,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -4545,7 +4570,8 @@
             {
               "when": "onHit",
               "base": 2,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 1.2
             }
           ],
           "total": 5.2,
@@ -4723,7 +4749,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3.5,
@@ -4772,9 +4799,9 @@
         "sourceCatalogId": "DDB-ATK-CORE-025",
         "name": "First Draft Jab",
         "type": "Attack",
-        "cost": 2,
+        "cost": 4,
         "focus": 1,
-        "power": 1,
+        "power": 3,
         "zone": "High",
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON PLAY",
@@ -4796,8 +4823,8 @@
           "Draw",
           "Opener"
         ],
-        "decision": "The first draft opens the turn with a fresh card.",
-        "weakness": "The draw requires your first Attack; printed Power is only 1.",
+        "decision": "The first draft opens the turn with a fresh card and a solid Power-3 jab.",
+        "weakness": "The draw requires your first Attack, which the player controls, so it is priced as card draw at cost 4.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Play it as your first Attack to draw one before combat.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
@@ -4848,7 +4875,7 @@
         "rail": [
           {
             "label": "Power",
-            "value": 1,
+            "value": 3,
             "role": "power"
           },
           {
@@ -4889,7 +4916,7 @@
         "fullRail": [
           {
             "label": "Power",
-            "value": 1,
+            "value": 3,
             "role": "power"
           },
           {
@@ -4920,19 +4947,20 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 1,
+          "stat": 3,
           "zone": 0,
           "effects": [
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
-          "total": 1.8,
-          "marketEquivalent": 2,
-          "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 3.8,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -5126,7 +5154,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -5317,7 +5346,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3.5,
@@ -5507,7 +5537,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -5696,7 +5727,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 4.6,
@@ -5884,7 +5916,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 5,
@@ -6115,12 +6148,14 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 4.6,
@@ -6318,7 +6353,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -6511,7 +6547,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 4.5,
@@ -6713,12 +6750,14 @@
             {
               "when": "onPlay",
               "base": 0.6,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 0.6
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3.6,
@@ -6912,7 +6951,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 0.6
             }
           ],
           "total": 3.6,
@@ -7092,7 +7132,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 2.8,
@@ -7284,7 +7325,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 4.6,
@@ -7472,7 +7514,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -7687,7 +7730,8 @@
             {
               "when": "onPlay",
               "base": 2.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2.5
             }
           ],
           "total": 5.5,
@@ -7881,7 +7925,8 @@
             {
               "when": "onHit",
               "base": 2,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 1.2
             }
           ],
           "total": 4.2,
@@ -8061,7 +8106,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -8254,7 +8300,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 5,
@@ -8455,7 +8502,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -8669,7 +8717,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 4,
@@ -8870,7 +8919,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -9088,12 +9138,14 @@
             {
               "when": "onPlay",
               "base": 0.6,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 0.6
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 2.6,
@@ -9272,7 +9324,8 @@
             {
               "when": "onHit",
               "base": 0.5,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.4
             }
           ],
           "total": 1.4,
@@ -9452,7 +9505,8 @@
             {
               "when": "afterStrike",
               "base": 0.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 0.5
             }
           ],
           "total": 2.5,
@@ -9645,7 +9699,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -9842,7 +9897,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3.5,
@@ -10064,7 +10120,8 @@
             {
               "when": "onHit",
               "base": 1.5,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.2
             }
           ],
           "total": 3.2,
@@ -10113,7 +10170,7 @@
         "sourceCatalogId": "DDB-ATK-CORE-052",
         "name": "Partition Side Kick",
         "type": "Attack",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "power": 2,
         "zone": "Low",
@@ -10251,13 +10308,15 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "crossFamilyPremium": 0.5,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -10439,7 +10498,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 2.6,
@@ -10640,7 +10700,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -10848,7 +10909,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 2.8,
@@ -11036,7 +11098,8 @@
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3,
@@ -11226,7 +11289,8 @@
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 4.8,
@@ -11415,7 +11479,8 @@
             {
               "when": "afterStrike",
               "base": 0.5,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.4
             }
           ],
           "total": 2.9,
@@ -11595,7 +11660,8 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 4.8,
@@ -11821,12 +11887,14 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 3.8,
@@ -12026,7 +12094,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -12219,7 +12288,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 3.3,
@@ -12410,7 +12480,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -12486,7 +12557,7 @@
         "decision": "Feed one sheet into the shredder and the vortex spins harder.",
         "weakness": "You must discard a card if able; it gives no Bad Habit Focus, so a hand of good cards pays a real price.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4.",
+        "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4. With an empty hand the +2 still applies.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "064-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -12602,7 +12673,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 4,
@@ -12805,7 +12877,8 @@
             {
               "when": "afterStrike",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 3.5,
@@ -12854,7 +12927,7 @@
         "sourceCatalogId": "DDB-ATK-CORE-066",
         "name": "Three-Copy Round Kick",
         "type": "Attack",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "power": 1,
         "zone": "Any",
@@ -13007,13 +13080,15 @@
             {
               "when": "afterStrike",
               "base": 2.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2.5
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "crossFamilyPremium": 0.5,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13056,14 +13131,14 @@
         "sourceCatalogId": "DDB-ATK-CORE-067",
         "name": "Turn-the-Page Side Kick",
         "type": "Attack",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "power": 2,
         "zone": "Mid",
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "ON PLAY",
         "limitLabel": "NO LIMIT",
-        "rules": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Laminate.",
+        "rules": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Wet Floor.",
         "flavor": "The relevant coverage is now on the following page.",
         "artBrief": "A turn-the-page side kick rotates one binder armor page while an alternative clear sealing sheet curls above the dummy; exactly one panel moves. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
         "artCastIds": [
@@ -13074,16 +13149,16 @@
         "tags": [
           "Kick",
           "Leg",
-          "Laminate"
+          "Wet Floor"
         ],
         "archetypes": [
           "Laminate Control",
           "Anti-Tank"
         ],
-        "decision": "Turn the page before the kick: strip two protective sheets, or sleeve the target so this Hit tears the film.",
-        "weakness": "Only one option; Laminate obeys its reapply lock and Barrier removal does not touch Armor.",
+        "decision": "Turn the page before the kick: strip two protective sheets, or spill the next page’s coffee under their feet.",
+        "weakness": "Only one option; Barrier removal does not touch Armor, and Wet Floor never reduces Guard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Against 2 Barrier choose to remove both; otherwise choose Laminate, which a Hit tears for +1 damage.",
+        "example": "Against 2 Barrier choose to remove both; otherwise choose Wet Floor (Speed −2, Character DEF −1) before the strike.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "ddb-atk-core-067__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -13106,14 +13181,14 @@
                 ]
               },
               {
-                "label": "give the opponent 1 Laminate",
+                "label": "give the opponent 1 Wet Floor",
                 "costs": [],
                 "effects": [
                   {
                     "action": "applyStatus",
                     "target": "opponent",
                     "amount": 1,
-                    "status": "Laminate"
+                    "status": "Wet Floor"
                   }
                 ]
               }
@@ -13208,7 +13283,7 @@
                     "verb": "applyStatus",
                     "amount": 1,
                     "target": "opponent",
-                    "status": "Laminate"
+                    "status": "Wet Floor"
                   }
                 ]
               }
@@ -13224,14 +13299,15 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 2.5,
-              "conditionFactor": 1
+              "base": 1.7,
+              "conditionFactor": 1,
+              "total": 1.7
             }
           ],
-          "total": 4.5,
-          "marketEquivalent": 5,
-          "arithmetic": "0 base + 2 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.7 effects = 3.7 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -13429,7 +13505,8 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 2.8,
@@ -13627,7 +13704,8 @@
             {
               "when": "onPlay",
               "base": 1.2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.2
             }
           ],
           "total": 3.2,
@@ -13838,7 +13916,8 @@
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             }
           ],
           "total": 3.8,
@@ -14031,7 +14110,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -14204,7 +14284,8 @@
             {
               "when": "onHit",
               "base": 3,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 2.4
             }
           ],
           "total": 3.4,
@@ -14436,12 +14517,14 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             },
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 0.6
             }
           ],
           "total": 3.6,
@@ -14630,7 +14713,8 @@
             {
               "when": "onPlay",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -14683,7 +14767,7 @@
         "timing": "Yell; normal Reversal rules apply",
         "triggerLabel": "AFTER STRIKE",
         "limitLabel": "NO LIMIT",
-        "rules": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
+        "rules": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +2 Power on its first strike.",
         "flavor": "Your objection has been noted, stamped, and used as padding.",
         "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
         "artCastIds": [
@@ -14700,10 +14784,10 @@
           "Focus Pressure",
           "Combo"
         ],
-        "decision": "File the rejection and immediately file again: Denied lands even on a Block and your next Attack comes in stronger.",
+        "decision": "Escalate the appeal: Denied lands even on a Block, and the next Attack files the appeal at +2.",
         "weakness": "Denied is capped at one; the prepared Power expires at this turn’s Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "After this resolves, even if Blocked, give Denied and prepare +1 first-strike Power for your next Attack this turn.",
+        "example": "After this resolves, even if Blocked, give Denied and prepare +2 first-strike Power for your next Attack this turn.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
         "artFile": "ddb-atk-ppr-004__retained-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -14724,7 +14808,7 @@
               {
                 "action": "modifyAttackPower",
                 "target": "self",
-                "amount": 1,
+                "amount": 2,
                 "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
@@ -14809,7 +14893,7 @@
               },
               {
                 "verb": "modifyAttackPower",
-                "amount": 1,
+                "amount": 2,
                 "target": "self",
                 "duration": "thisTurn",
                 "appliesTo": "nextAttack"
@@ -14826,13 +14910,14 @@
           "effects": [
             {
               "when": "afterStrike",
-              "base": 1.5,
-              "conditionFactor": 1
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
-          "total": 3.5,
+          "total": 4,
           "marketEquivalent": 4,
-          "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -15068,12 +15153,14 @@
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             },
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 0.6
             }
           ],
           "total": 2.6,
@@ -15277,7 +15364,8 @@
             {
               "when": "onPlay",
               "base": 1.5,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
           "total": 2.5,
@@ -15475,7 +15563,8 @@
             {
               "when": "onHit",
               "base": 2,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 1.6
             }
           ],
           "total": 3.6,
@@ -15668,7 +15757,8 @@
             {
               "when": "onHit",
               "base": 2,
-              "conditionFactor": 0.6
+              "conditionFactor": 0.6,
+              "total": 1.2
             }
           ],
           "total": 4.2,
@@ -15852,7 +15942,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 3,
@@ -16078,12 +16169,14 @@
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 3.8,
@@ -16306,12 +16399,14 @@
             {
               "when": "onPlay",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 0.8,
+              "total": 0.8
             },
             {
               "when": "afterStrike",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 1
             }
           ],
           "total": 2.8,
@@ -16496,7 +16591,8 @@
             {
               "when": "afterStrike",
               "base": 2,
-              "conditionFactor": 1
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
           "total": 3,

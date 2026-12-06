@@ -134,15 +134,15 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R16)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
 
 - **R1 Base.** Attack and Defense base is 0 (the old base of 1 priced cards about 1.2 Focus above today's printed
-  cards). Kata base is unchanged. Starter data is unchanged; its Market-equivalent comparison price follows the formula.
-- **R2 Trigger.** `onHit` takes the condition factor; `afterStrike` (Hit or Block) pays full price. The builder applies
-  the same factor to a Defense's `onBlock`, the Defense-side equivalent of a Hit (flagged for confirmation).
+  cards). Kata base is unchanged. Starter data and prices are frozen (R16).
+- **R2 Trigger.** `onHit` takes the condition factor; `afterStrike` (Hit or Block) pays full price. A Defense's `onBlock`, the
+  Defense-side equivalent of a Hit, takes the same factor (confirmed).
 - **R3 Limits.** Only renewable effects carry a limit: draw, gain Focus, heal, ready, return from discard, bounded deck
   search and gaining Rush Order (a choice is renewable if any option is). Every other ability has no limit, so a second
   copy works.
@@ -160,6 +160,18 @@ them; the batch builders cannot produce a card that breaks them.
   identity needs more prints a working self/opponent effect now and is listed as an engine gap. No multiplayer premium.
 - **R10 Rarity.** A Rare has a real hook (two abilities, a rare condition, or showpiece numbers); keep showpieces near
   10%. Keep a card's earlier rarity unless the design clearly changes its tier.
+- **R11 Counter damage.** Counter damage on a Defense's `onBlock` skips the trigger's 0.8 factor: its price of 1 per
+  point already assumes the Block.
+- **R12 Player-controlled conditions.** For R5, `firstAttackThisTurn` and "2nd or later Attack this turn" do not make a
+  draw conditional: the player controls both. (Their 0.8 price factor is unchanged.)
+- **R13 Opponent's-turn hands.** On Defenses and Reactions the hand is nearly full: "N or fewer cards in hand" is a hard
+  condition (×0.6), and "N or more cards in hand" is not used.
+- **R14 Cross-family premium.** +0.5 once when a card does another family's job: an Attack that gives you Barrier or
+  Guard, or a Defense that draws, loots, searches, recovers or gains Rush Order.
+- **R15 Laminate timing.** An Attack gives Laminate after the strike (`afterStrike`/`onBlock`), never as it is played:
+  its own Hit would tear it at once.
+- **R16 Starters are frozen.** The published starters keep their printed text, limits and comparison prices (the
+  pre-ruling formula); the validator exempts them.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

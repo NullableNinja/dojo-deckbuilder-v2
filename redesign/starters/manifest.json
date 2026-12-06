@@ -295,19 +295,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 0.5,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 2.4,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.4 effects = 2.4 -> 3",
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -469,19 +469,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 1,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 1.8,
-          "marketEquivalent": 2,
-          "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -645,19 +645,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1006,19 +1006,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1209,19 +1209,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 1,
           "zone": 0.5,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 1,
               "conditionFactor": 1
             }
           ],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1548,19 +1548,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1737,19 +1737,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 0.8
+              "conditionFactor": 1
             }
           ],
-          "total": 2.8,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1940,19 +1940,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0,
+          "base": 1,
           "stat": 1,
           "zone": 0.5,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1.5,
+              "base": 1,
               "conditionFactor": 1
             }
           ],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },

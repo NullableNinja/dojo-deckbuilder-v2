@@ -33,8 +33,8 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-003",
-      "cost": 3,
-      "Attack Power": 2,
+      "cost": 4,
+      "Attack Power": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -231,8 +231,8 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-025",
-      "cost": 2,
-      "Attack Power": 1,
+      "cost": 4,
+      "Attack Power": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

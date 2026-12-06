@@ -88,19 +88,19 @@
     "flavor": "Ask them to raise their guard. Submit the kick downstairs.",
     "text": "On Hit: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 0.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 2.4,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.4 effects = 2.4 -> 3",
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -157,19 +157,19 @@
     "flavor": "A short inquiry into the condition of your next decision.",
     "text": "On Hit: draw 1 card. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 1,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 1.8,
-      "marketEquivalent": 2,
-      "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -227,19 +227,19 @@
     "flavor": "One small kick. One noticeably shorter stride.",
     "text": "On Hit: give the opponent 1 Crumpled. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -370,19 +370,19 @@
     "flavor": "The elbow stays in. The reply goes straight out.",
     "text": "On Block: gain 1 Barrier. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -450,19 +450,19 @@
     "flavor": "The safest technique is briefly forgetting you intended to fight back.",
     "text": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 1,
       "zone": 0.5,
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.5,
+          "base": 1,
           "conditionFactor": 1
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -587,19 +587,19 @@
     "flavor": "You may read the reply over the top of the folder.",
     "text": "On Block: deal 1 direct damage to the opponent. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -661,19 +661,19 @@
     "flavor": "Check the ankle. Check the next form.",
     "text": "On Block: discard 1 card if able; then draw 1 card. Once per round.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 1
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -741,19 +741,19 @@
     "flavor": "The form is flexible. The aim is a developing skill.",
     "text": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
     "costCheck": {
-      "base": 0,
+      "base": 1,
       "stat": 1,
       "zone": 0.5,
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.5,
+          "base": 1,
           "conditionFactor": 1
         }
       ],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
       "printedAcquisitionCost": null,
       "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
     },
@@ -817,7 +817,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -879,7 +880,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -900,7 +902,7 @@
     "subtype": "Attack",
     "zone": "Mid",
     "stats": {
-      "Attack Power": 2
+      "Attack Power": 3
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -935,24 +937,25 @@
     ],
     "designIntent": "The follow-up memo brings another card when it follows an earlier Attack, without copying numbers or zones.",
     "weakness": "It needs a prior Attack this turn; playing it first gives no draw.",
-    "example": "Play another Attack, then this memo; after it resolves, draw one.",
-    "cost": 3,
+    "example": "Play another Attack, then this Power-3 memo; after it resolves, draw one.",
+    "cost": 4,
     "text": "After this Attack resolves: if this is your 2nd or later Attack this turn, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0,
-      "stat": 2,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -1018,7 +1021,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4.5,
@@ -1079,7 +1083,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4,
@@ -1145,7 +1150,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -1215,7 +1221,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 2.5,
@@ -1287,7 +1294,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -1347,7 +1355,8 @@
         {
           "when": "onPlay",
           "base": 1.8,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.8
         }
       ],
       "total": 3.8,
@@ -1408,7 +1417,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3,
@@ -1468,7 +1478,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.8,
@@ -1549,12 +1560,14 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4.6,
@@ -1620,7 +1633,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -1684,7 +1698,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -1743,7 +1758,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 2.5,
@@ -1815,7 +1831,8 @@
         {
           "when": "onPlay",
           "base": 3,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.8
         }
       ],
       "total": 3.8,
@@ -1877,7 +1894,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3,
@@ -1954,17 +1972,20 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         },
         {
           "when": "afterStrike",
           "base": 0.5,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.3
         }
       ],
-      "total": 3.3,
+      "crossFamilyPremium": 0.5,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects = 3.3 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects + 0.5 cross-family = 3.8 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -2026,7 +2047,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -2098,7 +2120,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 3.5,
@@ -2158,7 +2181,8 @@
         {
           "when": "onPlay",
           "base": 1.2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.2
         }
       ],
       "total": 3.2,
@@ -2221,7 +2245,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -2288,7 +2313,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
       "total": 5.2,
@@ -2350,7 +2376,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,
@@ -2371,7 +2398,7 @@
     "subtype": "Attack",
     "zone": "High",
     "stats": {
-      "Attack Power": 1
+      "Attack Power": 3
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -2403,26 +2430,27 @@
       "Draw",
       "Opener"
     ],
-    "designIntent": "The first draft opens the turn with a fresh card.",
-    "weakness": "The draw requires your first Attack; printed Power is only 1.",
+    "designIntent": "The first draft opens the turn with a fresh card and a solid Power-3 jab.",
+    "weakness": "The draw requires your first Attack, which the player controls, so it is priced as card draw at cost 4.",
     "example": "Play it as your first Attack to draw one before combat.",
-    "cost": 2,
+    "cost": 4,
     "text": "As you play this: if this is your first Attack this turn, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0,
-      "stat": 1,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
-      "total": 1.8,
-      "marketEquivalent": 2,
-      "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -2477,7 +2505,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -2539,7 +2568,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,
@@ -2606,7 +2636,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -2673,7 +2704,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 4.6,
@@ -2739,7 +2771,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 5,
@@ -2822,12 +2855,14 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4.6,
@@ -2893,7 +2928,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -2959,7 +2995,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4.5,
@@ -3031,12 +3068,14 @@
         {
           "when": "onPlay",
           "base": 0.6,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.6,
@@ -3103,7 +3142,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.6
         }
       ],
       "total": 3.6,
@@ -3163,7 +3203,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -3231,7 +3272,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 4.6,
@@ -3298,7 +3340,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -3375,7 +3418,8 @@
         {
           "when": "onPlay",
           "base": 2.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2.5
         }
       ],
       "total": 5.5,
@@ -3442,7 +3486,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
       "total": 4.2,
@@ -3507,7 +3552,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -3573,7 +3619,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 5,
@@ -3641,7 +3688,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -3714,7 +3762,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4,
@@ -3786,7 +3835,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -3863,12 +3913,14 @@
         {
           "when": "onPlay",
           "base": 0.6,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 2.6,
@@ -3928,7 +3980,8 @@
         {
           "when": "onHit",
           "base": 0.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.4
         }
       ],
       "total": 1.4,
@@ -3988,7 +4041,8 @@
         {
           "when": "afterStrike",
           "base": 0.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.5
         }
       ],
       "total": 2.5,
@@ -4055,7 +4109,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -4122,7 +4177,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,
@@ -4195,7 +4251,8 @@
         {
           "when": "onHit",
           "base": 1.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.2
         }
       ],
       "total": 3.2,
@@ -4246,7 +4303,7 @@
     "designIntent": "The partition goes up behind the kick: two finite layers of Barrier that cover the opponent’s coming turn.",
     "weakness": "Barrier absorbs strike damage only, never direct or status damage, and expires at your next-turn Hide.",
     "example": "After the kick resolves, Hit or Blocked, gain 2 Barrier; the next 2 points of incoming strike damage are absorbed.",
-    "cost": 4,
+    "cost": 5,
     "text": "After this Attack resolves: gain 2 Barrier.",
     "costCheck": {
       "base": 0,
@@ -4256,13 +4313,15 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "crossFamilyPremium": 0.5,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -4322,7 +4381,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 2.6,
@@ -4389,7 +4449,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -4463,7 +4524,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -4524,7 +4586,8 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3,
@@ -4591,7 +4654,8 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 4.8,
@@ -4658,7 +4722,8 @@
         {
           "when": "afterStrike",
           "base": 0.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.4
         }
       ],
       "total": 2.9,
@@ -4720,7 +4785,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 4.8,
@@ -4799,12 +4865,14 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.8,
@@ -4870,7 +4938,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -4937,7 +5006,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.3,
@@ -5006,7 +5076,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -5061,7 +5132,7 @@
     ],
     "designIntent": "Feed one sheet into the shredder and the vortex spins harder.",
     "weakness": "You must discard a card if able; it gives no Bad Habit Focus, so a hand of good cards pays a real price.",
-    "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4.",
+    "example": "As you declare it, discard 1 card (a Junk is ideal); this strike gets +2 Power and lands at Power 4. With an empty hand the +2 still applies.",
     "cost": 4,
     "text": "As you play this: discard 1 card if able; then this strike gets +2 Power.",
     "costCheck": {
@@ -5072,7 +5143,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -5138,7 +5210,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -5203,7 +5276,7 @@
     "designIntent": "One for you, one for me, one for the incident report: three small copies from a single kick.",
     "weakness": "Printed Power 1 is easy to Block; each copy is minor and the prepared Power expires this turn.",
     "example": "After it resolves, give 1 Paper Cut, gain 1 Barrier, and your next Attack this turn gets +1 Power on its first strike.",
-    "cost": 4,
+    "cost": 5,
     "text": "After this Attack resolves: give the opponent 1 Paper Cut; then gain 1 Barrier; then your next Attack this turn gets +1 Power on its first strike.",
     "costCheck": {
       "base": 0,
@@ -5213,13 +5286,15 @@
         {
           "when": "afterStrike",
           "base": 2.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2.5
         }
       ],
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "crossFamilyPremium": 0.5,
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 1 stat + 0.5 zone + 2.5 effects + 0.5 cross-family = 4.5 -> 5",
+      "printedAcquisitionCost": 5
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -5256,7 +5331,7 @@
                 "verb": "applyStatus",
                 "amount": 1,
                 "target": "opponent",
-                "status": "Laminate"
+                "status": "Wet Floor"
               }
             ]
           }
@@ -5267,17 +5342,17 @@
     "tags": [
       "Kick",
       "Leg",
-      "Laminate"
+      "Wet Floor"
     ],
     "archetypes": [
       "Laminate Control",
       "Anti-Tank"
     ],
-    "designIntent": "Turn the page before the kick: strip two protective sheets, or sleeve the target so this Hit tears the film.",
-    "weakness": "Only one option; Laminate obeys its reapply lock and Barrier removal does not touch Armor.",
-    "example": "Against 2 Barrier choose to remove both; otherwise choose Laminate, which a Hit tears for +1 damage.",
-    "cost": 5,
-    "text": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Laminate.",
+    "designIntent": "Turn the page before the kick: strip two protective sheets, or spill the next page’s coffee under their feet.",
+    "weakness": "Only one option; Barrier removal does not touch Armor, and Wet Floor never reduces Guard.",
+    "example": "Against 2 Barrier choose to remove both; otherwise choose Wet Floor (Speed −2, Character DEF −1) before the strike.",
+    "cost": 4,
+    "text": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -5285,14 +5360,15 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 2.5,
-          "conditionFactor": 1
+          "base": 1.7,
+          "conditionFactor": 1,
+          "total": 1.7
         }
       ],
-      "total": 4.5,
-      "marketEquivalent": 5,
-      "arithmetic": "0 base + 2 stat + 0 zone + 2.5 effects = 4.5 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.7 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -5354,7 +5430,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -5420,7 +5497,8 @@
         {
           "when": "onPlay",
           "base": 1.2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.2
         }
       ],
       "total": 3.2,
@@ -5487,7 +5565,8 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.8,
@@ -5555,7 +5634,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -5616,7 +5696,8 @@
         {
           "when": "onHit",
           "base": 3,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 2.4
         }
       ],
       "total": 3.4,
@@ -5696,12 +5777,14 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         },
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.6
         }
       ],
       "total": 3.6,
@@ -5768,7 +5851,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -5805,7 +5889,7 @@
           },
           {
             "verb": "modifyAttackPower",
-            "amount": 1,
+            "amount": 2,
             "target": "self",
             "duration": "thisTurn",
             "appliesTo": "nextAttack"
@@ -5823,11 +5907,11 @@
       "Focus Pressure",
       "Combo"
     ],
-    "designIntent": "File the rejection and immediately file again: Denied lands even on a Block and your next Attack comes in stronger.",
+    "designIntent": "Escalate the appeal: Denied lands even on a Block, and the next Attack files the appeal at +2.",
     "weakness": "Denied is capped at one; the prepared Power expires at this turn’s Hide.",
-    "example": "After this resolves, even if Blocked, give Denied and prepare +1 first-strike Power for your next Attack this turn.",
+    "example": "After this resolves, even if Blocked, give Denied and prepare +2 first-strike Power for your next Attack this turn.",
     "cost": 4,
-    "text": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
+    "text": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -5835,13 +5919,14 @@
       "effects": [
         {
           "when": "afterStrike",
-          "base": 1.5,
-          "conditionFactor": 1
+          "base": 2,
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
-      "total": 3.5,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -5919,12 +6004,14 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         },
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.6
         }
       ],
       "total": 2.6,
@@ -5998,7 +6085,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 2.5,
@@ -6066,7 +6154,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -6134,7 +6223,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
       "total": 4.2,
@@ -6195,7 +6285,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 3,
@@ -6274,12 +6365,14 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.8,
@@ -6357,12 +6450,14 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 2.8,
@@ -6427,7 +6522,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 3,
@@ -6492,7 +6588,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -6551,12 +6648,14 @@
         {
           "when": "onBlock",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 2,
+          "counterDamageAssumesBlock": true
         }
       ],
-      "total": 3.6,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -6629,12 +6728,14 @@
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         },
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.6,
@@ -6695,12 +6796,14 @@
         {
           "when": "onBlock",
           "base": 1.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.2
         }
       ],
-      "total": 3.2,
+      "crossFamilyPremium": 0.5,
+      "total": 3.7,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects + 0.5 cross-family = 3.7 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -6761,7 +6864,8 @@
         {
           "when": "onBlock",
           "base": 1.6,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.28
         }
       ],
       "total": 3.28,
@@ -6833,12 +6937,14 @@
         {
           "when": "onPlay",
           "base": 2.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2.5
         }
       ],
-      "total": 3.5,
+      "crossFamilyPremium": 0.5,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 1 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+      "arithmetic": "0 base + 1 stat + 0 zone + 2.5 effects + 0.5 cross-family = 4 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -6897,12 +7003,14 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
-      "total": 3.5,
+      "crossFamilyPremium": 0.5,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+      "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects + 0.5 cross-family = 4 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -6951,7 +7059,7 @@
       "returnFromDiscard": 2
     },
     "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
-    "cost": 4,
+    "cost": 5,
     "text": "On Block: return 1 Attack from your discard to your hand, if able. Once per turn.",
     "costCheck": {
       "base": 0,
@@ -6961,13 +7069,15 @@
         {
           "when": "onBlock",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
-      "total": 3.6,
-      "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
-      "printedAcquisitionCost": 4,
+      "crossFamilyPremium": 0.5,
+      "total": 4.1,
+      "marketEquivalent": 5,
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects + 0.5 cross-family = 4.1 -> 5",
+      "printedAcquisitionCost": 5,
       "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
       "provisionalPrices": {
         "returnFromDiscard": 2
@@ -7032,7 +7142,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -7083,7 +7194,7 @@
     ],
     "designIntent": "Two boxes, both saying absolutely not: discard a card to cross the High lane out at Guard 4.",
     "weakness": "The discard is mandatory if able and gives no Bad Habit Focus.",
-    "example": "Discard a spare card as you defend High; this strike gets +2 Guard.",
+    "example": "Discard a spare card as you defend High; this strike gets +2 Guard. With an empty hand the +2 still applies.",
     "cost": 4,
     "text": "As you play this: discard 1 card if able; then this strike gets +2 Guard.",
     "costCheck": {
@@ -7094,7 +7205,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -7154,7 +7266,8 @@
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -7184,8 +7297,9 @@
         "when": "onPlay",
         "if": [
           {
-            "is": "handSizeAtLeast",
-            "amount": 2
+            "is": "targetHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
           }
         ],
         "do": [
@@ -7201,14 +7315,14 @@
     "flavor": "Please submit one supporting document per forearm.",
     "tags": [],
     "archetypes": [
-      "Hand Commitment",
+      "Spill Payoff",
       "Fortress"
     ],
-    "designIntent": "One supporting document per forearm: holding two more cards in hand proves the guard.",
-    "weakness": "The hand is counted without this card; a nearly empty hand leaves Guard 2.",
-    "example": "With 2 other cards in hand, defend Mid at Guard 4.",
+    "designIntent": "Both forearms file the slipping attacker’s strike: against an opponent on a Wet Floor the guard doubles.",
+    "weakness": "A dry attacker faces only Guard 2.",
+    "example": "Against an attacker on a Wet Floor, defend Mid at Guard 4.",
     "cost": 4,
-    "text": "As you play this: if you have 2 or more cards in hand, this strike gets +2 Guard.",
+    "text": "As you play this: if the opponent has 1 or more Wet Floor, this strike gets +2 Guard.",
     "costCheck": {
       "base": 0,
       "stat": 2,
@@ -7217,7 +7331,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -7277,7 +7392,8 @@
         {
           "when": "onBlock",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -7298,7 +7414,7 @@
     "subtype": "Defense",
     "zone": "Any",
     "stats": {
-      "Guard": 3
+      "Guard": 2
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -7313,7 +7429,7 @@
         "do": [
           {
             "verb": "modifyGuard",
-            "amount": 1,
+            "amount": 2,
             "target": "self",
             "duration": "thisStrike"
           }
@@ -7326,26 +7442,27 @@
       "Heavy Guard",
       "Comeback"
     ],
-    "designIntent": "A cubicle with no doors or benefits still gets sturdier when the emergency is real.",
-    "weakness": "Above half HP it is only Guard 3.",
-    "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 3.",
-    "cost": 5,
-    "text": "As you play this: if you have half your maximum HP or less, this strike gets +1 Guard.",
+    "designIntent": "A cubicle with no doors or benefits still gets much sturdier when the emergency is real.",
+    "weakness": "Above half HP it is only Guard 2.",
+    "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 2.",
+    "cost": 4,
+    "text": "As you play this: if you have half your maximum HP or less, this strike gets +2 Guard.",
     "costCheck": {
       "base": 0,
-      "stat": 3,
+      "stat": 2,
       "zone": 0.5,
       "effects": [
         {
           "when": "onPlay",
-          "base": 1,
-          "conditionFactor": 0.6
+          "base": 2,
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
-      "total": 4.1,
-      "marketEquivalent": 5,
-      "arithmetic": "0 base + 3 stat + 0.5 zone + 0.6 effects = 4.1 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 0.5 zone + 1.2 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
     },
     "runtime": {
       "status": "interpreter-supported",
@@ -7412,12 +7529,14 @@
         {
           "when": "onBlock",
           "base": 2.5,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.5
         }
       ],
-      "total": 3.5,
+      "crossFamilyPremium": 0.5,
+      "total": 4,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects + 0.5 cross-family = 4 -> 4",
       "printedAcquisitionCost": 4
     },
     "runtime": {
@@ -7442,8 +7561,9 @@
         "when": "onPlay",
         "if": [
           {
-            "is": "handSizeAtMost",
-            "amount": 2
+            "is": "selfHasStatus",
+            "status": "Crumpled",
+            "amount": 1
           }
         ],
         "do": [
@@ -7459,14 +7579,14 @@
     "flavor": "You have exhausted every appeal except curling into a ball.",
     "tags": [],
     "archetypes": [
-      "Low-Hand Defense",
+      "Crumpled Answer",
       "Guard"
     ],
-    "designIntent": "Every appeal is exhausted except curling into a ball: the shell hardens when your hand is nearly empty.",
-    "weakness": "With 3 or more other cards in hand it is Guard 1.",
-    "example": "With 2 or fewer other cards in hand, defend Mid at Guard 3.",
+    "designIntent": "Every appeal is exhausted except curling into a ball: the shell hardens around your creases.",
+    "weakness": "Without your own Crumpled it is Guard 1; Crumpled still adds its damage if the strike Hits.",
+    "example": "Carrying 1 Crumpled, defend Mid at Guard 3.",
     "cost": 3,
-    "text": "As you play this: if you have 2 or fewer cards in hand, this strike gets +2 Guard.",
+    "text": "As you play this: if you have 1 or more Crumpled, this strike gets +2 Guard.",
     "costCheck": {
       "base": 0,
       "stat": 1,
@@ -7475,7 +7595,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 2.6,
@@ -7534,7 +7655,8 @@
         {
           "when": "onBlock",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,

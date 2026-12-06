@@ -45,3 +45,17 @@ Every card prints one zone or Any. The frozen proposals had two-zone Defenses (H
 ## Next batch
 
 DDB-DEF-CORE-018 to 050, DDB-DEF-PPR-001 to 003, then DDB-KAT-CORE-001 to 014. That keeps the art-first priority and catalog order. Artwork stays deferred.
+
+## Amended after review round 2 (2026-12-06)
+
+Rulings R11–R16 were added (guidelines section 8) and the batch was regenerated:
+
+- Repricing: R11 counter damage (Return to Sender, cost unchanged) and the R14 cross-family premium (Partition Side Kick and Three-Copy Round Kick now cost 5; Catch-and-File Sweep 5; Bob and Weave, Last-Bus Sidestep, Calculated Flinch and Pivot-Table Evade are unchanged at 4).
+- Should-fix items applied:
+  - Appeal Rejected now prepares +2 for your next Attack.
+  - Turn-the-Page Side Kick chooses Barrier removal or Wet Floor (R15).
+  - Two-Forearm Filing pays off an opponent's Wet Floor (R13).
+  - Emergency Cubicle is Guard 2 Any, +2 at half HP.
+  - Final-Notice Shell answers your own Crumpled.
+  - The Shredder-Vortex and X-Block examples state that an empty hand still gets the +2.
+- Batch 01: First Draft Jab is Power 3 at cost 4 and Follow-up Memo is Power 3 at cost 4 (R12). Starter comparison prices are restored to their published values (R16).

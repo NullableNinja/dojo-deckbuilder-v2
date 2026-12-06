@@ -24,7 +24,7 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-052",
-      "cost": 4,
+      "cost": 5,
       "Attack Power": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -150,7 +150,7 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-066",
-      "cost": 4,
+      "cost": 5,
       "Attack Power": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -159,7 +159,7 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-067",
-      "cost": 5,
+      "cost": 4,
       "Attack Power": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -375,7 +375,7 @@
     },
     {
       "catalogId": "DDB-DEF-CORE-008",
-      "cost": 4,
+      "cost": 5,
       "Guard": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -429,8 +429,8 @@
     },
     {
       "catalogId": "DDB-DEF-CORE-014",
-      "cost": 5,
-      "Guard": 3,
+      "cost": 4,
+      "Guard": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

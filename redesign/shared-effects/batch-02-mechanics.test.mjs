@@ -61,8 +61,8 @@ test('the toaster pops 2 Scorch only on a Hit',()=>{
  const {game,me,them}=setup();playAttack(game,me,'DDB-ATK-PPR-001');assert.equal(game.statusStacks(them,'Scorch'),2);
  const blocked=setup();blocked.them.def=50;playAttack(blocked.game,blocked.me,'DDB-ATK-PPR-001');assert.equal(blocked.game.statusStacks(blocked.them,'Scorch'),0);
 });
-test('a Defense condition adds Guard at declaration: the final notice shell with 2 and with 3 other cards',()=>{
- for(const [others,bonus] of [[2,2],[3,0]]){const {game,me,them}=setup();for(let i=0;i<others;i++)give(game,them,JUNK);const shell=give(game,them,'DDB-DEF-CORE-016');playAttack(game,me,BODY,{defense:shell});assert.equal(event(game).defense,'DDB-DEF-CORE-016');assert.equal(effect(game,'blockParts'),bonus);}
+test('a Defense condition adds Guard at declaration: the final notice shell hardens around your own Crumpled',()=>{
+ for(const [crumpled,bonus] of [[true,2],[false,0]]){const {game,me,them}=setup();if(crumpled)game.giveStatus(them,'Crumpled',1);const shell=give(game,them,'DDB-DEF-CORE-016');playAttack(game,me,BODY,{defense:shell});assert.equal(event(game).defense,'DDB-DEF-CORE-016');assert.equal(effect(game,'blockParts'),bonus);}
 });
 test('return to sender deals 2 direct damage to the attacker on a Block, and none when it fails',()=>{
  const {game,me,them}=setup();me.tempo=false;const sender=give(game,them,'DDB-DEF-CORE-002'),hp=me.hp;playAttack(game,me,BODY,{defense:sender});assert.equal(event(game).damage,0);assert.equal(me.hp,hp-2);
@@ -104,5 +104,5 @@ test('the overnight delivery draws 2 on a Hit only while you hold Rush Order',()
  for(const rush of [true,false]){const {game,me}=setup();if(rush)game.giveStatus(me,'Rush Order',1);const hand=me.hand.length;playAttack(game,me,'DDB-ATK-PPR-008');assert.equal(me.hand.length,hand+(rush?2:0));}
 });
 test('the emergency cubicle adds Guard at half HP and not above it',()=>{
- for(const [hp,bonus] of [[12,1],[13,0]]){const {game,me,them}=setup();them.maxHp=25;them.hp=hp;const cubicle=give(game,them,'DDB-DEF-CORE-014');playAttack(game,me,JAB,{defense:cubicle});assert.equal(effect(game,'blockParts'),bonus,String(hp));}
+ for(const [hp,bonus] of [[12,2],[13,0]]){const {game,me,them}=setup();them.maxHp=25;them.hp=hp;const cubicle=give(game,them,'DDB-DEF-CORE-014');playAttack(game,me,JAB,{defense:cubicle});assert.equal(effect(game,'blockParts'),bonus,String(hp));}
 });

@@ -53,7 +53,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -110,7 +111,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -126,7 +128,7 @@
     "subtype": "Attack",
     "zone": "Mid",
     "stats": {
-      "Attack Power": 2
+      "Attack Power": 3
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -161,24 +163,25 @@
     ],
     "designIntent": "The follow-up memo brings another card when it follows an earlier Attack, without copying numbers or zones.",
     "weakness": "It needs a prior Attack this turn; playing it first gives no draw.",
-    "example": "Play another Attack, then this memo; after it resolves, draw one.",
-    "cost": 3,
+    "example": "Play another Attack, then this Power-3 memo; after it resolves, draw one.",
+    "cost": 4,
     "text": "After this Attack resolves: if this is your 2nd or later Attack this turn, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0,
-      "stat": 2,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
-      "total": 2.8,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -239,7 +242,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4.5,
@@ -295,7 +299,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4,
@@ -356,7 +361,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -421,7 +427,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 2.5,
@@ -488,7 +495,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -543,7 +551,8 @@
         {
           "when": "onPlay",
           "base": 1.8,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.8
         }
       ],
       "total": 3.8,
@@ -599,7 +608,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3,
@@ -654,7 +664,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 3.8,
@@ -730,12 +741,14 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4.6,
@@ -796,7 +809,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -855,7 +869,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -909,7 +924,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 2.5,
@@ -976,7 +992,8 @@
         {
           "when": "onPlay",
           "base": 3,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.8
         }
       ],
       "total": 3.8,
@@ -1033,7 +1050,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3,
@@ -1105,17 +1123,20 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         },
         {
           "when": "afterStrike",
           "base": 0.5,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.3
         }
       ],
-      "total": 3.3,
+      "crossFamilyPremium": 0.5,
+      "total": 3.8,
       "marketEquivalent": 4,
-      "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects = 3.3 -> 4",
+      "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects + 0.5 cross-family = 3.8 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -1172,7 +1193,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -1239,7 +1261,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 3.5,
@@ -1294,7 +1317,8 @@
         {
           "when": "onPlay",
           "base": 1.2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.2
         }
       ],
       "total": 3.2,
@@ -1352,7 +1376,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -1414,7 +1439,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
       "total": 5.2,
@@ -1471,7 +1497,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,
@@ -1487,7 +1514,7 @@
     "subtype": "Attack",
     "zone": "High",
     "stats": {
-      "Attack Power": 1
+      "Attack Power": 3
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -1519,26 +1546,27 @@
       "Draw",
       "Opener"
     ],
-    "designIntent": "The first draft opens the turn with a fresh card.",
-    "weakness": "The draw requires your first Attack; printed Power is only 1.",
+    "designIntent": "The first draft opens the turn with a fresh card and a solid Power-3 jab.",
+    "weakness": "The draw requires your first Attack, which the player controls, so it is priced as card draw at cost 4.",
     "example": "Play it as your first Attack to draw one before combat.",
-    "cost": 2,
+    "cost": 4,
     "text": "As you play this: if this is your first Attack this turn, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 0,
-      "stat": 1,
+      "stat": 3,
       "zone": 0,
       "effects": [
         {
           "when": "onPlay",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
-      "total": 1.8,
-      "marketEquivalent": 2,
-      "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
-      "printedAcquisitionCost": 2
+      "total": 3.8,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1588,7 +1616,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -1645,7 +1674,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,
@@ -1707,7 +1737,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -1769,7 +1800,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 4.6,
@@ -1830,7 +1862,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 5,
@@ -1908,12 +1941,14 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 4.6,
@@ -1974,7 +2009,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -2035,7 +2071,8 @@
         {
           "when": "afterStrike",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4.5,
@@ -2102,12 +2139,14 @@
         {
           "when": "onPlay",
           "base": 0.6,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.6,
@@ -2169,7 +2208,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 0.6
         }
       ],
       "total": 3.6,
@@ -2224,7 +2264,8 @@
         {
           "when": "onHit",
           "base": 1,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.8
         }
       ],
       "total": 2.8,
@@ -2287,7 +2328,8 @@
         {
           "when": "onPlay",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 4.6,
@@ -2349,7 +2391,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -2421,7 +2464,8 @@
         {
           "when": "onPlay",
           "base": 2.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2.5
         }
       ],
       "total": 5.5,
@@ -2483,7 +2527,8 @@
         {
           "when": "onHit",
           "base": 2,
-          "conditionFactor": 0.6
+          "conditionFactor": 0.6,
+          "total": 1.2
         }
       ],
       "total": 4.2,
@@ -2543,7 +2588,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -2604,7 +2650,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 5,
@@ -2667,7 +2714,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 2
         }
       ],
       "total": 4,
@@ -2735,7 +2783,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 4,
@@ -2802,7 +2851,8 @@
         {
           "when": "afterStrike",
           "base": 2,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 1.6
         }
       ],
       "total": 3.6,
@@ -2874,12 +2924,14 @@
         {
           "when": "onPlay",
           "base": 0.6,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.6
         },
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 2.6,
@@ -2934,7 +2986,8 @@
         {
           "when": "onHit",
           "base": 0.5,
-          "conditionFactor": 0.8
+          "conditionFactor": 0.8,
+          "total": 0.4
         }
       ],
       "total": 1.4,
@@ -2989,7 +3042,8 @@
         {
           "when": "afterStrike",
           "base": 0.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 0.5
         }
       ],
       "total": 2.5,
@@ -3051,7 +3105,8 @@
         {
           "when": "onPlay",
           "base": 1.5,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1.5
         }
       ],
       "total": 3.5,
@@ -3113,7 +3168,8 @@
         {
           "when": "afterStrike",
           "base": 1,
-          "conditionFactor": 1
+          "conditionFactor": 1,
+          "total": 1
         }
       ],
       "total": 3.5,

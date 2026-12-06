@@ -3110,7 +3110,7 @@
         ],
         "statuses": [
           "Barrier",
-          "Laminate"
+          "Wet Floor"
         ],
         "conditions": [],
         "resolvers": []
@@ -7605,11 +7605,14 @@
           "modifyGuard"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Wet Floor"
+        ],
         "conditions": [
-          "handSizeAtDeclaration"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -7708,9 +7711,11 @@
         "targets": [
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [
-          "handSizeAtDeclaration"
+          "hasStatus"
         ],
         "resolvers": []
       }

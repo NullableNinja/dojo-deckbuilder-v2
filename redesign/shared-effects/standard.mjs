@@ -102,14 +102,18 @@ export function compile(card){
   return {...common,action:'conditional',target:'self',then:a.do.map(compileEffect)};
  });
 }
-// Lead rulings R1-R10 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
+// Lead rulings R1-R16 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
 const familyBase={Attack:0,Defense:0,Kata:2}; // R1: Attack/Defense base 0; Kata unchanged.
-const hardConditions=c=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&c.amount===0);
-// R2/R6: onHit (and, by symmetry, a Defense's onBlock) counts as one condition. 0.8 for one easy condition; 0.6 for two, or one hard.
-export function conditionFactor(a){
- const n=(a.if?.length??0)+(['onHit','onBlock'].includes(a.when)?1:0);
- return n===0?1:n>=2||(a.if??[]).some(hardConditions)?.6:.8;
+const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
+// R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
+const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
+// R2/R6: onHit (and a Defense's onBlock) counts as one condition. 0.8 for one easy condition; 0.6 for two, or one hard.
+// R11: counter damage on a Defense's onBlock already assumes the Block, so the trigger is not counted for it.
+export function conditionFactor(a,card,{ignoreTrigger=false}={}){
+ const n=(a.if?.length??0)+(!ignoreTrigger&&['onHit','onBlock'].includes(a.when)?1:0);
+ return n===0?1:n>=2||(a.if??[]).some(c=>hardCondition(c,card))?.6:.8;
 }
+const counterDamage=(e,a,card)=>e.verb==='dealDamage'&&a.when==='onBlock'&&card.subtype==='Defense';
 // R4: removing stacks is priced as conditional unless the ability's own condition guarantees them.
 const guaranteed=(e,a)=>(a.if??[]).some(c=>c.status===e.status&&c.is===((e.target??'self')==='self'?'selfHasStatus':'targetHasStatus')&&(c.amount??1)>=e.amount);
 function effectPrice(e,card,a,provisional={}){
@@ -122,21 +126,38 @@ function effectPrice(e,card,a,provisional={}){
  assert.ok(Number.isFinite(unit),'No supplied price for '+e.verb+'; requires an explicit exception');
  return unit*Math.abs(e.amount);
 }
-const tidy=n=>Math.round(n*1000)/1000;
-export function costCheck(card){
- if(card.subtype==='Junk')return {arithmetic:'Junk: no purchased stat or ability',marketEquivalent:0,printedAcquisitionCost:null,exception:'Fixed starter-only Junk; not a Market purchase.'};
- const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?.5:0;
- assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
- const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0;
- if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
- for(const [verb,value] of Object.entries(provisional)){assert.ok(verbs.includes(verb)&&price[verb]===undefined&&verb!=='applyStatus'&&verb!=='modifyAttackPower','Cannot override a supplied price');assert.ok(Number.isFinite(value)&&value>=0);}
- const effects=card.abilities.map(a=>({when:a.when,base:tidy(a.do.reduce((n,e)=>n+effectPrice(e,card,a,provisional),0)),conditionFactor:conditionFactor(a)}));
- const effectTotal=tidy(effects.reduce((n,a)=>n+a.base*a.conditionFactor,0)),raw=tidy(base+stat+zone+effectTotal+premium),rounded=Math.ceil(raw);
- return {base,stat,zone,effects,total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} stat + ${zone} zone + ${effectTotal} effects${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,...(card.starterCopies?{printedAcquisitionCost:null,exception:'Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase.'}:{printedAcquisitionCost:rounded}),...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
-}
 // R3/R5: what counts as a renewable resource (needs a limit) and what counts as card draw.
 export const renewable=e=>e.verb==='chooseOne'?e.options.some(renewable):['draw','gainFocus','heal','ready','returnFromDiscard','searchDeck'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 const drawLike=e=>e.verb==='chooseOne'?e.options.some(drawLike):['draw','searchDeck','returnFromDiscard'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
+// R14: +0.5 once when a card does another family's job: an Attack that gives Barrier or Guard, a Defense that draws or loots.
+const crossFamily=card=>card.abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>card.subtype==='Attack'?e.verb==='modifyGuard'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self'):card.subtype==='Defense'?drawLike(e):false);
+const tidy=n=>Math.round(n*1000)/1000;
+// R16: the published starters keep the prices they were printed with (the pre-ruling formula).
+function frozenStarterCostCheck(card){
+ const oldPrice=e=>e.verb==='chooseOne'?Math.max(...e.options.map(oldPrice)):e.verb==='discard'?0:(e.verb==='applyStatus'?({Scorch:1.5,Laminate:2,'Rush Order':1.5}[e.status]??1):e.verb==='modifyAttackPower'&&e.appliesTo!=='nextAttack'?1:price[e.verb])*Math.abs(e.amount);
+ const stat=Number(card.stats?.[statNames[card.subtype]]??0),base={Attack:1,Defense:1,Kata:2}[card.subtype],zone=card.zone==='Any'?.5:0;
+ const effects=card.abilities.map(a=>({when:a.when,base:a.do.reduce((n,e)=>n+oldPrice(e),0),conditionFactor:a.if?.length?.8:1}));
+ const effectTotal=effects.reduce((n,a)=>n+a.base*a.conditionFactor,0),raw=base+stat+zone+effectTotal,rounded=Math.ceil(raw);
+ return {base,stat,zone,effects,total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} stat + ${zone} zone + ${effectTotal} effects = ${raw} -> ${rounded}`,printedAcquisitionCost:null,exception:'Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase.'};
+}
+export function costCheck(card){
+ if(card.subtype==='Junk')return {arithmetic:'Junk: no purchased stat or ability',marketEquivalent:0,printedAcquisitionCost:null,exception:'Fixed starter-only Junk; not a Market purchase.'};
+ if(card.starterCopies)return frozenStarterCostCheck(card);
+ const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?.5:0;
+ assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
+ const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
+ if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
+ for(const [verb,value] of Object.entries(provisional)){assert.ok(verbs.includes(verb)&&price[verb]===undefined&&verb!=='applyStatus'&&verb!=='modifyAttackPower','Cannot override a supplied price');assert.ok(Number.isFinite(value)&&value>=0);}
+ const effects=card.abilities.map(a=>{
+  const priced=a.do.map(e=>({price:effectPrice(e,card,a,provisional),factor:conditionFactor(a,card,{ignoreTrigger:counterDamage(e,a,card)})}));
+  return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
+ });
+ const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+cross+premium),rounded=Math.ceil(raw);
+ return {base,stat,zone,effects,...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} stat + ${zone} zone + ${effectTotal} effects${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
+}
+// R5/R12: a draw counts as conditional only through a trigger or condition the player does not control.
+const playerControlled=c=>c.is==='firstAttackThisTurn'||(c.is==='attacksThisTurn'&&c.amount<=2);
+const drawIsConditional=a=>['onHit','onBlock'].includes(a.when)||(a.if??[]).some(c=>!playerControlled(c));
 export function validate(card){
  assert.ok(card.catalogId&&card.name&&card.type&&card.subtype,'Card identity incomplete');
  assert.ok(Array.isArray(card.abilities),'Abilities must be explicit data');
@@ -162,12 +183,14 @@ export function validate(card){
  for(const a of card.abilities){
   assert.ok(triggers.includes(a.when),'Unknown trigger');assert.ok(a.do.length<=max,'Effect budget exceeded');
   assert.ok(!a.limit||limits.includes(a.limit),'Unknown limit');a.do.forEach(check);
+  if(opponentsTurn(card))assert.ok(!(a.if??[]).some(c=>c.is==='handSizeAtLeast'),'R13: a large-hand condition is always true on the opponent\'s turn: '+card.catalogId);
+  if(card.subtype==='Attack')assert.ok(!(a.when==='onPlay'&&a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Laminate'&&(e.target??'opponent')==='opponent')),'R15: an Attack gives Laminate after the strike, not as it is played: '+card.catalogId);
   if(a.do.some(renewable))assert.ok(a.limit,'R3: renewable resource ability requires a limit');
   else if(!card.starterCopies)assert.ok(!a.limit,'R3: non-renewable abilities carry no limit, so a second copy works: '+card.catalogId);
  }
  const priced=costCheck(card);
  // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
- if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>conditionFactor(a)===1&&a.do.some(drawLike)),'R5: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
+ if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a)&&a.do.some(drawLike)),'R5/R12: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);
  return {text:rulesText(card),effectProgram,costCheck:priced,runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
 }
