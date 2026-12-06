@@ -1,0 +1,9 @@
+{
+  "$comment": "Second Printing Kata Problems (docs/second-printing-backlog.md, item 1): the same puzzles as content/kata-problems.json, built from Second Printing catalog IDs and dealt on the Second Printing engine. The First Printing set stays as it is, on the First Printing, for good. The cards may still change (durability pricing, rewrites), so every problem names its intended winning line (solution) and lines that must lose (nearMisses), and tests/kata-problems.test.mjs replays them with the solver: a card change that breaks a problem fails a test instead of quietly changing it. Use only cards that run (COVERAGE.md), and no Weapon or Armor prices or wear.",
+  "version": 1,
+  "edition": "second-printing",
+  "formSize": 6,
+  "opensAfter": 4,
+  "forms": [],
+  "problems": []
+}

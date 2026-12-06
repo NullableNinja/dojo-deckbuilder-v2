@@ -27,7 +27,7 @@ for (let index = 0; index < tries; index += 1) {
   if (rand() < 0.3) attacker.equipment = [pick(WEAPONS)];
   const defender = { hp: 999, hand: rand() < 0.4 ? some(GUARDS, 2) : ["DDB-STA-CORE-001", "DDB-STA-CORE-001"] };
   if (rand() < 0.3) defender.equipment = [pick(ARMOR)];
-  const problem = { id: `forge-${index}`, number: 0, title: "", difficulty: 1, brief: "", hint: "", lesson: "", fighters: ["DDB-CHR-CORE-030", "DDB-CHR-CORE-033"], seed: 100 + index, position: { seats: [attacker, defender] } };
+  const problem = { id: `forge-${index}`, number: 0, title: "", difficulty: 1, brief: "", hint: "", lesson: "", fighters: ["DDB-CHR-CORE-030", "DDB-CHR-CORE-033"], seed: 100 + index, edition: "first-printing", position: { seats: [attacker, defender] } };
   try {
     const best = solveProblem(problem, { measure: true, limit: 6000 }).best;
     if (best < 8) continue;

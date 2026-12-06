@@ -2,23 +2,44 @@
 // Yell, and asks for a knockout before your Yell ends. Order matters: cards that pay for being first, second,
 // or after a Low Attack. The solver walks every line of play in the engine itself, so a puzzle is only filed
 // when it has a solution, and its target HP is the most damage the position can deal. Pure and tested.
-import problems from "../content/kata-problems.json" with { type: "json" };
+// Problems come in sets, one per printing: a position names catalog IDs, and those mean that printing's cards.
+import firstPrintingSet from "../content/kata-problems.json" with { type: "json" };
+import secondPrintingSet from "../content/kata-problems-second-printing.json" with { type: "json" };
 import { EngineSession, type EngineAction, type SessionSetup } from "./engine-session.ts";
 import { editionFor } from "./edition-policy.ts";
-import { withEdition } from "./editions.ts";
+import { withEdition, type Edition } from "./editions.ts";
 
 export type KataProblem = {
   id: string; number: number; title: string; difficulty: 1 | 2 | 3; brief: string; hint: string; lesson: string;
   fighters: [string, string]; seed: number;
   position: NonNullable<SessionSetup["position"]>;
+  /** The printing whose cards the position names, and so the printing it is dealt in. */
+  edition: Edition;
+  /** The intended winning line, as the solver labels its moves. Checked by a test, so a card change cannot quietly change the puzzle. */
+  solution?: string[];
+  /** Lines that look right and must lose (each played from the start, then the Yell ends). */
+  nearMisses?: string[][];
 };
 
-export const KATA_PROBLEMS = problems.problems as KataProblem[];
+type KataSetFile = { problems: unknown[] };
+export type KataSet = { edition: Edition; problems: KataProblem[] };
+
+/** A set's problems, each stamped with the set's printing. */
+const setOf = (file: KataSetFile, edition: Edition): KataSet => ({ edition, problems: (file.problems as Omit<KataProblem, "edition">[]).map((problem) => ({ ...problem, edition })) });
+
+/** The first set carries no printing label: the policy's Kata rule deals it (always the First Printing, never locked). */
+const FIRST_SET = setOf(firstPrintingSet, editionFor("kata"));
+/** The Second Printing set names its printing: positions built from Second Printing catalog IDs (docs/second-printing-backlog.md, item 1). */
+const SECOND_FILE = secondPrintingSet as KataSetFile & { edition: Edition };
+const SECOND_SET = setOf(SECOND_FILE, SECOND_FILE.edition);
+
+export const KATA_SETS: KataSet[] = [FIRST_SET, SECOND_SET];
+export const KATA_PROBLEMS = FIRST_SET.problems;
 export const KATA_TABLE = { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 
-/** Kata Problems are positions built from First Printing cards: the edition policy keeps them on that printing, never locked. */
+/** A problem is dealt in the printing its position names, stamped on the setup so saves and replays rebuild it. */
 export function problemSetup(problem: KataProblem): SessionSetup {
-  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: withEdition(KATA_TABLE, editionFor("kata")), difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
+  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: withEdition(KATA_TABLE, problem.edition), difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
 }
 
 /** The table at the start of your Yell (Initiate has nothing to do in a puzzle, so it is passed for you). */
@@ -42,11 +63,20 @@ export function problemStatus(session: EngineSession): ProblemStatus {
   return game.activePlayer === 0 && game.phase === "Yell" ? "solving" : "failed";
 }
 
+type Step = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
+/** A play with the words a line of play names it by ("Attack Basic Jab", "choose High"). */
+type LabelledStep = { step: Step; label: string };
+
 /** The plays a puzzle considers: Attacks, Kata and other cards, and answers to your own choices. Never "pass". */
-function moves(session: EngineSession): { kind: "action"; action: EngineAction }[] | { kind: "choice"; optionId: string }[] {
+function moves(session: EngineSession): LabelledStep[] {
   const { game } = session;
-  if (game.pendingChoice?.playerId === 0) return game.pendingChoice.options.map((option) => ({ kind: "choice" as const, optionId: option.id }));
-  return session.legalFor(0).filter((action) => action.type === "play-attack" || action.type === "play-card").map((action) => ({ kind: "action" as const, action }));
+  const pending = game.pendingChoice;
+  if (pending?.playerId === 0) return pending.options.map((option) => ({ step: { kind: "choice", optionId: option.id }, label: `choose ${option.label ?? option.id}` }));
+  const nameOf = (cardId: string | undefined) => game.players[0].hand.find((card) => card.instanceId === cardId)?.name ?? "";
+  return session.legalFor(0).filter((action) => action.type === "play-attack" || action.type === "play-card").map((action) => ({
+    step: { kind: "action", action },
+    label: `${action.type === "play-attack" ? "Attack" : "Play"} ${nameOf(action.cardId)}${action.zone ? ` (${action.zone})` : ""}`.trim(),
+  }));
 }
 
 export type Solution = { wins: number; lines: number; best: number; winning: string[][] };
@@ -61,7 +91,6 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
   const startHp = (session: EngineSession) => session.game.players[1].hp;
   const root = startProblem(target);
   const opening = startHp(root);
-  type Step = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
   // Each node replays the whole match so far, the computer's answers included, then lets the computer answer again.
   const walk = (decisions: Step[], names: string[]) => {
     if (result.lines >= limit) return;
@@ -77,13 +106,30 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
       return;
     }
     const base = session.decisions as Step[];
-    for (const move of options) {
-      const label = move.kind === "choice" ? `choose ${move.optionId}` : `${move.action.type === "play-attack" ? "Attack" : "Play"} ${session.game.players[0].hand.find((card) => card.instanceId === move.action.cardId)?.name ?? ""}${move.action.zone ? ` (${move.action.zone})` : ""}`;
-      walk([...base, move], [...names, label.trim()]);
-    }
+    for (const move of options) walk([...base, move.step], [...names, move.label]);
   };
   walk(root.decisions as Step[], []);
   return result;
+}
+
+/**
+ * Plays a line of play (the solver's labels) from the start of the puzzle, then ends your Yell, and says how the
+ * puzzle stands: solved or failed. A step that is no longer a legal play throws, naming the step, so a card change
+ * that breaks a problem's intended line fails loudly instead of quietly changing the puzzle.
+ */
+export function playLine(problem: KataProblem, line: string[]): ProblemStatus {
+  const session = startProblem(problem);
+  line.forEach((label, index) => {
+    session.stepBots(200);
+    const move = moves(session).find((candidate) => candidate.label === label);
+    if (!move) throw new Error(`${problem.id}: step ${index + 1} "${label}" is not a legal play (offered: ${moves(session).map((candidate) => candidate.label).join("; ") || "nothing"})`);
+    const applied = move.step.kind === "choice" ? session.choose(move.step.optionId) : session.act(move.step.action);
+    if (!applied) throw new Error(`${problem.id}: step ${index + 1} "${label}" was refused by the engine`);
+  });
+  session.stepBots(200);
+  const pass = session.legalFor(0).find((action) => action.type === "pass");
+  if (problemStatus(session) === "solving" && pass) { session.act(pass); session.stepBots(200); }
+  return problemStatus(session);
 }
 
 export { readKataProgress, recordAttempt, type KataProgress } from "./kata-progress.ts";
@@ -91,9 +137,9 @@ export { readKataProgress, recordAttempt, type KataProgress } from "./kata-progr
 // ---------- Forms: the problems in chapters of six; each opens after enough solves in the one before ----------
 
 export type KataForm = { number: number; title: string; blurb: string; problems: KataProblem[] };
-const FORM_SIZE: number = problems.formSize ?? 6;
-export const FORM_OPENS_AFTER: number = problems.opensAfter ?? 4;
-export const KATA_FORMS: KataForm[] = (problems.forms ?? []).map((form) => ({ ...form, problems: KATA_PROBLEMS.filter((problem) => Math.ceil(problem.number / FORM_SIZE) === form.number) })).filter((form) => form.problems.length > 0);
+const FORM_SIZE: number = firstPrintingSet.formSize ?? 6;
+export const FORM_OPENS_AFTER: number = firstPrintingSet.opensAfter ?? 4;
+export const KATA_FORMS: KataForm[] = (firstPrintingSet.forms ?? []).map((form) => ({ ...form, problems: KATA_PROBLEMS.filter((problem) => Math.ceil(problem.number / FORM_SIZE) === form.number) })).filter((form) => form.problems.length > 0);
 
 /** A form is open when it is the first, or when enough problems of the form before it are solved. */
 export function formOpen(form: KataForm, solved: (id: string) => boolean) {
