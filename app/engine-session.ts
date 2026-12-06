@@ -11,6 +11,7 @@ import { applyPosition } from "../engine/positions.mjs";
 import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
+import { DURABILITY } from "./durability.ts";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -65,6 +66,8 @@ export type SessionSetup = {
   career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
   edition?: Edition;
+  /** Which meaning of the table options this setup was made under (TABLE_REVISION). Stamped on every new session. */
+  tableRevision?: number;
 };
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
@@ -88,6 +91,23 @@ function characterFor(catalogId: string, extra: EngineCard[] = []) {
 
 /** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine (app/editions.ts). */
 export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingPack(setup);
+
+/**
+ * The meaning of a table's options, newest last. 1 (Dec 2026): item wear became the optional Durability house rule; a
+ * Second Printing table made before it always wore its Weapons and Armor.
+ */
+export const TABLE_REVISION = 1;
+
+/**
+ * A saved setup brought up to the current table revision, so it rebuilds the game it was played in: an older Second
+ * Printing setup plays with Durability. A setup already at the current revision is returned as it is.
+ */
+export function currentSetup(setup: SessionSetup): SessionSetup {
+  if ((setup.tableRevision ?? 0) >= TABLE_REVISION) return setup;
+  if (!playsSecondPrinting(setup)) return { ...setup, tableRevision: TABLE_REVISION };
+  const houseRules = [...new Set([...(setup.table?.houseRules ?? []), DURABILITY])];
+  return { ...setup, tableRevision: TABLE_REVISION, table: { ...setup.table, houseRules } };
+}
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
 function withCardPool(setup: SessionSetup, source: () => string[] | null): SessionSetup {
@@ -123,7 +143,7 @@ export class EngineSession {
   static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup), career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
+    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     if (playsSecondPrinting(this.setup)) {
@@ -153,7 +173,8 @@ export class EngineSession {
     if (saved?.format !== 1 || !saved.setup) return null;
     try {
       // A save records its pool; an older save without one was played with the full catalog.
-      const session = new EngineSession({ ...saved.setup, table: { cardPool: null, ...saved.setup.table } }, policy);
+      const setup = currentSetup(saved.setup);
+      const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } }, policy);
       for (const decision of saved.decisions) if (!session.apply(decision)) return null;
       return session;
     } catch {

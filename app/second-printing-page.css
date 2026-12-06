@@ -2,6 +2,8 @@
 .sp-head { max-width: 760px; margin-bottom: 22px; }
 .sp-head :is(h1, h2) { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
 .sp-head p { margin: 0 0 10px; color: var(--pf-muted); line-height: 1.55; }
+.sp-head p.sp-two-prices { color: var(--pf-ink-soft); }
+.sp-two-prices .wear-glyph { color: var(--pf-action-text); }
 .sp-head-links { margin-top: 14px; }
 .sp-filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 10px; }
 .sp-search { display: grid; gap: 6px; min-width: min(320px, 100%); flex: 1 1 260px; font-size: 13px; font-weight: 700; }

@@ -42,6 +42,9 @@ import { EventVerdict } from "./match-verdicts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
+import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
+import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
+import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
@@ -162,6 +165,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const seenEvents = useRef(game.events.length);
   const seenLocation = useRef<string | null>(null);
   const reducedMotion = cardMotionDisabled(motion);
+  const toast = usePaperToast();
+  // Durability (a house rule): which price the Market charges, the mat stamp, and break notices.
+  const wearTable = wearTableOf(game.definition);
   const layout = usePhoneMat();
   const phone = layout.phone;
   const sound = useFoleySettings();
@@ -243,6 +249,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const fresh = game.events.slice(firstIndex);
     seenEvents.current = game.events.length;
     playFoleyCues(foleyCuesFor(fresh, HUMAN));
+    const broken = brokenItems(fresh).map((broke) => `${broke.player === HUMAN ? "Your" : `${game.players[broke.player]?.character.name ?? "The opponent"}'s`} ${findCardName(game, broke.card)}`);
+    if (broken.length) toast({ kind: "warning", eyebrow: "Durability", title: "Snap!", message: `${broken.join(" and ")} ${broken.length === 1 ? "breaks and goes" : "break and go"} to Scrap.`, duration: 4200 });
     if (commentaryEnabled.get()) {
       const calls = commentaryFor(fresh, firstIndex, { fighter: (seat) => typeof seat === "number" ? game.players[seat]?.character.name ?? "A fighter" : "A fighter", card: (id) => typeof id === "string" ? findCardName(game, id) : "a card", hp: (seat) => typeof seat === "number" ? game.players[seat]?.hp ?? 0 : 0 });
       if (calls.length) setCommentary((current) => [...current, ...calls].slice(-80));
@@ -398,7 +406,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {extras.exhausts.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{extras.exhausts.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
-  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
+  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {sceneReveal && !over && !facingOff && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
@@ -407,7 +415,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {phone ? <PhoneMat {...phoneProps} /> : <>
       <header className="playtest-topbar battle-versus-hud">
         <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
-        <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b></div>
+        <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{wearTable === "on" && <div className="versus-wear"><DurabilityStamp size="sm" /></div>}</div>
         <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
         {/* Free-for-All: every opponent as a chip hanging under the score bar, always on screen; tap one to target it. */}
         {crowd && <TargetChips game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
@@ -459,7 +467,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
     {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
-  </main></SeatContext.Provider>;
+  </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
 function HudFighter({ seat, side, title, kicker }: { seat: EngineSeat; side: "player" | "ai"; title: string; kicker?: string }) {
@@ -685,13 +693,15 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
 
 function PlayCard({ card, selected, disabled, hint, onClick, onInspect, price }: { card: MatCard; selected?: boolean; disabled?: boolean; hint?: string; onClick?: () => void; onInspect: () => void; price?: string }) {
   const kind = cardKind(card);
+  const wearTable = useWearTable();
+  const worn = price !== undefined && wearTable === "on" && wearPrice(card) !== null;
   const canDrag = !disabled && Boolean(onClick);
   return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
-    <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={`${hint ?? "Use"} ${card.name}`}>
+    <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={price !== undefined ? buyLabel(`${hint ?? "Use"} ${card.name}`, Number(price), worn) : `${hint ?? "Use"} ${card.name}`}>
       <span className="play-card-art-window"><CardPicture card={card} /></span>
       <span className="play-card-kind">{hint && !disabled ? hint : card.subtype || card.cardType}</span>
       <span className="play-card-fallback"><b>{card.name}</b><small>{(card.rulesText ?? "No additional effect.").slice(0, 88)}</small><em>{card.catalogId}</em></span>
-      <span className="play-card-meta"><b>{price ?? card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>
+      <span className="play-card-meta"><b className={worn ? "is-worn" : undefined}>{worn && <WearGlyph />}{price ?? card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>
     </button>
     <button className="play-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
   </article>;
@@ -941,7 +951,7 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
         {live && !req.ready && recover && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Training Stripe ready.</b> Spend it to recover {stripes.healHp} HP ({human.hp}/{human.maxHp}).</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
         {live && req.ready && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Promotion ready.</b> You qualify for {req.next?.name} Belt{req.next?.rewardSummary ? `: ${req.next.rewardSummary}` : "."}</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
         {view === "market" && <section className="ascend-market" aria-label="Shared Market">
-          <header><div><span className="eyebrow">{game.market.length} live records · full cards</span><h3>Choose with the text visible</h3></div><p>Each purchase is replaced by the top Market card.</p></header>
+          <header><div><span className="eyebrow">{game.market.length} live records · full cards</span><h3>Choose with the text visible</h3></div><p>Each purchase is replaced by the top Market card.{durabilityOn(game.definition) && <><br /><span className="market-wear-note"><WearGlyph />Durability: Weapons and Armor cost their Wear price.</span></>}</p></header>
           <div className="ascend-market-grid">{game.market.map((card) => { const buy = legal.find((action) => action.type === "purchase" && action.cardId === card.instanceId); return <PlayCard key={card.instanceId} card={card} price={String(game.purchaseCost(human, card))} hint={buy ? "Buy" : undefined} disabled={!buy} onClick={buy ? () => onAct(buy) : undefined} onInspect={() => onInspect(card)} />; })}</div>
         </section>}
         {view === "combo" && <ComboStation game={game} offer={offer} learn={learn} decline={decline} onAct={onAct} onInspect={onInspect} />}
@@ -1032,6 +1042,7 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
   const winner = game.players[game.winner ?? 0].character as MatCard;
   const art = artistUrl(winner);
   const human = game.players[HUMAN];
+  const wearOn = durabilityOn(game.definition);
   const loser = game.players.find((seat) => seat.id !== game.winner);
   // LD-02: the winner's and loser's last words (reactive lines when this device knows enough, else victory/defeat).
   const banter = usePostMatchBanter({ matchId, mode, game, humanSeat: HUMAN, personnelId });
@@ -1059,7 +1070,8 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
         <div className="victory-art-frame">{art ? <img src={art} alt={winner.name} /> : <NativeCardArt card={winner} />}<span>{won ? "OFFICIAL WINNER" : "OFFICIAL PROBLEM"}</span></div>
         <div className="victory-copy">{winnerLine && <blockquote className="victory-quote">“{winnerLine}” <cite>{winner.name}</cite></blockquote>}<span className="eyebrow">Department of Questionably Regulated Martial Arts · {reasonLabel(game.reason)}</span><h2>{friendly ? `${winner.name} wins the friendly.` : won ? `${winner.name} remains standing!` : `${winner.name} wins the field test.`}</h2>{loserLine && loser && <p className="victory-retort">{loser.character.name}: “{loserLine}”</p>}<p>{friendly ? "No payroll for friendlies. Bragging rights have been filed in triplicate." : won ? "Confetti has been authorized and the clipboard has been notified." : "The Department has approved an immediate rematch."}</p></div>
       </div>
-      <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div></dl>
+      {wearOn && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}
+      <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div>{wearOn && <div><dt>{brokenItems(game.events).filter((broke) => broke.player === HUMAN).length}</dt><dd>Items broken</dd></div>}</dl>
       {!friendly && payroll}
       {addendum}
       <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div>{actions}</div>

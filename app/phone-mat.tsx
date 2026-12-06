@@ -21,6 +21,8 @@ import { HitFeedback } from "./hit-feedback";
 import { CardPicture, DockButton, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
 import { seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
+import { buyLabel, wearPrice } from "./durability";
+import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import "./phone-mat.css";
 
 // ---------- Which layout ----------
@@ -94,16 +96,17 @@ export type PhoneMatProps = {
 export function PhoneMat(props: PhoneMatProps) {
   const { game, me, them, phase, hand, over, still } = props;
   const [menuOpen, setMenuOpen] = useState(false);
+  const wearOn = useWearTable() === "on";
   const selected = hand.selectedId ? hand.cards.find((card) => card.instanceId === hand.selectedId) ?? null : null;
   return <div className={`phone-mat phase-${phase}${selected ? " has-stand" : ""}${hand.answering ? ` is-answering is-answering--${hand.answering}` : ""}${over ? " is-over" : ""}${still ? " is-still" : ""}`}>
-    <PhoneTopBar round={game.round} phase={phase} over={over} onMenu={() => setMenuOpen(true)} onLog={props.open.log} />
+    <PhoneTopBar round={game.round} phase={phase} over={over} wear={wearOn} onMenu={() => setMenuOpen(true)} onLog={props.open.log} />
     {props.crowd.on && <div className="pm-ring"><OpponentRing game={game} me={me.id} target={them.id} attacker={props.crowd.attacker} onTarget={props.crowd.target} /></div>}
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} phase={phase} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={() => props.open.desk("combo")} />
     {!over && <PhoneHandFan hand={hand} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} />}
     {!over && <PhoneDock {...props.dock} phase={phase} />}
-    <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} />
+    <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} />
   </div>;
 }
 
@@ -111,13 +114,14 @@ export function PhoneMat(props: PhoneMatProps) {
 
 const STEPS: { phase: MatPhase; label: string }[] = [{ phase: "player-initiate", label: "Initiate" }, { phase: "player-yell", label: "Yell" }, { phase: "player-ascend", label: "Ascend" }];
 
-function PhoneTopBar({ round, phase, over, onMenu, onLog }: { round: number; phase: MatPhase; over: boolean; onMenu: () => void; onLog: () => void }) {
+function PhoneTopBar({ round, phase, over, wear, onMenu, onLog }: { round: number; phase: MatPhase; over: boolean; wear: boolean; onMenu: () => void; onLog: () => void }) {
   const yourTurn = STEPS.some((step) => step.phase === phase);
   const reacting = phase === "defense-window" || phase === "reversal-window";
   return <header className="pm-top">
     <button type="button" className="pm-icon pm-menu-button" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span aria-hidden="true">Menu</span></button>
     <div className="pm-turn" aria-live="polite">
       <b className="pm-round" aria-label={`Round ${round}`}><small>RD</small>{round}</b>
+      {wear && <span className="pm-wear" role="note" aria-label="House rule: Durability is on" title="House rule: Durability is on"><WearGlyph /><small aria-hidden="true">Wear</small></span>}
       {over ? <span className="pm-turn-word">Match over</span>
         : yourTurn ? <ol className="pm-steps" aria-label="Your turn">{STEPS.map((step) => <li key={step.phase} aria-current={step.phase === phase ? "step" : undefined}>{step.label}</li>)}</ol>
         : <span className={`pm-turn-word${reacting ? " is-window" : ""}`}>{reacting ? `Your ${PHASE_WORD[phase].toLowerCase()}` : "Opponent's turn"}</span>}
@@ -416,13 +420,14 @@ function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps[
 
 // ---------- Menu ----------
 
-function PhoneMenu({ open, onClose, desk, loadout, log, exit, tableLayout, sound, meId, themId, canDesk }: { open: boolean; onClose: () => void; sound: PhoneMatProps["sound"]; meId: number; themId: number; canDesk: boolean } & PhoneMatProps["open"]) {
+function PhoneMenu({ open, onClose, desk, loadout, log, exit, tableLayout, sound, wear, meId, themId, canDesk }: { open: boolean; onClose: () => void; sound: PhoneMatProps["sound"]; wear: boolean; meId: number; themId: number; canDesk: boolean } & PhoneMatProps["open"]) {
   const ref = useRef<HTMLDialogElement>(null);
   useModalDialog(ref, open);
   const then = (run: () => void) => () => { onClose(); run(); };
   return <dialog ref={ref} className="pm-menu" aria-labelledby="pm-menu-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="pm-menu-sheet">
       <header><span className="eyebrow">Mat menu</span><h2 id="pm-menu-title">Between punches</h2></header>
+      {wear && <section className="pm-menu-match" aria-label="This match"><span className="eyebrow">This match</span><DurabilityStamp /><p>Weapons and Armor wear out with use and can break. The Market charges their Wear price.</p></section>}
       <div className="pm-menu-grid">
         <button type="button" onClick={then(() => desk("market"))}><b>Market</b><small>{canDesk ? "Buy for your deck" : "Look at the stock"}</small></button>
         <button type="button" onClick={then(() => desk("combo"))}><b>Combos</b><small>The Combo docket</small></button>
@@ -468,6 +473,7 @@ const DESK_TABS: { view: DeskView; label: string }[] = [{ view: "market", label:
  */
 export function PhoneDesk({ view, live, focus, market, combo, belt, comboNote, beltNote, promote, onView, onBuy, onInspect, onFinish, onClose }: PhoneDeskProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const wearOn = useWearTable() === "on";
   useModalDialog(ref, true);
   const inReach = market.filter((entry) => entry.buy).length;
   const notes: Record<DeskView, string> = { market: inReach ? `${inReach} in reach` : "none in reach", combo: comboNote, belt: beltNote };
@@ -479,13 +485,14 @@ export function PhoneDesk({ view, live, focus, market, combo, belt, comboNote, b
     </header>
     <nav className="pm-desk-tabs" aria-label="Ascend steps">{DESK_TABS.map((tab) => <button type="button" key={tab.view} aria-current={view === tab.view ? "step" : undefined} onClick={() => onView(tab.view)}><b>{tab.label}</b><small>{notes[tab.view]}</small></button>)}</nav>
     <div className="pm-desk-body">
+      {view === "market" && wearOn && <p className="market-wear-note pm-desk-wear"><WearGlyph />Durability: Weapons and Armor cost their Wear price.</p>}
       {view === "market" && <ul className="pm-desk-market" aria-label="Market">
-        {market.map(({ card, price, buy }) => <li key={card.instanceId} className={buy ? "is-affordable" : ""}>
+        {market.map(({ card, price, buy }) => { const worn = wearOn && wearPrice(card) !== null; return <li key={card.instanceId} className={buy ? "is-affordable" : ""}>
           <button type="button" className="pm-desk-card" onClick={() => onInspect(card as MatCard)} aria-label={`Read ${card.name}`}><CardPicture card={card} /></button>
-          <button type="button" className="pm-desk-buy" disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? `Buy ${card.name} for ${price} Focus` : `${card.name} costs ${price} Focus`}>
-            {!live ? <>Costs <span>{price}</span></> : buy ? <>Buy <span>{price}</span></> : price > focus ? <>Need <span>{price - focus}</span> more</> : <>Costs <span>{price}</span></>}
+          <button type="button" className="pm-desk-buy" disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? buyLabel(`Buy ${card.name}`, price, worn) : `${card.name} costs ${price} Focus${worn ? ", Durability price" : ""}`}>
+            {worn && <WearGlyph />}{!live ? <>Costs <span>{price}</span></> : buy ? <>Buy <span>{price}</span></> : price > focus ? <>Need <span>{price - focus}</span> more</> : <>Costs <span>{price}</span></>}
           </button>
-        </li>)}
+        </li>; })}
       </ul>}
       {view === "combo" && <div className="pm-desk-station">{combo}</div>}
       {view === "belt" && <div className="pm-desk-station">{belt}</div>}

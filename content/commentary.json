@@ -113,6 +113,17 @@
         "I hope they kept the receipt."
       ]
     },
+    "broke": {
+      "pbp": [
+        "Snap! {fighter}'s {card} breaks and goes to Scrap.",
+        "That's the end of {card}. {fighter} files it under Scrap.",
+        "{card} gives out on {fighter}. Durability claims another one."
+      ],
+      "color": [
+        "Office Grade. You get what you expense.",
+        "It had a good run. A short one."
+      ]
+    },
     "scene": {
       "pbp": [
         "Scene change! We're now fighting in {location}.",

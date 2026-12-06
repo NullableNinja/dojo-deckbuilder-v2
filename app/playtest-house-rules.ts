@@ -1,4 +1,4 @@
-import rulesJson from "./data/rules.json";
+import rulesJson from "./data/rules.json" with { type: "json" };
 
 export type QuickDuelSupportStatus = "supported" | "planned" | "not-applicable";
 
@@ -9,6 +9,8 @@ export type QuickDuelHouseRule = {
   category?: string;
   summary?: string;
   notes?: string;
+  /** The printings this rule belongs to (content/rules.json); without it, every printing. */
+  editions?: string[];
   quickDuel: {
     status: QuickDuelSupportStatus;
     reason: string;
@@ -34,6 +36,20 @@ export function sanitizeQuickDuelHouseRuleIds(value: unknown) {
 
 export function hasQuickDuelHouseRule(enabledIds: readonly string[], id: string) {
   return enabledIds.includes(id) && QUICK_DUEL_HOUSE_RULE_IDS.has(id);
+}
+
+/** Whether a house rule can be played in this printing (a rule without `editions` fits every printing). */
+export const houseRuleFitsEdition = (rule: Pick<QuickDuelHouseRule, "editions">, edition: string) => !rule.editions || rule.editions.includes(edition);
+
+/**
+ * The chosen house rules a table in this printing records: rules of another printing stay chosen on this device (the
+ * player's preference) but never reach that table, so a First Printing match never asks the engine for Durability.
+ */
+export function houseRulesForEdition(enabledIds: readonly string[], edition: string) {
+  return enabledIds.filter((id) => {
+    const rule = QUICK_DUEL_HOUSE_RULES.find((entry) => entry.id === id);
+    return Boolean(rule && houseRuleFitsEdition(rule, edition));
+  });
 }
 
 export function effectiveBeltThresholds(belts: readonly BeltThreshold[], enabledIds: readonly string[]) {

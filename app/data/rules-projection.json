@@ -3390,8 +3390,8 @@
           "second-printing"
         ],
         "quickDuel": {
-          "status": "planned",
-          "reason": "The engine plays it (table option houseRules: [\"durability\"], Second Printing only); the Play setup switch and the Wear price on the card face arrive with the Durability UI step."
+          "status": "supported",
+          "reason": "Quick Duel on the Second Printing plays it through the engine (table option houseRules: [\"durability\"]): Weapons and Armor wear and can break on the game's seeded d100, and the Market charges their Wear price. A First Printing table never records it."
         }
       },
       {

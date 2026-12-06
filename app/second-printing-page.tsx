@@ -16,6 +16,8 @@ import type { UnlockSource } from "./collection";
 import { CARD_LAYOUTS, pickCardLayout, useCardLook, type CardLayout } from "./card-style";
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
+import { hasTwoPrices, priceLine } from "./durability";
+import { PriceExplainer, WearGlyph } from "./durability-parts";
 import "./second-printing-page.css";
 
 type ProofCard = FaceCard & { cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
@@ -73,7 +75,7 @@ function dossierEntry(card: ProofCard, runs: boolean | null, series: string | un
     id: `sp-${card.catalogId}`, name: card.name, cardType: card.cardType ?? card.designType, subtype: card.subtype ?? card.designType, category: card.designType,
     catalogId: card.catalogId, catalogOrder: 0, deck: "Second Printing", lineage: series ? `${series} series` : null,
     availability: runs === null ? null : runs ? "Runs on the engine" : "Not in play yet",
-    fpCost: card.fpCost ?? null, focusValue: card.focusValue ?? null, zone: card.zone ?? null, timing: card.timing ?? null,
+    fpCost: hasTwoPrices(card) ? priceLine(card) : card.fpCost ?? null, focusValue: card.focusValue ?? null, zone: card.zone ?? null, timing: card.timing ?? null,
     rulesText: card.rulesText ?? null, flavorText: card.flavorText ?? null, tags: card.tags ?? [], buildPaths: card.archetypes ?? [],
     stats: (card.stats ?? {}) as Record<string, string | number>, image: null, sourceSheet: "Second Printing proofs", sourceRulesVersion: card.limitLabel ? `${card.triggerLabel ?? ""} · ${card.limitLabel}`.replace(/^ · /, "") : null,
     details: { ...(card.decision ? { "Design Purpose": card.decision } : {}), ...(card.weakness ? { "Playtest Focus": card.weakness } : {}) },
@@ -182,6 +184,7 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
       <span className="eyebrow">Second Printing</span>
       <Title id="sp-title">The redesigned cards</Title>
       <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils." : "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series."}</p>
+      <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
     </header>
     {tab !== "browse" && <SecondPrintingPacks onOpen={openPack} />}
     {tab !== "packs" && <>
@@ -246,6 +249,6 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
       <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foilPreview} onClick={() => setFoilPreview(!foilPreview)} disabled={foil}>{foil ? "Foil printing on file" : foilPreview ? "Show the plain printing" : "Preview the foil printing"}</button>
       {owned !== null && series && <FoilOrder cardKey={key} name={card.name} />}</div>}
-    related={<><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
+    related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;
 }

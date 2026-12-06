@@ -67,6 +67,7 @@ export function commentaryFor(events: CommentaryEvent[], firstIndex: number, nam
       case "promotion": say("promotion", index, 7, { fighter: names.fighter(event.player), belt: String(event.belt ?? "") }); break;
       case "combo-completed": say("combo", index, 7, { fighter: names.fighter(event.player), combo: names.card(event.combo) }); break;
       case "purchase": say("purchase", index, 2, { fighter: names.fighter(event.player), card: names.card(event.card) }); break;
+      case "equipment-broke": say("broke", index, 4, { fighter: names.fighter(event.player), card: names.card(event.card) }); break;
       case "scene-change": say("scene", index, 2, { location: names.card(event.location) }); break;
       case "training-stripe-spent": say("heal", index, 3, { fighter: names.fighter(event.player) }); break;
       case "boss-stage": say("boss", index, 8, { boss: names.card(event.profile) }); break;

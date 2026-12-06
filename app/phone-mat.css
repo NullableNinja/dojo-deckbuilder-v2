@@ -47,6 +47,9 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-turn { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
 .phone-mat .pm-round { display: inline-flex; align-items: baseline; gap: 2px; padding: 2px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); font: 400 18px/1.1 var(--pf-display); }
 .phone-mat .pm-round small { font: 800 10px/1 var(--pf-mono); letter-spacing: .08em; }
+/* Durability on (a house rule): a small ember stamp beside the round, and a "This match" note in the menu. */
+.phone-mat .pm-wear { display: inline-flex; align-items: center; gap: 1px; padding: 2px 5px; color: var(--pf-action-text); background: var(--pf-surface-raised); border: 2px solid currentColor; border-radius: 2px; font: 800 9px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); }
+.phone-mat .pm-wear .wear-glyph { width: 7px; height: 11px; }
 .phone-mat .pm-steps { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .phone-mat .pm-steps li { padding: 4px 7px; color: color-mix(in srgb, var(--pm-dock-ink) 55%, transparent); font: 800 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid transparent; }
 .phone-mat .pm-steps li[aria-current="step"] { color: var(--pm-dock-ink); border-bottom-color: var(--pf-action); }
@@ -229,6 +232,10 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-menu::backdrop { background: var(--pf-scrim); }
 .pm-menu-sheet { display: grid; gap: 14px; padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--pf-surface-raised); border-top: 4px solid var(--pf-action); border-radius: 14px 14px 0 0; box-shadow: var(--pf-shadow-lifted); }
 .pm-menu h2 { margin: 2px 0 0; font: 400 24px/1.1 var(--pf-display); }
+.pm-menu-match { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 10px 12px; background: var(--pf-surface); border: 1px dashed var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.pm-menu-match .eyebrow { grid-column: 1 / -1; }
+.pm-menu-match p { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
+.pm-desk-buy .wear-glyph { width: 8px; height: 12px; margin-right: 4px; }
 .pm-menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pm-menu-grid button { display: grid; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line); font: inherit; cursor: pointer; }
 .pm-menu-grid button b { font-size: 15px; }

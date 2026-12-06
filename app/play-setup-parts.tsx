@@ -157,9 +157,13 @@ export function SettingsSummary({ rows, onOpen }: { rows: SettingsSummaryRow[]; 
 }
 
 /** An on/off switch (role="switch"), 44px tall with its label. */
-export function Switch({ checked, onChange, label, description, disabled }: { checked: boolean; onChange: (value: boolean) => void; label: string; description?: string; disabled?: boolean }) {
-  return <button type="button" role="switch" aria-checked={checked} className="play-switch" onClick={() => onChange(!checked)} disabled={disabled}>
-    <span className="play-switch__text"><b>{label}</b>{description && <small>{description}</small>}</span>
+/**
+ * An on/off switch. `badge` names a scope (a printing). A `disabled` switch stays focusable (aria-disabled), so a
+ * keyboard or screen-reader user still reaches its description, which says why it cannot be changed.
+ */
+export function Switch({ checked, onChange, label, description, disabled, badge }: { checked: boolean; onChange: (value: boolean) => void; label: string; description?: string; disabled?: boolean; badge?: string }) {
+  return <button type="button" role="switch" aria-checked={checked} aria-disabled={disabled || undefined} className="play-switch" onClick={() => { if (!disabled) onChange(!checked); }}>
+    <span className="play-switch__text"><b>{label}{badge && <em className="play-switch__badge">{badge}</em>}</b>{description && <small>{description}</small>}</span>
     <span className="play-switch__track" aria-hidden="true"><i /></span>
   </button>;
 }

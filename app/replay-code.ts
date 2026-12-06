@@ -1,7 +1,7 @@
 // Replay codes: a whole match as a short link. The engine is deterministic, so a match is its setup plus its
 // decisions, and each decision only needs its position among the moves that were legal at that moment.
 // "PFR1.<z|j>.<base64url>" holds { s: setup, i: indices } (deflate-raw when the browser can).
-import { EngineSession, type Decision, type EngineAction, type SavedSession, type SessionSetup } from "./engine-session.ts";
+import { currentSetup, EngineSession, type Decision, type EngineAction, type SavedSession, type SessionSetup } from "./engine-session.ts";
 import { canCompress, decodeCardSet, encodeCardSet, fromBase64Url, pipeBytes, toBase64Url } from "./career.ts";
 
 export const REPLAY_PREFIX = "PFR1";
@@ -18,7 +18,8 @@ function candidates(session: EngineSession): { choice: boolean; ids: string[]; a
 
 /** Each decision as its index among the moves legal at that moment, or null if the match no longer replays. */
 export function decisionIndices(saved: SavedSession): number[] | null {
-  const session = new EngineSession({ ...saved.setup, table: { cardPool: null, ...saved.setup.table } });
+  const setup = currentSetup(saved.setup);
+  const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } });
   const indices: number[] = [];
   for (const decision of saved.decisions) {
     const { choice, ids } = candidates(session);
@@ -30,7 +31,8 @@ export function decisionIndices(saved: SavedSession): number[] | null {
 }
 
 /** The decisions back from their indices, replaying as it goes. Null if an index does not fit the table. */
-export function decisionsFromIndices(setup: SessionSetup, indices: number[]): Decision[] | null {
+export function decisionsFromIndices(recorded: SessionSetup, indices: number[]): Decision[] | null {
+  const setup = currentSetup(recorded);
   const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } });
   for (const index of indices) {
     const { choice, ids, actions } = candidates(session);

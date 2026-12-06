@@ -7,11 +7,15 @@ import type { CSSProperties, ReactNode } from "react";
 import { useCardLayout, useCardLook, type CardLayout } from "./card-style";
 import { ForgeScene } from "./forge-scene-view";
 import type { Scene } from "./forge-scene";
+import { priceTag, QUALITY_LABEL, qualityHint, type PriceTag } from "./durability";
+import { useWearTable } from "./durability-parts";
 import "./foil.css";
 import "./card-face.css";
 
 export type FaceCard = {
   catalogId: string; id?: string; name: string; designType: string; fpCost?: number | null; focusValue?: number | null;
+  /** A Weapon's or Armor's Wear price (the Durability house rule) and, inside a match that charges it, the printed one. */
+  fpCostByHouseRule?: Record<string, number> | null; printedFpCost?: number | null;
   zone?: string | null; rail?: { label: string; value: string | number; role?: string }[]; tags?: string[];
   triggerLabel?: string | null; limitLabel?: string | null; rulesText?: string; flavorText?: string | null;
   art?: { file?: string | null; castIds?: string[]; needsRevision?: boolean; scene?: Scene };
@@ -54,6 +58,21 @@ export function RulesText({ text }: { text: string }) {
 }
 
 const RAIL_SKIP = new Set(["BUY"]);
+
+/**
+ * The cost coin. Outside a match a Weapon or Armor also prints its Wear price on a paper chip owned by the coin; in a
+ * match with Durability on the coin shows the Wear price with a crack notch, and the chip names the normal price.
+ */
+function CostCoin({ price }: { price: PriceTag }) {
+  return <>
+    <span className="pf-face-coin" data-worn={price.worn || undefined} title={price.other ? `Cost: ${price.label}` : "Cost"}>
+      <small>Cost</small>{price.coin}
+      {price.worn && <svg className="pf-face-crack" viewBox="0 0 12 12" aria-hidden="true"><path d="M7 .5 5 4l2.5 1.8L4.5 9l1.6 1L5 12" /></svg>}
+    </span>
+    {price.other && <span className="pf-face-price-chip" data-kind={price.other.label.toLowerCase()} aria-hidden="true"><i>{price.other.label}</i>{price.other.value}</span>}
+  </>;
+}
+
 const railValue = (value: string | number) => String(value).replace(/^\+?(\d)/, (all) => all);
 
 function Art({ card }: { card: FaceCard }) {
@@ -78,18 +97,20 @@ export function CardFace({ card, finish: finishProp, size = "md", className = ""
   const finish = finishProp ?? (look?.foil ? "foil" : "plain");
   const family = familyOf(card.designType);
   const rail = (card.rail ?? []).filter((entry) => !RAIL_SKIP.has(entry.label)).slice(0, 3);
-  const label = `${card.name}, ${card.designType}${card.fpCost !== null && card.fpCost !== undefined ? `, costs ${card.fpCost}` : ""}${finish === "foil" ? ", foil" : ""}${look?.stamp ? `, ${look.stamp.name} stamp` : ""}`;
+  const table = useWearTable();
+  const price = priceTag(card, table);
+  const label = `${card.name}, ${card.designType}${price ? `, ${price.label}` : ""}${finish === "foil" ? ", foil" : ""}${look?.stamp ? `, ${look.stamp.name} stamp` : ""}`;
   return <article className={`pf-face ${className}`} data-family={family} data-finish={finish} data-size={size} data-layout={layout ?? look?.layout ?? chosen} style={style} aria-label={label}>
     <div className="pf-face-sheet">
       <header className="pf-face-head">
         <span className="pf-face-series">{card.series ?? "Second Printing"} · {card.designType}</span>
         <h3 className="pf-face-name">{card.name}</h3>
-        {card.fpCost !== null && card.fpCost !== undefined && <span className="pf-face-coin" title="Cost"><small>Cost</small>{card.fpCost}</span>}
+        {price && <CostCoin price={price} />}
       </header>
       <span className="pf-face-tab" aria-hidden="true">{card.designType}</span>
       <div className="pf-face-art"><Art card={card} />{look?.stamp && <span className={`pf-face-stamp is-${look.stamp.id}`} title={`${look.stamp.name} stamp`}>{look.stamp.name}</span>}{finish === "foil" && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}{card.series === "Card Forge" && <span className="pf-face-forged" title="Made in the Card Forge: unofficial, for fun">Forged · Unofficial</span>}</div>
       {rail.length > 0 && <dl className="pf-face-rail" data-count={rail.length}>
-        {rail.map((entry) => <div key={entry.label} data-role={entry.role ?? ""}><dt>{entry.label}</dt><dd data-long={String(entry.value).length > 4 || undefined}>{railValue(entry.value)}</dd></div>)}
+        {rail.map((entry, index) => { const quality = entry.label === QUALITY_LABEL; return <div key={`${index}-${entry.label}`} data-role={entry.role ?? ""} data-muted={(quality && table !== "on") || undefined} title={quality ? `Quality ${entry.value}: ${qualityHint(String(entry.value), table)}` : undefined}><dt>{entry.label}</dt><dd data-long={String(entry.value).length > 4 || undefined}>{railValue(entry.value)}{quality && <span className="sr-only">, {qualityHint(String(entry.value), table)}</span>}</dd></div>; })}
       </dl>}
       <section className="pf-face-rules">
         {(card.triggerLabel || card.limitLabel) && <h4>{card.triggerLabel && <span>{card.triggerLabel}</span>}{card.limitLabel && <small>{card.limitLabel}</small>}</h4>}

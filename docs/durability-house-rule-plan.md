@@ -1,11 +1,11 @@
 # Durability as a house rule: plan
 
-Status: steps 1 (engine option and dual pricing) and 2 (card repricing and rewrites) are built on branch
-`durability-house-rule`; step 3 (UI) is not started. The engine plays without wear unless a table asks for
+Status: all three steps are built on branch `durability-house-rule`: step 1 (engine option and dual pricing), step 2
+(card repricing and rewrites) and step 3 (UI). The engine plays without wear unless a table asks for
 `houseRules: ["durability"]`, and every Weapon and Armor prints its permanent price with its Wear price beside it. The
 lifetime table is frozen after two passes on the repriced pool, every Weapon and Armor is in band and passes R21 at both
-prices (the validator now refuses anything else), and the results are in section 2.13. Until step 3 there is no switch
-in Play setup (the rule is marked "planned" in `content/rules.json`, so the app does not offer it yet).
+prices (the validator now refuses anything else), and the results are in section 2.13. Play setup offers the switch
+(Second Printing only); what step 3 built, and where it differs from section 2.6, is in section 2.14.
 
 Owner request (Tommy): "I just decided, durability should be a house rule, not a mandatory thing, so unfortunately this
 means a toggle of some kind (easy) and variable card costs? (More difficult). That means for attack AND defense cards
@@ -536,4 +536,32 @@ coarse, not certification). Re-run in the step 2 review on the final pool. Seat-
 
 No match stalled. The Weapon family's edge over the baseline is similar in both modes, which is what pricing by uses
 aims for; the sample is small.
+
+### 2.14 Step 3 results (Dec 6)
+
+Built as section 2.6 describes, with these differences:
+
+- **Edition filtering lives in Play setup, not in `withEdition`.** `withEdition` (`app/editions.ts`) is loaded by almost
+  every page, and teaching it house rules would pull the 135 KB rules file into the first download. Instead
+  `houseRulesForEdition` (`app/playtest-house-rules.ts`) filters the player's chosen rules for the printing a match
+  deals, and Play setup builds its table with it. Every other mode already records `houseRules: []`, and the engine still
+  refuses Durability on a First Printing table, so nothing can slip through.
+- **The disabled switch stays focusable** (`aria-disabled`), so a keyboard or screen-reader user still reaches the reason
+  ("Only the Second Printing has this rule"). The preference is kept on the device and comes back on the Second Printing.
+- **The chip wording is "Wear 4" outside a match and "Normal 7" inside a match with Durability on** (section 2.6 said
+  "Printed P"; both prices are printed, so "Normal" is clearer). The chip is hidden on small faces (hand and Market
+  strips); there the Buy button carries a crack glyph, its accessible name says "Durability price", and the Market shows
+  a one-line reminder.
+- **The match summary** shows the DURABILITY stamp with a one-line note and a fifth metric, "Items broken".
+- **Breaks** show a "Snap!" toast (one per batch), a fight-log line and a commentary line. No paper-tear animation was
+  added, so there is nothing to remove under reduced motion. Instant Replay and the Incident Report do not list breaks
+  yet.
+- **Old saves**: the session setup records `tableRevision: 1`. A Second Printing save without it is rebuilt with
+  Durability on (`currentSetup` in `app/engine-session.ts`, used by `restore` and replay codes). A save that no longer
+  replays (it dealt or bought one of the 28 rewritten cards) makes `restore` return null, and each page treats it as it
+  treats any save that no longer replays. No real pre-Durability save was available to test this end to end.
+- The Quality rail cell is muted outside a Durability match; the face reads the rail label `QUALITY` (a presentation
+  label, not a card ID) instead of a new `houseRule` field, so no generated card data changed.
+- Checked with Playwright in light and dark at 390 px and 1440 px (setup, mat, phone menu, Market, match summary,
+  Library grid and dossier, and the First Printing's disabled switch): no console errors and no horizontal scroll.
 
