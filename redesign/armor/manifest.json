@@ -5912,7 +5912,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -6115,10 +6115,10 @@
           "zone": 0,
           "effects": [],
           "quality": "Reinforced",
-          "qualityAdjustment": 0.5,
-          "total": 3.25,
+          "qualityAdjustment": 0.75,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects + 0.5 Reinforced = 3.25 -> 4",
+          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 0 effects + 0.75 Reinforced = 3.5 -> 4",
           "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
@@ -6191,7 +6191,7 @@
             "role": "utility"
           }
         ],
-        "rules": "High / Mid Armor DEF 1 while equipped.",
+        "rules": "1 Hand. High / Mid Armor DEF 1 while equipped.",
         "flavor": "You can lose the match. You cannot lose the lid.",
         "tags": [
           "Armor"
@@ -6862,7 +6862,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -6961,7 +6961,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
         "flavor": "The punch may enter. The subscription may not.",
         "tags": [
           "Armor",
@@ -7141,7 +7141,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 1.2
             }
           ],
@@ -7220,7 +7220,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Chest. Any Armor DEF 1 while equipped. At the start of your Yell: if you have 2 or more free Hands, remove 2 Ink Blot from yourself.",
+        "rules": "Chest. Any Armor DEF 1 while equipped. At the start of your Yell: if you have 2 or more free Hands, remove 1 Ink Blot from yourself.",
         "flavor": "The uniform is padded. The curriculum is hands-on.",
         "tags": [
           "Armor"
@@ -7229,10 +7229,10 @@
           "Unarmed",
           "Cleanse"
         ],
-        "decision": "The uniform is padded, the curriculum hands-on: Armor DEF 1 everywhere, and empty hands wipe off two Ink Blot each Yell.",
+        "decision": "The uniform is padded, the curriculum hands-on: Armor DEF 1 everywhere, and empty hands wipe off an Ink Blot each Yell.",
         "weakness": "The cleanse needs both Hands free of Weapons.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Unarmed, start your Yell and remove up to 2 Ink Blot.",
+        "example": "Unarmed, start your Yell and remove 1 Ink Blot.",
         "artMode": "instruction",
         "artCastIds": [
           "ILL-FORM"
@@ -7335,7 +7335,7 @@
               {
                 "action": "removeStatus",
                 "target": "self",
-                "amount": 2,
+                "amount": 1,
                 "status": "Ink Blot"
               }
             ]
@@ -7377,7 +7377,7 @@
             "do": [
               {
                 "verb": "removeStatus",
-                "amount": 2,
+                "amount": 1,
                 "target": "self",
                 "status": "Ink Blot"
               }
@@ -7393,9 +7393,9 @@
           "effects": [
             {
               "when": "startOfYell",
-              "base": 1.2,
+              "base": 0.6,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 1.44
             }
           ],
@@ -7474,7 +7474,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 2 HP. Once per turn.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
         "flavor": "The committee recognizes your continued attendance.",
         "tags": [
           "Armor"
@@ -7483,10 +7483,10 @@
           "Comeback",
           "Armor"
         ],
-        "decision": "The committee recognizes your continued attendance: Armor DEF 1 everywhere, and 2 HP back at Hide when you are badly hurt.",
+        "decision": "The committee recognizes your continued attendance: Armor DEF 1 everywhere, and 1 HP back at Hide when you are badly hurt.",
         "weakness": "The healing needs half maximum HP or less; limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At 12 of 25 HP, end your turn and recover to 14.",
+        "example": "At 12 of 25 HP, end your turn and recover to 13.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-BOB"
@@ -7602,7 +7602,7 @@
               {
                 "action": "heal",
                 "target": "self",
-                "amount": 2
+                "amount": 1
               }
             ]
           }
@@ -7642,7 +7642,7 @@
             "do": [
               {
                 "verb": "heal",
-                "amount": 2,
+                "amount": 1,
                 "target": "self"
               }
             ],
@@ -7658,9 +7658,9 @@
           "effects": [
             {
               "when": "onHide",
-              "base": 1,
+              "base": 0.5,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 0.9
             }
           ],
@@ -7951,7 +7951,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -8006,7 +8006,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Pool Noodle Shield",
         "type": "Armor",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Initiate · Equip; activation during your Yell",
         "slot": "1 Hand",
@@ -8032,7 +8032,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 1 while equipped.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped.",
         "flavor": "A straight answer is outside the product specifications.",
         "tags": [
           "Armor"
@@ -8156,11 +8156,11 @@
           "zone": 0,
           "effects": [],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "qualityAdjustment": -2,
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 1.5 -> 2",
+          "printedAcquisitionCost": 2
         },
         "runtimeImplemented": false
       },
@@ -8420,7 +8420,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -8945,7 +8945,7 @@
               "when": "onBlock",
               "base": 1.2,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 1.44
             }
           ],
@@ -9427,7 +9427,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -9480,7 +9480,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Stunt Double",
         "type": "Armor",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; incoming strike Reaction Window",
         "slot": "Accessory",
@@ -9670,16 +9670,16 @@
               "when": "onBlock",
               "base": 2,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 2.4
             }
           ],
           "quality": "Flimsy",
-          "qualityAdjustment": -1,
-          "total": 4.9,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 2.4 effects - 1 Flimsy = 4.9 -> 5",
-          "printedAcquisitionCost": 5
+          "qualityAdjustment": -2,
+          "total": 3.9,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 2.4 effects - 2 Flimsy = 3.9 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -9948,15 +9948,15 @@
               "when": "startOfYell",
               "base": 0.5,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.75
+              "lifetimeFactor": 3,
+              "total": 1.5
             }
           ],
           "quality": "Reinforced",
           "qualityAdjustment": 0.5,
-          "total": 4.25,
+          "total": 5,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects + 0.5 Reinforced = 4.25 -> 5",
+          "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
           "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
@@ -10010,7 +10010,7 @@
         "hands": 0,
         "armor": 1,
         "zone": "Mid",
-        "triggerLabel": "WHILE EQUIPPED / START OF YELL",
+        "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
@@ -10029,7 +10029,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Chest. Mid Armor DEF 1 while equipped. At the start of your Yell: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "flavor": "Three rings. One actual filing preference.",
         "tags": [
           "Armor",
@@ -10039,10 +10039,10 @@
           "Selection",
           "Armor"
         ],
-        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and each Yell starts by filing an Attack or a Defense into hand.",
-        "weakness": "The search takes at most one card, does not reshuffle and is limited once per turn.",
+        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+        "weakness": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At the start of your Yell choose Defense, look at the top 3 cards and take one.",
+        "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A three-ring binder torso plate has three distinct plain tab shapes and accepts one chosen form while two fresh sheets emerge from its open edge.",
@@ -10231,7 +10231,14 @@
               }
             ],
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
+            "trigger": "onBlock",
+            "conditions": [
+              {
+                "kind": "ownTurn",
+                "target": "self",
+                "value": false
+              }
+            ],
             "limit": {
               "per": "turn",
               "count": 1,
@@ -10265,7 +10272,7 @@
         ],
         "abilities": [
           {
-            "when": "startOfYell",
+            "when": "onBlock",
             "do": [
               {
                 "verb": "chooseOne",
@@ -10299,16 +10306,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
+              "when": "onBlock",
               "base": 2,
-              "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 3
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 2.4
             }
           ],
-          "total": 5,
+          "total": 4.4,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 3 effects = 5 -> 5",
+          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 2.4 effects = 4.4 -> 5",
           "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
@@ -10566,7 +10573,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 0.9
             }
           ],
@@ -10647,7 +10654,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 2 while equipped.",
+        "rules": "1 Hand. Any Armor DEF 2 while equipped.",
         "flavor": "One fighter's baggage is the other side of a shield.",
         "tags": [
           "Armor"
@@ -11083,15 +11090,15 @@
               "when": "onBlock",
               "base": 1.5,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 1.35
             }
           ],
           "quality": "Reinforced",
-          "qualityAdjustment": 0.5,
-          "total": 4.6,
+          "qualityAdjustment": 0.75,
+          "total": 4.85,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.5 Reinforced = 4.6 -> 5",
+          "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
           "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
@@ -11376,7 +11383,7 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 1.5,
               "total": 1.2
             }
           ],
@@ -11432,7 +11439,7 @@
         "hands": 1,
         "armor": 1,
         "zone": "Any",
-        "triggerLabel": "WHILE EQUIPPED / ON HIDE",
+        "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
         "limitLabel": "NO LIMIT",
         "rail": [
           {
@@ -11451,20 +11458,20 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 1 while equipped. At your Hide: give the opponent 1 Denied.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
         "flavor": "The receipt requires a receipt.",
         "tags": [
           "Armor",
-          "Denied"
+          "Stapled"
         ],
         "archetypes": [
-          "Focus Pressure",
+          "Stapled",
           "Armor"
         ],
-        "decision": "The receipt requires a receipt: Armor DEF 1 everywhere, and every Hide files a Denied on the opponent’s next printed Focus.",
-        "weakness": "Denied is capped at one.",
+        "decision": "The receipt requires a receipt: Armor DEF 1 everywhere, and a Block staples the attacker to that lane pending paperwork.",
+        "weakness": "Stapled can be removed by discarding a card.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "End your turn: the opponent’s next printed Focus gain is reduced by 1.",
+        "example": "Block a Low strike with a Defense card to give Stapled recording Low.",
         "artMode": "object",
         "artCastIds": [
           "ILL-FORM"
@@ -11560,7 +11567,14 @@
           },
           {
             "id": "shared-ability-1",
-            "trigger": "onHide",
+            "trigger": "onBlock",
+            "conditions": [
+              {
+                "kind": "ownTurn",
+                "target": "self",
+                "value": false
+              }
+            ],
             "action": "conditional",
             "target": "self",
             "then": [
@@ -11568,7 +11582,10 @@
                 "action": "applyStatus",
                 "target": "opponent",
                 "amount": 1,
-                "status": "Denied"
+                "status": "Stapled",
+                "options": {
+                  "recordedZone": "eventStrikeZone"
+                }
               }
             ]
           }
@@ -11599,13 +11616,14 @@
         ],
         "abilities": [
           {
-            "when": "onHide",
+            "when": "onBlock",
             "do": [
               {
                 "verb": "applyStatus",
                 "amount": 1,
                 "target": "opponent",
-                "status": "Denied"
+                "status": "Stapled",
+                "recordedZone": "thisStrike"
               }
             ]
           }
@@ -11618,16 +11636,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onHide",
+              "when": "onBlock",
               "base": 1,
-              "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.5
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 1.5,
+              "total": 1.2
             }
           ],
-          "total": 5,
+          "total": 4.7,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects = 5 -> 5",
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects = 4.7 -> 5",
           "printedAcquisitionCost": 5
         },
         "runtimeImplemented": false
@@ -11670,7 +11688,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Accordion Folder",
         "type": "Armor",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; activation at your Initiate",
         "slot": "1 Hand",
@@ -11696,7 +11714,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Mid Armor DEF 1 while equipped. At the start of your Yell: gain 1 Barrier.",
+        "rules": "1 Hand. Mid Armor DEF 1 while equipped. At the start of your Yell: gain 1 Barrier.",
         "flavor": "The empty compartment expands most convincingly.",
         "tags": [
           "Armor",
@@ -11864,16 +11882,16 @@
               "when": "startOfYell",
               "base": 1,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.5
+              "lifetimeFactor": 3,
+              "total": 3
             }
           ],
           "quality": "Flimsy",
           "qualityAdjustment": -1,
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects - 1 Flimsy = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 3 effects - 1 Flimsy = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -11915,7 +11933,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Expense Report Buckler",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip; after your Defense Blocks",
         "slot": "1 Hand",
@@ -11941,19 +11959,20 @@
             "role": "utility"
           }
         ],
-        "rules": "Any Armor DEF 1 while equipped. When your Defense card Blocks: heal 1 HP. Once per turn.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: heal 1 HP; then gain 1 Focus. Once per turn.",
         "flavor": "Your bruises are reimbursable with supporting documents.",
         "tags": [
-          "Armor"
+          "Armor",
+          "Focus"
         ],
         "archetypes": [
           "Recovery",
-          "Armor"
+          "Economy"
         ],
-        "decision": "Your bruises are reimbursable with supporting documents: Armor DEF 1 everywhere, and a Block files a 1-HP claim.",
-        "weakness": "Healing is limited once per turn.",
+        "decision": "Your bruises are reimbursable with supporting documents: Armor DEF 1 everywhere, and a Block files 1 HP and 1 Focus.",
+        "weakness": "Limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block with a Defense card at 20 HP and recover to 21.",
+        "example": "Block with a Defense card at 20 HP: recover to 21 and gain 1 Focus for your next turn.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-BOB"
@@ -12070,6 +12089,11 @@
                 "action": "heal",
                 "target": "self",
                 "amount": 1
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
               }
             ]
           }
@@ -12106,6 +12130,11 @@
                 "verb": "heal",
                 "amount": 1,
                 "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
               }
             ],
             "limit": "oncePerTurn"
@@ -12120,18 +12149,18 @@
           "effects": [
             {
               "when": "onBlock",
-              "base": 0.5,
+              "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.6
+              "lifetimeFactor": 1.5,
+              "total": 1.2
             }
           ],
           "quality": "Reinforced",
-          "qualityAdjustment": 0.5,
-          "total": 4.6,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.6 effects + 0.5 Reinforced = 4.6 -> 5",
-          "printedAcquisitionCost": 5
+          "qualityAdjustment": 1,
+          "total": 5.7,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects + 1 Reinforced = 5.7 -> 6",
+          "printedAcquisitionCost": 6
         },
         "runtimeImplemented": false
       },

@@ -9280,7 +9280,7 @@
         "artCastIds": [],
         "sourceCatalogId": "DDB-CON-PPR-003",
         "name": "Form 27-B",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
@@ -9385,7 +9385,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0.5,
+          "base": 0,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -9393,13 +9393,14 @@
               "when": "onPlay",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false

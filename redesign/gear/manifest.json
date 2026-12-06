@@ -227,40 +227,33 @@
         "focus": 1,
         "slot": "Legs",
         "timing": "Initiate · Equip; triggered activation on active fighter",
-        "rules": "Legs. When your Attack Hits: if this is your first Attack this turn, draw 1 card; then discard 1 card if able. Once per turn.",
+        "rules": "Legs. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
         "flavor": "One more hole and the Department owes you a seminar.",
         "triggerLabel": "ON HIT",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "tags": [
-          "Gear",
-          "Draw"
-        ],
-        "archetypes": [
-          "Cycling",
           "Gear"
         ],
-        "decision": "One more hole and the Department owes you a seminar: the opening Hit each turn punches a card through your hand.",
-        "weakness": "Only the first Attack’s Hit; the discard follows the draw.",
+        "archetypes": [
+          "Combo",
+          "Gear"
+        ],
+        "decision": "One more hole and the Department owes you a seminar: the opening Hit punches +1 into the next Attack.",
+        "weakness": "Only the first Attack’s Hit.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Your first Attack Hits: draw 1, then discard 1.",
+        "example": "Your first Attack Hits: your second Attack gets +1 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A thick blank punch card with a tidy row of physical holes hangs from a martial-arts belt loop; a tiny brass hole punch has just cut the last opening and two fresh paper chads curl into sheets. Ivory, rust, teal felt, deep soft shadows, no text.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Flimsy",
         "label": "PUNCH THE COMPLETED TASK",
         "window": "when your current promotion task is newly marked PASSED",
         "attachment": "Mount the blank task card on a thigh strap in the Legs slot, with two fresh sheets and one rejected sheet; keep the existing punch-card silhouette.",
@@ -274,28 +267,14 @@
                 "value": true
               }
             ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "draw",
-                "target": "self",
-                "amount": 1
-              },
-              {
-                "action": "discard",
+                "action": "modifyAttackPower",
                 "target": "self",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "ifAble": true
-                }
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -316,11 +295,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -333,17 +307,13 @@
             ],
             "do": [
               {
-                "verb": "draw",
+                "verb": "modifyAttackPower",
                 "amount": 1,
-                "target": "self"
-              },
-              {
-                "verb": "discard",
-                "amount": 1,
-                "target": "self"
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -355,9 +325,9 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1,
+              "base": 0.5,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 0.9
             }
           ],
@@ -421,11 +391,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -446,7 +411,6 @@
         "artBrief": "A tiny blue felt utility trolley carries one empty fitted weapon cradle and one oversized replacement tool, its caster wheels threatening a stack of loose folders. A blue belt serves as the cargo strap. Tactile ivory paper, navy shadows, no lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "EXCHANGE THE IMPLEMENT",
         "window": "during your Yell",
         "effectProgram": [
@@ -490,11 +454,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -576,7 +535,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-004",
         "name": "Caution-Tape Spool",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Feet",
         "timing": "Initiate · Equip; Yell activation on active fighter",
@@ -589,11 +548,6 @@
             "label": "SLOT",
             "value": "Feet",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -613,7 +567,6 @@
         "artBrief": "A little spool of plain ochre caution tape stretches a single low cord across a felt office aisle, while high and middle routes remain visibly open. One padded foot hovers outside the cord without a person shown. Ivory paper spool, teal floor, heavy soft shadows, no writing.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Flimsy",
         "label": "CORDON ONE ZONE",
         "window": "during your Yell",
         "attachment": "Show the spool attached to a small ankle cuff in the Feet slot, with one low cord stretched across the felt aisle.",
@@ -663,11 +616,6 @@
             "label": "SLOT",
             "value": "Feet",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -701,14 +649,14 @@
               "when": "onBlock",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.9 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -752,7 +700,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-005",
         "name": "Clip-On Tempo Meter",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Chest",
         "timing": "Initiate · Equip; triggered activation on active fighter",
@@ -765,11 +713,6 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -788,7 +731,6 @@
         "artBrief": "A small clip-on mechanical metronome straddles a martial-arts belt, its single pendulum nudging one blank sheet into a tray as another slides out. No dial markings. Teal and rust casing, ivory paper, felt depth and soft shadows, no text or UI.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "MEASURE A REAL TEMPO SPEND",
         "window": "after your normal combat Tempo spend",
         "attachment": "Clip the existing unmarked mechanical meter to a chest lapel in the Chest slot, keeping its pendulum and opposing in-trays.",
@@ -824,11 +766,6 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -856,14 +793,14 @@
               "when": "startOfYell",
               "base": 0.5,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.75
+              "lifetimeFactor": 3,
+              "total": 1.5
             }
           ],
-          "total": 1.75,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -907,7 +844,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-006",
         "name": "Department-Issue Stopwatch",
         "type": "Gear",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "slot": "Arms",
         "timing": "Initiate · Equip; Yell activation on active fighter",
@@ -920,11 +857,6 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -943,7 +875,6 @@
         "artBrief": "A chunky unmarked stopwatch is pinned to a tiny felt running lane; its paper second hand strains toward an office chair on tall caster wheels just ahead. Slate-teal casing, rust button, ivory fibers and broad soft shadows, no numerals.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "TIME THE CATCH-UP",
         "window": "during your Yell",
         "attachment": "Strap the chunky unmarked stopwatch to an empty forearm stand in the Arms slot beside the small running lane.",
@@ -979,11 +910,6 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -1011,14 +937,14 @@
               "when": "startOfYell",
               "base": 1,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.5
+              "lifetimeFactor": 3,
+              "total": 3
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -1066,20 +992,15 @@
         "focus": 1,
         "slot": "Chest",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "Chest. At the start of your Yell: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "Chest. When equipped: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "flavor": "Your suggestion has been escalated to someone with a budget.",
-        "triggerLabel": "START OF YELL",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -1090,23 +1011,22 @@
           "Kata Search",
           "Gear"
         ],
-        "decision": "Your suggestion has been escalated to someone with a budget: each Yell starts by finding a training form.",
-        "weakness": "The search takes at most one Kata, does not reshuffle and is limited once per turn.",
+        "decision": "Your suggestion has been escalated to someone with a budget: installing the slot finds a training form and readies the next Attack.",
+        "weakness": "It pays once, when equipped (R37).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At the start of your Yell, look at the top 3 cards and take a Kata.",
+        "example": "Equip it: look at the top 3 cards, take a Kata, and your next Attack gets +2 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A narrow dojo suggestion slot swallows a crumpled blank sheet and dispenses one unusually thick budget envelope from three stacked internal trays. Its cross-section shows a literal paper bureaucracy. Ivory, teal, rust seals, tactile felt and deep soft shadows, no letters.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "ESCALATE THE SUGGESTION",
         "window": "during your Yell",
         "attachment": "Pin the narrow suggestion slot to an empty chest stand. Its selected thick budget envelope closes a single blank permit gate aimed toward a separate empty target; show no written stamps.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -1137,6 +1057,12 @@
                     "order": "chosen"
                   }
                 }
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -1157,16 +1083,11 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "startOfYell",
+            "when": "onEquip",
             "do": [
               {
                 "verb": "searchDeck",
@@ -1174,6 +1095,13 @@
                 "target": "self",
                 "top": 3,
                 "cardType": "Kata"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -1187,16 +1115,15 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
-              "base": 1.5,
+              "when": "onEquip",
+              "base": 2.5,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 2.25
+              "total": 2.5
             }
           ],
-          "total": 3.25,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 0 stat + 0 zone + 2.25 effects = 3.25 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
@@ -1250,7 +1177,7 @@
         "focus": 1,
         "slot": "Accessory",
         "timing": "Initiate · Equip; Reaction activation on active fighter",
-        "rules": "Accessory. When your Defense card Blocks: give the opponent 2 Paper Cut.",
+        "rules": "Accessory. When your Defense card Blocks: give the opponent 1 Paper Cut.",
         "flavor": "One shrill note and the paperwork becomes someone else's problem.",
         "triggerLabel": "ON BLOCK",
         "limitLabel": "NO LIMIT",
@@ -1259,11 +1186,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -1274,16 +1196,15 @@
           "Attack Deterrence",
           "Gear"
         ],
-        "decision": "One shrill note and the paperwork becomes someone else’s problem: a Block leaves two paper cuts.",
+        "decision": "One shrill note and the paperwork becomes someone else’s problem: a Block leaves a paper cut.",
         "weakness": "Paper Cut is capped at 2.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block with a Defense card to give 2 Paper Cut.",
+        "example": "Block with a Defense card to give 1 Paper Cut.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A small rust-red whistle on an ivory lanyard blows a visible ripple of folded paper that halts three falling blank forms, while one sacrificial sheet drops into a tray. Teal felt backdrop, tactile fibers, heavy soft shadows, no text or sound lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "WHISTLE AT FORCED DISCARD",
         "window": "when an opponent effect would force a hand discard",
         "effectProgram": [
@@ -1303,7 +1224,7 @@
               {
                 "action": "applyStatus",
                 "target": "opponent",
-                "amount": 2,
+                "amount": 1,
                 "status": "Paper Cut"
               }
             ]
@@ -1325,11 +1246,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -1338,7 +1254,7 @@
             "do": [
               {
                 "verb": "applyStatus",
-                "amount": 2,
+                "amount": 1,
                 "target": "opponent",
                 "status": "Paper Cut"
               }
@@ -1354,9 +1270,9 @@
           "effects": [
             {
               "when": "onBlock",
-              "base": 2,
+              "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 2.4
             }
           ],
@@ -1407,44 +1323,39 @@
         "sourceCatalogId": "DDB-GEA-CORE-009",
         "name": "Green Counter-Signature",
         "type": "Gear",
-        "cost": 2,
+        "cost": 4,
         "focus": 1,
         "slot": "Arms",
         "timing": "Initiate · Equip; Reaction activation on active fighter",
-        "rules": "Arms. When your Defense card Blocks: heal 1 HP. Once per turn.",
+        "rules": "Arms. When your Defense card Blocks: give the opponent 1 Denied.",
         "flavor": "Both parties must sign. One signature may be a kick.",
         "triggerLabel": "ON BLOCK",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
           "Gear",
-          "Guard"
+          "Guard",
+          "Denied"
         ],
         "archetypes": [
-          "Recovery",
+          "Focus Pressure",
           "Gear"
         ],
-        "decision": "Both parties must sign, and one signature may be a kick: a Block countersigns 1 HP back.",
-        "weakness": "Healing is limited once per turn.",
+        "decision": "Both parties must sign, and one signature may be a kick: a Block countersigns a Denied.",
+        "weakness": "Denied is capped at one.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block with a Defense card at 20 HP and recover to 21.",
+        "example": "Block with a Defense card to give Denied.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "Two blank forms cross under a translucent green paper countersignature clamp: one shield-shaped, one shaped like a padded kick cue. The clamp is worn on a tiny belt loop, with a single green seal and no writing. Ivory, navy-green felt, deep soft shadows.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "PUBLISH THE COUNTER",
         "window": "when you play a real Defense",
         "attachment": "Fasten the green countersignature clamp to an empty forearm cuff in the Arms slot, with the shield and kick forms separately visible.",
@@ -1459,18 +1370,14 @@
                 "value": false
               }
             ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "heal",
-                "target": "self",
-                "amount": 1
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Denied"
               }
             ]
           }
@@ -1491,11 +1398,6 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -1503,12 +1405,12 @@
             "when": "onBlock",
             "do": [
               {
-                "verb": "heal",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self"
+                "target": "opponent",
+                "status": "Denied"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -1520,16 +1422,16 @@
           "effects": [
             {
               "when": "onBlock",
-              "base": 0.5,
+              "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.6
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "total": 1.6,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.6 effects = 1.6 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -1573,7 +1475,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-010",
         "name": "Laminated Floor Plan",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Head",
         "timing": "Initiate · Equip; Yell activation on active fighter",
@@ -1586,11 +1488,6 @@
             "label": "SLOT",
             "value": "Head",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -1609,7 +1506,6 @@
         "artBrief": "A glossy translucent paper floor plan folds around a single tiny armor panel, with one cutaway seam physically lifted by a bent corner. No drawn blueprint marks. Slate-teal laminate, ivory cardstock, rust clip, tactile felt and strong soft shadows.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "STUDY ONE ARMOR SEAM",
         "window": "during your Yell",
         "attachment": "Fold the glossy unmarked floor plan into a Head-slot visor on an empty featureless stand; one armor seam lifts inside its transparent paper view.",
@@ -1652,11 +1548,6 @@
             "label": "SLOT",
             "value": "Head",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -1691,14 +1582,14 @@
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.9 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -1742,7 +1633,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-011",
         "name": "Late-Fee Wrist Counter",
         "type": "Gear",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "slot": "Arms",
         "timing": "Initiate · Equip; Hide and Yell activations on active fighter",
@@ -1755,11 +1646,6 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -1779,7 +1665,6 @@
         "artBrief": "A chunky wrist-mounted mechanical counter has exactly one empty token recess and one brass token tethered beside it. An unopened blank purchase envelope sits below, humorously overdue without any writing. Ivory and rust paper, navy strap, felt depth, soft shadows.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "SAVE OR COLLECT THE LATE FEE",
         "window": "this Hide before cleanup; redemption during a later Yell",
         "attachment": "Keep the wrist counter in Arms. Beside its single token recess show a choice between two brass disks and a sealed blank invoice carrying two dark ink beads; no writing or visible condition dial.",
@@ -1815,11 +1700,6 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -1846,14 +1726,14 @@
               "when": "onHide",
               "base": 1,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.5
+              "lifetimeFactor": 3,
+              "total": 3
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -1910,11 +1790,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -1934,7 +1809,6 @@
         "artBrief": "A folded blank aisle map becomes a physical seven-pedestal shopping corridor, with a tiny trolley taking the outside lane straight to the top of a paper stack. Only the two end pedestals have short felt ramps. Teal, ivory, rust paper, soft shadows, no UI.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Flimsy",
         "label": "SHOP THE PERIMETER",
         "window": "after an end-slot Market purchase and its refill",
         "attachment": "Attach the folded blank aisle map to a thigh case in the Legs slot, preserving the two short felt end-lane ramps.",
@@ -1974,11 +1848,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -2068,11 +1937,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -2093,7 +1957,6 @@
         "artBrief": "An oversized blank municipal badge hangs from a teal lanyard and clips a smaller protective office gadget onto a fitted armor stand. One brass fee token rests at its foot. Ivory paper badge, rust fastening, tactile felt and heavy soft shadows, no insignia or words.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "AUTHORIZE AN INSTALLATION",
         "window": "during your Yell",
         "effectProgram": [
@@ -2138,11 +2001,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -2229,7 +2087,7 @@
         "focus": 1,
         "slot": "Head",
         "timing": "Initiate · Equip; Reaction activation on active fighter",
-        "rules": "Head. At the start of your Yell: remove 2 Paper Cut from yourself.",
+        "rules": "Head. At the start of your Yell: remove 1 Paper Cut from yourself.",
         "flavor": "Filters out distractions, bad advice and most of the department.",
         "triggerLabel": "START OF YELL",
         "limitLabel": "NO LIMIT",
@@ -2238,11 +2096,6 @@
             "label": "SLOT",
             "value": "Head",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -2252,16 +2105,15 @@
           "Cleanse",
           "Gear"
         ],
-        "decision": "Filters out distractions, bad advice and most of the department: each Yell starts with up to two Paper Cut removed.",
-        "weakness": "It removes your Paper Cut only.",
+        "decision": "Filters out distractions, bad advice and most of the department: each Yell starts with a Paper Cut removed.",
+        "weakness": "It removes one of your Paper Cut.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Carrying 2 Paper Cut, start your Yell and remove both before your Attacks.",
+        "example": "Carrying 2 Paper Cut, start your Yell and remove 1 before your Attacks.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A thick teal felt headband surrounds a featureless folded head stand, catching a swarm of jagged blank paper scraps in one replaceable rolled drill-sheet filter. Ivory layers, rust buckle, deep soft shadows, no ears, faces, symbols or lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "FILTER THE NEW STATUS",
         "window": "after a negative status application to the wearer fully resolves",
         "answers": [
@@ -2284,7 +2136,7 @@
               {
                 "action": "removeStatus",
                 "target": "self",
-                "amount": 2,
+                "amount": 1,
                 "status": "Paper Cut"
               }
             ]
@@ -2306,11 +2158,6 @@
             "label": "SLOT",
             "value": "Head",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -2319,7 +2166,7 @@
             "do": [
               {
                 "verb": "removeStatus",
-                "amount": 2,
+                "amount": 1,
                 "target": "self",
                 "status": "Paper Cut"
               }
@@ -2335,9 +2182,9 @@
           "effects": [
             {
               "when": "startOfYell",
-              "base": 1.2,
+              "base": 0.6,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 1.8
             }
           ],
@@ -2388,24 +2235,19 @@
         "sourceCatalogId": "DDB-GEA-CORE-015",
         "name": "Plastic Medal Rack",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Chest",
         "timing": "Initiate · Equip; triggered activation on active fighter",
-        "rules": "Chest. When your Defense card Blocks: gain 1 Focus. Once per turn.",
+        "rules": "Chest. When equipped: gain 2 Focus; then heal 2 HP. Once per turn.",
         "flavor": "Participation has been upgraded to a measurable liability.",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -2414,32 +2256,24 @@
         ],
         "archetypes": [
           "Economy",
-          "Gear"
+          "Recovery"
         ],
-        "decision": "Participation has been upgraded to a measurable liability: a Block earns 1 Focus for your next turn.",
-        "weakness": "Limited once per turn.",
+        "decision": "Participation has been upgraded to a measurable liability: hanging the medals pays 2 Focus and 2 HP of self-esteem.",
+        "weakness": "It pays once, when equipped (R37).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block with a Defense card to gain 1 Focus, which lasts until your own Hide.",
+        "example": "Equip it at 20 HP: gain 2 Focus and recover to 22.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A miniature rack of cheap paper-plastic medals is strapped to a belt. One blank medal sits on a balance scale opposite a stopped unmarked metronome weight, visibly trading speed for recognition. Ivory and rust, teal felt, oversized soft shadows, no numerals or text.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Flimsy",
         "label": "CERTIFY THE COMBAT RECEIPT",
         "window": "after legal Attack or Defense card-play XP is granted",
         "attachment": "Strap the cheap blank medal rack across an empty chest harness in the Chest slot, opposite the stopped unmarked metronome weight.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
-              }
-            ],
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -2451,7 +2285,12 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 1
+                "amount": 2
+              },
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 2
               }
             ]
           }
@@ -2472,20 +2311,20 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "onEquip",
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 1,
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "heal",
+                "amount": 2,
                 "target": "self"
               }
             ],
@@ -2500,17 +2339,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
-              "base": 0.5,
-              "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.6
+              "when": "onEquip",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
             }
           ],
-          "total": 1.6,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.6 effects = 1.6 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -2554,44 +2392,38 @@
         "sourceCatalogId": "DDB-GEA-CORE-016",
         "name": "Pocket Abacus of Pain",
         "type": "Gear",
-        "cost": 2,
+        "cost": 4,
         "focus": 1,
         "slot": "Accessory",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "Accessory. When your Attack Hits: gain 1 Focus. Once per turn.",
+        "rules": "Accessory. When your Attack Hits: give the opponent 1 Paper Cut.",
         "flavor": "The figures are bruising. The accounts are immaculate.",
         "triggerLabel": "ON HIT",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
           "Gear",
-          "Focus"
+          "Paper Cut"
         ],
         "archetypes": [
-          "Economy",
+          "Attack Deterrence",
           "Gear"
         ],
-        "decision": "The figures are bruising, the accounts immaculate: a Hit earns 1 Focus, once per turn.",
-        "weakness": "Limited once per turn.",
+        "decision": "The figures are bruising, the accounts immaculate: every Hit tallies a paper cut.",
+        "weakness": "Paper Cut is capped at 2.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Hit once this turn to gain 1 Focus.",
+        "example": "A Hit gives 1 Paper Cut.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A pocket-sized abacus uses pairs of tiny padded boxing mitts as beads; two brass coins wait beneath its collection trough while an unmatched bead hangs apart. Navy frame, rust cords, ivory paper mitts, teal felt and deep soft shadows, no numbers.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "ACCOUNT FOR ONE REAL HIT",
         "window": "after a qualifying strike of your Attack during your Yell",
         "attachment": "Keep the pocket abacus and paired mitt beads. Its two result trays offer brass disks or safely folded sharp-edge paper tabs aimed at an empty target; no wounds or lettering.",
@@ -2599,18 +2431,14 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "gainFocus",
-                "target": "self",
-                "amount": 1
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Paper Cut"
               }
             ]
           }
@@ -2631,11 +2459,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -2643,12 +2466,12 @@
             "when": "onHit",
             "do": [
               {
-                "verb": "gainFocus",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self"
+                "target": "opponent",
+                "status": "Paper Cut"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -2660,16 +2483,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 0.5,
+              "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.6
+              "lifetimeFactor": 3,
+              "total": 2.4
             }
           ],
-          "total": 1.6,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.6 effects = 1.6 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -2713,7 +2536,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-017",
         "name": "Portable Belt-Exam Bell",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Legs",
         "timing": "Initiate · Equip; Ascend activation on active fighter",
@@ -2726,11 +2549,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -2749,7 +2567,6 @@
         "artBrief": "A tiny brass-colored paper service bell hangs from a neatly looped belt; its vibration flips open two blank congratulatory folders beside an empty exam stool. Ivory and teal layers, rust clapper, tactile felt base, strong soft shadows, no lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "RING AFTER PROMOTION",
         "window": "when you actually promote during Ascend",
         "attachment": "Hang the little exam bell from a thigh belt strap in the Legs slot, beside the two blank congratulatory folders.",
@@ -2791,11 +2608,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -2828,14 +2640,14 @@
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.9 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -2879,24 +2691,19 @@
         "sourceCatalogId": "DDB-GEA-CORE-018",
         "name": "Portable Suggestion Box",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Accessory",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "Accessory. At your Hide: heal 1 HP. Once per turn.",
+        "rules": "Accessory. When equipped: heal 3 HP. Once per turn.",
         "flavor": "A safe place for ideas that require a less flammable meeting.",
-        "triggerLabel": "ON HIDE",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -2906,22 +2713,21 @@
           "Recovery",
           "Gear"
         ],
-        "decision": "A safe place for ideas that need a less flammable meeting: 1 HP back at each Hide.",
-        "weakness": "Healing is limited once per turn.",
+        "decision": "A safe place for ideas that need a less flammable meeting: setting it up recovers 3 HP.",
+        "weakness": "It pays once, when equipped (R37).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "End your turn at 20 HP and recover to 21.",
+        "example": "Equip it at 18 HP and recover to 21.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A compact teal suggestion box is buckled to a belt with one sealed blank folder visible through a clear paper side panel. A spring-loaded clean sheet waits beside its single return slot. Ivory cardstock, rust hinge, felt depth and strong soft shadows, no labels.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "FILE ONE FUTURE IDEA",
         "window": "during your Yell; scheduled return at your next Initiate",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onHide",
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -2933,7 +2739,7 @@
               {
                 "action": "heal",
                 "target": "self",
-                "amount": 1
+                "amount": 3
               }
             ]
           }
@@ -2954,20 +2760,15 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "onHide",
+            "when": "onEquip",
             "do": [
               {
                 "verb": "heal",
-                "amount": 1,
+                "amount": 3,
                 "target": "self"
               }
             ],
@@ -2982,17 +2783,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onHide",
-              "base": 0.5,
+              "when": "onEquip",
+              "base": 1.5,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.75
+              "total": 1.5
             }
           ],
-          "total": 1.75,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -3036,24 +2836,19 @@
         "sourceCatalogId": "DDB-GEA-CORE-019",
         "name": "Refillable Punch Card",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Chest",
         "timing": "Initiate · Equip; Ascend activation on active fighter",
-        "rules": "Chest. At the start of your Yell: if you have 2 or fewer cards in hand, gain 1 Focus. Once per turn.",
+        "rules": "Chest. When equipped: gain 3 Focus. Once per turn.",
         "flavor": "Buy two questionable lessons. Receive the next mistake partially funded.",
-        "triggerLabel": "START OF YELL",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -3064,30 +2859,22 @@
           "Economy",
           "Gear"
         ],
-        "decision": "Buy two questionable lessons, receive the next mistake partially funded: a light hand at the start of the Yell earns 1 Focus.",
-        "weakness": "It needs 2 or fewer cards in hand at the start of your Yell; limited once per turn.",
+        "decision": "Buy two questionable lessons, receive the next mistake partially funded: punching the card pays 3 Focus.",
+        "weakness": "It pays once, when equipped (R37).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Start your Yell with two cards: gain 1 Focus.",
+        "example": "Equip it at Initiate and gain 3 Focus for the Market.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A thick blank loyalty card feeds through a tiny hand-operated hole punch; two actual punched chads drop onto a brass two-coin tray, while a third unpunched corner waits. Ivory, teal, rust paper construction, navy felt background, deep soft shadows, no numbers.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Flimsy",
         "label": "PUNCH THE SECOND PAID PURCHASE",
         "window": "after your second paid Market purchase and refill this Ascend",
         "attachment": "Clip the thick refillable blank punch card to an empty chest harness in the Chest slot, with its two brass result disks.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
-            "conditions": [
-              {
-                "kind": "handSizeAtDeclaration",
-                "value": 2,
-                "operator": "<="
-              }
-            ],
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -3099,7 +2886,7 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 1
+                "amount": 3
               }
             ]
           }
@@ -3120,26 +2907,15 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Flimsy",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "startOfYell",
-            "if": [
-              {
-                "is": "handSizeAtMost",
-                "amount": 2
-              }
-            ],
+            "when": "onEquip",
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 1,
+                "amount": 3,
                 "target": "self"
               }
             ],
@@ -3154,17 +2930,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
-              "base": 0.5,
-              "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.6
+              "when": "onEquip",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "total": 1.5
             }
           ],
-          "total": 1.6,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.6 effects = 1.6 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -3213,20 +2988,15 @@
         "focus": 1,
         "slot": "Arms",
         "timing": "Initiate · Equip; Reaction activation on active fighter",
-        "rules": "Arms. When your Defense card Blocks: return 1 Attack from your discard to your hand, if able. Once per turn.",
+        "rules": "Arms. When equipped: return 1 Attack from your discard to your hand, if able; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "flavor": "Please return the chair in the condition in which it struck you.",
-        "triggerLabel": "ON BLOCK",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -3237,29 +3007,21 @@
           "Attack Recovery",
           "Gear"
         ],
-        "decision": "Please return the chair in the condition it struck you: a Block brings an Attack back from the discard.",
-        "weakness": "It needs an Attack already in your discard; limited once per turn.",
+        "decision": "Please return the chair in the condition it struck you: unfolding it brings an Attack back from the discard.",
+        "weakness": "It pays once, when equipped (R37), and needs an Attack in your discard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block with a Defense card, then return a discarded Attack to hand.",
+        "example": "Equip it: return a discarded Attack to hand and give your next Attack +1 first-strike Power.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A pair of folded rental-chair armrests forms a spring-loaded forearm brace on an empty fitted stand, scooping a discarded padded kick cue from a lower tray toward the user's reach. Navy chair parts, rust springs, ivory paper and felt shadows, no human hands or text.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "RECOIL FROM THE DISCARD",
         "window": "your normal Reversal window after a real Defense-card Block",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onBlock",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": false
-              }
-            ],
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -3278,6 +3040,12 @@
                   "optional": false,
                   "otherThanSource": true
                 }
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -3298,22 +3066,24 @@
             "label": "SLOT",
             "value": "Arms",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "onBlock",
+            "when": "onEquip",
             "do": [
               {
                 "verb": "returnFromDiscard",
                 "amount": 1,
                 "target": "self",
                 "cardType": "Attack"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
               }
             ],
             "limit": "oncePerTurn"
@@ -3327,16 +3097,15 @@
           "zone": 0,
           "effects": [
             {
-              "when": "onBlock",
-              "base": 2,
-              "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
-              "total": 2.4
+              "when": "onEquip",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "total": 2.5
             }
           ],
-          "total": 3.4,
+          "total": 3.5,
           "marketEquivalent": 4,
-          "arithmetic": "1 base + 0 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
           "printedAcquisitionCost": 4,
           "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
           "provisionalPrices": {
@@ -3386,73 +3155,59 @@
         "sourceCatalogId": "DDB-GEA-CORE-021",
         "name": "Scene-Change Clapperboard",
         "type": "Gear",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "slot": "1 Hand",
         "timing": "Initiate · Equip; triggered activation on active fighter",
-        "rules": "At the start of your Yell: draw 2 cards; then discard 1 card if able. Once per turn.",
+        "rules": "1 Hand. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Crumpled.",
         "flavor": "New set. Same unpaid cast.",
-        "triggerLabel": "START OF YELL",
-        "limitLabel": "ONCE / TURN",
+        "triggerLabel": "ON HIT",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
             "label": "SLOT",
             "value": "1 Hand",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
           "Gear",
-          "Draw"
+          "Crumpled"
         ],
         "archetypes": [
-          "Cycling",
+          "Vulnerability Setup",
           "Gear"
         ],
-        "decision": "New set, same unpaid cast: each Yell opens by drawing two and cutting one.",
-        "weakness": "The discard follows the draw; limited once per turn.",
+        "decision": "New set, same unpaid cast: the opening Hit of each scene leaves a crease.",
+        "weakness": "Only the first Attack’s Hit.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At the start of your Yell, draw 2 then discard 1.",
+        "example": "Your first Attack Hits: give 1 Crumpled; your second Hit gains +1 damage.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A blank paper clapperboard snaps between two miniature office sets, rolling one felt floor mat away and exposing another. Two loose script sheets fall toward a tray while one curls underneath. Ivory, teal, rust hinges, theatrical heavy soft shadows, no stripes or lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "CUT AFTER THE WHOLE SCENE CHANGE",
         "window": "after a non-Honor Scene Change chain fully resolves",
         "attachment": "Place the unmarked clapperboard in a single empty fitted grip to make its one-Hand occupancy clear, between the two miniature office sets.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "draw",
-                "target": "self",
-                "amount": 2
-              },
-              {
-                "action": "discard",
-                "target": "self",
+                "action": "applyStatus",
+                "target": "opponent",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "ifAble": true
-                }
+                "status": "Crumpled"
               }
             ]
           }
@@ -3473,29 +3228,24 @@
             "label": "SLOT",
             "value": "1 Hand",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "startOfYell",
-            "do": [
+            "when": "onHit",
+            "if": [
               {
-                "verb": "draw",
-                "amount": 2,
-                "target": "self"
-              },
-              {
-                "verb": "discard",
-                "amount": 1,
-                "target": "self"
+                "is": "firstAttackThisTurn"
               }
             ],
-            "limit": "oncePerTurn"
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Crumpled"
+              }
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
@@ -3506,17 +3256,17 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
-              "base": 2,
-              "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 3
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -3560,7 +3310,7 @@
         "sourceCatalogId": "DDB-GEA-CORE-022",
         "name": "Three-Hole Punch Holster",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "Legs",
         "timing": "Initiate · Equip; Yell activation on active fighter",
@@ -3573,11 +3323,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -3597,7 +3342,6 @@
         "artBrief": "A three-hole desk punch sits in a ridiculous belt holster, with three blank target-shaped tabs aligned high, middle and low above its jaws. A crumpled sheet is expelled into a tiny waste cup. Ivory, navy, rust metal-paper layers, teal felt, deep soft shadows, no writing.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Reinforced",
         "label": "PUNCH THE OPENING THREE ZONES",
         "window": "after your third actual Attack card this Yell fully resolves",
         "attachment": "Fasten the existing three-hole punch holster to a thigh strap in the Legs slot, retaining its three height tabs and small waste cup.",
@@ -3642,11 +3386,6 @@
             "label": "SLOT",
             "value": "Legs",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Reinforced",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -3680,14 +3419,14 @@
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.9 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -3731,51 +3470,46 @@
         "sourceCatalogId": "DDB-GEA-CORE-023",
         "name": "Tiny Lockbox of Momentum",
         "type": "Gear",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "slot": "Chest",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "Chest. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike; then gain 1 Focus. Once per turn.",
+        "rules": "Chest. When equipped: gain 2 Focus; then gain 1 Rush Order. Once per turn.",
         "flavor": "Momentum cannot be banked. The box has obtained an exemption.",
-        "triggerLabel": "START OF YELL",
+        "triggerLabel": "ON EQUIP",
         "limitLabel": "ONCE / TURN",
         "rail": [
           {
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Industrial",
-            "role": "utility"
           }
         ],
         "tags": [
           "Gear",
-          "Focus"
+          "Focus",
+          "Rush Order"
         ],
         "archetypes": [
           "Economy",
-          "Setup"
+          "Rush Order"
         ],
-        "decision": "Momentum cannot be banked, but the box has an exemption: each Yell starts with 1 Focus and +1 prepared.",
-        "weakness": "The Focus is limited once per turn; the Power expires at Hide.",
+        "decision": "Momentum cannot be banked, but the box has an exemption: locking it pays 2 Focus now and books a Rush Order for next turn.",
+        "weakness": "It pays once, when equipped (R30, R37).",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Each turn, start your Yell with 1 extra Focus and +1 on your first Attack.",
+        "example": "Equip it: gain 2 Focus and Rush Order.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "An absurdly small locked cashbox clamps around a bent paper motion arrow, trapping exactly two brass disks behind an ivory lid. A tiny wind-up key leans against its rust hinge. Teal felt shelf, tactile fibers, deep soft shadows, no currency symbols or text.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Industrial",
         "label": "BANK EXISTING FOCUS",
         "window": "during your Yell; scheduled payout at next Initiate",
         "attachment": "Mount the tiny lockbox on a chest harness in the Chest slot, with two brass disks inside and an unmarked rust hinge; no meter or printed currency.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
+            "trigger": "onEquip",
             "limit": {
               "per": "turn",
               "count": 1,
@@ -3785,15 +3519,15 @@
             "target": "self",
             "then": [
               {
-                "action": "modifyAttackPower",
-                "target": "self",
-                "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
-              },
-              {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 1
+                "amount": 2
+              },
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
               }
             ]
           }
@@ -3814,28 +3548,22 @@
             "label": "SLOT",
             "value": "Chest",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Industrial",
-            "role": "utility"
           }
         ],
         "abilities": [
           {
-            "when": "startOfYell",
+            "when": "onEquip",
             "do": [
               {
-                "verb": "modifyAttackPower",
-                "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
               },
               {
-                "verb": "gainFocus",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self"
+                "target": "self",
+                "status": "Rush Order"
               }
             ],
             "limit": "oncePerTurn"
@@ -3849,17 +3577,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
-              "base": 1,
+              "when": "onEquip",
+              "base": 2.5,
               "conditionFactor": 1,
-              "equipmentRepeatFactor": 1.5,
-              "total": 1.5
+              "total": 2.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
         },
         "runtimeImplemented": false
       },
@@ -3903,11 +3630,11 @@
         "sourceCatalogId": "DDB-GEA-CORE-024",
         "name": "Yellow Tape Measure",
         "type": "Gear",
-        "cost": 2,
+        "cost": 3,
         "focus": 1,
         "slot": "1 Hand",
         "timing": "Initiate · Equip; Yell activation on active fighter",
-        "rules": "When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
+        "rules": "1 Hand. When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
         "flavor": "Measure the ceiling. Measure the floor. Find the middle manager.",
         "triggerLabel": "ON HIT",
         "limitLabel": "NO LIMIT",
@@ -3916,11 +3643,6 @@
             "label": "SLOT",
             "value": "1 Hand",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "tags": [
@@ -3940,7 +3662,6 @@
         "artBrief": "A yellow paper tape measure stretches from the top to the bottom of a square armorless dummy-shaped stand, its center fold slipping neatly into a waist-height filing gap. No printed ticks or numerals. Ivory, ochre, teal felt, rust catch, strong soft shadows.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Office Grade",
         "label": "MEASURE HIGH, LOW, THEN MID",
         "window": "during your Yell after resolving High and Low against one fighter",
         "attachment": "Keep the yellow unmarked tape in a single fitted grip to show one-Hand occupancy. It measures the empty target from top to floor; a new shallow crease appears only beside the completed middle opening.",
@@ -3982,11 +3703,6 @@
             "label": "SLOT",
             "value": "1 Hand",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Office Grade",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -4019,14 +3735,14 @@
               "when": "onHit",
               "base": 1,
               "conditionFactor": 0.6,
-              "equipmentRepeatFactor": 1.5,
-              "total": 0.9
+              "lifetimeFactor": 3,
+              "total": 1.8
             }
           ],
-          "total": 1.9,
-          "marketEquivalent": 2,
-          "arithmetic": "1 base + 0 stat + 0 zone + 0.9 effects = 1.9 -> 2",
-          "printedAcquisitionCost": 2
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
         },
         "runtimeImplemented": false
       },
@@ -4071,7 +3787,7 @@
         "focus": 1,
         "slot": "Accessory",
         "timing": "Initiate · Equip; Reaction activation on active fighter",
-        "rules": "Accessory. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone; then give the opponent 1 Paper Cut.",
+        "rules": "Accessory. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
         "flavor": "Holds two hundred sheets and one very specific grudge.",
         "triggerLabel": "ON BLOCK",
         "limitLabel": "NO LIMIT",
@@ -4080,26 +3796,20 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Industrial",
-            "role": "utility"
           }
         ],
         "tags": [
           "Gear",
-          "Stapled",
-          "Paper Cut"
+          "Stapled"
         ],
         "archetypes": [
           "Stapled",
           "Gear"
         ],
-        "decision": "Holds two hundred sheets and one very specific grudge: a Block staples the attacker to that lane and cuts them.",
+        "decision": "Holds two hundred sheets and one very specific grudge: a Block staples the attacker to that lane.",
         "weakness": "Needs a Block with a Defense card; Stapled can be removed by discarding a card.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a High strike: give Stapled recording High and 1 Paper Cut.",
+        "example": "Block a High strike: give Stapled recording High.",
         "artMode": "object",
         "artCastIds": [
           "ILL-DUMMY"
@@ -4107,7 +3817,6 @@
         "artBrief": "A massive industrial stapler stands beside the square paper dummy, gently fastening a loose High target tab to a plain backing sheet. Its jaws dwarf a tiny stack of ordinary office papers; no piercing flesh or human limbs. Teal, rust, ivory paper, soft shadows, no lettering.",
         "sourceCategory": "Gear",
         "parentReviewPending": false,
-        "quality": "Industrial",
         "label": "STAPLE THE BLOCKED ZONE",
         "window": "after your real played Defense Blocks a strike",
         "effectProgram": [
@@ -4132,12 +3841,6 @@
                 "options": {
                   "recordedZone": "eventStrikeZone"
                 }
-              },
-              {
-                "action": "applyStatus",
-                "target": "opponent",
-                "amount": 1,
-                "status": "Paper Cut"
               }
             ]
           }
@@ -4158,11 +3861,6 @@
             "label": "SLOT",
             "value": "Accessory",
             "role": "zone"
-          },
-          {
-            "label": "QUALITY",
-            "value": "Industrial",
-            "role": "utility"
           }
         ],
         "abilities": [
@@ -4175,12 +3873,6 @@
                 "target": "opponent",
                 "status": "Stapled",
                 "recordedZone": "thisStrike"
-              },
-              {
-                "verb": "applyStatus",
-                "amount": 1,
-                "target": "opponent",
-                "status": "Paper Cut"
               }
             ]
           }
@@ -4194,9 +3886,9 @@
           "effects": [
             {
               "when": "onBlock",
-              "base": 2,
+              "base": 1,
               "conditionFactor": 0.8,
-              "equipmentRepeatFactor": 1.5,
+              "lifetimeFactor": 3,
               "total": 2.4
             }
           ],

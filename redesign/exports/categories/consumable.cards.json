@@ -1380,23 +1380,21 @@
       "category": "Consumable",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 2,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "Discard 1 other card from hand: apply Denied and Stapled to one opposing active fighter. Record High or Low for Stapled.",
+      "rulesText": "When you use this: give the opponent 1 Denied; then give the opponent 1 Stapled, recording Low.",
       "flavorText": "The first copy is mandatory. The second copy makes it mandatory.",
       "tags": [
         "Consumable",
         "Denied",
-        "Stapled",
-        "Discard"
+        "Stapled"
       ],
       "buildPaths": [
-        "Status Setup",
-        "Zone Control",
-        "Economy Control"
+        "Control",
+        "Stapled"
       ],
       "stats": {
         "Value": "—"
@@ -1410,19 +1408,19 @@
         "Card Type": "Item",
         "Subtype": "Consumable",
         "Category": "Consumable",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 2,
+        "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "Discard 1 other card from hand: apply Denied and Stapled to one opposing active fighter. Record High or Low for Stapled.",
+        "Rules Text": "When you use this: give the opponent 1 Denied; then give the opponent 1 Stapled, recording Low.",
         "Flavor Text": "The first copy is mandatory. The second copy makes it mandatory.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pay a real extra card to burden the opponent’s next printed Focus gain and next Attack zone.",
-        "Playtest Focus": "Denied never cancels a play; Stapled allows its normal discard escape. Neither stacks with another token.",
-        "Trigger / Requirement": "RETURN THE WRONG FORM",
-        "Limit": "PAY A CARD · TWO DISTINCT SANCTIONS",
+        "Design Purpose": "The first copy is mandatory, the second makes it mandatory: Denied and a Low staple in one form.",
+        "Playtest Focus": "Both are small one-turn constraints; Stapled can be removed by discarding a card.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "NO LIMIT",
         "Value": "—"
       },
       "deck": "Item Deck",

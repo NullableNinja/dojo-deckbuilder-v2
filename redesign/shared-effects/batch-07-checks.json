@@ -1,0 +1,492 @@
+{
+  "pass": true,
+  "source": "batches/07-armor-gear-consumable.json",
+  "cards": 50,
+  "jsonComplete": 50,
+  "namesAndFlavorPreserved": 50,
+  "generatedWordingMatches": 50,
+  "sharedEffectsOnly": 50,
+  "perCardResolversAdded": 0,
+  "pricingExceptions": 3,
+  "interpreterSupported": 50,
+  "engineGaps": [],
+  "artworkWorkDeferred": true,
+  "balanceVerified": false,
+  "checks": [
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "subtype": "Defense Equipment",
+      "cost": 2,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "subtype": "Defense Equipment",
+      "cost": 3,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "subtype": "Defense Equipment",
+      "cost": 3,
+      "Armor DEF": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "subtype": "Defense Equipment",
+      "cost": 3,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-031",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "subtype": "Defense Equipment",
+      "cost": 3,
+      "Armor DEF": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "subtype": "Defense Equipment",
+      "cost": 2,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "subtype": "Defense Equipment",
+      "cost": 3,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "subtype": "Defense Equipment",
+      "cost": 2,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "subtype": "Defense Equipment",
+      "cost": 6,
+      "Armor DEF": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "subtype": "Defense Equipment",
+      "cost": 5,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "subtype": "Defense Equipment",
+      "cost": 4,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "subtype": "Defense Equipment",
+      "cost": 6,
+      "Armor DEF": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-002",
+      "subtype": "Gear",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-003",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-005",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-006",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-007",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-008",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-009",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-010",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-011",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-012",
+      "subtype": "Gear",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-013",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-014",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-015",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-016",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-017",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-018",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-019",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-020",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-021",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-022",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-023",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-024",
+      "subtype": "Gear",
+      "cost": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-001",
+      "subtype": "Gear",
+      "cost": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "subtype": "Consumable",
+      "cost": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    }
+  ]
+}
