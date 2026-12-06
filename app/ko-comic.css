@@ -37,7 +37,7 @@
 
 /* ---------- Figures: you on the left, the opponent on the right, facing each other ---------- */
 .ko-figure { position: absolute; z-index: 1; display: block; }
-.ko-figure img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(3px 0 0 var(--ko-paper)) drop-shadow(-3px 0 0 var(--ko-paper)) drop-shadow(0 -3px 0 var(--ko-paper)) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+.ko-figure img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: var(--pf-cutout) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
 .ko-figure--right img { transform: scaleX(-1); }
 .ko-figure--stand { bottom: 0; width: 40%; height: 74%; }
 .ko-figure--stand.ko-figure--left { left: 5%; }
@@ -55,7 +55,7 @@
 .ko-figure--reel.ko-figure--left { left: -2%; }
 .ko-figure--reel.ko-figure--right img { transform: scaleX(-1) rotate(-10deg); }
 .ko-figure--reel.ko-figure--left img { transform: rotate(-10deg); }
-.ko-figure--reel.is-portrait img { filter: brightness(1.12) saturate(.75) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+.ko-figure--reel.is-portrait img { filter: brightness(1.12) saturate(.75) var(--pf-cutout) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
 /* The aftermath: the winner standing, the fallen fighter flat on the floor. */
 .ko-figure--winner { bottom: 0; width: 38%; height: 82%; }
 .ko-figure--winner.ko-figure--left { left: 6%; }
@@ -63,7 +63,7 @@
 .ko-figure--down { bottom: 2%; width: 60%; height: 54%; }
 .ko-figure--down.ko-figure--right { right: 4%; }
 .ko-figure--down.ko-figure--left { left: 4%; }
-.ko-figure--down.is-portrait img { transform: rotate(84deg) scale(.9); filter: grayscale(.55) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+.ko-figure--down.is-portrait img { transform: rotate(84deg) scale(.9); filter: grayscale(.55) var(--pf-cutout) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
 .ko-figure--down.is-portrait.ko-figure--right img { transform: scaleX(-1) rotate(84deg) scale(.9); }
 
 /* ---------- Lettering ---------- */

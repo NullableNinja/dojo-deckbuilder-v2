@@ -22,7 +22,7 @@
 .reel-fighter--right .reel-hp i { inset: auto 0 0 auto; }
 
 .reel-standee { position: relative; display: grid; align-items: end; justify-items: center; min-height: 0; transition: transform .22s cubic-bezier(.3, .7, .3, 1.3); }
-.reel-standee img { width: min(100%, 260px); height: clamp(170px, 32vw, 250px); object-fit: contain; object-position: bottom; filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .28)); user-select: none; }
+.reel-standee img { width: min(100%, 260px); height: clamp(170px, 32vw, 250px); object-fit: contain; object-position: bottom; filter: var(--pf-cutout) drop-shadow(4px 5px 0 rgba(0, 0, 0, .28)); will-change: transform; user-select: none; }
 .reel-standee img.is-portrait { border-radius: 50% 50% 6px 6px; }
 .reel-fighter--right .reel-standee img { transform: scaleX(-1); }
 

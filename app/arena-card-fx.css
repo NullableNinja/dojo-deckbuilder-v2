@@ -62,7 +62,7 @@
   .lam-glare::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 38%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7) 45%, rgba(255, 255, 255, .15) 55%, rgba(255, 255, 255, 0)); transform: skewX(-18deg); }
   .lam-bubble { position: absolute; border: 2px solid rgba(255, 255, 255, .95); border-radius: 50%; background: rgba(255, 255, 255, .25); }
   .lam-label { position: absolute; left: 50%; bottom: -14px; padding: 4px 12px; color: var(--fx-ink); border: 2px solid var(--fx-ink); border-radius: 3px; background: linear-gradient(135deg, #e9f6ff, #b9dcf5 60%, #e9f6ff); box-shadow: 3px 4px 0 rgba(23, 38, 58, .55); font: 400 14px/1 var(--pf-impact, Impact); letter-spacing: .12em; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; }
-  .fighter-panel.fx-laminated .fighter-panel-art img { animation-play-state: paused !important; filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) saturate(.75) brightness(1.08) !important; }
+  .fighter-panel.fx-laminated .fighter-panel-art img { animation-play-state: paused !important; filter: var(--pf-cutout) saturate(.75) brightness(1.08) !important; }
 
   .staple { position: absolute; width: 84px; height: 29px; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(23, 38, 58, .55)); }
   .staple--l { left: 6%; top: 10%; transform: rotate(-14deg); } .staple--r { right: 6%; top: 10%; transform: rotate(12deg); }
@@ -110,7 +110,7 @@
   .crease-shadow { fill: none; stroke: rgba(23, 38, 58, .6); stroke-width: 5; }
   .crease-light { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 2.2; transform: translateY(-1.5px); }
   .dog-ear { position: absolute; right: 0; top: 0; width: 44px; height: 44px; background: linear-gradient(225deg, #c9bfa9 50%, #fffaf0 50%); box-shadow: -3px 3px 0 rgba(23, 38, 58, .35); clip-path: polygon(0 0, 100% 100%, 0 100%); }
-  .fighter-panel.fx-creased-2 .fighter-panel-art img { filter: grayscale(.4) drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) !important; }
+  .fighter-panel.fx-creased-2 .fighter-panel-art img { filter: grayscale(.4) var(--pf-cutout) !important; }
 
   .ledger-slot { position: absolute; right: -6px; top: 24%; width: 10px; height: 54px; border: 2px solid var(--fx-ink); border-radius: 3px; background: #2a2f38; }
 

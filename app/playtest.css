@@ -5266,7 +5266,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .fighter-panel.is-enemy .fighter-panel-art.fighter-card-illustration::after { background: #5d6672; }
 .playtest-shell.mat-v3 .fighter-panel-art.fighter-card-illustration img {
   position: relative; z-index: 1; width: 100% !important; height: 88% !important; align-self: flex-end; margin-top: auto; max-height: none !important; object-fit: contain !important; object-position: center bottom !important; transform-origin: 50% 100%;
-  filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) drop-shadow(7px 9px 0 rgba(5, 13, 23, .55)) !important;
+  filter: var(--pf-cutout) drop-shadow(7px 9px 0 rgba(5, 13, 23, .55)) !important;
   animation: pf-standee-idle 3.4s ease-in-out infinite;
 }
 /* The opponent bobs out of step by a slower beat rather than a negative delay: a reaction animation replaces the idle,
@@ -5283,14 +5283,14 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .fighter-panel.ddb-vfx-combo .fighter-panel-art img { animation: pf-standee-lunge .5s cubic-bezier(.3, 1.4, .4, 1) both !important; }
 .playtest-shell.mat-v3 .fighter-panel.ddb-vfx-block .fighter-panel-art img { animation: pf-standee-block .45s ease-out both !important; }
 .playtest-shell.mat-v3 .fighter-panel.ddb-vfx-ko .fighter-panel-art img { animation: pf-standee-ko .9s cubic-bezier(.4, 0, .6, 1) forwards !important; }
-@keyframes pf-standee-hit { 0% { translate: 0 0; rotate: 0deg; filter: brightness(2) saturate(0); } 25% { translate: -14px 0; rotate: -7deg; } 50% { translate: 10px 0; rotate: 4deg; } 100% { translate: 0 0; rotate: 0deg; } }
+@keyframes pf-standee-hit { 0% { translate: 0 0; rotate: 0deg; filter: var(--pf-cutout) brightness(2) saturate(0); } 25% { translate: -14px 0; rotate: -7deg; } 50% { translate: 10px 0; rotate: 4deg; } 100% { translate: 0 0; rotate: 0deg; } }
 .playtest-shell.mat-v3 .fighter-panel.is-enemy.ddb-vfx-hit .fighter-panel-art img { animation-name: pf-standee-hit-ai !important; }
-@keyframes pf-standee-hit-ai { 0% { translate: 0 0; rotate: 0deg; filter: brightness(2) saturate(0); } 25% { translate: 14px 0; rotate: 7deg; } 50% { translate: -10px 0; rotate: -4deg; } 100% { translate: 0 0; rotate: 0deg; } }
+@keyframes pf-standee-hit-ai { 0% { translate: 0 0; rotate: 0deg; filter: var(--pf-cutout) brightness(2) saturate(0); } 25% { translate: 14px 0; rotate: 7deg; } 50% { translate: -10px 0; rotate: -4deg; } 100% { translate: 0 0; rotate: 0deg; } }
 @keyframes pf-standee-lunge { 0% { translate: 0 0; } 35% { translate: 36px -10px; rotate: 6deg; } 100% { translate: 0 0; rotate: 0deg; } }
 .playtest-shell.mat-v3 .fighter-panel.is-enemy.ddb-vfx-attack .fighter-panel-art img,
 .playtest-shell.mat-v3 .fighter-panel.is-enemy.ddb-vfx-combo .fighter-panel-art img { animation-name: pf-standee-lunge-ai !important; }
 @keyframes pf-standee-lunge-ai { 0% { translate: 0 0; } 35% { translate: -36px -10px; rotate: -6deg; } 100% { translate: 0 0; rotate: 0deg; } }
-@keyframes pf-standee-block { 0% { scale: 1; } 30% { scale: .94 1.04; filter: drop-shadow(0 0 0 #8fc6c4) drop-shadow(0 0 14px #8fc6c4); } 100% { scale: 1; } }
+@keyframes pf-standee-block { 0% { scale: 1; } 30% { scale: .94 1.04; filter: var(--pf-cutout) drop-shadow(0 0 14px #8fc6c4); } 100% { scale: 1; } }
 @keyframes pf-standee-ko { 0% { rotate: 0deg; } 100% { rotate: -82deg; translate: -20px 30px; opacity: .85; } }
 
 /* Info slips under the standee: paper on the stage. */

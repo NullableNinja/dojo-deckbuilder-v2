@@ -109,7 +109,7 @@
   .replay-seat { display: grid; justify-items: center; gap: 8px; text-align: center; opacity: .82; }
   .replay-seat.is-active { opacity: 1; }
   .replay-portrait { width: min(150px, 100%); aspect-ratio: 3 / 4; display: grid; place-items: end center; }
-  .replay-portrait img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .4)); }
+  .replay-portrait img { width: 100%; height: 100%; object-fit: contain; filter: var(--pf-cutout) drop-shadow(4px 5px 0 rgba(0, 0, 0, .4)); }
   .replay-seat--right .replay-portrait img { transform: scaleX(-1); }
   .replay-seat > div { display: grid; gap: 4px; width: 100%; }
   .replay-seat b { font: 400 20px/1 var(--pf-display); text-transform: uppercase; }

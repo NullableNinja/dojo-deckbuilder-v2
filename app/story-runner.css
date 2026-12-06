@@ -33,6 +33,7 @@
   .story-beat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(14px, 3vw, 26px); }
   .story-beat.is-narration { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .story-speaker-art { width: clamp(96px, 22vw, 170px); aspect-ratio: 4 / 5; object-fit: contain; object-position: bottom; filter: drop-shadow(4px 5px 0 color-mix(in srgb, var(--story-ink) 22%, transparent)); }
+  .story-speaker-art:not(.is-portrait) { filter: var(--pf-cutout) drop-shadow(4px 5px 0 color-mix(in srgb, var(--story-ink) 22%, transparent)); }
   .story-speaker-art.is-portrait { object-fit: cover; border: 2px solid var(--story-edge); border-radius: 4px; }
   .story-beat-copy { display: grid; gap: 12px; min-width: 0; padding-bottom: 4px; }
   /* The speaker plate: an ink name plate with a clipped corner, and the delivery note beside it. */
