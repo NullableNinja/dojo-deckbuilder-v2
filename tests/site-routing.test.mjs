@@ -44,6 +44,25 @@ test("the Campaigns home lives at #campaigns, and #campaigns/<fighter> opens tha
   assert.deepEqual(topLevelRoute("campaigns"), { page: "campaigns" });
 });
 
+test("Story Mode lives inside Campaigns: #campaigns/story and #campaigns/story/<act>", () => {
+  assert.equal(serializeRoute({ page: "campaigns", story: {} }), "#campaigns/story");
+  assert.deepEqual(parseRoute("#campaigns/story"), { page: "campaigns", story: {} });
+  assert.deepEqual(parseRoute("#campaigns/story/"), { page: "campaigns", story: {} });
+  assert.equal(serializeRoute({ page: "campaigns", story: { act: "II" } }), "#campaigns/story/ii");
+  assert.deepEqual(parseRoute("#campaigns/story/ii"), { page: "campaigns", story: { act: "II" } });
+  assert.deepEqual(parseRoute("#campaigns/STORY/VI"), { page: "campaigns", story: { act: "VI" } });
+  // An act that does not exist opens Story Mode's home.
+  assert.deepEqual(parseRoute("#campaigns/story/vii"), { page: "campaigns", story: {} });
+  // The Renewal Hearing and the Night Book (M3).
+  assert.equal(serializeRoute({ page: "campaigns", story: { view: "hearing" } }), "#campaigns/story/hearing");
+  assert.deepEqual(parseRoute("#campaigns/story/hearing"), { page: "campaigns", story: { view: "hearing" } });
+  assert.equal(serializeRoute({ page: "campaigns", story: { view: "night-book" } }), "#campaigns/story/night-book");
+  assert.deepEqual(parseRoute("#campaigns/story/Night-Book"), { page: "campaigns", story: { view: "night-book" } });
+  // A fighter's campaign sheet is unchanged.
+  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-005"), { page: "campaigns", fighterId: "DDB-CHR-CORE-005" });
+  assert.equal(serializeRoute({ page: "campaigns", fighterId: "DDB-CHR-CORE-005" }), "#campaigns/DDB-CHR-CORE-005");
+});
+
 test("Campaigns leads the Story hub and follows Play in the Play hub", async () => {
   const { NAVIGATION_HUBS, SITE_NAVIGATION, hubItems } = await import("../app/site-navigation.ts");
   const hub = (id) => NAVIGATION_HUBS.find((entry) => entry.id === id);

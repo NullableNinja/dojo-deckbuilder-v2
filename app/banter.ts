@@ -7,7 +7,9 @@
 // - Post-match: a reactive line, then a victory or defeat line.
 // Audience and junior rules are applied before selection (a pair with a junior fighter uses junior-safe records only,
 // and silence when there are none). Only facts that are actually known can satisfy a condition. Campaign chapters
-// never use any of this: their scripts take precedence.
+// never use any of this: their scripts take precedence. Nor do Story Mode Carbons, which copy a fighter's card, never
+// their voice (isScriptedBanter, app/match-events.ts).
+import { isScriptedBanter } from "./match-events.ts";
 
 export type Delivery = "spoken" | "silent_gesture_or_written_note" | "captioned_bag_noise_no_voice" | "named_squirrel_speakers_as_written" | string;
 export type VoiceLine = { id: string; context: string; text: string; targetId?: string; audience: string; delivery: Delivery; weight: number };
@@ -84,7 +86,7 @@ function reactiveFor(context: BanterContext, event: string, speakers: { id: stri
     const voice = context.voices[speaker.id];
     if (!voice) continue;
     for (const trigger of context.triggers.filter((entry) => entry.event === event && conditionsMet(entry.conditions, speaker.facts))) {
-      if (context.mode === "campaign" && !trigger.allowInCampaign) continue;
+      if (isScriptedBanter(context.mode) && !trigger.allowInCampaign) continue;
       const lines = voice.reactive.filter((line) => line.triggerId === trigger.id && line.event === event && audienceOk(context, speaker.id, speaker.opponent, line.audience));
       for (const line of fresh(lines, context.recent[speaker.id])) candidates.push({ speakerId: speaker.id, line, priority: trigger.priority });
     }
@@ -121,7 +123,7 @@ function preMatchLine(context: BanterContext, speakerId: string, opponentId: str
 /** Before the first bell. `left` and `right` keep their sides: a conversation's turns keep their own speaker IDs. */
 export function selectPreMatch(context: BanterContext, input: { left: string; right: string; priorPairMatches?: number; facts: Record<string, Facts>; rightIsBoss?: boolean }): PreMatch {
   const { left, right, priorPairMatches } = input;
-  if (context.mode === "campaign") return { kind: "silence" };
+  if (isScriptedBanter(context.mode)) return { kind: "silence" };
   // 1. An authored conversation for exactly this pair, picked whole. Variant 2 needs a previous meeting.
   if (!input.rightIsBoss && left !== right) {
     const pool = [...(context.voices[left]?.conversations ?? []), ...(context.voices[right]?.conversations ?? [])]
@@ -159,7 +161,7 @@ export function rivalryExchange(rivalry: { name: string; fighters: string[]; lin
 
 /** During the match: the one special cue, if any. Reactive first; a combat line only at a heavy hit. */
 export function selectInMatch(context: BanterContext, input: { speakers: { id: string; opponent: string; facts: Facts }[]; heavyHit?: { attacker: string; defender: string } | null }): Said | null {
-  if (context.mode === "campaign") return null;
+  if (isScriptedBanter(context.mode)) return null;
   const reactive = reactiveFor(context, "in_match", input.speakers, "in_match");
   if (reactive) return reactive;
   if (!input.heavyHit) return null;
@@ -169,7 +171,7 @@ export function selectInMatch(context: BanterContext, input: { speakers: { id: s
 
 /** After the match: the winner's line and the loser's, each reactive when known facts allow, else victory or defeat. */
 export function selectPostMatch(context: BanterContext, input: { winner: string; loser: string | null; facts: Record<string, Facts>; loserIsBoss?: boolean }): { winner: Said | null; loser: Said | null } {
-  if (context.mode === "campaign") return { winner: null, loser: null };
+  if (isScriptedBanter(context.mode)) return { winner: null, loser: null };
   const { winner, loser } = input;
   const opponentOfWinner = loser ?? winner;
   const winnerLine = reactiveFor(context, "post_win", [{ id: winner, opponent: opponentOfWinner, facts: input.facts[winner] ?? {} }], "post_match")

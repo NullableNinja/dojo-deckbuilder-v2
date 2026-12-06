@@ -146,3 +146,49 @@ test("full solo and co-op runs complete legally and replay exactly", () => {
     assert.ok(replayMatches(original, replayGame(data, original)));
   }
 });
+
+// ---- stagePlan: a subset of the ladder (Story Mode act elites play one stage; build plan M2 step 1) ----
+
+test("without a stagePlan the game is unchanged: same Profiles, same event stream, no plan in the setup", () => {
+  const plain = createModeGame(data, { seed: 31, mode: "dojo-drama" }).run({ policy: baselinePolicy });
+  const again = createModeGame(data, { seed: 31, mode: "dojo-drama", stagePlan: undefined }).run({ policy: baselinePolicy });
+  assert.equal(JSON.stringify(again.events), JSON.stringify(plain.events));
+  assert.equal(plain.setup.stagePlan, undefined);
+  const game = new BossBlitzGame(data, { seed: 31 });
+  assert.deepEqual(game.stages.map((stage) => stage.id), drama.boss.stages.map((stage) => stage.id));
+});
+
+test("a stagePlan keeps the ladder's random draw and plays only its stages; the last planned stage is final", () => {
+  const full = new BossBlitzGame(data, { seed: 32 });
+  const planned = new BossBlitzGame(data, { seed: 32, stagePlan: ["mini-boss"] });
+  assert.deepEqual(planned.stages.map((stage) => stage.id), ["mini-boss"]);
+  assert.equal(planned.bossProfiles[0].catalogId, full.bossProfiles[1].catalogId, "the same random ladder is drawn first");
+  assert.equal(planned.boss.maxHp, drama.boss.stages[1].hp);
+  assert.deepEqual(planned.setup.stagePlan, ["mini-boss"]);
+  const [player] = planned.humans();
+  planned.boss.hp = 0; planned.boss.lastDamagedBy = player.id;
+  planned.checkWinner();
+  assert.equal(planned.winner, player.id, "players win on the one planned stage");
+  assert.equal(planned.reason, "final-boss");
+});
+
+test("a stagePlan checks requested Profiles against its stages and rejects bad plans", () => {
+  const rival = data.cards.find((card) => card.subtype === "Boss Profile" && /Stage Fit:[^.]*\bRival\b/i.test(card.rulesText ?? ""));
+  const game = new BossBlitzGame(data, { seed: 33, stagePlan: ["rival"], bossProfiles: [rival.catalogId] });
+  assert.equal(game.bossProfiles[0].catalogId, rival.catalogId);
+  assert.throws(() => new BossBlitzGame(data, { seed: 33, stagePlan: [] }), /at least one stage/);
+  assert.throws(() => new BossBlitzGame(data, { seed: 33, stagePlan: ["nope"] }), /unknown stage/);
+  assert.throws(() => new BossBlitzGame(data, { seed: 33, stagePlan: ["final-boss", "rival"] }), /ladder order/);
+  assert.throws(() => new BossBlitzGame(data, { seed: 33, stagePlan: ["rival", "rival"] }), /ladder order/);
+});
+
+test("a saved single-stage game replays exactly", () => {
+  for (const seed of [34, 35]) {
+    const original = createModeGame(data, { seed, mode: "dojo-drama", stagePlan: ["rival"] }).run({ policy: baselinePolicy });
+    assert.deepEqual(original.invariantFailures, []);
+    assert.notEqual(original.winner, null);
+    assert.deepEqual(original.setup.stagePlan, ["rival"]);
+    assert.ok(original.boss.stagesCleared <= 1);
+    assert.ok(replayMatches(original, replayGame(data, original)));
+  }
+});

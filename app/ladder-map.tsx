@@ -10,7 +10,7 @@ export const STOP_LABEL: Record<StopKind, string> = { bout: "Bout", elite: "Elit
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 /** One small line icon per kind of stop. */
-const ICONS: Record<StopKind, ReactNode> = {
+const LADDER_ICONS: Record<StopKind, ReactNode> = {
   bout: <><path {...stroke} d="M5 19 15 9M15 9l2-5 3 3-5 2M7 14l3 3M4 20l2-2" /></>,
   elite: <><path {...stroke} d="M4 18h16M5 18 4 8l5 4 3-6 3 6 5-4-1 10" /><circle cx="12" cy="14" r="1.4" fill="currentColor" /></>,
   boss: <><path {...stroke} d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z" /></>,
@@ -21,7 +21,33 @@ const ICONS: Record<StopKind, ReactNode> = {
   infirmary: <><path {...stroke} d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" /></>,
 };
 
-export const StopIcon = ({ kind }: { kind: StopKind }) => <svg className="ladder-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg>;
+/**
+ * Every path icon, by kind: the Ladder's stops and Story Mode's spaces (app/story-board.tsx). One drawing per meaning,
+ * so a bout, an elite, a find or a vending machine looks the same on both boards.
+ */
+export const PATH_ICONS: Record<string, ReactNode> = {
+  ...LADDER_ICONS,
+  encounter: LADDER_ICONS.bout,
+  "act-elite": LADDER_ICONS.boss,
+  mystery: LADDER_ICONS.event,
+  chapter: <><path {...stroke} d="M5 21V4M5 4h11l-2 4 2 4H5" /></>,
+  fork: <><path {...stroke} d="M12 21v-7M12 14 6 8M12 14l6-6M6 8V4M6 4 3.5 6.5M6 4l2.5 2.5M18 8V4M18 4l-2.5 2.5M18 4l2.5 2.5" /></>,
+  special: <><path {...stroke} d="M6 3h9l3 3v15H6zM15 3v3h3M9 11h6M9 15h6" /></>,
+  "key-object": <><circle {...stroke} cx="8" cy="12" r="4" /><path {...stroke} d="M12 12h9M18 12v3M21 12v2" /></>,
+  "torn-page": <><path {...stroke} d="M6 3h12v9l-2 2 2 2-2 2 2 2v1H6zM9 8h6M9 12h4" /></>,
+  witness: <><circle {...stroke} cx="12" cy="8" r="3.5" /><path {...stroke} d="M5 20c1-4 4-6 7-6s6 2 7 6" /></>,
+  dinner: <><path {...stroke} d="M3 12h18M5 12c0 4 3 7 7 7s7-3 7-7M9 9c0-2 1-2 1-4M13 9c0-2 1-2 1-4" /></>,
+  dummy: <><circle {...stroke} cx="12" cy="12" r="8" /><circle {...stroke} cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1.4" fill="currentColor" /></>,
+  "lost-found": <><path {...stroke} d="M4 9h16v11H4zM4 9l2-5h12l2 5M10 13h4" /></>,
+  auditor: <><path {...stroke} d="M8 4h8v3H8zM6 6H5v15h14V6h-1M8 12h8M8 16h5" /></>,
+  tease: <><path {...stroke} d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14" /></>,
+  bridge: <><path {...stroke} d="M3 17c3-6 15-6 18 0M3 17h18M8 13v4M16 13v4M12 12v5" /></>,
+};
+PATH_ICONS.opening = PATH_ICONS.tease;
+PATH_ICONS.ending = PATH_ICONS.tease;
+PATH_ICONS["post-credits"] = PATH_ICONS.special;
+
+export const StopIcon = ({ kind }: { kind: string }) => <svg className="ladder-icon" viewBox="0 0 24 24" aria-hidden="true">{PATH_ICONS[kind] ?? PATH_ICONS.event}</svg>;
 
 export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalogId: string) => string | undefined }) {
   const here = run.status === "active" ? STOPS[run.stop] : null;

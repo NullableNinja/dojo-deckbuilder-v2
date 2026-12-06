@@ -507,6 +507,8 @@
   .modal-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--pf-line); color: var(--pf-ink); background: var(--pf-surface); font-size: 23px; cursor: pointer; }
   .modal-close:hover { color: var(--pf-on-action); background: var(--pf-action); }
   .detail-modal > h2 { max-width: 620px; margin: 4px 50px 20px 0; color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(34px, 6vw, 56px); line-height: .88; text-transform: uppercase; }
+  /* The title and eyebrow sit above the modal's decorative stamp, so the stamp never covers their words. */
+  .detail-modal > :is(h2, .eyebrow) { position: relative; z-index: 1; }
   .modal-lede, .modal-rule p, .modal-design-note p { color: var(--pf-ink-soft); font-size: 14px; line-height: 1.62; }
   .modal-win, .modal-design-note, .modal-rule, .variant-support-note { margin-top: 15px; border-left: 4px solid var(--pf-brass); padding: 13px 15px; background: var(--pf-brass-soft); }
   .modal-win span, .modal-design-note span, .modal-rule span { display: block; color: var(--pf-brass); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
@@ -1180,7 +1182,9 @@
     .priority-panel ol, .judge-procedure ol { grid-template-columns: 1fr; }
     .detail-modal { max-height: calc(100vh - 28px); padding: 23px 18px; }
 
-    .detail-modal > h2 { font-size: 39px; margin-right: 0; }
+    /* Room for the 44px close button (14px from the edge) beside the eyebrow and the title's first lines. */
+    .detail-modal > h2 { font-size: 39px; margin-right: 0; padding-right: 44px; }
+    .detail-modal > .eyebrow { padding-right: 44px; }
 
     .search-page-hero { padding: 22px; }
     .search-page-summary { align-items: start; flex-direction: column; }

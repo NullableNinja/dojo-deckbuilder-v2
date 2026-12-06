@@ -9,6 +9,7 @@
     "friend": { "label": "Fight a Friend", "rule": "player", "note": "The host's printing travels with the invite; the guest plays the invite's printing." },
     "personnel": { "label": "Personnel Files sparring", "rule": "player" },
     "story": { "label": "Campaign chapters", "rule": "player" },
+    "story-mode": { "label": "Story Mode", "rule": "player", "note": "One printing per run, the lowest the run's modes all deal: its act elites are Boss Blitz bouts, so a run asks for the printing in the dojo-drama mode (docs/story-mode-build-plan.md P-4). Chapters still follow \"story\"." },
     "case": { "label": "Case Files", "rule": "player" },
     "daily": { "label": "Daily Bout", "rule": "main", "note": "One table for everyone, whatever printing they chose." },
     "incident": { "label": "Weekly Incident", "rule": "main" },

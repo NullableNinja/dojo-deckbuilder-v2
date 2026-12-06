@@ -37,7 +37,7 @@ test("switch off: every activity deals the First Printing, whatever the player p
 
 test("switch on: each activity follows its written rule", () => {
   const expected = {
-    play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", case: "second-printing",
+    play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
     kata: "first-printing", "field-test": "first-printing", weekly: "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing",
   };
@@ -79,12 +79,12 @@ test("activities waiting on rewritten content point at an item of the backlog fi
 });
 
 test("every special match kind maps to a policy activity", () => {
-  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata" };
+  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode" };
   for (const kind of Object.keys(MATCH_EVENTS)) assert.ok(ACTIVITIES.includes(byEvent[kind]), kind);
 });
 
 test("pages ask the policy: no match-starting page names a printing itself", () => {
-  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/kata-catalog.ts"];
+  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/kata-catalog.ts", "app/story-launch.ts"];
   for (const page of pages) {
     const source = read(page);
     assert.doesNotMatch(source, /withEdition\([^)]*"(first|second)-printing"\)/, page);

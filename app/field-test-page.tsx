@@ -11,11 +11,11 @@ import { careerStore, economy, matchIdFor, type MatchReceipt, type Payroll } fro
 import { matchReceipt } from "./career-match";
 import { PayrollReceipt } from "./career-payroll";
 import { useFaceOffBanter } from "./banter-runtime";
-import { readCollection } from "./collection";
+import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchTable } from "./match-edition";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun, type Offer } from "./field-test";
+import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
@@ -24,6 +24,9 @@ import { queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { LadderMap, STOP_LABEL } from "./ladder-map";
+import { RunKitPanel } from "./run-kit-panel";
+import { newRunSeed } from "./run-seeds";
+import { IncidentChoices, OfferCard } from "./run-offers";
 import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 
@@ -38,7 +41,7 @@ const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fig
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
 const AUTO_CAP = AUTO_TABLE?.dailyMeritCap ?? 0;
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
-const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];
+const shortName = fighterShortName;
 
 /** What the bout reel plays back. */
 type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
@@ -77,24 +80,8 @@ function autoBattle(run: FieldRun) {
 }
 
 function Kit({ run }: { run: FieldRun }) {
-  const fighter = BY_ID.get(run.fighterId);
-  return <aside className="field-kit paper-stack" aria-label="Your kit">
-    <div className="field-kit-head">
-      <img src={portrait(run.fighterId)} alt="" />
-      <div><span className="eyebrow">Field agent</span><b>{fighter?.name}</b></div>
-    </div>
-    <div className="field-hp" aria-label={`${run.hp} of ${run.maxHp} HP`}><span>HP</span><b>{run.hp}</b><small>/ {run.maxHp}</small><i style={{ width: `${(run.hp / run.maxHp) * 100}%` }} aria-hidden="true" /></div>
-    <dl className="field-perks">
-      <div><dt>Reroll</dt><dd>{rerollsLeft(run) ? `${rerollsLeft(run)} left: swap all three finds at a stop for new ones` : "Used this run"}</dd></div>
-      <div><dt>Spare Uniform</dt><dd>{run.spares ? `${run.spares} packed: your next knockout sends you back in at half HP` : "None left: the next knockout ends the run"}</dd></div>
-      {(run.references ?? 0) > 0 && <div><dt>References</dt><dd>+{run.references} Max HP from fighters who vouched for you</dd></div>}
-      {run.focus > 0 && <div><dt>Pep Talk</dt><dd>+{run.focus} Focus at the start of each bout</dd></div>}
-      {run.equipment.length > 0 && <div><dt>Locker</dt><dd>{run.equipment.map(cardName).join(", ")}</dd></div>}
-      {run.added.length > 0 && <div><dt>Added to deck</dt><dd>{run.added.map(cardName).join(", ")}</dd></div>}
-      {run.removed.length > 0 && <div><dt>Shredded</dt><dd>{run.removed.map(cardName).join(", ")}</dd></div>}
-      {!run.focus && !run.equipment.length && !run.added.length && !run.removed.length && <div><dt>Perks</dt><dd>None yet. Pick them up along the way.</dd></div>}
-    </dl>
-  </aside>;
+  const references = (run.references ?? 0) > 0 ? [{ term: "References", text: `+${run.references} Max HP from fighters who vouched for you` }] : [];
+  return <RunKitPanel kit={run} fighterName={BY_ID.get(run.fighterId)?.name ?? ""} portrait={portrait(run.fighterId)} rerolls={rerollsLeft(run)} rerollText="swap all three finds at a stop for new ones" rows={references} />;
 }
 
 /** Who vouches for the next run, and how to earn more references. */
@@ -108,8 +95,7 @@ function ReferencesNote({ best }: { best: FieldBest }) {
 }
 
 function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) => void }) {
-  const owns = useMemo(() => readCollection("career", careerStore.get()).owns, []);
-  const roster = FIGHTERS.filter((card) => owns(card.catalogId));
+  const roster = useMemo(() => { const owned = new Set(ownedFighters()); return FIGHTERS.filter((card) => owned.has(card.catalogId)); }, []);
   return <section className="field-pick" aria-labelledby="field-pick-title">
     <h2 id="field-pick-title">Choose your field agent</h2>
     <ReferencesNote best={best} />
@@ -121,16 +107,6 @@ function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) =
       </button></li>;
     })}</ul>
   </section>;
-}
-
-function OfferCard({ offer, disabled = false, onTake }: { offer: Offer; disabled?: boolean; onTake: () => void }) {
-  const art = offer.catalogId ? BY_ID.get(offer.catalogId) ?? null : null;
-  const url = art ? artistUrl(art) : undefined;
-  return <li><button type="button" className={`field-offer is-${offer.boon}`} onClick={onTake} disabled={disabled}>
-    {offer.cost ? <span className="field-offer-cost">{disabled ? `Needs more than ${offer.cost} HP` : `Costs ${offer.cost} HP`}</span> : null}
-    {url ? <img src={url} alt="" loading="lazy" /> : <span className="field-offer-mark" aria-hidden="true">✦</span>}
-    <b>{offer.label}</b><span>{offer.text}</span>
-  </button></li>;
 }
 
 /** The face-off before a bout: what the two fighters say (their voice files, or a taunt each). */
@@ -227,7 +203,7 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = (fighterId: string) => { setCommendation(null); save(newRun(fighterId, (Math.random() * 2 ** 31) >>> 0 || 1, undefined, references(saved.best).bonusHp)); };
+  const start = (fighterId: string) => { setCommendation(null); save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp)); };
   const fightYourself = () => {
     if (!run) return;
     const setup = boutSetup(run);
@@ -305,7 +281,7 @@ export function FieldTestPage() {
               <span className="field-incident-stamp" aria-hidden="true">Incident report</span>
               <h2>{incident.title}</h2>
               <p className="field-flavor">{incident.text}</p>
-              <ul className="field-choices">{incident.choices.map((choice, index) => <li key={choice.label}><button type="button" className="field-choice" onClick={() => save(chooseIncident(run, index))}><b>{choice.label}</b><span>{choice.summary}</span></button></li>)}</ul>
+              <IncidentChoices choices={incident.choices} onChoose={(index) => save(chooseIncident(run, index))} />
             </div>;
           })()}
           {(stop.kind === "boon" || stop.kind === "supply" || stop.kind === "vending") && <>

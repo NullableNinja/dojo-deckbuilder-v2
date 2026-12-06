@@ -1,6 +1,9 @@
 // "Today" on Home (owner, Dec 5): what is still open today, so a returning player knows where to go. The Daily Bout,
-// the Job Board's contracts and crews, the Quarterly Review's attempts, a Corporate Ladder run in progress, and the
-// campaign to continue (or one to start). Reads the local stores only; every row links to its page.
+// the Job Board's contracts and crews, the Quarterly Review's attempts, a Corporate Ladder run in progress, Story Mode
+// (a run to continue, the Renewal Hearing, or an invitation once The Fundamentals is passed) and the campaign to
+// continue (or one to start). Reads the local stores only (Story Mode's small status record, never its data); every row
+// links to its page.
+import fundamentals from "../content/fundamentals.json" with { type: "json" };
 import { campaignSummaries, campaignToContinue } from "./campaign-progress";
 import { utcDay } from "./daily-bout";
 import { readDailyRecord } from "./daily-store";
@@ -10,11 +13,29 @@ import { backIn, dispatchesOf } from "./job-dispatch";
 import { readLivingSave } from "./living-dojo";
 import { LIVING_INDEX } from "./living-dojo-load";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
-import { navigate } from "./routing";
+import { readFundamentals } from "./fundamentals-progress";
+import { navigate, type StoryActId } from "./routing";
+import { storyModeStatus } from "./story-mode-status";
 import "./today-checklist.css";
 
 /** `extra`: always on offer, never counted as open (a Corporate Ladder run you have not started, a campaign). */
 type Row = { id: string; label: string; detail: string; done: boolean; extra?: boolean; go: () => void };
+
+/** The Recruit is certified (every examiner of The Fundamentals passed): Story Mode's Act I is open. */
+const certified = () => {
+  const passed = readFundamentals().passed;
+  return (fundamentals as { examiners: { id: string }[] }).examiners.every((examiner) => Boolean(passed[examiner.id]));
+};
+
+/** Story Mode's row: the run to continue, the hearing in session, or (certified, not renewed) the invitation. */
+function storyModeRow(): Row[] {
+  const status = storyModeStatus();
+  const go = (view?: "hearing") => () => navigate({ page: "campaigns", story: status.active ? { act: status.active.act as StoryActId } : view ? { view } : {} });
+  if (status.active) return [{ id: "story-mode", label: "Continue Story Mode", detail: `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`, done: false, extra: true, go: go() }];
+  if (status.finale === "hearing") return [{ id: "story-mode", label: "Story Mode: the Renewal Hearing", detail: "Every act is filed. The Board is sitting.", done: false, extra: true, go: go("hearing") }];
+  if (status.finale === "renewed" || !certified()) return [];
+  return [{ id: "story-mode", label: "Story Mode", detail: "The whole story, one board", done: false, extra: true, go: go() }];
+}
 
 function rows(now = Date.now()): Row[] {
   const dailyDone = Boolean(readDailyRecord().results[utcDay(now)]);
@@ -30,6 +51,7 @@ function rows(now = Date.now()): Row[] {
   const campaign = campaignToContinue(campaigns);
   const unstarted = campaigns.some((entry) => entry.state === "not-started");
   return [
+    ...storyModeRow(),
     ...(campaign
       ? [{ id: "campaign", label: "Continue your campaign", detail: `${campaign.title} · ${campaign.name}, chapter ${campaign.won + 1} of ${campaign.chapters}`, done: false, extra: true, go: () => navigate({ page: "campaigns", fighterId: campaign.fighterId }) }]
       : unstarted ? [{ id: "campaign", label: "Campaigns", detail: "Start a fighter's story: three chapters each", done: false, extra: true, go: () => navigate({ page: "campaigns" }) }] : []),

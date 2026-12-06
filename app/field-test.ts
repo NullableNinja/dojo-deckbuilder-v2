@@ -5,21 +5,20 @@
 // Office Incidents (a short story with a choice) and the Infirmary. A Spare Uniform sends you back in once at half HP;
 // a second knockout ends the run, and clearing the last floor's boss wins it.
 // Pure bookkeeping, seeded from the run's own seed (engine/rng.mjs), so a run replays the same offers. No new rules.
+// The run's kit (finds, rerolls, incident effects, the Spare Uniform, the engine position) is shared with Story Mode
+// through app/run-kit.ts; this module keeps the Ladder's floors, stops and records.
 import config from "../content/field-test.json" with { type: "json" };
-import cardsJson from "./data/cards.json" with { type: "json" };
-import gameDefinition from "./data/game-definition.json" with { type: "json" };
-import { Rng } from "../engine/rng.mjs";
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
+import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
 
-type SeededRng = { next(): number; pick<T>(array: T[]): T | undefined };
+export type { Boon, Offer } from "./run-kit.ts";
+export { cardName } from "./run-kit.ts";
 
 export type StopKind = "bout" | "elite" | "boss" | "boon" | "supply" | "vending" | "event" | "infirmary";
 /** Stops fought as a bout. */
 export const isFight = (kind: StopKind | undefined) => kind === "bout" || kind === "elite" || kind === "boss";
 /** Stops that deal three offers (and can be rerolled). */
 const dealsOffers = (kind: StopKind | undefined) => kind === "boon" || kind === "supply" || kind === "vending";
-export type Boon = { id: string; name: string; text: string; weight: number; max?: number };
-export type Offer = { boon: string; catalogId?: string; label: string; text: string; cost?: number };
 export type BoutRecord = { stop: number; opponentId: string; won: boolean; hpAfter: number; auto: boolean; attempt?: number };
 export type FieldRun = {
   version: 1; id: string; seed: number; fighterId: string; startedAt: string;
@@ -44,24 +43,15 @@ export type FieldRun = {
   notice?: { at: number; title: string; text: string };
 };
 
-type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string; fpCost?: number | string | null; rulesText?: string };
-const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-const BY_ID = new Map(CARDS.map((card) => [card.catalogId, card]));
-const MARKET = CARDS.filter((card) => card.deck === "Technique Deck" || card.deck === "Item Deck");
-const EQUIPMENT = MARKET.filter((card) => ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype));
-const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
+// The Ladder deals the First Printing (content/edition-policy.json "field-test").
+const EQUIPMENT = equipmentFor("first-printing");
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as { id: string; name: string; intro?: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
 export const STOPS = FLOORS.flatMap((floor, floorIndex) => floor.stops.map((kind, index) => ({ kind, floor: floorIndex, index })));
 export const INFIRMARY_HEAL = config.infirmaryHeal;
-export const cardName = (catalogId: string) => BY_ID.get(catalogId)?.name ?? catalogId;
 
 /** A generator for one stop: the same run and stop always give the same offers and opponent. */
-const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => {
-  const rng = new Rng(((run.seed >>> 0) ^ Math.imul(stop + 1, 0x9e3779b1) ^ Math.imul(salt + 7, 0x85ebca6b)) >>> 0 || 1);
-  for (let warm = 0; warm < 3; warm += 1) rng.next();
-  return rng;
-};
+const rngFor = (run: Pick<FieldRun, "seed">, stop: number, salt = 0) => stepRng(run.seed, stop, salt);
 
 /** `bonusHp`: Max HP from Department references (referenceHp), granted at the start of the run. */
 export function newRun(fighterId: string, seed: number, now = new Date().toISOString(), bonusHp = 0): FieldRun {
@@ -84,64 +74,29 @@ export function opponentFor(run: FieldRun) {
   return rngFor(run, run.stop, 1).pick(choices)!;
 }
 
-/** `avoid`: boons to leave out when enough others are left (a reroll should not deal the same fixed find again). */
-const pickBoons = (run: FieldRun, rng: SeededRng, count: number, avoid: Set<string> = new Set()) => {
-  const taken = (id: string) => run.picks.filter((pick) => pick === id).length;
-  const allowed = BOONS.filter((boon) => (boon.max === undefined || taken(boon.id) < boon.max) && (boon.id !== "shred" || shreddable(run).length > 0) && (boon.id !== "nap" || run.hp < run.maxHp));
-  const fresh = allowed.filter((boon) => !avoid.has(boon.id));
-  const pool = fresh.length >= count ? fresh : allowed;
-  const chosen: Boon[] = [];
-  while (chosen.length < count && chosen.length < pool.length) {
-    const left = pool.filter((boon) => !chosen.includes(boon));
-    let roll = rng.next() * left.reduce((sum, boon) => sum + boon.weight, 0);
-    chosen.push(left.find((boon) => (roll -= boon.weight) < 0) ?? left[left.length - 1]);
-  }
-  return chosen;
-};
-
-/** The starter deck by catalog ID, one entry per copy. */
-const STARTER_DECK = (gameDefinition as unknown as { starterDeck: { catalogId: string; count?: number; copies?: number }[] }).starterDeck.flatMap((entry) => Array.from({ length: entry.count ?? entry.copies ?? 1 }, () => entry.catalogId));
-
 /** Starter cards still in the deck that a Shredder may remove. */
-export function shreddable(run: FieldRun) {
-  const left = [...STARTER_DECK];
-  for (const id of run.removed) { const at = left.indexOf(id); if (at >= 0) left.splice(at, 1); }
-  return [...new Set(left)];
-}
-
-const offerFor = (run: FieldRun, boon: Boon, rng: SeededRng): Offer => {
-  if (boon.id === "requisition") { const card = rng.pick(MARKET)!; return { boon: boon.id, catalogId: card.catalogId, label: `Requisition: ${card.name}`, text: card.rulesText || "Add this card to your deck." }; }
-  if (boon.id === "gear-up") { const card = rng.pick(EQUIPMENT)!; return { boon: boon.id, catalogId: card.catalogId, label: `Locker Key: ${card.name}`, text: `Start every bout with ${card.name} equipped.` }; }
-  if (boon.id === "shred") { const id = rng.pick(shreddable(run))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardName(id)}`, text: `Remove one ${cardName(id)} from your deck for good.` }; }
-  return { boon: boon.id, label: boon.name, text: boon.text };
-};
+export const shreddable = (run: FieldRun) => kitShreddable(run);
 
 /** The three choices at a find, the Supply Closet or a vending machine. The closet and the machine offer cards only; the machine charges HP. */
 export function offersFor(run: FieldRun): Offer[] {
   const stop = currentStop(run);
   if (!stop || !dealsOffers(stop.kind)) return [];
-  const rng = rngFor(run, run.stop, 2 + 1000 * (run.rerolled?.[run.stop] ?? 0));
-  if (stop.kind === "supply" || stop.kind === "vending") {
-    const requisition = BOONS.find((boon) => boon.id === "requisition")!;
-    const seen = new Set<string>();
-    const offers: Offer[] = [];
-    for (let guard = 0; offers.length < config.offers && guard < 40; guard += 1) { const offer = offerFor(run, requisition, rng); if (!seen.has(offer.catalogId!)) { seen.add(offer.catalogId!); offers.push(offer); } }
-    return stop.kind === "vending" ? offers.map((offer) => ({ ...offer, label: offer.label.replace("Requisition: ", ""), cost: config.vendingHpCost })) : offers;
-  }
+  const times = rerollsAt(run, run.stop);
+  const rng = offerRng(run.seed, run.stop, times, 2);
+  if (stop.kind === "supply" || stop.kind === "vending") return dealCardOffers(rng, config.offers, { edition: "first-printing", vendingCost: stop.kind === "vending" ? config.vendingHpCost : undefined });
   // After a reroll, the finds with fixed text that were just shown stay out; finds that deal a card deal a new one.
-  const times = run.rerolled?.[run.stop] ?? 0;
   const shown = times ? offersFor({ ...run, rerolled: { ...run.rerolled, [run.stop]: times - 1 } }).filter((offer) => !offer.catalogId).map((offer) => offer.boon) : [];
-  return pickBoons(run, rng, config.offers, new Set(shown)).map((boon) => offerFor(run, boon, rng));
+  return dealFinds(run, rng, BOONS, config.offers, new Set(shown), "first-printing");
 }
 
 /** Rerolls this run can still spend. */
-export const rerollsLeft = (run: FieldRun) => Math.max(0, run.rerolls ?? config.rerollsPerRun);
+export const rerollsLeft = (run: FieldRun) => kitRerollsLeft(run, config.rerollsPerRun);
 
 /** Spend a reroll: this stop deals three new offers. Unchanged when there is none left or nothing to reroll. */
 export function rerollOffers(run: FieldRun): FieldRun {
   const stop = currentStop(run);
   if (run.status !== "active" || !stop || !dealsOffers(stop.kind) || rerollsLeft(run) < 1) return run;
-  return { ...run, rerolls: rerollsLeft(run) - 1, rerolled: { ...run.rerolled, [run.stop]: (run.rerolled?.[run.stop] ?? 0) + 1 } };
+  return spendReroll(run, run.stop, config.rerollsPerRun);
 }
 
 /**
@@ -149,9 +104,8 @@ export function rerollOffers(run: FieldRun): FieldRun {
  * maxRerollsPerRun, counting the ones already spent.
  */
 export function grantReroll(run: FieldRun): FieldRun {
-  const spent = Object.values(run.rerolled ?? {}).reduce((sum, count) => sum + count, 0);
-  if (run.status !== "active" || spent + rerollsLeft(run) >= config.maxRerollsPerRun) return run;
-  return { ...run, rerolls: rerollsLeft(run) + 1 };
+  if (run.status !== "active") return run;
+  return kitGrantReroll(run, config.maxRerollsPerRun, config.rerollsPerRun);
 }
 
 /** Move to the next stop; entering a new floor restores full HP (content/field-test.json newFloorFullHeal). */
@@ -163,21 +117,12 @@ const advance = (run: FieldRun): FieldRun => {
 };
 
 /** Whether the run can pay for an offer (a vending machine never takes your last HP). */
-export const canAfford = (run: FieldRun, offer: Offer) => !offer.cost || run.hp > offer.cost;
+export const canAfford = (run: FieldRun, offer: Offer) => kitCanAfford(run, offer);
 
 /** Take one of the offers at this stop. */
 export function takeOffer(run: FieldRun, offer: Offer): FieldRun {
   if (!canAfford(run, offer)) return run;
-  const next = { ...run, picks: [...run.picks, offer.boon], hp: run.hp - (offer.cost ?? 0) };
-  switch (offer.boon) {
-    case "requisition": next.added = [...run.added, offer.catalogId!]; break;
-    case "gear-up": next.equipment = [...run.equipment, offer.catalogId!]; break;
-    case "shred": next.removed = [...run.removed, offer.catalogId!]; break;
-    case "vitamins": next.maxHp = run.maxHp + 3; next.hp = Math.min(next.maxHp, next.hp + 3); break;
-    case "nap": next.hp = Math.min(run.maxHp, next.hp + 8); break;
-    case "pep-talk": next.focus = run.focus + 1; break;
-  }
-  return advance(next);
+  return advance(takeOfferInto(run, offer));
 }
 
 /** Skip a stop's offers (or rest at an Infirmary). */
@@ -188,8 +133,6 @@ export function passStop(run: FieldRun): FieldRun {
   const healed = stop?.kind === "infirmary" ? Math.min(run.maxHp, run.hp + config.infirmaryHeal) : run.hp;
   return advance({ ...run, hp: healed });
 }
-
-const DIFFICULTY_STEPS = ["student", "certified", "master"];
 
 /** What an elite drops when beaten: a Locker Key for a piece of Equipment, the same for the same run and stop. */
 export const eliteReward = (run: FieldRun) => rngFor(run, run.stop, 6).pick(EQUIPMENT)!.catalogId;
@@ -206,13 +149,8 @@ export function boutSetup(run: FieldRun) {
     opponentId: opponentFor(run),
     seed: (rngFor(run, run.stop, 3 + run.bouts.filter((bout) => bout.stop === run.stop).length).next() * 2 ** 31) >>> 0 || 1,
     // An elite plays one difficulty above its floor.
-    difficulty: elite ? DIFFICULTY_STEPS[Math.min(DIFFICULTY_STEPS.length - 1, DIFFICULTY_STEPS.indexOf(floor.difficulty) + 1)] : floor.difficulty,
-    position: {
-      seats: [
-        { maxHp: run.maxHp, hp: run.hp, focus: run.focus, equipment: run.equipment, deck: run.added, remove: run.removed, redeal: true },
-        { maxHp: opponentHp, hp: opponentHp },
-      ],
-    },
+    difficulty: elite ? stepUp(floor.difficulty) : floor.difficulty,
+    position: { seats: [seatPosition(run), { maxHp: opponentHp, hp: opponentHp }] },
     event: { kind: "field-test", id: `${run.id}:${run.stop}:${run.bouts.filter((bout) => bout.stop === run.stop).length}` },
   };
 }
@@ -225,12 +163,10 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   // A result screen that renders twice must not file the same attempt twice.
   if (filedAttempt !== undefined && filedAttempt !== attempt) return run;
   const bouts = [...run.bouts, { stop, opponentId, won, hpAfter, auto, attempt }];
-  if (!won && (run.spares ?? 0) > 0) return { ...run, bouts, spares: (run.spares ?? 0) - 1, hp: Math.ceil(run.maxHp / 2) };
-  if (!won) return { ...run, bouts, hp: 0, status: "lost" };
-  const left = Math.max(1, hpAfter);
-  // A bout can end above the HP it started with (healing cards): nothing was lost, so nothing is patched up.
-  const lost = Math.max(0, run.hp - left);
-  const healed = { ...run, bouts, hp: Math.min(run.maxHp, left + Math.ceil(lost * config.winHealShareOfLost)) };
+  const { kit, outcome } = afterBout({ ...run, bouts }, { won, hpAfter }, config);
+  if (outcome === "spare") return kit;
+  if (outcome === "out") return { ...kit, status: "lost" };
+  const healed = kit;
   if (currentStop(run)?.kind !== "elite") return advance(healed);
   const reward = eliteReward(run);
   return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardName(reward)}. You start every bout with it equipped.` } });
@@ -238,39 +174,9 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
 
 // ---------- Office Incidents ----------
 
-type Effects = { hp?: number; maxHp?: number; focus?: number; spare?: number; card?: "market"; equipment?: "random"; shred?: "starter"; copy?: "added"; gamble?: { chance: number; win: Effects; lose: Effects } };
 type IncidentConfig = { id: string; title: string; text: string; choices: { label: string; effects: Effects }[] };
-/** An effect with its cards dealt: what a choice will do, exactly. */
-type Dealt = Omit<Effects, "card" | "equipment" | "shred" | "copy" | "gamble"> & { card?: string; equipment?: string; shred?: string; gamble?: { chance: number; win: Dealt; lose: Dealt } };
 export type Incident = { id: string; title: string; text: string; choices: { label: string; summary: string; effects: Dealt }[] };
 const INCIDENTS = config.events as IncidentConfig[];
-
-const signed = (value: number) => (value > 0 ? `+${value}` : `−${Math.abs(value)}`);
-function describe(effects: Dealt): string {
-  const parts = [
-    effects.hp ? `${signed(effects.hp)} HP` : "",
-    effects.maxHp ? `${signed(effects.maxHp)} Max HP` : "",
-    effects.focus ? `+${effects.focus} Focus at the start of each bout` : "",
-    effects.spare ? `+${effects.spare} Spare Uniform` : "",
-    effects.card ? `Add ${cardName(effects.card)} to your deck` : "",
-    effects.equipment ? `Locker Key: ${cardName(effects.equipment)}` : "",
-    effects.shred ? `Shred one ${cardName(effects.shred)}` : "",
-    effects.gamble ? `${Math.round(effects.gamble.chance * 100)}% chance: ${describe(effects.gamble.win)}. Otherwise: ${describe(effects.gamble.lose)}` : "",
-  ].filter(Boolean);
-  return parts.length ? parts.join(" · ") : "Nothing happens";
-}
-
-function deal(run: FieldRun, effects: Effects, rng: SeededRng): Dealt {
-  const { card, equipment, shred, copy, gamble, ...plain } = effects;
-  const dealt: Dealt = { ...plain };
-  if (card) dealt.card = rng.pick(MARKET)!.catalogId;
-  if (equipment) dealt.equipment = rng.pick(EQUIPMENT)!.catalogId;
-  if (shred && shreddable(run).length) dealt.shred = rng.pick(shreddable(run));
-  // A copy is of a card you added this run; with none added yet, the copier prints a fresh one.
-  if (copy) dealt.card = run.added.length ? rng.pick(run.added) : rng.pick(MARKET)!.catalogId;
-  if (gamble) dealt.gamble = { chance: gamble.chance, win: deal(run, gamble.win, rng), lose: deal(run, gamble.lose, rng) };
-  return dealt;
-}
 
 /** The incident at this stop, with its choices dealt: never one already met this run. */
 export function incidentFor(run: FieldRun): Incident | null {
@@ -279,21 +185,7 @@ export function incidentFor(run: FieldRun): Incident | null {
   const fresh = INCIDENTS.filter((incident) => !(run.eventsSeen ?? []).includes(incident.id));
   const rng = rngFor(run, run.stop, 4);
   const incident: IncidentConfig = rng.pick(fresh.length ? fresh : INCIDENTS)!;
-  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = deal(run, choice.effects, rng); return { label: choice.label, summary: describe(effects), effects }; }) };
-}
-
-function apply(run: FieldRun, effects: Dealt): FieldRun {
-  const maxHp = Math.max(10, run.maxHp + (effects.maxHp ?? 0));
-  // An incident can hurt but never knocks you out.
-  const hp = Math.max(1, Math.min(maxHp, run.hp + (effects.hp ?? 0)));
-  return {
-    ...run, maxHp, hp,
-    focus: run.focus + (effects.focus ?? 0),
-    spares: (run.spares ?? 0) + (effects.spare ?? 0),
-    added: effects.card ? [...run.added, effects.card] : run.added,
-    equipment: effects.equipment ? [...run.equipment, effects.equipment] : run.equipment,
-    removed: effects.shred ? [...run.removed, effects.shred] : run.removed,
-  };
+  return { id: incident.id, title: incident.title, text: incident.text, choices: incident.choices.map((choice: IncidentConfig["choices"][number]) => { const effects = dealEffects(run, choice.effects, rng, "first-printing"); return { label: choice.label, summary: describeEffects(effects), effects }; }) };
 }
 
 /** Make a choice at an incident: its effects apply (a gamble rolls from the run's seed) and the run moves on. */
@@ -301,15 +193,10 @@ export function chooseIncident(run: FieldRun, index: number): FieldRun {
   const incident = incidentFor(run);
   const choice = incident?.choices[index];
   if (run.status !== "active" || !incident || !choice) return run;
-  let effects = choice.effects;
+  let effects: Dealt = choice.effects;
   let outcome = choice.summary;
-  if (effects.gamble) {
-    const lucky = rngFor(run, run.stop, 7).next() < effects.gamble.chance;
-    const { gamble, ...rest } = effects;
-    effects = { ...rest, ...(lucky ? gamble.win : gamble.lose), hp: (rest.hp ?? 0) + ((lucky ? gamble.win : gamble.lose).hp ?? 0) };
-    outcome = `${lucky ? "It worked" : "It did not work"}: ${describe(lucky ? gamble.win : gamble.lose)}.`;
-  }
-  const next = apply({ ...run, eventsSeen: [...(run.eventsSeen ?? []), incident.id] }, effects);
+  if (effects.gamble) ({ effects, outcome } = settleGamble(effects, rngFor(run, run.stop, 7).next() < effects.gamble.chance));
+  const next = applyEffects({ ...run, eventsSeen: [...(run.eventsSeen ?? []), incident.id] }, effects);
   return advance({ ...next, notice: { at: run.stop + 1, title: `${incident.title}: ${choice.label}`, text: outcome.endsWith(".") ? outcome : `${outcome}.` } });
 }
 

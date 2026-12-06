@@ -20,6 +20,8 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   case: { label: "Case Files", pays: true },
   story: { label: "Campaign chapter", pays: true, banter: "campaign" },
   "field-test": { label: "Corporate Ladder", pays: true },
+  /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
+  "story-mode": { label: "Story Mode", pays: true, banter: "campaign" },
   weekly: { label: "Quarterly Review", pays: true },
   contract: { label: "Job Board", pays: true },
   exam: { label: "The Fundamentals", pays: true },
@@ -31,3 +33,15 @@ export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVE
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** The banter mode around a match: campaign chapters keep their own scripts. */
 export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";
+
+/**
+ * The banter mode for a match's event. A Story Mode Carbon (`event.carbon`) is "carbon": it copies a fighter's card,
+ * never their voice, so nobody speaks with the copied fighter's lines before, during or after the bout
+ * (docs/story/story-mode.md §5.6: its only words are its invoice, shown on the board).
+ */
+export type BanterMode = "campaign" | "match" | "carbon";
+export const matchBanterMode = (event: { kind?: string; carbon?: boolean } | undefined): BanterMode =>
+  event?.carbon ? "carbon" : eventBanterMode(event?.kind);
+
+/** Modes where the mat says nothing generic: a chapter's script, or a Carbon's invoice, speaks instead. */
+export const isScriptedBanter = (mode: string) => mode === "campaign" || mode === "carbon";

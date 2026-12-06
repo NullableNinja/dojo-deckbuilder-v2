@@ -5,9 +5,13 @@ import { createPortal } from "react-dom";
 export function DetailModal({ eyebrow, title, children, onClose, accent = "red" }: { eyebrow: string; title: string; children: ReactNode; onClose: () => void; accent?: "red" | "green" | "gold" }) {
   const modalRef = useRef<HTMLElement>(null);
   const onCloseRef = useRef(onClose);
+  // Where focus was before the modal, read while rendering: by the time an effect runs, the close button's autoFocus
+  // has already taken focus, and returning focus there (a removed button) would drop it on the page body.
+  const opener = useRef<HTMLElement | null | undefined>(undefined);
+  if (opener.current === undefined && typeof document !== "undefined") opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
   useEffect(() => {
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previouslyFocused = opener.current ?? null;
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); onCloseRef.current(); return; }
       if (event.key !== "Tab") return;

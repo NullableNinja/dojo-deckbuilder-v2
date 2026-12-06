@@ -2,7 +2,7 @@
 // knows (the banter memory, the Personnel record, the Living Dojo save, the match's own event log and active time),
 // asks app/banter.ts what to say, and remembers the pick per match so a rerender or reload never re-rolls or replays
 // it. Missing voice files fall back to the legacy lines in content/fighter-voices.json.
-import { eventBanterMode } from "./match-events.ts";
+import { isScriptedBanter, matchBanterMode } from "./match-events.ts";
 import { useEffect, useState } from "react";
 import index from "./data/living-dojo/index.json";
 import { faceOff as legacyFaceOff, rivalryFor, voiceLine } from "./fighter-voices.ts";
@@ -43,8 +43,8 @@ function context(matchId: string, mode: string, voices: Record<string, Voice | u
   return { matchId, mode, voices, triggers: TRIGGERS, juniorIds: JUNIOR, recent: memory.recent, legacyRivalry: rivalryFor(a, b) };
 }
 
-/** Matches run in campaign mode only for story chapters, where scripts take precedence. */
-export const banterMode = eventBanterMode;
+/** A match's banter mode from its event: "campaign" for story chapters (scripts take precedence), "carbon" for a Story Mode Carbon. */
+export const banterMode = matchBanterMode;
 
 function useVoices(ids: string[]): Record<string, Voice | undefined> | null | undefined {
   const [voices, setVoices] = useState<Record<string, Voice | undefined> | null | undefined>(undefined);
@@ -68,6 +68,7 @@ export function useFaceOffBanter({ matchId, mode, left, right, rightIsBoss }: { 
   const [talk, setTalk] = useState<PreMatch | undefined>(() => readBanterMemory().picks[matchId]?.pre);
   useEffect(() => {
     if (talk || voices === undefined) return;
+    if (isScriptedBanter(mode)) { setTalk({ kind: "silence" }); return; }
     if (voices === null) {
       // No voice files: the same rules with the legacy lines. A rivalry in its authored order (never for a junior),
       // else one taunt from one side, picked by the match.
@@ -113,12 +114,12 @@ export function useMatchCue({ matchId, mode, game, paused }: { matchId: string; 
   const [cue, setCue] = useState<Said | null>(null);
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
-    if (paused || game.winner !== null || mode === "campaign") return;
+    if (paused || game.winner !== null || isScriptedBanter(mode)) return;
     const timer = window.setInterval(() => { if (document.visibilityState === "visible") setSeconds((value) => value + 5); }, 5000);
     return () => window.clearInterval(timer);
   }, [paused, game.winner, mode]);
   useEffect(() => {
-    if (!voices || ids.length !== 2 || paused || game.winner !== null || mode === "campaign") return;
+    if (!voices || ids.length !== 2 || paused || game.winner !== null || isScriptedBanter(mode)) return;
     const memory = readBanterMemory();
     if (memory.picks[matchId]?.cue !== undefined) return;
     const [a, b] = ids;
@@ -147,6 +148,7 @@ export function usePostMatchBanter({ matchId, mode, game, humanSeat, personnelId
     if (lines || voices === undefined || game.winner === null || ids.length !== 2) return;
     const loserSeat = game.players.find((seat) => seat.id !== game.winner) ?? null;
     const winnerId = ids[game.winner], loserId = loserSeat ? ids[loserSeat.id] : null;
+    if (isScriptedBanter(mode)) { setLines({ winner: null, loser: null }); return; }
     if (voices === null) {
       const legacy = (id: string | null, kind: "win" | "lose", seed: number): Said | null => { const text = id ? voiceLine(id, kind, seed) : null; return text && id ? { speakerId: id, text, delivery: "spoken", id: `legacy:${id}:${kind}`, kind: "legacy" } : null; };
       setLines({ winner: legacy(winnerId, "win", matchId.length), loser: loserSeat?.isBoss ? null : legacy(loserId, "lose", matchId.length + 1) });
@@ -172,7 +174,7 @@ export function usePostMatchBanter({ matchId, mode, game, humanSeat, personnelId
     };
     const pick = selectPostMatch(context(matchId, mode, voices, winnerId, loserId ?? winnerId, memory), { winner: winnerId, loser: loserId, facts, loserIsBoss: Boolean(loserSeat?.isBoss) });
     let next = rememberPick(memory, matchId, "post", pick, [pick.winner, pick.loser].filter((line): line is Said => Boolean(line)).map((line) => ({ key: line.speakerId, id: line.id })));
-    if (mode !== "campaign") next = fileResult(next, { matchId, human, opponent, humanWon, at: new Date().toISOString(), baselineWins });
+    if (!isScriptedBanter(mode)) next = fileResult(next, { matchId, human, opponent, humanWon, at: new Date().toISOString(), baselineWins });
     writeBanterMemory(next);
     setLines(pick);
   }, [voices, game.winner]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -2,6 +2,7 @@
 // The week (ISO, Monday to Sunday, local time) seeds the Regional Manager, its Equipment and the bout's shuffle, so
 // every attempt that week starts from the same table. Your score is the damage dealt before you go down.
 import config from "../content/quarterly-review.json" with { type: "json" };
+import { seedFromText } from "./run-seeds.ts";
 import cardsJson from "./data/cards.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
 
@@ -21,12 +22,8 @@ export function weekKey(date = new Date()) {
 }
 export const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
-/** FNV-1a: a stable seed from the week. */
-function seedOf(text: string) {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < text.length; index += 1) { hash ^= text.charCodeAt(index); hash = Math.imul(hash, 0x01000193); }
-  return (hash >>> 0) || 1;
-}
+/** FNV-1a (app/run-seeds.ts): a stable seed from the week. */
+const seedOf = seedFromText;
 
 /** This week's Regional Manager, its Equipment and the bout's seed. */
 export function reviewFor(week: string) {

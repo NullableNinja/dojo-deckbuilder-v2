@@ -34,9 +34,11 @@ export function hpMood(seat: EngineSeat) {
 }
 
 export function bossTitle(game: EngineGame) {
-  const boss = game as unknown as { stageIndex?: number; stage?: () => { title: string } | undefined };
+  const boss = game as unknown as { stageIndex?: number; stages?: unknown[]; stage?: () => { title: string } | undefined };
   const stage = typeof boss.stage === "function" ? boss.stage() : undefined;
-  return stage ? `${stage.title} · stage ${(boss.stageIndex ?? 0) + 1} of 3` : "Boss";
+  const count = boss.stages?.length ?? 3;
+  // A one-stage plan (a Story Mode act elite) is a single fight, not a ladder.
+  return stage ? count > 1 ? `${stage.title} · stage ${(boss.stageIndex ?? 0) + 1} of ${count}` : stage.title : "Boss";
 }
 
 export function primaryAction(legal: EngineAction[], card: EngineCard) {

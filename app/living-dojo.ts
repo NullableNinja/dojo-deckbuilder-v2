@@ -11,7 +11,9 @@ import { useSyncExternalStore } from "react";
 export type Beat = { id: string; kind: string; text: string; speakerId: string | null; speakerName?: string | null; delivery: string };
 export type Scene = { id: string; beats: Beat[] };
 export type CampaignNode = { id: string; order: number; title: string; opponentId: string; opponentName: string; requiresNode: string | null; scene: string; preMatch: Beat[]; victory: Beat[]; defeat: Beat[] };
-export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null };
+/** `storyMode`: Story Mode's tease and bridge for this campaign, when the rewritten script carries them (read-only; Story
+ * Mode falls back to content/story/story-mode.json). */
+export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null; storyMode?: { tease?: string; bridge?: string } };
 export type Unlock = { kind: string; fighterId?: string; fighterIds?: string[]; requiresCampaignCompleted?: boolean };
 export type ClassifiedRecord = { id: string; classification: "confidential" | "highly_classified" | string; unlock: Unlock; text: string };
 export type Dossier = {

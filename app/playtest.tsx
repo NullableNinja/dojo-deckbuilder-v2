@@ -5,7 +5,7 @@ import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
-import { navigate } from "./routing";
+import { navigate, type StoryActId } from "./routing";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -72,6 +72,7 @@ import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, Save
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
+import { storyModeStatus } from "./story-mode-status";
 import { campaignSummaries, campaignToContinue, campaignTotals } from "./campaign-progress";
 import { readLivingSave } from "./living-dojo";
 import { LIVING_INDEX } from "./living-dojo-load";
@@ -3038,8 +3039,10 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const campaigns = campaignSummaries(readLivingSave(), LIVING_INDEX);
   const campaign = campaignToContinue(campaigns);
   const campaignTally = campaignTotals(campaigns);
+  const storyMode = storyModeStatus();
   const specials: SpecialCard[] = [
     { id: "campaigns", group: "practice", kicker: campaign ? `In progress · ${campaign.name}, ${campaign.won} of ${campaign.chapters}` : `${campaignTally.complete} of ${campaignTally.campaigns} complete`, title: "Campaigns", hook: "Every fighter's story in three chapters, each one a Quick Duel with a scene before and after.", action: campaign ? "Continue your campaign" : "Open the campaigns", badge: campaign ? "Continue" : undefined, onSelect: () => navigate(campaign ? { page: "campaigns", fighterId: campaign.fighterId } : { page: "campaigns" }) },
+    { id: "story-mode", group: "practice", kicker: storyMode.active ? `Run in progress · Act ${storyMode.active.act}, ${storyMode.active.hp}/${storyMode.active.maxHp} HP` : storyMode.finale === "renewed" ? "Renewed · every act filed" : storyMode.finale === "hearing" ? "The Renewal Hearing is in session" : `${storyMode.actsFiled.length} of 6 acts filed`, title: "Story Mode", hook: "Every campaign in order as one board game: spin, take the risky or the safe route, fight Carbons and elites, and build a deck as you go.", action: storyMode.active ? "Continue Story Mode" : "Open Story Mode", badge: storyMode.active || storyMode.finale === "hearing" ? "Continue" : undefined, onSelect: () => navigate({ page: "campaigns", story: storyMode.active ? { act: storyMode.active.act as StoryActId } : storyMode.finale === "hearing" ? { view: "hearing" } : {} }) },
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "jobs", group: "today", kicker: `${jobsPosted} contracts posted today${jobsDone ? ` · ${jobsDone} done` : ""}`, title: "The Job Board", hook: "Short stories that end in a fight. Win a contract and the client pays a fee; new jobs every day.", action: "Read the board", onSelect: () => navigate({ page: "jobs" }) },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },

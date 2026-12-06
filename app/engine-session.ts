@@ -58,10 +58,17 @@ export type SessionSetup = {
   characterCards?: EngineCard[];
   /** Boss Blitz: the three Boss Profiles for Rival, Mini-Boss and Final Boss (a Case File), by Catalog ID. */
   bossProfiles?: string[];
+  /** Boss Blitz: the stages to play, in ladder order (a Story Mode act elite plays one); all three when left out. */
+  bossStages?: string[];
+  /** Boss Blitz: a personal encounter per planned stage (engine/boss-encounter.mjs), or null for the shared Arsenal. */
+  encounters?: (Record<string, unknown> | null)[];
   /** Start mid-fight (engine/positions.mjs): HP, hands, Equipment, Focus, XP, round. Applied before the first decision. */
   position?: { round?: number; seats?: { hp?: number; maxHp?: number; focus?: number; xp?: number; hand?: string[]; equipment?: string[]; deckTop?: string[]; discard?: string[]; deck?: string[]; remove?: string[]; redeal?: boolean }[] };
-  /** A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads it. */
-  event?: { kind: string; id?: string; day?: number };
+  /**
+   * A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads
+   * it. `carbon`: a Story Mode Carbon bout, where the copied fighter never speaks (app/match-events.ts matchBanterMode).
+   */
+  event?: { kind: string; id?: string; day?: number; carbon?: boolean };
   /** A career table (it pays and records card stamps), decided when the table is set up. Older saves: a table with a card pool. */
   career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
@@ -163,6 +170,8 @@ export class EngineSession {
       ...(this.setup.table ? { table: (({ printing: _printing, ...table }) => table)(this.setup.table) } : {}),
       ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
       ...(setup.bossProfiles ? { bossProfiles: setup.bossProfiles } : {}),
+      ...(setup.bossStages ? { stagePlan: setup.bossStages } : {}),
+      ...(setup.encounters ? { encounters: setup.encounters } : {}),
     }) as unknown as EngineGame;
     if (setup.position) applyPosition(this.game, setup.position);
     this.game.advanceAutomaticEvents();

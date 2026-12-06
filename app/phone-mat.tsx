@@ -76,6 +76,8 @@ export type PhoneHand = {
 };
 
 export type PhoneMatProps = {
+  /** The Boss's telegraph (app/boss-telegraph.tsx), above the Boss's strip; absent in a match with no encounter. */
+  telegraph?: ReactNode;
   game: EngineGame;
   me: EngineSeat;
   them: EngineSeat;
@@ -101,6 +103,7 @@ export function PhoneMat(props: PhoneMatProps) {
   return <div className={`phone-mat phase-${phase}${selected ? " has-stand" : ""}${hand.answering ? ` is-answering is-answering--${hand.answering}` : ""}${over ? " is-over" : ""}${still ? " is-still" : ""}`}>
     <PhoneTopBar round={game.round} phase={phase} over={over} wear={wearOn} onMenu={() => setMenuOpen(true)} onLog={props.open.log} />
     {props.crowd.on && <div className="pm-ring"><OpponentRing game={game} me={me.id} target={them.id} attacker={props.crowd.attacker} onTarget={props.crowd.target} /></div>}
+    {props.telegraph}
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} phase={phase} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={() => props.open.desk("combo")} />

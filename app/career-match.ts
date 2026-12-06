@@ -7,7 +7,7 @@ import { eventPays } from "./match-events.ts";
 
 
 type SeatFacts = { id: number; team?: number | string; isBoss?: boolean };
-type BossFacts = { stageIndex?: number; bossRules?: { stages: { id: string }[] } };
+type BossFacts = { stageIndex?: number; stages?: { id: string }[]; bossRules?: { stages: { id: string }[] } };
 
 /** What the earn rules need to know about a finished match, or null while it is still running. */
 /** The cards a seat played in this match (Attacks and support cards; not the starter deck), by card-stamp key. */
@@ -53,7 +53,7 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     difficulty: setup.difficulty,
     promotions: game.events.filter((event) => event.type === "promotion" && humans.includes(Number(event.player))).length,
     opponents: seats.filter((seat) => !humans.includes(seat.id)).length,
-    bossStage: boss.bossRules?.stages[boss.stageIndex ?? -1]?.id,
+    bossStage: (boss.stages ?? boss.bossRules?.stages)?.[boss.stageIndex ?? -1]?.id,
   };
 }
 
