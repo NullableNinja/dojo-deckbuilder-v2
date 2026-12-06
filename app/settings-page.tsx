@@ -3,17 +3,16 @@
 import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
-import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 
 type SettingsTab = "you" | "look" | "play" | "save";
-const SETTINGS_TABS: { id: SettingsTab; label: string; hint: string }[] = [
+const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
   { id: "play", label: "Play", hint: "Printing, motion, sound" },
   { id: "save", label: "Your save", hint: "Back up and move" },
 ];
-const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-settings-tab";
-const readTab = (): SettingsTab => { try { const saved = window.sessionStorage.getItem(TAB_KEY); return SETTINGS_TABS.some((entry) => entry.id === saved) ? saved as SettingsTab : "you"; } catch { return "you"; } };
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
@@ -59,16 +58,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
   const edition = useEdition();
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   // One tab at a time instead of eight sections in a row; a #save link opens on "Your save". Remembered for the visit.
-  const [tab, setTab] = useState<SettingsTab>(() => saveCode ? "save" : readTab());
-  const chooseTab = (next: SettingsTab) => { setTab(next); try { window.sessionStorage.setItem(TAB_KEY, next); } catch { /* storage blocked */ } };
-  const moveTab = (event: ReactKeyboardEvent<HTMLButtonElement>, current: SettingsTab) => {
-    const at = SETTINGS_TABS.findIndex((entry) => entry.id === current);
-    const next = event.key === "ArrowRight" ? (at + 1) % SETTINGS_TABS.length : event.key === "ArrowLeft" ? (at - 1 + SETTINGS_TABS.length) % SETTINGS_TABS.length : event.key === "Home" ? 0 : event.key === "End" ? SETTINGS_TABS.length - 1 : -1;
-    if (next < 0) return;
-    event.preventDefault();
-    chooseTab(SETTINGS_TABS[next].id);
-    document.getElementById(`settings-tab-${SETTINGS_TABS[next].id}`)?.focus();
-  };
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode ? "save" : undefined);
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);
@@ -99,8 +89,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       <div className="settings-hero-art" aria-hidden="true"><span className="settings-form-number">FORM 00·YOU</span><strong>STYLE<br />AUTHORITY</strong><b>APPROVED</b><i /></div>
     </header>
 
-    <div className="settings-tabs" role="tablist" aria-label="Settings">{SETTINGS_TABS.map((entry) => <button key={entry.id} type="button" role="tab" id={`settings-tab-${entry.id}`} aria-selected={tab === entry.id} aria-controls={`settings-panel-${entry.id}`} tabIndex={tab === entry.id ? 0 : -1} className={tab === entry.id ? "is-on" : ""} onClick={() => chooseTab(entry.id)} onKeyDown={(event) => moveTab(event, entry.id)}><b>{entry.label}</b><small>{entry.hint}</small></button>)}</div>
-    <div className="settings-panel" role="tabpanel" id={`settings-panel-${tab}`} aria-labelledby={`settings-tab-${tab}`}>
+    <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab}>
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
@@ -153,7 +142,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       <ProfileSave onToast={onToast} initialCode={saveCode} />
       <CareerRecord onToast={onToast} />
     </>}
-    </div>
+    </PageTabs>
   </main>;
 }
 

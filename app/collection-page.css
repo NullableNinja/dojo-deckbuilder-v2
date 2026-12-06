@@ -63,6 +63,7 @@
   .unlock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
   .unlock-tile { display: grid; gap: 6px; padding: 10px; border: 1.5px dashed var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); }
   .unlock-tile.is-owned { border-style: solid; }
+  .collection-more { justify-self: start; min-height: 44px; margin-top: 10px; }
   .unlock-art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; background: var(--pf-surface-dim); }
   .unlock-art img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
   .unlock-tile:not(.is-owned) .unlock-art img { filter: grayscale(1) brightness(.55) contrast(.9); }
