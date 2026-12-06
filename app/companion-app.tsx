@@ -39,7 +39,7 @@ import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
 import { DailyClaim } from "./daily-claim";
 import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-ui";
-import { ModeCard, modeMetaFor } from "./mode-card";
+import { ModeCard } from "./mode-card";
 import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
 import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, navigationItemIsActive } from "./site-navigation";
@@ -368,20 +368,10 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
   const careerSummary = useCareerSummary();
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
   const [boutSeed, setBoutSeed] = useState(dayNumber);
-  const [phaseIndex, setPhaseIndex] = useState(0);
   const [cardSeed, setCardSeed] = useState(dayNumber);
   const [left, right] = boutFor(boutSeed);
   const daily = boutSeed === dayNumber();
   const featuredCard = pickBySeed(PRINTED_CARDS, cardSeed);
-  const phase = CANONICAL_PHASES[phaseIndex];
-  const movePhase = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
-    const last = CANONICAL_PHASES.length - 1;
-    const next = event.key === "ArrowRight" ? (phaseIndex === last ? 0 : phaseIndex + 1) : event.key === "ArrowLeft" ? (phaseIndex === 0 ? last : phaseIndex - 1) : event.key === "Home" ? 0 : event.key === "End" ? last : null;
-    if (next === null) return;
-    event.preventDefault();
-    setPhaseIndex(next);
-    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role='tab']")[next]?.focus();
-  };
   if (!HOME_FIGHTERS.length) return null;
   return <main className="home-v3">
     {/* 1. The bout: two paper standees face off on a cut-paper stage. */}
@@ -417,22 +407,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
 
     {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* 2. Formats. */}
-    <section className="shell home-block" aria-labelledby="formats-title">
-      <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="formats-title">Four ways to start trouble.</h2><p>All four formats are playable right now: Quick Duel, Tag Team, Free-for-All and Boss Fight.</p></div></header>
-      <div className="home-mode-board">{[...CANONICAL_GAME_MODES].sort((a, b) => modeMetaFor(a.id).number.localeCompare(modeMetaFor(b.id).number)).map((mode) => { const isLive = modeMetaFor(mode.id).live; return <ModeCard key={mode.id} mode={mode} action={isLive ? "Play it now" : "Read the brief"} onSelect={() => goTo(isLive ? "playtest" : "quickstart")} />; })}</div>
-    </section>
-
-    {/* 3. One round, as five yells. */}
-    <section className="hiyah" aria-labelledby="hiyah-title">
-      <div className="shell">
-        <header className="home-block-head home-block-head--inverse"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="hiyah-title">Every round is five yells.</h2><p>Tap a letter. That's the whole turn order.</p></div></header>
-        <div className="hiyah-letters" role="tablist" aria-label="Round phases">{CANONICAL_PHASES.map((entry, index) => <button key={`${entry.name}-${index}`} type="button" role="tab" id={`hiyah-tab-${index}`} aria-selected={index === phaseIndex} aria-controls="hiyah-panel" tabIndex={index === phaseIndex ? 0 : -1} className={index === phaseIndex ? "is-active" : ""} onClick={() => setPhaseIndex(index)} onKeyDown={movePhase}><b>{entry.letter}</b><span>{entry.name}</span></button>)}</div>
-        <div className="hiyah-panel" id="hiyah-panel" role="tabpanel" aria-labelledby={`hiyah-tab-${phaseIndex}`} key={phaseIndex}><span>Phase {phaseIndex + 1} of {CANONICAL_PHASES.length}</span><h3>{phase.name}</h3><p>{phase.text}</p><button type="button" className="text-link light" onClick={() => goTo("quickstart")}>Learn the full round →</button></div>
-      </div>
-    </section>
-
-    {/* 4. Card of the day + the paperwork pitch. */}
+    {/* Card of the day + the paperwork pitch. */}
     <section className="shell home-block cotd" aria-labelledby="cotd-title">
       <div className="cotd-card"><button type="button" className="cotd-print" key={featuredCard.catalogId} data-card-motion="fold-in" onClick={() => navigate({ page: "cards", cardId: featuredCard.catalogId })} aria-label={`Open ${featuredCard.name} in the Card Library`}><img src={cardImageUrl(featuredCard)} alt="" decoding="async" /></button><span className="cotd-pin" aria-hidden="true" /></div>
       <div className="cotd-copy">
@@ -445,13 +420,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       </div>
     </section>
 
-    {/* 5. The roster wall. */}
-    <section className="roster-wall" aria-labelledby="roster-title">
-      <div className="shell"><header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="roster-title">The whole delegation.</h2><p>{HOME_FIGHTERS.length} fighters. Zero normal entrances. Pick one to read their card.</p></div></header></div>
-      <ul className="roster-shelf">{HOME_FIGHTERS.map((fighter) => <li key={fighter.card.catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: fighter.card.catalogId })} aria-label={`${fighter.card.name}: open fighter card`}><img src={fighter.art} alt="" loading="lazy" decoding="async" /><span>{fighter.card.name}</span></button></li>)}</ul>
-    </section>
-
-    {/* 6. Send them to the mat. */}
+    {/* Send them to the mat. */}
     <section className="home-final" aria-labelledby="final-title">
       <div className="shell home-final-inner"><h2 id="final-title">The mat is waiting.<em>The clipboard is not.</em></h2><div><button type="button" className="bout-fight" onClick={() => goTo("playtest")}>Play Quick Duel <span aria-hidden="true">→</span></button><button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Fight a friend</button><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Learn in 10 minutes</button><button type="button" className="button ghost" onClick={() => goTo("story")}>Read the backstory</button></div></div>
     </section>
