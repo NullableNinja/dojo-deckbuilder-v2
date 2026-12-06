@@ -3,12 +3,13 @@
 // landed, with a stamp and extra (gold) confetti for a foil pull or a completed series. "Keep going" brings the next
 // sealed pack of the same series; "Done" closes. In the career the pack has already been saved (a ticket spent, the
 // cards filed) before the ceremony starts; in preview nothing is. Reduced motion: no tear, no confetti, cards at once.
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { UnlockSource } from "./collection";
 import { prefersReducedMotion } from "./paper-toast-context";
 import type { CardEntry } from "./search";
 import { playFoley } from "./paper-foley";
+import { PaperConfetti } from "./paper-confetti";
 import "./foil.css";
 import "./pack-ceremony.css";
 
@@ -38,30 +39,6 @@ type PackCeremonyProps = {
 const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
 /** When the last card has flipped, for `count` cards (CSS: fan from .35s, flips .6s + .12s per card, .5s long). */
 const landedMs = (count: number) => 600 + Math.max(0, count - 1) * 120 + 500;
-
-/** A small seeded random (mulberry32), so a pack's confetti is the same on every replay of that pack. */
-function seeded(seed: number) {
-  let state = seed >>> 0;
-  return () => { state = (state + 0x6d2b79f5) >>> 0; let t = state; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-const CONFETTI_COLORS = ["var(--pf-action)", "var(--pf-brass)", "var(--pf-blue)", "#fffaf0", "var(--pf-manila)", "var(--pf-action-deep)"];
-const GOLD = ["var(--pf-brass)", "#f6d77a", "#fffaf0", "#e2b84a"];
-const SHAPES = ["strip", "square", "ticket", "strip", "dot"];
-
-/** Paper confetti over the whole screen: strips, squares, dots and little ticket stubs, thrown up and drifting down. */
-function Confetti({ seed, count, delay, gold }: { seed: number; count: number; delay: number; gold: boolean }) {
-  const random = seeded(seed * 7919 + count);
-  const colors = gold ? [...CONFETTI_COLORS, ...GOLD, ...GOLD] : CONFETTI_COLORS;
-  const pieces = Array.from({ length: count }, (_, index) => ({
-    x: Math.round((random() - 0.5) * 70), dx: Math.round((random() - 0.5) * 60), up: Math.round(18 + random() * 26), fall: Math.round(60 + random() * 45),
-    spin: Math.round((random() - 0.5) * 1440), time: (1.9 + random() * 1.5).toFixed(2), wait: (delay / 1000 + random() * 0.35).toFixed(2),
-    color: colors[Math.floor(random() * colors.length)], shape: SHAPES[index % SHAPES.length], size: (0.8 + random() * 0.7).toFixed(2),
-  }));
-  return <div className="pack-confetti" aria-hidden="true">{pieces.map((piece, index) => <i key={index} className={`is-${piece.shape}`} style={{
-    "--x": `${piece.x}vw`, "--dx": `${piece.dx}vw`, "--up": `${piece.up}vh`, "--fall": `${piece.fall}vh`, "--spin": `${piece.spin}deg`,
-    "--t": `${piece.time}s`, "--wait": `${piece.wait}s`, "--c": piece.color, "--s": piece.size,
-  } as CSSProperties} />)}</div>;
-}
 
 export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
   const career = mode === "career";
@@ -166,6 +143,6 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
         </div>
       </footer>
     </div>
-    {opened && !reduced && <Confetti key={packNumber} seed={packNumber + cards.length} count={bigMoment ? 110 : 60} delay={landedMs(cards.length) - 250} gold={bigMoment} />}
+    {opened && !reduced && <PaperConfetti key={packNumber} seed={packNumber + cards.length} count={bigMoment ? 110 : 60} delay={landedMs(cards.length) - 250} gold={bigMoment} />}
   </div>, document.body);
 }

@@ -116,13 +116,6 @@
 .pack-celebrate-stamp { position: absolute; top: 10px; left: 50%; z-index: 4; padding: 6px 14px; border: 4px double var(--pf-action); border-radius: 4px; color: var(--pf-action-text); background: var(--pf-surface-raised); font: 400 clamp(20px, 3vw, 30px)/1 var(--pf-impact); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%) rotate(-5deg); box-shadow: 4px 4px 0 var(--pf-line-strong); }
 .pack-celebrate-stamp.is-foil { border-color: var(--pf-brass); color: var(--pf-brass-text); }
 :root[data-theme="dark"] .pack-celebrate-stamp.is-foil { color: var(--pf-brass); }
-/* Confetti: fixed over the whole screen, never in the way of a click. */
-.pack-confetti { position: fixed; inset: 0; z-index: 14001; overflow: hidden; pointer-events: none; }
-.pack-confetti i { position: absolute; left: 50%; top: 46%; width: calc(9px * var(--s)); height: calc(16px * var(--s)); background: var(--c); opacity: 0; box-shadow: 1px 1px 0 rgba(0, 0, 0, .18); }
-.pack-confetti i.is-square { width: calc(10px * var(--s)); height: calc(10px * var(--s)); }
-.pack-confetti i.is-dot { width: calc(9px * var(--s)); height: calc(9px * var(--s)); border-radius: 50%; }
-.pack-confetti i.is-ticket { width: calc(18px * var(--s)); height: calc(10px * var(--s)); border-radius: 2px; -webkit-mask: radial-gradient(circle at 0 50%, transparent 3px, #000 3.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 3px, #000 3.5px) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, transparent 3px, #000 3.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 3px, #000 3.5px) right / 51% 100% no-repeat; }
-
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="reduced"]) .pack-foil { animation: pf-pack-float 2.8s ease-in-out infinite; }
   :root:not([data-motion="reduced"]) .pack-foil-shine { animation: pf-pack-shine 3.2s ease-in-out infinite; }
@@ -130,7 +123,6 @@
   :root:not([data-motion="reduced"]) .pack-sealed-hint::after { display: inline-block; animation: pf-pack-hint 1.2s ease-in-out infinite; }
   :root:not([data-motion="reduced"]) .pack-burst { animation: pf-pack-burst 1.8s ease-out forwards; }
   :root:not([data-motion="reduced"]) .pack-celebrate-stamp { animation: pf-pack-stamp .35s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: var(--wait, 1.6s); }
-  :root:not([data-motion="reduced"]) .pack-confetti i { animation: pf-confetti var(--t) cubic-bezier(.2, .6, .4, 1) forwards; animation-delay: var(--wait); }
 }
 @keyframes pf-pack-float { 0%, 100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -8px; rotate: 1deg; } }
 @keyframes pf-pack-shine { 0%, 55% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
@@ -138,11 +130,5 @@
 @keyframes pf-pack-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 @keyframes pf-pack-burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(40deg); } }
 @keyframes pf-pack-stamp { from { opacity: 0; transform: translateX(-50%) scale(2.2) rotate(-5deg); } }
-@keyframes pf-confetti {
-  0% { opacity: 1; transform: translate(-50%, 0) translateX(calc(var(--x) * .2)) rotate(0deg); }
-  30% { opacity: 1; transform: translate(-50%, 0) translate(var(--x), calc(var(--up) * -1)) rotate(calc(var(--spin) * .35)); }
-  85% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, 0) translate(calc(var(--x) + var(--dx)), var(--fall)) rotate(var(--spin)); }
-}
-@media (prefers-reduced-motion: reduce) { .pack-confetti, .pack-burst { display: none; } }
-:root[data-motion="reduced"] :is(.pack-confetti, .pack-burst) { display: none; }
+@media (prefers-reduced-motion: reduce) { .pack-burst { display: none; } }
+:root[data-motion="reduced"] .pack-burst { display: none; }
