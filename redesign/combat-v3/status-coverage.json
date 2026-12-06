@@ -2,7 +2,7 @@
   "scope": "current ordinary-Market proposals",
   "statuses": {
     "Ink Blot": {
-      "printedApplicationCandidates": 13,
+      "printedApplicationCandidates": 9,
       "catalogIds": [
         "DDB-CON-CORE-009",
         "DDB-CON-CORE-018",
@@ -11,57 +11,46 @@
         "DDB-CON-CORE-043",
         "DDB-CON-PPR-001",
         "DDB-GEA-CORE-011",
-        "DDB-WPN-CORE-012",
-        "DDB-WPN-CORE-032",
-        "DDB-WPN-CORE-040",
-        "DDB-WPN-CORE-047",
         "DDB-WPN-CORE-054",
         "DDB-WPN-PPR-001"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Scorch": {
-      "printedApplicationCandidates": 8,
+      "printedApplicationCandidates": 5,
       "catalogIds": [
         "DDB-CON-CORE-038",
         "DDB-CON-CORE-042",
         "DDB-CON-CORE-052",
         "DDB-RIT-PPR-001",
-        "DDB-WPN-CORE-021",
-        "DDB-WPN-CORE-029",
-        "DDB-WPN-CORE-046",
         "DDB-WPN-CORE-061"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Laminate": {
-      "printedApplicationCandidates": 6,
+      "printedApplicationCandidates": 4,
       "catalogIds": [
         "DDB-CON-CORE-014",
         "DDB-CON-CORE-030",
         "DDB-CON-CORE-031",
-        "DDB-WPN-CORE-019",
-        "DDB-WPN-CORE-049",
         "DDB-WPN-CORE-053"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Stapled": {
-      "printedApplicationCandidates": 8,
+      "printedApplicationCandidates": 6,
       "catalogIds": [
         "DDB-CON-CORE-033",
         "DDB-CON-CORE-046",
         "DDB-CON-PPR-003",
         "DDB-GEA-PPR-001",
-        "DDB-WPN-CORE-003",
-        "DDB-WPN-CORE-030",
         "DDB-WPN-CORE-050",
         "DDB-WPN-CORE-057"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Denied": {
-      "printedApplicationCandidates": 9,
+      "printedApplicationCandidates": 8,
       "catalogIds": [
         "DDB-CON-CORE-009",
         "DDB-CON-CORE-034",
@@ -70,27 +59,25 @@
         "DDB-DEQ-PPR-001",
         "DDB-GEA-CORE-007",
         "DDB-RIT-PPR-002",
-        "DDB-WPN-CORE-045",
         "DDB-WPN-CORE-051"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Paper Cut": {
-      "printedApplicationCandidates": 8,
+      "printedApplicationCandidates": 7,
       "catalogIds": [
         "DDB-CON-CORE-004",
         "DDB-CON-CORE-021",
         "DDB-CON-CORE-037",
         "DDB-CON-CORE-055",
         "DDB-GEA-CORE-016",
-        "DDB-WPN-CORE-006",
         "DDB-WPN-CORE-056",
         "DDB-WPN-PPR-002"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Wet Floor": {
-      "printedApplicationCandidates": 9,
+      "printedApplicationCandidates": 8,
       "catalogIds": [
         "DDB-CON-CORE-002",
         "DDB-CON-CORE-023",
@@ -99,13 +86,12 @@
         "DDB-KAT-CORE-006",
         "DDB-KAT-PPR-003",
         "DDB-RIT-CORE-001",
-        "DDB-WPN-CORE-014",
         "DDB-WPN-CORE-052"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Barrier": {
-      "printedApplicationCandidates": 19,
+      "printedApplicationCandidates": 17,
       "catalogIds": [
         "DDB-ATK-CORE-018",
         "DDB-ATK-CORE-052",
@@ -123,9 +109,7 @@
         "DDB-DEQ-CORE-036",
         "DDB-DEQ-PPR-002",
         "DDB-KAT-CORE-050",
-        "DDB-KAT-PPR-005",
-        "DDB-WPN-CORE-018",
-        "DDB-WPN-CORE-035"
+        "DDB-KAT-PPR-005"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
@@ -154,14 +138,14 @@
         "DDB-RIT-CORE-010",
         "DDB-RIT-PPR-002",
         "DDB-WPN-CORE-024",
-        "DDB-WPN-CORE-038",
+        "DDB-WPN-CORE-042",
         "DDB-WPN-CORE-059",
         "DDB-WPN-CORE-065"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Crumpled": {
-      "printedApplicationCandidates": 11,
+      "printedApplicationCandidates": 9,
       "catalogIds": [
         "DDB-CON-CORE-042",
         "DDB-CON-CORE-051",
@@ -170,8 +154,6 @@
         "DDB-GEA-CORE-024",
         "DDB-KAT-CORE-048",
         "DDB-RIT-CORE-010",
-        "DDB-WPN-CORE-010",
-        "DDB-WPN-CORE-048",
         "DDB-WPN-CORE-062",
         "DDB-WPN-PPR-004"
       ],

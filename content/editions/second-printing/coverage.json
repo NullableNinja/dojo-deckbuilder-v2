@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 317,
-    "blocked": 271,
+    "runs": 344,
+    "blocked": 244,
     "unprogrammed": 17,
     "locked": 41
   },
@@ -121,8 +121,8 @@
     },
     "Weapon": {
       "total": 69,
-      "runs": 35,
-      "blocked": 34,
+      "runs": 62,
+      "blocked": 7,
       "unprogrammed": 0,
       "locked": 0
     }
@@ -153,15 +153,15 @@
       "cardsBlocked": 19
     },
     {
-      "piece": "cost choice",
-      "cardsBlocked": 17
-    },
-    {
       "piece": "resolver location.v3.forEachPlayer",
       "cardsBlocked": 17
     },
     {
       "piece": "choice operation playPhysicalAttack",
+      "cardsBlocked": 13
+    },
+    {
+      "piece": "cost choice",
       "cardsBlocked": 13
     },
     {
@@ -205,10 +205,6 @@
       "cardsBlocked": 6
     },
     {
-      "piece": "action modifySpeed",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "resolver v3.moveSelectedCard",
       "cardsBlocked": 6
     },
@@ -225,10 +221,6 @@
       "cardsBlocked": 5
     },
     {
-      "piece": "handler paperfu.moveSelectedCard",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "native effect combat.dealDamage",
       "cardsBlocked": 4
     },
@@ -241,7 +233,7 @@
       "cardsBlocked": 4
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
+      "piece": "action modifySpeed",
       "cardsBlocked": 4
     },
     {
@@ -287,6 +279,14 @@
     {
       "piece": "resolver ultimate.v3.playHandAttack",
       "cardsBlocked": 3
+    },
+    {
+      "piece": "optionalCostedUse option period",
+      "cardsBlocked": 3
+    },
+    {
+      "piece": "inspect option origin, handler, select, rest",
+      "cardsBlocked": 3
     }
   ],
   "unlockOrder": [
@@ -296,149 +296,114 @@
       "runnableAfter": 3
     },
     {
-      "piece": "inspect option origin, handler, select, rest",
+      "piece": "procedure retainedCoreBossStage",
       "finishes": 3,
       "runnableAfter": 6
     },
     {
-      "piece": "procedure retainedCoreBossStage",
-      "finishes": 3,
-      "runnableAfter": 9
-    },
-    {
       "piece": "condition recordedTargetConscious",
       "finishes": 2,
-      "runnableAfter": 11
+      "runnableAfter": 8
+    },
+    {
+      "piece": "inspect option origin, handler, select, rest",
+      "finishes": 2,
+      "runnableAfter": 10
     },
     {
       "piece": "choice operation registerNextAttackPreparation",
       "finishes": 2,
-      "runnableAfter": 13
-    },
-    {
-      "piece": "action modifySpeed",
-      "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 12
     },
     {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 13
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 14
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 15
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 18
+      "runnableAfter": 16
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 19
+      "runnableAfter": 17
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 20
+      "runnableAfter": 18
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 21
+      "runnableAfter": 19
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 20
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 21
     },
     {
       "piece": "resolver coffeeDebt",
       "finishes": 1,
-      "runnableAfter": 24
+      "runnableAfter": 22
     },
     {
       "piece": "resolver markEquipmentForNextHit",
       "finishes": 1,
-      "runnableAfter": 25
+      "runnableAfter": 23
     },
     {
       "piece": "resolver v3.ignoreNegativeDefenseGuardModifiers",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 24
     },
     {
       "piece": "resolver v3.preventFirstBoundStatusApplication",
       "finishes": 1,
-      "runnableAfter": 27
+      "runnableAfter": 25
     },
     {
       "piece": "choice kind ignoreSpecificArmorContribution",
       "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 26
     },
     {
       "piece": "choice kind storeCardUnderSource",
       "finishes": 1,
-      "runnableAfter": 29
-    },
-    {
-      "piece": "handler paperfu.nextAttackArmorTransform",
-      "finishes": 1,
-      "runnableAfter": 30
-    },
-    {
-      "piece": "inspect option origin, handler, select",
-      "finishes": 1,
-      "runnableAfter": 31
-    },
-    {
-      "piece": "eligibility ownAttackHitTargetStillHasArmor",
-      "finishes": 1,
-      "runnableAfter": 32
-    },
-    {
-      "piece": "eligibility ownNormalReversalHit",
-      "finishes": 1,
-      "runnableAfter": 33
-    },
-    {
-      "piece": "handler paperfu.attackPlayBudget",
-      "finishes": 1,
-      "runnableAfter": 34
-    },
-    {
-      "piece": "handler paperfu.ignoreGuardComponent",
-      "finishes": 1,
-      "runnableAfter": 35
+      "runnableAfter": 27
     },
     {
       "piece": "handler paperfu.removeStatusAndRemember",
       "finishes": 1,
-      "runnableAfter": 36
+      "runnableAfter": 28
     },
     {
       "piece": "duration nextUnarmedAttackThisTurnFirstStrike",
       "finishes": 1,
-      "runnableAfter": 37
+      "runnableAfter": 29
     },
     {
       "piece": "choice operation preventPendingStatusHPLoss",
       "finishes": 1,
-      "runnableAfter": 38
+      "runnableAfter": 30
     }
   ],
   "contractExtensions": [
@@ -15449,25 +15414,25 @@
       "catalogId": "DDB-WPN-CORE-001",
       "name": "Desktop Guillotine",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.nextAttackArmorTransform"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onHit",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Paper Cut"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -15476,24 +15441,20 @@
       "catalogId": "DDB-WPN-CORE-002",
       "name": "Telescoping Presentation Pointer",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility playedDefenseBlockedAndNormalReversalAvailable",
-        "modifyAttackPower scope immediateNormalReversalFirstStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock",
+          "onInitiate",
           "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -15508,23 +15469,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Stapled"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15532,25 +15494,28 @@
       "catalogId": "DDB-WPN-CORE-004",
       "name": "Proofreader's Ruler",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, handler, select, rest"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "onHit",
+          "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource",
-          "inspect"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15562,20 +15527,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onHit",
           "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource"
+          "conditional",
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15587,22 +15553,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15610,24 +15578,20 @@
       "catalogId": "DDB-WPN-CORE-007",
       "name": "Badge-Reel Flail",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "handler paperfu.depositStrikeSettlement",
-        "handler paperfu.storeHandCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -15638,11 +15602,8 @@
       "catalogId": "DDB-WPN-CORE-008",
       "name": "Folding Desk Scissors",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "destroyJunk option origin, destination",
-        "eligibility ownAttackHitPrintedPowerAtMost2AndJunkInHand"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -15650,15 +15611,16 @@
         ],
         "actions": [
           "choice",
-          "destroyJunk",
-          "exhaustSource"
+          "conditional",
+          "destroyJunk"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15666,28 +15628,25 @@
       "catalogId": "DDB-WPN-CORE-009",
       "name": "Queue-Belt Chain",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "chooseZone zones",
-        "eligibility twoDistinctOwnAttackZonesThisYell",
-        "piercing option scope, component"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onHit",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "chooseZone",
-          "exhaustSource",
-          "piercing"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Stapled"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -15706,18 +15665,18 @@
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15729,18 +15688,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onBlock"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource"
+          "conditional",
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Stapled"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -15748,30 +15713,28 @@
       "catalogId": "DDB-WPN-CORE-012",
       "name": "Letter-Sorter Saber",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "inspect option origin, handler, select"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
-          "bottomDeck",
           "choice",
-          "exhaustSource",
-          "inspect"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
         ],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15783,19 +15746,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onInitiate",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
-          "modifyAttackPower"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
-          "Paper Cut",
           "Stapled"
         ],
         "conditions": [],
@@ -15816,19 +15778,18 @@
         "actions": [
           "applyStatus",
           "choice",
-          "draw",
-          "exhaustSource",
-          "removeStatus"
+          "conditional",
+          "draw"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Wet Floor"
         ],
         "conditions": [
+          "attackZone",
           "hasStatus"
         ],
         "resolvers": []
@@ -15838,25 +15799,20 @@
       "catalogId": "DDB-WPN-CORE-015",
       "name": "Boardroom Dragon Gavel",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "action modifySpeed"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onInitiate",
           "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
-          "gainFocus",
-          "modifyAttackPower",
-          "modifySpeed"
+          "conditional",
+          "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -15867,32 +15823,27 @@
       "catalogId": "DDB-WPN-CORE-016",
       "name": "Telescoping Desk Leg",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownLegalDefenseAgainstIncomingStrike",
-        "modifyGuard component playedDefenseGuard",
-        "modifyGuard option scope",
-        "window onDefenseDeclared"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "onHit",
+          "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "conditional",
-          "discard",
-          "draw",
-          "exhaustSource",
-          "modifyGuard"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [
-          "attackBlocked"
+          "attackZone"
         ],
         "resolvers": []
       }
@@ -15905,20 +15856,22 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onHit",
           "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource"
+          "conditional",
+          "discard",
+          "draw"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15930,21 +15883,18 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared"
+          "onHide",
+          "passive"
         ],
         "actions": [
-          "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
-        "statuses": [
-          "Barrier"
-        ],
+        "statuses": [],
         "conditions": [],
         "resolvers": []
       }
@@ -15957,23 +15907,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Laminate"
         ],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15985,23 +15936,19 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared",
+          "onHit",
           "passive"
         ],
         "actions": [
           "choice",
           "conditional",
-          "exhaustSource",
           "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "attackHit"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -16019,13 +15966,11 @@
         "actions": [
           "applyStatus",
           "choice",
-          "exhaustSource",
-          "loseHP"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
@@ -16038,27 +15983,25 @@
       "catalogId": "DDB-WPN-CORE-022",
       "name": "Folding Payroll Fan",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownLegalDefenseIncomingHighOrMid",
-        "handler paperfu.guardFromPaidPrintedFocus",
-        "window onDefenseDeclared"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onDefenseDeclared"
+          "onHit",
+          "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource"
+          "conditional",
+          "gainFocus"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -16070,24 +16013,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared",
           "passive"
         ],
         "actions": [
-          "choice",
-          "conditional",
-          "discard",
-          "loseHP",
-          "modifyAttackPower"
+          "choice"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [
-          "attackBlocked"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -16099,18 +16034,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onInitiate",
           "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard",
-          "exhaustSource"
+          "conditional"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
@@ -16127,17 +16060,16 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHide",
+          "passive"
         ],
         "actions": [
           "choice",
-          "discard",
-          "heal",
-          "modifyAttackPower"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16148,27 +16080,25 @@
       "catalogId": "DDB-WPN-CORE-026",
       "name": "Giant Foam Finger",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility hasSinglePrintedZoneAttackToPay",
-        "handler paperfu.zoneFromPaidCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -16180,19 +16110,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "afterResolve",
+          "onHit",
           "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource"
+          "conditional",
+          "inspect"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -16200,29 +16132,27 @@
       "catalogId": "DDB-WPN-CORE-028",
       "name": "Grandma's Wooden Spoon",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.afterNextAttackFirstStrikeThisYell",
-        "handler paperfu.moveSelectedCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "choice",
           "conditional",
-          "discard",
-          "exhaustSource",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Crumpled"
+        ],
         "conditions": [
-          "attackBlocked"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -16231,10 +16161,8 @@
       "catalogId": "DDB-WPN-CORE-029",
       "name": "Fire-Door Hatchet",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownAttackHitTargetStillHasArmor"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -16243,18 +16171,18 @@
         "actions": [
           "applyStatus",
           "choice",
-          "exhaustSource",
-          "gainFocus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Scorch"
         ],
-        "conditions": [],
+        "conditions": [
+          "hasEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -16270,177 +16198,13 @@
           "passive"
         ],
         "actions": [
-          "applyStatus",
-          "bottomDeck",
           "choice",
-          "exhaustSource"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Stapled"
-        ],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-031",
-      "name": "Letter-Opening Foil",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "eligibility playedDefenseBlockedAndNormalReversalAvailable",
-        "grantFlow option scope, sharedFirstFlowDrawPerTurn",
-        "handler paperfu.moveSelectedCard",
-        "modifyAttackPower scope immediateNormalReversalFirstStrike"
-      ],
-      "needs": {
-        "triggers": [
-          "onBlock"
-        ],
-        "actions": [
-          "choice",
-          "exhaustSource",
-          "grantFlow",
-          "modifyAttackPower"
-        ],
-        "targets": [
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-032",
-      "name": "Whiteboard Marker Staff",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "grantFlow option scope, sharedFirstFlowDrawPerTurn",
-        "handler paperfu.afterNextAttackFirstStrikeThisYell"
-      ],
-      "needs": {
-        "triggers": [
-          "afterResolve"
-        ],
-        "actions": [
-          "applyStatus",
-          "choice",
-          "conditional",
-          "discard",
-          "exhaustSource",
-          "grantFlow"
-        ],
-        "targets": [
-          "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Ink Blot"
-        ],
-        "conditions": [
-          "attackHit"
-        ],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-033",
-      "name": "Correction-Tape Batons",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownLegalDefenseAndOtherHandDifferentWeapon",
-        "handler paperfu.optionalRecordedPartnerSacrifice",
-        "modifyGuard component playedDefenseGuard",
-        "modifyGuard option scope",
-        "optionalCostedUse option rememberPartnerInstance",
-        "window onDefenseDeclared"
-      ],
-      "needs": {
-        "triggers": [
-          "onDefenseDeclared"
-        ],
-        "actions": [
-          "choice",
-          "conditional",
-          "exhaustSource",
-          "modifyGuard"
-        ],
-        "targets": [
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [
-          "attackBlocked"
-        ],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-034",
-      "name": "Staple-Lifter Sickle",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "grantFlow option scope, sharedFirstFlowDrawPerTurn",
-        "handler paperfu.moveSelectedCard"
-      ],
-      "needs": {
-        "triggers": [
-          "activate",
-          "passive"
-        ],
-        "actions": [
-          "choice",
-          "exhaustSource",
-          "grantFlow",
-          "modifyAttackPower"
-        ],
-        "targets": [
-          "chosenEquipment",
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-035",
-      "name": "Breakroom Bench Plank",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "action modifySpeed",
-        "eligibility ownNormalReversalHit"
-      ],
-      "needs": {
-        "triggers": [
-          "onHit",
-          "passive"
-        ],
-        "actions": [
-          "applyStatus",
-          "choice",
-          "exhaustSource",
-          "modifySpeed"
-        ],
-        "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Barrier"
@@ -16450,33 +16214,172 @@
       }
     },
     {
-      "catalogId": "DDB-WPN-CORE-036",
-      "name": "Box-Cutter Hook",
+      "catalogId": "DDB-WPN-CORE-031",
+      "name": "Letter-Opening Foil",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.recordedTargetNextAttack",
-        "optionalCostedUse option rememberTargetBeforePayment"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate"
+          "onHit",
+          "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "exhaustSource",
-          "modifyAttackPower",
-          "removeStatus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Paper Cut"
         ],
+        "conditions": [
+          "attackZone"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "name": "Whiteboard Marker Staff",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Ink Blot"
+        ],
         "conditions": [],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "name": "Correction-Tape Batons",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onInitiate",
+          "passive"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "removeStatus"
+        ],
+        "targets": [
+          "self"
+        ],
+        "statuses": [
+          "Ink Blot"
+        ],
+        "conditions": [],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "name": "Staple-Lifter Sickle",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Stapled"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "name": "Breakroom Bench Plank",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Crumpled",
+          "Wet Floor"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "name": "Box-Cutter Hook",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Paper Cut"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -16484,23 +16387,20 @@
       "catalogId": "DDB-WPN-CORE-037",
       "name": "Boardroom Paper Katana",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.attackPlayBudget"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "activate",
+          "onInitiate",
           "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource",
+          "conditional",
           "modifyAttackPower"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
         "conditions": [],
@@ -16515,24 +16415,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "choice",
-          "discard",
-          "exhaustSource",
-          "modifyAttackPower",
+          "conditional",
           "removeStatus"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Rush Order"
         ],
-        "conditions": [],
+        "conditions": [
+          "hasStatus"
+        ],
         "resolvers": []
       }
     },
@@ -16540,25 +16440,25 @@
       "catalogId": "DDB-WPN-CORE-039",
       "name": "Keychain Kubotan",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility incomingMidStrikeHitSourceFighterConsciousAndDefenseInDiscard",
-        "handler paperfu.moveSelectedCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "choice",
-          "exhaustSource"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "currentHPAtMostHalfMax"
+        ],
         "resolvers": []
       }
     },
@@ -16570,22 +16470,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHit"
+          "onHit",
+          "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "discard"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Ink Blot"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -16593,25 +16495,25 @@
       "catalogId": "DDB-WPN-CORE-041",
       "name": "Suspended Desk Pendulum",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "handler paperfu.ignoreGuardComponent"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared",
+          "onInitiate",
           "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource"
+          "conditional",
+          "removeStatus"
         ],
         "targets": [
-          "self",
-          "source"
+          "opponent",
+          "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Barrier"
+        ],
         "conditions": [],
         "resolvers": []
       }
@@ -16620,17 +16522,181 @@
       "catalogId": "DDB-WPN-CORE-042",
       "name": "Parking-Lot Patience Stick",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "cost choice",
-        "eligibility noActualAttackCardPlayedCurrentTurn",
-        "handler paperfu.returnStoredAtNextInitiate",
-        "handler paperfu.storeHandCard",
-        "window hideBeforeHandCleanup"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onHide"
+          "onHide",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "self"
+        ],
+        "statuses": [
+          "Rush Order"
+        ],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "name": "Municipal Training Tonfa",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "self"
+        ],
+        "statuses": [],
+        "conditions": [
+          "firstAttack"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "name": "Mop-Handle Polearm",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "removeStatus"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Barrier"
+        ],
+        "conditions": [
+          "attackZone"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "name": "Telephone-Cord Nunchaku",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional",
+          "draw"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "firstAttack"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "name": "Orange Permit Puncher",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Scorch"
+        ],
+        "conditions": [
+          "attackZone"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "name": "Pocket Mechanical Pencil",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "onHit",
+          "passive"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "draw"
+        ],
+        "targets": [
+          "opponent",
+          "self"
+        ],
+        "statuses": [
+          "Ink Blot"
+        ],
+        "conditions": [
+          "hasStatus"
+        ],
+        "resolvers": []
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "name": "Pool Noodle of Shame",
+      "type": "Weapon",
+      "status": "runs",
+      "blockers": [],
+      "needs": {
+        "triggers": [
+          "passive"
         ],
         "actions": [
           "choice"
@@ -16644,203 +16710,31 @@
       }
     },
     {
-      "catalogId": "DDB-WPN-CORE-043",
-      "name": "Municipal Training Tonfa",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility playedDefenseBlockedNormalReversalAvailableAndLegalAttackInDiscard",
-        "handler paperfu.reversalFromDiscard"
-      ],
-      "needs": {
-        "triggers": [
-          "onBlock"
-        ],
-        "actions": [
-          "choice",
-          "exhaustSource"
-        ],
-        "targets": [
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-044",
-      "name": "Mop-Handle Polearm",
-      "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownAttackDeclaredLowOrMid",
-        "piercing option scope, component",
-        "window ownYellDeclarationBeforePrintedFocus"
-      ],
-      "needs": {
-        "triggers": [
-          "onAttackDeclared",
-          "passive"
-        ],
-        "actions": [
-          "choice",
-          "exhaustSource",
-          "gainFocus",
-          "piercing"
-        ],
-        "targets": [
-          "self",
-          "source"
-        ],
-        "statuses": [],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-045",
-      "name": "Telephone-Cord Nunchaku",
-      "type": "Weapon",
-      "status": "runs",
-      "blockers": [],
-      "needs": {
-        "triggers": [
-          "onHit"
-        ],
-        "actions": [
-          "applyStatus",
-          "choice",
-          "discard",
-          "draw",
-          "exhaustSource"
-        ],
-        "targets": [
-          "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Denied"
-        ],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-046",
-      "name": "Orange Permit Puncher",
-      "type": "Weapon",
-      "status": "runs",
-      "blockers": [],
-      "needs": {
-        "triggers": [
-          "onBlock",
-          "passive"
-        ],
-        "actions": [
-          "applyStatus",
-          "choice",
-          "discard",
-          "gainFocus"
-        ],
-        "targets": [
-          "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Scorch"
-        ],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-047",
-      "name": "Pocket Mechanical Pencil",
-      "type": "Weapon",
-      "status": "runs",
-      "blockers": [],
-      "needs": {
-        "triggers": [
-          "onAttackDeclared"
-        ],
-        "actions": [
-          "applyStatus",
-          "bottomDeck",
-          "choice",
-          "exhaustSource"
-        ],
-        "targets": [
-          "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Ink Blot"
-        ],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-048",
-      "name": "Pool Noodle of Shame",
-      "type": "Weapon",
-      "status": "runs",
-      "blockers": [],
-      "needs": {
-        "triggers": [
-          "onBlock"
-        ],
-        "actions": [
-          "applyStatus",
-          "choice",
-          "discard"
-        ],
-        "targets": [
-          "opponent",
-          "self",
-          "source"
-        ],
-        "statuses": [
-          "Crumpled"
-        ],
-        "conditions": [],
-        "resolvers": []
-      }
-    },
-    {
       "catalogId": "DDB-WPN-CORE-049",
       "name": "Retractable Laser Pointer",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownHighAttackAndLaminateApplicationLegal",
-        "window ownYellDeclarationBeforePrintedFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
-          "onAttackDeclared",
+          "onHit",
           "passive"
         ],
         "actions": [
           "applyStatus",
           "choice",
-          "exhaustSource",
-          "gainFocus"
+          "conditional"
         ],
         "targets": [
           "opponent",
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [
           "Laminate"
         ],
-        "conditions": [],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -17368,28 +17262,25 @@
       "catalogId": "DDB-WPN-PPR-003",
       "name": "Petty Cash Letter Opener",
       "type": "Weapon",
-      "status": "blocked",
-      "blockers": [
-        "eligibility ownStrikeActualHPLossEquals1AndSourceFighterConscious",
-        "window ownYellAfterOwnHit"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
           "passive"
         ],
         "actions": [
-          "bottomDeck",
           "choice",
-          "exhaustSource",
-          "gainFocus"
+          "conditional",
+          "heal"
         ],
         "targets": [
-          "self",
-          "source"
+          "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "sourceStrikeHPDamage"
+        ],
         "resolvers": []
       }
     },

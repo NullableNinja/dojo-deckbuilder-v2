@@ -28,13 +28,13 @@ Verified canonical content/cards.json still contains EXACTLY 597 records and ver
 
 The whole review library is 646 identities: 597 canonical plus 49 candidates. The current shared-effects rewrite scope is 445 identities: 11 starters plus 434 Market cards in Attack, Defense, Kata, Weapon, Defense Equipment, Gear, Consumable and Reaction Item. Fighters, Bosses, Locations and Learned Combos are outside this rewrite scope. Preserve the 41 fighters and their existing assets/abilities.
 
-COMPLETED JSON: 211 of 445 (batches 01-04: all 83 Attacks, 53 Defenses and 64 Katas; see redesign/shared-effects/BATCH-0*.md). Remaining: 234 (Weapons, Defense Equipment, Gear, Consumables, Reaction Items). Lead rulings R1-R21 (docs/card-writing-guidelines.md section 8) govern pricing, limits, targets, timing, rounding and self-cleanse; new batches use redesign/shared-effects/authoring.mjs. A coarse seeded balance probe is redesign/shared-effects/balance-probe.mjs.
+COMPLETED JSON: 261 of 445 (batches 01-05: all 83 Attacks, 53 Defenses, 64 of 68 Katas and 50 of 69 Weapons including the Reimburse showpiece; see redesign/shared-effects/BATCH-0*.md). Remaining: 184 (KAT-PPR-003..006, 19 Weapons, Defense Equipment, Gear, Consumables, Reaction Items). Lead rulings R1-R22 (docs/card-writing-guidelines.md section 8) govern pricing, limits, targets, timing, rounding and self-cleanse; new batches use redesign/shared-effects/authoring.mjs. A coarse seeded balance probe is redesign/shared-effects/balance-probe.mjs.
 
 - The 11 starter identities form a fixed 15-card deck. Completed data, independent illustrations, fronts and comparisons were committed as 9b56ff9 and published with upstream integration at ea34727. Starter package: redesign/starters-v2/.
 - First Market batch: 50 Attacks, DDB-ATK-CORE-001 through DDB-ATK-CORE-050. Source: redesign/shared-effects/batches/01-attacks-001-050.json. Their names, flavor and IDs are preserved; effects, costs, wording and examples are individually authored. No replacement art is required to continue the JSON work.
 - Do NOT say all 646 cards are rewritten to the shared standard. The remaining proposals still include their earlier effects.
 
-Next batch (05): DDB-WPN-CORE-001..050. Weapons need the equipment model builder (Hands/Quality/slot, hidden durability 100) and a Weapon family base; Petty Cash Letter Opener (DDB-WPN-PPR-003) gets the owner-requested Reimburse keyword, added once to the shared vocabulary.
+Next batch (06): DDB-KAT-PPR-003..006, DDB-WPN-CORE-050..065, DDB-WPN-PPR-001/002/004, DDB-DEQ-CORE-001..024, DDB-GEA-CORE-001, DDB-CON-CORE-001, DDB-CON-PPR-001 (art-first priority, then family order). Defense Equipment needs the Armor contribution adapter (paperfu.armorContribution) in standard.mjs like the Weapon one.
 
 ## Authoritative files
 

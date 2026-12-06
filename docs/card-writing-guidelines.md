@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R21)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R22)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -182,6 +182,15 @@ them; the batch builders cannot produce a card that breaks them.
 - **R20 Cross-family, continued.** R14's premium also covers Focus gain and Junk removal on a Defense.
 - **R21 Rounding.** A price whose fractional part is under 0.25 would round up by 0.75 or more: spend the slack (a small
   rider or +1 stat) or trim the card to the lower whole number. The validator refuses such prices.
+- **R22 Weapons (provisional until a balance run).** Hands and Quality are the inventory's; hidden durability (100) and
+  quality wear stay the existing engine rules. Weapon base 1 (it takes a Hand and has durability); two-Handed −0.5. The
+  lasting Attack Bonus (+1 to +3 on every Attack while equipped) costs 2 per point; it runs through the shared Weapon
+  contribution, which is also the qualifying use for wear, so every rewritten Weapon prints at least +1. A triggered
+  Equipment ability repeats all game: ×1.5 unless it is once per game (`onEquip` counts once). Renewables still need a
+  limit (R3). Weapon triggers: `onEquip`, `onHit` ("When your Attack Hits"), `startOfYell`, `onHide`.
+- **Keyword Reimburse (price 1).** "Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more
+  damage, recover 1 HP)." Shared once per round across all Reimburse sources; no benefit from direct damage, a Block or
+  pre-Barrier damage. The engine has no limit shared across catalogs yet, so only one Reimburse catalog is allowed.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

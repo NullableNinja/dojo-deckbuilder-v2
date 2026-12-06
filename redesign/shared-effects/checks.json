@@ -1,8 +1,8 @@
 {
   "pass": true,
-  "scope": 211,
+  "scope": 261,
   "coreRuleOnly": 1,
-  "interpreterSupported": 210,
+  "interpreterSupported": 260,
   "blocked": 0,
   "perCardResolversAdded": 0,
   "artFilesDeleted": 0,
@@ -7196,6 +7196,1703 @@
       "namePreserved": true,
       "flavorPreserved": true,
       "artMasterRetained": "ddb-kat-ppr-002__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "abilities": 0,
+      "effects": [],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [],
+        "keywords": [
+          "Reimburse"
+        ],
+        "keywordPrice": 1,
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects + 1 Reimburse = 4 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-ppr-003__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 4,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.2
+          }
+        ],
+        "total": 5.7,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects = 5.7 -> 6",
+        "printedAcquisitionCost": 6
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-001__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.75
+          }
+        ],
+        "total": 3.25,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.25 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-002__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-003__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-004__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-005__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-006__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 1,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.5
+          }
+        ],
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-007__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5,
+        "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+        "provisionalPrices": {
+          "destroyJunk": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-008__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.2
+          }
+        ],
+        "total": 3.7,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-009__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-010__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-011__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-012__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 0.6,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-013__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "abilities": 2,
+      "effects": [
+        1,
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          },
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-014__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 4,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.75
+          }
+        ],
+        "total": 5.25,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.75 effects = 5.25 -> 6",
+        "printedAcquisitionCost": 6
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-015__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-016__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-017__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHide",
+            "base": 0.5,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.75
+          }
+        ],
+        "total": 3.75,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-018__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-019__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.6
+          }
+        ],
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-020__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.5,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-021__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-022__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "abilities": 0,
+      "effects": [],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 4,
+        "zone": 0,
+        "effects": [],
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-023__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 1.5,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 2.25
+          }
+        ],
+        "total": 4.75,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 2.25 effects = 4.75 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-024__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHide",
+            "base": 1,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.5
+          }
+        ],
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-025__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-026__art-v3.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.5,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.35
+          }
+        ],
+        "total": 4.35,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+        "printedAcquisitionCost": 5,
+        "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+        "provisionalPrices": {
+          "searchDeck": 1.5
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-027__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-028__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.5,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.35
+          }
+        ],
+        "total": 4.35,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-029__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.2,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.44
+          }
+        ],
+        "total": 3.94,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-030__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-031__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.2
+          }
+        ],
+        "total": 3.7,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-032__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 1.2,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-033__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-034__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 4,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 5.4,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.9 effects = 5.4 -> 6",
+        "printedAcquisitionCost": 6
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-035__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-036__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-037",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 1,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.5
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-037__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-038",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-038__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-039",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-039__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-040",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-040__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-041",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "startOfYell",
+            "base": 0.6,
+            "conditionFactor": 1,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-041__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-042",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHide",
+            "base": 1.5,
+            "conditionFactor": 0.8,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-042__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5,
+        "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+        "provisionalPrices": {
+          "returnFromDiscard": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-043__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.08
+          }
+        ],
+        "total": 3.58,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.08 effects = 3.58 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-044__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "abilities": 1,
+      "effects": [
+        2
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-045__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1.5,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.35
+          }
+        ],
+        "total": 4.35,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-046__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 3.9,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-047__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "abilities": 0,
+      "effects": [],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 1,
+        "stat": 2,
+        "zone": 0,
+        "effects": [],
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects = 3 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-048__art-v2.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0.5,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 1.8
+          }
+        ],
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "ddb-wpn-core-049__art-v2.png",
       "artFilesDeleted": 0
     }
   ]

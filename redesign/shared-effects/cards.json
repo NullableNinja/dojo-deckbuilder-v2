@@ -14449,5 +14449,3404 @@
       "blockers": [],
       "behavioralTrials": "not run"
     }
+  },
+  {
+    "catalogId": "DDB-WPN-PPR-003",
+    "name": "Petty Cash Letter Opener",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [],
+    "keywords": [
+      "Reimburse"
+    ],
+    "flavor": "One small recovery, provided the impact has receipts.",
+    "tags": [
+      "Weapon",
+      "Reimburse"
+    ],
+    "archetypes": [
+      "Reimburse",
+      "Sustain"
+    ],
+    "designIntent": "The petty-cash tin pays you back: every solid Hit of 2 or more files a 1-HP reimbursement once per round, and the +1 edge helps small Attacks qualify.",
+    "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round.",
+    "example": "Equipped, your Power-1 jab becomes Power 2 and Hits for 2: recover 1 HP. A second qualifying Hit the same round recovers nothing more.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [],
+      "keywords": [
+        "Reimburse"
+      ],
+      "keywordPrice": 1,
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects + 1 Reimburse = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-001",
+    "name": "Desktop Guillotine",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 2,
+      "Hands": 2,
+      "Quality": "Industrial"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "Cuts paperwork. Also the meeting short.",
+    "tags": [
+      "Weapon",
+      "Improvised",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Heavy Weapon",
+      "Attack Deterrence"
+    ],
+    "designIntent": "Cuts paperwork, also the meeting short: a two-handed industrial blade that adds +2 and leaves a paper cut on every Hit.",
+    "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
+    "example": "Equipped, a Power-2 kick strikes at 4; on a Hit the opponent gets 1 Paper Cut.",
+    "cost": 6,
+    "text": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 4,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "total": 5.7,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects = 5.7 -> 6",
+      "printedAcquisitionCost": 6
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-002",
+    "name": "Telescoping Presentation Pointer",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The presentation has one final, extremely pointed slide.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Setup",
+      "Reach"
+    ],
+    "designIntent": "The presentation has one final, pointed slide: each turn opens with a prepared +1 on top of the reach.",
+    "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
+    "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power (prepared).",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 3.25,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.25 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-003",
+    "name": "Thumbtack Dispenser",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "zone": "High"
+          }
+        ]
+      }
+    ],
+    "flavor": "The agenda is pinned at forehead height.",
+    "tags": [
+      "Weapon",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Zone Control"
+    ],
+    "designIntent": "The agenda is pinned at forehead height: High Hits staple the opponent to the High lane.",
+    "weakness": "Only High Hits staple; Stapled can be removed by discarding a card.",
+    "example": "A High Hit gives Stapled recording High.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Stapled, recording High.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-004",
+    "name": "Proofreader's Ruler",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          }
+        ]
+      }
+    ],
+    "flavor": "The error has been underlined. Violently.",
+    "tags": [
+      "Weapon",
+      "Denied"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Weapon"
+    ],
+    "designIntent": "The error is underlined violently: Mid Hits deny the opponent’s next printed Focus.",
+    "weakness": "Only Mid Hits; Denied is capped at one.",
+    "example": "A Mid Hit gives Denied.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Denied.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-005",
+    "name": "Binder-Ring Knuckles",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Three rings. Two copies. One increasingly familiar complaint.",
+    "tags": [
+      "Weapon",
+      "Punch",
+      "Draw"
+    ],
+    "archetypes": [
+      "Draw",
+      "Punch"
+    ],
+    "designIntent": "Three rings, two copies: the opening Hit of each turn files a fresh card.",
+    "weakness": "Only the first Attack of the turn qualifies, and it must Hit.",
+    "example": "Your first Attack this turn Hits: draw 1.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-006",
+    "name": "Chipped Coffee Mug",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "The handle is intact. The relationship is not.",
+    "tags": [
+      "Weapon",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Weapon"
+    ],
+    "designIntent": "The handle is intact, the relationship is not: a chipped Mid Hit leaves two paper cuts.",
+    "weakness": "Only Mid Hits; Paper Cut is capped at 2.",
+    "example": "A Mid Hit gives 2 Paper Cut.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 2 Paper Cut.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-007",
+    "name": "Badge-Reel Flail",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your security deposit is attached to a retractable cord.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Setup",
+      "Burst"
+    ],
+    "designIntent": "Your security deposit is on a retractable cord: each turn it snaps back for +2 on the next Attack.",
+    "weakness": "The prepared Power is used by your first Attack and expires at Hide.",
+    "example": "Each turn, your first Attack gets +1 (Weapon) and +2 first-strike Power.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.5
+        }
+      ],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-008",
+    "name": "Folding Desk Scissors",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "destroyJunk",
+            "amount": 1,
+            "target": "self",
+            "from": "hand"
+          }
+        ]
+      }
+    ],
+    "flavor": "Precision cuts require an embarrassingly modest swing.",
+    "tags": [
+      "Weapon",
+      "Deck-Thin"
+    ],
+    "archetypes": [
+      "Deck-Thin",
+      "Weapon"
+    ],
+    "designIntent": "Precision cuts: the turn’s opening Hit snips one Bad Habit out of your hand for good.",
+    "weakness": "Only the first Attack’s Hit; the Junk must be in hand and gives no Bad Habit Focus.",
+    "example": "Your first Attack Hits: you may destroy a Bad Habit from hand.",
+    "provisionalPrices": {
+      "destroyJunk": 2
+    },
+    "pricingException": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your hand.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
+      "provisionalPrices": {
+        "destroyJunk": 2
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-009",
+    "name": "Queue-Belt Chain",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Stapled",
+            "recordedZone": "thisStrike"
+          }
+        ]
+      }
+    ],
+    "flavor": "Please remain between the belts until violently redirected.",
+    "tags": [
+      "Weapon",
+      "Stapled"
+    ],
+    "archetypes": [
+      "Stapled",
+      "Zone Control"
+    ],
+    "designIntent": "Please remain between the belts: every Hit staples the opponent to the zone it landed in.",
+    "weakness": "It occupies both Hands; Stapled can be removed by discarding a card.",
+    "example": "A Low Hit gives Stapled recording Low.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Stapled, recording this strike's zone.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-010",
+    "name": "Rubber Mallet of Calibration",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Mid"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Tap gently until the protection falls off.",
+    "tags": [
+      "Weapon",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Weapon"
+    ],
+    "designIntent": "Tap gently until the protection falls off: Mid Hits leave a crease for the next one.",
+    "weakness": "Only Mid Hits; Crumpled is consumed on their next actual Hit taken.",
+    "example": "A Mid Hit gives 1 Crumpled; your next Hit gains +1 damage.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-011",
+    "name": "Collapsible Queue Pole",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Stapled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The line reforms immediately. Service resumes much later.",
+    "tags": [
+      "Weapon",
+      "Draw"
+    ],
+    "archetypes": [
+      "Stapled Payoff",
+      "Draw"
+    ],
+    "designIntent": "The line reforms immediately: Hitting a stapled opponent keeps the queue moving with a card.",
+    "weakness": "It needs existing Stapled on the opponent.",
+    "example": "Hit a Stapled opponent: draw 1.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-012",
+    "name": "Letter-Sorter Saber",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your urgent mail has been reclassified as later.",
+    "tags": [
+      "Weapon",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Weapon"
+    ],
+    "designIntent": "Urgent mail reclassified as later: the opening Hit of each turn stamps two ink marks.",
+    "weakness": "Only the first Attack’s Hit; Ink Blot decays and can be cleansed.",
+    "example": "Your first Attack Hits: give 2 Ink Blot.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Ink Blot.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-013",
+    "name": "Staple-Remover Antlers",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Stapled"
+          }
+        ]
+      }
+    ],
+    "flavor": "The antlers are for removing bureaucracy, not growing it.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Control Escape"
+    ],
+    "designIntent": "Antlers for removing bureaucracy: at the start of your Yell, pull out the staple before you have to choose a lane.",
+    "weakness": "It removes only your Stapled token, before your first Attack declaration.",
+    "example": "Stapled to Low by their Defense, start your Yell free to attack any zone.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Stapled from yourself.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.6,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-014",
+    "name": "Dojo Mop",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Rare",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
+          }
+        ]
+      },
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "One end creates the incident. The other bills for cleanup.",
+    "tags": [
+      "Weapon",
+      "Wet Floor",
+      "Draw"
+    ],
+    "archetypes": [
+      "Spill Setup",
+      "Spill Payoff"
+    ],
+    "designIntent": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
+    "weakness": "It occupies both Hands; the draw is limited once per turn.",
+    "example": "A Low Hit gives Wet Floor; your next Hit that turn on the wet floor draws 1.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        },
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 4.3,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-015",
+    "name": "Boardroom Dragon Gavel",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 2,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 1,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The motion carries. So does the desk.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Heavy Weapon",
+      "Setup"
+    ],
+    "designIntent": "The motion carries, and so does the desk: +2 on every Attack and +1 more prepared each turn.",
+    "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
+    "example": "Each turn your first Attack gets +2 (Weapon) and +1 first-strike Power.",
+    "cost": 6,
+    "text": "2 Hands. While equipped: your Attacks get +2 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 4,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 5.25,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.75 effects = 5.25 -> 6",
+      "printedAcquisitionCost": 6
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-016",
+    "name": "Telescoping Desk Leg",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "Adjust until the table and the argument stop wobbling.",
+    "tags": [
+      "Weapon",
+      "Guard",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Vulnerability Setup",
+      "Weapon"
+    ],
+    "designIntent": "Adjust until the table stops wobbling: Low Hits leave the opponent creased.",
+    "weakness": "It occupies both Hands; only Low Hits.",
+    "example": "A Low Hit gives 1 Crumpled.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-017",
+    "name": "Inbox Snow-Shovel Paddle",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          },
+          {
+            "verb": "discard",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The oldest request is finally being addressed with a shovel.",
+    "tags": [
+      "Weapon",
+      "Draw"
+    ],
+    "archetypes": [
+      "Cycling",
+      "Weapon"
+    ],
+    "designIntent": "The oldest request is finally addressed with a shovel: the opening Hit cycles a card.",
+    "weakness": "It occupies both Hands; only the first Attack’s Hit; the discard gives no Bad Habit Focus.",
+    "example": "Your first Attack Hits: draw 1, then discard 1.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card; then discard 1 card if able. Once per turn.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-018",
+    "name": "Emotional Support Brick",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "It does not solve the problem. It is very reassuring to hold.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Weapon"
+    ],
+    "designIntent": "It does not solve the problem, but it is reassuring to hold: recover 1 HP at each Hide.",
+    "weakness": "Healing is capped by maximum HP and limited once per turn.",
+    "example": "End your turn at 20 HP and recover to 21.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 1 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 0.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.75
+        }
+      ],
+      "total": 3.75,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-019",
+    "name": "Paired Highlighters",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "Yellow means urgent. Pink means you should have ducked.",
+    "tags": [
+      "Weapon",
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Weapon"
+    ],
+    "designIntent": "Yellow means urgent, pink means duck: the turn’s opening Hit seals the opponent in Laminate.",
+    "weakness": "Only the first Attack’s Hit; Laminate obeys its reapply lock, and your next Hit tears it for +1.",
+    "example": "Your first Attack Hits: give Laminate.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-020",
+    "name": "Executive Foam Sword",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A decisive action with strictly symbolic consequences.",
+    "tags": [
+      "Weapon",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Weapon"
+    ],
+    "designIntent": "A decisive action with strictly symbolic consequences: a Hit earns 1 Focus, once per turn.",
+    "weakness": "The bonus is limited once per turn across copies.",
+    "example": "Hit once this turn to gain 1 Focus.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: gain 1 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.6
+        }
+      ],
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-021",
+    "name": "Extension-Cord Nunchaku",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "The warranty explicitly excludes becoming the circuit.",
+    "tags": [
+      "Weapon",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Weapon"
+    ],
+    "designIntent": "The warranty excludes becoming the circuit: every Hit leaves a Scorch.",
+    "weakness": "It occupies both Hands; Scorch shares one two-Honor timer and can be cleansed.",
+    "example": "A Hit gives 1 Scorch; reapplying refreshes the timer.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.3,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-022",
+    "name": "Folding Payroll Fan",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "handSizeAtMost",
+            "amount": 2
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A refreshing breeze of wages you will not be spending.",
+    "tags": [
+      "Weapon",
+      "Guard",
+      "Focus"
+    ],
+    "archetypes": [
+      "Economy",
+      "Low-Hand Combo"
+    ],
+    "designIntent": "A refreshing breeze of wages: Hits late in the turn, with your hand spent, pay 2 Focus.",
+    "weakness": "It needs 2 or fewer other cards in hand at the Hit; limited once per turn.",
+    "example": "With two cards left, Hit to gain 2 Focus.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have 2 or fewer cards in hand, gain 2 Focus. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-023",
+    "name": "Folding Chair of Destiny",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 2,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "One seat. No second motions.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Heavy Weapon",
+      "Weapon"
+    ],
+    "designIntent": "One seat, no second motions: a plain two-handed +2 that makes every Attack heavier.",
+    "weakness": "It occupies both Hands and does nothing else.",
+    "example": "Equipped, a Power-2 kick strikes at 4.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +2 Power.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 4,
+      "zone": 0,
+      "effects": [],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-024",
+    "name": "Folding-Sign Staff",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "New incident. Same portable sign.",
+    "tags": [
+      "Weapon",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Tempo"
+    ],
+    "designIntent": "New incident, same portable sign: each turn starts with a Rush Order booked.",
+    "weakness": "It occupies both Hands; Rush Order cannot be refreshed for a second draw; limited once per turn.",
+    "example": "At the start of your Yell gain Rush Order: +2 Speed and an extra draw at your next Initiate.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1.5,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 2.25
+        }
+      ],
+      "total": 4.75,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 2.25 effects = 4.75 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-025",
+    "name": "Frozen Burrito",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "A blunt instrument until lunch. Then merely a blunt lunch.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Recovery",
+      "Weapon"
+    ],
+    "designIntent": "A blunt instrument until lunch: recover 2 HP at each Hide.",
+    "weakness": "Healing is capped by maximum HP and limited once per turn.",
+    "example": "End your turn at 18 HP and recover to 20.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 2 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 1,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.5
+        }
+      ],
+      "total": 4.5,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-026",
+    "name": "Giant Foam Finger",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The direction is helpful. The size is mandatory.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Combo",
+      "Weapon"
+    ],
+    "designIntent": "The direction is helpful, the size mandatory: the opening Hit points the next Attack at +2.",
+    "weakness": "Only the first Attack’s Hit; the prepared Power expires at Hide.",
+    "example": "Your first Attack Hits: your next Attack gets +2 first-strike Power.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-027",
+    "name": "Inbox-Divider Gladius",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "searchDeck",
+            "amount": 1,
+            "target": "self",
+            "top": 3,
+            "cardType": "Defense"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Today's defense has been moved into tomorrow's folder.",
+    "tags": [
+      "Weapon",
+      "Kata",
+      "Selection"
+    ],
+    "archetypes": [
+      "Defense Search",
+      "Weapon"
+    ],
+    "designIntent": "Today’s defense moved into tomorrow’s folder: the opening Hit finds a Defense for their turn.",
+    "weakness": "Only the first Attack’s Hit; the search takes at most one Defense and does not reshuffle.",
+    "example": "Your first Attack Hits: look at the top 3 cards and take a Defense.",
+    "provisionalPrices": {
+      "searchDeck": 1.5
+    },
+    "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.35
+        }
+      ],
+      "total": 4.35,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+      "provisionalPrices": {
+        "searchDeck": 1.5
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-028",
+    "name": "Grandma's Wooden Spoon",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Crumpled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "We will keep practicing until the lesson sticks.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Crumpled Payoff",
+      "Combo"
+    ],
+    "designIntent": "We will keep practicing until the lesson sticks: Hitting a creased opponent prepares +2 for the next Attack.",
+    "weakness": "It needs existing Crumpled on the opponent at the Hit.",
+    "example": "Hit a Crumpled opponent: your next Attack gets +2 first-strike Power.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-029",
+    "name": "Fire-Door Hatchet",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "hasEquipment",
+            "equipmentType": "Armor",
+            "target": "opponent"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "In an emergency, open the cabinet. The cabinet disagrees.",
+    "tags": [
+      "Weapon",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Anti-Armor",
+      "Scorch"
+    ],
+    "designIntent": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch.",
+    "weakness": "It needs equipped Armor on the opponent.",
+    "example": "Hit an opponent wearing Armor: give 1 Scorch.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.35
+        }
+      ],
+      "total": 4.35,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-030",
+    "name": "Coat-Hook Swords",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "Your equipment has been checked at the door.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Anti-Tank",
+      "Weapon"
+    ],
+    "designIntent": "Your equipment is checked at the door: every Hit hooks off up to two protective layers.",
+    "weakness": "It occupies both Hands; it removes Barrier only, not Armor.",
+    "example": "A Hit removes up to 2 opposing Barrier before their next turn.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: remove 2 Barrier from the opponent.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.2,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.44
+        }
+      ],
+      "total": 3.94,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.44 effects = 3.94 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-031",
+    "name": "Letter-Opening Foil",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "A sharp reply, enclosed with tomorrow's exercise.",
+    "tags": [
+      "Weapon",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Attack Deterrence",
+      "Weapon"
+    ],
+    "designIntent": "A sharp reply, enclosed with tomorrow’s exercise: High Hits leave two paper cuts.",
+    "weakness": "Only High Hits; Paper Cut is capped at 2.",
+    "example": "A High Hit gives 2 Paper Cut.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 2 Paper Cut.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-032",
+    "name": "Whiteboard Marker Staff",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "Two new ideas. One immediately assigned to next week.",
+    "tags": [
+      "Weapon",
+      "Kata",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Weapon"
+    ],
+    "designIntent": "Two new ideas, one assigned to next week: every Hit leaves an ink mark.",
+    "weakness": "It occupies both Hands; Ink Blot decays and can be cleansed.",
+    "example": "A Hit gives 1 Ink Blot.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.2
+        }
+      ],
+      "total": 3.7,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.2 effects = 3.7 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-033",
+    "name": "Correction-Tape Batons",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "self",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "To retain the correction, erase one entire tool.",
+    "tags": [
+      "Weapon",
+      "Guard"
+    ],
+    "archetypes": [
+      "Cleanse",
+      "Weapon"
+    ],
+    "designIntent": "To retain the correction, erase the stain: at the start of your Yell, tape over up to two Ink Blot.",
+    "weakness": "It removes your Ink Blot only; Honor damage already taken stays taken.",
+    "example": "Carrying 2 Ink Blot after Honor, start your Yell and remove both.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 2 Ink Blot from yourself.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1.2,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-034",
+    "name": "Staple-Lifter Sickle",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Stapled",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "Safety is detachable. Ambition has a hook.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Stapled Payoff",
+      "Combo"
+    ],
+    "designIntent": "Safety is detachable, ambition has a hook: Hitting a stapled opponent prepares +2 for the next Attack.",
+    "weakness": "It needs existing Stapled on the opponent.",
+    "example": "Hit a Stapled opponent: your next Attack gets +2 first-strike Power.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-035",
+    "name": "Breakroom Bench Plank",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 2,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Wet Floor",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Crumpled"
+          }
+        ]
+      }
+    ],
+    "flavor": "It takes a while to get moving. So does the furniture.",
+    "tags": [
+      "Weapon",
+      "Crumpled"
+    ],
+    "archetypes": [
+      "Heavy Weapon",
+      "Spill Payoff"
+    ],
+    "designIntent": "It takes a while to get moving, so does the furniture: +2 on every Attack, and a crease on a slipping opponent.",
+    "weakness": "It occupies both Hands; the crease needs existing Wet Floor.",
+    "example": "Hit an opponent on a Wet Floor: give 1 Crumpled.",
+    "cost": 6,
+    "text": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: if the opponent has 1 or more Wet Floor, give the opponent 1 Crumpled.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 4,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 5.4,
+      "marketEquivalent": 6,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.9 effects = 5.4 -> 6",
+      "printedAcquisitionCost": 6
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-036",
+    "name": "Box-Cutter Hook",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Paper Cut",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Paper Cut"
+          }
+        ]
+      }
+    ],
+    "flavor": "We can settle the paperwork now, or leave it outstanding.",
+    "tags": [
+      "Weapon",
+      "Paper Cut"
+    ],
+    "archetypes": [
+      "Paper Cut Payoff",
+      "Weapon"
+    ],
+    "designIntent": "We can settle the paperwork now or leave it outstanding: Hits on a cut opponent add another cut.",
+    "weakness": "It needs existing Paper Cut; the cap is 2.",
+    "example": "Hit an opponent with 1 Paper Cut: they now have 2.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Paper Cut.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-037",
+    "name": "Boardroom Paper Katana",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "modifyAttackPower",
+            "amount": 2,
+            "target": "self",
+            "duration": "thisTurn",
+            "appliesTo": "nextAttack"
+          }
+        ]
+      }
+    ],
+    "flavor": "The agenda contains one motion and no discussion.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Setup",
+      "Single Strike"
+    ],
+    "designIntent": "The agenda contains one motion and no discussion: each turn opens with +2 prepared for the first Attack.",
+    "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
+    "example": "Each turn, your first Attack gets +1 (Weapon) and +2 first-strike Power.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 1,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.5
+        }
+      ],
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-038",
+    "name": "Ribbon-Cutting Scissors",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Rush Order",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Rush Order"
+          }
+        ]
+      }
+    ],
+    "flavor": "The grand opening has been postponed at both ends.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Anti-Tempo",
+      "Weapon"
+    ],
+    "designIntent": "The grand opening is postponed at both ends: Hitting a rushing opponent cancels their Rush Order.",
+    "weakness": "It needs existing Rush Order on the opponent.",
+    "example": "Hit an opponent with Rush Order: remove it, cancelling its Speed and pending draw.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-039",
+    "name": "Keychain Kubotan",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "hpAtMostHalf"
+          }
+        ],
+        "do": [
+          {
+            "verb": "heal",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The spare key is for the guard you left behind.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Comeback",
+      "Recovery"
+    ],
+    "designIntent": "The spare key is for the guard you left behind: wounded, a Hit recovers 2 HP.",
+    "weakness": "It needs half maximum HP or less; limited once per turn.",
+    "example": "At 11 of 25 HP, Hit to recover to 13.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have half your maximum HP or less, heal 2 HP. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-040",
+    "name": "Pushpin Throwing Kit",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Ink Blot"
+          }
+        ]
+      }
+    ],
+    "flavor": "One free sample, unless you show proof of protection.",
+    "tags": [
+      "Weapon",
+      "Ink Blot"
+    ],
+    "archetypes": [
+      "Poison",
+      "Weapon"
+    ],
+    "designIntent": "One free sample unless you show proof of protection: High Hits pin an ink mark.",
+    "weakness": "Only High Hits; Ink Blot decays and can be cleansed.",
+    "example": "A High Hit gives 1 Ink Blot.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Ink Blot.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-041",
+    "name": "Suspended Desk Pendulum",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "startOfYell",
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "It goes around the partition. Not around the person.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Anti-Tank",
+      "Weapon"
+    ],
+    "designIntent": "It goes around the partition: at the start of your Yell, one opposing Barrier swings away.",
+    "weakness": "It occupies both Hands; only one Barrier, and not Armor.",
+    "example": "Facing 2 Barrier at the start of your Yell, remove 1 before you attack.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Barrier from the opponent.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "startOfYell",
+          "base": 0.6,
+          "conditionFactor": 1,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-042",
+    "name": "Parking-Lot Patience Stick",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHide",
+        "if": [
+          {
+            "is": "handSizeAtLeast",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "self",
+            "status": "Rush Order"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your next appointment is with the same extremely patient stick.",
+    "tags": [
+      "Weapon",
+      "Rush Order"
+    ],
+    "archetypes": [
+      "Rush Order",
+      "Patience"
+    ],
+    "designIntent": "Your next appointment is with the same patient stick: keep a card at your Hide and book a Rush Order.",
+    "weakness": "It needs 1 or more cards still in hand at your Hide; limited once per turn.",
+    "example": "End your turn holding a card: gain Rush Order for an extra draw at your next Initiate.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 1 or more cards in hand, gain 1 Rush Order. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHide",
+          "base": 1.5,
+          "conditionFactor": 0.8,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-043",
+    "name": "Municipal Training Tonfa",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "returnFromDiscard",
+            "amount": 1,
+            "target": "self",
+            "cardType": "Attack"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The municipality has approved one recycled response.",
+    "tags": [
+      "Weapon",
+      "Recovery"
+    ],
+    "archetypes": [
+      "Attack Recovery",
+      "Weapon"
+    ],
+    "designIntent": "The municipality approves one recycled response: the opening Hit returns a discarded Attack.",
+    "weakness": "Only the first Attack’s Hit; it needs an Attack already in your discard.",
+    "example": "Your first Attack Hits: return a discarded Attack to hand.",
+    "provisionalPrices": {
+      "returnFromDiscard": 2
+    },
+    "pricingException": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5,
+      "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+      "provisionalPrices": {
+        "returnFromDiscard": 2
+      },
+      "publishedFormulaComplete": false
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-044",
+    "name": "Mop-Handle Polearm",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "removeStatus",
+            "amount": 2,
+            "target": "opponent",
+            "status": "Barrier"
+          }
+        ]
+      }
+    ],
+    "flavor": "The long reach is included. The deep clean costs extra.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Anti-Tank",
+      "Reach"
+    ],
+    "designIntent": "The long reach is included, the deep clean costs extra: Low Hits strip two protective layers.",
+    "weakness": "It occupies both Hands; only Low Hits, and not Armor.",
+    "example": "A Low Hit removes up to 2 opposing Barrier.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.08
+        }
+      ],
+      "total": 3.58,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.08 effects = 3.58 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-045",
+    "name": "Telephone-Cord Nunchaku",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Denied"
+          },
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "Your previous call is being returned with interest.",
+    "tags": [
+      "Weapon",
+      "Denied",
+      "Draw"
+    ],
+    "archetypes": [
+      "Focus Pressure",
+      "Draw"
+    ],
+    "designIntent": "Your previous call is returned with interest: the opening Hit denies their Focus and brings a card.",
+    "weakness": "Only the first Attack’s Hit; Denied is capped at one; limited once per turn.",
+    "example": "Your first Attack Hits: give Denied and draw 1.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Denied; then draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.8,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-046",
+    "name": "Orange Permit Puncher",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "Low"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Scorch"
+          }
+        ]
+      }
+    ],
+    "flavor": "The orange stamp authorizes one controlled escalation.",
+    "tags": [
+      "Weapon",
+      "Scorch"
+    ],
+    "archetypes": [
+      "Scorch",
+      "Weapon"
+    ],
+    "designIntent": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch.",
+    "weakness": "Only Low Hits; Scorch can be cleansed.",
+    "example": "A Low Hit gives 1 Scorch.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Scorch.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.35
+        }
+      ],
+      "total": 4.35,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-047",
+    "name": "Pocket Mechanical Pencil",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "targetHasStatus",
+            "status": "Ink Blot",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
+    "flavor": "The eraser is small because the Department is optimistic.",
+    "tags": [
+      "Weapon",
+      "Draw"
+    ],
+    "archetypes": [
+      "Poison Payoff",
+      "Draw"
+    ],
+    "designIntent": "The eraser is small because the Department is optimistic: Hitting an inked opponent writes you a card.",
+    "weakness": "Flimsy quality wears quickly; it needs existing Ink Blot; limited once per turn.",
+    "example": "Hit an opponent with Ink Blot: draw 1.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.9
+        }
+      ],
+      "total": 3.9,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
+      "printedAcquisitionCost": 4
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-048",
+    "name": "Pool Noodle of Shame",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 1,
+      "Quality": "Flimsy"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [],
+    "flavor": "The lesson is humility. The attendance is excellent.",
+    "tags": [
+      "Weapon"
+    ],
+    "archetypes": [
+      "Budget Weapon",
+      "Weapon"
+    ],
+    "designIntent": "The lesson is humility, the attendance excellent: a cheap flimsy +1 that wears out fast.",
+    "weakness": "Flimsy quality breaks quickly under the existing wear rules.",
+    "example": "Equipped, every Attack gets +1 until the noodle gives out.",
+    "cost": 3,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power.",
+    "costCheck": {
+      "base": 1,
+      "stat": 2,
+      "zone": 0,
+      "effects": [],
+      "total": 3,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects = 3 -> 3",
+      "printedAcquisitionCost": 3
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-049",
+    "name": "Retractable Laser Pointer",
+    "type": "Item",
+    "subtype": "Weapon",
+    "zone": null,
+    "stats": {
+      "Attack Bonus": 1,
+      "Hands": 2,
+      "Quality": "Office Grade"
+    },
+    "focusValue": 1,
+    "rarity": "Common",
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
+        "do": [
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Laminate"
+          }
+        ]
+      }
+    ],
+    "flavor": "Everyone follow the dot. Especially you.",
+    "tags": [
+      "Weapon",
+      "Laminate"
+    ],
+    "archetypes": [
+      "Laminate Control",
+      "Weapon"
+    ],
+    "designIntent": "Everyone follow the dot: High Hits seal the opponent in Laminate.",
+    "weakness": "It occupies both Hands; only High Hits; Laminate obeys its reapply lock.",
+    "example": "A High Hit gives Laminate; their next Attack declaration loses 2 first-strike Power.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Laminate.",
+    "costCheck": {
+      "base": 0.5,
+      "stat": 2,
+      "zone": 0,
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 2,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 1.8
+        }
+      ],
+      "total": 4.3,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+      "printedAcquisitionCost": 5
+    },
+    "runtime": {
+      "status": "interpreter-supported",
+      "blockers": [],
+      "behavioralTrials": "not run"
+    }
   }
 ]

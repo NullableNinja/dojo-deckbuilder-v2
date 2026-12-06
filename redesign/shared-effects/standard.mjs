@@ -10,7 +10,20 @@ export const durations=['thisStrike','thisTurn','untilYourNextTurn','thisRound',
 export const attackTags=['Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Head','Improvised','Jump','Spin','Sweep','Thrust','Strike','Push'];
 export const limits=['oncePerTurn','oncePerRound','oncePerGame'];
 const price={draw:1,gainFocus:.5,heal:.5,dealDamage:1,modifyAttackPower:.5,modifyGuard:1,applyStatus:1,removeStatus:1};
-const statNames={Attack:'Attack Power',Defense:'Guard'};
+const statNames={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus'};
+// R22 (provisional): Weapons. Hands and Quality come from the frozen inventory; hidden durability (100) and quality wear
+// stay the existing engine rules. The Attack Bonus is the Weapon's lasting edge, contributed by the shared
+// paperfu.weaponContribution handler, which also counts as the qualifying use for wear.
+export const qualities=['Flimsy','Office Grade','Reinforced','Industrial'];
+export const keywords={
+ Reimburse:{families:['Weapon'],price:1,text:'Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).',
+  // Shared definition (redesign/full-library/design-contract.json, docs/lifesteal-design.md): after an actual Attack Hit of
+  // 2 or more HP, recover 1 HP, capped at Max HP; once per round. The engine has no limit shared by keyword across catalogs,
+  // so build.mjs allows one Reimburse catalog until it does (reported engine gap).
+  program:{id:'keyword-reimburse',trigger:'onHit',conditions:[{kind:'sourceStrikeHPDamage',operator:'>=',value:2}],limit:{per:'round',count:1,scope:'playerAndCatalog',ability:'keyword-reimburse'},action:'conditional',target:'self',then:[{action:'heal',target:'self',amount:1}]}},
+};
+const equipmentFamilies=new Set(['Weapon']);
+const equipmentTriggers=['onEquip','onHit','startOfYell','onHide'];
 const limitText={oncePerTurn:'Once per turn.',oncePerRound:'Once per round.',oncePerGame:'Once per game.'};
 const signed=n=>n>=0?'+'+n:String(n);
 const targetText=t=>({self:'yourself',opponent:'the opponent',allOpponents:'each opposing active fighter',attacker:'the attacker',defender:'the defender',chosenOpponent:'the chosen opponent'}[t]??t);
@@ -44,7 +57,7 @@ function conditionText(c,card){
   case 'firstAttackThisTurn':return 'this is your first Attack this turn';
   case 'attacksThisTurn':return card?.subtype==='Attack'?`this is your ${ordinal(c.amount)} or later Attack this turn`:`you have played at least ${c.amount} Attacks this turn`;
   case 'hasEquipment':return `${c.target==='opponent'?'the opponent has':'you have'} ${c.equipmentType==='Any'?'permanent Equipment':'an equipped '+c.equipmentType}`;
-  case 'attackZone':return 'this Attack is '+c.zone;
+  case 'attackZone':return (card?.subtype==='Attack'?'this Attack is ':'the Attack is ')+c.zone;
   case 'hpAtMostHalf':return 'you have half your maximum HP or less';
   case 'handSizeAtMost':return c.amount===0?'you have no cards in hand':`you have ${c.amount} or fewer cards in hand`;
   case 'handSizeAtLeast':return `you have ${c.amount} or more cards in hand`;
@@ -53,10 +66,16 @@ function conditionText(c,card){
   default:throw Error('Undeclared shared condition '+c.is);
  }
 }
+function equipmentText(card){
+ const hands=Number(card.stats.Hands),bonus=Number(card.stats['Attack Bonus']??0);
+ return [`${hands} Hand${hands===1?'':'s'}.`,...(bonus?[`While equipped: your Attacks get +${bonus} Power.`]:[]),...(card.keywords??[]).map(k=>keywords[k].text)];
+}
 export function rulesText(card){
- if(!card.abilities.length)return card.coreReminder??'No additional effect.';
- const names={onPlay:'As you play this',onHit:'On Hit',onBlock:'On Block',afterStrike:card.subtype==='Attack'?'After this Attack resolves':'After the Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
- return card.abilities.map(a=>`${names[a.when]}: ${a.if?.length?'if '+a.if.map(c=>conditionText(c,card)).join(' and ')+', ':''}${a.do.map(effectText).join('; then ')}. ${a.limit?limitText[a.limit]:''}`.trim()).join(' ');
+ const equipment=equipmentFamilies.has(card.subtype);
+ const head=equipment?equipmentText(card):[];
+ if(!card.abilities.length)return head.length?head.join(' '):card.coreReminder??'No additional effect.';
+ const names={onPlay:'As you play this',onHit:equipment?'When your Attack Hits':'On Hit',onBlock:'On Block',afterStrike:card.subtype==='Attack'?'After this Attack resolves':'After the Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
+ return [...head,...card.abilities.map(a=>`${names[a.when]}: ${a.if?.length?'if '+a.if.map(c=>conditionText(c,card)).join(' and ')+', ':''}${a.do.map(effectText).join('; then ')}. ${a.limit?limitText[a.limit]:''}`.trim())].join(' ');
 }
 function compileCondition(c,card,ability){
  switch(c.is){
@@ -94,7 +113,9 @@ function compileEffect(e){
 }
 export function compile(card){
  const kind=card.subtype;
- return card.abilities.map((a,i)=>{
+ const lasting=kind==='Weapon'&&Number(card.stats['Attack Bonus'])>0?[{id:'lasting-attack-bonus',trigger:'passive',action:'choice',target:'self',options:{handler:'paperfu.weaponContribution',amount:Number(card.stats['Attack Bonus']),component:'WeaponATK',scope:'whileEquipped',positiveContributionQualifiesForWear:true,remainsWhileExhausted:true}}]:[];
+ const keyworded=(card.keywords??[]).map(k=>structuredClone(keywords[k].program));
+ return [...lasting,...keyworded,...card.abilities.map((a,i)=>{
   let trigger={afterStrike:'afterResolve',startOfYell:'onInitiate',whileEquipped:'passive'}[a.when]??a.when;
   if(a.when==='onPlay'&&kind==='Attack')trigger='onAttackDeclared';
   if(a.when==='onPlay'&&kind==='Defense')trigger='onDefenseDeclared';
@@ -105,10 +126,10 @@ export function compile(card){
   if(a.do.length===1&&a.do[0].verb==='chooseOne')return {...compileEffect(a.do[0]),...common};
   assert.ok(!a.do.some(e=>e.verb==='chooseOne'),'Choice must be the sole effect of its ability, so the existing declaration window can ask it');
   return {...common,action:'conditional',target:'self',then:a.do.map(compileEffect)};
- });
+ })];
 }
 // Lead rulings R1-R21 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
-const familyBase={Attack:0,Defense:0,Kata:1}; // R1: Attack/Defense base 0. R18: Kata base 1.
+const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1}; // R1: Attack/Defense base 0. R18: Kata base 1. R22: Weapon base 1 (provisional).
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
 const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
@@ -149,17 +170,22 @@ export function costCheck(card){
  if(card.subtype==='Junk')return {arithmetic:'Junk: no purchased stat or ability',marketEquivalent:0,printedAcquisitionCost:null,exception:'Fixed starter-only Junk; not a Market purchase.'};
  if(card.starterCopies)return frozenStarterCostCheck(card);
  // R7/R19: Any zone costs +0.5 on an Attack (it picks its own zone) and +1 on a Defense or Reaction.
- const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?(opponentsTurn(card)?1:.5):0;
+ const equipment=equipmentFamilies.has(card.subtype);
+ // R22 (provisional): a lasting Weapon Attack Bonus costs 2 per point; two Hands take 0.5 off the base.
+ const stat=Number(card.stats?.[statNames[card.subtype]]??0)*(equipment?2:1),base=(familyBase[card.subtype]??card.provisionalBase)-(equipment&&Number(card.stats.Hands)===2?.5:0),zone=card.zone==='Any'?(opponentsTurn(card)?1:.5):0;
+ const keywordPrice=(card.keywords??[]).reduce((n,k)=>n+keywords[k].price,0);
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
  for(const [verb,value] of Object.entries(provisional)){assert.ok(verbs.includes(verb)&&price[verb]===undefined&&verb!=='applyStatus'&&verb!=='modifyAttackPower','Cannot override a supplied price');assert.ok(Number.isFinite(value)&&value>=0);}
  const effects=card.abilities.map(a=>{
   const priced=a.do.map(e=>({price:effectPrice(e,card,a,provisional),factor:conditionFactor(a,card,{ignoreTrigger:counterDamage(e,a,card)})}));
-  return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
+  // R22 (provisional): an Equipment trigger repeats all game, so it costs x1.5 unless it is once per game (onEquip happens once per equip).
+  const repeats=equipment&&a.when!=='onEquip'&&a.limit!=='oncePerGame'?1.5:1;
+  return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),...(repeats>1?{equipmentRepeatFactor:repeats}:{}),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)*repeats),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
  });
- const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+cross+premium),rounded=Math.ceil(raw);
- return {base,stat,zone,effects,...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} stat + ${zone} zone + ${effectTotal} effects${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
+ const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+keywordPrice+cross+premium),rounded=Math.ceil(raw);
+ return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${equipment?'lasting Attack Bonus':'stat'} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
 }
 // R5/R12: a draw counts as conditional only through a trigger or condition the player does not control.
 const playerControlled=c=>c.is==='firstAttackThisTurn'||(c.is==='attacksThisTurn'&&c.amount<=2);
@@ -168,6 +194,14 @@ export function validate(card){
  assert.ok(card.catalogId&&card.name&&card.type&&card.subtype,'Card identity incomplete');
  assert.ok(Array.isArray(card.abilities),'Abilities must be explicit data');
  const max=['Rare','Legendary'].includes(card.rarity)?3:2;
+ if(equipmentFamilies.has(card.subtype)){
+  assert.ok([1,2].includes(Number(card.stats.Hands)),'A Weapon needs 1 or 2 Hands from the inventory: '+card.catalogId);
+  assert.ok(qualities.includes(card.stats.Quality),'A Weapon needs an inventory Quality: '+card.catalogId);
+  // A positive Attack Bonus is the qualifying use that drives hidden durability wear; triggered abilities do not wear it.
+  assert.ok(Number.isInteger(card.stats['Attack Bonus'])&&card.stats['Attack Bonus']>=1&&card.stats['Attack Bonus']<=3,'Weapon Attack Bonus 1-3: '+card.catalogId);
+  for(const a of card.abilities)assert.ok(equipmentTriggers.includes(a.when),'R22: Weapon triggers are '+equipmentTriggers.join(', ')+' (the lasting bonus is the stat): '+card.catalogId);
+ }
+ for(const k of card.keywords??[])assert.ok(keywords[k]?.families.includes(card.subtype),'Unknown or misplaced keyword '+k);
  assert.ok(card.abilities.length<=max,'Ability budget exceeded: '+card.catalogId);
  const check=e=>{
   assert.ok(verbs.includes(e.verb),'Unknown verb '+e.verb);

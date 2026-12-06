@@ -1,8 +1,8 @@
-# Batch 04: the remaining 50 Katas
+# Batch 04: the next 50 Katas
 
 Authoritative source: `batches/04-katas-015-ppr002.json`, built by `batch-04.mjs` with the shared `authoring.mjs`. The IDs come from the frozen inventory in catalog order: DDB-KAT-CORE-015 to 062, then DDB-KAT-PPR-001 and 002. All 50 names, flavor texts and catalog IDs are kept. Abilities and costs are authored card by card; printed text and price are generated from the abilities.
 
-Progress is now 211 of 445: 11 starters, all 83 Attacks, all 53 Defenses and all 64 Katas. Canonical `content/cards.json` is still 597 records at v2.3 and was not changed.
+Progress is now 211 of 445: 11 starters, all 83 Attacks, all 53 Defenses and 64 of the 68 Katas. Correction (2026-12-06): this file first said all Katas were done. Four Katas, DDB-KAT-PPR-003 to 006, remain and are scheduled for batch 06. Canonical `content/cards.json` is still 597 records at v2.3 and was not changed.
 
 ## Rulings applied
 

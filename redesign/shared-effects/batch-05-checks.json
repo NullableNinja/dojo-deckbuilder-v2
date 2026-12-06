@@ -1,0 +1,517 @@
+{
+  "pass": true,
+  "source": "batches/05-weapons-ppr003-001-049.json",
+  "cards": 50,
+  "jsonComplete": 50,
+  "namesAndFlavorPreserved": 50,
+  "generatedWordingMatches": 50,
+  "sharedEffectsOnly": 50,
+  "perCardResolversAdded": 0,
+  "pricingExceptions": 3,
+  "interpreterSupported": 50,
+  "engineGaps": [],
+  "artworkWorkDeferred": true,
+  "balanceVerified": false,
+  "checks": [
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "subtype": "Weapon",
+      "cost": 6,
+      "Attack Bonus": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-037",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-038",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-039",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-040",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-041",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-042",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "subtype": "Weapon",
+      "cost": 4,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "subtype": "Weapon",
+      "cost": 3,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "subtype": "Weapon",
+      "cost": 5,
+      "Attack Bonus": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    }
+  ]
+}

@@ -8,7 +8,7 @@ const number=file.match(/batches\/(\d+)-/)[1];
 const cards=read('./'+file),baseline=new Map(read('./baseline-models.json').models.map(c=>[c.sourceCatalogId,c]));
 const exported=new Map(read('../exports/cards.json').cards.map(c=>[c.catalogId,c]));
 const programs=read('../../content/editions/second-printing/effects.json').programs;
-const stat={Attack:'Attack Power',Defense:'Guard'};
+const stat={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus'};
 assert.equal(new Set(cards.map(c=>c.catalogId)).size,cards.length);
 const checks=[];
 for(const c of cards){
@@ -18,7 +18,9 @@ for(const c of cards){
  assert.equal(c.cost,checked.costCheck.printedAcquisitionCost);
  assert.deepEqual(programs[c.catalogId],checked.effectProgram);
  const value=c.stats[stat[c.subtype]];
- if(c.subtype==='Kata'){assert.deepEqual(c.stats,{});assert.ok(c.abilities.length>=1,'A Kata has at least one effect');}else assert.ok(value>=1&&value<=5,'Printed stat range');
+ if(c.subtype==='Kata'){assert.deepEqual(c.stats,{});assert.ok(c.abilities.length>=1,'A Kata has at least one effect');}
+ else if(c.subtype==='Weapon'){assert.ok(value>=1&&value<=3,'Weapon Attack Bonus range');assert.equal(c.stats.Hands,base.hands,'Inventory Hands');assert.equal(c.stats.Quality,base.quality,'Inventory Quality');const card=exported.get(c.catalogId);assert.equal(String(card.stats.Hands),String(c.stats.Hands));assert.equal(card.stats.Quality,c.stats.Quality);assert.equal(Number(card.stats['Attack Bonus']),value);}
+ else assert.ok(value>=1&&value<=5,'Printed stat range');
  assert.ok(c.cost>=1&&c.cost<=9);
  assert.ok(!/DDB-|handler|resolver/.test(JSON.stringify(c.abilities)));
  checks.push({catalogId:c.catalogId,subtype:c.subtype,cost:c.cost,...(stat[c.subtype]?{[stat[c.subtype]]:value}:{}),nameAndFlavorPreserved:true,printedTextMatchesData:true,engineBlockers:checked.runtime.blockers,provisionalPricing:Boolean(c.pricingException)});
