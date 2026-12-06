@@ -1228,66 +1228,6 @@
       "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
     },
     {
-      "id": "paper-fu-proposal-ddb-con-ppr-003",
-      "name": "Form 27-B",
-      "cardType": "Item",
-      "subtype": "Consumable",
-      "category": "Consumable",
-      "rulesVersion": "v2.3",
-      "lineage": null,
-      "fpCost": 4,
-      "chiCost": null,
-      "focusValue": 0,
-      "zone": "—",
-      "timing": "Yell",
-      "rulesText": "Discard 1 other card from hand: apply Denied and Stapled to one opposing active fighter. Record High or Low for Stapled.",
-      "flavorText": "The first copy is mandatory. The second copy makes it mandatory.",
-      "tags": [
-        "Consumable",
-        "Denied",
-        "Stapled",
-        "Discard"
-      ],
-      "buildPaths": [
-        "Status Setup",
-        "Zone Control",
-        "Economy Control"
-      ],
-      "stats": {
-        "Value": "—"
-      },
-      "image": "/artwork/DDB-CON-PPR-003.png",
-      "sourceSheet": "v1.7 worklist · Paper-Fu review proposal",
-      "details": {
-        "Catalog ID": "DDB-CON-PPR-003",
-        "Catalog Order": 21,
-        "Card Name": "Form 27-B",
-        "Card Type": "Item",
-        "Subtype": "Consumable",
-        "Category": "Consumable",
-        "Focus Cost": 4,
-        "Focus Value": 0,
-        "Zone": "—",
-        "Timing": "Yell",
-        "Rules Text": "Discard 1 other card from hand: apply Denied and Stapled to one opposing active fighter. Record High or Low for Stapled.",
-        "Flavor Text": "The first copy is mandatory. The second copy makes it mandatory.",
-        "Availability": "Proposed",
-        "v2 Status": "Proposed",
-        "Rules Version": "v2.3",
-        "Design Purpose": "Pay a real extra card to burden the opponent’s next printed Focus gain and next Attack zone.",
-        "Playtest Focus": "Denied never cancels a play; Stapled allows its normal discard escape. Neither stacks with another token.",
-        "Trigger / Requirement": "RETURN THE WRONG FORM",
-        "Limit": "PAY A CARD · TWO DISTINCT SANCTIONS",
-        "Value": "—"
-      },
-      "deck": "Item Deck",
-      "catalogOrder": 21,
-      "catalogId": "DDB-CON-PPR-003",
-      "availability": "Proposed",
-      "v2Status": "Proposed",
-      "sourceRulesVersion": "paper-fu-combat-v3-playtest-01"
-    },
-    {
       "id": "core-character-glitterpunch",
       "name": "Glitterpunch",
       "cardType": "Character",
@@ -1320,7 +1260,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-013",
-        "Catalog Order": 22,
+        "Catalog Order": 21,
         "Card Name": "Glitterpunch",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1344,7 +1284,7 @@
         "Speed": 4
       },
       "deck": "Character Deck",
-      "catalogOrder": 22,
+      "catalogOrder": 21,
       "catalogId": "DDB-CHR-CORE-013",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1379,7 +1319,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-014",
-        "Catalog Order": 23,
+        "Catalog Order": 22,
         "Card Name": "Gramma Uppercut",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1403,7 +1343,7 @@
         "Speed": "2"
       },
       "deck": "Character Deck",
-      "catalogOrder": 23,
+      "catalogOrder": 22,
       "catalogId": "DDB-CHR-CORE-014",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1441,7 +1381,7 @@
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-009",
-        "Catalog Order": 24,
+        "Catalog Order": 23,
         "Card Name": "High Guard",
         "Card Type": "Starter",
         "Subtype": "Starter",
@@ -1463,7 +1403,7 @@
         "Starter Copies": 1
       },
       "deck": "Starter Deck",
-      "catalogOrder": 24,
+      "catalogOrder": 23,
       "catalogId": "DDB-STA-CORE-009",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1502,7 +1442,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-015",
-        "Catalog Order": 25,
+        "Catalog Order": 24,
         "Card Name": "Honorable Trash Panda",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1526,7 +1466,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 25,
+      "catalogOrder": 24,
       "catalogId": "DDB-CHR-CORE-015",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1564,7 +1504,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-016",
-        "Catalog Order": 26,
+        "Catalog Order": 25,
         "Card Name": "Ink Fist",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1588,7 +1528,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 26,
+      "catalogOrder": 25,
       "catalogId": "DDB-CHR-CORE-016",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1628,7 +1568,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-017",
-        "Catalog Order": 27,
+        "Catalog Order": 26,
         "Card Name": "Janitor Joe",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1652,7 +1592,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 27,
+      "catalogOrder": 26,
       "catalogId": "DDB-CHR-CORE-017",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1691,7 +1631,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-018",
-        "Catalog Order": 28,
+        "Catalog Order": 27,
         "Card Name": "Karatesaurus",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1715,7 +1655,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 28,
+      "catalogOrder": 27,
       "catalogId": "DDB-CHR-CORE-018",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1751,7 +1691,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-019",
-        "Catalog Order": 29,
+        "Catalog Order": 28,
         "Card Name": "Knuckleton the Brawler",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1775,7 +1715,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 29,
+      "catalogOrder": 28,
       "catalogId": "DDB-CHR-CORE-019",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1788,7 +1728,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-020",
-        "Catalog Order": 30,
+        "Catalog Order": 29,
         "Card Name": "Late Bell Lee",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1839,7 +1779,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 30,
+      "catalogOrder": 29,
       "catalogId": "DDB-CHR-CORE-020",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1852,7 +1792,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-021",
-        "Catalog Order": 31,
+        "Catalog Order": 30,
         "Card Name": "Librarian Lin",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -1901,7 +1841,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 31,
+      "catalogOrder": 30,
       "catalogId": "DDB-CHR-CORE-021",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -1939,7 +1879,7 @@
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-010",
-        "Catalog Order": 32,
+        "Catalog Order": 31,
         "Card Name": "Low Guard",
         "Card Type": "Starter",
         "Subtype": "Starter",
@@ -1961,7 +1901,7 @@
         "Starter Copies": 1
       },
       "deck": "Starter Deck",
-      "catalogOrder": 32,
+      "catalogOrder": 31,
       "catalogId": "DDB-STA-CORE-010",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -1974,7 +1914,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-022",
-        "Catalog Order": 33,
+        "Catalog Order": 32,
         "Card Name": "Margo Two-Forms",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2024,7 +1964,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 33,
+      "catalogOrder": 32,
       "catalogId": "DDB-CHR-CORE-022",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2060,7 +2000,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-023",
-        "Catalog Order": 34,
+        "Catalog Order": 33,
         "Card Name": "Master Bento Blitz",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2084,7 +2024,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 34,
+      "catalogOrder": 33,
       "catalogId": "DDB-CHR-CORE-023",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2124,7 +2064,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-024",
-        "Catalog Order": 35,
+        "Catalog Order": 34,
         "Card Name": "Master Mimen",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2148,7 +2088,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 35,
+      "catalogOrder": 34,
       "catalogId": "DDB-CHR-CORE-024",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2187,7 +2127,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-025",
-        "Catalog Order": 36,
+        "Catalog Order": 35,
         "Card Name": "Miss Direction",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2211,7 +2151,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 36,
+      "catalogOrder": 35,
       "catalogId": "DDB-CHR-CORE-025",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2224,7 +2164,7 @@
       "subtype": "Fighter",
       "category": "Fighter",
       "catalogId": "DDB-CHR-CORE-026",
-      "catalogOrder": 37,
+      "catalogOrder": 36,
       "deck": "Character Deck",
       "rulesVersion": "v2.3",
       "lineage": "Dojo Original",
@@ -2259,7 +2199,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-026",
-        "Catalog Order": 37,
+        "Catalog Order": 36,
         "Card Name": "Mr. Clip",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2318,7 +2258,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-027",
-        "Catalog Order": 38,
+        "Catalog Order": 37,
         "Card Name": "Paper Crane",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2342,7 +2282,7 @@
         "Speed": 4
       },
       "deck": "Character Deck",
-      "catalogOrder": 38,
+      "catalogOrder": 37,
       "catalogId": "DDB-CHR-CORE-027",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2355,7 +2295,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CMB-CORE-001",
-        "Catalog Order": 39,
+        "Catalog Order": 38,
         "Card Name": "Per My Last Elbow",
         "Card Type": "Combo",
         "Subtype": "Learned Combo",
@@ -2405,7 +2345,7 @@
       },
       "sourceSheet": "Base 500 Growth",
       "deck": "Combo Deck",
-      "catalogOrder": 39,
+      "catalogOrder": 38,
       "catalogId": "DDB-CMB-CORE-001",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -2445,7 +2385,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-028",
-        "Catalog Order": 40,
+        "Catalog Order": 39,
         "Card Name": "Punchline Pete",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2469,7 +2409,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 40,
+      "catalogOrder": 39,
       "catalogId": "DDB-CHR-CORE-028",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2505,7 +2445,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-029",
-        "Catalog Order": 41,
+        "Catalog Order": 40,
         "Card Name": "Ronin Reroll",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2529,7 +2469,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 41,
+      "catalogOrder": 40,
       "catalogId": "DDB-CHR-CORE-029",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2564,7 +2504,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-030",
-        "Catalog Order": 42,
+        "Catalog Order": 41,
         "Card Name": "Sensei Ducktape",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2588,7 +2528,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 42,
+      "catalogOrder": 41,
       "catalogId": "DDB-CHR-CORE-030",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2626,7 +2566,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-031",
-        "Catalog Order": 43,
+        "Catalog Order": 42,
         "Card Name": "Sentry Bobby",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2650,7 +2590,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 43,
+      "catalogOrder": 42,
       "catalogId": "DDB-CHR-CORE-031",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2686,7 +2626,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-032",
-        "Catalog Order": 44,
+        "Catalog Order": 43,
         "Card Name": "Sir Kixalot",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2710,7 +2650,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 44,
+      "catalogOrder": 43,
       "catalogId": "DDB-CHR-CORE-032",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2746,7 +2686,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-033",
-        "Catalog Order": 45,
+        "Catalog Order": 44,
         "Card Name": "Some guy named Steve",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2770,7 +2710,7 @@
         "Speed": "3"
       },
       "deck": "Character Deck",
-      "catalogOrder": 45,
+      "catalogOrder": 44,
       "catalogId": "DDB-CHR-CORE-033",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2810,7 +2750,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-034",
-        "Catalog Order": 46,
+        "Catalog Order": 45,
         "Card Name": "The Belt Collector",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2834,7 +2774,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 46,
+      "catalogOrder": 45,
       "catalogId": "DDB-CHR-CORE-034",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2872,7 +2812,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-035",
-        "Catalog Order": 47,
+        "Catalog Order": 46,
         "Card Name": "The Nerfhammer",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2896,7 +2836,7 @@
         "Speed": 2
       },
       "deck": "Character Deck",
-      "catalogOrder": 47,
+      "catalogOrder": 46,
       "catalogId": "DDB-CHR-CORE-035",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2936,7 +2876,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-036",
-        "Catalog Order": 48,
+        "Catalog Order": 47,
         "Card Name": "The Rebooter",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -2960,7 +2900,7 @@
         "Speed": 3
       },
       "deck": "Character Deck",
-      "catalogOrder": 48,
+      "catalogOrder": 47,
       "catalogId": "DDB-CHR-CORE-036",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -2973,7 +2913,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-037",
-        "Catalog Order": 49,
+        "Catalog Order": 48,
         "Card Name": "Three Squirrels in One Gi",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3023,7 +2963,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 49,
+      "catalogOrder": 48,
       "catalogId": "DDB-CHR-CORE-037",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3036,7 +2976,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-038",
-        "Catalog Order": 50,
+        "Catalog Order": 49,
         "Card Name": "Tia Three Gates",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3085,7 +3025,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 50,
+      "catalogOrder": 49,
       "catalogId": "DDB-CHR-CORE-038",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3098,7 +3038,7 @@
       "chiCost": null,
       "details": {
         "Catalog ID": "DDB-CHR-CORE-039",
-        "Catalog Order": 51,
+        "Catalog Order": 50,
         "Card Name": "Venue Val",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3149,7 +3089,7 @@
       },
       "sourceSheet": "Characters",
       "deck": "Character Deck",
-      "catalogOrder": 51,
+      "catalogOrder": 50,
       "catalogId": "DDB-CHR-CORE-039",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3162,7 +3102,7 @@
       "subtype": "Fighter",
       "category": "Fighter",
       "catalogId": "DDB-CHR-CORE-040",
-      "catalogOrder": 52,
+      "catalogOrder": 51,
       "deck": "Character Deck",
       "rulesVersion": "v2.3",
       "lineage": "Dojo Original",
@@ -3195,7 +3135,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-040",
-        "Catalog Order": 52,
+        "Catalog Order": 51,
         "Card Name": "Wavey Davey",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3250,7 +3190,7 @@
       "sourceSheet": "Characters",
       "details": {
         "Catalog ID": "DDB-CHR-CORE-041",
-        "Catalog Order": 53,
+        "Catalog Order": 52,
         "Card Name": "Whirlwind Wynn",
         "Card Type": "Character",
         "Subtype": "Fighter",
@@ -3274,7 +3214,7 @@
         "Speed": "4"
       },
       "deck": "Character Deck",
-      "catalogOrder": 53,
+      "catalogOrder": 52,
       "catalogId": "DDB-CHR-CORE-041",
       "availability": "Approved",
       "v2Status": "Approved",
@@ -3311,7 +3251,7 @@
       "sourceSheet": "Starter Pool",
       "details": {
         "Catalog ID": "DDB-STA-CORE-011",
-        "Catalog Order": 54,
+        "Catalog Order": 53,
         "Card Name": "Wild Swing",
         "Card Type": "Starter",
         "Subtype": "Starter",
@@ -3333,7 +3273,7 @@
         "Starter Copies": 1
       },
       "deck": "Starter Deck",
-      "catalogOrder": 54,
+      "catalogOrder": 53,
       "catalogId": "DDB-STA-CORE-011",
       "availability": "Proposed",
       "v2Status": "Proposed",
@@ -3343,25 +3283,23 @@
   "counts": {
     "Character": 41,
     "Starter": 11,
-    "Item": 1,
     "Combo": 1
   },
-  "total": 54,
+  "total": 53,
   "decks": [
     "Character Deck",
     "Combo Deck",
-    "Item Deck",
     "Starter Deck"
   ],
   "catalogSystem": {
     "description": "Version-independent type-specific Core IDs with a global alphabetical catalog order.",
-    "countedMainPool": 2,
+    "countedMainPool": 1,
     "excludedFromMainPool": {
       "Starter": 11,
       "Character": 41,
       "Boss": 0
     },
-    "fullCatalog": 54,
+    "fullCatalog": 53,
     "note": "Nonproduction proposal view. Canonical IDs are retained; PPR IDs are worklist candidates. See compatibility and completion sidecars. This is not the production catalog."
   },
   "economy": {

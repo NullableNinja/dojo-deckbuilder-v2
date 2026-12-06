@@ -7227,7 +7227,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.45
           }
         ],
@@ -7265,7 +7265,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -7301,7 +7301,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7335,7 +7335,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7369,7 +7369,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7403,7 +7403,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7437,7 +7437,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -7471,14 +7471,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7505,7 +7505,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -7544,7 +7544,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -7578,7 +7578,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7612,7 +7612,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7646,7 +7646,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -7680,14 +7680,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7715,14 +7715,14 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           },
           {
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7756,13 +7756,13 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 5.25,
+        "total": 6,
         "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.75 effects = 5.25 -> 6",
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.5 effects = 6 -> 6",
         "printedAcquisitionCost": 6
       },
       "namePreserved": true,
@@ -7790,7 +7790,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7824,7 +7824,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -7858,14 +7858,14 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.75,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7892,7 +7892,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -7926,7 +7926,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.6
           }
         ],
@@ -7960,7 +7960,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -7994,7 +7994,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8052,14 +8052,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5.5,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8086,14 +8086,14 @@
             "when": "onHide",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8120,7 +8120,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8154,7 +8154,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -8193,7 +8193,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8227,7 +8227,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -8261,7 +8261,7 @@
             "when": "onHit",
             "base": 1.2,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.44
           }
         ],
@@ -8295,7 +8295,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -8329,7 +8329,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -8361,9 +8361,9 @@
         "effects": [
           {
             "when": "startOfYell",
-            "base": 1.2,
+            "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 3,
             "total": 1.8
           }
         ],
@@ -8397,7 +8397,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8431,7 +8431,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8465,7 +8465,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8499,14 +8499,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5.5,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8533,7 +8533,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8567,7 +8567,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8601,7 +8601,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8635,14 +8635,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8666,17 +8666,16 @@
         "zone": 0,
         "effects": [
           {
-            "when": "onHide",
-            "base": 0.5,
-            "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.6
+            "when": "onEquip",
+            "base": 1.5,
+            "conditionFactor": 1,
+            "total": 1.5
           }
         ],
-        "total": 3.6,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8703,7 +8702,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -8742,7 +8741,7 @@
             "when": "onHit",
             "base": 2.2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.98
           }
         ],
@@ -8776,7 +8775,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -8810,7 +8809,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -8844,7 +8843,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -8906,7 +8905,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9083,7 +9082,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9119,7 +9118,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9153,7 +9152,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9187,7 +9186,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9221,7 +9220,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9262,7 +9261,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -9296,7 +9295,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9330,7 +9329,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9364,7 +9363,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -9403,7 +9402,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.6
           }
         ],
@@ -9439,14 +9438,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9473,7 +9472,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9507,7 +9506,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9541,7 +9540,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9575,7 +9574,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -9609,14 +9608,14 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.75,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9643,14 +9642,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9677,7 +9676,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -9713,7 +9712,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -9773,14 +9772,14 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 2.75,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.75 effects = 2.75 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9807,16 +9806,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.7,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 2.7,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9843,16 +9842,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.9,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.9 -> 5",
-        "printedAcquisitionCost": 5
+        "qualityAdjustment": 1,
+        "total": 5.4,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 1 Reinforced = 5.4 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -9929,16 +9928,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.7,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 2.7,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10000,15 +9999,15 @@
             "when": "onBlock",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.6,
+        "qualityAdjustment": 0.75,
+        "total": 4.85,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.5 Reinforced = 4.6 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10031,10 +10030,10 @@
         "zone": 0,
         "effects": [],
         "quality": "Industrial",
-        "qualityAdjustment": 1,
-        "total": 5.5,
+        "qualityAdjustment": 1.5,
+        "total": 6,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1 Industrial = 5.5 -> 6",
+        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1.5 Industrial = 6 -> 6",
         "printedAcquisitionCost": 6
       },
       "namePreserved": true,
@@ -10062,7 +10061,7 @@
             "when": "onBlock",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -10093,10 +10092,10 @@
         "zone": 0,
         "effects": [
           {
-            "when": "onHide",
+            "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -10130,16 +10129,16 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.25,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.75 effects - 1 Flimsy = 3.25 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects - 2 Flimsy = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10164,9 +10163,9 @@
         "effects": [
           {
             "when": "startOfYell",
-            "base": 1.2,
+            "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 3,
             "total": 1.8
           }
         ],
@@ -10200,7 +10199,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -10236,15 +10235,15 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.45,
+        "qualityAdjustment": 0.75,
+        "total": 4.7,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10272,7 +10271,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -10290,8 +10289,10 @@
     },
     {
       "catalogId": "DDB-DEQ-CORE-018",
-      "abilities": 0,
-      "effects": [],
+      "abilities": 1,
+      "effects": [
+        1
+      ],
       "runtime": {
         "status": "interpreter-supported",
         "blockers": [],
@@ -10301,11 +10302,19 @@
         "base": 1,
         "stat": 3,
         "zone": 0,
-        "effects": [],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 4.9,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0.9 effects = 4.9 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10323,15 +10332,15 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 5,
+        "stat": 7.5,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "qualityAdjustment": -2,
+        "total": 6.5,
+        "marketEquivalent": 7,
+        "arithmetic": "1 base + 7.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 6.5 -> 7",
+        "printedAcquisitionCost": 7
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10355,17 +10364,17 @@
         "zone": 0,
         "effects": [
           {
-            "when": "startOfYell",
+            "when": "onBlock",
             "base": 1.5,
-            "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 2.25
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.8
           }
         ],
-        "total": 4.25,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 2.25 effects = 4.25 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 3.8,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -10397,7 +10406,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -10433,15 +10442,15 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
         "quality": "Reinforced",
         "qualityAdjustment": 0.5,
-        "total": 4.25,
+        "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects + 0.5 Reinforced = 4.25 -> 5",
+        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10493,15 +10502,15 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.45,
+        "qualityAdjustment": 0.75,
+        "total": 4.7,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -10513,7 +10522,7 @@
       "catalogId": "DDB-GEA-CORE-001",
       "abilities": 1,
       "effects": [
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -10526,17 +10535,16 @@
         "zone": 0,
         "effects": [
           {
-            "when": "startOfYell",
-            "base": 0.5,
+            "when": "onEquip",
+            "base": 1.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "total": 1.5
           }
         ],
-        "total": 1.75,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
-        "printedAcquisitionCost": 2
+        "total": 2.5,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10555,7 +10563,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 0.5,
+        "base": 0,
         "stat": 0,
         "zone": 0,
         "effects": [
@@ -10563,13 +10571,14 @@
             "when": "onPlay",
             "base": 2.5,
             "conditionFactor": 0.8,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -10588,7 +10597,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 0.5,
+        "base": 0,
         "stat": 0,
         "zone": 0,
         "effects": [
@@ -10596,13 +10605,14 @@
             "when": "onPlay",
             "base": 2,
             "conditionFactor": 1,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,

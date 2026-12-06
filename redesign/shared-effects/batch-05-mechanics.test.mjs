@@ -67,10 +67,11 @@ test('start of Yell: the paper katana prepares +2 for the first Attack, and the 
 test('start of Yell: the antlers remove your Stapled before you declare',()=>{
  const s=setupEquipped(['DDB-WPN-CORE-013']);s.game.giveStatus(s.me,'Stapled',1,{zone:'Low'});assert.equal(s.game.statusStacks(s.me,'Stapled'),1);s.toYell();assert.equal(s.game.statusStacks(s.me,'Stapled'),0);
 });
-test('Hide: the support brick heals 1, and the patience stick heals 1 more only when two cards are still in hand',()=>{
- for(const [held,healed] of [[2,2],[1,1]]){const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-018');equip(game,me,'DDB-WPN-CORE-042');me.hp=20;for(let i=0;i<held;i++)give(game,me,JUNK);
-  for(let i=0;game.activePlayer===me.id&&i<5;i++)game.applyAction({type:'pass',playerId:me.id});
-  assert.equal(me.hp,20+healed,String(held));}
+test('Hide: the support brick heals 1; the patience stick books Rush Order only when equipped',()=>{
+ const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-018');me.hp=20;
+ for(let i=0;game.activePlayer===me.id&&i<5;i++)game.applyAction({type:'pass',playerId:me.id});
+ assert.equal(me.hp,21);
+ const s=setupEquipped([]);const stick=give(s.game,s.me,'DDB-WPN-CORE-042');assert.ok(s.game.applyAction({type:'play-card',playerId:s.me.id,cardId:stick.instanceId}));settle(s.game);assert.equal(s.game.statusStacks(s.me,'Rush Order'),1);
 });
 test('Hits on a stapled or inked opponent pay their conditional draws, limited once per turn',()=>{
  const {game,me,them}=setup();equip(game,me,'DDB-WPN-CORE-047');game.giveStatus(them,'Ink Blot',2);let hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand+1);hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand);

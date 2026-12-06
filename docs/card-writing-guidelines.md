@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R32)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R37)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -215,6 +215,15 @@ them; the batch builders cannot produce a card that breaks them.
 - **R31 Reimburse at full HP.** A Reimburse that would heal 0 does not spend the round's use (gated by the existing
   `missingHP` condition).
 - **R32 Near-identical cards** in the same family need a price gap of at least 0.5 or a differentiating rider.
+- **R33 Rider lifetime.** Wear comes only from Attack Bonus or Armor DEF use, so start-of-Yell and Hide riders on
+  Equipment, and every Gear trigger, cost ×3 (all game) instead of ×1.5, until the engine has a shared qualifying-use flag.
+- **R34 Consumables.** Base 0 and ×0.75 on effects (one use, then back to the box). They print no limit.
+- **R35 Quality × coverage.** Any-zone Armor doubles its Quality adjustment (Flimsy −2, Reinforced +1, Industrial +2);
+  two-zone Armor ×1.5; Weapons and single-zone Armor as R29.
+- **R36 Zone cycles.** A different zone gate differentiates two otherwise-identical cards only inside a deliberate zone
+  cycle of at most three cards; otherwise add a real rider.
+- **R37 Validator.** No on-Hit or after-strike condition on the target's Crumpled or Laminate (the Hit consumes or tears
+  them). Renewable resources on Gear only `onEquip` or once per game until Gear wears; Gear exports no Quality rail.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

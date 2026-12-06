@@ -78,3 +78,42 @@ Progress is now 311 of 445. All 83 Attacks, 53 Defenses, 68 Katas and 69 Weapons
 ## Next batch
 
 DDB-DEQ-CORE-025 to 046, DDB-DEQ-PPR-001 to 003, DDB-GEA-CORE-002 to 024, DDB-GEA-PPR-001 and DDB-CON-PPR-003. These are the last cards with existing artwork.
+
+## Amended after review round 6 (2026-12-06)
+
+Rulings R33–R37 were added (guidelines section 8):
+
+- **R33.** Start-of-Yell and Hide riders on Equipment, and every Gear trigger, cost ×3.
+- **R34.** Consumables are base 0 at ×0.75 and print no limit.
+- **R35.** Armor's Quality adjustment scales with coverage.
+- **R36.** Zone gates differentiate only inside a cycle of at most three cards.
+- **R37.** No on-Hit check of Crumpled or Laminate; renewable Gear effects only on equip; no Gear Quality rail.
+
+Fixes:
+
+- **Red Pen (blocker):** now pays off an opponent's Paper Cut.
+- **Carbon Copy Clip:** 2 Focus and +1 on the next Attack when equipped.
+- **Inspection-Grade Headgear:** its Defense search moved to On Block.
+- **Emergency Exit Sign:** its Barrier moved to On Block.
+- **Fire-Code Vest:** removes 1 Scorch.
+- **Helmet Made of Smaller Helmets:** gains a High-Block Barrier.
+- **Inflatable Sumo Suit:** now Any Armor DEF 3 (Rare, 7).
+- **Consumables:** repriced (Emergency Coffee and Toner Cloud are 2), and Coffee no longer prints a limit.
+- **Batch 05 under R33:** Correction-Tape Batons now remove 1 Ink Blot. Parking-Lot Patience Stick books Rush Order when equipped. Leaky Fountain Pen and the start-of-Yell Weapons are repriced.
+
+Zone cycles (R36):
+
+| Status | Cycle |
+|---|---|
+| Stapled | High 003, Mid 050, Low 057 |
+| Denied | High 002, Mid 004, Low 051 |
+| Paper Cut | High 031, Low 056 |
+| Wet Floor | Mid 063, Low 052 (Dojo Mop 014 adds a draw) |
+| Scorch | Mid 006, Low 046 |
+| Laminate | High 049, Mid 053 |
+| Crumpled | Mid 010, Low 016 |
+
+Known digital divergences: these cards print correctly for the tabletop, but the engine does not yet count Armor Hands or Gear wear.
+
+- Buckler (DEQ-004), Emergency Clipboard (DEQ-011) and Dojo Door (DEQ-010) print their Hands, but the engine does not count Armor against free Hands. Empty-Hand Expense Account (KAT-016) and Provisional Equipment Seminar (KAT-046) read free Hands, so they can see more free Hands than the tabletop would.
+- Gear has no durability.

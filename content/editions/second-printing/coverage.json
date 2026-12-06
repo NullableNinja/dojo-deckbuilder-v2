@@ -8577,7 +8577,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHide",
+          "onBlock",
           "passive"
         ],
         "actions": [
@@ -8592,7 +8592,8 @@
           "Barrier"
         ],
         "conditions": [
-          "currentHPAtMostHalfMax"
+          "currentHPAtMostHalfMax",
+          "ownTurn"
         ],
         "resolvers": []
       }
@@ -8744,16 +8745,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
+          "onBlock",
           "passive"
         ],
         "actions": [
-          "choice"
+          "applyStatus",
+          "choice",
+          "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Barrier"
+        ],
+        "conditions": [
+          "attackZone",
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -8786,7 +8795,7 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate",
+          "onBlock",
           "passive"
         ],
         "actions": [
@@ -8798,7 +8807,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "ownTurn"
+        ],
         "resolvers": []
       }
     },
@@ -9765,11 +9776,12 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate"
+          "onEquip"
         ],
         "actions": [
           "conditional",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -16362,21 +16374,21 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onHide",
+          "onEquip",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "conditional",
-          "heal"
+          "conditional"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [],
-        "conditions": [
-          "handSizeAtDeclaration"
+        "statuses": [
+          "Rush Order"
         ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -17120,7 +17132,8 @@
           "self"
         ],
         "statuses": [
-          "Crumpled"
+          "Crumpled",
+          "Paper Cut"
         ],
         "conditions": [
           "hasStatus"

@@ -7,8 +7,8 @@
   "existing": 62,
   "candidates": 9,
   "retunesIncluded": 7,
-  "completedArtwork": 1,
-  "pendingFreshIllustrations": 70,
+  "completedArtwork": 0,
+  "pendingFreshIllustrations": 71,
   "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -52,7 +52,7 @@
         "sourceCatalogId": "DDB-CON-CORE-001",
         "name": "Emergency Coffee",
         "type": "Consumable",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "zone": "—",
@@ -66,8 +66,8 @@
           "Catch-Up"
         ],
         "triggerLabel": "ON PLAY",
-        "limitLabel": "ONCE / TURN",
-        "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
+        "limitLabel": "NO LIMIT",
+        "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus.",
         "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
         "flavor": "Not approved for human consumption. Approved for this deadline.",
         "decision": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
@@ -102,11 +102,6 @@
                 "operator": "<="
               }
             ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
@@ -177,14 +172,13 @@
                 "amount": 1,
                 "target": "self"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0.5,
+          "base": 0,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -192,13 +186,14 @@
               "when": "onPlay",
               "base": 2.5,
               "conditionFactor": 0.8,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "printedAcquisitionCost": 2
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -9042,7 +9037,7 @@
         "artCastIds": [],
         "sourceCatalogId": "DDB-CON-PPR-001",
         "name": "Toner Cloud",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Yell",
         "triggerLabel": "ON PLAY",
@@ -9119,7 +9114,7 @@
         "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 0.5,
+          "base": 0,
           "stat": 0,
           "zone": 0,
           "effects": [
@@ -9127,13 +9122,14 @@
               "when": "onPlay",
               "base": 2,
               "conditionFactor": 1,
-              "total": 2
+              "lifetimeFactor": 0.75,
+              "total": 1.5
             }
           ],
-          "total": 2.5,
-          "marketEquivalent": 3,
-          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "printedAcquisitionCost": 2
         },
         "artNeedsRevision": true,
         "detailsPending": false,
@@ -9277,108 +9273,136 @@
       "card": {
         "id": "PF-CP003",
         "artFile": "ddb-con-ppr-003__art-v1.png",
-        "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "artMode": "object",
         "artCastIds": [],
         "sourceCatalogId": "DDB-CON-PPR-003",
         "name": "Form 27-B",
-        "cost": 4,
-        "focus": 0,
+        "cost": 3,
+        "focus": 1,
         "timing": "Yell",
-        "triggerLabel": "RETURN THE WRONG FORM",
-        "limitLabel": "PAY A CARD · TWO DISTINCT SANCTIONS",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
-            "label": "Apply",
+            "label": "Gain",
             "value": "Denied",
-            "role": "power"
+            "role": "utility"
           },
           {
-            "label": "Zone lock",
-            "value": "H / L",
-            "role": "zone"
+            "label": "Gain",
+            "value": "Stapled",
+            "role": "utility"
           }
         ],
-        "rules": "Discard 1 other card from hand: apply Denied and Stapled to one opposing active fighter. Record High or Low for Stapled.",
+        "rules": "When you use this: give the opponent 1 Denied; then give the opponent 1 Stapled, recording Low.",
         "tags": [
           "Consumable",
           "Denied",
-          "Stapled",
-          "Discard"
+          "Stapled"
         ],
         "archetypes": [
-          "Status Setup",
-          "Zone Control",
-          "Economy Control"
+          "Control",
+          "Stapled"
         ],
         "flavor": "The first copy is mandatory. The second copy makes it mandatory.",
-        "decision": "Pay a real extra card to burden the opponent’s next printed Focus gain and next Attack zone.",
-        "weakness": "Denied never cancels a play; Stapled allows its normal discard escape. Neither stacks with another token.",
-        "ruling": "The discard is mandatory and paid before application. Choose the same active target for both statuses. Denied consumes on the next positive own-turn printed Focus gain; Stapled keeps its normal legal-zone restriction and discard escape. Return this to Supply.",
-        "example": "Discard a spare card, apply Denied and Stapled High. The target may discard to escape High; doing so does not also remove Denied.",
+        "decision": "The first copy is mandatory, the second makes it mandatory: Denied and a Low staple in one form.",
+        "weakness": "Both are small one-turn constraints; Stapled can be removed by discarding a card.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Use it: the opponent gets Denied and Stapled recording Low.",
         "artBrief": "Two blank ivory office forms are held at their upper corners by a brass staple against an upright manila divider. A round navy seal rests beside them; a gray form folds into a charcoal discard tray as payment. Material geometry, cut paper/felt, deep soft shadows; no words, numbers, bands, people or UI; transparent 4:3.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": [
+            "then": [
               {
-                "label": "File the attachments",
-                "costs": [
-                  {
-                    "action": "discard",
-                    "target": "self",
-                    "amount": 1,
-                    "options": {
-                      "from": "hand",
-                      "otherThanSource": true,
-                      "controllerChooses": true
-                    }
-                  }
-                ],
-                "effects": [
-                  {
-                    "action": "applyStatus",
-                    "target": "opponent",
-                    "amount": 1,
-                    "status": "Denied"
-                  },
-                  {
-                    "action": "applyStatus",
-                    "target": "opponent",
-                    "amount": 1,
-                    "status": "Stapled"
-                  },
-                  {
-                    "action": "chooseZone",
-                    "target": "opponent",
-                    "options": {
-                      "forStatus": "Stapled",
-                      "zones": [
-                        "High",
-                        "Low"
-                      ]
-                    }
-                  }
-                ]
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Denied"
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Stapled",
+                "options": {
+                  "zone": "Low"
+                }
               }
             ]
           }
         ],
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "playWindows": [
           "Yell"
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit program is a proposed implementation plan, not verified runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Denied",
+            "role": "utility"
+          },
+          {
+            "label": "Gain",
+            "value": "Stapled",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Denied"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Stapled",
+                "zone": "Low"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0.5,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -9386,11 +9410,11 @@
       "newPng": "output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
       "comparisonPng": "output/comparisons/DDB-CON-PPR-003__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Consumables",
-      "pngReady": true,
-      "renderFingerprint": "c0dd1e510fe194e20da438c539f1156c51e271463bf87136d9e1296c40e63130",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -10178,7 +10202,7 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 1,
+  "pngReady": 0,
   "jsonOnlyUpdate": true,
   "printExportsDeferred": true
 }

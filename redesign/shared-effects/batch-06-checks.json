@@ -152,7 +152,7 @@
     {
       "catalogId": "DDB-WPN-CORE-060",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -202,7 +202,7 @@
     {
       "catalogId": "DDB-WPN-CORE-065",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -212,7 +212,7 @@
     {
       "catalogId": "DDB-WPN-PPR-001",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -252,7 +252,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-002",
       "subtype": "Defense Equipment",
-      "cost": 3,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -262,7 +262,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-003",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 3,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -272,7 +272,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-004",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -302,7 +302,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-007",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 3,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -362,7 +362,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-013",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 3,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -412,7 +412,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-018",
       "subtype": "Defense Equipment",
-      "cost": 4,
+      "cost": 5,
       "Armor DEF": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -422,8 +422,8 @@
     {
       "catalogId": "DDB-DEQ-CORE-019",
       "subtype": "Defense Equipment",
-      "cost": 5,
-      "Armor DEF": 2,
+      "cost": 7,
+      "Armor DEF": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -432,7 +432,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-020",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 4,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -482,7 +482,7 @@
     {
       "catalogId": "DDB-GEA-CORE-001",
       "subtype": "Gear",
-      "cost": 2,
+      "cost": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -491,7 +491,7 @@
     {
       "catalogId": "DDB-CON-CORE-001",
       "subtype": "Consumable",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -500,7 +500,7 @@
     {
       "catalogId": "DDB-CON-PPR-001",
       "subtype": "Consumable",
-      "cost": 3,
+      "cost": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

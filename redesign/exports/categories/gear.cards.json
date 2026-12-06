@@ -195,21 +195,20 @@
         "Card Type": "Item",
         "Subtype": "Gear",
         "Category": "Gear",
-        "Focus Cost": 2,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip",
-        "Rules Text": "Accessory. At the start of your Yell: gain 1 Focus. Once per turn.",
+        "Rules Text": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "A second opinion, held together under pressure.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "A second opinion held together under pressure: the clip copies 1 Focus at the start of every Yell.",
-        "Playtest Focus": "Gear has no stat; the Focus is limited once per turn; the Accessory slot is exclusive.",
-        "Trigger / Requirement": "START OF YELL",
+        "Design Purpose": "A second opinion held together under pressure: clipping it on copies 2 Focus and readies the next Attack.",
+        "Playtest Focus": "It pays once, when equipped (R37: Gear does not wear yet).",
+        "Trigger / Requirement": "ON EQUIP",
         "Limit": "ONCE / TURN",
-        "Slot": "Accessory",
-        "Quality": "Office Grade"
+        "Slot": "Accessory"
       },
       "buildPaths": [
         "Economy",
@@ -220,11 +219,11 @@
       "cardType": "Item",
       "subtype": "Gear",
       "category": "Gear",
-      "fpCost": 2,
+      "fpCost": 3,
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip",
-      "rulesText": "Accessory. At the start of your Yell: gain 1 Focus. Once per turn.",
+      "rulesText": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "A second opinion, held together under pressure.",
       "tags": [
         "Gear",
@@ -232,8 +231,7 @@
         "Focus"
       ],
       "stats": {
-        "Slot": "Accessory",
-        "Quality": "Office Grade"
+        "Slot": "Accessory"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Item Deck",

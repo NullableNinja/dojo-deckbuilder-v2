@@ -1290,7 +1290,7 @@
       "source": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
       "output": "redesign/artwork/DDB-CON-PPR-003.png",
       "imageUrl": "/artwork/DDB-CON-PPR-003.png",
-      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+      "cardPng": null,
       "retained": false
     },
     {

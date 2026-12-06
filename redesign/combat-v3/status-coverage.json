@@ -79,7 +79,7 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Barrier": {
-      "printedApplicationCandidates": 18,
+      "printedApplicationCandidates": 19,
       "catalogIds": [
         "DDB-ATK-CORE-018",
         "DDB-ATK-CORE-052",
@@ -94,6 +94,7 @@
         "DDB-DEF-PPR-002",
         "DDB-DEQ-CORE-003",
         "DDB-DEQ-CORE-012",
+        "DDB-DEQ-CORE-018",
         "DDB-DEQ-CORE-021",
         "DDB-DEQ-CORE-036",
         "DDB-DEQ-PPR-002",
@@ -103,7 +104,7 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 21,
+      "printedApplicationCandidates": 22,
       "catalogIds": [
         "DDB-ATK-CORE-022",
         "DDB-CON-CORE-006",
@@ -125,7 +126,8 @@
         "DDB-KAT-CORE-044",
         "DDB-KAT-CORE-060",
         "DDB-RIT-CORE-010",
-        "DDB-RIT-PPR-002"
+        "DDB-RIT-PPR-002",
+        "DDB-WPN-CORE-042"
       ],
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },

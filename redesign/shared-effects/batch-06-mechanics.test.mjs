@@ -48,8 +48,8 @@ test('Armor "When your Defense card Blocks" fires on a Block, not when the weare
  const a=setup();a.me.tempo=false;equip(a.game,a.them,'DDB-DEQ-CORE-009');const guard=give(a.game,a.them,'DDB-STA-CORE-009');playAttack(a.game,a.me,JAB,{defense:guard});assert.equal(event(a.game).damage,0);assert.equal(a.game.statusStacks(a.me,'Scorch'),1);
  const b=setup();b.me.tempo=false;equip(b.game,b.me,'DDB-DEQ-CORE-009');b.them.def=50;playAttack(b.game,b.me,JAB);assert.equal(event(b.game).damage,0);assert.equal(b.game.statusStacks(b.them,'Scorch'),0);
 });
-test('Gear: the carbon copy clip adds 1 Focus at the start of each Yell',()=>{
- const s=setupEquipped(['DDB-GEA-CORE-001']);const focus=s.me.focus;s.toYell();assert.equal(s.me.focus,focus+1);
+test('Gear: the carbon copy clip pays 2 Focus and +1 when equipped (R37)',()=>{
+ const s=setupEquipped([]);const clip=give(s.game,s.me,'DDB-GEA-CORE-001');const focus=s.me.focus;assert.ok(s.game.applyAction({type:'play-card',playerId:s.me.id,cardId:clip.instanceId}));settle(s.game);assert.ok(s.me.focus>=focus+2);s.toYell();playAttack(s.game,s.me,JAB);assert.equal(event(s.game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value,1);
 });
 test('start of Yell on Weapons: the leaky pen inks the opponent and the capped opener peels your Laminate',()=>{
  const s=setupEquipped(['DDB-WPN-PPR-001','DDB-WPN-CORE-060']);s.game.giveStatus(s.me,'Laminate',1);assert.equal(s.game.statusStacks(s.me,'Laminate'),1);s.toYell();

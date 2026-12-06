@@ -86,7 +86,7 @@
     {
       "catalogId": "DDB-WPN-CORE-007",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -146,7 +146,7 @@
     {
       "catalogId": "DDB-WPN-CORE-013",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -196,7 +196,7 @@
     {
       "catalogId": "DDB-WPN-CORE-018",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -256,7 +256,7 @@
     {
       "catalogId": "DDB-WPN-CORE-024",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -266,7 +266,7 @@
     {
       "catalogId": "DDB-WPN-CORE-025",
       "subtype": "Weapon",
-      "cost": 5,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -386,7 +386,7 @@
     {
       "catalogId": "DDB-WPN-CORE-037",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 6,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -426,7 +426,7 @@
     {
       "catalogId": "DDB-WPN-CORE-041",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
@@ -436,7 +436,7 @@
     {
       "catalogId": "DDB-WPN-CORE-042",
       "subtype": "Weapon",
-      "cost": 4,
+      "cost": 5,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,

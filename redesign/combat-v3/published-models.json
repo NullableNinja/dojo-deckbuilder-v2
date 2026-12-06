@@ -35059,7 +35059,7 @@
       "sourceCatalogId": "DDB-CON-CORE-001",
       "name": "Emergency Coffee",
       "type": "Consumable",
-      "cost": 3,
+      "cost": 2,
       "focus": 1,
       "timing": "Yell",
       "zone": "—",
@@ -35073,8 +35073,8 @@
         "Catch-Up"
       ],
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
-      "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
+      "limitLabel": "NO LIMIT",
+      "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus.",
       "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
       "flavor": "Not approved for human consumption. Approved for this deadline.",
       "decision": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
@@ -35109,11 +35109,6 @@
               "operator": "<="
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -35184,14 +35179,13 @@
               "amount": 1,
               "target": "self"
             }
-          ],
-          "limit": "oncePerTurn"
+          ]
         }
       ],
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
-        "base": 0.5,
+        "base": 0,
         "stat": 0,
         "zone": 0,
         "effects": [
@@ -35199,13 +35193,14 @@
             "when": "onPlay",
             "base": 2.5,
             "conditionFactor": 0.8,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
       },
       "artNeedsRevision": true,
       "detailsPending": false,
@@ -35696,7 +35691,7 @@
       "artCastIds": [],
       "sourceCatalogId": "DDB-CON-PPR-001",
       "name": "Toner Cloud",
-      "cost": 3,
+      "cost": 2,
       "focus": 1,
       "timing": "Yell",
       "triggerLabel": "ON PLAY",
@@ -35773,7 +35768,7 @@
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
-        "base": 0.5,
+        "base": 0,
         "stat": 0,
         "zone": 0,
         "effects": [
@@ -35781,13 +35776,14 @@
             "when": "onPlay",
             "base": 2,
             "conditionFactor": 1,
-            "total": 2
+            "lifetimeFactor": 0.75,
+            "total": 1.5
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 1.5,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "printedAcquisitionCost": 2
       },
       "artNeedsRevision": true,
       "detailsPending": false,
@@ -43588,7 +43584,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Breakroom Apron Plating",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Chest. Mid Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
@@ -43754,14 +43750,14 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 2.75,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 0.75 effects = 2.75 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -43772,7 +43768,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Bubble Wrap Gi",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Chest. Any Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Barrier.",
@@ -43941,16 +43937,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.7,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 2.7,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
+        "printedAcquisitionCost": 3
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -43961,7 +43957,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Buckler",
-      "cost": 5,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "1 Hand. Any Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
@@ -44142,16 +44138,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.9,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 0.5 Reinforced = 4.9 -> 5",
-        "printedAcquisitionCost": 5
+        "qualityAdjustment": 1,
+        "total": 5.4,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.9 effects + 1 Reinforced = 5.4 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -44450,7 +44446,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Cardboard Cutout of Yourself",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card. Once per turn.",
@@ -44623,16 +44619,16 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.7,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 1 Flimsy = 3.7 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 2.7,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.2 effects - 2 Flimsy = 2.7 -> 3",
+        "printedAcquisitionCost": 3
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -45011,15 +45007,15 @@
             "when": "onBlock",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.6,
+        "qualityAdjustment": 0.75,
+        "total": 4.85,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.5 Reinforced = 4.6 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.35 effects + 0.75 Reinforced = 4.85 -> 5",
         "printedAcquisitionCost": 5
       },
       "detailsPending": false,
@@ -45165,10 +45161,10 @@
         "zone": 0,
         "effects": [],
         "quality": "Industrial",
-        "qualityAdjustment": 1,
-        "total": 5.5,
+        "qualityAdjustment": 1.5,
+        "total": 6,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1 Industrial = 5.5 -> 6",
+        "arithmetic": "1 base + 3.5 lasting Armor DEF + 0 zone + 0 effects + 1.5 Industrial = 6 -> 6",
         "printedAcquisitionCost": 6
       },
       "detailsPending": false,
@@ -45364,7 +45360,7 @@
             "when": "onBlock",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -45385,7 +45381,7 @@
       "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, gain 1 Barrier.",
+      "rules": "Accessory. Any Armor DEF 1 while equipped. When your Defense card Blocks: if you have half your maximum HP or less, gain 1 Barrier.",
       "flavor": "Leave calmly. Bring the furniture you were wearing.",
       "tags": [
         "Armor",
@@ -45395,7 +45391,7 @@
         "Comeback",
         "Armor"
       ],
-      "triggerLabel": "WHILE EQUIPPED / ON HIDE",
+      "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
       "limitLabel": "NO LIMIT",
       "artFile": "ddb-deq-core-012__art-v2.png",
       "artBrief": "Alice holds a blank green exit-shaped sign in front of an incoming practice glove while her intact chest panel points toward a waiting return tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
@@ -45405,10 +45401,10 @@
       "artMode": "scene",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "Leave calmly, bring the furniture you were wearing: Armor DEF 1 everywhere, and a Barrier at Hide when the emergency is real.",
-      "weakness": "The Barrier needs half maximum HP or less at your Hide.",
+      "decision": "Leave calmly, bring the furniture you were wearing: Armor DEF 1 everywhere, and a Block raises a Barrier when the emergency is real.",
+      "weakness": "The Barrier needs half maximum HP or less.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 12 of 25 HP, end your turn with 1 Barrier for their turn.",
+      "example": "At 12 of 25 HP, Block with a Defense card to gain 1 Barrier.",
       "effectProgram": [
         {
           "id": "lasting-armor-def",
@@ -45429,8 +45425,13 @@
         },
         {
           "id": "shared-ability-1",
-          "trigger": "onHide",
+          "trigger": "onBlock",
           "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            },
             {
               "kind": "currentHPAtMostHalfMax",
               "target": "self",
@@ -45529,7 +45530,7 @@
       ],
       "abilities": [
         {
-          "when": "onHide",
+          "when": "onBlock",
           "if": [
             {
               "is": "hpAtMostHalf"
@@ -45553,10 +45554,10 @@
         "zone": 0,
         "effects": [
           {
-            "when": "onHide",
+            "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -45574,7 +45575,7 @@
       "sourceCategory": "Defense Equipment",
       "type": "Armor",
       "name": "Emotional Support Pillow",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
       "rules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
@@ -45737,16 +45738,16 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 3.25,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 0.75 effects - 1 Flimsy = 3.25 -> 4",
-        "printedAcquisitionCost": 4
+        "qualityAdjustment": -2,
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2.5 lasting Armor DEF + 0 zone + 1.5 effects - 2 Flimsy = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -45760,7 +45761,7 @@
       "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed triggers",
-      "rules": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 2 Scorch from yourself.",
+      "rules": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 1 Scorch from yourself.",
       "flavor": "The fire drill now includes the person on fire.",
       "tags": [
         "Armor"
@@ -45779,10 +45780,10 @@
       "artMode": "scene",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "The fire drill now includes the person on fire: Mid and Low Armor DEF 1, and up to two Scorch put out at the start of your Yell.",
-      "weakness": "It removes Scorch only, after Honor has ticked.",
+      "decision": "The fire drill now includes the person on fire: Mid and Low Armor DEF 1, and one Scorch put out at the start of your Yell.",
+      "weakness": "It removes one Scorch, after Honor has ticked.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Scorch after Honor, start your Yell and remove both.",
+      "example": "Carrying 2 Scorch after Honor, start your Yell and remove 1.",
       "effectProgram": [
         {
           "id": "lasting-armor-def",
@@ -45811,7 +45812,7 @@
             {
               "action": "removeStatus",
               "target": "self",
-              "amount": 2,
+              "amount": 1,
               "status": "Scorch"
             }
           ]
@@ -45901,7 +45902,7 @@
           "do": [
             {
               "verb": "removeStatus",
-              "amount": 2,
+              "amount": 1,
               "target": "self",
               "status": "Scorch"
             }
@@ -45917,9 +45918,9 @@
         "effects": [
           {
             "when": "startOfYell",
-            "base": 1.2,
+            "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 3,
             "total": 1.8
           }
         ],
@@ -46118,7 +46119,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -46308,15 +46309,15 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.45,
+        "qualityAdjustment": 0.75,
+        "total": 4.7,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
         "printedAcquisitionCost": 5
       },
       "detailsPending": false,
@@ -46543,7 +46544,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -46564,14 +46565,14 @@
       "sourceCategory": "Defense Equipment",
       "name": "Helmet Made of Smaller Helmets",
       "type": "Armor",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; once at your Initiate after equipping",
       "slot": "Head",
       "hands": 0,
       "armor": 3,
       "zone": "High",
-      "triggerLabel": "WHILE EQUIPPED",
+      "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
       "limitLabel": "NO LIMIT",
       "rail": [
         {
@@ -46590,20 +46591,21 @@
           "role": "utility"
         }
       ],
-      "rules": "Head. High Armor DEF 3 while equipped.",
+      "rules": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks: if the Attack is High, gain 1 Barrier.",
       "flavor": "Safety is helmets all the way down.",
       "tags": [
         "Armor",
-        "Head"
+        "Head",
+        "Barrier"
       ],
       "archetypes": [
         "Fortress",
         "Armor"
       ],
-      "decision": "Safety is helmets all the way down: High Armor DEF 3.",
-      "weakness": "Only High strikes; it does nothing else.",
+      "decision": "Safety is helmets all the way down: High Armor DEF 3, and a High Block stacks one more helmet as Barrier.",
+      "weakness": "Only High strikes; Barrier absorbs strike damage only.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, High strikes against you meet +3 Armor DEF.",
+      "example": "Equipped, High strikes meet +3 Armor DEF; Block one with a Defense card to gain 1 Barrier.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A large helmet made of miniature helmets receives one smaller teal helmet into a single nesting socket; every nested boundary is clear.",
@@ -46704,6 +46706,31 @@
             "positiveContributionQualifiesForWear": true,
             "remainsWhileExhausted": true
           }
+        },
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            },
+            {
+              "kind": "attackZone",
+              "value": "High"
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Barrier"
+            }
+          ]
         }
       ],
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -46736,18 +46763,44 @@
           "role": "utility"
         }
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "when": "onBlock",
+          "if": [
+            {
+              "is": "attackZone",
+              "zone": "High"
+            }
+          ],
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "self",
+              "status": "Barrier"
+            }
+          ]
+        }
+      ],
       "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
         "stat": 3,
         "zone": 0,
-        "effects": [],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "effects": [
+          {
+            "when": "onBlock",
+            "base": 1,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 1.5,
+            "total": 0.9
+          }
+        ],
+        "total": 4.9,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 3 lasting Armor DEF + 0 zone + 0.9 effects = 4.9 -> 5",
+        "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
     },
@@ -46759,19 +46812,19 @@
       "sourceCategory": "Defense Equipment",
       "name": "Inflatable Sumo Suit",
       "type": "Armor",
-      "cost": 5,
+      "cost": 7,
       "focus": 1,
       "timing": "Initiate · Equip and your Initiate mode choice",
       "slot": "Chest",
       "hands": 0,
-      "armor": 2,
+      "armor": 3,
       "zone": "Any",
       "triggerLabel": "WHILE EQUIPPED",
       "limitLabel": "NO LIMIT",
       "rail": [
         {
           "label": "ARMOR DEF",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -46785,7 +46838,7 @@
           "role": "utility"
         }
       ],
-      "rules": "Chest. Any Armor DEF 2 while equipped.",
+      "rules": "Chest. Any Armor DEF 3 while equipped.",
       "flavor": "Please choose between mobility and being a sofa.",
       "tags": [
         "Armor"
@@ -46794,10 +46847,10 @@
         "Fortress",
         "Armor"
       ],
-      "decision": "Choose between mobility and being a sofa: Armor DEF 2 in every zone, in a suit that pops easily.",
-      "weakness": "Flimsy quality breaks quickly under the existing wear rules.",
+      "decision": "Choose between mobility and being a sofa: Armor DEF 3 in every zone, in a suit that pops easily.",
+      "weakness": "Flimsy quality, worn on every strike, breaks quickly under the existing wear rules.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, every strike against you meets +2 Armor DEF.",
+      "example": "Equipped, every strike against you meets +3 Armor DEF until the suit pops.",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB"
@@ -46901,7 +46954,7 @@
           "target": "self",
           "options": {
             "handler": "paperfu.armorContribution",
-            "amount": 2,
+            "amount": 3,
             "zones": [
               "Any"
             ],
@@ -46928,7 +46981,7 @@
       "fullRail": [
         {
           "label": "ARMOR DEF",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -46947,15 +47000,15 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 1,
-        "stat": 5,
+        "stat": 7.5,
         "zone": 0,
         "effects": [],
         "quality": "Flimsy",
-        "qualityAdjustment": -1,
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 5 lasting Armor DEF + 0 zone + 0 effects - 1 Flimsy = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "qualityAdjustment": -2,
+        "total": 6.5,
+        "marketEquivalent": 7,
+        "arithmetic": "1 base + 7.5 lasting Armor DEF + 0 zone + 0 effects - 2 Flimsy = 6.5 -> 7",
+        "printedAcquisitionCost": 7
       },
       "runtimeImplemented": false
     },
@@ -46967,14 +47020,14 @@
       "sourceCategory": "Defense Equipment",
       "name": "Inspection-Grade Headgear",
       "type": "Armor",
-      "cost": 5,
+      "cost": 4,
       "focus": 1,
       "timing": "Initiate · Equip; inspection at your Initiate",
       "slot": "Head",
       "hands": 0,
       "armor": 1,
       "zone": "High",
-      "triggerLabel": "WHILE EQUIPPED / START OF YELL",
+      "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
       "limitLabel": "ONCE / TURN",
       "rail": [
         {
@@ -46993,7 +47046,7 @@
           "role": "utility"
         }
       ],
-      "rules": "Head. High Armor DEF 1 while equipped. At the start of your Yell: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
       "flavor": "The inspector can see a guard coming. Sometimes.",
       "tags": [
         "Armor",
@@ -47003,10 +47056,10 @@
         "Defense Search",
         "Armor"
       ],
-      "decision": "The inspector can see a guard coming: High Armor DEF 1, and each Yell starts by finding a Defense.",
-      "weakness": "The search takes at most one Defense and is limited once per turn.",
+      "decision": "The inspector can see a guard coming: High Armor DEF 1, and a Block finds the next Defense.",
+      "weakness": "The search needs a Block with a Defense card; at most one Defense, limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At the start of your Yell, look at the top 3 cards and take a Defense.",
+      "example": "Block with a Defense card, then look at the top 3 cards and take a Defense.",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A fold-down magnifying helmet visor enlarges the shield silhouette on one of two blank practice forms on an inspection desk.",
@@ -47089,7 +47142,14 @@
         },
         {
           "id": "shared-ability-1",
-          "trigger": "onInitiate",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "ownTurn",
+              "target": "self",
+              "value": false
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -47156,7 +47216,7 @@
       ],
       "abilities": [
         {
-          "when": "startOfYell",
+          "when": "onBlock",
           "do": [
             {
               "verb": "searchDeck",
@@ -47177,17 +47237,17 @@
         "zone": 0,
         "effects": [
           {
-            "when": "startOfYell",
+            "when": "onBlock",
             "base": 1.5,
-            "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 2.25
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 1.5,
+            "total": 1.8
           }
         ],
-        "total": 4.25,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 2.25 effects = 4.25 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 3.8,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 1 lasting Armor DEF + 0 zone + 1.8 effects = 3.8 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -47392,7 +47452,7 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -47600,15 +47660,15 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
         "quality": "Reinforced",
         "qualityAdjustment": 0.5,
-        "total": 4.25,
+        "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 0.75 effects + 0.5 Reinforced = 4.25 -> 5",
+        "arithmetic": "1 base + 2 lasting Armor DEF + 0 zone + 1.5 effects + 0.5 Reinforced = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -48082,15 +48142,15 @@
             "when": "onBlock",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
         "quality": "Reinforced",
-        "qualityAdjustment": 0.5,
-        "total": 4.45,
+        "qualityAdjustment": 0.75,
+        "total": 4.7,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.5 Reinforced = 4.45 -> 5",
+        "arithmetic": "1 base + 1.75 lasting Armor DEF + 0 zone + 1.2 effects + 0.75 Reinforced = 4.7 -> 5",
         "printedAcquisitionCost": 5
       },
       "runtimeImplemented": false
@@ -53192,7 +53252,7 @@
       "sourceCatalogId": "DDB-GEA-CORE-001",
       "name": "Carbon Copy Clip",
       "type": "Gear",
-      "cost": 2,
+      "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip",
       "zone": "—",
@@ -53206,18 +53266,18 @@
         "Economy",
         "Gear"
       ],
-      "triggerLabel": "START OF YELL",
+      "triggerLabel": "ON EQUIP",
       "limitLabel": "ONCE / TURN",
-      "rules": "Accessory. At the start of your Yell: gain 1 Focus. Once per turn.",
+      "rules": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "reminder": "Accessory. Copy only the Focus contribution, not the Kata's rule or any other Focus bonuses.",
       "flavor": "A second opinion, held together under pressure.",
-      "decision": "A second opinion held together under pressure: the clip copies 1 Focus at the start of every Yell.",
-      "weakness": "Gear has no stat; the Focus is limited once per turn; the Accessory slot is exclusive.",
+      "decision": "A second opinion held together under pressure: clipping it on copies 2 Focus and readies the next Attack.",
+      "weakness": "It pays once, when equipped (R37: Gear does not wear yet).",
       "artCastIds": [],
       "artMode": "object",
       "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
       "artFile": "carbon-copy-clip-review-v1.png",
-      "example": "Each turn, start your Yell with 1 extra Focus.",
+      "example": "Equip it: gain 2 Focus and your next Attack gets +1 first-strike Power.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "exampleCheck": {
         "kind": "copyFocus",
@@ -53231,13 +53291,12 @@
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "identityFooter": "COMBAT V2 PLAYTEST",
       "parentReviewPending": false,
-      "quality": "Office Grade",
       "label": "CARBON-COPY PRINTED FOCUS",
       "window": "after a hand Kata resolves during your Yell",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "onInitiate",
+          "trigger": "onEquip",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -53249,7 +53308,13 @@
             {
               "action": "gainFocus",
               "target": "self",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -53268,11 +53333,6 @@
           "label": "SLOT",
           "value": "Accessory",
           "role": "zone"
-        },
-        {
-          "label": "QUALITY",
-          "value": "Office Grade",
-          "role": "utility"
         }
       ],
       "fullRail": [
@@ -53280,21 +53340,23 @@
           "label": "SLOT",
           "value": "Accessory",
           "role": "zone"
-        },
-        {
-          "label": "QUALITY",
-          "value": "Office Grade",
-          "role": "utility"
         }
       ],
       "abilities": [
         {
-          "when": "startOfYell",
+          "when": "onEquip",
           "do": [
             {
               "verb": "gainFocus",
-              "amount": 1,
+              "amount": 2,
               "target": "self"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
             }
           ],
           "limit": "oncePerTurn"
@@ -53308,17 +53370,16 @@
         "zone": 0,
         "effects": [
           {
-            "when": "startOfYell",
-            "base": 0.5,
+            "when": "onEquip",
+            "base": 1.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "total": 1.5
           }
         ],
-        "total": 1.75,
-        "marketEquivalent": 2,
-        "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
-        "printedAcquisitionCost": 2
+        "total": 2.5,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
     },
@@ -80061,7 +80122,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -80251,7 +80312,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -80441,7 +80502,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -80627,7 +80688,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -80819,7 +80880,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -81005,7 +81066,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -81023,7 +81084,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Badge-Reel Flail",
-      "cost": 5,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
@@ -81179,14 +81240,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -81367,7 +81428,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -81550,7 +81611,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -81736,7 +81797,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -81930,7 +81991,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -82115,7 +82176,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -82133,7 +82194,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Staple-Remover Antlers",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Stapled from yourself.",
@@ -82288,14 +82349,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -82521,14 +82582,14 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           },
           {
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -82703,13 +82764,13 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 5.25,
+        "total": 6,
         "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 0.75 effects = 5.25 -> 6",
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.5 effects = 6 -> 6",
         "printedAcquisitionCost": 6
       },
       "detailsPending": false,
@@ -82892,7 +82953,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -83096,7 +83157,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -83114,7 +83175,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Emotional Support Brick",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 1 HP. Once per turn.",
@@ -83273,14 +83334,14 @@
             "when": "onHide",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.75,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -83458,7 +83519,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -83636,7 +83697,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.6
           }
         ],
@@ -83810,7 +83871,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -84002,7 +84063,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -84159,7 +84220,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Folding-Sign Staff",
-      "cost": 4,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
@@ -84315,14 +84376,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5.5,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -84333,7 +84394,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Frozen Burrito",
-      "cost": 5,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 2 HP. Once per turn.",
@@ -84492,14 +84553,14 @@
             "when": "onHide",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -84677,7 +84738,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -84887,7 +84948,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -85082,7 +85143,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -85270,7 +85331,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -85443,7 +85504,7 @@
             "when": "onHit",
             "base": 1.2,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.44
           }
         ],
@@ -85629,7 +85690,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -85804,7 +85865,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -85825,7 +85886,7 @@
       "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
-      "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 2 Ink Blot from yourself.",
+      "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Ink Blot from yourself.",
       "flavor": "To retain the correction, erase one entire tool.",
       "tags": [
         "Weapon",
@@ -85843,10 +85904,10 @@
       "artMode": "object",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "To retain the correction, erase the stain: at the start of your Yell, tape over up to two Ink Blot.",
-      "weakness": "It removes your Ink Blot only; Honor damage already taken stays taken.",
+      "decision": "To retain the correction, erase the stain: at the start of your Yell, tape over one Ink Blot.",
+      "weakness": "It removes one of your Ink Blot; Honor damage already taken stays taken.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Ink Blot after Honor, start your Yell and remove both.",
+      "example": "Carrying 2 Ink Blot after Honor, start your Yell and remove 1.",
       "effectProgram": [
         {
           "id": "lasting-attack-bonus",
@@ -85871,7 +85932,7 @@
             {
               "action": "removeStatus",
               "target": "self",
-              "amount": 2,
+              "amount": 1,
               "status": "Ink Blot"
             }
           ]
@@ -85960,7 +86021,7 @@
           "do": [
             {
               "verb": "removeStatus",
-              "amount": 2,
+              "amount": 1,
               "target": "self",
               "status": "Ink Blot"
             }
@@ -85976,9 +86037,9 @@
         "effects": [
           {
             "when": "startOfYell",
-            "base": 1.2,
+            "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 3,
             "total": 1.8
           }
         ],
@@ -86170,7 +86231,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -86363,7 +86424,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -86553,7 +86614,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -86571,7 +86632,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Boardroom Paper Katana",
-      "cost": 4,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
@@ -86727,14 +86788,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 5.5,
+        "marketEquivalent": 6,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 5.5 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -86916,7 +86977,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -87105,7 +87166,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -87291,7 +87352,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -87309,7 +87370,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Suspended Desk Pendulum",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Barrier from the opponent.",
@@ -87466,14 +87527,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.4,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.3,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.3 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -87484,19 +87545,20 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Parking-Lot Patience Stick",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
-      "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 2 or more cards in hand, heal 1 HP. Once per turn.",
+      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When equipped: gain 1 Rush Order. Once per turn.",
       "flavor": "Your next appointment is with the same extremely patient stick.",
       "tags": [
-        "Weapon"
+        "Weapon",
+        "Rush Order"
       ],
       "archetypes": [
-        "Recovery",
+        "Rush Order",
         "Patience"
       ],
-      "triggerLabel": "WHILE EQUIPPED / ON HIDE",
+      "triggerLabel": "WHILE EQUIPPED / ON EQUIP",
       "limitLabel": "ONCE / TURN",
       "artFile": "ddb-wpn-core-042__art-v2.png",
       "artBrief": "A parking-lot patience stick clips one sealed red attack envelope beside an empty waiting chair; a future courier ribbon curls from the envelope toward the next empty tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
@@ -87504,10 +87566,10 @@
       "artMode": "object",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "Your next appointment is with the same patient stick: end the turn still holding two cards and recover 1 HP.",
-      "weakness": "It needs 2 or more cards still in hand at your Hide; healing is limited once per turn.",
+      "decision": "Your next appointment is with the same extremely patient stick: strapping it on books a Rush Order.",
+      "weakness": "The Rush Order comes once, when equipped (R30).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "End your turn holding two cards: recover 1 HP.",
+      "example": "Equip it at Initiate: gain Rush Order for an extra draw at your next Initiate.",
       "effectProgram": [
         {
           "id": "lasting-attack-bonus",
@@ -87525,14 +87587,7 @@
         },
         {
           "id": "shared-ability-1",
-          "trigger": "onHide",
-          "conditions": [
-            {
-              "kind": "handSizeAtDeclaration",
-              "value": 2,
-              "operator": ">="
-            }
-          ],
+          "trigger": "onEquip",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -87542,9 +87597,10 @@
           "target": "self",
           "then": [
             {
-              "action": "heal",
+              "action": "applyStatus",
               "target": "self",
-              "amount": 1
+              "amount": 1,
+              "status": "Rush Order"
             }
           ]
         }
@@ -87628,18 +87684,13 @@
       ],
       "abilities": [
         {
-          "when": "onHide",
-          "if": [
-            {
-              "is": "handSizeAtLeast",
-              "amount": 2
-            }
-          ],
+          "when": "onEquip",
           "do": [
             {
-              "verb": "heal",
+              "verb": "applyStatus",
               "amount": 1,
-              "target": "self"
+              "target": "self",
+              "status": "Rush Order"
             }
           ],
           "limit": "oncePerTurn"
@@ -87653,17 +87704,16 @@
         "zone": 0,
         "effects": [
           {
-            "when": "onHide",
-            "base": 0.5,
-            "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.6
+            "when": "onEquip",
+            "base": 1.5,
+            "conditionFactor": 1,
+            "total": 1.5
           }
         ],
-        "total": 3.6,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -87852,7 +87902,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -88055,7 +88105,7 @@
             "when": "onHit",
             "base": 2.2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.98
           }
         ],
@@ -88257,7 +88307,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -88443,7 +88493,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -88637,7 +88687,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -88968,7 +89018,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -89158,7 +89208,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -89346,7 +89396,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -89532,7 +89582,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -89718,7 +89768,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -89906,7 +89956,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -90087,7 +90137,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -90273,7 +90323,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -90463,7 +90513,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -90673,7 +90723,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.35
           }
         ],
@@ -90855,7 +90905,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.6
           }
         ],
@@ -90875,7 +90925,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Capped Letter Opener",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Laminate from yourself.",
@@ -91030,14 +91080,14 @@
             "when": "startOfYell",
             "base": 0.6,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.9
+            "lifetimeFactor": 3,
+            "total": 1.8
           }
         ],
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.8,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -91207,7 +91257,7 @@
             "when": "onHit",
             "base": 1.5,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -91394,7 +91444,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -91580,7 +91630,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
@@ -91754,7 +91804,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.8,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.2
           }
         ],
@@ -91772,7 +91822,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Badge-Reel Yo-Yo",
-      "cost": 4,
+      "cost": 5,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
@@ -91928,14 +91978,14 @@
             "when": "startOfYell",
             "base": 0.5,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "lifetimeFactor": 3,
+            "total": 1.5
           }
         ],
-        "total": 3.75,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.75 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.5,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
+        "printedAcquisitionCost": 5
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -91946,7 +91996,7 @@
       "sourceCategory": "Weapon",
       "type": "Weapon",
       "name": "Leaky Fountain Pen",
-      "cost": 5,
+      "cost": 6,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
       "rules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Ink Blot.",
@@ -92102,14 +92152,14 @@
             "when": "startOfYell",
             "base": 1,
             "conditionFactor": 1,
-            "equipmentRepeatFactor": 1.5,
-            "total": 1.5
+            "lifetimeFactor": 3,
+            "total": 3
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 6,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 3 effects = 6 -> 6",
+        "printedAcquisitionCost": 6
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -92305,7 +92355,7 @@
             "when": "onHit",
             "base": 2,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 1.8
           }
         ],
@@ -92529,7 +92579,7 @@
             "when": "onHit",
             "base": 0.5,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.45
           }
         ],
@@ -92557,14 +92607,14 @@
       "cost": 3,
       "focus": 1,
       "timing": "Initiate · Equip; printed activation windows",
-      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Crumpled, give the opponent 1 Crumpled.",
+      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Paper Cut, give the opponent 1 Crumpled.",
       "flavor": "The correction grants an appeal and takes away your afternoon.",
       "tags": [
         "Weapon",
         "Crumpled"
       ],
       "archetypes": [
-        "Crumpled Payoff",
+        "Paper Cut Payoff",
         "Weapon"
       ],
       "triggerLabel": "WHILE EQUIPPED / ON HIT",
@@ -92575,10 +92625,10 @@
       "artMode": "object",
       "artNeedsRevision": true,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "decision": "The correction grants an appeal and takes your afternoon: Hits on a creased opponent add another crease.",
-      "weakness": "Flimsy; it needs existing Crumpled, cap 2.",
+      "decision": "The correction grants an appeal and takes your afternoon: Hitting an opponent already marked with a Paper Cut leaves a crease.",
+      "weakness": "Flimsy; it needs existing Paper Cut, which a Hit does not consume.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit an opponent with 1 Crumpled: they now have 2.",
+      "example": "Hit an opponent with 1 Paper Cut: give 1 Crumpled.",
       "effectProgram": [
         {
           "id": "lasting-attack-bonus",
@@ -92601,7 +92651,7 @@
             {
               "kind": "hasStatus",
               "target": "opponent",
-              "status": "Crumpled",
+              "status": "Paper Cut",
               "amount": 1,
               "operator": ">="
             }
@@ -92701,7 +92751,7 @@
           "if": [
             {
               "is": "targetHasStatus",
-              "status": "Crumpled",
+              "status": "Paper Cut",
               "amount": 1
             }
           ],
@@ -92726,7 +92776,7 @@
             "when": "onHit",
             "base": 1,
             "conditionFactor": 0.6,
-            "equipmentRepeatFactor": 1.5,
+            "lifetimeFactor": 1.5,
             "total": 0.9
           }
         ],
