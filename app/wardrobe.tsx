@@ -19,7 +19,7 @@ export function Wardrobe({ level }: { level: number }) {
   const choice = useEquipped();
   const now = worn(choice, level);
   return <section className="collection-block wardrobe" aria-labelledby="wardrobe-title">
-    <header><span className="eyebrow">Earned on the level track and the Kata ladder</span><h2 id="wardrobe-title">The Wardrobe</h2><p>Card backs show when you open packs; frames go around the mat; your title rides on the mat's HUD. Locked items say what pays them: a Clearance Level, or Kata Problems solved.</p></header>
+    <header><span className="eyebrow">Earned on the level track, Kata Problems, the Job Board and The Fundamentals</span><h2 id="wardrobe-title">The Wardrobe</h2><p>Card backs show when you open packs; frames go around the mat; your title rides on the mat's HUD. Locked items say what pays them: a Clearance Level, Kata Problems solved, Job Board contracts or exams passed.</p></header>
     {(Object.keys(COSMETICS) as Slot[]).map((slot) => <div key={slot} className="wardrobe-row">
       <h3>{SLOT_TITLE[slot]}</h3>
       <ul role="radiogroup" aria-label={SLOT_TITLE[slot]}>{COSMETICS[slot].map((item) => {

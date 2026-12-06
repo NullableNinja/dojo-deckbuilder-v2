@@ -49,7 +49,12 @@ export default function CollectionPage() {
   const currentRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
-    currentRef.current?.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+    // Centre the current level on its own sideways track only: scrollIntoView would also scroll the page down to it.
+    const node = currentRef.current;
+    const track = node?.parentElement;
+    if (!node || !track) return;
+    const offset = node.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollTo({ left: track.scrollLeft + offset - (track.clientWidth - node.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
   }, [summary?.level]);
 
   if (!summary || !state) {
