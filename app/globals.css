@@ -944,6 +944,11 @@
   .settings-choice strong { font-family: var(--pf-display); font-size: 19px; line-height: .95; text-transform: uppercase; }
   .settings-choice span { color: var(--pf-muted); font-size: 10px; }
   .settings-choice > b { position: absolute; top: 11px; right: 12px; color: var(--pf-action); font-size: 16px; }
+  /* A printing the player cannot pick yet (app/printing-choice.tsx): dimmed paper, the reason in brass. */
+  .settings-choice:disabled { cursor: not-allowed; border-style: dashed; background: transparent; }
+  .settings-choice:disabled:hover { border-color: var(--pf-line); background: transparent; }
+  .settings-choice:disabled strong, .settings-choice:disabled > span { opacity: .62; }
+  .settings-choice .settings-choice-lock { color: var(--pf-brass-text); font: 700 10px/1.35 var(--pf-mono); font-style: normal; letter-spacing: .03em; }
   .settings-control-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 25px; }
   .settings-control { display: grid; gap: 7px; color: var(--pf-ink); }
   .settings-control > span { color: var(--pf-action); font-family: var(--pf-mono); font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
@@ -2051,6 +2056,9 @@
   .cotd-print { display: block; width: 100%; aspect-ratio: 11 / 15; border: 0; border-radius: 10px; padding: 0; background: var(--pf-surface); box-shadow: 10px 12px 0 var(--pf-line-strong), 0 24px 40px rgba(5, 12, 22, .25); cursor: pointer; transition: transform .2s ease; }
   .cotd-print img { width: 100%; height: 100%; border-radius: 10px; object-fit: contain; }
   .cotd-print:hover { transform: translateY(-6px) rotate(2deg); }
+  /* A Second Printing card of the day is a digital card (app/card-face.tsx), not a scan; the pending frame holds its place. */
+  .cotd-print--face { aspect-ratio: auto; background: transparent; box-shadow: none; }
+  .cotd-print--pending { border: 2px dashed var(--pf-line-strong); background: var(--pf-surface); box-shadow: none; }
   .cotd-pin { position: absolute; top: -12px; left: 50%; width: 26px; height: 26px; translate: -50% 0; border: 3px solid var(--pf-stage-edge); border-radius: 50%; background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
   .cotd-copy { display: grid; gap: 14px; }
   .cotd-copy .home-block-tab { margin-bottom: 4px; }

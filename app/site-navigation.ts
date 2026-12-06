@@ -199,6 +199,4 @@ export const NAVIGATION_HUBS: NavigationHub[] = [
 const BY_PAGE = new Map(SITE_NAVIGATION_ITEMS.map((item) => [item.page, item]));
 export const hubItems = (hub: NavigationHub) => hub.pages.map((page) => BY_PAGE.get(page)).filter((item): item is SiteNavigationItem => Boolean(item));
 
-/** Pages that live inside another page's entry: the Second Printing is a tab of the Card Library. */
-const PARENT_PAGE: Partial<Record<SiteRoute["page"], SiteRoute["page"]>> = { printing: "cards" };
-export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => (PARENT_PAGE[route.page] ?? route.page) === item.page;
+export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => route.page === item.page;

@@ -1,13 +1,13 @@
-// The Ringside Commentary Desk on the mat: a broadcast chyron that shows the latest calls from the two
-// announcers for a few seconds, a polite live region that reads the play-by-play to screen readers, and the
-// full transcript for the Fight log. Lines come from app/commentary.ts.
+// The Ringside Commentary Desk on the mat: the two announcers' latest calls pop up as speech bubbles at the top of
+// the stage (clear of the hand) and fade after a few seconds, a polite live region reads the play-by-play to screen
+// readers, and the full transcript is in the Fight log. Lines come from app/commentary.ts.
 import { useEffect, useState } from "react";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import type { AvatarKey } from "./user-preferences";
 import { ANNOUNCERS, type CommentaryLine } from "./commentary";
 import "./commentary-desk.css";
 
-const HOLD_MS = 5200;
+const HOLD_MS = 5200; // keep in step with --commentary-hold in commentary-desk.css
 
 function Speaker({ line }: { line: CommentaryLine }) {
   const announcer = ANNOUNCERS[line.voice];
@@ -17,7 +17,7 @@ function Speaker({ line }: { line: CommentaryLine }) {
   </p>;
 }
 
-/** The chyron shows the newest batch of calls and slides away after a few seconds; the live region keeps them. */
+/** The bubbles show the newest batch of calls and fade after a few seconds; the live region keeps them. */
 export function CommentaryDesk({ lines, still }: { lines: CommentaryLine[]; still: boolean }) {
   const latest = lines.slice(-2);
   const key = latest.map((line) => line.id).join("|");
@@ -32,7 +32,6 @@ export function CommentaryDesk({ lines, still }: { lines: CommentaryLine[]; stil
   return <>
     <p className="sr-only" role="log" aria-live="polite" aria-relevant="additions">{spoken ? `${ANNOUNCERS.pbp.name}: ${spoken.text}` : ""}</p>
     {visible && latest.length > 0 && <aside className={`commentary-chyron${still ? " is-still" : ""}`} key={key} aria-hidden="true">
-      <span className="commentary-live">LIVE · PRESS BOX</span>
       {latest.map((line) => <Speaker line={line} key={line.id} />)}
     </aside>}
   </>;

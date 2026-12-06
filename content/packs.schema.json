@@ -280,7 +280,8 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title"] },
+        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition"] },
+        "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
         "pack": { "$ref": "#/$defs/id" },
         "choiceGroup": { "$ref": "#/$defs/id" },

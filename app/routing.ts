@@ -1,3 +1,4 @@
+import type { Edition } from "./editions.ts";
 export type SitePage =
   | "home"
   | "playtest"
@@ -13,7 +14,6 @@ export type SitePage =
   | "cases"
   | "personnel"
   | "kata"
-  | "printing"
   | "fieldtest"
   | "forge"
   | "save"
@@ -33,7 +33,9 @@ export type SiteRoute =
   | { page: "quickstart" }
   | { page: "story" }
   | { page: "rules"; chapterId?: string; sectionId?: string }
-  | { page: "cards"; cardId?: string }
+  /** The Card Library. `edition` picks the printing tab; without it the Library opens on its main printing, and a bare
+   * card ID (every existing #cards/<id> link, the mat's card inspector) opens that card in the First Printing. */
+  | { page: "cards"; cardId?: string; edition?: Edition }
   | { page: "rulings"; tab?: RulingsTab; query?: string }
   | { page: "glossary"; term?: string }
   | { page: "lab" }
@@ -42,7 +44,6 @@ export type SiteRoute =
   | { page: "cases" }
   | { page: "personnel" }
   | { page: "kata" }
-  | { page: "printing" }
   | { page: "fieldtest" }
   | { page: "forge"; code?: string }
   | { page: "save"; code?: string }
@@ -69,7 +70,6 @@ const SITE_PAGES = new Set<SitePage>([
   "cases",
   "personnel",
   "kata",
-  "printing",
   "fieldtest",
   "forge",
   "save",
@@ -97,6 +97,17 @@ const encodePart = (value: string) => encodeURIComponent(value);
 const nonEmpty = (value: string | undefined) => value?.trim() || undefined;
 
 const fallbackRoute = (): SiteRoute => ({ page: "home" });
+const isEdition = (value: string | undefined): value is Edition => value === "first-printing" || value === "second-printing";
+
+/**
+ * The Card Library's address: #cards (the main printing), #cards/first-printing or #cards/second-printing (a tab),
+ * #cards/<id> (a First Printing card, the form every older link uses) and #cards/second-printing/<id>.
+ */
+function cardsPath(route: { cardId?: string; edition?: Edition }) {
+  const card = route.cardId ? `/${encodePart(route.cardId)}` : "";
+  if (route.edition === "second-printing" || (route.edition === "first-printing" && !route.cardId)) return `/${route.edition}${card}`;
+  return card;
+}
 
 // The game page keeps its internal id ("playtest": data-app-route, styles, lazy chunk) but its public
 // address is #play.
@@ -128,6 +139,9 @@ export function parseRoute(location: string): SiteRoute {
     return { page: "rulings", tab: "house", query: nonEmpty(parts[0]) };
   }
 
+  // The Second Printing proofs were #printing; they are now the Card Library's opening tab.
+  if (page === "printing") return { page: "cards", edition: "second-printing" };
+
   // The roguelike run is the Corporate Ladder at #ladder; old #fieldtest links still land on it.
   if (page === "ladder") return { page: "fieldtest" };
 
@@ -140,8 +154,9 @@ export function parseRoute(location: string): SiteRoute {
       return chapterId ? { page: "rules", chapterId, ...(sectionId ? { sectionId } : {}) } : { page: "rules" };
     }
     case "cards": {
-      const cardId = nonEmpty(parts[0]);
-      return cardId ? { page: "cards", cardId } : { page: "cards" };
+      const edition = isEdition(parts[0]) ? parts[0] : undefined;
+      const cardId = nonEmpty(edition ? parts[1] : parts[0]);
+      return { page: "cards", ...(cardId ? { cardId } : {}), ...(edition ? { edition } : {}) };
     }
     case "rulings": {
       const first = nonEmpty(parts[0]);
@@ -162,7 +177,6 @@ export function parseRoute(location: string): SiteRoute {
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
     case "kata": return { page: "kata" };
-    case "printing": return { page: "printing" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
@@ -190,7 +204,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "quickstart": return "#quickstart";
     case "story": return "#story";
     case "rules": return `#rules${route.chapterId ? `/${encodePart(route.chapterId)}` : ""}${route.chapterId && route.sectionId ? `/${encodePart(route.sectionId)}` : ""}`;
-    case "cards": return `#cards${route.cardId ? `/${encodePart(route.cardId)}` : ""}`;
+    case "cards": return `#cards${cardsPath(route)}`;
     case "rulings": {
       const tab = route.tab ?? "official";
       return `#rulings/${tab}${route.query ? `/${encodePart(route.query)}` : ""}`;
@@ -202,7 +216,6 @@ export function serializeRoute(route: SiteRoute): string {
     case "cases": return "#cases";
     case "personnel": return "#personnel";
     case "kata": return "#kata";
-    case "printing": return "#printing";
     case "fieldtest": return "#ladder";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
@@ -305,7 +318,6 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
     case "kata": return { page: "kata" };
-    case "printing": return { page: "printing" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": return { page: "forge" };
     case "save": return { page: "save" };

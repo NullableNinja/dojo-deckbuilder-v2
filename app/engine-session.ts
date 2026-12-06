@@ -10,7 +10,7 @@ import secondPrintingStatuses from "../content/editions/second-printing/statuses
 import { applyPosition } from "../engine/positions.mjs";
 import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
-import { editionOf, type Edition } from "./editions.ts";
+import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -86,8 +86,8 @@ function characterFor(catalogId: string, extra: EngineCard[] = []) {
   return card;
 }
 
-/** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine. */
-export const playsSecondPrinting = (setup: SessionSetup) => setup.table?.printing === "combat-v3" && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
+/** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine (app/editions.ts). */
+export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingPack(setup);
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
 function withCardPool(setup: SessionSetup, source: () => string[] | null): SessionSetup {

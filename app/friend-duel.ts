@@ -3,7 +3,7 @@
 // (setup + decisions, see app/replay-code.ts), addressed to the seat that moves next. Anyone can read or edit
 // their copy (an open game); the engine replays every move, so a bad postcard simply refuses to open.
 import type { EngineGame, EnginePending, SessionSetup } from "./engine-session.ts";
-import { withEdition, type Edition } from "./editions.ts";
+import { LEGACY_EDITION, withEdition, type Edition } from "./editions.ts";
 import { decodeBlob, decodeMatch, encodeBlob, encodeMatch } from "./replay-code.ts";
 import type { SavedSession } from "./engine-session.ts";
 
@@ -26,7 +26,7 @@ export const cleanName = (name: string, fallback: string) => name.replace(/\s+/g
 
 /** A friend match is built the same way on both devices, so its edition travels with the invite (First Printing for older invites). */
 export function friendSetup(input: { seed: number; fighters: [string, string]; rulesVersion: string; id: string; kind: FriendMeta["kind"]; edition?: Edition }): SessionSetup {
-  const edition = input.edition ?? "first-printing";
+  const edition = input.edition ?? LEGACY_EDITION;
   return { mode: "quick-duel", seed: input.seed, fighters: input.fighters, humanSeats: [0, 1], rulesVersion: input.rulesVersion, table: withEdition({ ...FRIEND_TABLE }, edition), event: { kind: input.kind, id: input.id }, edition };
 }
 

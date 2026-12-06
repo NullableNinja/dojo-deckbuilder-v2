@@ -1,0 +1,24 @@
+{
+  "$comment": "Which printing each activity deals (owner decisions, Dec 6; app/edition-policy.ts reads this). ONE switch: set secondPrintingPlayable to true to move the game to the Second Printing; nothing else needs to change. Until then every match deals the First Printing, while the Card Library already opens on the Second Printing (libraryEdition). Rules: \"player\" deals the player's printing (the main printing, or the First Printing once Clearance Level 5 clears it for play), \"main\" deals the main printing to everyone (shared tables), \"first-printing\" always deals the First Printing. waitsFor names the item in docs/second-printing-backlog.md that must land before an activity can follow the main printing; when it lands, change that activity's rule to \"main\". secondPrintingModes lists the session modes the Second Printing engine runs (engine/second-printing-game.mjs); any other mode (Tag Team, Free-for-All, Boss Fight, Case Files) deals the First Printing whatever the rule says, because the v1.7 module preview is retired. Add a mode here when the engine learns it. Saves, replays and postcards never read this: a session replays in the printing stamped on its setup.",
+  "secondPrintingPlayable": false,
+  "mainEdition": "second-printing",
+  "libraryEdition": "second-printing",
+  "secondPrintingModes": ["quick-duel"],
+  "activities": {
+    "play": { "label": "Quick Duel and the other Play formats", "rule": "player" },
+    "friend": { "label": "Fight a Friend", "rule": "player", "note": "The host's printing travels with the invite; the guest plays the invite's printing." },
+    "personnel": { "label": "Personnel Files sparring", "rule": "player" },
+    "story": { "label": "Campaign chapters", "rule": "player" },
+    "case": { "label": "Case Files", "rule": "player" },
+    "daily": { "label": "Daily Bout", "rule": "main", "note": "One table for everyone, whatever printing they chose." },
+    "incident": { "label": "Weekly Incident", "rule": "main" },
+    "orientation": { "label": "Orientation Day", "rule": "main" },
+    "exam": { "label": "The Fundamentals", "rule": "main" },
+    "kata": { "label": "Kata Problems", "rule": "first-printing", "note": "Always the First Printing and never locked: the 18 problems are positions built from First Printing cards. Second Printing problems will be a new set." },
+    "field-test": { "label": "Corporate Ladder", "rule": "first-printing", "waitsFor": "corporate-ladder", "note": "Its finds, Locker, elite rewards and bout stories use First Printing cards by catalog ID." },
+    "weekly": { "label": "Quarterly Review", "rule": "first-printing", "waitsFor": "quarterly-review", "note": "Its boss starts with First Printing Equipment, which the Second Printing deals as a different card or not at all." },
+    "contract": { "label": "Job Board (fought)", "rule": "first-printing", "waitsFor": "job-board", "note": "Contract twists hand out First Printing Equipment by catalog ID." },
+    "dispatch": { "label": "Job Board (dispatched)", "rule": "first-printing", "waitsFor": "job-board" },
+    "forge": { "label": "Card Forge test bench", "rule": "first-printing", "waitsFor": "card-forge", "note": "Forged cards are built from First Printing card shapes and the First Printing status layer." }
+  }
+}

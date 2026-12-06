@@ -63,6 +63,9 @@ export function createEconomy(packs, cards, stamps = null) {
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
   for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
   const packOfCard = new Map(allPacks.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
+  // Printings cleared for play on the level track (an "unlock-edition" reward); a printing with no such reward needs none.
+  const editionLevel = new Map();
+  for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-edition" && !editionLevel.has(reward.edition)) editionLevel.set(reward.edition, level);
 
   // ---- Levels -------------------------------------------------------------------------------
   /** Clearance Level for a Merit total. */
@@ -121,6 +124,15 @@ export function createEconomy(packs, cards, stamps = null) {
       return source?.kind === "starting" || (source?.kind === "level" && level >= source.level) || (source?.kind === "series" && completed.has(source.series));
     };
     return { characters: new Set(all(characters.deck).filter(unlocked)), bosses: new Set(all(bosses.deck).filter(unlocked)) };
+  }
+
+  /** The Clearance Level that clears a printing for play, or null when it needs no clearing. */
+  const editionUnlockLevel = (edition) => editionLevel.get(edition) ?? null;
+
+  /** Whether this profile has cleared a printing for play. Derived from Merit, so a career past the level has it at once. */
+  function editionUnlocked(state, edition) {
+    if (unlockEverything || !editionLevel.has(edition)) return true;
+    return levelFor(state.merit) >= editionLevel.get(edition);
   }
 
   /** How a card, Character or Boss is obtained, for sealed envelopes and the Dossier. */
@@ -616,7 +628,7 @@ export function createEconomy(packs, cards, stamps = null) {
 
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
-    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, unlockSource,
+    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, unlockSource,
     collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };

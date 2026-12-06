@@ -5,7 +5,7 @@ import { DAY_MS, daySeed } from "./daily-bout.ts";
 
 export type Incident = { id: string; title: string; notice: string; table: { tempo: boolean; locations: boolean; balancedMarket: boolean; houseRules: string[]; cardPool: null; experiments?: { modules: string[] } } };
 
-// The weekly Incident is shared by everyone, so it is pinned to the First Printing table (app/editions.ts).
+// The weekly Incident is shared by everyone: one table, in the printing the edition policy names (app/edition-policy.ts).
 const BASE = { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 export const INCIDENTS: Incident[] = [
   { id: "market-scramble", title: "Market Scramble Week", notice: "A clerical error has the Market replaced every round. Buy what you see; it will not be there tomorrow.", table: { ...BASE, houseRules: ["market-scramble"] } },

@@ -1,6 +1,6 @@
 # Second Printing: wiring the v2 cards into the game
 
-Status: **plan, awaiting owner decisions (section 2)**. Owner: Claude (Lead Software Engineer). Requested by Tommy, Dec 4, 2026.
+Status: **plan, awaiting owner decisions (section 2)**. Update (Dec 6, owner decision 183): the switch to the Second Printing as the default edition is built behind one switch (`content/edition-policy.json`), the First Printing unlocks at Clearance Level 5, and the v1.7 module preview is retired; what waits for the rewritten cards is in `docs/second-printing-backlog.md`. Owner: Claude (Lead Software Engineer). Requested by Tommy, Dec 4, 2026.
 
 ## 1. The idea in one paragraph
 

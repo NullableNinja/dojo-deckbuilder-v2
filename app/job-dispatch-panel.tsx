@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import cardsJson from "./data/cards.json";
 import { PayrollReceipt } from "./career-payroll";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { EngineSession, type BotPolicy } from "./engine-session";
 import { type Contract } from "./job-board";
 import { awayMinutes, backIn, dispatchFor, fileDispatch, KIT_SIZE, markCollected, MAX_CREW, packName, planDispatch, synergyOf, teamFor, type Dispatch, type Tie } from "./job-dispatch";
@@ -18,8 +18,8 @@ const NAMES = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((car
 const nameOf = (id: string) => (NAMES.get(id) ?? id).split(",")[0];
 const cardName = (id: string) => NAMES.get(id) ?? id;
 const listNames = (ids: string[]) => ids.map(nameOf).join(", ");
-// Dispatches are dealt from the First Printing, like the board's own bouts.
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
+// Dispatches are dealt in the printing the edition policy names for them (content/edition-policy.json).
+const TABLE = () => matchTable("dispatch", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 
 /** The crew plays its best ("master"); the other side plays at the contract's difficulty. */
 function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {

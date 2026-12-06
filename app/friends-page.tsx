@@ -1,7 +1,7 @@
 // The Friends desk (#duel, #duel/<code>): pass-and-play on one device, postcard duels by link (create an invite,
 // accept one, open a postcard), and the postcard duels in progress on this device. No server and no accounts:
 // every link carries everything the engine needs. Rules are the engine's; this page only sets matches up.
-import { readEdition } from "./editions";
+import { matchEdition } from "./match-edition";
 import { useEffect, useMemo, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -76,11 +76,11 @@ function Desk() {
   const duels = useDuelEntries();
   const startHotseat = () => {
     const id = newDuelId();
-    const setup = friendSetup({ seed: newSeed(), fighters: [p1, p2], rulesVersion: RULES_VERSION, id, kind: "hotseat", edition: readEdition() });
+    const setup = friendSetup({ seed: newSeed(), fighters: [p1, p2], rulesVersion: RULES_VERSION, id, kind: "hotseat", edition: matchEdition("friend") });
     launchFriends({ format: 1, setup, decisions: [] }, { kind: "hotseat", id, names: [cleanName(names[0], "Player 1"), cleanName(names[1], "Player 2")], orders: ["ask", "ask"] }, 0);
   };
   const createInvite = async () => {
-    const body: Invite = { id: newDuelId(), seed: newSeed(), host: mine, hostName: cleanName(myName, "Field Agent"), hostOrders: orders, rulesVersion: RULES_VERSION, edition: readEdition() };
+    const body: Invite = { id: newDuelId(), seed: newSeed(), host: mine, hostName: cleanName(myName, "Field Agent"), hostOrders: orders, rulesVersion: RULES_VERSION, edition: matchEdition("friend") };
     const code = await encodeInvite(body);
     setInvite(code);
     fileDuel({ id: body.id, names: [body.hostName, "?"], fighters: [mine, ""], mySeat: 0, code, status: "invited", winner: null, updatedAt: new Date().toISOString() });

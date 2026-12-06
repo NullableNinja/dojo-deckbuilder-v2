@@ -1,0 +1,35 @@
+// The edition policy in the browser: the player's pick (app/editions.ts) and their Clearance Level (app/career.ts)
+// fed to app/edition-policy.ts. Every page that starts a match asks here which printing to deal; none decides itself.
+import { careerStore, economy, editionCleared, type CareerSnapshot } from "./career";
+import { EDITION_POLICY, editionFor, printingLock, type Activity, type PlayerPrinting } from "./edition-policy.ts";
+import { EDITION_IDS, readEditionPick, useEditionPick, withEdition, type Edition } from "./editions.ts";
+import { useCareer } from "./use-career";
+
+type Table = Parameters<typeof withEdition>[0];
+
+const playerPrinting = (pick: Edition | null, snapshot: CareerSnapshot): PlayerPrinting => ({ pick, firstPrintingCleared: editionCleared("first-printing", snapshot) });
+
+/** The printing a new match of this activity deals, in a session mode (Quick Duel unless said). */
+export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, playerPrinting(readEditionPick(), careerStore.get()), EDITION_POLICY, mode);
+
+/** A table for a new match of this activity, in the printing the policy decides. */
+export const matchTable = <T extends Table>(activity: Activity, table: T, mode = "quick-duel"): T => withEdition(table, matchEdition(activity, mode));
+
+/** The printing a new Quick Duel of this activity deals, kept current as the pick or the career changes. For another
+ * mode, pass the result through editionForMode (app/edition-policy.ts). */
+export function useMatchEdition(activity: Activity): Edition {
+  const pick = useEditionPick();
+  const career = useCareer();
+  return editionFor(activity, playerPrinting(pick, career));
+}
+
+export type PrintingOption = { edition: Edition; lock: "not-playable" | "clearance" | null; unlockLevel: number | null };
+
+/** Each printing as the player may pick it for their own matches (open, waiting to be playable, or waiting for a level),
+ * and whether the First Printing is cleared on this career. */
+export function usePrintingOptions(): { options: PrintingOption[]; firstPrintingCleared: boolean } {
+  const pick = useEditionPick();
+  const career = useCareer();
+  const player = playerPrinting(pick, career);
+  return { options: EDITION_IDS.map((edition) => ({ edition, lock: printingLock(edition, player), unlockLevel: economy.editionUnlockLevel(edition) })), firstPrintingCleared: player.firstPrintingCleared };
+}

@@ -12,7 +12,7 @@ import { CAST_MEMBERS, DEFAULT_POSE, poseLabel, PROPS } from "./forge-assets";
 import { ForgeSceneEditor, layerName } from "./forge-scene-view";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
 import { queueLaunch } from "./launch-queue";
 import { usePaperToast } from "./paper-toast-context";
@@ -49,9 +49,9 @@ function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: str
   const opponentId = opponents[Math.floor(Math.random() * opponents.length)].catalogId;
   queueLaunch({
     mode: "quick-duel", fighterId, opponentId, seed: newSeed(), difficulty: "certified",
-    // Dealt from the First Printing with the forged cards on the table; they go into your deck and the opening hand is
+    // Dealt in the printing the edition policy names (the First Printing for now) with the forged cards on the table; they go into your deck and the opening hand is
     // redealt. A status effect among them turns on the status layer (the status-effects experiment) for this match.
-    table: { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], customCards: specs }, "first-printing"), ...(needsStatuses(designs) ? { experiments: { modules: ["status-effects"] } } : {}) },
+    table: { ...matchTable("forge", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[], customCards: specs }), ...(needsStatuses(designs) ? { experiments: { modules: ["status-effects"] } } : {}) },
     position: { seats: [{ deck: specs.flatMap((spec) => Array.from({ length: copies }, () => spec.catalogId)), redeal: true }] },
     event: { kind: "forge", id: "test" },
   });

@@ -6,7 +6,7 @@ import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { careerStore, economy } from "./career";
 import { readCollection } from "./collection";
-import { withEdition } from "./editions";
+import { matchTable } from "./match-edition";
 import { BOARD, boardDay, boardFor, completedOn, contractSetup, readJobs, tierOf, twistLines, type Contract } from "./job-board";
 import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS } from "./job-progress";
 import { COSMETICS, requirementLabel } from "./cosmetics";
@@ -28,8 +28,8 @@ export function feeLabel(tier: string) {
   const fee = FEES[tier] ?? {};
   return [fee.merit ? `${fee.merit} Merit` : "", fee["booster-ticket"] ? "a Booster Ticket" : "", fee["ticket-stub"] ? "a Ticket Stub" : ""].filter(Boolean).join(" + ") || "No fee";
 }
-// Contracts are dealt from the First Printing, like the Quarterly Review: the same table for everyone.
-const TABLE = () => withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "first-printing");
+// Contracts are dealt in the printing the edition policy names for them (content/edition-policy.json).
+const TABLE = () => matchTable("contract", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 const LONG_DAY = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" });
 
 function Portrait({ id, className }: { id: string; className: string }) {

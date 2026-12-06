@@ -4,6 +4,8 @@
 // when it has a solution, and its target HP is the most damage the position can deal. Pure and tested.
 import problems from "../content/kata-problems.json" with { type: "json" };
 import { EngineSession, type EngineAction, type SessionSetup } from "./engine-session.ts";
+import { editionFor } from "./edition-policy.ts";
+import { withEdition } from "./editions.ts";
 
 export type KataProblem = {
   id: string; number: number; title: string; difficulty: 1 | 2 | 3; brief: string; hint: string; lesson: string;
@@ -14,8 +16,9 @@ export type KataProblem = {
 export const KATA_PROBLEMS = problems.problems as KataProblem[];
 export const KATA_TABLE = { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 
+/** Kata Problems are positions built from First Printing cards: the edition policy keeps them on that printing, never locked. */
 export function problemSetup(problem: KataProblem): SessionSetup {
-  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: KATA_TABLE, difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
+  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: withEdition(KATA_TABLE, editionFor("kata")), difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
 }
 
 /** The table at the start of your Yell (Initiate has nothing to do in a puzzle, so it is passed for you). */

@@ -1,6 +1,7 @@
 "use client";
 
-import { EDITIONS, EDITION_IDS, editionName, saveEdition, useEdition } from "./editions";
+import { EDITIONS } from "./editions";
+import { PrintingChoices, sharedTablesNote } from "./printing-choice";
 import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
@@ -55,7 +56,6 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
 }
 
 export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode }: SettingsPageProps) {
-  const edition = useEdition();
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   // One tab at a time instead of eight sections in a row; a #save link opens on "Your save". Remembered for the visit.
   const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode ? "save" : undefined);
@@ -98,7 +98,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       </section>
       <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">
         <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
-        <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
+        <button type="button" onClick={() => navigate({ page: "cards", edition: "first-printing" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
         {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelFor(career.state.merit)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
       </div></section>
@@ -120,8 +120,8 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
     </>}
     {tab === "play" && <>
       <section className="settings-section paper-stack" aria-labelledby="edition-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Edition</span><h2 id="edition-title">Choose your printing</h2><p>Your new matches use this printing. The Daily Bout, the weekly Incident, Kata Problems and Orientation always use the First Printing, so everyone plays the same table.</p></div></div>
-        <div className="settings-choice-grid">{EDITION_IDS.map((id) => <SettingChoice key={id} label={editionName(id)} detail={EDITIONS[id].blurb} selected={edition === id} onClick={() => { if (edition !== id) { saveEdition(id); onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "New matches use this printing.", duration: 2800 }); } }} />)}</div>
+        <div className="settings-section-heading"><div><span className="eyebrow">Edition</span><h2 id="edition-title">Choose your printing</h2><p>{sharedTablesNote()}</p></div></div>
+        <PrintingChoices onPicked={(id) => onToast({ kind: "stamp", eyebrow: "Game edition", title: `${EDITIONS[id].name} filed`, message: "Your new matches use this printing.", duration: 2800 })} />
       </section>
         <section className="settings-section paper-stack" aria-labelledby="motion-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
