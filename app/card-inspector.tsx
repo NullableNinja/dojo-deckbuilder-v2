@@ -84,6 +84,10 @@ export type CardInspectorProps = {
   stageOverlay?: ReactNode;
   /** Drawn instead of the card image: a Second Printing card's digital face. */
   face?: ReactNode;
+  /** Where the Technique Breakdown's programs come from (shown under it); the First Printing registry by default. */
+  effectSource?: string;
+  /** Show the bots' field data for this card (First Printing simulations; off for a Second Printing card). */
+  fieldData?: boolean;
 };
 
 const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
@@ -244,7 +248,9 @@ const effectActionLabel = (effect: StructuredEffect) => {
 };
 
 const effectSummary = (effect: StructuredEffect) => {
-  const action = effectActionLabel(effect);
+  // A status effect names its status ("Apply Scorch +1"), as the printed card does.
+  const status = typeof (effect as { status?: unknown }).status === "string" ? (effect as { status: string }).status : "";
+  const action = status ? effectActionLabel(effect).replace(/\bStatus\b/, status) : effectActionLabel(effect);
   const amount = signedAmount(effect.amount);
   if (amount) return `${action} ${amount}`;
   if (effect.value !== undefined) return `${action}: ${displayUnknown(effect.value)}`;
@@ -269,7 +275,10 @@ const targetLabel = (target?: string) => target ? TARGET_LABELS[target] ?? sente
 const durationLabel = (duration?: string) => duration ? DURATION_LABELS[duration] ?? sentenceCase(duration) : "Immediate";
 const valueLabel = (value: string | number | null | undefined) => value === null || value === undefined || value === "" ? "—" : String(value);
 
-function StructuredEffectBreakdown({ entry, revision }: { entry?: CardEffectEntry; revision?: string }) {
+/** A choice's options, by label, when the effect offers one ("choose one"). */
+const choiceLabels = (effect: StructuredEffect) => Array.isArray((effect as { options?: unknown }).options) ? ((effect as { options: { label?: string }[] }).options).map((option) => option.label).filter((label): label is string => Boolean(label)) : [];
+
+function StructuredEffectBreakdown({ entry, revision, source = "card-effects.json" }: { entry?: CardEffectEntry; revision?: string; source?: string }) {
   const effects = entry?.effects ?? [];
   return <section className="card-inspector-effects" aria-labelledby="card-inspector-effects-title">
     <div className="card-inspector-section-heading">
@@ -281,10 +290,11 @@ function StructuredEffectBreakdown({ entry, revision }: { entry?: CardEffectEntr
       <dl>
         <div><dt>Target</dt><dd>{targetLabel(effect.target)}</dd></div>
         <div><dt>Duration</dt><dd>{durationLabel(effect.duration)}</dd></div>
+        {choiceLabels(effect).length > 0 && <div className="effect-conditions"><dt>Choose one</dt><dd>{choiceLabels(effect).map((label) => <span key={label}>{label}</span>)}</dd></div>}
         {effect.conditions?.length ? <div className="effect-conditions"><dt>Only if</dt><dd>{effect.conditions.map((condition, conditionIndex) => <span key={`${condition.kind}-${conditionIndex}`}>{conditionLabel(condition)}</span>)}</dd></div> : null}
       </dl>
     </article>)}</div> : <p className="structured-empty">This card has no executable effect entry in the current generated registry. Printed rules text remains authoritative.</p>}
-    <p className="structured-source">Generated from <code>card-effects.json</code>{revision ? ` · ${revision}` : ""}. Printed card text remains the player-facing authority.</p>
+    <p className="structured-source">Generated from <code>{source}</code>{revision ? ` · ${revision}` : ""}. Printed card text remains the player-facing authority.</p>
   </section>;
 }
 
@@ -383,6 +393,8 @@ function CardInspectorContent({
   related,
   stageOverlay,
   face,
+  effectSource,
+  fieldData = true,
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
@@ -418,7 +430,7 @@ function CardInspectorContent({
             {stageOverlay}
             <button type="button" className={`card-inspector-star${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${card.name} from Dojo Binder` : `Add ${card.name} to Dojo Binder`} title={saved ? "Remove from Dojo Binder" : "Add to Dojo Binder"} onClick={onToggleSaved}>{saved ? "★" : "☆"}</button>
           </div>
-          <p>Click the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>
+          <p>Use the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>
         </section>
 
         <section className="card-inspector-details">
@@ -437,14 +449,14 @@ function CardInspectorContent({
           </section>}
 
           {card.rulesText && <aside className="card-inspector-rules"><span>Printed rules text</span><p>{card.rulesText}</p></aside>}
-          <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} />
+          <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} source={effectSource} />
 
           {(tags.length > 0 || buildPaths.length > 0) && <section className="card-inspector-taxonomy">
             {tags.length > 0 && <div><span>Tags</span><p>{tags.map((tag) => <b key={tag}>{tag}</b>)}</p></div>}
             {buildPaths.length > 0 && <div><span>Build paths</span><p>{buildPaths.map((path) => <b key={path}>{path}</b>)}</p></div>}
           </section>}
 
-          <FieldDataPanel catalogId={card.catalogId} />
+          {fieldData && <FieldDataPanel catalogId={card.catalogId} />}
           {related}
           <DesignNotes card={card} entry={resolvedEffectEntry} />
         </section>
