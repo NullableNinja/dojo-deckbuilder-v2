@@ -18,6 +18,8 @@ import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
+import { PageTabs, usePageTab } from "./page-tabs";
+import { LIBRARY_TAB_KEY, LIBRARY_TABS, onLibraryTabRequest } from "./library-tabs";
 import { useCareer } from "./use-career";
 import "./foil.css";
 import "./card-library.css";
@@ -467,18 +469,26 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   const ledgerSnapshot: CollectionSnapshot = snapshot.mode === "preview" ? { ...snapshot, owns: (catalogId) => snapshot.owns(catalogId) || unsealed.has(catalogId) } : snapshot;
   const ceremonyRemaining = !ceremony ? 0 : ceremony.reprint ? ceremony.source.catalogIds.filter((catalogId) => !snapshot.foil(catalogId)).length : ceremony.source.catalogIds.filter(isSealedId).length;
 
+  const [libraryTab, setLibraryTab] = usePageTab(LIBRARY_TABS, LIBRARY_TAB_KEY);
+  useEffect(() => onLibraryTabRequest(setLibraryTab), []); // eslint-disable-line react-hooks/exhaustive-deps
   if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><SectionHeader eyebrow="Card Library · Second Printing" title="The Second Printing. Same dojo, new paperwork." intro={`Every redesigned card as a digital card, collected in its own booster series with the same Booster Tickets. ${EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs on the engine." : "Matches deal the First Printing until the rewritten cards are cleared for play."}`} art={headerArt} />
     <PrintingSwitch edition={edition} />
     {pendingKits > 0 && <p className="library-printing-note" role="status">A Starter Kit is waiting for you on the First Printing tab. <button type="button" className="text-link" onClick={() => navigate({ page: "cards", edition: "first-printing" })}>Choose it →</button></p>}
-    <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} /></Suspense>
+    <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS} value={libraryTab} onChange={setLibraryTab}>
+      <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} tab={libraryTab} /></Suspense>
+    </PageTabs>
   </main>;
   return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library · First Printing" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
     <PrintingSwitch edition={edition} />
-    <div className="library-desk">
+    <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS.map((entry) => entry.id === "packs" && pendingKits > 0 ? { ...entry, hint: "a Starter Kit is waiting" } : entry)} value={libraryTab} onChange={setLibraryTab}>
+    {libraryTab === "packs" && <><div className="library-desk">
       <DailyFiling card={featured} art={art} onOpen={() => openCard(featured)} onRandom={openRandom} />
       <CollectionLedger snapshot={ledgerSnapshot} viewLocked={career.status === "everything"} sourceFilter={sourceFilter} onView={changeView} onSource={chooseSource} actions={ledgerActions} />
     </div>
     {pendingKits > 0 && !kitDeferred && snapshot.career && <StarterKitRequisition career={snapshot.career} art={art} onChoose={chooseKit} onBrowse={browseKit} onLater={() => setKitDeferred(true)} />}
+    </>}
+    {libraryTab === "browse" && <>
+    {pendingKits > 0 && <p className="library-printing-note" role="status">A Starter Kit is waiting for you. <button type="button" className="text-link" onClick={() => setLibraryTab("packs")}>Choose it on the Packs tab →</button></p>}
     <section className={`library-controls${moreFilters ? " is-expanded" : ""}`} aria-label="Search and filter cards">
       <div className="library-control library-search-control"><label htmlFor="card-library-search">Search</label><div className="search-box"><span aria-hidden="true">⌕</span><input id="card-library-search" value={query} onChange={(event) => { setQuery(event.target.value); restartPaging(); }} placeholder="ID, name, rules, tag…" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear card search">×</button>}</div></div>
       <label className="library-control"><span>Deck</span><select value={deck} onChange={(event) => { setDeck(event.target.value); resetSecondaryFilters(); restartPaging(); }}><option>{ALL}</option>{cardData.decks.map((entry) => <option key={entry}>{entry}</option>)}</select></label>
@@ -494,6 +504,8 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
     <div className="type-filters" role="group" aria-label="Filter by card type">{[ALL, ...Object.keys(cardData.counts)].map((entry) => <button type="button" aria-pressed={type === entry} className={type === entry ? "active" : ""} onClick={() => { setType(entry); resetSecondaryFilters(); restartPaging(); }} key={entry}>{entry}<span>{entry === ALL ? cardsInScope.length : typeCounts[entry] ?? 0}</span></button>)}</div>
     <div className="result-line" aria-live="polite"><p><strong>{filtered.length}</strong> results{activeSource && <span className="result-pack-chip">in {activeSource.name} <button type="button" onClick={() => setSourceFilter("")} aria-label={`Clear ${activeSource.name} filter`}>×</button></span>}</p>{filtersActive && <button type="button" onClick={resetFilters}>Reset filters</button>}</div>
     {filtered.length ? <><section ref={gridRef} className="card-grid" aria-label="Cards">{filtered.slice(0, visible).map((card, index) => <CardTile key={card.id} card={card} art={art} index={index} saved={savedIds.has(card.catalogId)} sealed={isSealed(card)} hint={hintFor(card)} unsealing={unsealing} foil={snapshot.foil(card.catalogId)} stamp={snapshot.career ? stampOf(snapshot.career.usage?.[card.catalogId], economy.stampLadder) : null} onOpen={() => openCard(card)} />)}</section>{visible < filtered.length && <button type="button" className="button load-more" onClick={() => setVisible((count) => count + PAGE_SIZE)}>Load {PAGE_SIZE} more <span>{filtered.length - visible} remaining</span></button>}</> : <div className="empty-state"><strong>No cards match that search.</strong><p>Clear a filter or try a broader rules term.</p><button type="button" className="button ghost" onClick={resetFilters}>Reset filters</button></div>}
+    </>}
+    </PageTabs>
     {activeCard && <Suspense fallback={null}><CardInspector
       card={activeCard}
       imageUrl={imageUrlFor(activeCard)}

@@ -134,7 +134,8 @@ function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void })
   </section>;
 }
 
-export function SecondPrintingPage({ embedded = false, cardId }: { embedded?: boolean; cardId?: string }) {
+/** `tab` (inside the Card Library's tabs): "browse" shows the search and the cards, "packs" the pack shelf; without it, both. */
+export function SecondPrintingPage({ embedded = false, cardId, tab }: { embedded?: boolean; cardId?: string; tab?: "browse" | "packs" }) {
   const cards = useProofs();
   const running = useRunning();
   const career = useCareer();
@@ -172,7 +173,8 @@ export function SecondPrintingPage({ embedded = false, cardId }: { embedded?: bo
       <Title id="sp-title">The redesigned cards</Title>
       <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils." : "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series."}</p>
     </header>
-    <SecondPrintingPacks onOpen={openPack} />
+    {tab !== "browse" && <SecondPrintingPacks onOpen={openPack} />}
+    {tab !== "packs" && <>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
       <div className="sp-families" role="group" aria-label="Card family">
@@ -190,6 +192,7 @@ export function SecondPrintingPage({ embedded = false, cardId }: { embedded?: bo
       </li>)}
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
+    </>}
     {open && <ProofDetail card={open} runs={runs(open)} onClose={() => setOpen(null)} />}
     {ceremony && <PackCeremony source={ceremony.source} cards={ceremonyCards} packNumber={ceremony.number} mode="career" foils={ceremony.foils}
       remaining={(() => { const series = economy.seriesStatus(careerStore.get().state!).find((entry) => entry.id === ceremony.source.id); return series ? series.total - series.owned : 0; })()}

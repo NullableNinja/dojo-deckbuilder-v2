@@ -32,7 +32,7 @@
   .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .sp-detail { grid-template-columns: 1fr; padding: 18px; }
   .sp-detail-face { max-width: 320px; margin: 0 auto; }
-  .sp-families { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .sp-families { flex: none; min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .sp-families button { flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-tile { transition: none; } .sp-tile:hover { transform: none; } }
@@ -50,7 +50,7 @@
 
 /* Collecting the Second Printing (in the Card Library): the pack shelf and what you have not collected yet. Tokens
    only, both themes. */
-.sp-page.is-embedded { padding-top: 0; }
+.sp-page.is-embedded { width: 100%; max-width: none; min-width: 0; margin: 0; padding-top: 0; padding-inline: 0; }
 .sp-packs { margin: 0 0 22px; padding: 16px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); box-shadow: var(--pf-stack-sheets); }
 .sp-packs > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .sp-packs h2 { margin: 2px 0 0; font: 400 22px/1.1 var(--pf-display); }
@@ -82,4 +82,18 @@
   .sp-packs li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 8px 10px; }
   .sp-packs li .button, .sp-packs li .sp-pack-state { grid-row: auto; grid-column: 1; justify-self: stretch; text-align: center; }
   .sp-pack-name b { white-space: normal; font-size: 15px; }
+}
+
+/* Phones (the Card Library's Browse tab): a short heading, the search and family chips stay under the site header
+   while the cards scroll, and the family chips scroll sideways in one row. */
+@media (max-width: 760px) {
+  .sp-page.is-embedded .sp-head { margin-bottom: 10px; }
+  .sp-page.is-embedded .sp-head .eyebrow, .sp-page.is-embedded .sp-head h2 { display: none; }
+  .sp-page.is-embedded .sp-head p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+  .sp-filters { position: sticky; top: var(--library-sticky-top, 70px); z-index: 20; flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 8px; margin-inline: -4px; padding: 8px 4px; background: var(--pf-canvas); box-shadow: 0 6px 10px -8px rgba(0, 0, 0, .35); }
+  .sp-search { min-width: 0; flex: none; }
+  .sp-search > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sp-families { flex: none; min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sp-families::-webkit-scrollbar { display: none; }
+  .sp-families button { flex: 0 0 auto; }
 }

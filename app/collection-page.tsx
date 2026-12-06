@@ -1,6 +1,7 @@
 // The Collection: your Clearance Level, the whole level track and what each level pays, your card series,
 // the fighters and Bosses still locked, and how Merit is earned. One page that makes the career feel like
 // the game's second layer. Presentation only: every number comes from the career store and content/packs.json.
+import { preferLibraryPacks } from "./library-tabs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -102,7 +103,7 @@ export default function CollectionPage() {
         <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
         <span className="collection-stubs" role="img" aria-label={`${summary.stubs} of ${summary.stubRate} stubs`}>{Array.from({ length: summary.stubRate }, (_, index) => <i key={index} className={index < summary.stubs ? "is-held" : ""} />)}<small>{summary.stubs}/{summary.stubRate} stubs</small></span>
         {summary.tickets > 0
-          ? <button type="button" className="button primary" onClick={() => navigate({ page: "cards" })}>Open packs →</button>
+          ? <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>Open packs →</button>
           : <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Play a match to earn one</button>}
       </div>
     </header>
