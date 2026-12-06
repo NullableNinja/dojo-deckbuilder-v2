@@ -222,6 +222,12 @@
   .profile-menu-button > strong { color: var(--pf-brass-on-ink); font-size: 17px; }
   .user-menu-panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 100; width: min(320px, calc(100vw - 28px)); display: grid; gap: 12px; border: 1px solid var(--pf-line-strong); padding: 15px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
   .user-menu-panel::before { content: ""; position: absolute; top: -7px; right: 22px; width: 12px; height: 12px; border-top: 1px solid var(--pf-line-strong); border-left: 1px solid var(--pf-line-strong); background: var(--pf-surface-raised); transform: rotate(45deg); }
+  /* Phones, tablets in portrait and short landscape screens: a fixed sheet under the header that scrolls inside
+     itself and stops above the thumb bar, so every item (Settings, Light mode) can be reached. */
+  @media (max-width: 860px), (max-height: 560px) {
+    .user-menu-panel { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 74px); right: max(14px, env(safe-area-inset-right, 0px)); width: min(360px, calc(100vw - 28px)); max-height: calc(100dvh - 74px - 84px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+    .user-menu-panel::before { display: none; }
+  }
   .user-menu-panel header { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--pf-line); padding-bottom: 12px; }
   .user-menu-panel header img { width: 48px; height: 48px; border: 1px solid var(--pf-line-strong); object-fit: contain; object-position: center bottom; background: var(--pf-surface); }
   .user-menu-panel header div { display: grid; gap: 4px; min-width: 0; }
@@ -1948,7 +1954,7 @@
     .page-tab { display: none; }
     .header-play { display: none; }
     .header-tool kbd { display: none; }
-    .index-button b { display: none; }
+    .index-button b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hidden visually, still the button's name */
     .index-button { min-width: 46px; padding: 0 10px; }
     .dojo-index { padding-top: 74px; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
     .dojo-directory { padding: 16px 14px 18px; border-width: 4px; }

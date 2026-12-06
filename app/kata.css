@@ -27,6 +27,17 @@
   .kata-goal-number { display: none; }
   .kata-goal b { font-size: 16px; }
 }
+/* On the phone mat (a full-screen layer at z-index 60), the goal becomes a slim strip at the top of the arena, just
+   under the opponent's HUD, above the mat's layer so Hint, Reset and All problems stay reachable. */
+body:has(.phone-shell) .kata-goal {
+  top: calc(env(safe-area-inset-top, 0px) + 118px); z-index: 61; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: calc(100vw - 16px); padding: 4px 4px 4px 10px;
+  border-radius: 8px; box-shadow: 2px 3px 0 var(--pf-line-strong);
+}
+body:has(.phone-shell) .kata-goal b { font-size: 14px; }
+body:has(.phone-shell) .kata-goal div > span { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+body:has(.phone-shell) .kata-goal em { font-size: 12px; }
+body:has(.phone-shell) .kata-goal-actions { gap: 4px; }
+body:has(.phone-shell) .kata-goal-actions button { padding: 0 8px; font-size: 11px; }
 
 .kata-sheet { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--pf-stage-deep) 80%, transparent); backdrop-filter: blur(5px); }
 .kata-sheet-card { position: relative; display: grid; gap: 12px; width: min(560px, 100%); padding: 28px; border: 3px solid var(--pf-stage-edge); border-radius: 6px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 8px 9px 0 var(--pf-brass); }
