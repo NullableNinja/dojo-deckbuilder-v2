@@ -35,7 +35,9 @@ const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 // Locker and shredder are rewritten for the Second Printing (docs/second-printing-backlog.md).
 const TABLE = () => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
-const AUTO_CAP = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle")?.dailyMeritCap ?? 0;
+const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
+const AUTO_CAP = AUTO_TABLE?.dailyMeritCap ?? 0;
+const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
 const shortName = (id: string) => (BY_ID.get(id)?.name ?? id).split(",")[0];
 
 /** What the bout reel plays back. */
@@ -292,7 +294,7 @@ export function FieldTestPage() {
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
                 <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
-                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays a fifth, with no bonuses, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
+                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
             </div>;

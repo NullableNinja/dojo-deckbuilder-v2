@@ -269,7 +269,7 @@
             "properties": {
               "id": { "enum": ["vs-bots", "online-lockstep", "local-hot-seat", "auto-battle", "open-dojo"] },
               "rewards": { "enum": ["none", "merit-only", "full"] },
-              "meritShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "The share of a match's Merit this table pays (auto-battled Field Test bouts pay a fifth). Default 1." },
+              "meritShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "The share of a match's Merit this table pays (auto-battled bouts pay part of it). Default 1." },
               "bonuses": { "type": "boolean", "description": "False: this table pays only the match result: no effort bonus, no extra-opponent Merit, no bonuses, and its wins do not count toward the win streak. Default true." },
               "dailyMeritCap": { "type": "integer", "minimum": 0, "description": "The most Merit this table pays per local day; past it, matches still count but pay no Merit." }
             }

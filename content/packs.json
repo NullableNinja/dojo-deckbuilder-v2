@@ -289,9 +289,9 @@
       {
         "id": "auto-battle",
         "rewards": "merit-only",
-        "meritShare": 0.2,
+        "meritShare": 0.6,
         "bonuses": false,
-        "dailyMeritCap": 150
+        "dailyMeritCap": 750
       },
       {
         "id": "open-dojo",
@@ -308,9 +308,9 @@
     },
     "fieldTestRun": {
       "summary": "A Field Test run that ends (passed or not) files one commendation: Merit for each floor cleared, a bonus for passing, and a bonus the first time each fighter passes. It scales with the bouts you fought yourself (an auto-battled bout counts at the auto-battle table's share), and its Booster Tickets need at least ticketsNeedFoughtShare of the bouts fought yourself. Bouts are paid as matches on top.",
-      "meritPerFloorCleared": 30,
-      "pass": { "merit": 120, "booster-ticket": 1 },
-      "firstPassWithFighter": { "merit": 60, "booster-ticket": 1 },
+      "meritPerFloorCleared": 50,
+      "pass": { "merit": 200, "booster-ticket": 1 },
+      "firstPassWithFighter": { "merit": 100, "booster-ticket": 1 },
       "ticketsNeedFoughtShare": 0.5
     },
     "jobBoard": {
