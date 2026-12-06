@@ -1,0 +1,480 @@
+{
+  "pass": true,
+  "cards": 50,
+  "jsonComplete": 50,
+  "namesAndFlavorPreserved": 50,
+  "generatedWordingMatches": 50,
+  "sharedEffectsOnly": 50,
+  "perCardResolversAdded": 0,
+  "pricingExceptions": 7,
+  "interpreterSupported": 49,
+  "engineGaps": [
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [
+        "loseHP target allOpponents"
+      ],
+      "provisionalPricing": true
+    }
+  ],
+  "artworkWorkDeferred": true,
+  "balanceVerified": false,
+  "checks": [
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "cost": 6,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "cost": 6,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [
+        "loseHP target allOpponents"
+      ],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "cost": 7,
+      "power": 4,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-024",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "cost": 6,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "cost": 6,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "cost": 6,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-038",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "cost": 6,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "cost": 6,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-042",
+      "cost": 5,
+      "power": 3,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": true
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-046",
+      "cost": 4,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "cost": 3,
+      "power": 1,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "cost": 4,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-050",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [],
+      "provisionalPricing": false
+    }
+  ]
+}

@@ -15435,5 +15435,7 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 1
+  "pngReady": 1,
+  "jsonOnlyUpdate": true,
+  "printExportsDeferred": true
 }

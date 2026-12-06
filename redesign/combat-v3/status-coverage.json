@@ -2,12 +2,8 @@
   "scope": "current ordinary-Market proposals",
   "statuses": {
     "Ink Blot": {
-      "printedApplicationCandidates": 22,
+      "printedApplicationCandidates": 18,
       "catalogIds": [
-        "DDB-ATK-CORE-010",
-        "DDB-ATK-CORE-025",
-        "DDB-ATK-CORE-042",
-        "DDB-ATK-CORE-046",
         "DDB-ATK-PPR-011",
         "DDB-CON-CORE-009",
         "DDB-CON-CORE-018",
@@ -30,11 +26,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Scorch": {
-      "printedApplicationCandidates": 18,
+      "printedApplicationCandidates": 15,
       "catalogIds": [
-        "DDB-ATK-CORE-020",
-        "DDB-ATK-CORE-033",
-        "DDB-ATK-CORE-043",
         "DDB-ATK-CORE-065",
         "DDB-ATK-PPR-001",
         "DDB-CON-CORE-038",
@@ -71,11 +64,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Stapled": {
-      "printedApplicationCandidates": 14,
+      "printedApplicationCandidates": 11,
       "catalogIds": [
-        "DDB-ATK-CORE-012",
-        "DDB-ATK-CORE-017",
-        "DDB-ATK-CORE-027",
         "DDB-CON-CORE-033",
         "DDB-CON-CORE-046",
         "DDB-CON-PPR-003",
@@ -131,9 +121,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Wet Floor": {
-      "printedApplicationCandidates": 13,
+      "printedApplicationCandidates": 12,
       "catalogIds": [
-        "DDB-ATK-CORE-007",
         "DDB-ATK-CORE-056",
         "DDB-ATK-PPR-006",
         "DDB-CON-CORE-002",
@@ -179,8 +168,9 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 21,
+      "printedApplicationCandidates": 22,
       "catalogIds": [
+        "DDB-ATK-CORE-001",
         "DDB-ATK-CORE-022",
         "DDB-ATK-CORE-068",
         "DDB-CON-CORE-006",
@@ -206,10 +196,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Crumpled": {
-      "printedApplicationCandidates": 18,
+      "printedApplicationCandidates": 16,
       "catalogIds": [
-        "DDB-ATK-CORE-004",
-        "DDB-ATK-CORE-031",
         "DDB-ATK-CORE-055",
         "DDB-ATK-PPR-009",
         "DDB-CON-CORE-042",

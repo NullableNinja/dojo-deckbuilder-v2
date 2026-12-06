@@ -1,5 +1,9 @@
 # Active Second Printing rewrite
 
+**Latest steering: prioritize the card JSON. Defer further image inspection, contact sheets, illustration generation and front re-rendering until the JSON rewrite is complete.** The starter set is already committed and published. Continue the Market JSON in batches of 50, preserving artwork files and references.
+
+Owner approved the shared `destroyJunk` verb in this chat. It removes existing own Junk from hand or discard and gives no automatic Bad Habit Focus. Its price is still a labelled provisional assumption because the supplied price list omits it.
+
 ## User's latest order
 
 1. Complete the new v2 starter cards, including art, compatible JSON and readable card fronts; commit that set first.

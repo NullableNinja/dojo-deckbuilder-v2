@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {applyAcceptedArt} from './art-registry.mjs';
 import {catalog,retainedFighter} from '../full-library/source.mjs';
+import {categories} from '../full-library/registry.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(dir,'../..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const write=(p,v)=>fs.writeFileSync(path.join(root,p),typeof v==='string'?v:JSON.stringify(v,null,2)+'\n');
@@ -46,7 +47,25 @@ write('redesign/combat-v3/published-models.json',{version:'paper-fu-combat-v3-pl
 write('redesign/combat-v3/published-models.mjs',"import fs from 'node:fs'; export const designs=JSON.parse(fs.readFileSync(new URL('./published-models.json',import.meta.url),'utf8')).models;\n");
 const state=read('redesign/full-library/workplan.json');state.readyModules=[];state.designOverlays=['redesign/combat-v3/published-models.mjs'];state.mechanicsTarget={version:'paper-fu-combat-v3-playtest-01',status:'provisional',contract:'redesign/combat-v3/authoring-contract.json'};
 write('redesign/full-library/workplan.json',state);
-for(const script of ['prepare.mjs','build.mjs','prepare-deliverables.mjs','export-compatible.mjs']){
+const jsonOnly=process.argv.includes('--json-only');
+if(jsonOnly){
+ const authored=new Map(current.map(c=>[c.sourceCatalogId,c]));
+ for(const file of ['redesign/full-library/manifest.json',...categories.map(c=>'redesign/'+c.folder+'/manifest.json')]){
+  if(!fs.existsSync(path.join(root,file)))continue;
+  const manifest=read(file);
+  for(const row of manifest.cards??[]){
+   const card=authored.get(row.id);
+   if(card?.authoringStandard!=='second-printing-shared-effects-01')continue;
+   row.card=card;
+   if(card.sourceCategory!=='Starter'){row.artReady=false;row.pngReady=false;row.renderFingerprint=null;}
+  }
+  const rows=manifest.cards??[];
+  if(file.includes('/full-library/')){manifest.readyPngCards=rows.filter(r=>r.pngReady).length;manifest.pendingIllustrations=rows.filter(r=>!r.artReady).map(r=>r.id);}
+  else {manifest.pngReady=rows.filter(r=>r.pngReady).length;manifest.completedArtwork=rows.filter(r=>r.artReady).length;manifest.pendingFreshIllustrations=rows.filter(r=>!r.artReady||r.card.artReused).length;}
+  manifest.jsonOnlyUpdate=true;manifest.printExportsDeferred=true;write(file,manifest);
+ }
+}
+for(const script of (jsonOnly?['prepare-deliverables.mjs','export-compatible.mjs']:['prepare.mjs','build.mjs','prepare-deliverables.mjs','export-compatible.mjs'])){
  const result=execFileSync(process.execPath,['redesign/full-library/'+script],{cwd:root,maxBuffer:20*1024*1024});
  console.log(script+': '+result.toString().slice(0,180));
 }

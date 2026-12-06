@@ -5144,5 +5144,7 @@
   ],
   "label": "Defenses",
   "expected": 53,
-  "pngReady": 53
+  "pngReady": 53,
+  "jsonOnlyUpdate": true,
+  "printExportsDeferred": true
 }

@@ -9,22 +9,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "After this resolves, gain Rush Order. It gives +2 Speed and one draw at your next Initiate; refreshing the same token never queues another draw.",
+      "rulesText": "After this Attack resolves: gain 1 Rush Order. Once per turn.",
       "flavorText": "Delivery window: immediately after everyone needed it.",
       "tags": [
         "Kick",
         "Leg",
-        "Jump",
         "Rush Order"
       ],
       "buildPaths": [
-        "Speed Engine",
-        "Delayed Draw"
+        "Haste",
+        "Draw"
       ],
       "stats": {
         "Attack Power": "1"
@@ -38,19 +37,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "After this resolves, gain Rush Order. It gives +2 Speed and one draw at your next Initiate; refreshing the same token never queues another draw.",
+        "Rules Text": "After this Attack resolves: gain 1 Rush Order. Once per turn.",
         "Flavor Text": "Delivery window: immediately after everyone needed it.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Book a future delivery while accelerating later current-Speed checks.",
-        "Playtest Focus": "No immediate draw, no printed Focus and a weak present strike.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The envelope arrives at a later Initiate: existing Rush Order carries its delivery schedule.",
+        "Playtest Focus": "Refreshing the same token never adds another queued draw.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -126,21 +125,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn on Hit, you may return 1 Gear equipped by the target to its owner's hand. It keeps its hidden condition and cannot be re-equipped during this combat.",
+      "rulesText": "As you play this: remove 1 Barrier from the opponent. Once per turn.",
       "flavorText": "Your attachment has been removed from the thread.",
       "tags": [
         "Kick",
-        "Leg",
-        "Equipment Tempo"
+        "Leg"
       ],
       "buildPaths": [
-        "Kick",
-        "Equipment Tempo"
+        "Anti-Tank",
+        "Aggro"
       ],
       "stats": {
         "Attack Power": "3"
@@ -154,19 +152,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn on Hit, you may return 1 Gear equipped by the target to its owner's hand. It keeps its hidden condition and cannot be re-equipped during this combat.",
+        "Rules Text": "As you play this: remove 1 Barrier from the opponent. Once per turn.",
         "Flavor Text": "Your attachment has been removed from the thread.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Unhook a utility item without permanently destroying it.",
-        "Playtest Focus": "Must Hit; returning Gear gives the opponent a real card.",
-        "Trigger / Requirement": "ON HIT",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "The hook unfastens one finite protective layer rather than moving a particular Gear card.",
+        "Playtest Focus": "Only one Barrier is removed; no Equipment or durability state is reset.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -184,21 +182,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn after this resolves, you may put 1 Defense from your discard on top of your deck, then put this Attack on top of it.",
+      "rulesText": "After this Attack resolves: discard 1 card if able; then draw 1 card. Once per turn.",
       "flavorText": "You were included for visibility. Not your visibility.",
       "tags": [
         "Punch",
         "Hand",
-        "Recursion"
+        "Draw"
       ],
       "buildPaths": [
-        "Punch",
-        "Recursion"
+        "Cycling",
+        "Draw"
       ],
       "stats": {
         "Attack Power": "2"
@@ -212,19 +210,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn after this resolves, you may put 1 Defense from your discard on top of your deck, then put this Attack on top of it.",
+        "Rules Text": "After this Attack resolves: discard 1 card if able; then draw 1 card. Once per turn.",
         "Flavor Text": "You were included for visibility. Not your visibility.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Fix the order of the next Attack and Defense draws.",
-        "Playtest Focus": "No immediate cards; can repeat a weak topdeck instead of finding new tools.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "Blind copying replaces a card before you know what the replacement will be.",
+        "Playtest Focus": "Discarding first can surrender a useful card; it grants no Bad Habit Focus.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -246,43 +244,42 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "During your Yell, you may give this strike -1 Attack Power to gain 1 bonus Focus. Choose before Reactions.",
+        "Rules Text": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
         "Flavor Text": "A smaller impact. A larger operating margin.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert offense into a small purchase resource.",
-        "Playtest Focus": "Taking the Focus makes the High strike easier to stop.",
+        "Design Purpose": "Allocate the budget to purchasing power or striking power.",
+        "Playtest Focus": "A single chosen benefit; the limited bonus is shared across copies.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "3"
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "buildPaths": [
-        "Punch",
-        "Economy"
+        "Economy",
+        "Aggro"
       ],
       "rulesVersion": "v2.3",
       "name": "Budget-Cut Backfist",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 3,
-      "focusValue": 0,
+      "fpCost": 4,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "During your Yell, you may give this strike -1 Attack Power to gain 1 bonus Focus. Choose before Reactions.",
+      "rulesText": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
       "flavorText": "A smaller impact. A larger operating margin.",
       "tags": [
         "Punch",
-        "Hand",
-        "Economy"
+        "Hand"
       ],
       "stats": {
-        "Attack Power": "3"
+        "Attack Power": "2"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
@@ -300,22 +297,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may exhaust 1 ready Equipment on the target before Reactions. After this resolves, apply Stapled to that fighter, recording Low. Exhausted Equipment keeps its passive stats.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Stapled, recording Low. Once per turn.",
       "flavorText": "Everything is neatly bundled. Especially your feet.",
       "tags": [
         "Kick",
         "Leg",
-        "Stapled",
-        "Equipment Tempo"
+        "Stapled"
       ],
       "buildPaths": [
-        "Equipment Control",
-        "Zone Pressure"
+        "Stapled",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -329,19 +325,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may exhaust 1 ready Equipment on the target before Reactions. After this resolves, apply Stapled to that fighter, recording Low. Exhausted Equipment keeps its passive stats.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Stapled, recording Low. Once per turn.",
         "Flavor Text": "Everything is neatly bundled. Especially your feet.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Tie the low lane while denying a ready item's next activation.",
-        "Playtest Focus": "Equipment passives remain, and the staple can be escaped with a card.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Cable management binds the Low lane through the shared recorded-zone staple.",
+        "Playtest Focus": "It does not disable passive Equipment or prevent a legal Attack in the recorded zone.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -359,22 +355,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 6,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn on Hit during your Yell, return 1 other Attack you played this Yell that was Blocked from your play area to hand. Exclude all Callback Hooks.",
+      "rulesText": "After this Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
       "flavorText": "Calling back about your unresolved impact.",
       "tags": [
         "Punch",
         "Hand",
-        "Recursion",
-        "Guard Pressure"
+        "Recovery"
       ],
       "buildPaths": [
-        "Recursion",
-        "Guard Pressure"
+        "Attack Recovery",
+        "Combo"
       ],
       "stats": {
         "Attack Power": "3"
@@ -388,19 +383,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Cost": 6,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn on Hit during your Yell, return 1 other Attack you played this Yell that was Blocked from your play area to hand. Exclude all Callback Hooks.",
+        "Rules Text": "After this Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "Calling back about your unresolved impact.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Recover a failed setup after landing the callback.",
-        "Playtest Focus": "Needs a prior Block and a present Hit, and cannot recycle itself.",
-        "Trigger / Requirement": "ON HIT",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "The callback retrieves an Attack from the visible discard, without remembering a previous Block.",
+        "Playtest Focus": "Only an existing discarded Attack can return; the limit prevents repeated callbacks in one turn.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -418,22 +413,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may put 1 other Attack from hand on top of your deck to use its numeric printed Power, maximum 4, instead of this card's Power for this strike.",
+      "rulesText": "After this Attack resolves: if you have played at least 2 Attacks this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
       "flavorText": "The original remains on file. The copy does the punching.",
       "tags": [
         "Punch",
         "Hand",
-        "Heavy Strike",
-        "Hand Planning"
+        "Recovery"
       ],
       "buildPaths": [
-        "Heavy Strike",
-        "Hand Planning"
+        "Attack Recovery",
+        "Combo"
       ],
       "stats": {
         "Attack Power": "2"
@@ -447,19 +441,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may put 1 other Attack from hand on top of your deck to use its numeric printed Power, maximum 4, instead of this card's Power for this strike.",
+        "Rules Text": "After this Attack resolves: if you have played at least 2 Attacks this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "The original remains on file. The copy does the punching.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Exchange a future draw for the printed weight of a heavier card.",
-        "Playtest Focus": "Loses another hand card now and copies no effects or temporary bonuses.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "A carbon-backed follow-up reuses an existing discarded Attack without copying its printed stats.",
+        "Playtest Focus": "It needs an earlier Attack this turn and an Attack already in discard.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -536,25 +530,24 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 6,
+      "fpCost": 7,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "If this strike deals at least 4 actual HP damage, draw 2 cards after combat, then destroy this Attack.",
+      "rulesText": "On Hit: if you have half your maximum HP or less, draw 2 cards. Once per turn.",
       "flavorText": "Facilities has opened a second incident.",
       "tags": [
         "Knee",
         "Leg",
-        "Jump",
-        "Burst Draw"
+        "Draw"
       ],
       "buildPaths": [
-        "Jump",
-        "Burst Draw"
+        "Comeback",
+        "Draw"
       ],
       "stats": {
-        "Attack Power": "5"
+        "Attack Power": "4"
       },
       "image": "/artwork/DDB-ATK-CORE-023.png",
       "sourceSheet": "Techniques - Attack",
@@ -565,20 +558,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 6,
-        "Focus Value": 0,
+        "Focus Cost": 7,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "If this strike deals at least 4 actual HP damage, draw 2 cards after combat, then destroy this Attack.",
+        "Rules Text": "On Hit: if you have half your maximum HP or less, draw 2 cards. Once per turn.",
         "Flavor Text": "Facilities has opened a second incident.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit to a heavy High breach that replaces itself only after a large real Hit.",
-        "Playtest Focus": "No Focus; enough protection denies the draw, and success consumes the card.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "5"
+        "Design Purpose": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms.",
+        "Playtest Focus": "It must Hit while you have half maximum HP or less.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "4"
       },
       "deck": "Technique Deck",
       "catalogOrder": 10,
@@ -653,22 +646,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Any",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Choose a legal zone. Once per turn after this resolves during your Yell, you may put 1 Kata from your play area on the bottom of your deck, then draw 1.",
+      "rulesText": "After this Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
       "flavorText": "For circulation, recirculation, and further circulation.",
       "tags": [
         "Kick",
         "Leg",
-        "Spin",
-        "Kata Recursion"
+        "Draw"
       ],
       "buildPaths": [
-        "Kick",
-        "Kata Recursion"
+        "Cycling",
+        "Draw"
       ],
       "stats": {
         "Attack Power": "2"
@@ -682,19 +674,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Choose a legal zone. Once per turn after this resolves during your Yell, you may put 1 Kata from your play area on the bottom of your deck, then draw 1.",
+        "Rules Text": "After this Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
         "Flavor Text": "For circulation, recirculation, and further circulation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cash a spent Kata into one real draw while preserving it for a later cycle.",
-        "Playtest Focus": "Requires an eligible Kata already in play and cannot replay it now.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "The circular memo cycles a fresh sheet through your hand before you choose an outgoing one.",
+        "Playtest Focus": "This is cycling, not permanent deck thinning or copying another card.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -712,22 +704,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Any",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Declare a legal zone. Before Reactions, the target may reveal a Defense from hand. If they do, you may change to a different legal zone now; otherwise this gains Flow.",
+      "rulesText": "As you play this: choose one: draw 1 card; or remove 1 Stapled from yourself. Once per turn.",
       "flavorText": "For clarity, which part of that looked like a Low kick?",
       "tags": [
         "Kick",
-        "Leg",
-        "Feint",
-        "Flow"
+        "Leg"
       ],
       "buildPaths": [
-        "Feint",
-        "Flow"
+        "Draw",
+        "Cleanse"
       ],
       "stats": {
         "Attack Power": "2"
@@ -741,19 +731,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Declare a legal zone. Before Reactions, the target may reveal a Defense from hand. If they do, you may change to a different legal zone now; otherwise this gains Flow.",
+        "Rules Text": "As you play this: choose one: draw 1 card; or remove 1 Stapled from yourself. Once per turn.",
         "Flavor Text": "For clarity, which part of that looked like a Low kick?",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Ask for information or a Flow route into another card.",
-        "Playtest Focus": "Flow retains its normal shared limit; a revealed Defense remains playable.",
+        "Design Purpose": "Clarification either supplies a new answer or removes your recorded-zone constraint.",
+        "Playtest Focus": "Choosing the draw leaves Stapled in place; removing it gives no card.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -888,22 +878,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 6,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may discard your entire remaining hand, at least 2 cards, for +2 Attack Power. If you pay, apply 1 Crumpled after this resolves, even on a Block.",
+      "rulesText": "As you play this: if you have 1 or fewer cards in hand, this strike gets +2 Power. Once per turn. After this Attack resolves: give the opponent 1 Crumpled. Once per turn.",
       "flavorText": "I need a clear workspace and absolutely no follow-up questions.",
       "tags": [
         "Elbow",
         "Hand",
-        "Crumpled",
-        "Discard"
+        "Crumpled"
       ],
       "buildPaths": [
-        "Empty Hand",
-        "Vulnerability Setup"
+        "Low-Hand Combo",
+        "Status"
       ],
       "stats": {
         "Attack Power": "2"
@@ -917,19 +906,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 6,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may discard your entire remaining hand, at least 2 cards, for +2 Attack Power. If you pay, apply 1 Crumpled after this resolves, even on a Block.",
+        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, this strike gets +2 Power. Once per turn. After this Attack resolves: give the opponent 1 Crumpled. Once per turn.",
         "Flavor Text": "I need a clear workspace and absolutely no follow-up questions.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend a cluttered hand on a firm strike and a future crease.",
-        "Playtest Focus": "Clearing your defenses exposes you; a single leftover card cannot pay.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "A nearly cleared desk gives the elbow room to swing; afterward it leaves a crease for the next exchange.",
+        "Playtest Focus": "The burst requires at most one card left in hand at declaration.",
+        "Trigger / Requirement": "ON PLAY / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -949,20 +938,18 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Ignore up to 3 Character DEF for this strike. This strike can deal at most 2 damage before Barrier, including all vulnerability bonuses.",
+      "rulesText": "As you play this: deal 2 direct damage to the opponent. Once per turn.",
       "flavorText": "Five-point palm? We only budgeted for three.",
       "tags": [
         "Punch",
-        "Hand",
-        "Precision",
-        "Anti-Tank"
+        "Hand"
       ],
       "buildPaths": [
-        "Precision",
-        "Anti-Tank"
+        "Anti-Tank",
+        "Direct Damage"
       ],
       "stats": {
         "Attack Power": "1"
@@ -977,18 +964,18 @@
         "Subtype": "Attack",
         "Category": "Attack",
         "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Ignore up to 3 Character DEF for this strike. This strike can deal at most 2 damage before Barrier, including all vulnerability bonuses.",
+        "Rules Text": "As you play this: deal 2 direct damage to the opponent. Once per turn.",
         "Flavor Text": "Five-point palm? We only budgeted for three.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Pressure a high-DEF fighter with a tightly capped precision strike.",
-        "Playtest Focus": "Armor, Guard and Barrier still work; damage never exceeds 2 before Barrier.",
+        "Design Purpose": "A cheap pressure-point trick guarantees a small direct sting rather than borrowing DEF-bypass rules.",
+        "Playtest Focus": "The strike has only Power 1; the direct damage is not a Hit and gives no Momentum.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -1064,25 +1051,24 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "If played as your normal Reversal, you may return the Defense that enabled it from your play area or discard to your hand after this resolves.",
+      "rulesText": "After this Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
       "flavorText": "The door is open. Your advance is not.",
       "tags": [
         "Kick",
         "Leg",
-        "Counter",
-        "Guard Retention"
+        "Recovery"
       ],
       "buildPaths": [
-        "Counter",
-        "Guard Retention"
+        "Defense Recovery",
+        "Control"
       ],
       "stats": {
-        "Attack Power": "3"
+        "Attack Power": "2"
       },
       "image": "/artwork/DDB-ATK-CORE-013.png",
       "sourceSheet": "Techniques - Attack",
@@ -1093,20 +1079,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "If played as your normal Reversal, you may return the Defense that enabled it from your play area or discard to your hand after this resolves.",
+        "Rules Text": "After this Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "The door is open. Your advance is not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reuse the exact guard that opened the normal counter window.",
-        "Playtest Focus": "Requires the normal Reversal and the Defense still in a permitted zone.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "3"
+        "Design Purpose": "The doorstop keeps a protective folder within reach by recovering a Defense from discard.",
+        "Playtest Focus": "It cannot recover an Attack or manufacture a Defense when the discard has none.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "deck": "Technique Deck",
       "catalogOrder": 19,
@@ -1127,40 +1113,39 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn on Hit, you may cause a Scene Change after this combat finishes.",
+        "Rules Text": "As you play this: remove 2 Crumpled from yourself. Once per turn.",
         "Flavor Text": "In the event of a meeting, break glass.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade into a new Location after landing the elbow.",
-        "Playtest Focus": "A Block gives no change; the replacement Location may help the opponent.",
-        "Trigger / Requirement": "ON HIT",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The emergency exit clears your vulnerable folds instead of requiring a Scene Change procedure.",
+        "Playtest Focus": "It removes Crumpled only and gives no additional movement or initiative reorder.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Location Control",
-        "Elbow"
+        "Cleanse",
+        "Anti-Status"
       ],
       "rulesVersion": "v2.3",
       "name": "Emergency Exit Elbow",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn on Hit, you may cause a Scene Change after this combat finishes.",
+      "rulesText": "As you play this: remove 2 Crumpled from yourself. Once per turn.",
       "flavorText": "In the event of a meeting, break glass.",
       "tags": [
         "Elbow",
-        "Hand",
-        "Location Control"
+        "Hand"
       ],
       "stats": {
         "Attack Power": "2"
@@ -1181,22 +1166,19 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "After this resolves, gain 1 Barrier. If this was Blocked, also recover 1 HP, capped at Max HP.",
+      "rulesText": "After this Attack resolves: gain 1 Barrier. Once per turn. After this Attack resolves: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
       "flavorText": "Either way, someone is feeling better.",
       "tags": [
-        "Head",
-        "Strike",
-        "Barrier",
-        "Recovery"
+        "Barrier"
       ],
       "buildPaths": [
-        "Sustain",
-        "Defensive Aggro"
+        "Fortress",
+        "Recovery"
       ],
       "stats": {
         "Attack Power": "2"
@@ -1210,19 +1192,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "After this resolves, gain 1 Barrier. If this was Blocked, also recover 1 HP, capped at Max HP.",
+        "Rules Text": "After this Attack resolves: gain 1 Barrier. Once per turn. After this Attack resolves: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
         "Flavor Text": "Either way, someone is feeling better.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Take a future shield layer even when the headbutt lands, with comfort on rejection.",
-        "Playtest Focus": "No Focus and only modest High pressure; healing needs a Block.",
-        "Trigger / Requirement": "AFTER RESOLUTION / ON BLOCK",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Support supplies one protective fold and a little recovery when you are badly hurt.",
+        "Playtest Focus": "One Barrier is finite; the healing requires half maximum HP or less.",
+        "Trigger / Requirement": "AFTER STRIKE / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1299,20 +1281,19 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn on Hit during your Yell, gain 1 bonus Focus if the target has any permanent Equipment; gain 2 instead if they have at least 3.",
+      "rulesText": "On Hit: if the opponent has permanent Equipment, gain 2 Focus. Once per turn.",
       "flavorText": "The body keeps receipts. Accounting keeps the body.",
       "tags": [
         "Punch",
-        "Hand",
-        "Equipment Audit"
+        "Hand"
       ],
       "buildPaths": [
-        "Purchase Economy",
+        "Economy",
         "Anti-Equipment"
       ],
       "stats": {
@@ -1327,19 +1308,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn on Hit during your Yell, gain 1 bonus Focus if the target has any permanent Equipment; gain 2 instead if they have at least 3.",
+        "Rules Text": "On Hit: if the opponent has permanent Equipment, gain 2 Focus. Once per turn.",
         "Flavor Text": "The body keeps receipts. Accounting keeps the body.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn an over-equipped opponent into purchase funds.",
-        "Playtest Focus": "A Block or bare opponent gives no bonus; no immediate card refill.",
+        "Design Purpose": "Expense reimbursement is available when the opponent has visible permanent inventory.",
+        "Playtest Focus": "It needs both equipped permanent Equipment and a Hit.",
         "Trigger / Requirement": "ON HIT",
-        "Limit": "SHARED ONCE / TURN",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -1361,41 +1342,41 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 4,
+        "Focus Cost": 6,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "If the target is Stapled when you play this, this strike gets +2 Attack Power. Otherwise apply Stapled after this resolves, recording Mid.",
+        "Rules Text": "As you play this: if the opponent has 1 or more Stapled, this strike gets +2 Power. Once per turn. After this Attack resolves: give the opponent 1 Stapled, recording Mid. Once per turn.",
         "Flavor Text": "This is your final notice. The earlier notices were also knees.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Reward an existing pin or file a new Mid notice for the next exchange.",
-        "Playtest Focus": "The setup branch gives no present strike bonus and leaves a discard escape.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "A final notice punishes an existing staple, then posts a fresh Mid notice.",
+        "Playtest Focus": "The extra Power requires Stapled at declaration; the opponent can remove the staple through its shared rule.",
+        "Trigger / Requirement": "ON PLAY / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Zone Control",
-        "Control Conversion"
+        "Stapled",
+        "Combo",
+        "Control"
       ],
       "rulesVersion": "v2.3",
       "name": "Final Notice Knee",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Technique",
-      "fpCost": 4,
+      "fpCost": 6,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "If the target is Stapled when you play this, this strike gets +2 Attack Power. Otherwise apply Stapled after this resolves, recording Mid.",
+      "rulesText": "As you play this: if the opponent has 1 or more Stapled, this strike gets +2 Power. Once per turn. After this Attack resolves: give the opponent 1 Stapled, recording Mid. Once per turn.",
       "flavorText": "This is your final notice. The earlier notices were also knees.",
       "tags": [
         "Knee",
         "Leg",
-        "Stapled",
-        "Status Payoff"
+        "Stapled"
       ],
       "stats": {
         "Attack Power": "2"
@@ -1420,41 +1401,39 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Choose a legal zone. Apply 1 Scorch. After Reactions, you may discard 1 card to change this strike's zone once; a Defense already played still gives its Guard.",
+        "Rules Text": "As you play this: choose one: give the opponent 1 Scorch; or remove 1 Laminate from yourself. Once per turn.",
         "Flavor Text": "The alarm was real. The announced elbow was not.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Seed heat cheaply and pay a card to route around a matching armor piece.",
-        "Playtest Focus": "Low base Power and the paid feint do not erase committed Guard.",
+        "Design Purpose": "A fire drill either starts a small burn or frees you from a laminated constraint.",
+        "Playtest Focus": "One choice only; cleansing Laminate gives no tear-damage bonus.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1"
       },
       "buildPaths": [
-        "Scorch Setup",
-        "Zone Feint"
+        "Scorch",
+        "Cleanse"
       ],
       "rulesVersion": "v2.3",
       "name": "Fire-Drill Feint",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Technique",
-      "fpCost": 3,
-      "focusValue": 0,
+      "fpCost": 4,
+      "focusValue": 1,
       "zone": "Any",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Choose a legal zone. Apply 1 Scorch. After Reactions, you may discard 1 card to change this strike's zone once; a Defense already played still gives its Guard.",
+      "rulesText": "As you play this: choose one: give the opponent 1 Scorch; or remove 1 Laminate from yourself. Once per turn.",
       "flavorText": "The alarm was real. The announced elbow was not.",
       "tags": [
         "Punch",
-        "Hand",
-        "Feint",
-        "Scorch"
+        "Hand"
       ],
       "stats": {
         "Attack Power": "1"
@@ -1475,22 +1454,22 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "After this resolves, apply 1 Ink Blot. If this was your first Attack play this Yell, draw 1 card, then put 1 card from hand on the bottom of your deck.",
+      "rulesText": "As you play this: if this is your first Attack this turn, draw 1 card. Once per turn. After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
       "flavorText": "Get something down. Preferably their guard.",
       "tags": [
         "Punch",
         "Hand",
-        "Ink Blot",
-        "Cycling"
+        "Draw",
+        "Ink Blot"
       ],
       "buildPaths": [
-        "Ink Opener",
-        "Hand Cycling"
+        "Poison",
+        "Draw"
       ],
       "stats": {
         "Attack Power": "1"
@@ -1504,19 +1483,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 2,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "After this resolves, apply 1 Ink Blot. If this was your first Attack play this Yell, draw 1 card, then put 1 card from hand on the bottom of your deck.",
+        "Rules Text": "As you play this: if this is your first Attack this turn, draw 1 card. Once per turn. After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
         "Flavor Text": "Get something down. Preferably their guard.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Open an ink deck with a cheap poison seed and a modest hand filter.",
-        "Playtest Focus": "No Focus, low Power and no net hand gain from the draw-bottom sequence.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The first draft opens the turn with a fresh card and leaves an ink mark after resolution.",
+        "Playtest Focus": "The draw requires your first Attack; printed Power is only 1.",
+        "Trigger / Requirement": "ON PLAY / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -1534,22 +1513,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "On Hit, mark 1 Armor protecting Mid. Your next Attack this Yell ignores that card only if it targets this fighter in Mid. That next Attack consumes the mark regardless.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Laminate. Once per turn.",
       "flavorText": "I have marked the relevant weakness for your convenience.",
       "tags": [
         "Punch",
         "Hand",
-        "Setup",
-        "Anti-Armor"
+        "Laminate"
       ],
       "buildPaths": [
-        "Setup",
-        "Anti-Armor"
+        "Laminate",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -1563,19 +1541,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "On Hit, mark 1 Armor protecting Mid. Your next Attack this Yell ignores that card only if it targets this fighter in Mid. That next Attack consumes the mark regardless.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Laminate. Once per turn.",
         "Flavor Text": "I have marked the relevant weakness for your convenience.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Mark a precise armor seam for a Mid follow-up.",
-        "Playtest Focus": "The setup must Hit, and a zone change wastes the mark.",
-        "Trigger / Requirement": "ON HIT",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "A filing tab puts the opponent into a restrictive protective sleeve, using the existing Laminate tradeoff.",
+        "Playtest Focus": "Shared Laminate reapplication locks apply; it may be torn by a later Hit.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -1593,24 +1571,24 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
-      "zone": "Copy",
+      "focusValue": 1,
+      "zone": "Mid",
       "timing": "Yell · after an Attack",
-      "rulesText": "Choose a non-Follow-up Memo Attack with numeric printed Power you resolved earlier this Yell against this fighter. Copy its printed Power (maximum 5) and declared zone, but none of its rules.",
+      "rulesText": "After this Attack resolves: if you have played at least 2 Attacks this turn, draw 1 card. Once per turn.",
       "flavorText": "Just circling back with my elbow.",
       "tags": [
         "Hand",
         "Improvised",
-        "Copy"
+        "Draw"
       ],
       "buildPaths": [
-        "Heavy Strike",
+        "Draw",
         "Combo"
       ],
       "stats": {
-        "Attack Power": "0"
+        "Attack Power": "2"
       },
       "image": "/artwork/DDB-ATK-CORE-003.png",
       "sourceSheet": "Techniques - Attack",
@@ -1621,20 +1599,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
-        "Zone": "Copy",
+        "Focus Cost": 4,
+        "Focus Value": 1,
+        "Zone": "Mid",
         "Timing": "Yell · after an Attack",
-        "Rules Text": "Choose a non-Follow-up Memo Attack with numeric printed Power you resolved earlier this Yell against this fighter. Copy its printed Power (maximum 5) and declared zone, but none of its rules.",
+        "Rules Text": "After this Attack resolves: if you have played at least 2 Attacks this turn, draw 1 card. Once per turn.",
         "Flavor Text": "Just circling back with my elbow.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Replay an earlier heavy profile without duplicating its engine riders.",
-        "Playtest Focus": "Needs an earlier eligible Attack and gives no printed Focus.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "0"
+        "Design Purpose": "The follow-up memo brings another card when it follows an earlier Attack, without copying numbers or zones.",
+        "Playtest Focus": "It needs a prior Attack this turn; playing it first gives no draw.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "deck": "Technique Deck",
       "catalogOrder": 28,
@@ -1710,25 +1688,23 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Before Reactions, the target may reveal and reserve a Defense in hand until combat ends. If they decline, ignore up to 3 Armor DEF from their Head slot this strike.",
+      "rulesText": "As you play this: if the opponent has an equipped Armor, this strike gets +2 Power. Once per turn.",
       "flavorText": "Your hard hat requires supporting documentation.",
       "tags": [
         "Punch",
-        "Hand",
-        "Hand Information",
-        "Anti-Armor"
+        "Hand"
       ],
       "buildPaths": [
-        "Hand Information",
-        "Anti-Armor"
+        "Anti-Tank",
+        "Anti-Equipment"
       ],
       "stats": {
-        "Attack Power": "3"
+        "Attack Power": "2"
       },
       "image": "/artwork/DDB-ATK-CORE-028.png",
       "sourceSheet": "Techniques - Attack",
@@ -1739,20 +1715,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Before Reactions, the target may reveal and reserve a Defense in hand until combat ends. If they decline, ignore up to 3 Armor DEF from their Head slot this strike.",
+        "Rules Text": "As you play this: if the opponent has an equipped Armor, this strike gets +2 Power. Once per turn.",
         "Flavor Text": "Your hard hat requires supporting documentation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Demand visible defense or take the helmet seam.",
-        "Playtest Focus": "The defender can reveal a real guard; other Armor and Character DEF remain.",
+        "Design Purpose": "The safety inspection strikes harder against visible Armor, with no hidden Defense reservation.",
+        "Playtest Focus": "An opponent without equipped Armor denies the bonus.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "3"
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "deck": "Technique Deck",
       "catalogOrder": 30,
@@ -1769,21 +1745,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn, look at up to 3 top cards without reshuffling. You may reveal 1 Kata and put it in hand; bottom the rest in any order.",
+      "rulesText": "After this Attack resolves: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
       "flavorText": "Incoming work has excellent footwork.",
       "tags": [
         "Kick",
-        "Leg",
-        "Kata Search"
+        "Leg"
       ],
       "buildPaths": [
-        "Kata Bridge",
-        "Topdeck"
+        "Kata Search",
+        "Draw"
       ],
       "stats": {
         "Attack Power": "1"
@@ -1797,19 +1772,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn, look at up to 3 top cards without reshuffling. You may reveal 1 Kata and put it in hand; bottom the rest in any order.",
+        "Rules Text": "After this Attack resolves: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "Flavor Text": "Incoming work has excellent footwork.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Find a Kata to feed knee and tray engines.",
-        "Playtest Focus": "Weak High pressure; a miss bottoms cards without replacing the Attack.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "The incoming tray finds a training form among a bounded visible top group.",
+        "Playtest Focus": "No reshuffle and no match guarantee; the rest go to the bottom.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -2004,22 +1979,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 2,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Before Reactions, you may remove exactly 1 or 2 Barrier from the target. This strike gets -1 Attack Power per stack actually removed.",
+      "rulesText": "As you play this: remove 2 Barrier from the opponent. Once per turn.",
       "flavorText": "The contents are now available for inspection.",
       "tags": [
         "Punch",
-        "Hand",
-        "Anti-Barrier",
-        "Setup"
+        "Hand"
       ],
       "buildPaths": [
-        "Anti-Barrier",
-        "Setup"
+        "Anti-Tank",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -2033,19 +2006,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 2,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Before Reactions, you may remove exactly 1 or 2 Barrier from the target. This strike gets -1 Attack Power per stack actually removed.",
+        "Rules Text": "As you play this: remove 2 Barrier from the opponent. Once per turn.",
         "Flavor Text": "The contents are now available for inspection.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Peel a shield efficiently by sacrificing immediate pressure.",
-        "Playtest Focus": "The smaller strike can Block even after removing protection.",
+        "Design Purpose": "The letter opener peels exactly two protective envelopes before combat.",
+        "Playtest Focus": "It removes Barrier only, with no effect on Armor or Character DEF.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2126,23 +2099,23 @@
         "Subtype": "Attack",
         "Category": "Attack",
         "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn, you may discard 1 Weapon from hand. Add its printed Attack Bonus, maximum +2, to this strike; if paid, draw 1 after combat.",
+        "Rules Text": "On Hit: gain 2 Focus. Once per turn.",
         "Flavor Text": "Please unload the heavy item directly into the problem.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cycle a spare Weapon while adding modest strike weight.",
-        "Playtest Focus": "Requires a real Weapon in hand; draw replaces the discarded card, not both cards.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "Unloading a successful delivery earns two points of buying power.",
+        "Playtest Focus": "A Block denies the reimbursement; the bonus is capped once per turn.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Weapon Support",
-        "Cycling"
+        "Economy",
+        "Aggro"
       ],
       "rulesVersion": "v2.3",
       "name": "Loading-Dock Lunge",
@@ -2150,16 +2123,14 @@
       "subtype": "Attack",
       "category": "Attack",
       "fpCost": 4,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn, you may discard 1 Weapon from hand. Add its printed Attack Bonus, maximum +2, to this strike; if paid, draw 1 after combat.",
+      "rulesText": "On Hit: gain 2 Focus. Once per turn.",
       "flavorText": "Please unload the heavy item directly into the problem.",
       "tags": [
         "Punch",
-        "Hand",
-        "Weapon Support",
-        "Cycling"
+        "Hand"
       ],
       "stats": {
         "Attack Power": "2"
@@ -2180,23 +2151,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 6,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may exhaust 1 ready equipped Weapon for +2 Attack Power. It keeps its passive bonus. This is a qualifying use of that item; settle its normal wear once after its full use.",
+      "rulesText": "As you play this: if you have an equipped Weapon, this strike gets +2 Power. Once per turn.",
       "flavorText": "The kiosk issued a very convincing certificate.",
       "tags": [
         "Kick",
-        "Leg",
-        "Jump",
-        "Weapon Support",
-        "Burst"
+        "Leg"
       ],
       "buildPaths": [
-        "Weapon Support",
-        "Burst"
+        "Weapon Combo",
+        "Aggro"
       ],
       "stats": {
         "Attack Power": "3"
@@ -2210,19 +2178,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 6,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may exhaust 1 ready equipped Weapon for +2 Attack Power. It keeps its passive bonus. This is a qualifying use of that item; settle its normal wear once after its full use.",
+        "Rules Text": "As you play this: if you have an equipped Weapon, this strike gets +2 Power. Once per turn.",
         "Flavor Text": "The kiosk issued a very convincing certificate.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Commit a loaded Weapon to a forceful Low kick.",
-        "Playtest Focus": "The item is exhausted and risks ordinary hidden wear after use.",
+        "Design Purpose": "The mall demonstration gets its confidence from an actually equipped Weapon.",
+        "Playtest Focus": "No equipped Weapon means no extra Power; ordinary item wear still applies.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2244,41 +2212,40 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell",
-        "Rules Text": "Choose 1 Armor card protecting Low. This strike ignores that card's Armor DEF.",
+        "Rules Text": "On Hit: give the opponent 1 Paper Cut. Once per turn.",
         "Flavor Text": "We found room in the budget. It was around your ankles.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Cut one armor seam while leaving other defense layers relevant.",
-        "Playtest Focus": "Character DEF, Guard, Barrier and other matching Armor remain.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Cutting the lower margin leaves a small recurring cost on the opponent’s next Attack play.",
+        "Playtest Focus": "A matching Low Defense can deny the Hit and the Paper Cut.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Anti-Tank",
-        "Precision"
+        "Status",
+        "Anti-Aggro"
       ],
       "rulesVersion": "v2.3",
       "name": "Margin Cutter",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Technique",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Yell",
-      "rulesText": "Choose 1 Armor card protecting Low. This strike ignores that card's Armor DEF.",
+      "rulesText": "On Hit: give the opponent 1 Paper Cut. Once per turn.",
       "flavorText": "We found room in the budget. It was around your ankles.",
       "tags": [
-        "Sweep",
         "Leg",
         "Improvised",
-        "Armor Seam"
+        "Paper Cut"
       ],
       "stats": {
         "Attack Power": "2"
@@ -2303,41 +2270,40 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Apply 1 Ink Blot. You may reveal a Defense from hand for +1 Attack Power on this strike. Keep it in hand; it cannot pay another cost during this combat.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
         "Flavor Text": "Please have your forehead and a witness present.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Seed poison while retaining a visible defensive follow-up.",
-        "Playtest Focus": "No printed Focus, and the revealed Defense is temporarily committed.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The notary’s ink mark survives whether the palm Hits or is Blocked.",
+        "Playtest Focus": "The bounded poison has shared decay and can be cleansed before Honor.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Ink Pressure",
-        "Guard Aggro"
+        "Poison",
+        "Status"
       ],
       "rulesVersion": "v2.3",
       "name": "Notarized Palm",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Technique",
-      "fpCost": 3,
-      "focusValue": 0,
+      "fpCost": 4,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Apply 1 Ink Blot. You may reveal a Defense from hand for +1 Attack Power on this strike. Keep it in hand; it cannot pay another cost during this combat.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
       "flavorText": "Please have your forehead and a witness present.",
       "tags": [
         "Punch",
         "Hand",
-        "Ink Blot",
-        "Hand Commitment"
+        "Ink Blot"
       ],
       "stats": {
         "Attack Power": "2"
@@ -2417,21 +2383,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "After this resolves, you may set aside 1 other Attack from hand face down. Add it to your new hand after this turn's Hide draw. It cannot be played before then.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Denied. Once per turn.",
       "flavorText": "I will respond to your kneecaps when I return.",
       "tags": [
         "Kick",
         "Leg",
-        "Hand Planning"
+        "Denied"
       ],
       "buildPaths": [
-        "Kick",
-        "Hand Planning"
+        "Control",
+        "Aggro"
       ],
       "stats": {
         "Attack Power": "3"
@@ -2445,19 +2411,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "After this resolves, you may set aside 1 other Attack from hand face down. Add it to your new hand after this turn's Hide draw. It cannot be played before then.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Denied. Once per turn.",
         "Flavor Text": "I will respond to your kneecaps when I return.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Carry a selected finisher into the next hand.",
-        "Playtest Focus": "Locks a card away during the remaining Yell and draws nothing now.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "An out-of-office notice refuses the opponent’s next small printed Focus gain.",
+        "Playtest Focus": "Denied is capped at one and does not cancel a card play or bonus Focus.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -2475,22 +2441,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn after this resolves, you may discard 1 Attack to return 1 Kata from your discard to hand. Choose an existing Kata before paying.",
+      "rulesText": "After this Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
       "flavorText": "This kick has been forwarded to the appropriate department.",
       "tags": [
         "Kick",
         "Leg",
-        "Spin",
-        "Kata Recursion"
+        "Recovery"
       ],
       "buildPaths": [
-        "Kick",
-        "Kata Recursion"
+        "Kata Recovery",
+        "Combo"
       ],
       "stats": {
         "Attack Power": "2"
@@ -2504,19 +2469,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn after this resolves, you may discard 1 Attack to return 1 Kata from your discard to hand. Choose an existing Kata before paying.",
+        "Rules Text": "After this Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "This kick has been forwarded to the appropriate department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Trade surplus offense into your setup engine.",
-        "Playtest Focus": "Nets no extra card and requires a Kata already discarded.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "SHARED ONCE / TURN",
+        "Design Purpose": "The outgoing tray brings a used drill back into hand through generic Kata recovery.",
+        "Playtest Focus": "It needs an existing Kata in discard and cannot recover permanent Equipment.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -2534,25 +2499,23 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 6,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Before Reactions, you may spend exactly 1 or 2 Focus for +1 Attack Power per Focus spent. No Focus is refunded on a Block.",
+      "rulesText": "As you play this: choose one: gain 2 Focus; or this strike gets +2 Power. Once per turn.",
       "flavorText": "All available funds have been moved to overhead.",
       "tags": [
         "Punch",
-        "Hand",
-        "Economy",
-        "Finisher"
+        "Hand"
       ],
       "buildPaths": [
         "Economy",
-        "Finisher"
+        "Burst"
       ],
       "stats": {
-        "Attack Power": "4"
+        "Attack Power": "3"
       },
       "image": "/artwork/DDB-ATK-CORE-039.png",
       "sourceSheet": "Techniques - Attack",
@@ -2563,20 +2526,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Cost": 6,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Before Reactions, you may spend exactly 1 or 2 Focus for +1 Attack Power per Focus spent. No Focus is refunded on a Block.",
+        "Rules Text": "As you play this: choose one: gain 2 Focus; or this strike gets +2 Power. Once per turn.",
         "Flavor Text": "All available funds have been moved to overhead.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert purchase resources into a bounded heavy finisher.",
-        "Playtest Focus": "Spent Focus cannot buy market cards and is lost if stopped.",
+        "Design Purpose": "Allocate overhead to a larger purchase budget or a larger first strike.",
+        "Playtest Focus": "Only one allocation is taken, and repeated copies share the limit.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "4"
+        "Limit": "ONCE / TURN",
+        "Attack Power": "3"
       },
       "deck": "Technique Deck",
       "catalogOrder": 44,
@@ -2655,44 +2618,43 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Cost": 6,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn, if your hand is empty immediately after declaration, draw 2 after combat. If you draw this way, you cannot play more Attacks this Yell.",
+        "Rules Text": "On Hit: if you have 0 or fewer cards in hand, draw 2 cards. Once per turn.",
         "Flavor Text": "The shift is over. Here are two more assignments.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "End an exhausted hand with a useful two-card refill.",
-        "Playtest Focus": "Requires an empty hand and closes further offense after drawing.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "SHARED ONCE / TURN",
-        "Attack Power": "4"
+        "Design Purpose": "The final assignment refills an empty in-tray after a successful last-card palm.",
+        "Playtest Focus": "It must Hit and the hand must be empty at declaration.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "3"
       },
       "buildPaths": [
-        "Finisher",
-        "Hand Refill"
+        "Low-Hand Combo",
+        "Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Overtime Open-Palm",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 5,
-      "focusValue": 0,
+      "fpCost": 6,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn, if your hand is empty immediately after declaration, draw 2 after combat. If you draw this way, you cannot play more Attacks this Yell.",
+      "rulesText": "On Hit: if you have 0 or fewer cards in hand, draw 2 cards. Once per turn.",
       "flavorText": "The shift is over. Here are two more assignments.",
       "tags": [
         "Punch",
         "Hand",
-        "Finisher",
-        "Hand Refill"
+        "Draw"
       ],
       "stats": {
-        "Attack Power": "4"
+        "Attack Power": "3"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",
@@ -3004,22 +2966,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "If this is Blocked, apply 1 Ink Blot. Once per turn after that Block, you may put this Attack from play on top of your deck.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
       "flavorText": "You have successfully closed this kick. It will reopen shortly.",
       "tags": [
         "Kick",
         "Leg",
-        "Ink Blot",
-        "Topdeck"
+        "Ink Blot"
       ],
       "buildPaths": [
-        "Ink Pressure",
-        "Recurring Setup"
+        "Poison",
+        "Anti-Defense"
       ],
       "stats": {
         "Attack Power": "3"
@@ -3033,19 +2994,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "If this is Blocked, apply 1 Ink Blot. Once per turn after that Block, you may put this Attack from play on top of your deck.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
         "Flavor Text": "You have successfully closed this kick. It will reopen shortly.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Punish a guard with ink and reserve another try.",
-        "Playtest Focus": "A Hit gives no ink; repeated topdecking delays new cards.",
-        "Trigger / Requirement": "ON BLOCK",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The pop-up leaves an annoying ink mark after it is processed, whether the kick Hits or is Blocked.",
+        "Playtest Focus": "It does not return itself or repeat a strike; the bounded poison can be cleansed.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -3067,41 +3028,41 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell",
-        "Rules Text": "If the first strike is Blocked, you may repeat it once against the same fighter and zone with +1 Attack Power. This remains one Attack play; the repeat grants no additional Focus or XP.",
+        "Rules Text": "As you play this: gain 1 Rush Order. Once per turn.",
         "Flavor Text": "Your request has been escalated to the forehead.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Force two High responses when the original submission fails.",
-        "Playtest Focus": "A first Hit prevents the repeat, and both strikes face passive protection.",
-        "Trigger / Requirement": "ON BLOCK",
-        "Limit": "ONE REPEAT / ATTACK",
+        "Design Purpose": "A priority stamp expedites the next delivery: existing Haste, not a repeat-strike procedure.",
+        "Playtest Focus": "The extra draw is delayed and cannot be refreshed after consumption.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Aggro",
-        "Guard Pressure"
+        "Haste",
+        "Tempo"
       ],
       "rulesVersion": "v2.3",
       "name": "Priority Stamp",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": 1,
       "zone": "High",
       "timing": "Yell",
-      "rulesText": "If the first strike is Blocked, you may repeat it once against the same fighter and zone with +1 Attack Power. This remains one Attack play; the repeat grants no additional Focus or XP.",
+      "rulesText": "As you play this: gain 1 Rush Order. Once per turn.",
       "flavorText": "Your request has been escalated to the forehead.",
       "tags": [
         "Punch",
         "Hand",
         "Improvised",
-        "Repeat Strike"
+        "Rush Order"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3126,41 +3087,40 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Apply 1 Scorch. Your next Attack play this Yell gets +1 first-strike Attack Power, then the preparation ends. It does not affect this Attack or a repeat.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Clock in. Clock two more people. Clock out.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Start a warm one-two sequence without banking endless clock tokens.",
-        "Playtest Focus": "Needs another Attack in hand to use the bonus; no immediate draw.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The punch clock leaves a warm stamp and queues a bounded follow-up shift.",
+        "Playtest Focus": "No repeat strike; the queued Power must be used this turn.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Scorch Setup",
-        "Attack Chain"
+        "Scorch",
+        "Combo"
       ],
       "rulesVersion": "v2.3",
       "name": "Punch-Clock Uppercut",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Technique",
-      "fpCost": 4,
-      "focusValue": 0,
+      "fpCost": 5,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Apply 1 Scorch. Your next Attack play this Yell gets +1 first-strike Attack Power, then the preparation ends. It does not affect this Attack or a repeat.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Clock in. Clock two more people. Clock out.",
       "tags": [
         "Punch",
         "Hand",
-        "Scorch",
-        "Sequence"
+        "Scorch"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3243,40 +3203,39 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 2,
-        "Focus Value": 0,
+        "Focus Cost": 3,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Once per turn on Hit during your Yell, you may put 1 card from hand on the bottom of your deck to gain 1 bonus Focus.",
+        "Rules Text": "On Hit: gain 1 Focus. Once per turn.",
         "Flavor Text": "Please retain this impact for your records.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn an accurate light jab and a spare hand card into purchase money.",
-        "Playtest Focus": "The small strike must Hit; loses a card and has no printed Focus.",
+        "Design Purpose": "A small successful receipt earns a small buying-power return.",
+        "Playtest Focus": "Printed Power 1 makes the bonus easy to deny with a matching Defense.",
         "Trigger / Requirement": "ON HIT",
-        "Limit": "SHARED ONCE / TURN",
+        "Limit": "ONCE / TURN",
         "Attack Power": "1"
       },
       "buildPaths": [
-        "Punch",
-        "Economy"
+        "Economy",
+        "Precision"
       ],
       "rulesVersion": "v2.3",
       "name": "Receipt-Roll Jab",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 2,
-      "focusValue": 0,
+      "fpCost": 3,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Once per turn on Hit during your Yell, you may put 1 card from hand on the bottom of your deck to gain 1 bonus Focus.",
+      "rulesText": "On Hit: gain 1 Focus. Once per turn.",
       "flavorText": "Please retain this impact for your records.",
       "tags": [
         "Punch",
-        "Hand",
-        "Economy"
+        "Hand"
       ],
       "stats": {
         "Attack Power": "1"
@@ -3355,22 +3314,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Choose one before Reactions: ignore up to 2 matching Armor DEF for this strike; or apply 1 Crumpled to the target after this resolves.",
+      "rulesText": "As you play this: choose one: this strike gets +1 Power; or give the opponent 1 Crumpled. Once per turn.",
       "flavorText": "We are eliminating a layer of management.",
       "tags": [
         "Kick",
-        "Leg",
-        "Crumpled",
-        "Anti-Armor"
+        "Leg"
       ],
       "buildPaths": [
-        "Heavy Aggro",
-        "Vulnerability Setup"
+        "Aggro",
+        "Status"
       ],
       "stats": {
         "Attack Power": "3"
@@ -3384,19 +3341,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Choose one before Reactions: ignore up to 2 matching Armor DEF for this strike; or apply 1 Crumpled to the target after this resolves.",
+        "Rules Text": "As you play this: choose one: this strike gets +1 Power; or give the opponent 1 Crumpled. Once per turn.",
         "Flavor Text": "We are eliminating a layer of management.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Choose immediate armor penetration or a vulnerability for the next card.",
-        "Playtest Focus": "The setup mode gives no damage bonus to this strike.",
+        "Design Purpose": "Redundancy is a spare crease: choose immediate striking Power or a vulnerability that can survive a Block.",
+        "Playtest Focus": "The Power mode leaves no setup; Crumpled needs a qualifying Hit to pay off.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "deck": "Technique Deck",
@@ -3416,22 +3373,20 @@
       "v2Status": "Proposed",
       "rulesVersion": "v2.3",
       "lineage": "Paper-Fu Original",
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may spend 1 Focus before Reactions for +2 Attack Power. If you paid and this is Blocked, refund exactly that 1 Focus after combat.",
+      "rulesText": "After this Attack resolves: gain 1 Focus. Once per turn.",
       "flavorText": "No impact? No charge.",
       "tags": [
         "Elbow",
-        "Hand",
-        "Economy",
-        "Guard Pressure"
+        "Hand"
       ],
       "buildPaths": [
         "Economy",
-        "Guard Pressure"
+        "Anti-Defense"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3445,19 +3400,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Technique",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may spend 1 Focus before Reactions for +2 Attack Power. If you paid and this is Blocked, refund exactly that 1 Focus after combat.",
+        "Rules Text": "After this Attack resolves: gain 1 Focus. Once per turn.",
         "Flavor Text": "No impact? No charge.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Risk one purchase resource on a Mid burst with a failed-strike refund.",
-        "Playtest Focus": "A successful Hit spends the Focus; no available Focus means no boost.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The elbow’s small deposit is refunded when its paperwork is processed, even after a Block.",
+        "Playtest Focus": "Only 1 bonus Focus is returned, once per turn; no extra Attack or Hit is created.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3473,24 +3428,23 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "On Hit, each other opposing active fighter loses 1 HP. Do not affect this target again or any benched fighter.",
+      "rulesText": "After this Attack resolves: deal 1 direct damage to each opposing active fighter. Once per turn.",
       "flavorText": "This could have been a one-on-one.",
       "tags": [
         "Kick",
-        "Leg",
-        "Multiplayer Pressure"
+        "Leg"
       ],
       "buildPaths": [
-        "Kick",
-        "Multiplayer Pressure"
+        "Multiplayer",
+        "Direct Damage"
       ],
       "stats": {
-        "Attack Power": "3"
+        "Attack Power": "2"
       },
       "image": "/artwork/DDB-ATK-CORE-014.png",
       "sourceSheet": "Techniques - Attack",
@@ -3501,20 +3455,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "On Hit, each other opposing active fighter loses 1 HP. Do not affect this target again or any benched fighter.",
+        "Rules Text": "After this Attack resolves: deal 1 direct damage to each opposing active fighter. Once per turn.",
         "Flavor Text": "This could have been a one-on-one.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spread a small reply through multiplayer without hitting the recipient twice.",
-        "Playtest Focus": "In a duel there is no extra victim, and a Block sends no reply.",
-        "Trigger / Requirement": "ON HIT",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "3"
+        "Design Purpose": "The reply reaches every opposing active fighter once, without hitting benches or creating more Attacks.",
+        "Playtest Focus": "It is priced for multiplayer scope and has a documented shared engine target gap.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "deck": "Technique Deck",
       "catalogOrder": 60,
@@ -3533,20 +3487,18 @@
       "lineage": null,
       "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Apply 1 Ink Blot. Once per turn on Hit, you may put 1 Junk from the target's discard on top of their deck. Do not create a new Junk card.",
+      "rulesText": "As you play this: remove 1 Ink Blot from yourself. Once per turn. After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
       "flavorText": "Undeliverable baggage returned to sender.",
       "tags": [
-        "Thrust",
         "Leg",
-        "Ink Blot",
-        "Junk Pressure"
+        "Ink Blot"
       ],
       "buildPaths": [
-        "Ink Control",
-        "Junk Pressure"
+        "Poison",
+        "Cleanse"
       ],
       "stats": {
         "Attack Power": "1"
@@ -3561,18 +3513,18 @@
         "Subtype": "Attack",
         "Category": "Attack",
         "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Apply 1 Ink Blot. Once per turn on Hit, you may put 1 Junk from the target's discard on top of their deck. Do not create a new Junk card.",
+        "Rules Text": "As you play this: remove 1 Ink Blot from yourself. Once per turn. After this Attack resolves: give the opponent 1 Ink Blot. Once per turn.",
         "Flavor Text": "Undeliverable baggage returned to sender.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Deliver poison reliably and return existing clutter only through a Hit.",
-        "Playtest Focus": "Low Power, no Focus, and the deck rider needs real discarded Junk.",
-        "Trigger / Requirement": "ON PLAY / ON HIT",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Return unwanted ink to the mail stream: clear one of your stacks and post a fresh mark on the opponent.",
+        "Playtest Focus": "It removes only one of your Ink Blot; the opposing mark still follows normal caps and decay.",
+        "Trigger / Requirement": "ON PLAY / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -3590,22 +3542,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "For this strike, replace your Character ATK with the target's printed Character ATK, maximum 4. Your Weapons add no Attack Bonus to this strike.",
+      "rulesText": "As you play this: give the opponent 1 Denied; then gain 1 Focus. Once per turn.",
       "flavorText": "We have billed the impact to your department.",
       "tags": [
         "Punch",
         "Hand",
-        "Precision",
-        "Anti-Aggro"
+        "Denied"
       ],
       "buildPaths": [
-        "Precision",
-        "Anti-Aggro"
+        "Economy",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3619,19 +3570,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "For this strike, replace your Character ATK with the target's printed Character ATK, maximum 4. Your Weapons add no Attack Bonus to this strike.",
+        "Rules Text": "As you play this: give the opponent 1 Denied; then gain 1 Focus. Once per turn.",
         "Flavor Text": "We have billed the impact to your department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Borrow a strong opponent's base strength for a weaponless counter-profile.",
-        "Playtest Focus": "A low-ATK target or your own better Weapon setup can make this worse.",
+        "Design Purpose": "Reverse the bill by denying their next printed Focus point while adding one to your budget.",
+        "Playtest Focus": "Denied is capped at one and does not reduce their bonus Focus.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3649,22 +3600,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Any",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Choose a legal zone. Your next Attack this Yell may use any zone except this one. This permission ends after that Attack or at Hide.",
+      "rulesText": "After this Attack resolves: remove 1 Crumpled from yourself; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Push, pull, circle, apologize.",
       "tags": [
         "Kick",
-        "Leg",
-        "Spin",
-        "Zone Combo"
+        "Leg"
       ],
       "buildPaths": [
-        "Kick",
-        "Zone Combo"
+        "Cleanse",
+        "Combo"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3678,19 +3627,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Choose a legal zone. Your next Attack this Yell may use any zone except this one. This permission ends after that Attack or at Hide.",
+        "Rules Text": "After this Attack resolves: remove 1 Crumpled from yourself; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Push, pull, circle, apologize.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Rotate a fixed-zone follow-up into either of the other lanes.",
-        "Playtest Focus": "Adds no direct Power or draw and cannot repeat the same lane.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The revolving door shakes off one crease and carries the fighter into the next Attack.",
+        "Playtest Focus": "Only one Crumpled is removed and unused preparation expires at this turn’s Hide.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -3829,41 +3778,39 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
+        "Focus Cost": 5,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "If a Defense you played Blocked this fighter since your last Hide, you may destroy that Defense from your discard to draw 1 card after this resolves.",
+        "Rules Text": "On Hit: heal 2 HP. Once per turn.",
         "Flavor Text": "We have escalated your support request to knee level.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Turn a spent successful guard into deck thinning and a replacement draw.",
-        "Playtest Focus": "Consumes a real Defense and needs the matching opponent history.",
-        "Trigger / Requirement": "AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "A successful service ticket earns a small repair to the fighter’s HP.",
+        "Playtest Focus": "It must Hit; healing is capped by maximum HP.",
+        "Trigger / Requirement": "ON HIT",
+        "Limit": "ONCE / TURN",
         "Attack Power": "3"
       },
       "buildPaths": [
-        "Counter",
-        "Cycling"
+        "Recovery",
+        "Aggro"
       ],
       "rulesVersion": "v2.3",
       "name": "Service-Desk Knee",
       "cardType": "Technique",
       "subtype": "Attack",
       "category": "Attack",
-      "fpCost": 4,
+      "fpCost": 5,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "If a Defense you played Blocked this fighter since your last Hide, you may destroy that Defense from your discard to draw 1 card after this resolves.",
+      "rulesText": "On Hit: heal 2 HP. Once per turn.",
       "flavorText": "We have escalated your support request to knee level.",
       "tags": [
         "Knee",
-        "Leg",
-        "Counter",
-        "Cycling"
+        "Leg"
       ],
       "stats": {
         "Attack Power": "3"
@@ -3884,22 +3831,21 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "High",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may destroy 1 Junk from hand for +2 Attack Power. If you pay and this is Blocked, draw 1 after combat, once per turn.",
+      "rulesText": "After this Attack resolves: you may destroy up to 1 Junk from your hand. Once per turn.",
       "flavorText": "Your position has been eliminated by an open hand.",
       "tags": [
         "Punch",
         "Hand",
-        "Deck-Thin",
-        "Aggro"
+        "Deck-Thin"
       ],
       "buildPaths": [
         "Deck-Thin",
-        "Aggro"
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -3913,19 +3859,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "High",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may destroy 1 Junk from hand for +2 Attack Power. If you pay and this is Blocked, draw 1 after combat, once per turn.",
+        "Rules Text": "After this Attack resolves: you may destroy up to 1 Junk from your hand. Once per turn.",
         "Flavor Text": "Your position has been eliminated by an open hand.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Thin a clogged hand and recover a replacement if the palm fails.",
-        "Playtest Focus": "Without Junk it is a plain modest High Attack; success gives no draw.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Severance permanently shreds one unwanted form through the owner-approved shared Junk-removal effect.",
+        "Playtest Focus": "The Junk must already be in your hand. Declining uses this turn’s offered opportunity.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4176,12 +4122,12 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "After this resolves, apply Stapled, recording Mid. If the target was already Stapled when you declared this, this strike gets +1 Attack Power instead and does not refresh it.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Stapled, recording this strike's zone. Once per turn.",
       "flavorText": "A firm attachment to the matter at hand.",
       "tags": [
         "Punch",
@@ -4189,8 +4135,8 @@
         "Stapled"
       ],
       "buildPaths": [
-        "Zone Control",
-        "Pin Setup"
+        "Stapled",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -4204,19 +4150,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "After this resolves, apply Stapled, recording Mid. If the target was already Stapled when you declared this, this strike gets +1 Attack Power instead and does not refresh it.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Stapled, recording this strike's zone. Once per turn.",
         "Flavor Text": "A firm attachment to the matter at hand.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Secure a Mid pin through a Block, or exploit a pin already filed.",
-        "Playtest Focus": "The initial pin adds no present damage and has a discard escape.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The stapler records the actual strike’s lane, without an already-stapled replacement branch.",
+        "Playtest Focus": "A shared token, not a new zone permission; it can be pulled by the normal discard choice.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4234,23 +4180,22 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Apply Wet Floor. Your next Attack this Yell gets +1 first-strike Attack Power if it targets this fighter in a different zone; otherwise the bonus is lost.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Wet Floor. Once per turn. After this Attack resolves: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Cross-functional collaboration has entered the building.",
       "tags": [
         "Kick",
         "Leg",
-        "Spin",
-        "Wet Floor",
-        "Zone Combo"
+        "Wet Floor"
       ],
       "buildPaths": [
-        "Spill Tempo",
-        "Zone Sequence"
+        "Tempo",
+        "Combo",
+        "Anti-Tank"
       ],
       "stats": {
         "Attack Power": "1"
@@ -4264,19 +4209,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 3,
-        "Focus Value": 0,
+        "Focus Cost": 4,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Apply Wet Floor. Your next Attack this Yell gets +1 first-strike Attack Power if it targets this fighter in a different zone; otherwise the bonus is lost.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Wet Floor. Once per turn. After this Attack resolves: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Cross-functional collaboration has entered the building.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spill the chair lane and change zones to exploit the opening.",
-        "Playtest Focus": "Low base Power and no printed Focus make it a setup investment.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "The chair spills a cup and rolls into a follow-up, using Wet Floor and a bounded next-Attack bonus.",
+        "Playtest Focus": "The low printed Power is modest and the prepared bonus expires this turn.",
+        "Trigger / Requirement": "AFTER STRIKE / AFTER STRIKE",
+        "Limit": "ONCE / TURN · ONCE / TURN",
         "Attack Power": "1"
       },
       "deck": "Technique Deck",
@@ -4411,22 +4356,20 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 5,
+      "fpCost": 6,
       "chiCost": null,
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier from the target, even if this was Blocked.",
+      "rulesText": "As you play this: remove 3 Barrier from the opponent. Once per turn.",
       "flavorText": "The filing system has developed ventilation.",
       "tags": [
         "Punch",
-        "Hand",
-        "Anti-Armor",
-        "Anti-Barrier"
+        "Hand"
       ],
       "buildPaths": [
-        "Anti-Armor",
-        "Anti-Barrier"
+        "Anti-Tank",
+        "Control"
       ],
       "stats": {
         "Attack Power": "2"
@@ -4440,19 +4383,19 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 5,
+        "Focus Cost": 6,
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Ignore up to 3 matching Armor DEF for this strike. After this resolves, remove 1 Barrier from the target, even if this was Blocked.",
+        "Rules Text": "As you play this: remove 3 Barrier from the opponent. Once per turn.",
         "Flavor Text": "The filing system has developed ventilation.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Open an armor seam now and peel a surviving shield layer afterward.",
-        "Playtest Focus": "Modest Power still faces Character DEF, Guard and current Barrier.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Three holes breach exactly three finite protective layers before damage.",
+        "Playtest Focus": "It removes Barrier, not Armor or Character DEF; it is inefficient against an unprotected target.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4707,20 +4650,18 @@
       "lineage": null,
       "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may reveal 1 other Attack and 1 Defense from hand for +4 Attack Power. Keep both in hand; neither may pay another cost during this combat.",
+      "rulesText": "As you play this: if you have 1 or more Rush Order and the opponent has 1 or more Crumpled, this strike gets +2 Power. Once per turn.",
       "flavorText": "Something you know. Something you punch.",
       "tags": [
         "Punch",
-        "Hand",
-        "Hand Planning",
-        "Burst"
+        "Hand"
       ],
       "buildPaths": [
-        "Hand Planning",
-        "Burst"
+        "Status Combo",
+        "Haste"
       ],
       "stats": {
         "Attack Power": "2"
@@ -4735,18 +4676,18 @@
         "Subtype": "Attack",
         "Category": "Attack",
         "Focus Cost": 5,
-        "Focus Value": 0,
+        "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may reveal 1 other Attack and 1 Defense from hand for +4 Attack Power. Keep both in hand; neither may pay another cost during this combat.",
+        "Rules Text": "As you play this: if you have 1 or more Rush Order and the opponent has 1 or more Crumpled, this strike gets +2 Power. Once per turn.",
         "Flavor Text": "Something you know. Something you punch.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Build a mixed hand to unlock one large strike without discarding it.",
-        "Playtest Focus": "Requires two distinct remaining cards, exposes information and gives no Focus.",
+        "Design Purpose": "Two visible permissions authorize the punch: your Rush Order and their Crumpled state.",
+        "Playtest Focus": "Both statuses must be present at declaration; cleansing either setup denies the bonus.",
         "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "deck": "Technique Deck",
@@ -4764,25 +4705,24 @@
       "category": "Attack",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 5,
       "chiCost": null,
-      "focusValue": 0,
+      "focusValue": 1,
       "zone": "Low",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "You may discard 1 Kata before Reactions for +1 Attack Power and apply 1 Scorch. Defense cards remain legal.",
+      "rulesText": "After this Attack resolves: give the opponent 1 Scorch. Once per turn.",
       "flavorText": "No one at the meeting saw that coming.",
       "tags": [
         "Knee",
         "Leg",
-        "Scorch",
-        "Kata Cost"
+        "Scorch"
       ],
       "buildPaths": [
-        "Scorch Pressure",
-        "Kata Conversion"
+        "Scorch",
+        "Aggro"
       ],
       "stats": {
-        "Attack Power": "3"
+        "Attack Power": "2"
       },
       "image": "/artwork/DDB-ATK-CORE-033.png",
       "sourceSheet": "Techniques - Attack",
@@ -4793,20 +4733,20 @@
         "Card Type": "Technique",
         "Subtype": "Attack",
         "Category": "Attack",
-        "Focus Cost": 4,
-        "Focus Value": 0,
+        "Focus Cost": 5,
+        "Focus Value": 1,
         "Zone": "Low",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "You may discard 1 Kata before Reactions for +1 Attack Power and apply 1 Scorch. Defense cards remain legal.",
+        "Rules Text": "After this Attack resolves: give the opponent 1 Scorch. Once per turn.",
         "Flavor Text": "No one at the meeting saw that coming.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Convert a found Kata into heat and a harder Low strike.",
-        "Playtest Focus": "Consumes a useful engine card; Guard still answers the attack.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "PER ACTUAL CARD PLAY",
-        "Attack Power": "3"
+        "Design Purpose": "The under-desk vent leaves one small burn after the knee, without a hidden fuel reservation.",
+        "Playtest Focus": "Scorch is bounded and can be cleansed; this grants no special Defense restriction.",
+        "Trigger / Requirement": "AFTER STRIKE",
+        "Limit": "ONCE / TURN",
+        "Attack Power": "2"
       },
       "deck": "Technique Deck",
       "catalogOrder": 82,
@@ -4831,20 +4771,20 @@
         "Focus Value": 1,
         "Zone": "Mid",
         "Timing": "Yell; normal Reversal rules apply",
-        "Rules Text": "Spending Tempo on this gives +3 Attack Power instead of +1. If you do and this is Blocked, discard 1 card after this resolves, if able.",
+        "Rules Text": "As you play this: if you have played at least 2 Attacks this turn, this strike gets +2 Power. Once per turn.",
         "Flavor Text": "The ladder was not load-rated for ambition.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Spend the normal faster-fighter opportunity on a larger Mid kick.",
-        "Playtest Focus": "A stopped Tempo burst costs another hand card if one remains.",
-        "Trigger / Requirement": "ON PLAY / AFTER RESOLUTION",
-        "Limit": "PER ACTUAL CARD PLAY",
+        "Design Purpose": "Upward mobility rewards building momentum through an actual earlier Attack, with no special Tempo multiplier.",
+        "Playtest Focus": "Playing it first leaves printed Power 2.",
+        "Trigger / Requirement": "ON PLAY",
+        "Limit": "ONCE / TURN",
         "Attack Power": "2"
       },
       "buildPaths": [
-        "Tempo",
-        "Burst"
+        "Combo",
+        "Aggro"
       ],
       "rulesVersion": "v2.3",
       "name": "Upward Mobility Dropkick",
@@ -4855,14 +4795,11 @@
       "focusValue": 1,
       "zone": "Mid",
       "timing": "Yell; normal Reversal rules apply",
-      "rulesText": "Spending Tempo on this gives +3 Attack Power instead of +1. If you do and this is Blocked, discard 1 card after this resolves, if able.",
+      "rulesText": "As you play this: if you have played at least 2 Attacks this turn, this strike gets +2 Power. Once per turn.",
       "flavorText": "The ladder was not load-rated for ambition.",
       "tags": [
         "Kick",
-        "Leg",
-        "Jump",
-        "Tempo",
-        "Burst"
+        "Leg"
       ],
       "stats": {
         "Attack Power": "2"

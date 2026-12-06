@@ -9,7 +9,16 @@ import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
-const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
+const currentPack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
+// Fixed examples test interpreter behavior as the live card designs are rewritten.
+// Current-pack coverage is checked below; rewritten cards also get their own trials.
+const frozenPack = JSON.parse(readFileSync(new URL("./fixtures/second-printing-programs-2026-12-05.json", import.meta.url), "utf8"));
+const rewrittenIds = new Set(JSON.parse(readFileSync(new URL("../redesign/shared-effects/cards.json", import.meta.url), "utf8")).filter(card => !card.starterCopies).map(card => card.catalogId));
+const frozenCards = new Map(frozenPack.cards.map(card => [card.catalogId, card]));
+const pack = { ...currentPack,
+  cards: currentPack.cards.map(card => rewrittenIds.has(card.catalogId) ? frozenCards.get(card.catalogId) : card),
+  programs: { ...currentPack.programs, ...Object.fromEntries([...rewrittenIds].map(id => [id, frozenPack.programs[id]])) },
+};
 const base = await loadGameData();
 const data = createSecondPrintingData(base, pack);
 const fighters = base.cards.filter((card) => card.cardType === "Character");
@@ -43,14 +52,15 @@ const lastAttack = (game) => [...game.events].reverse().find((event) => event.ty
 const starterAttackInto = (defense) => { const zones = String(defense.zone ?? "Any"); return /any|high/i.test(zones) ? "DDB-STA-CORE-003" : /mid/i.test(zones) ? "DDB-STA-CORE-002" : "DDB-STA-CORE-004"; };
 
 test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
+  const currentData = createSecondPrintingData(base, currentPack);
   const coverage = read("coverage.json");
   // The canonical starter deck stays: a redesigned starter can run without being dealt.
   const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
   const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item"].includes(card.type)).map((card) => card.catalogId).sort();
-  assert.deepEqual([...data.secondPrinting.programs.keys()].sort(), runs);
-  assert.ok(data.cards.some((card) => card.cardType === "Character"));
-  assert.ok(base.definition.starterDeck.every((entry) => data.byId.has(entry.catalogId)));
-  assert.ok(data.cards.filter((card) => card.edition === "second-printing").every((card) => !card.stats["Attack Bonus"]), "equipment bonuses come from programs");
+  assert.deepEqual([...currentData.secondPrinting.programs.keys()].sort(), runs);
+  assert.ok(currentData.cards.some((card) => card.cardType === "Character"));
+  assert.ok(base.definition.starterDeck.every((entry) => currentData.byId.has(entry.catalogId)));
+  assert.ok(currentData.cards.filter((card) => card.edition === "second-printing").every((card) => !card.stats["Attack Bonus"]), "equipment bonuses come from programs");
 });
 
 test("scenario 11: Toner Cloud applies Ink Blot (capped), which ticks at Honor; Correction Fluid clears it and heals", () => {

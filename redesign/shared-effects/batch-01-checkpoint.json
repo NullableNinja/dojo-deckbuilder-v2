@@ -1,0 +1,86 @@
+{
+  "pass": true,
+  "totalReviewRecords": 646,
+  "eligibleRewriteScope": 445,
+  "sharedRecordsCompleted": 61,
+  "remainingSharedRecords": 384,
+  "batchIdentities": 50,
+  "identityTextAndProgramChecks": true,
+  "focusedMechanicsTests": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "realMatchTrials": {
+    "cards": 49,
+    "seeds": [
+      3,
+      11,
+      29
+    ],
+    "retainedMatches": 147,
+    "rechecked": [
+      "DDB-ATK-CORE-007",
+      "DDB-ATK-CORE-012",
+      "DDB-ATK-CORE-018",
+      "DDB-ATK-CORE-019",
+      "DDB-ATK-CORE-025",
+      "DDB-ATK-CORE-031",
+      "DDB-ATK-CORE-042",
+      "DDB-ATK-CORE-046",
+      "DDB-ATK-CORE-048"
+    ],
+    "unchangedProgramsVerified": 40,
+    "unexercised": [
+      {
+        "catalogId": "DDB-ATK-CORE-016",
+        "operations": [
+          "· modifyAttackPower"
+        ]
+      },
+      {
+        "catalogId": "DDB-ATK-CORE-018",
+        "operations": [
+          "· heal"
+        ]
+      },
+      {
+        "catalogId": "DDB-ATK-CORE-020",
+        "operations": [
+          "· removeStatus Laminate"
+        ]
+      },
+      {
+        "catalogId": "DDB-ATK-CORE-023",
+        "operations": [
+          "· draw"
+        ]
+      },
+      {
+        "catalogId": "DDB-ATK-CORE-028",
+        "operations": [
+          "· modifyAttackPower"
+        ]
+      }
+    ]
+  },
+  "engineGaps": [
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "cost": 5,
+      "power": 2,
+      "nameAndFlavorPreserved": true,
+      "printedTextMatchesData": true,
+      "engineBlockers": [
+        "loseHP target allOpponents"
+      ],
+      "provisionalPricing": true
+    }
+  ],
+  "provisionalPricingCards": 7,
+  "canonicalCount": 597,
+  "canonicalCatalogAndRulesEdited": false,
+  "engineModulesEdited": false,
+  "artworkDeferred": true,
+  "balanceVerified": false
+}

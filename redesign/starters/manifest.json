@@ -1978,5 +1978,7 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 11
+  "pngReady": 11,
+  "jsonOnlyUpdate": true,
+  "printExportsDeferred": true
 }

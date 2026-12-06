@@ -1,0 +1,669 @@
+{
+  "pass": true,
+  "source": "Changed programme retested against final generated pack; unchanged programmes verified against previous real-match trials",
+  "unchangedProgramsVerified": 40,
+  "rechecked": [
+    "DDB-ATK-CORE-007",
+    "DDB-ATK-CORE-012",
+    "DDB-ATK-CORE-018",
+    "DDB-ATK-CORE-019",
+    "DDB-ATK-CORE-025",
+    "DDB-ATK-CORE-031",
+    "DDB-ATK-CORE-042",
+    "DDB-ATK-CORE-046",
+    "DDB-ATK-CORE-048"
+  ],
+  "cards": 49,
+  "seeds": [
+    3,
+    11,
+    29
+  ],
+  "standardMatches": 147,
+  "skipped": [
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "reason": [
+        "loseHP target allOpponents"
+      ]
+    }
+  ],
+  "unexercisedEffects": [
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "operations": [
+        "· heal"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "operations": [
+        "· removeStatus Laminate"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "operations": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "operations": [
+        "· modifyAttackPower"
+      ]
+    }
+  ],
+  "balanceVerified": false,
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        17,
+        17
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "name": "Margin Cutter",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        13,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "name": "Follow-up Memo",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        16,
+        16
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "name": "Redundancy Axe Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        10,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "name": "Out-of-Office Back Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "name": "Blind-Copy Backfist",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        24,
+        21
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "name": "Swivel-Chair Side Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        14,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        15,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "name": "Notarized Palm",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        13,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "name": "Service-Desk Knee",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        11,
+        9
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "name": "Final Notice Knee",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        16,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "name": "Doorstop Front Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "name": "Discount Dim Mak",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "name": "Two-Factor Punch",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        13
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "name": "Cable-Management Sweep",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        16,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "name": "Emotional Support Headbutt",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        13,
+        19
+      ],
+      "unexercised": [
+        "· heal"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        13,
+        10
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        17,
+        18
+      ],
+      "unexercised": [
+        "· removeStatus Laminate"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "name": "Emergency Exit Elbow",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        14,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "name": "Air-Mail Front Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        19,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "name": "Ceiling-Tile Knee",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        8,
+        9
+      ],
+      "unexercised": [
+        "· draw"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-024",
+      "name": "Revolving-Door Crescent",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        13,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "name": "First Draft Jab",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        20,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "name": "Folder-Tab Ridgehand",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        14,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "name": "Stapler Hammerfist",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        16,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "name": "Helmet Check",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        15,
+        18
+      ],
+      "unexercised": [
+        "· modifyAttackPower"
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "name": "Binder-Ring Hook Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        11,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "name": "Callback Hook",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        14,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "name": "Desk-Clearing Elbow",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        13,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "name": "In-Tray Crescent",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        20,
+        24
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        12,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "name": "Letter-Opener Chop",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "name": "Expense-Report Body Shot",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        13,
+        11,
+        9
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        14,
+        16,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        12,
+        10,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-038",
+      "name": "Out-Tray Crescent",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        16,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        9,
+        10,
+        10
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "name": "Overtime Open-Palm",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        12,
+        12
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        19,
+        17
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-042",
+      "name": "Pop-Up Roundhouse",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        11,
+        11,
+        8
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        10,
+        14,
+        11
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        17,
+        15,
+        15
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        22,
+        20,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-046",
+      "name": "Return-Address Thrust",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        24,
+        18,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        21,
+        21,
+        19
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        15,
+        17,
+        14
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        18,
+        16,
+        13
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-050",
+      "name": "Circular Memo Kick",
+      "type": "Attack",
+      "verdict": "pass",
+      "reason": "",
+      "plays": [
+        16,
+        20,
+        16
+      ]
+    }
+  ]
+}

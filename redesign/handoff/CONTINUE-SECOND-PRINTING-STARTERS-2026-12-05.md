@@ -1,5 +1,7 @@
 # Continue the Second Printing rewrite
 
+Superseded after the first 50 Market JSON rewrites. Use `CONTINUE-CODEX-JSON-FIRST.md` for the current JSON-first takeover and 61-record progress checkpoint.
+
 Work in C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7, branch paper-fu-card-rebuild-v1.7, remote NullableNinja/dojo-deckbuilder-v2. The parent checkout is dirty and Claude owns engine implementation there. Do not reset, clean, delete or blanket-stage the parent checkout. Preserve concurrent work. The user has authorized normal commits and publication to main; no force pushes.
 
 The user explicitly adopted docs/card-writing-guidelines.md and docs/chatgpt-card-rewrite-prompt.md for the CURRENT Second Printing. They are not merely a third-printing proposal. Preserve IDs, names, humor and reusable artwork. Core combat/turn rules stay in place. Scope: 11 starter identities plus 434 Market cards in Attack, Defense, Kata, Weapon, Defense Equipment, Gear, Consumable and Reaction Item. Leave Fighters, Bosses, Locations and Learned Combos unchanged unless the user expands scope.
