@@ -1046,8 +1046,10 @@ function ResultCertificate({ game, payroll, addendum, report, friendly, matchId,
       <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div></dl>
       {!friendly && payroll}
       {addendum}
-      {report}
       <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div><div className="match-result-actions"><button className="button primary" onClick={onRematch}>Rematch</button><button className="button ghost" onClick={onExit}>Back to setup</button></div></div>
+      {/* The Incident Report and Sensei's Review are there when you want them, never in the way (owner, Dec 6). The panel
+          stays mounted while closed: it files the match in Your replays. */}
+      {report && <details className="result-report-toggle"><summary>Incident Report &amp; Sensei's Review <small>charts, turning points, tips</small></summary>{report}</details>}
     </div>
   </section>;
 }
