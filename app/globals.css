@@ -945,7 +945,8 @@
   .page-tabpanel > * { min-width: 0; }
   /* The pager (left/right between sections): swipe the panel, or the ‹ › counter. Desktop keeps just the tabs; the
      counter shows on touch screens and narrow windows. The slide is transform-only and drops with reduced motion. */
-  .page-tabs-shell { display: grid; min-width: 0; }
+  .page-tabs-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .page-tabs-bar { min-width: 0; }
   .page-tabs-pager { display: none; align-items: center; justify-content: space-between; gap: 8px; }
   .page-tabs-step { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-radius: 8px; font: 400 26px/1 var(--pf-display); cursor: pointer; }
   .page-tabs-step:not(:disabled):hover { border-color: var(--pf-action); color: var(--pf-action-text); }
@@ -1107,8 +1108,12 @@
     .page-tabs button { border-bottom: 2px solid var(--pf-line-strong); border-radius: 8px; }
     .page-tabpanel { padding: 12px; border-radius: 8px; }
     /* Phones: the tabs stay one row; their hints step aside. */
-    .page-tabs button { min-height: 48px; padding: 8px 6px; text-align: center; }
-    .page-tabs button b { font-size: clamp(14px, 4.2vw, 18px); overflow-wrap: anywhere; }
+    /* Labels never break mid-word: when the tabs do not fit, the row scrolls sideways (the pager keeps the chosen
+       tab in view) instead. */
+    .page-tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); overflow-x: auto; scrollbar-width: none; }
+    .page-tabs::-webkit-scrollbar { display: none; }
+    .page-tabs button { min-height: 48px; padding: 8px 12px; text-align: center; }
+    .page-tabs button b { font-size: clamp(14px, 4.2vw, 18px); white-space: nowrap; }
     .page-tabs button small { display: none; }
     .settings-hero-art { display: none; }
     .settings-hero-copy h1 { font-size: clamp(40px, 12vw, 56px); }

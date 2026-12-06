@@ -86,7 +86,16 @@ export function PagerSteps({ labels, at, onStep, minPages = 5 }: { labels: strin
 export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "" }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string }) {
   const at = Math.max(0, tabs.findIndex((entry) => entry.id === value));
   const labels = tabs.map((entry) => entry.label);
-  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => onChange(tabs[index].id), enabled: pager });
+  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => { onChange(tabs[index].id); revealTab(index); }, enabled: pager });
+  // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
+  const revealTab = (index: number) => window.requestAnimationFrame(() => {
+    const tab = document.getElementById(`${id}-tab-${tabs[index].id}`);
+    const row = tab?.parentElement;
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
+    const left = tab.offsetLeft - row.offsetLeft, right = left + tab.offsetWidth;
+    if (left < row.scrollLeft) row.scrollLeft = left - 8;
+    else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
+  });
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = event.key === "ArrowRight" ? (at + 1) % tabs.length : event.key === "ArrowLeft" ? (at - 1 + tabs.length) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
     if (next < 0) return;
