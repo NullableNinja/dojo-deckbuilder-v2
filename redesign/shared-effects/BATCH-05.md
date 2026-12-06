@@ -84,3 +84,28 @@ Batch 06, in art-first priority and then family order:
 - DDB-GEA-CORE-001, DDB-CON-CORE-001 and DDB-CON-PPR-001.
 
 That makes 50. Defense Equipment needs the shared `paperfu.armorContribution` adapter, added the same way as the Weapon one.
+
+## Amended after review round 5 (2026-12-06)
+
+Rulings R28–R32 were added (guidelines section 8):
+
+- R28: printed Focus Value is in the source record and priced at 0.5 per point away from 1. Every card is still 1.
+- R29: Quality lifetime adjusts Equipment prices (Flimsy −1, Reinforced +0.5, Industrial +1).
+- R30: Equipment gains Rush Order only when equipped.
+- R31: Reimburse at full HP does not spend the round's use. It is now gated by the existing `missingHP` condition, so this needed no engine change.
+- R32: near-identical cards need a price gap of at least 0.5 or a differentiating rider.
+
+Fixes in this batch:
+
+- **Blockers.**
+  - Grandma's Wooden Spoon now checks Ink Blot. A Hit consumes Crumpled, so the old Crumpled check could never trigger.
+  - Folding-Sign Staff gives Wet Floor at the start of your Yell.
+  - Parking-Lot Patience Stick heals 1 at your Hide if you still hold two cards.
+- **Should-fix.**
+  - Petty Cash Letter Opener adds "first Attack's Hit: gain 1 Focus", which brings back the petty-cash joke. It is now 5, its old price, and stays the Rare showpiece.
+  - Telescoping Presentation Pointer: High Hits give Denied.
+  - Mop-Handle Polearm: a Low Hit removes 2 Barrier and gives Wet Floor.
+  - Chipped Coffee Mug: a Mid Hit gives Scorch.
+  - The Dojo Mop example notes that its own Low Hit already satisfies the draw condition.
+- **Repricing (R29).** Desktop Guillotine goes to 7 (Industrial). Pocket Mechanical Pencil goes to 3 and Pool Noodle of Shame to 2 (Flimsy).
+- **For the balance run.** The Hide and start-of-Yell riders on 018, 025, 033 and 041 do not wear the Weapon. Eight Weapons make cards every turn (005, 011, 014, 017, 027, 043, 045, 047), so no more renewable card flow goes on Weapons.

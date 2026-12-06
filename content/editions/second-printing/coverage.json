@@ -15449,19 +15449,24 @@
       "blockers": [],
       "needs": {
         "triggers": [
-          "onInitiate",
+          "onHit",
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
-          "conditional",
-          "modifyAttackPower"
+          "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
-        "conditions": [],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "attackZone"
+        ],
         "resolvers": []
       }
     },
@@ -15570,7 +15575,7 @@
           "self"
         ],
         "statuses": [
-          "Paper Cut"
+          "Scorch"
         ],
         "conditions": [
           "attackZone"
@@ -16047,10 +16052,11 @@
           "conditional"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
         "statuses": [
-          "Rush Order"
+          "Wet Floor"
         ],
         "conditions": [],
         "resolvers": []
@@ -16153,7 +16159,7 @@
           "self"
         ],
         "statuses": [
-          "Crumpled"
+          "Ink Blot"
         ],
         "conditions": [
           "hasStatus"
@@ -16534,16 +16540,14 @@
           "passive"
         ],
         "actions": [
-          "applyStatus",
           "choice",
-          "conditional"
+          "conditional",
+          "heal"
         ],
         "targets": [
           "self"
         ],
-        "statuses": [
-          "Rush Order"
-        ],
+        "statuses": [],
         "conditions": [
           "handSizeAtDeclaration"
         ],
@@ -16587,6 +16591,7 @@
           "passive"
         ],
         "actions": [
+          "applyStatus",
           "choice",
           "conditional",
           "removeStatus"
@@ -16596,7 +16601,8 @@
           "self"
         ],
         "statuses": [
-          "Barrier"
+          "Barrier",
+          "Wet Floor"
         ],
         "conditions": [
           "attackZone"
@@ -17276,6 +17282,7 @@
         "actions": [
           "choice",
           "conditional",
+          "gainFocus",
           "heal"
         ],
         "targets": [
@@ -17283,6 +17290,8 @@
         ],
         "statuses": [],
         "conditions": [
+          "firstAttack",
+          "missingHP",
           "sourceStrikeHPDamage"
         ],
         "resolvers": []

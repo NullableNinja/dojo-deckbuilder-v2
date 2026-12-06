@@ -1190,16 +1190,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-005.png",
       "artworkFile": "artwork/DDB-KAT-PPR-005.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-005__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -2328,8 +2328,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-065.png",
       "artworkFile": "artwork/DDB-WPN-CORE-065.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-065__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-39-yo-yo",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -2340,8 +2340,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -4014,8 +4014,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-053.png",
       "artworkFile": "artwork/DDB-WPN-CORE-053.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-053__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-34-sai-trident",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -4026,8 +4026,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -5593,8 +5593,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-002.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-002.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-002__breakroom-apron-plating__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-002__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "item-deck-583-breakroom-apron-plating",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -5605,8 +5605,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -6093,8 +6093,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-003.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-003.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-003__bubble-wrap-gi__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-003__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-23-bubble-wrap-gi",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -6105,8 +6105,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -6233,8 +6233,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-004.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-004.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-004__buckler__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-004__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-14-buckler",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -6245,8 +6245,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -6369,8 +6369,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-005.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-005.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-005__budget-bike-helmet__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-005__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "item-deck-582-budget-bike-helmet",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -6381,8 +6381,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -6861,8 +6861,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-057.png",
       "artworkFile": "artwork/DDB-WPN-CORE-057.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-057__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-16-shuriken-throwing-stars",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -6873,8 +6873,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -7845,8 +7845,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-060.png",
       "artworkFile": "artwork/DDB-WPN-CORE-060.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-060__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-36-tanto-dagger",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -7857,8 +7857,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -8170,7 +8170,7 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
+      "renderedModelMatches": false,
       "catchupDeliverablesReady": false,
       "statRail": [
         {
@@ -8786,8 +8786,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-006.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-006.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-006__cardboard-chestplate__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-006__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-19-cardboard-chestplate",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -8798,8 +8798,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -8921,8 +8921,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-007.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-007.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-007__cardboard-cutout-of-yourself__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-007__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-34-cardboard-cutout-of-yourself",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -8933,8 +8933,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -9054,16 +9054,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-003.png",
       "artworkFile": "artwork/DDB-KAT-PPR-003.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-003__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -10493,8 +10493,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-052.png",
       "artworkFile": "artwork/DDB-WPN-CORE-052.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-052__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-33-rope-dart",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -10505,8 +10505,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -10631,8 +10631,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-008.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-008.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-008__chest-protector__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-008__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-3-chest-protector",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -10643,8 +10643,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -10917,10 +10917,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A chipped ivory mug is tipped into a discard tray after a Mid practice impact; exactly two curled paper nick tabs cling to the target cushion, with no bodily injury. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Only Mid Hits; Paper Cut is capped at 2.",
-      "decision": "The handle is intact, the relationship is not: a chipped Mid Hit leaves two paper cuts.",
+      "counterplay": "Only Mid Hits; Scorch can be cleansed.",
+      "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Mid Hit gives 2 Paper Cut.",
+      "example": "A Mid Hit gives 1 Scorch.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -10952,8 +10952,8 @@
             {
               "action": "applyStatus",
               "target": "opponent",
-              "amount": 2,
-              "status": "Paper Cut"
+              "amount": 1,
+              "status": "Scorch"
             }
           ]
         }
@@ -12586,8 +12586,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-009.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-009.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-009__cookie-sheet-bracer__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-009__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-38-cookie-sheet-bracer",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -12598,8 +12598,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -15274,8 +15274,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-010.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-010.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-010__dojo-door__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-010__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-39-dojo-door",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -15286,8 +15286,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -15601,7 +15601,7 @@
       "counterplay": "It occupies both Hands; the draw is limited once per turn.",
       "decision": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit gives Wet Floor; your next Hit that turn on the wet floor draws 1.",
+      "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -17152,8 +17152,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-011.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-011.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-011__emergency-clipboard__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-011__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-29-emergency-clipboard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -17164,8 +17164,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -17298,16 +17298,16 @@
       "cardTypeForPlay": "Consumable",
       "artwork": "/artwork/DDB-CON-CORE-001.png",
       "artworkFile": "artwork/DDB-CON-CORE-001.png",
-      "framePng": "consumables/output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
-      "comparisonPng": "consumables/output/comparisons/DDB-CON-CORE-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-consumable-28-air-horn",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -17705,8 +17705,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-012.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-012.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-012__emergency-exit-sign__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-012__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-41-emergency-exit-sign",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -17717,8 +17717,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -18485,8 +18485,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-013.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-013.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-013__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-21-emotional-support-pillow",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -18497,8 +18497,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -18934,8 +18934,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-PPR-002.png",
       "artworkFile": "artwork/DDB-WPN-PPR-002.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-002__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -18946,8 +18946,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -21464,8 +21464,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-014.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-014.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-014__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "item-deck-514-fire-code-padded-vest",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -21476,8 +21476,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -23308,14 +23308,14 @@
       "printedPowerLabel": null,
       "basePrintedPower": null,
       "triggerLabel": "WHILE EQUIPPED / START OF YELL",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A blank folding sign opens into a staff bridging two differently surfaced floor lanes; two spent red forms sit at different target heights and a clean courier ribbon points ahead. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; Rush Order cannot be refreshed for a second draw; limited once per turn.",
-      "decision": "New incident, same portable sign: each turn starts with a Rush Order booked.",
+      "counterplay": "It occupies both Hands; Wet Floor expires at their next-turn Hide and never reduces Armor or Guard.",
+      "decision": "New incident, same portable sign: each Yell starts with the opponent standing on a fresh Wet Floor.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At the start of your Yell gain Rush Order: +2 Speed and an extra draw at your next Initiate.",
+      "example": "At the start of your Yell give Wet Floor: their Character DEF is 1 lower against your Attacks this turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -23335,19 +23335,14 @@
         {
           "id": "shared-ability-1",
           "trigger": "onInitiate",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "applyStatus",
-              "target": "self",
+              "target": "opponent",
               "amount": 1,
-              "status": "Rush Order"
+              "status": "Wet Floor"
             }
           ]
         }
@@ -23460,8 +23455,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-015.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-015.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-015__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-6-foot-guards",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -23472,8 +23467,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -23769,8 +23764,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-016.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-016.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-016__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-4-forearm-guards",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -23781,8 +23776,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25156,10 +25151,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A worn wooden spoon presses a crumpled gray habit into a launch tray; a curved return channel leads that same sheet back toward the hand if the padded target resists. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It needs existing Crumpled on the opponent at the Hit.",
-      "decision": "We will keep practicing until the lesson sticks: Hitting a creased opponent prepares +2 for the next Attack.",
+      "counterplay": "It needs existing Ink Blot on the opponent at the Hit; the Power expires at Hide.",
+      "decision": "We will keep practicing until the lesson sticks: Hitting an inked opponent prepares +2 for the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Hit a Crumpled opponent: your next Attack gets +2 first-strike Power.",
+      "example": "Hit an opponent with Ink Blot: your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -25183,7 +25178,7 @@
             {
               "kind": "hasStatus",
               "target": "opponent",
-              "status": "Crumpled",
+              "status": "Ink Blot",
               "amount": 1,
               "operator": ">="
             }
@@ -25475,8 +25470,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-017.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-017.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-017__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-8-groin-guard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -25487,8 +25482,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -26113,8 +26108,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-018.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-018.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-018__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-42-helmet-made-of-smaller-helmets",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -26125,8 +26120,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -27725,16 +27720,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-004.png",
       "artworkFile": "artwork/DDB-KAT-PPR-004.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-004__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -28181,8 +28176,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-019.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-019.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-019__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-35-inflatable-sumo-suit",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -28193,8 +28188,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -28646,8 +28641,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-020.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-020.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-020__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "item-deck-513-inspection-grade-headgear",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -28658,8 +28653,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -29905,8 +29900,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-021.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-021.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-021__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-10-kendo-do",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -29917,8 +29912,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -30008,8 +30003,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-022.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-022.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-022__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-9-kendo-men",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30020,8 +30015,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -30308,8 +30303,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-023.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-023.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-023__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-17-knee-pads",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30320,8 +30315,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -30715,8 +30710,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-024.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-024.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-024__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-11-kote",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -30727,8 +30722,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -32373,8 +32368,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-PPR-001.png",
       "artworkFile": "artwork/DDB-WPN-PPR-001.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -32385,8 +32380,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -36738,10 +36733,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A long mop-handle scraper lifts three thin layers from the lower edge of a cardboard armor panel while a blue Guard form stays untouched; two payment tokens lie beside the two-hand handle. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; only Low Hits, and not Armor.",
-      "decision": "The long reach is included, the deep clean costs extra: Low Hits strip two protective layers.",
+      "counterplay": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
+      "decision": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Low Hit removes up to 2 opposing Barrier.",
+      "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -36775,6 +36770,12 @@
               "target": "opponent",
               "amount": 2,
               "status": "Barrier"
+            },
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Wet Floor"
             }
           ]
         }
@@ -39930,16 +39931,16 @@
       "cardTypeForPlay": "Kata",
       "artwork": "/artwork/DDB-KAT-PPR-006.png",
       "artworkFile": "artwork/DDB-KAT-PPR-006.png",
-      "framePng": "katas/output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
-      "comparisonPng": "katas/output/comparisons/DDB-KAT-PPR-006__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -42020,8 +42021,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-054.png",
       "artworkFile": "artwork/DDB-WPN-CORE-054.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-054__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-15-scythe",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -42032,8 +42033,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -42754,10 +42755,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A parking-lot patience stick clips one sealed red attack envelope beside an empty waiting chair; a future courier ribbon curls from the envelope toward the next empty tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It needs 1 or more cards still in hand at your Hide; limited once per turn.",
-      "decision": "Your next appointment is with the same patient stick: keep a card at your Hide and book a Rush Order.",
+      "counterplay": "It needs 2 or more cards still in hand at your Hide; healing is limited once per turn.",
+      "decision": "Your next appointment is with the same patient stick: end the turn still holding two cards and recover 1 HP.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "End your turn holding a card: gain Rush Order for an extra draw at your next Initiate.",
+      "example": "End your turn holding two cards: recover 1 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -42780,7 +42781,7 @@
           "conditions": [
             {
               "kind": "handSizeAtDeclaration",
-              "value": 1,
+              "value": 2,
               "operator": ">="
             }
           ],
@@ -42793,10 +42794,9 @@
           "target": "self",
           "then": [
             {
-              "action": "applyStatus",
+              "action": "heal",
               "target": "self",
-              "amount": 1,
-              "status": "Rush Order"
+              "amount": 1
             }
           ]
         }
@@ -44115,8 +44115,8 @@
       "cardTypeForPlay": "Armor",
       "artwork": "/artwork/DDB-DEQ-CORE-001.png",
       "artworkFile": "artwork/DDB-DEQ-CORE-001.png",
-      "framePng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
-      "comparisonPng": "armor/output/comparisons/DDB-DEQ-CORE-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-defense-13-body-shield",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44127,8 +44127,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -44305,15 +44305,15 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "WHILE EQUIPPED / REIMBURSE",
-      "limitLabel": "ONCE / ROUND",
+      "triggerLabel": "WHILE EQUIPPED / REIMBURSE / ON HIT",
+      "limitLabel": "ONCE / ROUND · ONCE / TURN",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round.",
-      "decision": "The petty-cash tin pays you back: every solid Hit of 2 or more files a 1-HP reimbursement once per round, and the +1 edge helps small Attacks qualify.",
+      "counterplay": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
+      "decision": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Equipped, your Power-1 jab becomes Power 2 and Hits for 2: recover 1 HP. A second qualifying Hit the same round recovers nothing more.",
+      "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -44338,6 +44338,12 @@
               "kind": "sourceStrikeHPDamage",
               "operator": ">=",
               "value": 2
+            },
+            {
+              "kind": "missingHP",
+              "target": "self",
+              "operator": ">=",
+              "value": 1
             }
           ],
           "limit": {
@@ -44351,6 +44357,30 @@
           "then": [
             {
               "action": "heal",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "gainFocus",
               "target": "self",
               "amount": 1
             }
@@ -49476,8 +49506,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-050.png",
       "artworkFile": "artwork/DDB-WPN-CORE-050.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-050__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "item-deck-578-municipal-training-tonfa",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -49488,8 +49518,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -49770,8 +49800,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-PPR-004.png",
       "artworkFile": "artwork/DDB-WPN-PPR-004.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-PPR-004__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -49782,8 +49812,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -50809,8 +50839,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-064.png",
       "artworkFile": "artwork/DDB-WPN-CORE-064.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-064__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-38-whip",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -50821,8 +50851,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -52005,8 +52035,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-051.png",
       "artworkFile": "artwork/DDB-WPN-CORE-051.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-051__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-56-rolled-up-rulebook",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -52017,8 +52047,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -58153,8 +58183,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-058.png",
       "artworkFile": "artwork/DDB-WPN-CORE-058.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-058__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-19-staff-of-master-shifu",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -58165,8 +58195,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -58976,8 +59006,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-061.png",
       "artworkFile": "artwork/DDB-WPN-CORE-061.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-061__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-13-tekko-brass-knuckles",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -58988,8 +59018,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -59116,8 +59146,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-062.png",
       "artworkFile": "artwork/DDB-WPN-CORE-062.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-062__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-37-tonfa-police-baton",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -59128,8 +59158,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -60400,8 +60430,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-059.png",
       "artworkFile": "artwork/DDB-WPN-CORE-059.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-059__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-51-tactical-baguette",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -60412,8 +60442,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -61011,17 +61041,17 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "WHILE EQUIPPED / START OF YELL",
+      "triggerLabel": "WHILE EQUIPPED / ON HIT",
       "limitLabel": "NO LIMIT",
       "artMode": "object",
       "artCastIds": [
         "ILL-FORM"
       ],
       "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; the prepared Power expires at Hide.",
-      "decision": "The presentation has one final, pointed slide: each turn opens with a prepared +1 on top of the reach.",
+      "counterplay": "It occupies both Hands; only High Hits; Denied is capped at one.",
+      "decision": "The presentation has one final, extremely pointed slide: High Hits with the pointer deny the opponent’s next printed Focus.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power (prepared).",
+      "example": "A High Hit gives Denied.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -61040,15 +61070,21 @@
         },
         {
           "id": "shared-ability-1",
-          "trigger": "onInitiate",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "attackZone",
+              "value": "High"
+            }
+          ],
           "action": "conditional",
           "target": "self",
           "then": [
             {
-              "action": "modifyAttackPower",
-              "target": "self",
+              "action": "applyStatus",
+              "target": "opponent",
               "amount": 1,
-              "duration": "nextAttackThisTurnFirstStrike"
+              "status": "Denied"
             }
           ]
         }
@@ -63029,8 +63065,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-055.png",
       "artworkFile": "artwork/DDB-WPN-CORE-055.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-055__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-35-sectional-staff",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -63041,8 +63077,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -63772,16 +63808,16 @@
       "cardTypeForPlay": "Consumable",
       "artwork": "/artwork/DDB-CON-PPR-001.png",
       "artworkFile": "artwork/DDB-CON-PPR-001.png",
-      "framePng": "consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
-      "comparisonPng": "consumables/output/comparisons/DDB-CON-PPR-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -64194,8 +64230,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-063.png",
       "artworkFile": "artwork/DDB-WPN-CORE-063.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-063__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-55-traffic-cone",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -64206,8 +64242,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -66488,8 +66524,8 @@
       "cardTypeForPlay": "Weapon",
       "artwork": "/artwork/DDB-WPN-CORE-056.png",
       "artworkFile": "artwork/DDB-WPN-CORE-056.png",
-      "framePng": "weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
-      "comparisonPng": "weapons/output/comparisons/DDB-WPN-CORE-056__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "items-weapons-12-short-sword",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -66500,8 +66536,8 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",

@@ -1270,7 +1270,7 @@
       "source": "redesign/consumables/art/emergency-coffee-review-v1.png",
       "output": "redesign/artwork/DDB-CON-CORE-001.png",
       "imageUrl": "/artwork/DDB-CON-CORE-001.png",
-      "cardPng": "consumables/output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1280,7 +1280,7 @@
       "source": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
       "output": "redesign/artwork/DDB-CON-PPR-001.png",
       "imageUrl": "/artwork/DDB-CON-PPR-001.png",
-      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1830,7 +1830,7 @@
       "source": "redesign/armor/art/ddb-deq-core-001__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-001.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-001.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1840,7 +1840,7 @@
       "source": "redesign/armor/art/ddb-deq-core-002__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-002.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-002.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-002__breakroom-apron-plating__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1850,7 +1850,7 @@
       "source": "redesign/armor/art/ddb-deq-core-003__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-003.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-003.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-003__bubble-wrap-gi__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1860,7 +1860,7 @@
       "source": "redesign/armor/art/ddb-deq-core-004__art-v3.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-004.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-004.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-004__buckler__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1870,7 +1870,7 @@
       "source": "redesign/armor/art/ddb-deq-core-005__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-005.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-005.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-005__budget-bike-helmet__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1880,7 +1880,7 @@
       "source": "redesign/armor/art/ddb-deq-core-006__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-006.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-006.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-006__cardboard-chestplate__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1890,7 +1890,7 @@
       "source": "redesign/armor/art/ddb-deq-core-007__art-v3.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-007.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-007.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-007__cardboard-cutout-of-yourself__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1900,7 +1900,7 @@
       "source": "redesign/armor/art/ddb-deq-core-008__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-008.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-008.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-008__chest-protector__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1910,7 +1910,7 @@
       "source": "redesign/armor/art/ddb-deq-core-009__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-009.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-009.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-009__cookie-sheet-bracer__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1920,7 +1920,7 @@
       "source": "redesign/armor/art/ddb-deq-core-010__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-010.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-010.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-010__dojo-door__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1930,7 +1930,7 @@
       "source": "redesign/armor/art/ddb-deq-core-011__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-011.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-011.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-011__emergency-clipboard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1940,7 +1940,7 @@
       "source": "redesign/armor/art/ddb-deq-core-012__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-012.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-012.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-012__emergency-exit-sign__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1950,7 +1950,7 @@
       "source": "redesign/armor/art/ddb-deq-core-013__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-013.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-013.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1960,7 +1960,7 @@
       "source": "redesign/armor/art/ddb-deq-core-014__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-014.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-014.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1970,7 +1970,7 @@
       "source": "redesign/armor/art/ddb-deq-core-015__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-015.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-015.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1980,7 +1980,7 @@
       "source": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-016.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-016.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1990,7 +1990,7 @@
       "source": "redesign/armor/art/ddb-deq-core-017__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-017.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-017.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2000,7 +2000,7 @@
       "source": "redesign/armor/art/ddb-deq-core-018__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-018.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-018.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2010,7 +2010,7 @@
       "source": "redesign/armor/art/ddb-deq-core-019__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-019.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-019.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2020,7 +2020,7 @@
       "source": "redesign/armor/art/ddb-deq-core-020__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-020.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-020.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2030,7 +2030,7 @@
       "source": "redesign/armor/art/ddb-deq-core-021__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-021.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-021.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2040,7 +2040,7 @@
       "source": "redesign/armor/art/ddb-deq-core-022__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-022.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-022.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2050,7 +2050,7 @@
       "source": "redesign/armor/art/ddb-deq-core-023__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-023.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-023.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2060,7 +2060,7 @@
       "source": "redesign/armor/art/ddb-deq-core-024__art-v2.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-024.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-024.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2720,7 +2720,7 @@
       "source": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-PPR-003.png",
       "imageUrl": "/artwork/DDB-KAT-PPR-003.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2730,7 +2730,7 @@
       "source": "redesign/katas/art/ddb-kat-ppr-004__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-PPR-004.png",
       "imageUrl": "/artwork/DDB-KAT-PPR-004.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2740,7 +2740,7 @@
       "source": "redesign/katas/art/ddb-kat-ppr-005__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-PPR-005.png",
       "imageUrl": "/artwork/DDB-KAT-PPR-005.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2750,7 +2750,7 @@
       "source": "redesign/katas/art/ddb-kat-ppr-006__art-v2.png",
       "output": "redesign/artwork/DDB-KAT-PPR-006.png",
       "imageUrl": "/artwork/DDB-KAT-PPR-006.png",
-      "cardPng": "katas/output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3360,7 +3360,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-050__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-CORE-050.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-050.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3370,7 +3370,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-051__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-051.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-051.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3380,7 +3380,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-052__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-052.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-052.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3390,7 +3390,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-053.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-053.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3400,7 +3400,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-054.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-054.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3410,7 +3410,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-CORE-055.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-055.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3420,7 +3420,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-056.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-056.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3430,7 +3430,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-057.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-057.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3440,7 +3440,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-058.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-058.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3450,7 +3450,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-059.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-059.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3460,7 +3460,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-060.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-060.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3470,7 +3470,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-061.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-061.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3480,7 +3480,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-CORE-062.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-062.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3490,7 +3490,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-063.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-063.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3500,7 +3500,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-064.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-064.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3510,7 +3510,7 @@
       "source": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-CORE-065.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-065.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3520,7 +3520,7 @@
       "source": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-PPR-001.png",
       "imageUrl": "/artwork/DDB-WPN-PPR-001.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3530,7 +3530,7 @@
       "source": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-PPR-002.png",
       "imageUrl": "/artwork/DDB-WPN-PPR-002.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3550,7 +3550,7 @@
       "source": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
       "output": "redesign/artwork/DDB-WPN-PPR-004.png",
       "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
+      "cardPng": null,
       "retained": false
     }
   ]

@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R26)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R32)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -199,6 +199,22 @@ them; the batch builders cannot produce a card that breaks them.
   in five Katas; Katas needing three Attacks this turn are capped at three.
 - **R26 Katas and Laminate.** New Katas do not give Laminate: a Kata plays before your Attacks, so your next Hit tears it.
   The two existing ones say they are best played after your last Attack.
+- **R27 Armor, Gear and Consumables (provisional until a balance run).** Armor (Defense Equipment) base 1; lasting Armor
+  DEF costs 1 per point for one zone, 1.75 for two zones, 2.5 for every zone (Any), through the shared armor
+  contribution (also its qualifying use for wear), so every rewritten Armor prints at least DEF 1. Armor triggers:
+  `onEquip`, `onBlock` ("When your Defense card Blocks"; never when your own Attack is Blocked), `startOfYell`, `onHide`.
+  Gear base 1, no stat, triggers ×1.5 like Weapons. Consumables base 0.5, one-shot, priced like a Kata's effects.
+  Reaction Items base 0.5. Slots and Quality come from the inventory.
+- **R28 Focus Value.** Printed Focus Value 1 is the standard (canonical v2.3 and the starters). A card may print 2 (+0.5)
+  or 3 (+1.0) on an economy Kata or Consumable, or 0 (−0.5) when the joke is a pure investment. It lives in the source
+  record and the price check.
+- **R29 Quality (provisional).** Equipment lifetime: Flimsy −1, Office Grade 0, Reinforced +0.5, Industrial +1 (median
+  qualifying uses about 2/4/5/8). Applies to Weapons and Armor; Gear has no qualifying use yet.
+- **R30 No repeating Rush Order on Equipment.** Refreshing the token never queues another draw, so Equipment gains Rush
+  Order only `onEquip`. The validator refuses anything else.
+- **R31 Reimburse at full HP.** A Reimburse that would heal 0 does not spend the round's use (gated by the existing
+  `missingHP` condition).
+- **R32 Near-identical cards** in the same family need a price gap of at least 0.5 or a differentiating rider.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

@@ -61,20 +61,34 @@ test('a zone condition: the ruler denies only on a Mid Hit',()=>{
 test('every Hit with the queue-belt chain staples the struck zone',()=>{
  const {game,me,them}=setup();equip(game,me,'DDB-WPN-CORE-009');playAttack(game,me,SHIN);assert.equal(stapledZone(game.sp().ledger,them.id),'Low');
 });
-test('start of Yell: the presentation pointer prepares +1 for the first Attack',()=>{
- const s=setupEquipped(['DDB-WPN-CORE-002']);s.toYell();playAttack(s.game,s.me,JAB);assert.equal(nextPower(s.game),1);
+test('start of Yell: the paper katana prepares +2 for the first Attack, and the folding sign spills the floor',()=>{
+ const s=setupEquipped(['DDB-WPN-CORE-037','DDB-WPN-CORE-024']);s.toYell();assert.equal(s.game.statusStacks(s.them,'Wet Floor'),1);playAttack(s.game,s.me,JAB);assert.equal(nextPower(s.game),2);
 });
 test('start of Yell: the antlers remove your Stapled before you declare',()=>{
  const s=setupEquipped(['DDB-WPN-CORE-013']);s.game.giveStatus(s.me,'Stapled',1,{zone:'Low'});assert.equal(s.game.statusStacks(s.me,'Stapled'),1);s.toYell();assert.equal(s.game.statusStacks(s.me,'Stapled'),0);
 });
-test('Hide: the support brick heals 1, and the patience stick books a Rush Order that survives to your next Initiate',()=>{
- const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-018');equip(game,me,'DDB-WPN-CORE-042');me.hp=20;give(game,me,JUNK);
- for(let i=0;game.activePlayer===me.id&&i<5;i++)game.applyAction({type:'pass',playerId:me.id});
- assert.equal(me.hp,21);assert.equal(game.statusStacks(me,'Rush Order'),1,'Rush Order outlives the Hide it was booked in');
+test('Hide: the support brick heals 1, and the patience stick heals 1 more only when two cards are still in hand',()=>{
+ for(const [held,healed] of [[2,2],[1,1]]){const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-018');equip(game,me,'DDB-WPN-CORE-042');me.hp=20;for(let i=0;i<held;i++)give(game,me,JUNK);
+  for(let i=0;game.activePlayer===me.id&&i<5;i++)game.applyAction({type:'pass',playerId:me.id});
+  assert.equal(me.hp,20+healed,String(held));}
 });
 test('Hits on a stapled or inked opponent pay their conditional draws, limited once per turn',()=>{
  const {game,me,them}=setup();equip(game,me,'DDB-WPN-CORE-047');game.giveStatus(them,'Ink Blot',2);let hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand+1);hand=me.hand.length;playAttack(game,me,JAB);assert.equal(me.hand.length,hand);
 });
 test('two-Handed Weapons occupy both Hands',()=>{
  const {game,me}=setup();equip(game,me,'DDB-WPN-CORE-023');assert.equal(game.host().freeHands(me.id),0);
+});
+test('R31: at full HP, Reimburse does not spend the round; a later qualifying Hit that round still heals',()=>{
+ const {game,me,them}=setup();me.tempo=false;equip(game,me,'DDB-WPN-PPR-003');me.hp=me.maxHp;playAttack(game,me,JAB);assert.ok(event(game).damage>=2);assert.equal(me.hp,me.maxHp);
+ me.hp=me.maxHp-3;playAttack(game,me,JAB);assert.equal(me.hp,me.maxHp-2);
+});
+test('petty cash: the first Attack’s Hit gains 1 Focus, the second does not',()=>{
+ const {game,me}=setup();equip(game,me,'DDB-WPN-PPR-003');let focus=me.focus;playAttack(game,me,JAB);assert.equal(me.focus,focus+1+1);focus=me.focus;playAttack(game,me,JAB);assert.equal(me.focus,focus+1);
+});
+test('the mop-handle polearm strips Barrier and spills on a Low Hit; the spoon prepares +2 against Ink Blot',()=>{
+ const a=setup();equip(a.game,a.me,'DDB-WPN-CORE-044');a.game.giveStatus(a.them,'Barrier',2);a.me.atk=5;playAttack(a.game,a.me,SHIN);assert.equal(a.game.statusStacks(a.them,'Wet Floor'),1);
+ const b=setup();equip(b.game,b.me,'DDB-WPN-CORE-028');b.game.giveStatus(b.them,'Ink Blot',1);playAttack(b.game,b.me,JAB);playAttack(b.game,b.me,JAB);assert.equal(nextPower(b.game),2);
+});
+test('R30: no Weapon gains a repeating Rush Order',()=>{
+ for(const c of read('./batches/05-weapons-ppr003-001-049.json'))for(const a of c.abilities)if(a.when!=='onEquip')assert.ok(!a.do.some(e=>e.verb==='applyStatus'&&e.status==='Rush Order'&&e.target==='self'),c.catalogId);
 });

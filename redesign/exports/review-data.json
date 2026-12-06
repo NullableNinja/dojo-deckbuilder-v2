@@ -116,7 +116,7 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 25,
+      "printedApplicationCandidates": 23,
       "catalogIds": [
         "DDB-ATK-CORE-022",
         "DDB-CON-CORE-006",
@@ -139,8 +139,6 @@
         "DDB-KAT-PPR-003",
         "DDB-RIT-CORE-010",
         "DDB-RIT-PPR-002",
-        "DDB-WPN-CORE-024",
-        "DDB-WPN-CORE-042",
         "DDB-WPN-CORE-059",
         "DDB-WPN-CORE-065"
       ],
@@ -2026,8 +2024,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-CON-CORE-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/consumables/output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
-      "comparison": "/redesign/consumables/output/comparisons/DDB-CON-CORE-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-CORE-002",
@@ -6986,7 +6984,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Desktop Guillotine",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
@@ -7149,10 +7147,12 @@
               "total": 1.2
             }
           ],
-          "total": 5.7,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects = 5.7 -> 6",
-          "printedAcquisitionCost": 6
+          "quality": "Industrial",
+          "qualityAdjustment": 1,
+          "total": 6.7,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
+          "printedAcquisitionCost": 7
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -12555,16 +12555,17 @@
         "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Denied.",
         "flavor": "The presentation has one final, extremely pointed slide.",
         "tags": [
-          "Weapon"
+          "Weapon",
+          "Denied"
         ],
         "archetypes": [
-          "Setup",
+          "Focus Pressure",
           "Reach"
         ],
-        "triggerLabel": "WHILE EQUIPPED / START OF YELL",
+        "triggerLabel": "WHILE EQUIPPED / ON HIT",
         "limitLabel": "NO LIMIT",
         "artFile": "ddb-wpn-core-002__art-v2.png",
         "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
@@ -12574,10 +12575,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The presentation has one final, pointed slide: each turn opens with a prepared +1 on top of the reach.",
-        "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
+        "decision": "The presentation has one final, extremely pointed slide: High Hits with the pointer deny the opponent’s next printed Focus.",
+        "weakness": "It occupies both Hands; only High Hits; Denied is capped at one.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power (prepared).",
+        "example": "A High Hit gives Denied.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -12595,15 +12596,21 @@
           },
           {
             "id": "shared-ability-1",
-            "trigger": "onInitiate",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "attackZone",
+                "value": "High"
+              }
+            ],
             "action": "conditional",
             "target": "self",
             "then": [
               {
-                "action": "modifyAttackPower",
-                "target": "self",
+                "action": "applyStatus",
+                "target": "opponent",
                 "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
+                "status": "Denied"
               }
             ]
           }
@@ -12687,14 +12694,19 @@
         ],
         "abilities": [
           {
-            "when": "startOfYell",
+            "when": "onHit",
+            "if": [
+              {
+                "is": "attackZone",
+                "zone": "High"
+              }
+            ],
             "do": [
               {
-                "verb": "modifyAttackPower",
+                "verb": "applyStatus",
                 "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
+                "target": "opponent",
+                "status": "Denied"
               }
             ]
           }
@@ -12707,16 +12719,16 @@
           "zone": 0,
           "effects": [
             {
-              "when": "startOfYell",
-              "base": 0.5,
-              "conditionFactor": 1,
+              "when": "onHit",
+              "base": 1,
+              "conditionFactor": 0.6,
               "equipmentRepeatFactor": 1.5,
-              "total": 0.75
+              "total": 0.9
             }
           ],
-          "total": 3.25,
+          "total": 3.4,
           "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.25 -> 4",
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
@@ -13784,8 +13796,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-001__personnel-file-fortress__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CMB-CORE-007",
@@ -15761,8 +15773,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-002.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-002__breakroom-apron-plating__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-002__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-005",
@@ -17198,14 +17210,14 @@
         "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 2 Paper Cut.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
         "flavor": "The handle is intact. The relationship is not.",
         "tags": [
           "Weapon",
-          "Paper Cut"
+          "Scorch"
         ],
         "archetypes": [
-          "Attack Deterrence",
+          "Scorch",
           "Weapon"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
@@ -17216,10 +17228,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The handle is intact, the relationship is not: a chipped Mid Hit leaves two paper cuts.",
-        "weakness": "Only Mid Hits; Paper Cut is capped at 2.",
+        "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
+        "weakness": "Only Mid Hits; Scorch can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Mid Hit gives 2 Paper Cut.",
+        "example": "A Mid Hit gives 1 Scorch.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -17250,8 +17262,8 @@
               {
                 "action": "applyStatus",
                 "target": "opponent",
-                "amount": 2,
-                "status": "Paper Cut"
+                "amount": 1,
+                "status": "Scorch"
               }
             ]
           }
@@ -17345,9 +17357,9 @@
             "do": [
               {
                 "verb": "applyStatus",
-                "amount": 2,
+                "amount": 1,
                 "target": "opponent",
-                "status": "Paper Cut"
+                "status": "Scorch"
               }
             ]
           }
@@ -17361,15 +17373,15 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 0.6,
               "equipmentRepeatFactor": 1.5,
-              "total": 1.8
+              "total": 1.35
             }
           ],
-          "total": 4.8,
+          "total": 4.35,
           "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
@@ -18642,8 +18654,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-003.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-003__bubble-wrap-gi__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-003__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-004",
@@ -18940,8 +18952,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-004.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-004__buckler__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-004__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-005",
@@ -19233,8 +19245,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-005.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-005__budget-bike-helmet__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-005__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CMB-CORE-009",
@@ -21809,8 +21821,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-006.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-006__cardboard-chestplate__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-006__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-007",
@@ -22102,8 +22114,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-007.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-007__cardboard-cutout-of-yourself__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-007__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CMB-CORE-010",
@@ -25603,8 +25615,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-008.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-008__chest-protector__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-008__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-BPR-CORE-004",
@@ -31233,8 +31245,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-009.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-009__cookie-sheet-bracer__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-009__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-LOC-CORE-011",
@@ -38783,8 +38795,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-010.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-010__dojo-door__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-010__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-RIT-CORE-003",
@@ -39182,7 +39194,7 @@
         "decision": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
         "weakness": "It occupies both Hands; the draw is limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Low Hit gives Wet Floor; your next Hit that turn on the wet floor draws 1.",
+        "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -45440,8 +45452,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-011.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-011__emergency-clipboard__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-011__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-RIT-CORE-004",
@@ -46122,8 +46134,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-012.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-012__emergency-exit-sign__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-012__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-CORE-016",
@@ -48099,8 +48111,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-013.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-013__emotional-support-pillow__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-013__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-015",
@@ -53882,8 +53894,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-014.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-014__fire-code-padded-vest__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-014__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-CORE-020",
@@ -57486,31 +57498,31 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Folding-Sign Staff",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: gain 1 Rush Order. Once per turn.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
         "flavor": "New incident. Same portable sign.",
         "tags": [
           "Weapon",
-          "Rush Order"
+          "Wet Floor"
         ],
         "archetypes": [
-          "Rush Order",
+          "Spill Setup",
           "Tempo"
         ],
         "triggerLabel": "WHILE EQUIPPED / START OF YELL",
-        "limitLabel": "ONCE / TURN",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-wpn-core-024__art-v2.png",
         "artBrief": "A blank folding sign opens into a staff bridging two differently surfaced floor lanes; two spent red forms sit at different target heights and a clean courier ribbon points ahead. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "New incident, same portable sign: each turn starts with a Rush Order booked.",
-        "weakness": "It occupies both Hands; Rush Order cannot be refreshed for a second draw; limited once per turn.",
+        "decision": "New incident, same portable sign: each Yell starts with the opponent standing on a fresh Wet Floor.",
+        "weakness": "It occupies both Hands; Wet Floor expires at their next-turn Hide and never reduces Armor or Guard.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "At the start of your Yell gain Rush Order: +2 Speed and an extra draw at your next Initiate.",
+        "example": "At the start of your Yell give Wet Floor: their Character DEF is 1 lower against your Attacks this turn.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -57529,19 +57541,14 @@
           {
             "id": "shared-ability-1",
             "trigger": "onInitiate",
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog"
-            },
             "action": "conditional",
             "target": "self",
             "then": [
               {
                 "action": "applyStatus",
-                "target": "self",
+                "target": "opponent",
                 "amount": 1,
-                "status": "Rush Order"
+                "status": "Wet Floor"
               }
             ]
           }
@@ -57630,11 +57637,10 @@
               {
                 "verb": "applyStatus",
                 "amount": 1,
-                "target": "self",
-                "status": "Rush Order"
+                "target": "opponent",
+                "status": "Wet Floor"
               }
-            ],
-            "limit": "oncePerTurn"
+            ]
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -57646,16 +57652,16 @@
           "effects": [
             {
               "when": "startOfYell",
-              "base": 1.5,
+              "base": 1,
               "conditionFactor": 1,
               "equipmentRepeatFactor": 1.5,
-              "total": 2.25
+              "total": 1.5
             }
           ],
-          "total": 4.75,
-          "marketEquivalent": 5,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 2.25 effects = 4.75 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -58086,8 +58092,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-015.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-015__foot-guards__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-015__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-021",
@@ -59216,8 +59222,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-016.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-016__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-022",
@@ -63898,13 +63904,13 @@
         "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, your next Attack this turn gets +2 Power on its first strike.",
         "flavor": "We will keep practicing until the lesson sticks.",
         "tags": [
           "Weapon"
         ],
         "archetypes": [
-          "Crumpled Payoff",
+          "Poison Payoff",
           "Combo"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
@@ -63915,10 +63921,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "We will keep practicing until the lesson sticks: Hitting a creased opponent prepares +2 for the next Attack.",
-        "weakness": "It needs existing Crumpled on the opponent at the Hit.",
+        "decision": "We will keep practicing until the lesson sticks: Hitting an inked opponent prepares +2 for the next Attack.",
+        "weakness": "It needs existing Ink Blot on the opponent at the Hit; the Power expires at Hide.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Hit a Crumpled opponent: your next Attack gets +2 first-strike Power.",
+        "example": "Hit an opponent with Ink Blot: your next Attack gets +2 first-strike Power.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -63941,7 +63947,7 @@
               {
                 "kind": "hasStatus",
                 "target": "opponent",
-                "status": "Crumpled",
+                "status": "Ink Blot",
                 "amount": 1,
                 "operator": ">="
               }
@@ -64041,7 +64047,7 @@
             "if": [
               {
                 "is": "targetHasStatus",
-                "status": "Crumpled",
+                "status": "Ink Blot",
                 "amount": 1
               }
             ],
@@ -65070,8 +65076,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-017.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-017__groin-guard__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-017__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CMB-CORE-017",
@@ -68203,8 +68209,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-018.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-018__helmet-made-of-smaller-helmets__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-018__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-CORE-026",
@@ -72465,8 +72471,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-019.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-019__inflatable-sumo-suit__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-019__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CHR-CORE-016",
@@ -74489,8 +74495,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-020.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-020__inspection-grade-headgear__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-020__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-RIT-CORE-005",
@@ -78823,6 +78829,7 @@
         "tags": [
           "Kata",
           "Gear",
+          "Consumable",
           "Focus"
         ],
         "archetypes": [
@@ -80436,8 +80443,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-021.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-021__kendo-do__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-021__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-022",
@@ -80745,8 +80752,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-022.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-022__kendo-men__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-022__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-LOC-CORE-023",
@@ -81373,8 +81380,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-023.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-023__knee-pads__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-023__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-024",
@@ -83617,8 +83624,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-024.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-024__kote__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-024__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-WPN-CORE-038",
@@ -96437,17 +96444,16 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Parking-Lot Patience Stick",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 1 or more cards in hand, gain 1 Rush Order. Once per turn.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 2 or more cards in hand, heal 1 HP. Once per turn.",
         "flavor": "Your next appointment is with the same extremely patient stick.",
         "tags": [
-          "Weapon",
-          "Rush Order"
+          "Weapon"
         ],
         "archetypes": [
-          "Rush Order",
+          "Recovery",
           "Patience"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIDE",
@@ -96458,10 +96464,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Your next appointment is with the same patient stick: keep a card at your Hide and book a Rush Order.",
-        "weakness": "It needs 1 or more cards still in hand at your Hide; limited once per turn.",
+        "decision": "Your next appointment is with the same patient stick: end the turn still holding two cards and recover 1 HP.",
+        "weakness": "It needs 2 or more cards still in hand at your Hide; healing is limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "End your turn holding a card: gain Rush Order for an extra draw at your next Initiate.",
+        "example": "End your turn holding two cards: recover 1 HP.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -96483,7 +96489,7 @@
             "conditions": [
               {
                 "kind": "handSizeAtDeclaration",
-                "value": 1,
+                "value": 2,
                 "operator": ">="
               }
             ],
@@ -96496,10 +96502,9 @@
             "target": "self",
             "then": [
               {
-                "action": "applyStatus",
+                "action": "heal",
                 "target": "self",
-                "amount": 1,
-                "status": "Rush Order"
+                "amount": 1
               }
             ]
           }
@@ -96587,15 +96592,14 @@
             "if": [
               {
                 "is": "handSizeAtLeast",
-                "amount": 1
+                "amount": 2
               }
             ],
             "do": [
               {
-                "verb": "applyStatus",
+                "verb": "heal",
                 "amount": 1,
-                "target": "self",
-                "status": "Rush Order"
+                "target": "self"
               }
             ],
             "limit": "oncePerTurn"
@@ -96610,16 +96614,16 @@
           "effects": [
             {
               "when": "onHide",
-              "base": 1.5,
+              "base": 0.5,
               "conditionFactor": 0.8,
               "equipmentRepeatFactor": 1.5,
-              "total": 1.8
+              "total": 0.6
             }
           ],
-          "total": 4.8,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-          "printedAcquisitionCost": 5
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -100553,17 +100557,18 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Mop-Handle Polearm",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
         "flavor": "The long reach is included. The deep clean costs extra.",
         "tags": [
-          "Weapon"
+          "Weapon",
+          "Wet Floor"
         ],
         "archetypes": [
           "Anti-Tank",
-          "Reach"
+          "Spill Setup"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
         "limitLabel": "NO LIMIT",
@@ -100573,10 +100578,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The long reach is included, the deep clean costs extra: Low Hits strip two protective layers.",
-        "weakness": "It occupies both Hands; only Low Hits, and not Armor.",
+        "decision": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
+        "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Low Hit removes up to 2 opposing Barrier.",
+        "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -100609,6 +100614,12 @@
                 "target": "opponent",
                 "amount": 2,
                 "status": "Barrier"
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
               }
             ]
           }
@@ -100705,6 +100716,12 @@
                 "amount": 2,
                 "target": "opponent",
                 "status": "Barrier"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Wet Floor"
               }
             ]
           }
@@ -100718,16 +100735,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1.2,
+              "base": 2.2,
               "conditionFactor": 0.6,
               "equipmentRepeatFactor": 1.5,
-              "total": 1.08
+              "total": 1.98
             }
           ],
-          "total": 3.58,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.08 effects = 3.58 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.48,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -115555,7 +115572,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Pocket Mechanical Pencil",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
@@ -115735,10 +115752,12 @@
               "total": 0.9
             }
           ],
-          "total": 3.9,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-          "printedAcquisitionCost": 4
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 2.9,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+          "printedAcquisitionCost": 3
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -117204,7 +117223,7 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Pool Noodle of Shame",
-        "cost": 3,
+        "cost": 2,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
         "rules": "1 Hand. While equipped: your Attacks get +1 Power.",
@@ -117329,10 +117348,12 @@
           "stat": 2,
           "zone": 0,
           "effects": [],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects = 3 -> 3",
-          "printedAcquisitionCost": 3
+          "quality": "Flimsy",
+          "qualityAdjustment": -1,
+          "total": 2,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+          "printedAcquisitionCost": 2
         },
         "detailsPending": false,
         "runtimeImplemented": false
@@ -123996,8 +124017,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-050.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-050__receipt-spindle-sai__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-050__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-047",
@@ -128512,8 +128533,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-051.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-051__rolled-up-rulebook__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-051__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-036",
@@ -129850,8 +129871,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-052.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-052__charging-cable-rope-dart__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-052__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CMB-CORE-040",
@@ -131424,8 +131445,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-053.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-053__binder-clip-trident__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-053__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-049",
@@ -131442,6 +131463,7 @@
         "flavor": "A fortress is often just a folder with ambitious fasteners.",
         "tags": [
           "Kata",
+          "Armor",
           "Draw"
         ],
         "archetypes": [
@@ -132813,8 +132835,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-054.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-054__paper-ream-scythe__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-054__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-037",
@@ -134539,8 +134561,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-055.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-055__three-section-tripod-staff__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-055__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-053",
@@ -138537,8 +138559,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-056.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-056__utility-knife-shortsword__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-056__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-041",
@@ -139082,8 +139104,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-057.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-057__bulldog-clip-throwing-star__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-057__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-CORE-052",
@@ -144110,8 +144132,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-058.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-058__staff-of-questionable-lineage__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-058__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-044",
@@ -149140,8 +149162,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-059.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-059__tactical-baguette__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-059__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-041",
@@ -150063,8 +150085,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-060.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-060__capped-letter-opener__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-060__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-CORE-047",
@@ -151297,8 +151319,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-061.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-061__stapler-grip-tekko__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-061__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-BDF-CORE-006",
@@ -156472,6 +156494,7 @@
         ],
         "tags": [
           "Kata",
+          "Consumable",
           "Focus"
         ],
         "archetypes": [
@@ -158945,8 +158968,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-062.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-062__stapler-handle-tonfa__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-062__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-CORE-064",
@@ -160420,8 +160443,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-063.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-063__traffic-cone__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-063__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-043",
@@ -168278,8 +168301,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-064.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-064__retractable-lanyard-whip__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-064__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CHR-CORE-041",
@@ -170873,8 +170896,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-065.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-065__badge-reel-yo-yo__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-065__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-CORE-046",
@@ -173052,8 +173075,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-PPR-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-PPR-001__leaky-fountain-pen__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-PPR-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-001",
@@ -173173,8 +173196,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-CON-PPR-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
-      "comparison": "/redesign/consumables/output/comparisons/DDB-CON-PPR-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-002",
@@ -175619,8 +175642,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-PPR-002.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-PPR-002__envelope-edge__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-PPR-002__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-004",
@@ -176863,8 +176886,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-KAT-PPR-003.png",
         "needsRevision": false
       },
-      "png": "/redesign/katas/output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
-      "comparison": "/redesign/katas/output/comparisons/DDB-KAT-PPR-003__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-PPR-007",
@@ -177903,31 +177926,32 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Petty Cash Letter Opener",
-        "cost": 4,
+        "cost": 5,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
         "flavor": "One small recovery, provided the impact has receipts.",
         "tags": [
           "Weapon",
-          "Reimburse"
+          "Reimburse",
+          "Focus"
         ],
         "archetypes": [
           "Reimburse",
-          "Sustain"
+          "Economy"
         ],
-        "triggerLabel": "WHILE EQUIPPED / REIMBURSE",
-        "limitLabel": "ONCE / ROUND",
+        "triggerLabel": "WHILE EQUIPPED / REIMBURSE / ON HIT",
+        "limitLabel": "ONCE / ROUND · ONCE / TURN",
         "artFile": "ddb-wpn-ppr-003__art-v2.png",
         "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The petty-cash tin pays you back: every solid Hit of 2 or more files a 1-HP reimbursement once per round, and the +1 edge helps small Attacks qualify.",
-        "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round.",
+        "decision": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
+        "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equipped, your Power-1 jab becomes Power 2 and Hits for 2: recover 1 HP. A second qualifying Hit the same round recovers nothing more.",
+        "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -177951,6 +177975,12 @@
                 "kind": "sourceStrikeHPDamage",
                 "operator": ">=",
                 "value": 2
+              },
+              {
+                "kind": "missingHP",
+                "target": "self",
+                "operator": ">=",
+                "value": 1
               }
             ],
             "limit": {
@@ -177964,6 +177994,30 @@
             "then": [
               {
                 "action": "heal",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
                 "target": "self",
                 "amount": 1
               }
@@ -178047,22 +178101,47 @@
             "role": "utility"
           }
         ],
-        "abilities": [],
+        "abilities": [
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
           "stat": 2,
           "zone": 0,
-          "effects": [],
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 0.5,
+              "conditionFactor": 0.6,
+              "equipmentRepeatFactor": 1.5,
+              "total": 0.45
+            }
+          ],
           "keywords": [
             "Reimburse"
           ],
           "keywordPrice": 1,
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects + 1 Reimburse = 4 -> 4",
-          "printedAcquisitionCost": 4
+          "total": 4.45,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
+          "printedAcquisitionCost": 5
         },
         "detailsPending": false,
         "runtimeImplemented": false,
@@ -180407,8 +180486,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-KAT-PPR-004.png",
         "needsRevision": false
       },
-      "png": "/redesign/katas/output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
-      "comparison": "/redesign/katas/output/comparisons/DDB-KAT-PPR-004__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEF-PPR-003",
@@ -181058,8 +181137,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-KAT-PPR-005.png",
         "needsRevision": false
       },
-      "png": "/redesign/katas/output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
-      "comparison": "/redesign/katas/output/comparisons/DDB-KAT-PPR-005__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-008",
@@ -181449,8 +181528,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-WPN-PPR-004.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-PPR-004__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-GEA-PPR-002",
@@ -182255,8 +182334,8 @@
         "normalizedUrl": "/redesign/artwork/DDB-KAT-PPR-006.png",
         "needsRevision": false
       },
-      "png": "/redesign/katas/output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
-      "comparison": "/redesign/katas/output/comparisons/DDB-KAT-PPR-006__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-009",

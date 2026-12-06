@@ -114,7 +114,7 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 25,
+      "printedApplicationCandidates": 23,
       "catalogIds": [
         "DDB-ATK-CORE-022",
         "DDB-CON-CORE-006",
@@ -137,8 +137,6 @@
         "DDB-KAT-PPR-003",
         "DDB-RIT-CORE-010",
         "DDB-RIT-PPR-002",
-        "DDB-WPN-CORE-024",
-        "DDB-WPN-CORE-042",
         "DDB-WPN-CORE-059",
         "DDB-WPN-CORE-065"
       ],

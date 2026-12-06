@@ -7,8 +7,8 @@
   "existing": 62,
   "candidates": 9,
   "retunesIncluded": 7,
-  "completedArtwork": 3,
-  "pendingFreshIllustrations": 68,
+  "completedArtwork": 1,
+  "pendingFreshIllustrations": 70,
   "artifactStatus": "Work in progress; authored designs shown separately from missing illustrations and unexported PNGs",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -53,33 +53,33 @@
         "name": "Emergency Coffee",
         "type": "Consumable",
         "cost": 3,
-        "focus": 0,
+        "focus": 1,
         "timing": "Yell",
-        "zone": null,
+        "zone": "—",
         "tags": [
           "Consumable",
           "Draw",
-          "Crash"
+          "Focus"
         ],
         "archetypes": [
           "Burst Draw",
-          "Combo Setup"
+          "Catch-Up"
         ],
-        "triggerLabel": "BORROW FROM TOMORROW",
-        "limitLabel": "ONCE PER TURN · THREE NOW, ONE LATER",
-        "rules": "Once per turn across copies. Draw 3 cards. Set this aside. At this Hide, draw 1 fewer card for your new hand, then return this to Supply.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
+        "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
         "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
         "flavor": "Not approved for human consumption. Approved for this deadline.",
-        "decision": "Spend tomorrow’s opening card to find an immediate chain or enough Focus to buy.",
-        "weakness": "A duplicate cannot be played for another burst this turn; the smaller next hand is real debt.",
+        "decision": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
+        "weakness": "It needs 1 or fewer other cards in hand; limited once per turn.",
         "artCastIds": [
           "ILL-ALICE"
         ],
         "artMode": "scene",
         "artBrief": "Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.",
         "artFile": "emergency-coffee-review-v1.png",
-        "example": "From five cards including Coffee, play it and draw three to reach seven. If your normal next hand is seven, draw six at Hide.",
-        "ruling": "Only one Coffee can be played each turn across copies. It is set aside rather than discarded or destroyed. Pay the hand-size debt after ordinary Hide modifiers; return this instance to Supply once. A skipped Hide does not erase its debt.",
+        "example": "Down to your last card, drink it: draw 2 and gain 1 Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "exampleCheck": {
           "kind": "coffee",
           "initial": 4,
@@ -90,29 +90,37 @@
         },
         "approvedPrototype": false,
         "prototypeArtFile": "emergency-coffee-review-v1.png",
-        "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "draw",
-            "target": "self",
-            "amount": 3,
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
             "limit": {
-              "scope": "turn",
-              "sharedBy": "player+catalogId",
-              "count": 1
-            }
-          },
-          {
-            "trigger": "onHide",
-            "action": "choice",
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "coffeeDebt",
-              "newHandDrawPenalty": 1,
-              "returnSourceToSupply": true,
-              "once": true
-            }
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
+              }
+            ]
           }
         ],
         "playWindows": [
@@ -122,9 +130,79 @@
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit program is a proposed implementation plan, not verified runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0.5,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 0.8,
+              "total": 2
+            }
+          ],
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/consumables/ddb-con-core-001_air-horn.webp",
       "originalImageSha256": "493d0c29b27f07f4ab36daf7854d690b589929c0aadd1b0e5c7826f82a54d91d",
@@ -132,11 +210,11 @@
       "newPng": "output/rebuilt/DDB-CON-CORE-001__emergency-coffee__new.png",
       "comparisonPng": "output/comparisons/DDB-CON-CORE-001__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Consumables",
-      "pngReady": true,
-      "renderFingerprint": "29f6fb8de14b479747308b27f2a74a272576509c1b776e37ffe195a2af0eb19b",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -8957,72 +9035,109 @@
       "card": {
         "id": "PF-CP001",
         "artFile": "ddb-con-ppr-001__art-v1.png",
-        "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "artMode": "object",
         "artCastIds": [],
         "sourceCatalogId": "DDB-CON-PPR-001",
         "name": "Toner Cloud",
-        "cost": 4,
-        "focus": 0,
+        "cost": 3,
+        "focus": 1,
         "timing": "Yell",
-        "triggerLabel": "BURST THE TONER",
-        "limitLabel": "POISON · CAP THREE · SELF HP −1",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
-            "label": "Ink Blot",
-            "value": 2,
-            "role": "power"
-          },
-          {
-            "label": "Self HP",
-            "value": "−1",
-            "role": "zone"
+            "label": "Gain",
+            "value": "Ink Blot",
+            "role": "utility"
           }
         ],
-        "rules": "Apply 2 Ink Blot to one opposing active fighter, up to the shared cap of 3. Then lose 1 HP.",
+        "rules": "When you use this: give the opponent 2 Ink Blot.",
         "tags": [
           "Consumable",
-          "Ink Blot",
-          "Self Damage"
+          "Ink Blot"
         ],
         "archetypes": [
           "Poison",
-          "Status Setup",
-          "Risk Aggro"
+          "Status Setup"
         ],
         "flavor": "The cartridge is empty. The room is not.",
-        "decision": "Seed a delayed poison threat through a strong guard, accepting an immediate one-HP cost.",
-        "weakness": "No Attack Hit or Momentum. The target can cleanse before Honor, and adding stacks beyond three wastes them.",
-        "ruling": "At each Honor, Ink Blot deals direct HP loss equal to its current stacks, then removes one stack. It has no healing modifier. Resolve application, self-loss and any KO replacement in that order. Return this to Supply.",
-        "example": "A clean target receives two stacks: absent cleansing or reapplication, their next Honors lose two HP then one HP. A target already at two rises only to three.",
+        "decision": "The cartridge is empty, the room is not: two Ink Blot through any Guard.",
+        "weakness": "No Hit or Momentum; the target can cleanse before Honor, and stacks above 3 are wasted.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "A clean target gets 2 Ink Blot: they lose 2 HP at the next Honor, then 1.",
         "artBrief": "An empty charcoal toner cartridge coughs two separate folded-paper black puffs across a square cream training target on a small slate-teal felt mat. One ivory cap lies beside the cartridge. Strong soft shadows, tactile cardstock, no lettering, card frame, UI or people. Transparent 4:3 illustration.",
         "playWindows": [
           "Yell"
         ],
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "applyStatus",
-            "target": "opponent",
-            "amount": 2,
-            "status": "Ink Blot"
-          },
-          {
-            "trigger": "onPlay",
-            "action": "loseHP",
+            "action": "conditional",
             "target": "self",
-            "amount": 1
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Ink Blot"
+              }
+            ]
           }
         ],
         "sourceCategory": "Consumable",
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit program is a proposed implementation plan, not verified runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Ink Blot",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Ink Blot"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0.5,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 2.5,
+          "marketEquivalent": 3,
+          "arithmetic": "0.5 base + 0 stat + 0 zone + 2 effects = 2.5 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -9030,11 +9145,11 @@
       "newPng": "output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
       "comparisonPng": "output/comparisons/DDB-CON-PPR-001__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Consumables",
-      "pngReady": true,
-      "renderFingerprint": "7d90b303b7ae90a467ea5d1b22b84d4c0e9de02ce56c34f84b2fb2f7d28591d9",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -10063,7 +10178,7 @@
       "baselineReady": true
     }
   ],
-  "pngReady": 3,
+  "pngReady": 1,
   "jsonOnlyUpdate": true,
   "printExportsDeferred": true
 }

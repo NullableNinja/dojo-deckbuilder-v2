@@ -52,33 +52,33 @@
         "sourceCatalogId": "DDB-GEA-CORE-001",
         "name": "Carbon Copy Clip",
         "type": "Gear",
-        "cost": 4,
+        "cost": 2,
         "focus": 1,
         "timing": "Initiate · Equip",
-        "zone": null,
+        "zone": "—",
         "slot": "Accessory",
         "tags": [
-          "Exhaust",
-          "Focus",
-          "Kata"
+          "Gear",
+          "Kata",
+          "Focus"
         ],
         "archetypes": [
-          "Kata Economy",
-          "Printed Focus Engine"
+          "Economy",
+          "Gear"
         ],
-        "triggerLabel": "CARBON-COPY PRINTED FOCUS",
-        "limitLabel": "PRINTED EVENT · SHARED LIMIT",
-        "rules": "Once per turn across copies, after a Kata you played from hand resolves during your Yell, you may exhaust this to gain that Kata's numeric printed Focus Value again, minimum 0.",
+        "triggerLabel": "START OF YELL",
+        "limitLabel": "ONCE / TURN",
+        "rules": "Accessory. At the start of your Yell: gain 1 Focus. Once per turn.",
         "reminder": "Accessory. Copy only the Focus contribution, not the Kata's rule or any other Focus bonuses.",
         "flavor": "A second opinion, held together under pressure.",
-        "decision": "Hold the carbon copy for a stronger printed payer or accept the available income now.",
-        "weakness": "Occupies the exclusive Accessory slot; a zero-Focus Kata provides no bonus.",
+        "decision": "A second opinion held together under pressure: the clip copies 1 Focus at the start of every Yell.",
+        "weakness": "Gear has no stat; the Focus is limited once per turn; the Accessory slot is exclusive.",
         "artCastIds": [],
         "artMode": "object",
         "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
         "artFile": "carbon-copy-clip-review-v1.png",
-        "example": "A printed-Focus-2 Kata under Denied grants only 1 printed Focus and spends Denied. Exhaust the clip afterward for 2 bonus Focus, for a total of 3; no Kata effect repeats.",
-        "ruling": "Read the resolved Kata's printed number, not the amount actually received, and treat a missing or nonnumeric value as zero. This is explicit bonus Focus, so Denied cannot reduce it. Copy no rules text, extra draws or other Focus bonuses. Practice, universal actions and Combo activations are not hand Kata plays. Readying or re-equipping never grants a second copy activation. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
+        "example": "Each turn, start your Yell with 1 extra Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "exampleCheck": {
           "kind": "copyFocus",
           "printedFocus": 1,
@@ -88,7 +88,7 @@
         "prototypeArtFile": "carbon-copy-clip-review-v1.png",
         "sourceCategory": "Gear",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V2 PLAYTEST",
         "parentReviewPending": false,
         "quality": "Office Grade",
@@ -96,57 +96,20 @@
         "window": "after a hand Kata resolves during your Yell",
         "effectProgram": [
           {
-            "trigger": "afterResolve",
-            "action": "choice",
-            "target": "self",
+            "id": "shared-ability-1",
+            "trigger": "onInitiate",
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "ability": "use",
-              "survivesTagsMovesReadyAndReplay": true
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             },
-            "options": {
-              "kind": "optionalGearUse",
-              "event": "afterActualHandKataFullyResolves",
-              "window": "printedEventOnly",
-              "optional": true,
-              "sourceMustBeEquipped": true,
-              "wearerMustBeActive": true,
-              "requireReady": true,
-              "costs": [
-                {
-                  "action": "exhaustSource",
-                  "target": "source"
-                }
-              ],
-              "atomic": true,
-              "preflightTargetsCostsAndLimit": true,
-              "consumeLimitOnCommitOnly": true,
-              "qualifyingNaturalWear": true,
-              "trigger": "afterResolve",
-              "period": "turn",
-              "requireOwnYell": true,
-              "qualifyingCardType": "Kata",
-              "from": "hand"
-            },
+            "action": "conditional",
+            "target": "self",
             "then": [
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": {
-                  "kind": "max",
-                  "values": [
-                    0,
-                    {
-                      "kind": "eventCardNumericPrintedFocus",
-                      "nonnumericFallback": 0
-                    }
-                  ]
-                },
-                "options": {
-                  "printed": false
-                }
+                "amount": 1
               }
             ]
           }
@@ -157,22 +120,67 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification.",
-          "afterActualHandKataFullyResolves must bind the actual resolved card and its printed Focus; it cannot copy the Kata effect or its modified payout."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artNeedsRevision": true,
         "rail": [
           {
-            "label": "Slot",
+            "label": "SLOT",
             "value": "Accessory",
-            "role": "utility"
+            "role": "zone"
           },
           {
-            "label": "Quality",
+            "label": "QUALITY",
             "value": "Office Grade",
-            "role": "zone"
+            "role": "utility"
           }
-        ]
+        ],
+        "fullRail": [
+          {
+            "label": "SLOT",
+            "value": "Accessory",
+            "role": "zone"
+          },
+          {
+            "label": "QUALITY",
+            "value": "Office Grade",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "startOfYell",
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "startOfYell",
+              "base": 0.5,
+              "conditionFactor": 1,
+              "equipmentRepeatFactor": 1.5,
+              "total": 0.75
+            }
+          ],
+          "total": 1.75,
+          "marketEquivalent": 2,
+          "arithmetic": "1 base + 0 stat + 0 zone + 0.75 effects = 1.75 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/gear/ddb-gea-core-001_battery-powered-incense-fan.webp",
       "originalImageSha256": "97c17ff6b730c518adcc191e96bab9b3a4d9cc21f881cd19b076e6e096dae2ac",

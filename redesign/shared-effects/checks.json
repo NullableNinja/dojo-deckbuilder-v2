@@ -7209,8 +7209,10 @@
     },
     {
       "catalogId": "DDB-WPN-PPR-003",
-      "abilities": 0,
-      "effects": [],
+      "abilities": 1,
+      "effects": [
+        1
+      ],
       "runtime": {
         "status": "interpreter-supported",
         "blockers": [],
@@ -7220,15 +7222,23 @@
         "base": 1,
         "stat": 2,
         "zone": 0,
-        "effects": [],
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 0.5,
+            "conditionFactor": 0.6,
+            "equipmentRepeatFactor": 1.5,
+            "total": 0.45
+          }
+        ],
         "keywords": [
           "Reimburse"
         ],
         "keywordPrice": 1,
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects + 1 Reimburse = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.45,
+        "marketEquivalent": 5,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7259,10 +7269,12 @@
             "total": 1.2
           }
         ],
-        "total": 5.7,
-        "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects = 5.7 -> 6",
-        "printedAcquisitionCost": 6
+        "quality": "Industrial",
+        "qualityAdjustment": 1,
+        "total": 6.7,
+        "marketEquivalent": 7,
+        "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
+        "printedAcquisitionCost": 7
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7286,16 +7298,16 @@
         "zone": 0,
         "effects": [
           {
-            "when": "startOfYell",
-            "base": 0.5,
-            "conditionFactor": 1,
+            "when": "onHit",
+            "base": 1,
+            "conditionFactor": 0.6,
             "equipmentRepeatFactor": 1.5,
-            "total": 0.75
+            "total": 0.9
           }
         ],
-        "total": 3.25,
+        "total": 3.4,
         "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.25 -> 4",
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -7423,15 +7435,15 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 0.6,
             "equipmentRepeatFactor": 1.5,
-            "total": 1.8
+            "total": 1.35
           }
         ],
-        "total": 4.8,
+        "total": 4.35,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -8038,16 +8050,16 @@
         "effects": [
           {
             "when": "startOfYell",
-            "base": 1.5,
+            "base": 1,
             "conditionFactor": 1,
             "equipmentRepeatFactor": 1.5,
-            "total": 2.25
+            "total": 1.5
           }
         ],
-        "total": 4.75,
-        "marketEquivalent": 5,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 2.25 effects = 4.75 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8655,16 +8667,16 @@
         "effects": [
           {
             "when": "onHide",
-            "base": 1.5,
+            "base": 0.5,
             "conditionFactor": 0.8,
             "equipmentRepeatFactor": 1.5,
-            "total": 1.8
+            "total": 0.6
           }
         ],
-        "total": 4.8,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8714,7 +8726,7 @@
       "catalogId": "DDB-WPN-CORE-044",
       "abilities": 1,
       "effects": [
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -8728,16 +8740,16 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 1.2,
+            "base": 2.2,
             "conditionFactor": 0.6,
             "equipmentRepeatFactor": 1.5,
-            "total": 1.08
+            "total": 1.98
           }
         ],
-        "total": 3.58,
-        "marketEquivalent": 4,
-        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.08 effects = 3.58 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 4.48,
+        "marketEquivalent": 5,
+        "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8836,10 +8848,12 @@
             "total": 0.9
           }
         ],
-        "total": 3.9,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-        "printedAcquisitionCost": 4
+        "quality": "Flimsy",
+        "qualityAdjustment": -1,
+        "total": 2.9,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -8860,10 +8874,12 @@
         "stat": 2,
         "zone": 0,
         "effects": [],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "quality": "Flimsy",
+        "qualityAdjustment": -1,
+        "total": 2,
+        "marketEquivalent": 2,
+        "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,

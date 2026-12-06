@@ -2704,6 +2704,7 @@
       "flavorText": "A fortress is often just a folder with ambitious fasteners.",
       "tags": [
         "Kata",
+        "Armor",
         "Draw"
       ],
       "buildPaths": [
@@ -3472,6 +3473,7 @@
       "flavorText": "Combat, refreshments, training. All three must be itemized.",
       "tags": [
         "Kata",
+        "Consumable",
         "Focus"
       ],
       "stats": {
@@ -3849,6 +3851,7 @@
       "tags": [
         "Kata",
         "Gear",
+        "Consumable",
         "Focus"
       ],
       "buildPaths": [

@@ -12,37 +12,63 @@
     },
     "focusValue": 1,
     "rarity": "Rare",
-    "abilities": [],
+    "abilities": [
+      {
+        "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
+        "do": [
+          {
+            "verb": "gainFocus",
+            "amount": 1,
+            "target": "self"
+          }
+        ],
+        "limit": "oncePerTurn"
+      }
+    ],
     "keywords": [
       "Reimburse"
     ],
     "flavor": "One small recovery, provided the impact has receipts.",
     "tags": [
       "Weapon",
-      "Reimburse"
+      "Reimburse",
+      "Focus"
     ],
     "archetypes": [
       "Reimburse",
-      "Sustain"
+      "Economy"
     ],
-    "designIntent": "The petty-cash tin pays you back: every solid Hit of 2 or more files a 1-HP reimbursement once per round, and the +1 edge helps small Attacks qualify.",
-    "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round.",
-    "example": "Equipped, your Power-1 jab becomes Power 2 and Hits for 2: recover 1 HP. A second qualifying Hit the same round recovers nothing more.",
-    "cost": 4,
-    "text": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).",
+    "designIntent": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
+    "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
+    "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
+    "cost": 5,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 2,
       "zone": 0,
-      "effects": [],
+      "effects": [
+        {
+          "when": "onHit",
+          "base": 0.5,
+          "conditionFactor": 0.6,
+          "equipmentRepeatFactor": 1.5,
+          "total": 0.45
+        }
+      ],
       "keywords": [
         "Reimburse"
       ],
       "keywordPrice": 1,
-      "total": 4,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects + 1 Reimburse = 4 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.45,
+      "marketEquivalent": 5,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -84,7 +110,7 @@
     "designIntent": "Cuts paperwork, also the meeting short: a two-handed industrial blade that adds +2 and leaves a paper cut on every Hit.",
     "weakness": "It occupies both Hands; Paper Cut is capped at 2.",
     "example": "Equipped, a Power-2 kick strikes at 4; on a Hit the opponent gets 1 Paper Cut.",
-    "cost": 6,
+    "cost": 7,
     "text": "2 Hands. While equipped: your Attacks get +2 Power. When your Attack Hits: give the opponent 1 Paper Cut.",
     "costCheck": {
       "base": 0.5,
@@ -99,10 +125,12 @@
           "total": 1.2
         }
       ],
-      "total": 5.7,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects = 5.7 -> 6",
-      "printedAcquisitionCost": 6
+      "quality": "Industrial",
+      "qualityAdjustment": 1,
+      "total": 6.7,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 4 lasting Attack Bonus + 0 zone + 1.2 effects + 1 Industrial = 6.7 -> 7",
+      "printedAcquisitionCost": 7
     }
   },
   {
@@ -120,47 +148,53 @@
     "rarity": "Common",
     "abilities": [
       {
-        "when": "startOfYell",
+        "when": "onHit",
+        "if": [
+          {
+            "is": "attackZone",
+            "zone": "High"
+          }
+        ],
         "do": [
           {
-            "verb": "modifyAttackPower",
+            "verb": "applyStatus",
             "amount": 1,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "target": "opponent",
+            "status": "Denied"
           }
         ]
       }
     ],
     "flavor": "The presentation has one final, extremely pointed slide.",
     "tags": [
-      "Weapon"
+      "Weapon",
+      "Denied"
     ],
     "archetypes": [
-      "Setup",
+      "Focus Pressure",
       "Reach"
     ],
-    "designIntent": "The presentation has one final, pointed slide: each turn opens with a prepared +1 on top of the reach.",
-    "weakness": "It occupies both Hands; the prepared Power expires at Hide.",
-    "example": "Each turn, your first Attack gets +1 (Weapon) and +1 first-strike Power (prepared).",
+    "designIntent": "The presentation has one final, extremely pointed slide: High Hits with the pointer deny the opponent’s next printed Focus.",
+    "weakness": "It occupies both Hands; only High Hits; Denied is capped at one.",
+    "example": "A High Hit gives Denied.",
     "cost": 4,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Denied.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
       "zone": 0,
       "effects": [
         {
-          "when": "startOfYell",
-          "base": 0.5,
-          "conditionFactor": 1,
+          "when": "onHit",
+          "base": 1,
+          "conditionFactor": 0.6,
           "equipmentRepeatFactor": 1.5,
-          "total": 0.75
+          "total": 0.9
         }
       ],
-      "total": 3.25,
+      "total": 3.4,
       "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.75 effects = 3.25 -> 4",
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.4 -> 4",
       "printedAcquisitionCost": 4
     }
   },
@@ -385,9 +419,9 @@
         "do": [
           {
             "verb": "applyStatus",
-            "amount": 2,
+            "amount": 1,
             "target": "opponent",
-            "status": "Paper Cut"
+            "status": "Scorch"
           }
         ]
       }
@@ -395,17 +429,17 @@
     "flavor": "The handle is intact. The relationship is not.",
     "tags": [
       "Weapon",
-      "Paper Cut"
+      "Scorch"
     ],
     "archetypes": [
-      "Attack Deterrence",
+      "Scorch",
       "Weapon"
     ],
-    "designIntent": "The handle is intact, the relationship is not: a chipped Mid Hit leaves two paper cuts.",
-    "weakness": "Only Mid Hits; Paper Cut is capped at 2.",
-    "example": "A Mid Hit gives 2 Paper Cut.",
+    "designIntent": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
+    "weakness": "Only Mid Hits; Scorch can be cleansed.",
+    "example": "A Mid Hit gives 1 Scorch.",
     "cost": 5,
-    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 2 Paper Cut.",
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
     "costCheck": {
       "base": 1,
       "stat": 2,
@@ -413,15 +447,15 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 2,
+          "base": 1.5,
           "conditionFactor": 0.6,
           "equipmentRepeatFactor": 1.5,
-          "total": 1.8
+          "total": 1.35
         }
       ],
-      "total": 4.8,
+      "total": 4.35,
       "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.35 effects = 4.35 -> 5",
       "printedAcquisitionCost": 5
     }
   },
@@ -932,7 +966,7 @@
     ],
     "designIntent": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
     "weakness": "It occupies both Hands; the draw is limited once per turn.",
-    "example": "A Low Hit gives Wet Floor; your next Hit that turn on the wet floor draws 1.",
+    "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
     "cost": 5,
     "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
     "costCheck": {
@@ -1519,27 +1553,26 @@
           {
             "verb": "applyStatus",
             "amount": 1,
-            "target": "self",
-            "status": "Rush Order"
+            "target": "opponent",
+            "status": "Wet Floor"
           }
-        ],
-        "limit": "oncePerTurn"
+        ]
       }
     ],
     "flavor": "New incident. Same portable sign.",
     "tags": [
       "Weapon",
-      "Rush Order"
+      "Wet Floor"
     ],
     "archetypes": [
-      "Rush Order",
+      "Spill Setup",
       "Tempo"
     ],
-    "designIntent": "New incident, same portable sign: each turn starts with a Rush Order booked.",
-    "weakness": "It occupies both Hands; Rush Order cannot be refreshed for a second draw; limited once per turn.",
-    "example": "At the start of your Yell gain Rush Order: +2 Speed and an extra draw at your next Initiate.",
-    "cost": 5,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: gain 1 Rush Order. Once per turn.",
+    "designIntent": "New incident, same portable sign: each Yell starts with the opponent standing on a fresh Wet Floor.",
+    "weakness": "It occupies both Hands; Wet Floor expires at their next-turn Hide and never reduces Armor or Guard.",
+    "example": "At the start of your Yell give Wet Floor: their Character DEF is 1 lower against your Attacks this turn.",
+    "cost": 4,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -1547,16 +1580,16 @@
       "effects": [
         {
           "when": "startOfYell",
-          "base": 1.5,
+          "base": 1,
           "conditionFactor": 1,
           "equipmentRepeatFactor": 1.5,
-          "total": 2.25
+          "total": 1.5
         }
       ],
-      "total": 4.75,
-      "marketEquivalent": 5,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 2.25 effects = 4.75 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 4,
+      "marketEquivalent": 4,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.5 effects = 4 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -1776,7 +1809,7 @@
         "if": [
           {
             "is": "targetHasStatus",
-            "status": "Crumpled",
+            "status": "Ink Blot",
             "amount": 1
           }
         ],
@@ -1796,14 +1829,14 @@
       "Weapon"
     ],
     "archetypes": [
-      "Crumpled Payoff",
+      "Poison Payoff",
       "Combo"
     ],
-    "designIntent": "We will keep practicing until the lesson sticks: Hitting a creased opponent prepares +2 for the next Attack.",
-    "weakness": "It needs existing Crumpled on the opponent at the Hit.",
-    "example": "Hit a Crumpled opponent: your next Attack gets +2 first-strike Power.",
+    "designIntent": "We will keep practicing until the lesson sticks: Hitting an inked opponent prepares +2 for the next Attack.",
+    "weakness": "It needs existing Ink Blot on the opponent at the Hit; the Power expires at Hide.",
+    "example": "Hit an opponent with Ink Blot: your next Attack gets +2 first-strike Power.",
     "cost": 4,
-    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Crumpled, your next Attack this turn gets +2 Power on its first strike.",
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, your next Attack this turn gets +2 Power on its first strike.",
     "costCheck": {
       "base": 1,
       "stat": 2,
@@ -2658,15 +2691,14 @@
         "if": [
           {
             "is": "handSizeAtLeast",
-            "amount": 1
+            "amount": 2
           }
         ],
         "do": [
           {
-            "verb": "applyStatus",
+            "verb": "heal",
             "amount": 1,
-            "target": "self",
-            "status": "Rush Order"
+            "target": "self"
           }
         ],
         "limit": "oncePerTurn"
@@ -2674,18 +2706,17 @@
     ],
     "flavor": "Your next appointment is with the same extremely patient stick.",
     "tags": [
-      "Weapon",
-      "Rush Order"
+      "Weapon"
     ],
     "archetypes": [
-      "Rush Order",
+      "Recovery",
       "Patience"
     ],
-    "designIntent": "Your next appointment is with the same patient stick: keep a card at your Hide and book a Rush Order.",
-    "weakness": "It needs 1 or more cards still in hand at your Hide; limited once per turn.",
-    "example": "End your turn holding a card: gain Rush Order for an extra draw at your next Initiate.",
-    "cost": 5,
-    "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 1 or more cards in hand, gain 1 Rush Order. Once per turn.",
+    "designIntent": "Your next appointment is with the same patient stick: end the turn still holding two cards and recover 1 HP.",
+    "weakness": "It needs 2 or more cards still in hand at your Hide; healing is limited once per turn.",
+    "example": "End your turn holding two cards: recover 1 HP.",
+    "cost": 4,
+    "text": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: if you have 2 or more cards in hand, heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 2,
@@ -2693,16 +2724,16 @@
       "effects": [
         {
           "when": "onHide",
-          "base": 1.5,
+          "base": 0.5,
           "conditionFactor": 0.8,
           "equipmentRepeatFactor": 1.5,
-          "total": 1.8
+          "total": 0.6
         }
       ],
-      "total": 4.8,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 1.8 effects = 4.8 -> 5",
-      "printedAcquisitionCost": 5
+      "total": 3.6,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.6 effects = 3.6 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -2807,23 +2838,30 @@
             "amount": 2,
             "target": "opponent",
             "status": "Barrier"
+          },
+          {
+            "verb": "applyStatus",
+            "amount": 1,
+            "target": "opponent",
+            "status": "Wet Floor"
           }
         ]
       }
     ],
     "flavor": "The long reach is included. The deep clean costs extra.",
     "tags": [
-      "Weapon"
+      "Weapon",
+      "Wet Floor"
     ],
     "archetypes": [
       "Anti-Tank",
-      "Reach"
+      "Spill Setup"
     ],
-    "designIntent": "The long reach is included, the deep clean costs extra: Low Hits strip two protective layers.",
-    "weakness": "It occupies both Hands; only Low Hits, and not Armor.",
-    "example": "A Low Hit removes up to 2 opposing Barrier.",
-    "cost": 4,
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent.",
+    "designIntent": "The long reach is included, the deep clean costs extra: a Low Hit strips two protective layers and leaves the floor wet.",
+    "weakness": "It occupies both Hands; only Low Hits; Barrier removal does not touch Armor.",
+    "example": "A Low Hit removes up to 2 opposing Barrier and gives Wet Floor.",
+    "cost": 5,
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, remove 2 Barrier from the opponent; then give the opponent 1 Wet Floor.",
     "costCheck": {
       "base": 0.5,
       "stat": 2,
@@ -2831,16 +2869,16 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1.2,
+          "base": 2.2,
           "conditionFactor": 0.6,
           "equipmentRepeatFactor": 1.5,
-          "total": 1.08
+          "total": 1.98
         }
       ],
-      "total": 3.58,
-      "marketEquivalent": 4,
-      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.08 effects = 3.58 -> 4",
-      "printedAcquisitionCost": 4
+      "total": 4.48,
+      "marketEquivalent": 5,
+      "arithmetic": "0.5 base + 2 lasting Attack Bonus + 0 zone + 1.98 effects = 4.48 -> 5",
+      "printedAcquisitionCost": 5
     }
   },
   {
@@ -3024,7 +3062,7 @@
     "designIntent": "The eraser is small because the Department is optimistic: Hitting an inked opponent writes you a card.",
     "weakness": "Flimsy quality wears quickly; it needs existing Ink Blot; limited once per turn.",
     "example": "Hit an opponent with Ink Blot: draw 1.",
-    "cost": 4,
+    "cost": 3,
     "text": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, draw 1 card. Once per turn.",
     "costCheck": {
       "base": 1,
@@ -3039,10 +3077,12 @@
           "total": 0.9
         }
       ],
-      "total": 3.9,
-      "marketEquivalent": 4,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects = 3.9 -> 4",
-      "printedAcquisitionCost": 4
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2.9,
+      "marketEquivalent": 3,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0.9 effects - 1 Flimsy = 2.9 -> 3",
+      "printedAcquisitionCost": 3
     }
   },
   {
@@ -3070,17 +3110,19 @@
     "designIntent": "The lesson is humility, the attendance excellent: a cheap flimsy +1 that wears out fast.",
     "weakness": "Flimsy quality breaks quickly under the existing wear rules.",
     "example": "Equipped, every Attack gets +1 until the noodle gives out.",
-    "cost": 3,
+    "cost": 2,
     "text": "1 Hand. While equipped: your Attacks get +1 Power.",
     "costCheck": {
       "base": 1,
       "stat": 2,
       "zone": 0,
       "effects": [],
-      "total": 3,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects = 3 -> 3",
-      "printedAcquisitionCost": 3
+      "quality": "Flimsy",
+      "qualityAdjustment": -1,
+      "total": 2,
+      "marketEquivalent": 2,
+      "arithmetic": "1 base + 2 lasting Attack Bonus + 0 zone + 0 effects - 1 Flimsy = 2 -> 2",
+      "printedAcquisitionCost": 2
     }
   },
   {

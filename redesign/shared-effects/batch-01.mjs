@@ -76,10 +76,11 @@ const rows=[
 assert.equal(rows.length,50);
 const rare=new Set([23,31,39,40]);
 const physical=new Set(['Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Improvised','Unarmed','Jump','Spin','Sweep','Thrust','Head','Strike','Push']);
-const cards=rows.map(([n,p,zone,abilities,designIntent,weakness,example,archetypes,pricing={}])=>{
+// R28: printed Focus Value lives in each source record (1 unless a row says otherwise).
+const cards=rows.map(([n,p,zone,abilities,designIntent,weakness,example,archetypes,{focus=1,...pricing}={}])=>{
  const catalogId='DDB-ATK-CORE-'+String(n).padStart(3,'0'),base=baseline.find(c=>c.sourceCatalogId===catalogId);assert.ok(base);
  const mechanicTags=abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='applyStatus'?[e.status]:e.verb==='draw'?['Draw']:e.verb==='destroyJunk'?['Deck-Thin']:e.verb==='returnFromDiscard'?['Recovery']:[]);
- const card={catalogId,name:base.name,type:'Technique',subtype:'Attack',zone,stats:{'Attack Power':p},focusValue:1,rarity:rare.has(n)?'Rare':'Common',abilities,flavor:base.flavor,tags:[...new Set([...base.tags.filter(t=>physical.has(t)),...mechanicTags])],archetypes,designIntent,weakness,example,...pricing};
+ const card={catalogId,name:base.name,type:'Technique',subtype:'Attack',zone,stats:{'Attack Power':p},focusValue:focus,rarity:rare.has(n)?'Rare':'Common',abilities,flavor:base.flavor,tags:[...new Set([...base.tags.filter(t=>physical.has(t)),...mechanicTags])],archetypes,designIntent,weakness,example,...pricing};
  const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;card.text=checked.text;card.costCheck=checked.costCheck;
  assert.ok(card.cost>=1&&card.cost<=9);return card;
 });

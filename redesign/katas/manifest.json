@@ -7,8 +7,8 @@
   "existing": 62,
   "candidates": 6,
   "retunesIncluded": 6,
-  "completedArtwork": 4,
-  "pendingFreshIllustrations": 64,
+  "completedArtwork": 0,
+  "pendingFreshIllustrations": 68,
   "artifactStatus": "All category designs and illustration files present; render/QA evidence governs readiness",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -5392,6 +5392,7 @@
         "tags": [
           "Kata",
           "Gear",
+          "Consumable",
           "Focus"
         ],
         "archetypes": [
@@ -8723,6 +8724,7 @@
         "flavor": "A fortress is often just a folder with ambitious fasteners.",
         "tags": [
           "Kata",
+          "Armor",
           "Draw"
         ],
         "archetypes": [
@@ -10591,6 +10593,7 @@
         ],
         "tags": [
           "Kata",
+          "Consumable",
           "Focus"
         ],
         "archetypes": [
@@ -11686,44 +11689,41 @@
       "card": {
         "id": "PF-KP003",
         "artFile": "ddb-kat-ppr-003__art-v2.png",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCatalogId": "DDB-KAT-PPR-003",
         "name": "Carpet Shuffle",
         "type": "Kata",
-        "cost": 4,
-        "focus": 0,
+        "cost": 3,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Spend your unused Tempo: choose one — gain Rush Order (Haste); or apply Wet Floor to an opposing active fighter. Draw 2 cards, then discard 1 card.",
+        "rules": "As you play this: give the opponent 1 Wet Floor; then your next Attack this turn gets +2 Power on its first strike.",
         "flavor": "Socks, wool carpet, intent.",
-        "triggerLabel": "SHUFFLE THE CARPET",
-        "limitLabel": "ONCE / TURN ACROSS COPIES",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
         "rail": [
           {
-            "label": "Window",
-            "value": "Yell",
-            "role": "zone"
+            "label": "Gain",
+            "value": "Wet Floor",
+            "role": "utility"
           },
           {
-            "label": "Play limit",
-            "value": "1 / turn",
+            "label": "Next Power",
+            "value": "+2",
             "role": "utility"
           }
         ],
         "tags": [
-          "Tempo Cost",
-          "Rush Order",
-          "Wet Floor",
-          "Draw",
-          "Discard"
+          "Kata",
+          "Wet Floor"
         ],
         "archetypes": [
-          "Tempo Trade",
-          "Speed Control"
+          "Spill Setup",
+          "Setup"
         ],
-        "decision": "Trade this round's combat Tempo for your next step or an opponent's slippery footing.",
-        "weakness": "Needs unused Tempo; filtering is hand-neutral after spending this card, and Rush Order refreshes cannot queue another draw.",
-        "ruling": "This explicit alternate Tempo spend needs no Speed advantage and never refreshes Tempo. Select the mode and any living target before paying. Wet Floor changes current Speed and Character DEF only, never Armor, Guard or locked initiative. Rush Order supplies one extra draw at the next Initiate beginning after application; refreshing the same token preserves its spent-draw state. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
-        "example": "At equal Speed, spend unused Tempo and choose Wet Floor. From five cards, playing this then drawing two and discarding one leaves five. The target loses 2 Speed and 1 Character DEF, each floored at zero.",
+        "decision": "Socks, wool carpet, intent: shuffle the opponent onto a slick floor and build up a charge for the next Attack.",
+        "weakness": "Wet Floor expires at their next-turn Hide; the prepared Power expires at Hide.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Give Wet Floor, then your next Attack gets +2 first-strike Power.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-BOB",
@@ -11736,108 +11736,22 @@
         "artNote": "Bob shuffles in socks on a navy felt carpet, choosing between a dry raised stepping pad and a small glossy floor spill beside the square dummy. Two fresh blank sheets emerge and one is filed away. Red, navy, ivory and teal paper with soft shadows; no sparks, lettering, aura or UI.",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": true
-              }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "ability": "play",
-              "survivesTagsMovesReadyAndReplay": true
-            },
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCostsAndSelections": true,
-              "printedFocusAfterCostsBeforeEffects": true
-            },
             "then": [
               {
-                "action": "choice",
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              },
+              {
+                "action": "modifyAttackPower",
                 "target": "self",
-                "options": {
-                  "kind": "atomicCost",
-                  "costs": [
-                    {
-                      "action": "choice",
-                      "target": "self",
-                      "options": {
-                        "kind": "spendUnusedTempo",
-                        "normalCombatSpend": false,
-                        "requireHigherSpeed": false
-                      }
-                    }
-                  ],
-                  "mandatory": true,
-                  "preflightBeforePlayAndPrintedFocus": true,
-                  "rejectWithoutMutation": true
-                },
-                "then": [
-                  {
-                    "action": "choice",
-                    "target": "self",
-                    "options": {
-                      "kind": "modes",
-                      "modes": [
-                        {
-                          "id": "dryStep",
-                          "then": [
-                            {
-                              "action": "applyStatus",
-                              "target": "self",
-                              "amount": 1,
-                              "status": "Rush Order",
-                              "options": {
-                                "cap": 1,
-                                "targetFighter": "boundWearerOrPlayingFighter"
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "id": "slipperyCarpet",
-                          "requiresLivingOpponent": true,
-                          "then": [
-                            {
-                              "action": "applyStatus",
-                              "target": "opponent",
-                              "amount": 1,
-                              "status": "Wet Floor",
-                              "options": {
-                                "cap": 1,
-                                "targetFighter": "chosenLivingActiveOpponent"
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "chooseAndBindTargetBeforeCost": true
-                    }
-                  },
-                  {
-                    "action": "draw",
-                    "target": "self",
-                    "amount": 2
-                  },
-                  {
-                    "action": "discard",
-                    "target": "self",
-                    "amount": 1,
-                    "options": {
-                      "from": "hand",
-                      "controllerChooses": true,
-                      "filter": {}
-                    }
-                  }
-                ]
+                "amount": 2,
+                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -11849,16 +11763,68 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification.",
-          "spendUnusedTempo must spend the existing player token without a Speed test. Mode and target preflight must occur before spending it."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Pass: exact adult Bob identity and two balancing hands, two socked feet, parked shoes, narrow functional carpet, dry stepping pad/wet-floor choice, two fresh and one discarded sheet.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-ppr-003__art-v2.png"
+        "artVersion": "ddb-kat-ppr-003__art-v2.png",
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Wet Floor",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+2",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Wet Floor"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -11866,11 +11832,11 @@
       "newPng": "output/rebuilt/DDB-KAT-PPR-003__carpet-shuffle__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-PPR-003__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "5dec6d1b219364b180861fee43411f38fdccbd11722dd95c7bda00b4c7aa01e1",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -11893,42 +11859,30 @@
       "card": {
         "id": "PF-KP004",
         "artFile": "ddb-kat-ppr-004__art-v2.png",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCatalogId": "DDB-KAT-PPR-004",
         "name": "Index Finger Feng Shui",
         "type": "Kata",
         "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Inspect up to 5 top cards without reshuffling. Put 1 into your hand if any are available, then bottom the rest in any order.",
+        "rules": "As you play this: if you have 2 or fewer cards in hand, choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "flavor": "The whole deck moved two inches and became spiritually organized.",
-        "triggerLabel": "INDEX FINGER FENG SHUI",
-        "limitLabel": "ONCE / TURN ACROSS COPIES",
-        "rail": [
-          {
-            "label": "Window",
-            "value": "Yell",
-            "role": "zone"
-          },
-          {
-            "label": "Play limit",
-            "value": "1 / turn",
-            "role": "utility"
-          }
-        ],
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
+        "rail": [],
         "tags": [
-          "Inspect",
-          "Selection",
-          "Bottom-Deck"
+          "Kata",
+          "Selection"
         ],
         "archetypes": [
-          "Deck Control",
-          "Hand Sculpting"
+          "Selection",
+          "Low-Hand Combo"
         ],
-        "decision": "Select the missing card from a broad sample while deferring all alternatives.",
-        "weakness": "No true draw or extra hand growth; a thin deck narrows the choice.",
-        "ruling": "Inspect only the available deck. With no cards, take none; otherwise take exactly one. Adding the selected card to hand is selection, never draw or play. No unchosen card may remain on top. Revealing the selection verifies which physical card moved but grants no printed Focus. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
-        "example": "From five cards including this, select the only Defense among five inspected cards and bottom four: finish with five. A later draw starts at the previously uninspected deck.",
+        "decision": "The whole deck moves two inches and becomes spiritually organized: with the hand nearly spent, pick the right kind of card from the top.",
+        "weakness": "It needs 2 or fewer other cards in hand; the search takes at most one card and does not reshuffle.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With two cards left, choose Defense, look at the top 3 cards and take a revealed Defense.",
         "artMode": "instruction",
         "artCastIds": [
           "ILL-FORM"
@@ -11939,54 +11893,82 @@
         "label": "INDEX FINGER FENG SHUI",
         "effectProgram": [
           {
-            "trigger": "onPlay",
-            "action": "conditional",
+            "action": "choice",
             "target": "self",
+            "options": [
+              {
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Attack"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Defense"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": true
+                "kind": "handSizeAtDeclaration",
+                "value": 2,
+                "operator": "<="
               }
             ],
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "ability": "play",
-              "survivesTagsMovesReadyAndReplay": true
-            },
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCostsAndSelections": true,
-              "printedFocusAfterCostsBeforeEffects": true
-            },
-            "then": [
-              {
-                "action": "inspect",
-                "target": "self",
-                "amount": 5,
-                "options": {
-                  "from": "deckTop",
-                  "reshuffle": false,
-                  "snapshot": true,
-                  "choose": {
-                    "min": 0,
-                    "max": 1,
-                    "filter": {},
-                    "reveal": true,
-                    "destination": "hand",
-                    "countsAsDraw": false
-                  },
-                  "remainder": {
-                    "destination": "deckBottom",
-                    "order": "controller"
-                  },
-                  "chooseExactlyOneIfAvailable": true
-                }
-              }
-            ]
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            }
           }
         ],
         "notes": [],
@@ -11994,15 +11976,76 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Pass: fully faceless anonymous form, two connected arms/legs, single selected card and four surrounding cards feeding below a tidy stack.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-ppr-004__art-v2.png"
+        "artVersion": "ddb-kat-ppr-004__art-v2.png",
+        "zone": "—",
+        "fullRail": [],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 2
+              }
+            ],
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Attack"
+                  },
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Defense"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false
+        },
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -12010,11 +12053,11 @@
       "newPng": "output/rebuilt/DDB-KAT-PPR-004__index-finger-feng-shui__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-PPR-004__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "97ea40c4521d222686b038eea9b0c1a4896d394eea64ff3d556efbbcc943cd23",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -12037,42 +12080,42 @@
       "card": {
         "id": "PF-KP005",
         "artFile": "ddb-kat-ppr-005__art-v2.png",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCatalogId": "DDB-KAT-PPR-005",
         "name": "Archive Dive",
         "type": "Kata",
-        "cost": 4,
-        "focus": 0,
+        "cost": 5,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Reveal 1 non-Kata card from your discard into hand, then discard 1 card. If the recovered card is a Defense, gain 1 Barrier, maximum 3.",
+        "rules": "As you play this: return 1 Defense from your discard to your hand, if able; then gain 1 Barrier. Once per turn.",
         "flavor": "Full of things you swore you had thrown away.",
-        "triggerLabel": "DIVE INTO THE ARCHIVE",
-        "limitLabel": "ONCE / TURN ACROSS COPIES",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "rail": [
           {
-            "label": "Window",
-            "value": "Yell",
-            "role": "zone"
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
           },
           {
-            "label": "Play limit",
-            "value": "1 / turn",
+            "label": "Gain",
+            "value": "Barrier",
             "role": "utility"
           }
         ],
         "tags": [
-          "Recursion",
-          "Discard",
+          "Kata",
+          "Recovery",
           "Barrier"
         ],
         "archetypes": [
-          "Discard Toolbox",
+          "Defense Recovery",
           "Fortress"
         ],
-        "decision": "Recover an exact tool or turn a discarded guard into a small buffer.",
-        "weakness": "No hand growth, no draw-Kata recursion and no access to Scrap or spent Consumables in supply.",
-        "ruling": "Require a valid personal-discard target before playing. The recovered card itself may pay the following discard instruction. Determine the Barrier rider from the recovered type, not the discarded type. Retain Equipment instance condition and readiness. No card in supply, Scrap or Destroyed can be recovered. This plays no Defense and grants no Defense XP. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
-        "example": "From five cards, play this, recover a Defense and discard that same Defense to finish with four. Gain Barrier 1 without playing a Defense.",
+        "decision": "Full of things you swore you threw away: dig a Defense out of the archive and keep one Barrier from the dive.",
+        "weakness": "It needs a Defense already in your discard; Barrier absorbs strike damage only.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Return a discarded Center Guard to hand and gain 1 Barrier.",
         "artMode": "scene",
         "artCastIds": [
           "ILL-ALICE"
@@ -12083,92 +12126,32 @@
         "label": "DIVE INTO THE ARCHIVE",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": true
-              }
-            ],
-            "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "ability": "play",
-              "survivesTagsMovesReadyAndReplay": true
-            },
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCostsAndSelections": true,
-              "printedFocusAfterCostsBeforeEffects": true
-            },
             "then": [
               {
                 "action": "choice",
                 "target": "self",
                 "options": {
-                  "kind": "selectCards",
-                  "from": "personalDiscard",
-                  "destination": "hand",
-                  "min": 1,
-                  "max": 1,
-                  "filter": {
-                    "notType": "Kata"
-                  },
-                  "reveal": true,
-                  "countsAsDraw": false,
-                  "countsAsPlay": false,
-                  "preservePhysicalInstance": true,
-                  "preserveConditionAndReadiness": true,
-                  "excludeZones": [
-                    "Scrap",
-                    "Destroyed",
-                    "supply"
-                  ],
-                  "bind": "archiveCard",
-                  "snapshotType": true,
-                  "requiredForPlayLegality": true
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
                 }
               },
               {
-                "action": "discard",
+                "action": "applyStatus",
                 "target": "self",
                 "amount": 1,
-                "options": {
-                  "from": "hand",
-                  "controllerChooses": true,
-                  "filter": {}
-                }
-              },
-              {
-                "action": "conditional",
-                "target": "self",
-                "conditions": [
-                  {
-                    "kind": "boundCardType",
-                    "target": "self",
-                    "binding": "archiveCard",
-                    "value": "Defense",
-                    "snapshot": true
-                  }
-                ],
-                "then": [
-                  {
-                    "action": "applyStatus",
-                    "target": "self",
-                    "amount": 1,
-                    "status": "Barrier",
-                    "options": {
-                      "cap": 3,
-                      "targetFighter": "boundWearerOrPlayingFighter"
-                    }
-                  }
-                ],
-                "else": []
+                "status": "Barrier"
               }
             ]
           }
@@ -12180,16 +12163,74 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification.",
-          "selectCards must bind the recovered type before later discard replacements; boundCardType remains valid if the card moves again."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Pass: adult Alice identity, connected retrieving and bracing arms, planted boots safely outside low drawer, recovered shield folder with a small physical buffer and discarded page.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-ppr-005__art-v2.png"
+        "artVersion": "ddb-kat-ppr-005__art-v2.png",
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          },
+          {
+            "label": "Gain",
+            "value": "Barrier",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Barrier"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 3,
+              "conditionFactor": 1,
+              "total": 3
+            }
+          ],
+          "crossFamilyPremium": 0.5,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 0 stat + 0 zone + 3 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -12197,11 +12238,11 @@
       "newPng": "output/rebuilt/DDB-KAT-PPR-005__archive-dive__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-PPR-005__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "b75400f5f6d230334d431be36054179e9d82504f617b4bfde760524cf6c92319",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -12224,42 +12265,42 @@
       "card": {
         "id": "PF-KP006",
         "artFile": "ddb-kat-ppr-006__art-v2.png",
-        "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCatalogId": "DDB-KAT-PPR-006",
         "name": "Open-Hand Ledger",
         "type": "Kata",
-        "cost": 4,
-        "focus": 0,
+        "cost": 3,
+        "focus": 1,
         "timing": "Yell",
-        "rules": "Once per turn across copies. Inspect up to 3 top cards without reshuffling. Reveal up to 1 with numeric printed Focus Value 2 or more into hand and bottom the rest in any order. Then draw 1 card.",
+        "rules": "As you play this: if you have 1 or fewer cards in hand, gain 2 Focus; then draw 1 card. Once per turn.",
         "flavor": "An open hand is empty only until the accounts arrive.",
-        "triggerLabel": "OPEN THE LEDGER",
-        "limitLabel": "ONCE / TURN ACROSS COPIES",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
         "rail": [
           {
-            "label": "Window",
-            "value": "Yell",
-            "role": "zone"
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
           },
           {
-            "label": "Play limit",
-            "value": "1 / turn",
+            "label": "Effect",
+            "value": "1",
             "role": "utility"
           }
         ],
         "tags": [
-          "Inspect",
-          "Draw",
-          "Focus Selection"
+          "Kata",
+          "Focus",
+          "Draw"
         ],
         "archetypes": [
-          "Economy Density",
-          "Cycling"
+          "Economy",
+          "Low-Hand Combo"
         ],
-        "decision": "Seed the deck with printed payers to gain a selected economy card plus an actual draw.",
-        "weakness": "Missing the printed-Focus threshold leaves only a replacement draw; bonus income cannot qualify a card.",
-        "ruling": "Select by numeric printed Focus, with missing or nonnumeric values treated as zero. Selection is not draw; the final draw is real and may reshuffle normally, including cards just bottomed if the deck empties. Neither selected nor drawn cards generate Focus until legally played or Equipped. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
-        "example": "From five cards, inspect Focus 0, 2 and 1, take the Focus-2 payer, bottom the rest and draw one: finish with six. On a selection miss, finish with five.",
+        "decision": "An open hand is empty only until the accounts arrive: with the hand spent, 2 Focus and a card.",
+        "weakness": "It needs 1 or fewer other cards in hand; limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Play it as your last card: gain 2 Focus and draw 1.",
         "artMode": "instruction",
         "artCastIds": [
           "ILL-FORM"
@@ -12270,57 +12311,27 @@
         "label": "OPEN THE LEDGER",
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onPlay",
-            "action": "conditional",
-            "target": "self",
             "conditions": [
               {
-                "kind": "ownTurn",
-                "target": "self",
-                "value": true
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
               }
             ],
             "limit": {
-              "scope": "player+catalog",
-              "period": "turn",
-              "max": 1,
-              "ability": "play",
-              "survivesTagsMovesReadyAndReplay": true
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             },
-            "options": {
-              "phase": "Yell",
-              "ordered": true,
-              "preflightMandatoryCostsAndSelections": true,
-              "printedFocusAfterCostsBeforeEffects": true
-            },
+            "action": "conditional",
+            "target": "self",
             "then": [
               {
-                "action": "inspect",
+                "action": "gainFocus",
                 "target": "self",
-                "amount": 3,
-                "options": {
-                  "from": "deckTop",
-                  "reshuffle": false,
-                  "snapshot": true,
-                  "choose": {
-                    "min": 0,
-                    "max": 1,
-                    "filter": {
-                      "numericPrintedFocus": {
-                        "operator": ">=",
-                        "value": 2,
-                        "nonnumericFallback": 0
-                      }
-                    },
-                    "reveal": true,
-                    "destination": "hand",
-                    "countsAsDraw": false
-                  },
-                  "remainder": {
-                    "destination": "deckBottom",
-                    "order": "controller"
-                  }
-                }
+                "amount": 2
               },
               {
                 "action": "draw",
@@ -12335,15 +12346,72 @@
         "mechanicsReviewPending": false,
         "detailsPending": false,
         "runtimeNotes": [
-          "Explicit effect programs are implementation specifications, not runtime certification."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Pass: fully faceless anonymous form, two connected open hands, two brass disks on the envelope, single fresh page, three ledger tabs and complete stand/feet.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-kat-ppr-006__art-v2.png"
+        "artVersion": "ddb-kat-ppr-006__art-v2.png",
+        "zone": "—",
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "runtimeImplemented": false
       },
       "originalImage": null,
       "originalImageSha256": null,
@@ -12351,15 +12419,15 @@
       "newPng": "output/rebuilt/DDB-KAT-PPR-006__open-hand-ledger__new.png",
       "comparisonPng": "output/comparisons/DDB-KAT-PPR-006__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original workbook wording typeset as a labeled reference; no original artwork exists. This is not a canonical card.",
       "categoryLabel": "Katas",
-      "pngReady": true,
-      "renderFingerprint": "4a8b28c35203c9130ab1329abe72f68dcaa038bd2ff681fa38bc0062da0d9d41",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     }
   ],
-  "pngReady": 4,
+  "pngReady": 0,
   "jsonOnlyUpdate": true,
   "printExportsDeferred": true
 }

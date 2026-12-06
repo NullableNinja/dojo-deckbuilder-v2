@@ -41,23 +41,24 @@ function pricingFor(abilities){
  return {provisionalPrices:Object.fromEntries([...verbs].map(v=>[v,provisional[v][0]])),pricingException:[...verbs].map(v=>provisional[v][1]).join(' ')};
 }
 
-export const physical=new Set(['Weapon','Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Improvised','Unarmed','Jump','Spin','Sweep','Thrust','Head','Strike','Push','Guard','Parry','Dodge','Kata']);
-const statName={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus'};
+export const physical=new Set(['Armor','Consumable','Weapon','Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Improvised','Unarmed','Jump','Spin','Sweep','Thrust','Head','Strike','Push','Guard','Parry','Dodge','Kata']);
+const statName={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus','Defense Equipment':'Armor DEF'};
+const itemFamilies=new Set(['Weapon','Defense Equipment','Gear','Consumable']);
 
 /** Rows: [catalogId, stat (null for a Kata; the Attack Bonus for a Weapon), zone (null for a Kata or Weapon), abilities, designIntent, weakness, example, archetypes, {rarity, keywords}].
- * A Weapon keeps its inventory Hands and Quality. */
+ * Equipment keeps its inventory Hands, slot and Quality. R28: `focus` sets a non-standard printed Focus Value. */
 export function buildCards(rows){
  const baseline=JSON.parse(fs.readFileSync(new URL('./baseline-models.json',import.meta.url),'utf8')).models;
  assert.equal(new Set(rows.map(r=>r[0])).size,rows.length,'Duplicate row');
- return rows.map(([catalogId,stat,zone,abilities,designIntent,weakness,example,archetypes,{rarity='Common',keywords}={}])=>{
+ return rows.map(([catalogId,stat,zone,abilities,designIntent,weakness,example,archetypes,{rarity='Common',keywords,focus=1}={}])=>{
   const base=baseline.find(c=>c.sourceCatalogId===catalogId);assert.ok(base,catalogId);
-  const subtype=base.sourceCategory;assert.ok(['Attack','Defense','Kata','Weapon'].includes(subtype),catalogId);
-  assert.equal(stat===null,subtype==='Kata','Only a Kata has no printed stat');
+  const subtype=base.sourceCategory;assert.ok(['Attack','Defense','Kata','Weapon','Defense Equipment','Gear','Consumable'].includes(subtype),catalogId);
+  assert.equal(stat===null,['Kata','Gear','Consumable'].includes(subtype),'Only Katas, Gear and Consumables have no printed stat');
   const usesOwnEquipment=abilities.some(a=>(a.if??[]).some(c=>c.is==='hasEquipment'&&c.target==='self'));
   const mechanicTags=abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).flatMap(e=>e.verb==='applyStatus'?[e.status]:e.verb==='draw'?['Draw']:e.verb==='destroyJunk'?['Deck-Thin']:e.verb==='returnFromDiscard'?['Recovery']:e.verb==='dealDamage'?['Direct Damage']:e.verb==='gainFocus'?['Focus']:e.verb==='searchDeck'?['Selection']:[]);
-  const stats=subtype==='Kata'?{}:subtype==='Weapon'?{'Attack Bonus':stat,Hands:base.hands,Quality:base.quality}:{[statName[subtype]]:stat};
-  const card={catalogId,name:base.name,type:subtype==='Weapon'?'Item':'Technique',subtype,zone,stats,focusValue:1,rarity,abilities,...(keywords?{keywords}:{}),flavor:base.flavor,
-   tags:[...new Set([...(subtype==='Kata'?['Kata']:subtype==='Weapon'?['Weapon']:[]),...(keywords??[]),...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear','Weapon'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricingFor(abilities)};
+  const stats=['Kata','Consumable'].includes(subtype)?{}:subtype==='Weapon'?{'Attack Bonus':stat,Hands:base.hands,Quality:base.quality}:subtype==='Defense Equipment'?{'Armor DEF':stat,Slot:base.slot,Quality:base.quality}:subtype==='Gear'?{Slot:base.slot,Quality:base.quality}:{[statName[subtype]]:stat};
+  const card={catalogId,name:base.name,type:itemFamilies.has(subtype)?'Item':'Technique',subtype,zone,stats,focusValue:focus,rarity,abilities,...(keywords?{keywords}:{}),flavor:base.flavor,
+   tags:[...new Set([...(subtype==='Kata'?['Kata']:subtype==='Weapon'?['Weapon']:subtype==='Defense Equipment'?['Armor']:subtype==='Gear'?['Gear']:subtype==='Consumable'?['Consumable']:[]),...(keywords??[]),...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear','Weapon'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricingFor(abilities)};
   const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;card.text=checked.text;card.costCheck=checked.costCheck;
   assert.ok(card.cost>=1&&card.cost<=9,catalogId);if(stat!==null)assert.ok(stat>=1&&stat<=5,catalogId);
   return card;

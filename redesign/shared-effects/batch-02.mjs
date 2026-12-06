@@ -85,10 +85,10 @@ const physical=new Set(['Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headb
 const cards=rows.map(([catalogId,stat,zone,abilities,designIntent,weakness,example,archetypes,options={}])=>{
  const base=baseline.find(c=>c.sourceCatalogId===catalogId);assert.ok(base,catalogId);
  const subtype=base.sourceCategory;assert.ok(['Attack','Defense'].includes(subtype));
- const {rarity='Common',...pricing}=options;
+ const {rarity='Common',focus=1,...pricing}=options; // R28: printed Focus Value from the row (default 1).
  const usesOwnEquipment=abilities.some(a=>(a.if??[]).some(c=>c.is==='hasEquipment'&&c.target==='self'));
  const mechanicTags=abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).flatMap(e=>e.verb==='applyStatus'?[e.status]:e.verb==='draw'?['Draw']:e.verb==='destroyJunk'?['Deck-Thin']:e.verb==='returnFromDiscard'?['Recovery']:e.verb==='dealDamage'?['Direct Damage']:[]);
- const card={catalogId,name:base.name,type:'Technique',subtype,zone,stats:subtype==='Attack'?{'Attack Power':stat}:{Guard:stat},focusValue:1,rarity,abilities,flavor:base.flavor,tags:[...new Set([...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricing};
+ const card={catalogId,name:base.name,type:'Technique',subtype,zone,stats:subtype==='Attack'?{'Attack Power':stat}:{Guard:stat},focusValue:focus,rarity,abilities,flavor:base.flavor,tags:[...new Set([...base.tags.filter(t=>physical.has(t)||(usesOwnEquipment&&['Equipment','Gear'].includes(t))),...mechanicTags])],archetypes,designIntent,weakness,example,...pricing};
  const checked=validate(card);card.cost=checked.costCheck.printedAcquisitionCost;card.text=checked.text;card.costCheck=checked.costCheck;
  assert.ok(card.cost>=1&&card.cost<=9);assert.ok(stat>=1&&stat<=5);return card;
 });

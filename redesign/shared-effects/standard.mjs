@@ -10,7 +10,7 @@ export const durations=['thisStrike','thisTurn','untilYourNextTurn','thisRound',
 export const attackTags=['Punch','Hand','Kick','Leg','Elbow','Knee','Palm','Headbutt','Head','Improvised','Jump','Spin','Sweep','Thrust','Strike','Push'];
 export const limits=['oncePerTurn','oncePerRound','oncePerGame'];
 const price={draw:1,gainFocus:.5,heal:.5,dealDamage:1,modifyAttackPower:.5,modifyGuard:1,applyStatus:1,removeStatus:1};
-const statNames={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus'};
+const statNames={Attack:'Attack Power',Defense:'Guard',Weapon:'Attack Bonus','Defense Equipment':'Armor DEF'};
 // R22 (provisional): Weapons. Hands and Quality come from the frozen inventory; hidden durability (100) and quality wear
 // stay the existing engine rules. The Attack Bonus is the Weapon's lasting edge, contributed by the shared
 // paperfu.weaponContribution handler, which also counts as the qualifying use for wear.
@@ -19,11 +19,19 @@ export const keywords={
  Reimburse:{families:['Weapon'],price:1,text:'Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP).',
   // Shared definition (redesign/full-library/design-contract.json, docs/lifesteal-design.md): after an actual Attack Hit of
   // 2 or more HP, recover 1 HP, capped at Max HP; once per round. The engine has no limit shared by keyword across catalogs,
-  // so build.mjs allows one Reimburse catalog until it does (reported engine gap).
-  program:{id:'keyword-reimburse',trigger:'onHit',conditions:[{kind:'sourceStrikeHPDamage',operator:'>=',value:2}],limit:{per:'round',count:1,scope:'playerAndCatalog',ability:'keyword-reimburse'},action:'conditional',target:'self',then:[{action:'heal',target:'self',amount:1}]}},
+  // so build.mjs allows one Reimburse catalog until it does (reported engine gap). R31: at full HP it heals 0, so the
+  // existing missingHP condition keeps it from spending the round's use.
+  program:{id:'keyword-reimburse',trigger:'onHit',conditions:[{kind:'sourceStrikeHPDamage',operator:'>=',value:2},{kind:'missingHP',target:'self',operator:'>=',value:1}],limit:{per:'round',count:1,scope:'playerAndCatalog',ability:'keyword-reimburse'},action:'conditional',target:'self',then:[{action:'heal',target:'self',amount:1}]}},
 };
-const equipmentFamilies=new Set(['Weapon']);
-const equipmentTriggers=['onEquip','onHit','startOfYell','onHide'];
+// R27 (provisional): Armor (Defense Equipment), Gear and Consumables.
+const equipmentFamilies=new Set(['Weapon','Defense Equipment','Gear']);
+const equipmentTriggers={Weapon:['onEquip','onHit','startOfYell','onHide'],'Defense Equipment':['onEquip','onBlock','startOfYell','onHide'],Gear:['onEquip','onHit','onBlock','startOfYell','onHide'],Consumable:['onPlay']};
+export const armorSlots=['Head','Chest','Arms','Legs','Feet','Accessory','1 Hand','2 Hands'];
+const armorZones=card=>card.zone==='Any'?['Any']:String(card.zone).split(/\s*\/\s*/);
+// R29 (provisional): equipment lifetime by Quality (median qualifying uses about 2/4/5/8); Gear has no qualifying use yet.
+const qualityAdjustment={Flimsy:-1,'Office Grade':0,Reinforced:.5,Industrial:1};
+// R27: lasting Armor DEF costs 1 per point for one zone, 1.75 for two zones, 2.5 for every zone (Any).
+const armorPointPrice=card=>card.zone==='Any'?2.5:armorZones(card).length===2?1.75:1;
 const limitText={oncePerTurn:'Once per turn.',oncePerRound:'Once per round.',oncePerGame:'Once per game.'};
 const signed=n=>n>=0?'+'+n:String(n);
 const targetText=t=>({self:'yourself',opponent:'the opponent',allOpponents:'each opposing active fighter',attacker:'the attacker',defender:'the defender',chosenOpponent:'the chosen opponent'}[t]??t);
@@ -67,6 +75,8 @@ function conditionText(c,card){
  }
 }
 function equipmentText(card){
+ if(card.subtype==='Defense Equipment')return [`${card.stats.Slot}. ${card.zone} Armor DEF ${card.stats['Armor DEF']} while equipped.`];
+ if(card.subtype==='Gear')return [`${card.stats.Slot}.`];
  const hands=Number(card.stats.Hands),bonus=Number(card.stats['Attack Bonus']??0);
  return [`${hands} Hand${hands===1?'':'s'}.`,...(bonus?[`While equipped: your Attacks get +${bonus} Power.`]:[]),...(card.keywords??[]).map(k=>keywords[k].text)];
 }
@@ -74,7 +84,7 @@ export function rulesText(card){
  const equipment=equipmentFamilies.has(card.subtype);
  const head=equipment?equipmentText(card):[];
  if(!card.abilities.length)return head.length?head.join(' '):card.coreReminder??'No additional effect.';
- const names={onPlay:'As you play this',onHit:equipment?'When your Attack Hits':'On Hit',onBlock:'On Block',afterStrike:card.subtype==='Attack'?'After this Attack resolves':'After the Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
+ const names={onPlay:card.subtype==='Consumable'?'When you use this':'As you play this',onHit:equipment?'When your Attack Hits':'On Hit',onBlock:equipment?'When your Defense card Blocks':'On Block',afterStrike:card.subtype==='Attack'?'After this Attack resolves':'After the Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
  return [...head,...card.abilities.map(a=>`${names[a.when]}: ${a.if?.length?'if '+a.if.map(c=>conditionText(c,card)).join(' and ')+', ':''}${a.do.map(effectText).join('; then ')}. ${a.limit?limitText[a.limit]:''}`.trim())].join(' ');
 }
 function compileCondition(c,card,ability){
@@ -114,13 +124,17 @@ function compileEffect(e){
 export function compile(card){
  const kind=card.subtype;
  const lasting=kind==='Weapon'&&Number(card.stats['Attack Bonus'])>0?[{id:'lasting-attack-bonus',trigger:'passive',action:'choice',target:'self',options:{handler:'paperfu.weaponContribution',amount:Number(card.stats['Attack Bonus']),component:'WeaponATK',scope:'whileEquipped',positiveContributionQualifiesForWear:true,remainsWhileExhausted:true}}]:[];
+ if(kind==='Defense Equipment')lasting.push({id:'lasting-armor-def',trigger:'passive',action:'choice',target:'self',options:{handler:'paperfu.armorContribution',amount:Number(card.stats['Armor DEF']),zones:armorZones(card),scope:'whileEquipped',component:'matchingArmorDEF',positiveContributionQualifiesForWear:true,remainsWhileExhausted:true}});
  const keyworded=(card.keywords??[]).map(k=>structuredClone(keywords[k].program));
  return [...lasting,...keyworded,...card.abilities.map((a,i)=>{
   let trigger={afterStrike:'afterResolve',startOfYell:'onInitiate',whileEquipped:'passive'}[a.when]??a.when;
   if(a.when==='onPlay'&&kind==='Attack')trigger='onAttackDeclared';
   if(a.when==='onPlay'&&kind==='Defense')trigger='onDefenseDeclared';
   const per={oncePerTurn:'turn',oncePerRound:'round',oncePerGame:'game'}[a.limit];
-  const common={id:'shared-ability-'+(i+1),trigger,...(a.if?.length?{conditions:a.if.map(c=>compileCondition(c,card,a))}:{}),...(per?{limit:{per,count:1,scope:'playerAndCatalog',...(card.abilities.length>1?{ability:'shared-ability-'+(i+1)}:{})}}:{})};
+  // On Equipment, the engine also maps "your own Attack was Blocked" to onBlock; "When you Block" happens on the opponent's turn.
+  const guard=equipmentFamilies.has(kind)&&a.when==='onBlock'?[{kind:'ownTurn',target:'self',value:false}]:[];
+  const conditions=[...guard,...(a.if??[]).map(c=>compileCondition(c,card,a))];
+  const common={id:'shared-ability-'+(i+1),trigger,...(conditions.length?{conditions}:{}),...(per?{limit:{per,count:1,scope:'playerAndCatalog',...(card.abilities.length>1?{ability:'shared-ability-'+(i+1)}:{})}}:{})};
   // Declaration choices must be visible to the engine's precommit window.
   // A nested choice inspects as supported but silently takes its first branch.
   if(a.do.length===1&&a.do[0].verb==='chooseOne')return {...compileEffect(a.do[0]),...common};
@@ -129,7 +143,7 @@ export function compile(card){
  })];
 }
 // Lead rulings R1-R26 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
-const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1}; // R1: Attack/Defense base 0. R18: Kata base 1. R22: Weapon base 1 (provisional).
+const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1,'Defense Equipment':1,Gear:1,Consumable:.5}; // R1: Attack/Defense base 0. R18: Kata base 1. R22/R27 (provisional): Weapon, Armor and Gear base 1, Consumable 0.5.
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
 const hardCondition=(c,card)=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&(c.amount===0||opponentsTurn(card)));
@@ -174,8 +188,12 @@ export function costCheck(card){
  // R7/R19: Any zone costs +0.5 on an Attack (it picks its own zone) and +1 on a Defense or Reaction.
  const equipment=equipmentFamilies.has(card.subtype);
  // R22 (provisional): a lasting Weapon Attack Bonus costs 2 per point; two Hands take 0.5 off the base.
- const stat=Number(card.stats?.[statNames[card.subtype]]??0)*(equipment?2:1),base=(familyBase[card.subtype]??card.provisionalBase)-(equipment&&Number(card.stats.Hands)===2?.5:0),zone=card.zone==='Any'?(opponentsTurn(card)?1:.5):0;
+ // R27 (provisional): Armor DEF per point by zone coverage; its zone premium is inside that price.
+ const statUnit=card.subtype==='Weapon'?2:card.subtype==='Defense Equipment'?armorPointPrice(card):1;
+ const stat=tidy(Number(card.stats?.[statNames[card.subtype]]??0)*statUnit),base=(familyBase[card.subtype]??card.provisionalBase)-(card.subtype==='Weapon'&&Number(card.stats.Hands)===2?.5:0),zone=card.zone==='Any'&&!equipment?(opponentsTurn(card)?1:.5):0;
  const keywordPrice=(card.keywords??[]).reduce((n,k)=>n+keywords[k].price,0);
+ // R28: printed Focus Value 1 is standard; each point above or below costs or saves 0.5. R29: Quality lifetime.
+ const focusAdjustment=tidy(((card.focusValue??1)-1)*.5),quality=['Weapon','Defense Equipment'].includes(card.subtype)?qualityAdjustment[card.stats.Quality]:0;
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0,cross=crossFamily(card)?.5:0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
@@ -186,8 +204,8 @@ export function costCheck(card){
   const repeats=equipment&&a.when!=='onEquip'&&a.limit!=='oncePerGame'?1.5:1;
   return {when:a.when,base:tidy(priced.reduce((n,x)=>n+x.price,0)),conditionFactor:conditionFactor(a,card),...(repeats>1?{equipmentRepeatFactor:repeats}:{}),total:tidy(priced.reduce((n,x)=>n+x.price*x.factor,0)*repeats),...(a.do.some(e=>counterDamage(e,a,card))?{counterDamageAssumesBlock:true}:{})};
  });
- const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+keywordPrice+cross+premium),rounded=Math.ceil(raw);
- return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${equipment?'lasting Attack Bonus':'stat'} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
+ const effectTotal=tidy(effects.reduce((n,a)=>n+a.total,0)),raw=tidy(base+stat+zone+effectTotal+keywordPrice+focusAdjustment+quality+cross+premium),rounded=Math.ceil(raw);
+ return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(focusAdjustment?{focusValue:card.focusValue,focusAdjustment}:{}),...(quality?{quality:card.stats.Quality,qualityAdjustment:quality}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${card.subtype==='Weapon'?'lasting Attack Bonus':card.subtype==='Defense Equipment'?'lasting Armor DEF':'stat'} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${focusAdjustment?` ${focusAdjustment>0?'+':'-'} ${Math.abs(focusAdjustment)} Focus Value ${card.focusValue}`:''}${quality?` ${quality>0?'+':'-'} ${Math.abs(quality)} ${card.stats.Quality}`:''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
 }
 // R5/R12: a draw counts as conditional only through a trigger or condition the player does not control.
 // R23: persistent self-state also counts as player-controlled: free Hands, your own equipped items, a large hand on your own turn.
@@ -197,14 +215,23 @@ export function validate(card){
  assert.ok(card.catalogId&&card.name&&card.type&&card.subtype,'Card identity incomplete');
  assert.ok(Array.isArray(card.abilities),'Abilities must be explicit data');
  const max=['Rare','Legendary'].includes(card.rarity)?3:2;
- if(equipmentFamilies.has(card.subtype)){
+ if(equipmentFamilies.has(card.subtype))assert.ok(qualities.includes(card.stats.Quality),'Equipment needs an inventory Quality: '+card.catalogId);
+ if(card.subtype==='Weapon'){
   assert.ok([1,2].includes(Number(card.stats.Hands)),'A Weapon needs 1 or 2 Hands from the inventory: '+card.catalogId);
-  assert.ok(qualities.includes(card.stats.Quality),'A Weapon needs an inventory Quality: '+card.catalogId);
   // A positive Attack Bonus is the qualifying use that drives hidden durability wear; triggered abilities do not wear it.
   assert.ok(Number.isInteger(card.stats['Attack Bonus'])&&card.stats['Attack Bonus']>=1&&card.stats['Attack Bonus']<=3,'Weapon Attack Bonus 1-3: '+card.catalogId);
-  for(const a of card.abilities)assert.ok(equipmentTriggers.includes(a.when),'R22: Weapon triggers are '+equipmentTriggers.join(', ')+' (the lasting bonus is the stat): '+card.catalogId);
  }
+ if(card.subtype==='Defense Equipment'){
+  assert.ok(armorSlots.includes(card.stats.Slot),'Armor needs an inventory slot: '+card.catalogId);
+  assert.ok(Number.isInteger(card.stats['Armor DEF'])&&card.stats['Armor DEF']>=1&&card.stats['Armor DEF']<=3,'Armor DEF 1-3 (it is also the qualifying use for wear): '+card.catalogId);
+  assert.ok(card.zone==='Any'||(armorZones(card).length<=2&&armorZones(card).every(z=>['High','Mid','Low'].includes(z))),'Armor covers one zone, two zones or Any: '+card.catalogId);
+ }
+ if(card.subtype==='Gear')assert.ok(armorSlots.includes(card.stats.Slot),'Gear needs an inventory slot: '+card.catalogId);
+ if(equipmentTriggers[card.subtype])for(const a of card.abilities)assert.ok(equipmentTriggers[card.subtype].includes(a.when),card.subtype+' triggers are '+equipmentTriggers[card.subtype].join(', ')+': '+card.catalogId);
  for(const k of card.keywords??[])assert.ok(keywords[k]?.families.includes(card.subtype),'Unknown or misplaced keyword '+k);
+ assert.ok(card.starterCopies||card.subtype==='Junk'||[0,1,2,3].includes(card.focusValue),'R28: printed Focus Value 0-3 in the source record: '+card.catalogId);
+ // R30: refreshing Rush Order never queues another draw, so Equipment gains it only when equipped.
+ if(equipmentFamilies.has(card.subtype))for(const a of card.abilities)assert.ok(a.when==='onEquip'||!a.do.flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self'),'R30: Equipment gains Rush Order only on equip: '+card.catalogId);
  assert.ok(card.abilities.length<=max,'Ability budget exceeded: '+card.catalogId);
  const check=e=>{
   assert.ok(verbs.includes(e.verb),'Unknown verb '+e.verb);
