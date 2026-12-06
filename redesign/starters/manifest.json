@@ -86,7 +86,7 @@
         "flavor": "Five mandatory copies of the mistake you promised to stop making.",
         "decision": "The familiar mistake is retained as starter-only Junk. The core discard action stays in core rules rather than a bespoke card resolver.",
         "weakness": "Five copies dilute your draws; the core action converts only one per Yell.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. The Bad Habit discard action remains a core-rule action, not a Technique ability.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. The Bad Habit discard action remains a core-rule action, not a Technique ability.",
         "example": "With two Bad Habits in hand, discard one through the core Yell action for 1 Focus. The second cannot use that action again this turn.",
         "artMode": "object",
         "artCastIds": [],
@@ -217,7 +217,7 @@
         "flavor": "Ask them to raise their guard. Submit the kick downstairs.",
         "decision": "A successful body shot creates the opening for the next strike, using the same next-Attack primitive as training cards.",
         "weakness": "The kick must Hit and you must still have another Attack to use the opening.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "After a Hit, your next Attack this turn adds 1 Power to its first strike. Later strikes and later Attacks do not reuse that bonus.",
         "artMode": "scene",
         "artCastIds": [
@@ -295,19 +295,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 0.5,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
+          "total": 2.4,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.4 effects = 2.4 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -394,7 +394,7 @@
         "flavor": "A short inquiry into the condition of your next decision.",
         "decision": "Trade raw damage for one bounded draw when the probing jab connects. No top-card inspection or private history binding.",
         "weakness": "Power 1 makes the draw easy to deny with a matching Defense or protection.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "A Hit draws one card. A Block draws none. A second Jab this turn still has its printed Power and Focus but cannot draw again.",
         "artMode": "scene",
         "artCastIds": [
@@ -469,19 +469,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 1,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 3,
-          "marketEquivalent": 3,
-          "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
+          "total": 1.8,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -568,7 +568,7 @@
         "flavor": "One small kick. One noticeably shorter stride.",
         "decision": "The low kick buckles the opponent for a follow-up. Crumpled teaches the existing vulnerability status without a separate Speed-penalty procedure.",
         "weakness": "The low kick must Hit; the opponent can remove the vulnerability or prevent a later Hit.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "This kick Hits and gives 1 Crumpled afterward. The next qualifying Hit gets the shared Crumpled bonus; this kick does not retroactively boost itself.",
         "artMode": "scene",
         "artCastIds": [
@@ -645,19 +645,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -742,7 +742,7 @@
         "flavor": "Inhale before the demonstration. Exhale after the incident.",
         "decision": "A controlled breath recovers one HP and prepares the next strike. It no longer invents a card-specific Flow-grant watcher.",
         "weakness": "It spends a card on preparation and gives only a small recovery; unused Power expires this turn.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "At 10 HP, play this to reach 11 HP and prepare +1 first-strike Power for your next Attack. Another copy this turn gives no second heal or bonus.",
         "artMode": "instruction",
         "artCastIds": [
@@ -929,7 +929,7 @@
         "flavor": "The elbow stays in. The reply goes straight out.",
         "decision": "A stable center guard leaves a small protective reserve. Use the existing finite Barrier pool, cap and expiry.",
         "weakness": "Only a full Block earns the reserve, and one Barrier cannot absorb direct or status damage.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Fully Block a Mid strike with this Defense to gain 1 Barrier. The shared Barrier pool may absorb one point of a later strike.",
         "artMode": "scene",
         "artCastIds": [
@@ -1006,19 +1006,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1105,7 +1105,7 @@
         "flavor": "The safest technique is briefly forgetting you intended to fight back.",
         "decision": "Choose the closed flap for more Guard or peek out for a card. Resolve the choice at declaration; no mid-damage decision or special Reversal cancellation.",
         "weakness": "Taking the card leaves only Guard 1; taking the extra Guard gives no card.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "As you choose this Defense, select Guard 2 for this strike or keep Guard 1 and draw one card. Neither option costs a discarded Attack.",
         "artMode": "scene",
         "artCastIds": [
@@ -1209,19 +1209,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 1,
           "zone": 0.5,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1,
+              "base": 1.5,
               "conditionFactor": 1
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1301,7 +1301,7 @@
         "flavor": "A quick step outside the queue is called professional development.",
         "decision": "Footwork grants the already-defined Haste/Rush Order token. Its shared Speed bonus, one future draw and expiry are defined once; no bespoke breakaway procedure.",
         "weakness": "The extra card waits for the next Initiate. Speed changes do not reorder an already determined initiative.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Gain capped Rush Order for +2 Speed and one extra next-Initiate draw. Refreshing the same token never creates a second queued draw.",
         "artMode": "instruction",
         "artCastIds": [
@@ -1473,7 +1473,7 @@
         "flavor": "You may read the reply over the top of the folder.",
         "decision": "An upper guard punishes an overextended attacker with one direct counter point. No revealed-card binding or extra Reversal permission.",
         "weakness": "It covers High and needs a full Block; its single direct damage cannot produce another combat Hit.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Fully Block a High strike, then the attacker loses 1 HP directly. This is not a new Attack, Reversal or Momentum-producing Hit.",
         "artMode": "scene",
         "artCastIds": [
@@ -1548,19 +1548,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1647,7 +1647,7 @@
         "flavor": "Check the ankle. Check the next form.",
         "decision": "Reset the hand after a low block. Discard is an effect, not an optional payment: discard if able, then draw. There is no automatic Bad Habit payout.",
         "weakness": "It covers only Low. With cards still in hand, the exchange can require giving up a useful card.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "After the Block, choose a remaining card to discard, then draw one. With no remaining card, still draw one. Discarding Junk here gives no Bad Habit Focus.",
         "artMode": "scene",
         "artCastIds": [
@@ -1737,19 +1737,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 2,
           "zone": 0,
           "effects": [
             {
               "when": "onBlock",
               "base": 1,
-              "conditionFactor": 1
+              "conditionFactor": 0.8
             }
           ],
-          "total": 4,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },
@@ -1835,7 +1835,7 @@
         "flavor": "The form is flexible. The aim is a developing skill.",
         "decision": "Choose buying power or swing power with one shared choice. Either total2Focus/Power1, or total1Focus/Power2, before other modifiers; Any zone follows core declaration rules.",
         "weakness": "The ability is shared across copies once per turn, and its flexible zone begins at only Power 1.",
-        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Choose its legal zone normally. The Focus option totals 2 Focus and printed Power 1; the Power option totals 1 Focus and Power 2, before other modifiers.",
         "artMode": "scene",
         "artCastIds": [
@@ -1940,19 +1940,19 @@
         "sharedEffectsSource": "redesign/shared-effects/starter-cards.json",
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
-          "base": 1,
+          "base": 0,
           "stat": 1,
           "zone": 0.5,
           "effects": [
             {
               "when": "onPlay",
-              "base": 1,
+              "base": 1.5,
               "conditionFactor": 1
             }
           ],
-          "total": 3.5,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+          "total": 3,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
           "printedAcquisitionCost": null,
           "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
         },

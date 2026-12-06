@@ -133,3 +133,34 @@ For each card: the JSON above (name, type, subtype, zone, cost, stats, abilities
 section 3, priced by section 5. Add a short list of any new verb, condition or status you want, with a one-line
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
+
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06)
+
+These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
+them; the batch builders cannot produce a card that breaks them.
+
+- **R1 Base.** Attack and Defense base is 0 (the old base of 1 priced cards about 1.2 Focus above today's printed
+  cards). Kata base is unchanged. Starter data is unchanged; its Market-equivalent comparison price follows the formula.
+- **R2 Trigger.** `onHit` takes the condition factor; `afterStrike` (Hit or Block) pays full price. The builder applies
+  the same factor to a Defense's `onBlock`, the Defense-side equivalent of a Hit (flagged for confirmation).
+- **R3 Limits.** Only renewable effects carry a limit: draw, gain Focus, heal, ready, return from discard, bounded deck
+  search and gaining Rush Order (a choice is renewable if any option is). Every other ability has no limit, so a second
+  copy works.
+- **R4 Prices.** Remove a status: 1 per stack, ×0.6 unless the ability's own condition guarantees the stacks. Choose
+  one: best option + 0.5. Direct damage on your own turn: 1.5 per point (it cannot be blocked); counter damage on a
+  Defense: 1 per point. Any price the table does not supply needs a `pricingException`.
+- **R5 Draw.** Gaining Rush Order counts as card draw, as do bounded search and discard recovery. None of them may be
+  unconditional on a card costing 3 or less.
+- **R6 Conditions.** ×0.8 for one easy condition (an `onHit`/`onBlock` trigger counts as one); ×0.6 for two, or for
+  one hard condition (no cards in hand, HP at half or less).
+- **R7 Zone.** The +0.5 zone premium means a printed zone of Any. Rewritten cards print one zone or Any.
+- **R8 Self-cleanse must be visible.** On your own Attack, removing your Ink Blot, Scorch, Denied or Paper Cut is fine;
+  never Laminate or Stapled (settled at or before declaration); Crumpled or Wet Floor only on a Defense or Reaction.
+- **R9 Targets.** Only `self` and `opponent` until the engine has a shared multi-target enumeration. A card whose
+  identity needs more prints a working self/opponent effect now and is listed as an engine gap. No multiplayer premium.
+- **R10 Rarity.** A Rare has a real hook (two abilities, a rare condition, or showpiece numbers); keep showpieces near
+  10%. Keep a card's earlier rarity unless the design clearly changes its tier.
+- **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
+  Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
+- **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard
+  duration is an engine gap, not silently printed.

@@ -758,7 +758,7 @@
       "statRail": [
         {
           "label": "Power",
-          "value": 1,
+          "value": 2,
           "role": "power"
         },
         {
@@ -768,7 +768,7 @@
         }
       ],
       "printedPowerLabel": null,
-      "basePrintedPower": 1,
+      "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
@@ -779,7 +779,7 @@
       "artBrief": "The Air-Mail kick launches one sealed blank envelope toward a future desk tray while a single folded speed ribbon trails the ankle. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "Refreshing the same token never adds another queued draw.",
       "decision": "The envelope arrives at a later Initiate: existing Rush Order carries its delivery schedule.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat gain Rush Order for +2 Speed and one extra next-Initiate draw.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -1044,16 +1044,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-004.png",
       "artworkFile": "artwork/DDB-ATK-PPR-004.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-004__appeal-rejected__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-004__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -2008,16 +2008,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-003.png",
       "artworkFile": "artwork/DDB-DEF-CORE-003.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-003__asset-register-brace__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-003__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-defense-003-blue-belt-inventory-audit",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -2188,7 +2188,7 @@
       "artBrief": "Exactly four crumpled coffee-stained blank practice forms and one partly flattened form entering a small outgoing sleeve, around a chewed yellow pencil. All five forms represent the fixed starter Junk copies. No characters.",
       "counterplay": "Five copies dilute your draws; the core action converts only one per Yell.",
       "decision": "The familiar mistake is retained as starter-only Junk. The core discard action stays in core rules rather than a bespoke card resolver.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. The Bad Habit discard action remains a core-rule action, not a Technique ability.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. The Bad Habit discard action remains a core-rule action, not a Technique ability.",
       "example": "With two Bad Habits in hand, discard one through the core Yell action for 1 Focus. The second cannot use that action again this turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [],
@@ -3329,7 +3329,7 @@
       "artBrief": "Bob delivers one compact straight Mid body kick into a manila file-folder practice pad held at Alice's middle. Her upper guard has opened slightly, showing the opening for a follow-up. Two full adults with cleanly separated attached legs and restrained focused expressions. No cards, extra props or motion diagrams.",
       "counterplay": "The kick must Hit and you must still have another Attack to use the opening.",
       "decision": "A successful body shot creates the opening for the next strike, using the same next-Attack primitive as training cards.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After a Hit, your next Attack this turn adds 1 Power to its first strike. Later strikes and later Attacks do not reuse that bonus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -3409,7 +3409,7 @@
       "artBrief": "Alice performs one compact High jab against the square paper dummy's upper stack. The impact releases exactly ONE fresh blank card from a small binder clip beside the dummy into easy reach; she has exactly two connected arms and neither is an extra drawing hand. Dummy has square form-stack face, accordion torso, post and square base, no limbs.",
       "counterplay": "Power 1 makes the draw easy to deny with a matching Defense or protection.",
       "decision": "Trade raw damage for one bounded draw when the probing jab connects. No top-card inspection or private history binding.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "A Hit draws one card. A Block draws none. A second Jab this turn still has its printed Power and Focus but cannot draw again.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -3488,7 +3488,7 @@
       "artBrief": "Alice makes one precise Low shin kick against the anonymous faceless training form. The form's paper shin and adjacent lower trouser fold acquire one obvious new crumpled crease as its knee bends. This is a vulnerability setup, not a long-stride/Speed diagram. Exactly two complete attached legs per actor; no footprints, eyes or mouth on the form.",
       "counterplay": "The low kick must Hit; the opponent can remove the vulnerability or prevent a later Hit.",
       "decision": "The low kick buckles the opponent for a follow-up. Crumpled teaches the existing vulnerability status without a separate Speed-penalty procedure.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "This kick Hits and gives 1 Crumpled afterward. The next qualifying Hit gets the shared Crumpled bonus; this kick does not retroactively boost itself.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -4415,35 +4415,37 @@
       "printedPowerLabel": null,
       "basePrintedPower": 3,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-BOB"
       ],
       "artBrief": "Alice hooks a clearly visible low kick through the handle ring of an oversized binder-clip accessory worn by Bob over a practice pad, lifting the accessory free. Bob's gi and sash remain in place; playful unfastening, no injury.",
-      "counterplay": "Only one Barrier is removed; no Equipment or durability state is reset.",
-      "decision": "The hook unfastens one finite protective layer rather than moving a particular Gear card.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Remove 1 opposing Barrier before resolving the Low kick.",
+      "counterplay": "No equipped Gear on the opponent means a plain Power-3 kick.",
+      "decision": "Your attachment, please: the hook catches on the opponent’s equipped Gear and pulls the kick through.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Against an opponent with Gear equipped, declare the Low kick at Power 5.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
+          "conditions": [
+            {
+              "kind": "hasEquipment",
+              "target": "opponent",
+              "value": "Gear"
+            }
+          ],
           "action": "conditional",
           "target": "self",
           "then": [
             {
-              "action": "removeStatus",
-              "target": "opponent",
-              "amount": 1,
-              "status": "Barrier"
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 2,
+              "duration": "thisStrike"
             }
           ]
         }
@@ -4723,7 +4725,7 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": 2,
-      "triggerLabel": "AFTER STRIKE",
+      "triggerLabel": "ON HIT",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
@@ -4731,15 +4733,15 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice delivers a backfist over her shoulder to Bob's padded glove while slipping a carbon-copy sheet face down into a small tray with her free hand. Alice looks innocently forward; Bob looks surprised. One clear backfist.",
-      "counterplay": "Discarding first can surrender a useful card; it grants no Bad Habit Focus.",
-      "decision": "Blind copying replaces a card before you know what the replacement will be.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After combat discard one if able, then draw one; an empty hand still draws.",
+      "counterplay": "It must Hit; discarding first can surrender a useful card and grants no Bad Habit Focus.",
+      "decision": "Blind copying replaces a card before you know what the replacement will be, once the copy lands.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Hit, then discard one if able and draw one; an empty hand still draws.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
-          "trigger": "afterResolve",
+          "trigger": "onHit",
           "limit": {
             "per": "turn",
             "count": 1,
@@ -5516,16 +5518,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-004.png",
       "artworkFile": "artwork/DDB-DEF-CORE-004.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-004__bob-and-weave__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-004__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-11-bob-and-weave",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -6413,7 +6415,7 @@
       "artBrief": "ONLY the anonymous faceless form, in a calm stable training stance, gently expands a small ivory accordion-paper bellows between its two hands at the ribs. A short smooth breath strip rises; a tiny flat paper bandage at its forearm suggests recovery. No training target from the reference, no detached fist, no face or eyes, no aura or broad stage.",
       "counterplay": "It spends a card on preparation and gives only a small recovery; unused Power expires this turn.",
       "decision": "A controlled breath recovers one HP and prepares the next strike. It no longer invents a card-specific Flow-grant watcher.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 10 HP, play this to reach 11 HP and prepare +1 first-strike Power for your next Attack. Another copy this turn gives no second heal or bonus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -7011,7 +7013,7 @@
       "artBrief": "Bob backfists the paper dummy with a modest stack of blank budget sheets, deliberately pulling one sheet into a small savings envelope with his other hand. The impact is compact rather than explosive; a pleased accounting expression.",
       "counterplay": "A single chosen benefit; the limited bonus is shared across copies.",
       "decision": "Allocate the budget to purchasing power or striking power.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose total 2 Focus at Power 2, or total 1 Focus at Power 3, before other modifiers.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -7750,7 +7752,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -7759,18 +7761,13 @@
       "artBrief": "A cable-management sweep loops one loose desk cord around the dummy's Low lane and tips a ready gadget sideways without breaking it. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "It does not disable passive Equipment or prevent a legal Attack in the recorded zone.",
       "decision": "Cable management binds the Low lane through the shared recorded-zone staple.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Give Stapled recording Low after combat; the opponent follows the existing staple choices.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -7911,16 +7908,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-007.png",
       "artworkFile": "artwork/DDB-DEF-CORE-007.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-007__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-490-calculated-flinch",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -8042,7 +8039,7 @@
       "artBrief": "Bob throws a curved hook punch around an old corded office telephone toward the paper dummy. His free hand picks a rejected blank memo from an outgoing tray; the telephone cord forms a single readable callback curve.",
       "counterplay": "Only an existing discarded Attack can return; the limit prevents repeated callbacks in one turn.",
       "decision": "The callback retrieves an Attack from the visible discard, without remembering a previous Block.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat choose one Attack in your discard and return it to hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -8855,7 +8852,7 @@
       "artBrief": "Bob throws a clean straight punch backed by one navy carbon sheet while Alice slides the matching original blank attack form onto a small closed deck stack. Only one original and one carbon copy; clearly different hand actions.",
       "counterplay": "It needs an earlier Attack this turn and an Attack already in discard.",
       "decision": "A carbon-backed follow-up reuses an existing discarded Attack without copying its printed stats.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Resolve this as your second or later Attack, then return one discarded Attack to hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -9143,16 +9140,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-005.png",
       "artworkFile": "artwork/DDB-DEF-CORE-005.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-005__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-23-bong-sao",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -9886,16 +9883,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-071.png",
       "artworkFile": "artwork/DDB-ATK-CORE-071.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-071__caster-wheel-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-071__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-44-wheel-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -10142,16 +10139,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-008.png",
       "artworkFile": "artwork/DDB-DEF-CORE-008.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-008__catch-and-file-sweep__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-008__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-25-catch-and-sweep",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -10628,7 +10625,7 @@
       "artBrief": "Bob drives a flying padded knee upward into the paper dummy's upper stack, popping a single freestanding acoustic ceiling tile into two neat paper pieces. His knee is the clear impact; no realistic injury or full ceiling scene.",
       "counterplay": "It must Hit while you have half maximum HP or less.",
       "decision": "A desperate ceiling-breaking knee rewards a wounded fighter with two replacement forms.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 12 of 25 HP, a Hit draws two; at 13 HP it does not.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -10714,7 +10711,7 @@
       "artBrief": "Alice holds a compact three-fold blank manila centerline form in her Mid guard while stopping Bob's controlled padded Mid palm. Exactly one spare folded panel remains tucked behind the front guard as a finite extra protective layer. Two connected arms each, full bodies, no duplicate shields, Attack cards or returned punching hand.",
       "counterplay": "Only a full Block earns the reserve, and one Barrier cannot absorb direct or status damage.",
       "decision": "A stable center guard leaves a small protective reserve. Use the existing finite Barrier pool, cap and expiry.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Fully Block a Mid strike with this Defense to gain 1 Barrier. The shared Barrier pool may absorb one point of a later strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -10983,16 +10980,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-059.png",
       "artworkFile": "artwork/DDB-ATK-CORE-059.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-059__change-order-axe-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-059__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-16-switching-axe-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -11611,7 +11608,7 @@
       "artBrief": "Alice completes a roundhouse kick while guiding a circular loop of three blank memo sheets from an outgoing tray back under a small deck stack. The final one-card incoming sheet is distinct; the paper dummy is the only target.",
       "counterplay": "This is cycling, not permanent deck thinning or copying another card.",
       "decision": "The circular memo cycles a fresh sheet through your hand before you choose an outgoing one.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat draw one, then choose one card to discard if able. The discarded card gives no Bad Habit Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -11698,10 +11695,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Alice lifts a questioning crescent-kick knee while Bob reluctantly holds one protective folder at a specific height. A curved blank paper punctuation-like arc follows Alice's raised foot without forming an actual readable symbol.",
-      "counterplay": "Choosing the draw leaves Stapled in place; removing it gives no card.",
-      "decision": "Clarification either supplies a new answer or removes your recorded-zone constraint.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Before Reactions choose to draw one or remove your own Stapled token. No opponent hand reveal is required.",
+      "counterplay": "One option only; Stapled can be removed by the normal discard choice.",
+      "decision": "Clarification either supplies a new answer or pins the opponent to the zone you are clarifying.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Declare it High and choose: draw one, or give Stapled recording High. No opponent hand reveal is required.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -11720,14 +11717,17 @@
               ]
             },
             {
-              "label": "remove 1 Stapled from yourself",
+              "label": "give the opponent 1 Stapled, recording this strike's zone",
               "costs": [],
               "effects": [
                 {
-                  "action": "removeStatus",
-                  "target": "self",
+                  "action": "applyStatus",
+                  "target": "opponent",
                   "amount": 1,
-                  "status": "Stapled"
+                  "status": "Stapled",
+                  "options": {
+                    "recordedZone": "eventStrikeZone"
+                  }
                 }
               ]
             }
@@ -11978,16 +11978,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-009.png",
       "artworkFile": "artwork/DDB-DEF-CORE-009.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-009__clipboard-cover__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-009__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-489-clipboard-cover",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -12342,16 +12342,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-002.png",
       "artworkFile": "artwork/DDB-ATK-PPR-002.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-002__cold-storage-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-002__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -13958,7 +13958,7 @@
       "artBrief": "Bob curls behind an oversized folded office tote: one broad flap forms a closed protective cover; with one ordinary connected hand he lifts a small corner and peeks at exactly one fresh blank card inside. The choice is brace the cover OR find a card. No discarded Attack, payment basket, extra human or extra arm. Keep his red gi, navy trousers and ivory belt visible.",
       "counterplay": "Taking the card leaves only Guard 1; taking the extra Guard gives no card.",
       "decision": "Choose the closed flap for more Guard or peek out for a card. Resolve the choice at declaration; no mid-damage decision or special Reversal cancellation.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "As you choose this Defense, select Guard 2 for this strike or keep Guard 1 and draw one card. Neither option costs a discarded Attack.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -14086,16 +14086,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-010.png",
       "artworkFile": "artwork/DDB-DEF-CORE-010.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-010__crossed-out-x-block__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-010__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-7-cross-block-x-block",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -14163,16 +14163,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-009.png",
       "artworkFile": "artwork/DDB-ATK-PPR-009.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-009__crumple-zone__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-009__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -15032,7 +15032,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -15041,7 +15041,7 @@
       "artBrief": "The clearing elbow sweeps a whole small stack of blank forms off the desk and leaves one visible crease in the paper dummy. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The burst requires at most one card left in hand at declaration.",
       "decision": "A nearly cleared desk gives the elbow room to swing; afterward it leaves a crease for the next exchange.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "With one or fewer cards remaining after declaration, gain +2 Power; afterward give 1 Crumpled.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -15055,12 +15055,6 @@
               "operator": "<="
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -15075,12 +15069,6 @@
         {
           "id": "shared-ability-2",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-2"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -15115,16 +15103,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-013.png",
       "artworkFile": "artwork/DDB-DEF-CORE-013.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-013__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-3-downward-block-gedan-barai",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -15742,7 +15730,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 1,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -15750,26 +15738,21 @@
       ],
       "artBrief": "Alice solemnly touches three fingers to three tiny round inventory stickers on Bob's padded torso. A fourth unused sticker hangs from a ridiculously short budget strip. Bob looks skeptical rather than injured. Precisely three raised fingers.",
       "counterplay": "The strike has only Power 1; the direct damage is not a Hit and gives no Momentum.",
-      "decision": "A cheap pressure-point trick guarantees a small direct sting rather than borrowing DEF-bypass rules.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "The opponent loses 2 HP directly as this is played; then resolve its ordinary Power-1 strike.",
+      "decision": "A discount pressure point: the budget covers one guaranteed direct sting rather than borrowed DEF-bypass rules.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "The opponent loses 1 HP directly as this is played; then resolve its ordinary Power-1 strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "loseHP",
               "target": "opponent",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -15961,16 +15944,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-060.png",
       "artworkFile": "artwork/DDB-ATK-CORE-060.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-060__do-not-disturb-teep__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-060__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-41-teep-push-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -16057,16 +16040,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-011.png",
       "artworkFile": "artwork/DDB-DEF-CORE-011.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-011__do-not-enter-stance__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-011__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-491-do-not-enter-stance",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -17101,7 +17084,7 @@
       "artBrief": "Alice braces one foot against a small wedge-shaped office doorstop while delivering a low front kick into the paper dummy; her free hand retrieves an intact protective folder from beside the wedge. Stable braced stance, no floating body.",
       "counterplay": "It cannot recover an Attack or manufacture a Defense when the discard has none.",
       "decision": "The doorstop keeps a protective folder within reach by recovering a Defense from discard.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat choose an existing Defense in your discard and return it to hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -18563,16 +18546,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-014.png",
       "artworkFile": "artwork/DDB-DEF-CORE-014.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-014__emergency-cubicle__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-014__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-31-emergency-turtling",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -18669,27 +18652,22 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
       "artBrief": "Alice delivers a sharp padded elbow to the paper dummy beside a freestanding green emergency-arrow sign and a tiny hinged paper door. The arrow is a simple geometric shape with no word; no room or environmental background.",
-      "counterplay": "It removes Crumpled only and gives no additional movement or initiative reorder.",
-      "decision": "The emergency exit clears your vulnerable folds instead of requiring a Scene Change procedure.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Remove up to 2 of your Crumpled, then resolve the ordinary elbow.",
+      "counterplay": "It removes Scorch only and gives no additional movement or initiative reorder.",
+      "decision": "The fire exit: leave the burning room and put out up to two of your own Scorch on the way.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Carrying 2 Scorch, remove both as you declare, then resolve the ordinary elbow.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -18697,7 +18675,7 @@
               "action": "removeStatus",
               "target": "self",
               "amount": 2,
-              "status": "Crumpled"
+              "status": "Scorch"
             }
           ]
         }
@@ -19508,7 +19486,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "limitLabel": "NO LIMIT · ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -19518,19 +19496,13 @@
       "artBrief": "The supporting headbutt meets a soft paper cushion while a single translucent protective fold settles around the trainee afterward. Preserve the existing illustration-only cast (ILL-BOB, ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "One Barrier is finite; the healing requires half maximum HP or less.",
       "decision": "Support supplies one protective fold and a little recovery when you are badly hurt.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After resolution gain 1 Barrier; at 12 of 25 HP or less also heal 1 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -20500,16 +20472,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-057.png",
       "artworkFile": "artwork/DDB-ATK-CORE-057.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-057__executive-fly-in__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-057__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-46-superman-punch",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -21421,7 +21393,7 @@
       "artBrief": "Bob lands a padded body-shot into the paper dummy's binder torso while collecting two tiny blank expense receipts attached to its clip and helmet props. One visible punch, two visible receipts, smug accounting concentration.",
       "counterplay": "It needs both equipped permanent Equipment and a Hit.",
       "decision": "Expense reimbursement is available when the opponent has visible permanent inventory.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Hit an opponent with Weapon, Armor or Gear equipped to gain 2 bonus Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -22336,7 +22308,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -22345,7 +22317,7 @@
       "artBrief": "The knee folds a blank final notice into a single Mid-height paper staple, with a prior pinned form visible on the alternative side. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The extra Power requires Stapled at declaration; the opponent can remove the staple through its shared rule.",
       "decision": "A final notice punishes an existing staple, then posts a fresh Mid notice.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "An already-Stapled opponent faces +2 Power. After resolution apply the Mid-recorded Stapled token.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -22361,12 +22333,6 @@
               "operator": ">="
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -22381,12 +22347,6 @@
         {
           "id": "shared-ability-2",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-2"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -22548,16 +22508,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-016.png",
       "artworkFile": "artwork/DDB-DEF-CORE-016.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-016__final-notice-shell__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-016__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-549-final-notice-shell",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -23208,17 +23168,17 @@
       "printedPowerLabel": null,
       "basePrintedPower": 1,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
         "ILL-DUMMY"
       ],
       "artBrief": "A fire-drill feint sends one small rust ember onto a paper form as the glove changes from a High route to a Low arrow made of bent paper. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
-      "counterplay": "One choice only; cleansing Laminate gives no tear-damage bonus.",
-      "decision": "A fire drill either starts a small burn or frees you from a laminated constraint.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Choose to give 1 Scorch, or remove your own Laminate, before the strike.",
+      "counterplay": "One choice only; putting out your Scorch gives no damage bonus.",
+      "decision": "A fire drill: start one fire, or put your own out.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Choose to give 1 Scorch, or remove 1 of your own Scorch, before the strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -23238,25 +23198,20 @@
               ]
             },
             {
-              "label": "remove 1 Laminate from yourself",
+              "label": "remove 1 Scorch from yourself",
               "costs": [],
               "effects": [
                 {
                   "action": "removeStatus",
                   "target": "self",
                   "amount": 1,
-                  "status": "Laminate"
+                  "status": "Scorch"
                 }
               ]
             }
           ],
           "id": "shared-ability-1",
-          "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          }
+          "trigger": "onAttackDeclared"
         }
       ],
       "playWindows": null,
@@ -23305,8 +23260,8 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": 1,
-      "triggerLabel": "ON PLAY / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "triggerLabel": "ON PLAY",
+      "limitLabel": "ONCE / TURN",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -23314,9 +23269,9 @@
       ],
       "artBrief": "A first-draft jab flicks one ink droplet from a rough blank form while a fresh sheet replaces a rejected sheet in a bottom tray. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The draw requires your first Attack; printed Power is only 1.",
-      "decision": "The first draft opens the turn with a fresh card and leaves an ink mark after resolution.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Play it as your first Attack to draw one before combat; afterward give 1 Ink Blot even if Blocked.",
+      "decision": "The first draft opens the turn with a fresh card.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Play it as your first Attack to draw one before combat.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -23331,8 +23286,7 @@
           "limit": {
             "per": "turn",
             "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
+            "scope": "playerAndCatalog"
           },
           "action": "conditional",
           "target": "self",
@@ -23341,26 +23295,6 @@
               "action": "draw",
               "target": "self",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "id": "shared-ability-2",
-          "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-2"
-          },
-          "action": "conditional",
-          "target": "self",
-          "then": [
-            {
-              "action": "applyStatus",
-              "target": "opponent",
-              "amount": 1,
-              "status": "Ink Blot"
             }
           ]
         }
@@ -24417,7 +24351,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -24426,18 +24360,13 @@
       "artBrief": "Bob makes a flat ridgehand strike that clips a bright paper index tab onto one side of the paper dummy's torso binder armor. The tab clearly marks a single panel rather than tearing the whole armor off.",
       "counterplay": "Shared Laminate reapplication locks apply; it may be torn by a later Hit.",
       "decision": "A filing tab puts the opponent into a restrictive protective sleeve, using the existing Laminate tradeoff.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat apply Laminate; their next legal Attack declaration loses 2 first-strike Power and consumes it.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -24905,16 +24834,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-017.png",
       "artworkFile": "artwork/DDB-DEF-CORE-017.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-017__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-492-folding-screen",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25172,7 +25101,7 @@
       "artBrief": "Alice repeats a compact strike at the same height against a pad held by Bob, with a folded memo attached to the lead forearm. One translucent paper after-pose and a trailing attachment strip show the repeated message. Alice is earnest; Bob looks increasingly unimpressed. Preserve both cast masters, warm paper relief and strong contact shadows; no roster fighter or lettering.",
       "counterplay": "It needs a prior Attack this turn; playing it first gives no draw.",
       "decision": "The follow-up memo brings another card when it follows an earlier Attack, without copying numbers or zones.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Play another Attack, then this memo; after it resolves, draw one.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -25362,16 +25291,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-011.png",
       "artworkFile": "artwork/DDB-ATK-PPR-011.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-011__footnote-feint__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-011__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -25515,7 +25444,7 @@
       "artBrief": "Alice makes one neat lateral step onto a small clean raised paper floor tile just ahead of upright Bob. One tiny blank folded dispatch form flutters from her rust sash like an expedited delivery slip. They are practicing footwork, not sprinting; clear full feet, no bottom-deck tray, card exchange, words or status UI.",
       "counterplay": "The extra card waits for the next Initiate. Speed changes do not reorder an already determined initiative.",
       "decision": "Footwork grants the already-defined Haste/Rush Order token. Its shared Speed bonus, one future draw and expiry are defined once; no bespoke breakaway procedure.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Gain capped Rush Order for +2 Speed and one extra next-Initiate draw. Refreshing the same token never creates a second queued draw.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -28125,7 +28054,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -28134,7 +28063,7 @@
       "artBrief": "Bob politely taps a comically oversized paper safety helmet on Alice's head with a padded inspection knuckle. Alice reluctantly presents a protective blank folder as clearance. The helmet sits above her unchanged puff rather than replacing it.",
       "counterplay": "An opponent without equipped Armor denies the bonus.",
       "decision": "The safety inspection strikes harder against visible Armor, with no hidden Defense reservation.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Against equipped Armor, this strike gets +2 Power; Armor still contributes normally.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -28148,11 +28077,6 @@
               "value": "Armor"
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -28581,7 +28505,7 @@
       "artBrief": "Bob raises a blue-gray blank folder above his brow to intercept Alice's soft straight High practice punch. The folder's stiff folded outside corner catches her padded forearm during the deflection, a tiny comic physical counter-contact. One clear High block, no second punch or revealed reply card. Two full adult figures, no painful injury or impact symbols.",
       "counterplay": "It covers High and needs a full Block; its single direct damage cannot produce another combat Hit.",
       "decision": "An upper guard punishes an overextended attacker with one direct counter point. No revealed-card binding or extra Reversal permission.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Fully Block a High strike, then the attacker loses 1 HP directly. This is not a new Attack, Reversal or Momentum-producing Hit.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -29361,7 +29285,7 @@
       "statRail": [
         {
           "label": "Power",
-          "value": 1,
+          "value": 2,
           "role": "power"
         },
         {
@@ -29371,7 +29295,7 @@
         }
       ],
       "printedPowerLabel": null,
-      "basePrintedPower": 1,
+      "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
       "limitLabel": "ONCE / TURN",
       "artMode": "scene",
@@ -29381,7 +29305,7 @@
       "artBrief": "Alice makes a high inside crescent kick around one freestanding incoming document tray. Her free hand selects one folded drill sheet from three blank packets; the other two stay neatly in the tray. One leg follows a clear inward arc.",
       "counterplay": "No reshuffle and no match guarantee; the rest go to the bottom.",
       "decision": "The incoming tray finds a training form among a bounded visible top group.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat look at up to three top cards, optionally take one revealed Kata, and bottom the rest in chosen order.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -29541,16 +29465,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-061.png",
       "artworkFile": "artwork/DDB-ATK-CORE-061.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-061__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-25-the-blitz",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -33148,16 +33072,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-003.png",
       "artworkFile": "artwork/DDB-ATK-PPR-003.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-003__laminate-ripper__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-003__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -33747,16 +33671,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-056.png",
       "artworkFile": "artwork/DDB-ATK-CORE-056.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-056__lanyard-hook-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-056__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-19-spinning-hook-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -33979,16 +33903,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-006.png",
       "artworkFile": "artwork/DDB-DEF-CORE-006.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-006__last-bus-sidestep__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-006__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-543-bus-shelter-slip",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -35251,36 +35175,45 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": 2,
-      "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "triggerLabel": "ON PLAY / AFTER STRIKE",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
       "artBrief": "Alice makes a precise knifehand chop with a harmless oversized paper letter opener tucked along her palm, splitting two protective sealed envelopes in front of the paper dummy. The opener touches only envelopes; no sharp injury.",
-      "counterplay": "It removes Barrier only, with no effect on Armor or Character DEF.",
-      "decision": "The letter opener peels exactly two protective envelopes before combat.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Remove up to 2 opposing Barrier, then resolve the chop at printed Power 2.",
+      "counterplay": "It removes one Barrier only, with no effect on Armor or Character DEF; Paper Cut is capped at 2.",
+      "decision": "The letter opener slits one protective envelope before combat and leaves a paper cut behind.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Remove 1 opposing Barrier, resolve the chop at Power 2, then give 1 Paper Cut.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "removeStatus",
               "target": "opponent",
-              "amount": 2,
+              "amount": 1,
               "status": "Barrier"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "afterResolve",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Paper Cut"
             }
           ]
         }
@@ -35592,16 +35525,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-058.png",
       "artworkFile": "artwork/DDB-ATK-CORE-058.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-058__letterhead-swan-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-058__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-48-swan-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -36130,7 +36063,7 @@
       "artBrief": "Alice lunges forward using a boxed red office-tool handle as a padded prop against the paper dummy. An open delivery crate and one discarded packing slip make the freight gag clear; the prop is being unloaded, not worn or equipped.",
       "counterplay": "A Block denies the reimbursement; the bonus is capped once per turn.",
       "decision": "Unloading a successful delivery earns two points of buying power.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Land the lunge to gain 2 bonus Focus in addition to normal printed Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -36638,7 +36571,7 @@
       "artBrief": "Bob crouches behind a small padded file folder at shin height, stopping Alice's controlled Low kick. Beside his free hand, exactly one crumpled blank card sits in a modest outgoing tray and exactly one fresh blank card protrudes from a separate incoming tray. A clean single exchange, not literal paper hands. Full connected limbs and no extra feet.",
       "counterplay": "It covers only Low. With cards still in hand, the exchange can require giving up a useful card.",
       "decision": "Reset the hand after a low block. Discard is an effect, not an optional payment: discard if able, then draw. There is no automatic Bad Habit payout.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the Block, choose a remaining card to discard, then draw one. With no remaining card, still draw one. Discarding Junk here gives no Bad Habit Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -37762,7 +37695,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 3,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -37771,7 +37704,7 @@
       "artBrief": "Bob performs an overconfident flying side kick while clutching a ridiculous foam office ruler like a mall-kiosk training weapon. One dangling unlettered certificate curls behind him; the paper dummy looks unimpressed. Exactly Bob and the dummy.",
       "counterplay": "No equipped Weapon means no extra Power; ordinary item wear still applies.",
       "decision": "The mall demonstration gets its confidence from an actually equipped Weapon.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "With a Weapon equipped, this strike gets +2 Power. It does not ready the Weapon or grant an extra use.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -37785,11 +37718,6 @@
               "value": "Weapon"
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -38079,7 +38007,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON HIT",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -38088,18 +38016,13 @@
       "artBrief": "Bob sweeps low while guiding a rigid manila folder into the seam of one temporary blue shin-armor panel worn by Alice. Keep the folder edge, armor seam and Bob’s low sliding stance distinct; the Armor stays intact and Alice is uninjured. Preserve the human cast masters, warm tactile paper and strong soft shadows; no roster fighter or text.",
       "counterplay": "A matching Low Defense can deny the Hit and the Paper Cut.",
       "decision": "Cutting the lower margin leaves a small recurring cost on the opponent’s next Attack play.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Hit to give 1 Paper Cut; the opponent’s next actual Attack play loses 1 HP and consumes it.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -42122,7 +42045,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -42132,18 +42055,13 @@
       "artBrief": "A notary palm presses one dark ink droplet onto the dummy while a blank blue guard form is held openly in the spare hand. Preserve the existing illustration-only cast (ILL-BOB, ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The bounded poison has shared decay and can be cleansed before Honor.",
       "decision": "The notary’s ink mark survives whether the palm Hits or is Blocked.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat give 1 Ink Blot; at Honor it deals its normal bounded damage and decays.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -42431,16 +42349,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-055.png",
       "artworkFile": "artwork/DDB-ATK-CORE-055.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-055__office-chair-elbow__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-055__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-37-spinning-elbow",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -43342,7 +43260,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 3,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -43351,18 +43269,13 @@
       "artBrief": "Bob gives a perfectly committed backward kick to the paper dummy while tucking a sealed out-of-office envelope behind his back. His head faces away from the kick; no spare limbs. A tiny desk calendar lies folded shut.",
       "counterplay": "Denied is capped at one and does not cancel a card play or bonus Focus.",
       "decision": "An out-of-office notice refuses the opponent’s next small printed Focus gain.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After this kick resolves, give Denied; their next positive own-turn printed Focus gain is reduced by one.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -43508,7 +43421,7 @@
       "artBrief": "Alice makes an outward crescent kick that sweeps a blank punch ticket into an outgoing tray while her hand retrieves a folded drill sheet from a second tray. Clear outward leg arc and exactly two office trays.",
       "counterplay": "It needs an existing Kata in discard and cannot recover permanent Equipment.",
       "decision": "The outgoing tray brings a used drill back into hand through generic Kata recovery.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat choose one discarded Kata and return it to your hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -43786,7 +43699,7 @@
       "artBrief": "Bob raises a neat bundle of blank budget vouchers overhead and brings a padded overhand punch toward the paper dummy. Three small brass accounting tokens lift from a tidy dish into the bundle; no digits or money lettering.",
       "counterplay": "Only one allocation is taken, and repeated copies share the limit.",
       "decision": "Allocate overhead to a larger purchase budget or a larger first strike.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose total 3 Focus at Power 3, or total 1 Focus at Power 5, before other modifiers.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -43849,16 +43762,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-008.png",
       "artworkFile": "artwork/DDB-ATK-PPR-008.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-008__overnight-delivery-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-008__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -44100,7 +44013,7 @@
       "artBrief": "Alice makes a final firm open-palm strike to the paper dummy while an empty in-tray in front of her receives two fresh blank assignment sheets from a tiny spring-loaded desk chute. Alice's face mixes triumph and disbelief.",
       "counterplay": "It must Hit and the hand must be empty at declaration.",
       "decision": "The final assignment refills an empty in-tray after a successful last-card palm.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Declare this as your last card; a Hit draws two. Holding another card denies the refill.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -44873,16 +44786,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-010.png",
       "artworkFile": "artwork/DDB-ATK-PPR-010.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-010__paper-shredder__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-010__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -45524,16 +45437,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-065.png",
       "artworkFile": "artwork/DDB-ATK-CORE-065.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-065__paper-storm-round-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-065__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-20-tornado-round-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -46483,16 +46396,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-052.png",
       "artworkFile": "artwork/DDB-ATK-CORE-052.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-052__partition-side-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-052__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-12-side-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -48037,16 +47950,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-007.png",
       "artworkFile": "artwork/DDB-ATK-PPR-007.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-007__photocopier-jam__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-007__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -48337,16 +48250,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-054.png",
       "artworkFile": "artwork/DDB-ATK-CORE-054.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-054__pivot-table-backfist__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-054__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-6-spinning-backfist",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -48421,16 +48334,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-015.png",
       "artworkFile": "artwork/DDB-DEF-CORE-015.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-015__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-26-evade-and-pivot",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -50535,34 +50448,29 @@
       "printedPowerLabel": null,
       "basePrintedPower": 3,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
       "artBrief": "A pop-up roundhouse springs from a folded paper tab; its blocked edge splashes one dark ink dot and curls toward the top of a tray. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
-      "counterplay": "It does not return itself or repeat a strike; the bounded poison can be cleansed.",
-      "decision": "The pop-up leaves an annoying ink mark after it is processed, whether the kick Hits or is Blocked.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After this kick resolves give the opponent 1 Ink Blot, including after a Block.",
+      "counterplay": "It does not return itself or repeat a strike; the bounded poison decays and can be cleansed.",
+      "decision": "It reopens: the pop-up leaves two ink marks after it is processed, whether the kick Hits or is Blocked.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "After this kick resolves give the opponent 2 Ink Blot, including after a Block.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "applyStatus",
               "target": "opponent",
-              "amount": 1,
+              "amount": 2,
               "status": "Ink Blot"
             }
           ]
@@ -51013,35 +50921,39 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
       "artBrief": "Alice, the illustration-only trainee in an ivory/slate-teal gi and rust sash, crouches into a straight punch with a large brick-red rubber stamp. Its face meets the paper dummy’s upper form-stack head; three blank sheets fly and its paper eyes tilt in alarm. Preserve the cast masters’ faces and material construction. Warm tactile paper, strong soft contact shadows, no playable fighter, aura, text or frame.",
-      "counterplay": "The extra draw is delayed and cannot be refreshed after consumption.",
-      "decision": "A priority stamp expedites the next delivery: existing Haste, not a repeat-strike procedure.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Gain Rush Order now: +2 Speed and one extra draw at your next Initiate.",
+      "counterplay": "Without your own Rush Order at declaration it is a plain Power-2 punch.",
+      "decision": "Escalated: a priority stamp hits harder when your own Rush Order is already on the docket.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Holding Rush Order from a Kata, declare this High punch at Power 4.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
+          "conditions": [
+            {
+              "kind": "hasStatus",
+              "target": "self",
+              "status": "Rush Order",
+              "amount": 1,
+              "operator": ">="
+            }
+          ],
           "action": "conditional",
           "target": "self",
           "then": [
             {
-              "action": "applyStatus",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
-              "status": "Rush Order"
+              "amount": 2,
+              "duration": "thisStrike"
             }
           ]
         }
@@ -51504,7 +51416,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -51513,18 +51425,13 @@
       "artBrief": "A punch-clock uppercut leaves one warm brown stamp on a paper dummy and one small pending clock tab for a follow-up. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "No repeat strike; the queued Power must be used this turn.",
       "decision": "The punch clock leaves a warm stamp and queues a bounded follow-up shift.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat give 1 Scorch and prepare +1 first-strike Power for your next Attack this turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -52768,16 +52675,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-070.png",
       "artworkFile": "artwork/DDB-ATK-CORE-070.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-070__raised-exception-elbow__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-070__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-38-upward-elbow",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -53300,7 +53207,7 @@
       "artBrief": "Bob makes a short jab using a rolled blank receipt strip, feeding one crumpled slip into the bottom of a tiny desk stack with his free hand. The paper dummy's upper sheet bends back just slightly from the light impact.",
       "counterplay": "Printed Power 1 makes the bonus easy to deny with a matching Defense.",
       "decision": "A small successful receipt earns a small buying-power return.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "On Hit gain 1 bonus Focus; a second copy this turn gives no second bonus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -53594,16 +53501,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-012.png",
       "artworkFile": "artwork/DDB-ATK-PPR-012.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-012__recycling-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-012__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -54032,7 +53939,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 3,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -54041,7 +53948,7 @@
       "artBrief": "The descending axe kick splits a cardboard helmet seam while a spare folded corner beneath the target shows the alternative of creasing its next layer. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The Power mode leaves no setup; Crumpled needs a qualifying Hit to pay off.",
       "decision": "Redundancy is a spare crease: choose immediate striking Power or a vulnerability that can survive a Block.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose Power 4 now, or Power 3 plus 1 Crumpled on the opponent before the strike.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -54075,12 +53982,7 @@
             }
           ],
           "id": "shared-ability-1",
-          "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          }
+          "trigger": "onAttackDeclared"
         }
       ],
       "playWindows": null,
@@ -54384,7 +54286,7 @@
       "artBrief": "Alice drives a padded elbow toward Bob's thick practice folder while holding one small brass deposit token over a return tray. The token visibly has a return route to her open hand if the pad stops the elbow.",
       "counterplay": "Only 1 bonus Focus is returned, once per turn; no extra Attack or Hit is created.",
       "decision": "The elbow’s small deposit is refunded when its paperwork is processed, even after a Block.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the elbow resolves gain 1 bonus Focus in addition to normal printed Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -54757,33 +54659,28 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
         "ILL-DUMMY"
       ],
       "artBrief": "Bob delivers a low side kick to one large paper dummy while a fan of tiny blank reply envelopes gently bumps two smaller distant paper dummies. The main impact dominates; each dummy has its normal post and no limbs.",
-      "counterplay": "It is priced for multiplayer scope and has a documented shared engine target gap.",
-      "decision": "The reply reaches every opposing active fighter once, without hitting benches or creating more Attacks.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "In a three-player fight, each opposing active fighter loses 1 HP directly after the main strike.",
+      "counterplay": "Direct damage is not a Hit and gives no Momentum; the kick itself is a modest Power 2.",
+      "decision": "The reply lands on the opponent once more after the kick. Intended design (engine gap, R9): each opposing active fighter, excluding benches, once a shared multi-opponent target exists.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "After the kick resolves, Hit or Blocked, the opponent loses 1 HP directly.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "loseHP",
-              "target": "allOpponents",
+              "target": "opponent",
               "amount": 1
             }
           ]
@@ -54791,7 +54688,7 @@
       ],
       "playWindows": null,
       "runtimeNotes": [
-        "Shared adapter gaps: loseHP target allOpponents"
+        "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
       "bossGuard": null,
       "stageStats": null,
@@ -55253,16 +55150,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-002.png",
       "artworkFile": "artwork/DDB-DEF-CORE-002.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-002__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-defense-002-after-hours-counterform",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -55355,7 +55252,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 1,
       "triggerLabel": "ON PLAY / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -55364,19 +55261,13 @@
       "artBrief": "A low return-address thrust sends an ink-spotted blank envelope toward the dummy while one crumpled waste sheet waits in its outbound tray. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "It removes only one of your Ink Blot; the opposing mark still follows normal caps and decay.",
       "decision": "Return unwanted ink to the mail stream: clear one of your stacks and post a fresh mark on the opponent.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Remove 1 of your Ink Blot before combat; afterward give the opponent 1 Ink Blot.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -55391,12 +55282,6 @@
         {
           "id": "shared-ability-2",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-2"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -55588,7 +55473,7 @@
       "artBrief": "Bob sends a straight punch toward Alice's padded guard while a curved paper invoice arrow transfers one blank strength voucher from her side to his glove. Their own gi colors remain fixed; no exchange of bodies or faces.",
       "counterplay": "Denied is capped at one and does not reduce their bonus Focus.",
       "decision": "Reverse the bill by denying their next printed Focus point while adding one to your budget.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "As this is played, give Denied and gain 1 bonus Focus; resolve the ordinary strike afterward.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -55664,40 +55549,29 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-FORM",
         "ILL-DUMMY"
       ],
       "artBrief": "The anonymous paper form makes a flowing crescent kick around one freestanding small revolving-door panel toward the paper dummy. Two clear gate heights, one smooth circular motion, no room or duplicate extra limbs.",
-      "counterplay": "Only one Crumpled is removed and unused preparation expires at this turn’s Hide.",
-      "decision": "The revolving door shakes off one crease and carries the fighter into the next Attack.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After combat remove 1 of your Crumpled and prepare +1 first-strike Power for the next Attack this turn.",
+      "counterplay": "Unused preparation expires at this turn’s Hide; a Reversal does not use it.",
+      "decision": "The revolving door keeps spinning and carries the fighter into the next Attack.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "After combat prepare +2 first-strike Power for your next Attack this turn.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
-              "action": "removeStatus",
-              "target": "self",
-              "amount": 1,
-              "status": "Crumpled"
-            },
-            {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
+              "amount": 2,
               "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
@@ -57052,16 +56926,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-053.png",
       "artworkFile": "artwork/DDB-ATK-CORE-053.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-053__rubber-band-snap-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-053__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-10-snap-front-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -57947,16 +57821,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-051.png",
       "artworkFile": "artwork/DDB-ATK-CORE-051.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-051__second-opinion-straight__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-051__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-attack-003-second-opinion-straight",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -59453,7 +59327,7 @@
       "artBrief": "Alice leans over a tiny reception counter, delivering a controlled padded knee toward Bob's practice pad while pulling an old folded service ticket from an outgoing tray. Bob recognizes the ticket with embarrassed alarm.",
       "counterplay": "It must Hit; healing is capped by maximum HP.",
       "decision": "A successful service ticket earns a small repair to the fighter’s HP.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 10 HP, land the knee to recover to 12 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -59523,7 +59397,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -59532,18 +59406,13 @@
       "artBrief": "Bob solemnly palm-strikes a crumpled blank bad-habit sheet through a little office shredding slot mounted on the paper dummy's upper pad. His expression is politely formal; one small farewell envelope sits nearby.",
       "counterplay": "The Junk must already be in your hand. Declining uses this turn’s offered opportunity.",
       "decision": "Severance permanently shreds one unwanted form through the owner-approved shared Junk-removal effect.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat you may destroy one Junk from hand; this grants no Bad Habit Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -59736,16 +59605,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-005.png",
       "artworkFile": "artwork/DDB-ATK-PPR-005.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-005__sharp-memo__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-005__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -60296,16 +60165,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-064.png",
       "artworkFile": "artwork/DDB-ATK-CORE-064.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-064__shredder-vortex-crescent__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-064__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-21-tornado-crescent-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -61417,16 +61286,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-006.png",
       "artworkFile": "artwork/DDB-ATK-PPR-006.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-006__slip-sweep__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-006__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -63306,16 +63175,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-069.png",
       "artworkFile": "artwork/DDB-ATK-CORE-069.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-069__staple-lifter-uppercut__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-069__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-8-uppercut",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -63686,14 +63555,14 @@
         },
         {
           "label": "Zone",
-          "value": "Mid",
+          "value": "Any",
           "role": "zone"
         }
       ],
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -63702,18 +63571,13 @@
       "artBrief": "A downward stapler hammerfist pins one blank form at the dummy torso, with a single staple and a clear Mid lane. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "A shared token, not a new zone permission; it can be pulled by the normal discard choice.",
       "decision": "The stapler records the actual strike’s lane, without an already-stapled replacement branch.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After a Mid strike apply Stapled recording Mid; a legal changed zone would be the recorded zone instead.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "Declare it Low, and after the strike apply Stapled recording Low; declared High, it records High.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -65107,8 +64971,8 @@
       ],
       "printedPowerLabel": null,
       "basePrintedPower": 1,
-      "triggerLabel": "AFTER STRIKE / AFTER STRIKE",
-      "limitLabel": "ONCE / TURN · ONCE / TURN",
+      "triggerLabel": "AFTER STRIKE",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -65117,19 +64981,13 @@
       "artBrief": "The swivel-chair kick sends a tiny cup spill under the paper dummy while its rolling seat points toward a higher follow-up lane. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "The low printed Power is modest and the prepared bonus expires this turn.",
       "decision": "The chair spills a cup and rolls into a follow-up, using Wet Floor and a bounded next-Attack bonus.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the kick, give Wet Floor and prepare +1 first-strike Power for your next Attack.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-1"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -65138,21 +64996,7 @@
               "target": "opponent",
               "amount": 1,
               "status": "Wet Floor"
-            }
-          ]
-        },
-        {
-          "id": "shared-ability-2",
-          "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog",
-            "ability": "shared-ability-2"
-          },
-          "action": "conditional",
-          "target": "self",
-          "then": [
+            },
             {
               "action": "modifyAttackPower",
               "target": "self",
@@ -67228,16 +67072,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-066.png",
       "artworkFile": "artwork/DDB-ATK-CORE-066.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-066__three-copy-round-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-066__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-28-triple-round-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -67323,16 +67167,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-062.png",
       "artworkFile": "artwork/DDB-ATK-CORE-062.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-062__three-gate-tour__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-062__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "v20-attack-002-three-gate-tour",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -67464,7 +67308,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -67473,18 +67317,13 @@
       "artBrief": "Alice drives a giant three-hole punch squarely into three cardboard armor layers strapped to the paper dummy's torso. Three neat circular paper plugs pop out; the dummy has a scandalized folded mouth. No gore or damaged body.",
       "counterplay": "It removes Barrier, not Armor or Character DEF; it is inefficient against an unprotected target.",
       "decision": "Three holes breach exactly three finite protective layers before damage.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Remove up to 3 existing Barrier before the strike; no piercing or Armor bypass is implied.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onAttackDeclared",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -68442,16 +68281,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-063.png",
       "artworkFile": "artwork/DDB-ATK-CORE-063.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-063__three-stamp-roundhouse__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-063__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-537-three-stamp-roundhouse",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -69023,16 +68862,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-PPR-001.png",
       "artworkFile": "artwork/DDB-ATK-PPR-001.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-PPR-001__toaster-uppercut__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-PPR-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": null,
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -70058,16 +69897,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-001.png",
       "artworkFile": "artwork/DDB-DEF-CORE-001.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-001__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-542-accordion-folder-guard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -70140,16 +69979,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-067.png",
       "artworkFile": "artwork/DDB-ATK-CORE-067.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-067__turn-the-page-side-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-067__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-attack-27-turning-side-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -70259,16 +70098,16 @@
       "cardTypeForPlay": "Attack",
       "artwork": "/artwork/DDB-ATK-CORE-068.png",
       "artworkFile": "artwork/DDB-ATK-CORE-068.png",
-      "framePng": "attacks/output/rebuilt/DDB-ATK-CORE-068__turnstile-side-kick__new.png",
-      "comparisonPng": "attacks/output/comparisons/DDB-ATK-CORE-068__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "technique-deck-533-turnstile-side-kick",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -70483,7 +70322,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -70493,8 +70332,8 @@
       "artBrief": "Bob makes a straight padded punch toward the paper dummy while Alice holds two clearly different authorization props beside him: a blank punch ticket and a protective folder. Two brass check-shaped paper tabs, no lettering or digits.",
       "counterplay": "Both statuses must be present at declaration; cleansing either setup denies the bonus.",
       "decision": "Two visible permissions authorize the punch: your Rush Order and their Crumpled state.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With your Rush Order and their Crumpled, this strike gets +2 Power.",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "example": "With your Rush Order and their Crumpled, this strike gets +3 Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -70516,18 +70355,13 @@
               "operator": ">="
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "duration": "thisStrike"
             }
           ]
@@ -70555,16 +70389,16 @@
       "cardTypeForPlay": "Defense",
       "artwork": "/artwork/DDB-DEF-CORE-012.png",
       "artworkFile": "artwork/DDB-DEF-CORE-012.png",
-      "framePng": "defenses/output/rebuilt/DDB-DEF-CORE-012__two-forearm-filing__new.png",
-      "comparisonPng": "defenses/output/comparisons/DDB-DEF-CORE-012__comparison.png",
+      "framePng": null,
+      "comparisonPng": null,
       "sourceInternalId": "techniques-defense-8-double-forearm-guard",
       "identityKey": "catalogId",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
-      "catchupDeliverablesReady": true,
+      "renderedModelMatches": false,
+      "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "BUY",
@@ -71108,7 +70942,7 @@
       "statRail": [
         {
           "label": "Power",
-          "value": 2,
+          "value": 3,
           "role": "power"
         },
         {
@@ -71118,9 +70952,9 @@
         }
       ],
       "printedPowerLabel": null,
-      "basePrintedPower": 2,
+      "basePrintedPower": 3,
       "triggerLabel": "AFTER STRIKE",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB",
@@ -71129,18 +70963,13 @@
       "artBrief": "A low under-desk knee folds a spare practice Kata sheet against a small warm desk vent, leaving one browned corner on the dummy. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
       "counterplay": "Scorch is bounded and can be cleansed; this grants no special Defense restriction.",
       "decision": "The under-desk vent leaves one small burn after the knee, without a hidden fuel reservation.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After resolution give 1 Scorch, following the existing two-Honor timer.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "afterResolve",
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -71801,7 +71630,7 @@
       "printedPowerLabel": null,
       "basePrintedPower": 2,
       "triggerLabel": "ON PLAY",
-      "limitLabel": "ONCE / TURN",
+      "limitLabel": "NO LIMIT",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -71810,7 +71639,7 @@
       "artBrief": "Alice launches a two-foot dropkick from a small wheeled step ladder toward the paper dummy's torso; loose blank promotion forms flutter upward. The ladder is visibly low and safe, her ambitious expression absurdly determined.",
       "counterplay": "Playing it first leaves printed Power 2.",
       "decision": "Upward mobility rewards building momentum through an actual earlier Attack, with no special Tempo multiplier.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "As your second or later Attack this turn, its first strike gets +2 Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
@@ -71824,11 +71653,6 @@
               "operator": ">="
             }
           ],
-          "limit": {
-            "per": "turn",
-            "count": 1,
-            "scope": "playerAndCatalog"
-          },
           "action": "conditional",
           "target": "self",
           "then": [
@@ -74435,7 +74259,7 @@
       "artBrief": "Alice makes a broad earnest swing with a floppy rolled blank practice form toward the square paper dummy. Her other connected hand presents exactly one plain small brass purchasing disk on the open palm, conveying buying power versus swing power; the disk is NOT falling as a payment. Exactly one swing, one disk, two arms. Dummy is the original square paper training target, accordion torso/post/square base and no limbs.",
       "counterplay": "The ability is shared across copies once per turn, and its flexible zone begins at only Power 1.",
       "decision": "Choose buying power or swing power with one shared choice. Either total2Focus/Power1, or total1Focus/Power2, before other modifiers; Any zone follows core declaration rules.",
-      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+      "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose its legal zone normally. The Focus option totals 2 Focus and printed Power 1; the Power option totals 1 Focus and Power 2, before other modifiers.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [

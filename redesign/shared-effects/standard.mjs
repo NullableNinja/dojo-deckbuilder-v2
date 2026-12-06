@@ -35,23 +35,25 @@ export function effectText(e){
   default:throw Error('Text renderer not implemented for shared verb '+e.verb+'; flag the shared gap');
  }
 }
-function conditionText(c){
+const ordinal=n=>n+({1:'st',2:'nd',3:'rd'}[n]??'th');
+function conditionText(c,card){
  switch(c.is){
   case 'targetHasStatus':return `the opponent has ${c.amount??1} or more ${c.status}`;
   case 'selfHasStatus':return `you have ${c.amount??1} or more ${c.status}`;
   case 'firstAttackThisTurn':return 'this is your first Attack this turn';
-  case 'attacksThisTurn':return `you have played at least ${c.amount} Attacks this turn`;
+  case 'attacksThisTurn':return card?.subtype==='Attack'?`this is your ${ordinal(c.amount)} or later Attack this turn`:`you have played at least ${c.amount} Attacks this turn`;
   case 'hasEquipment':return `${c.target==='opponent'?'the opponent has':'you have'} ${c.equipmentType==='Any'?'permanent Equipment':'an equipped '+c.equipmentType}`;
   case 'attackZone':return 'this Attack is '+c.zone;
   case 'hpAtMostHalf':return 'you have half your maximum HP or less';
-  case 'handSizeAtMost':return `you have ${c.amount} or fewer cards in hand`;
+  case 'handSizeAtMost':return c.amount===0?'you have no cards in hand':`you have ${c.amount} or fewer cards in hand`;
+  case 'handSizeAtLeast':return `you have ${c.amount} or more cards in hand`;
   default:throw Error('Undeclared shared condition '+c.is);
  }
 }
 export function rulesText(card){
  if(!card.abilities.length)return card.coreReminder??'No additional effect.';
- const names={onPlay:'As you play this',onHit:'On Hit',onBlock:'On Block',afterStrike:'After this Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
- return card.abilities.map(a=>`${names[a.when]}: ${a.if?.length?'if '+a.if.map(conditionText).join(' and ')+', ':''}${a.do.map(effectText).join('; then ')}. ${a.limit?limitText[a.limit]:''}`.trim()).join(' ');
+ const names={onPlay:'As you play this',onHit:'On Hit',onBlock:'On Block',afterStrike:card.subtype==='Attack'?'After this Attack resolves':'After the Attack resolves',startOfYell:'At the start of your Yell',onHide:'At your Hide',reaction:'In the Reaction window',onEquip:'When equipped',whileEquipped:'While equipped',onKO:'On KO'};
+ return card.abilities.map(a=>`${names[a.when]}: ${a.if?.length?'if '+a.if.map(c=>conditionText(c,card)).join(' and ')+', ':''}${a.do.map(effectText).join('; then ')}. ${a.limit?limitText[a.limit]:''}`.trim()).join(' ');
 }
 function compileCondition(c,card,ability){
  switch(c.is){
@@ -62,6 +64,7 @@ function compileCondition(c,card,ability){
   case 'attackZone':return {kind:'attackZone',value:c.zone};
   case 'hpAtMostHalf':return {kind:'currentHPAtMostHalfMax',target:'self',compare:'2*currentHP<=maxHP'};
   case 'handSizeAtMost':return {kind:'handSizeAtDeclaration',value:c.amount,operator:'<='};
+  case 'handSizeAtLeast':return {kind:'handSizeAtDeclaration',value:c.amount,operator:'>='};
   default:throw Error('Shared condition adapter absent: '+c.is);
  }
 }
@@ -99,25 +102,41 @@ export function compile(card){
   return {...common,action:'conditional',target:'self',then:a.do.map(compileEffect)};
  });
 }
-function effectPrice(e,provisional={}){
- if(e.verb==='chooseOne')return Math.max(...e.options.map(x=>effectPrice(x,provisional)));
+// Lead rulings R1-R10 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
+const familyBase={Attack:0,Defense:0,Kata:2}; // R1: Attack/Defense base 0; Kata unchanged.
+const hardConditions=c=>c.is==='hpAtMostHalf'||(c.is==='handSizeAtMost'&&c.amount===0);
+// R2/R6: onHit (and, by symmetry, a Defense's onBlock) counts as one condition. 0.8 for one easy condition; 0.6 for two, or one hard.
+export function conditionFactor(a){
+ const n=(a.if?.length??0)+(['onHit','onBlock'].includes(a.when)?1:0);
+ return n===0?1:n>=2||(a.if??[]).some(hardConditions)?.6:.8;
+}
+// R4: removing stacks is priced as conditional unless the ability's own condition guarantees them.
+const guaranteed=(e,a)=>(a.if??[]).some(c=>c.status===e.status&&c.is===((e.target??'self')==='self'?'selfHasStatus':'targetHasStatus')&&(c.amount??1)>=e.amount);
+function effectPrice(e,card,a,provisional={}){
+ if(e.verb==='chooseOne')return Math.max(...e.options.map(x=>effectPrice(x,card,a,provisional)))+.5; // R4: best option + 0.5.
  if(e.verb==='discard')return 0; // No unapproved discount for a mandatory discard.
+ if(e.verb==='dealDamage')return (card.subtype==='Defense'?1:1.5)*e.amount; // R4: counter damage 1; own-turn direct damage 1.5.
+ if(e.verb==='removeStatus')return e.amount*(guaranteed(e,a)?1:.6);
  const supplied=e.verb==='applyStatus'?({Scorch:1.5,Laminate:2,'Rush Order':1.5}[e.status]??1):e.verb==='modifyAttackPower'&&e.appliesTo!=='nextAttack'?1:price[e.verb];
  const unit=supplied??provisional[e.verb];
  assert.ok(Number.isFinite(unit),'No supplied price for '+e.verb+'; requires an explicit exception');
  return unit*Math.abs(e.amount);
 }
+const tidy=n=>Math.round(n*1000)/1000;
 export function costCheck(card){
  if(card.subtype==='Junk')return {arithmetic:'Junk: no purchased stat or ability',marketEquivalent:0,printedAcquisitionCost:null,exception:'Fixed starter-only Junk; not a Market purchase.'};
- const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=({Attack:1,Defense:1,Kata:2}[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?.5:0;
+ const stat=Number(card.stats?.[statNames[card.subtype]]??0),base=(familyBase[card.subtype]??card.provisionalBase),zone=card.zone==='Any'?.5:0;
  assert.ok(Number.isFinite(base),'No published family base; declare a provisional base and explicit exception');
  const provisional=card.provisionalPrices??{},premium=card.provisionalScopePremium??0;
  if(Object.keys(provisional).length||premium||card.provisionalBase!==undefined)assert.ok(card.pricingException,'Every unsupplied price needs an explicit provisional exception');
  for(const [verb,value] of Object.entries(provisional)){assert.ok(verbs.includes(verb)&&price[verb]===undefined&&verb!=='applyStatus'&&verb!=='modifyAttackPower','Cannot override a supplied price');assert.ok(Number.isFinite(value)&&value>=0);}
- const effects=card.abilities.map(a=>({when:a.when,base:a.do.reduce((n,e)=>n+effectPrice(e,provisional),0),conditionFactor:a.if?.length?.8:1}));
- const effectTotal=effects.reduce((n,a)=>n+a.base*a.conditionFactor,0),raw=base+stat+zone+effectTotal+premium,rounded=Math.ceil(raw);
+ const effects=card.abilities.map(a=>({when:a.when,base:tidy(a.do.reduce((n,e)=>n+effectPrice(e,card,a,provisional),0)),conditionFactor:conditionFactor(a)}));
+ const effectTotal=tidy(effects.reduce((n,a)=>n+a.base*a.conditionFactor,0)),raw=tidy(base+stat+zone+effectTotal+premium),rounded=Math.ceil(raw);
  return {base,stat,zone,effects,total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} stat + ${zone} zone + ${effectTotal} effects${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,...(card.starterCopies?{printedAcquisitionCost:null,exception:'Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase.'}:{printedAcquisitionCost:rounded}),...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
 }
+// R3/R5: what counts as a renewable resource (needs a limit) and what counts as card draw.
+export const renewable=e=>e.verb==='chooseOne'?e.options.some(renewable):['draw','gainFocus','heal','ready','returnFromDiscard','searchDeck'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
+const drawLike=e=>e.verb==='chooseOne'?e.options.some(drawLike):['draw','searchDeck','returnFromDiscard'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 export function validate(card){
  assert.ok(card.catalogId&&card.name&&card.type&&card.subtype,'Card identity incomplete');
  assert.ok(Array.isArray(card.abilities),'Abilities must be explicit data');
@@ -126,7 +145,11 @@ export function validate(card){
  const check=e=>{
   assert.ok(verbs.includes(e.verb),'Unknown verb '+e.verb);
   assert.ok(targets.includes(e.target??'self'),'Unknown target');
+  assert.ok(['self','opponent'].includes(e.target??'self'),'R9: only self/opponent targets run today; list a wider target as an engine gap');
   if(e.duration)assert.ok(durations.includes(e.duration),'Unknown duration');
+  if(e.verb==='modifyGuard')assert.equal(e.duration??'thisStrike','thisStrike','Only this-strike Guard has an adapter; a longer duration is an engine gap');
+  if(e.verb==='modifyAttackPower')assert.equal(e.duration??'thisStrike',e.appliesTo==='nextAttack'?'thisTurn':'thisStrike','Power modifiers adapt this strike, or the next Attack this turn');
+  if(card.subtype==='Attack'&&e.verb==='removeStatus'&&(e.target??'self')==='self')assert.ok(!['Laminate','Stapled','Crumpled','Wet Floor'].includes(e.status),'R8: an Attack cannot visibly cleanse '+e.status+' from yourself');
   if(e.verb==='chooseOne'){assert.equal(e.options.length,2);e.options.forEach(x=>{assert.notEqual(x.verb,'chooseOne');check(x);});}
   else assert.ok(Number.isInteger(e.amount)&&(['modifyAttackPower','modifyGuard'].includes(e.verb)?e.amount!==0:e.amount>0),'A nonzero signed modifier or positive integer amount is required');
   if(e.status)assert.ok(statuses[e.status],'Unknown status '+e.status);
@@ -139,8 +162,12 @@ export function validate(card){
  for(const a of card.abilities){
   assert.ok(triggers.includes(a.when),'Unknown trigger');assert.ok(a.do.length<=max,'Effect budget exceeded');
   assert.ok(!a.limit||limits.includes(a.limit),'Unknown limit');a.do.forEach(check);
-  if(a.do.some(e=>['draw','gainFocus','ready','chooseOne','searchDeck','returnFromDiscard','destroyJunk'].includes(e.verb)))assert.ok(a.limit,'Renewable resource ability requires a limit');
+  if(a.do.some(renewable))assert.ok(a.limit,'R3: renewable resource ability requires a limit');
+  else if(!card.starterCopies)assert.ok(!a.limit,'R3: non-renewable abilities carry no limit, so a second copy works: '+card.catalogId);
  }
+ const priced=costCheck(card);
+ // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
+ if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>conditionFactor(a)===1&&a.do.some(drawLike)),'R5: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);
- return {text:rulesText(card),effectProgram,costCheck:costCheck(card),runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
+ return {text:rulesText(card),effectProgram,costCheck:priced,runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
 }

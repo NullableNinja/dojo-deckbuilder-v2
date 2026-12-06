@@ -47,8 +47,8 @@ test('the notary inks even when its strike is Blocked',()=>{
 test('both Swivel-Chair abilities resolve, and the follow-up bonus is finite',()=>{
  const {game,me,them}=setup();playAttack(game,me,'DDB-ATK-CORE-007');assert.equal(game.statusStacks(them,'Wet Floor'),1);playAttack(game,me,'DDB-STA-CORE-003');assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value,1);
 });
-test('the first draft draws and inks from the same card play',()=>{
- const {game,me,them}=setup();const before=me.hand.length;playAttack(game,me,'DDB-ATK-CORE-025');assert.equal(me.hand.length,before+1);assert.equal(game.statusStacks(them,'Ink Blot'),1);
+test('the first draft draws only as the first Attack this turn',()=>{
+ for(const previous of [false,true]){const {game,me}=setup();if(previous)playAttack(game,me,'DDB-STA-CORE-003');const before=me.hand.length;playAttack(game,me,'DDB-ATK-CORE-025');assert.equal(me.hand.length,before+(previous?0:1));}
 });
 test('return-address cleansing does not suppress its outgoing poison',()=>{
  const {game,me,them}=setup();game.giveStatus(me,'Ink Blot',1);playAttack(game,me,'DDB-ATK-CORE-046');assert.equal(game.statusStacks(me,'Ink Blot'),0);assert.equal(game.statusStacks(them,'Ink Blot'),1);
@@ -59,6 +59,6 @@ test('a wounded support headbutt heals and gives its Barrier',()=>{
 for(const [choice,focusBonus,powerBonus] of [['Focus',2,0],['Power',0,2]])test('overhead allocation '+choice+' mode is selected by its player',()=>{
  const {game,me}=setup();const before=me.focus;playAttack(game,me,'DDB-ATK-CORE-039',new RegExp(choice));assert.equal(me.focus,before+1+focusBonus);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Effect')?.value??0,powerBonus);
 });
-test('unsupported all-opponent targeting is excluded from digital dealing, with no single-opponent fallback',()=>{
- assert.ok(!data.byId.has('DDB-ATK-CORE-014'));assert.ok(data.secondPrinting.support.find(c=>c.catalogId==='DDB-ATK-CORE-014').reasons.includes('loseHP target allOpponents'));
+test('Reply-All is dealt with its working single-opponent effect (multi-opponent target is a reported engine gap)',()=>{
+ assert.ok(data.byId.has('DDB-ATK-CORE-014'));assert.deepEqual(data.secondPrinting.support.find(c=>c.catalogId==='DDB-ATK-CORE-014').reasons??[],[]);
 });

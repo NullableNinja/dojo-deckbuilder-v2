@@ -10,9 +10,9 @@
   "retained": 41,
   "currentIllustrations": 303,
   "artRevisions": 288,
-  "matchingCardPngs": 303,
+  "matchingCardPngs": 253,
   "obsoleteActiveTerms": 0,
-  "canonicalSha256": "3c1ad654d2c96cc3b4f24d49fb1a7b371a404ee18bf8e3fd390c60aeff327935",
+  "canonicalSha256": "02560a69d96c05eb09c303380b4c62fd0969c69b9e30a9bc0e0cd605caed6e9c",
   "fieldsChecked": [
     "name",
     "rules",

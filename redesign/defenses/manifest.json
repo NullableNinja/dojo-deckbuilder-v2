@@ -2,7 +2,7 @@
   "version": "Paper-Fu full-library review 03",
   "category": "Defense",
   "artifactStatus": "All category designs and illustration files present; render/QA evidence governs readiness",
-  "completedArtwork": 53,
+  "completedArtwork": 36,
   "total": 53,
   "existing": 50,
   "candidates": 3,
@@ -11,7 +11,7 @@
   "newIllustrationsGenerated": 49,
   "reusedPrototypeIllustrations": 2,
   "provisionalReusedIllustrations": 2,
-  "pendingFreshIllustrations": 0,
+  "pendingFreshIllustrations": 17,
   "presentation": "User approved tinted hybrid frame and card-only cast; individual category review pending",
   "canonical": {
     "remote": "https://github.com/NullableNinja/dojo-deckbuilder.git",
@@ -59,24 +59,23 @@
         "cost": 4,
         "focus": 1,
         "timing": "Reaction",
-        "zone": "High / Mid",
+        "zone": "High",
         "guard": 2,
         "tags": [
           "Guard",
-          "Ongoing",
-          "Copies"
+          "Barrier"
         ],
         "archetypes": [
           "Fortress",
           "Multi-Attack Defense"
         ],
-        "triggerLabel": "AFTER DEFENDING",
-        "limitLabel": "TWO SPARE COPIES",
-        "rules": "After this Attack resolves, keep this in play with 2 copy tokens. Before your next Initiate, each High or Mid Attack targeting that fighter consumes 1 copy for +1 Guard. Discard this when empty or at your next Initiate.",
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "NO LIMIT",
+        "rules": "After the Attack resolves: gain 2 Barrier.",
         "reminder": "The first defense uses printed Guard 2. The two copies grant Guard 1 each and are not additional Defense card plays.",
         "flavor": "One copy for you, one for me, one for the incident report.",
-        "decision": "One original and two copies: spend one Defense now to cover a sequence of later attacks with smaller paper guards.",
-        "weakness": "Low Attacks bypass all three sheets. The copies expire at your next Initiate and cannot be saved indefinitely.",
+        "decision": "One original and two copies: the parry meets this strike and leaves two Barrier layers for the rest of the sequence.",
+        "weakness": "Barrier absorbs strike damage only and expires at your next-turn Hide.",
         "artCastIds": [
           "ILL-BOB",
           "ILL-ALICE"
@@ -84,8 +83,8 @@
         "artMode": "scene",
         "artBrief": "Bob fans three carbon-copy forms against a padded practice strike from Alice. The first sheet meets the strike and the other two are clearly held in reserve. Preserve Bob’s broad silhouette and Alice’s lean outline and slate-teal sleeves. Three separated paper planes and heavy soft layer shadows communicate the three-use joke; no playable fighter or labels.",
         "artFile": "001-art-v1.png",
-        "example": "Auntie Parry has DEF 4. Against a High strike of 7, printed Guard 2 leaves 1 damage. A later High 5 is stopped by a copy; a later Mid 6 deals 1 through the last copy.",
-        "ruling": "Each eligible later Attack automatically consumes one copy before the Reaction Window; its +1 Guard adds to any legal Defense played. The copies protect the original defending fighter and are discarded if that fighter is KO’d. Copies grant no Defense XP or new Reversal entitlement by themselves. Defense Practice creates no copies. A repeated strike of an already declared Attack does not consume a copy; later actual Attack declarations do. Copy tokens are ongoing Guard, not extra Defense plays or free Reversals. A fully absorbed later strike can Block and create pressure; the token does not exempt its fighter from Stagger. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
+        "example": "Defend a High Attack, then gain 2 Barrier whether or not it Blocked; the next 2 strike damage is absorbed.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "exampleCheck": {
           "kind": "copies",
           "def": 4,
@@ -99,31 +98,87 @@
         "approvedPrototype": true,
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V2 PLAYTEST",
         "parentReviewPending": false,
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "afterResolve",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "triplicateCopies",
-              "copies": 2,
-              "zones": [
-                "High",
-                "Mid"
-              ],
-              "guardPerCopy": 1,
-              "expires": "nextInitiate",
-              "differentFutureAttack": true
-            }
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 2,
+                "status": "Barrier"
+              }
+            ]
           }
         ],
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "afterStrike",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 2,
+                "target": "self",
+                "status": "Barrier"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "afterStrike",
+              "base": 2,
+              "conditionFactor": 1
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-001_accordion-folder-guard.webp",
       "originalImageSha256": "bbc3fa6d38cb0840577b60d1f39d1b1c19b83b1691c9a4c50edddf729685253c",
@@ -131,11 +186,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-001__triplicate-parry__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-001__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "266803b3436c4c2687ed0cc6a4e74b28acacf15d7dd5902ecbcc51c75851b5d9",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -166,24 +221,23 @@
         "cost": 4,
         "focus": 1,
         "timing": "Reaction",
-        "zone": "Any",
-        "guard": 1,
+        "zone": "Mid",
+        "guard": 2,
         "tags": [
           "Guard",
-          "Counter",
           "Direct Damage"
         ],
         "archetypes": [
           "Counter",
-          "Anti-Heavy Strike"
+          "Direct Damage"
         ],
-        "triggerLabel": "IF BLOCKED",
-        "limitLabel": "RETURN MAX 3",
-        "rules": "If this Blocks, deal direct damage to the attacker equal to the Attack card's printed Power, to a maximum of 3.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "NO LIMIT",
+        "rules": "On Block: deal 2 direct damage to the opponent.",
         "reminder": "Return the sender's printed package, not Character ATK, Weapon bonuses or temporary modifiers.",
         "flavor": "Delivery attempted. Recipient became the package.",
-        "decision": "Build enough protection to return a large printed attack to its sender; its own printed Power determines the returned damage.",
-        "weakness": "Guard 1 needs help against large attacks. A low-printed-power attack boosted by ATK or Weapons sends very little back.",
+        "decision": "Delivery attempted: when the Mid Block holds, the attacker receives a 2-damage return parcel.",
+        "weakness": "It must Block outright; direct damage is not a Hit and gives no Momentum.",
         "artCastIds": [
           "ILL-ALICE",
           "ILL-BOB"
@@ -191,8 +245,8 @@
         "artMode": "scene",
         "artBrief": "Alice catches Bob’s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice’s calm expression contrasts with Bob’s startled raised eyebrow. A single curved paper arrow can clarify direction. Use the recurring human masters, ivory/manila layers and brick-red accents, strong soft shadows, no text or playable fighter.",
         "artFile": "002-art-v1.png",
-        "example": "Trash Panda's DEF 4 plus Guard 1 Blocks Ink Fist's Basic Jab: printed power 2 + ATK 3 = 5. Return to Sender deals 2 direct damage to Ink Fist.",
-        "ruling": "Resolve this counter before the normal optional Reversal. It opens no new Attack or Defense window. A copied Power value on Follow-up Memo counts as its substituted printed Power for this combat; no numeric printed Power otherwise means 0. The reflected amount is direct damage, not an Attack/counterattack. Only the original Block charges8Momentum; do not also award12 for a fake counter or5 for direct damage. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
+        "example": "Block a Mid strike to make the attacker lose 2 HP directly.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "exampleCheck": {
           "kind": "return",
           "attackTotal": 5,
@@ -204,26 +258,85 @@
         "approvedPrototype": true,
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "identityFooter": "COMBAT V2 PLAYTEST",
         "parentReviewPending": false,
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "returnPrintedPowerAsDirectDamage",
-              "numericPrintedPowerOnly": true,
-              "cap": 3,
-              "notMomentum": true
-            }
+            "then": [
+              {
+                "action": "loseHP",
+                "target": "opponent",
+                "amount": 2
+              }
+            ]
           }
         ],
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "dealDamage",
+                "amount": 2,
+                "target": "opponent"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-002_after-hours-counterform.webp",
       "originalImageSha256": "85e205242d8e4c9844480e1f87645455bbcb252f68bfa4f483067dc4d6e9ca3e",
@@ -231,11 +344,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-002__return-to-sender__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-002__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "7a110b2a9fce92a93986730e2f3d1ccc62591500a9b9954f901ddb4f1d82b194",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -263,14 +376,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-003",
         "name": "Asset-Register Brace",
         "type": "Defense",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
         "guard": 2,
-        "zone": "Mid / Low",
+        "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "AUDIT TWO ASSETS",
-        "rules": "You may exhaust up to 2 ready permanent items for +1 Guard each. If this Blocks, gain 1 Barrier. Those items remain exhausted.",
+        "triggerLabel": "ON PLAY / ON BLOCK",
+        "limitLabel": "NO LIMIT · NO LIMIT",
+        "rules": "As you play this: if you have permanent Equipment, this strike gets +1 Guard. On Block: gain 1 Barrier.",
         "flavor": "Every asset must demonstrate its ability to stop a foot.",
         "artBrief": "Bob braces low behind an inventory clipboard while two small equipped office props, a folder shield and a stapler holster, tilt sideways. Alice delivers a controlled low padded kick. A tiny wooden abacus has exactly two beads moved; no text.",
         "artCastIds": [
@@ -280,46 +393,145 @@
         "artMode": "scene",
         "tags": [
           "Equipment",
-          "Resource Defense"
+          "Barrier"
         ],
         "archetypes": [
           "Equipment",
-          "Resource Defense"
+          "Fortress"
         ],
-        "decision": "Commit real item uses to strengthen this Block, accepting wear and exhaustion in exchange for a later Barrier.",
-        "weakness": "Both support items stay exhausted even on a Block and take their qualifying quality wear.",
-        "ruling": "Pay each item activation before receiving Guard. Each item contributes one qualifying use to this Attack action; natural wear is deduplicated by instance and action and settles after all riders. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Exhaust two ready items to raise Guard from two to four. A Block grants one Barrier for later strikes; the items stay exhausted.",
+        "decision": "Every registered asset helps stop the foot: permanent Equipment braces the guard, and a Block leaves a Barrier.",
+        "weakness": "Without permanent Equipment it is Guard 2; Barrier expires at your next-turn Hide.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With an Armor equipped, defend Low at Guard 3; on a Block gain 1 Barrier.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "003-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
+            "conditions": [
+              {
+                "kind": "equipmentCount",
+                "target": "self",
+                "value": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "exhaustItemsForGuard",
-              "maximum": 2,
-              "guardPerItem": 1,
-              "qualityWear": true
-            }
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 1,
+                "duration": "thisStrike"
+              }
+            ]
           },
           {
+            "id": "shared-ability-2",
             "trigger": "onBlock",
-            "action": "applyStatus",
+            "action": "conditional",
             "target": "self",
-            "amount": 1,
-            "status": "Barrier"
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Barrier"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "hasEquipment",
+                "equipmentType": "Any",
+                "target": "self"
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          },
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Barrier"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8
+            },
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-003_blue-belt-inventory-audit.webp",
       "originalImageSha256": "ef0300166249b50153015f3921f55fe500bed6d10fee20d31e84f7cf137a2ee9",
@@ -327,11 +539,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-003__asset-register-brace__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-003__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "2da40ad162e2b52dbec0a164a0481193d3077d4420d39061b7bfbf875f79cec6",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -361,12 +573,12 @@
         "type": "Defense",
         "cost": 4,
         "focus": 1,
-        "guard": 3,
+        "guard": 2,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "AFTER RESOLVING",
-        "limitLabel": "CHANGE THE ROUTE",
-        "rules": "Your next normal Reversal this round may use any zone. If you change its printed zone this way, its first strike gets -1 Attack Power.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "ONCE / TURN",
+        "rules": "On Block: gain 1 Rush Order. Once per turn.",
         "flavor": "The extension cord was not on the approved syllabus.",
         "artBrief": "Bob ducks deeply beneath Alice's padded straight punch while weaving his shoulders between two loops of ordinary office telephone cord. Bob stays one intact person; a tiny desk telephone rests safely on the floor. The overhead punch misses cleanly.",
         "artCastIds": [
@@ -376,39 +588,106 @@
         "artMode": "scene",
         "tags": [
           "Dodge",
-          "Counter"
+          "Rush Order"
         ],
         "archetypes": [
           "Dodge",
-          "Counter"
+          "Tempo"
         ],
-        "decision": "Trade one point of counterattack power for a different route around Armor.",
-        "weakness": "High-only protection; no extra Reversal, and changing zones costs power.",
-        "ruling": "The permission expires at round end and requires a separately legal normal Reversal. Choose its zone when declaring it. Cannot bypass an explicit zone prohibition such as Stapled. Only the first strike loses power. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block a High strike, then use your unused Reversal for a printed-Low Power-3 kick declared Mid. Its first strike uses Power 2 before ATK and Weapons.",
+        "decision": "Slip the punch and come up moving: a clean Block books Rush Order for your next turn.",
+        "weakness": "It must Block; Rush Order’s extra draw comes at your next Initiate and cannot be refreshed.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a High strike to gain Rush Order: +2 Speed and one extra draw at your next Initiate.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "004-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
-            "trigger": "afterResolve",
-            "action": "choice",
+            "id": "shared-ability-1",
+            "trigger": "onBlock",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "normalReversalAnyZone",
-              "changedZonePowerPenalty": 1,
-              "expires": "thisRound",
-              "noExtraAllowance": true
-            }
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1.5,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.2,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-004_bob-and-weave.webp",
       "originalImageSha256": "145184cf79851f101a7404e99bc866615f33875d6f39f5d491cbd78e159364d7",
@@ -416,11 +695,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-004__bob-and-weave__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-004__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "d9eeeef79fe57aeeb27502644f106973f5b50d0e90ae37305e91eac7e22d2da4",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -453,9 +732,9 @@
         "guard": 2,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "IF BLOCKED",
-        "limitLabel": "KEEP THE ORIGINAL",
-        "rules": "If this Blocks, remove 1 Ink Blot from yourself. Once per turn across copies, you may then bottom 1 other Defense from hand to return this to hand.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "NO LIMIT",
+        "rules": "On Block: remove 1 Ink Blot from yourself; then give the opponent 1 Ink Blot.",
         "flavor": "The wing is temporary. The carbon copy is forever.",
         "artBrief": "Alice makes a precise raised-elbow wing-arm block against Bob's padded glove. A folded carbon-paper wing sits along her forearm; her other hand slips a spare blue-gray form into a low filing tray. Clear elbow deflection and two hands only. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
         "artCastIds": [
@@ -465,61 +744,118 @@
         "artMode": "scene",
         "tags": [
           "Parry",
-          "Guard Retention"
+          "Ink Blot"
         ],
         "archetypes": [
           "Parry",
-          "Guard Retention"
+          "Poison"
         ],
-        "decision": "Trade another Defense for one returned parry while removing a single poison stack.",
-        "weakness": "Requires another Defense in hand and gains no net hand size. Low and Mid strikes bypass it.",
-        "ruling": "The Defense paid must be another actual card in hand. Returning this is retrieval, not draw. Keep the player+catalog return allowance even if this changes zones. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block, clear one of your two Ink stacks, then bottom a spare Defense and return this. A second Block can cleanse again but cannot return this again that turn.",
+        "decision": "The carbon copy moves the ink: a successful parry lifts one stack off you and files one on the attacker.",
+        "weakness": "It must Block; the transfer is one stack each way.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Carrying 2 Ink Blot, Block to drop to 1 and give the attacker 1 Ink Blot.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "ddb-def-core-005__art-v2.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "removeStatus",
+            "action": "conditional",
             "target": "self",
-            "amount": 1,
-            "status": "Ink Blot"
-          },
-          {
-            "trigger": "onBlock",
-            "action": "choice",
-            "target": "self",
-            "options": {
-              "resolver": "bottomOtherDefenseToReturnSource",
-              "from": "hand",
-              "limit": {
-                "scope": "turn",
-                "count": 1,
-                "sharedBy": "player+catalogId"
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Ink Blot"
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Ink Blot"
               }
-            },
-            "limit": {
-              "scope": "turn",
-              "count": 1,
-              "sharedBy": "player+catalogId"
-            }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-def-core-005__art-v2.png"
+        "artVersion": "ddb-def-core-005__art-v2.png",
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Ink Blot"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Ink Blot"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1.6,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.28,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.28 effects = 3.28 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-005_bong-sao.webp",
       "originalImageSha256": "460a011432fa63d56d3231d3c60895031f7057ffc8259a497fb3ff24f1c1bfde",
@@ -527,11 +863,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-005__carbon-wing-bong-sao__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-005__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "dccee033343d8cc72ac595218e54c8095b70209fb68bf40646b98a2a71b48b72",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -559,14 +895,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-006",
         "name": "Last-Bus Sidestep",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "guard": 1,
-        "zone": "Mid / Low",
+        "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "SPEND THE LAST TRANSFER",
-        "rules": "You may spend your unused Tempo for +2 Guard instead of its normal benefit, even if you are not faster than the attacker.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
+        "rules": "As you play this: choose one: this strike gets +2 Guard; or gain 1 Rush Order. Once per turn.",
         "flavor": "The last bus waits for nobody. Neither does the shin.",
         "artBrief": "Bob makes a compact sideways step behind a tiny paper bus-stop shelter as Alice's low padded kick passes the edge. He holds one blank transfer ticket, visibly the final ticket. Shelter roof and legs stay secondary to the clear sidestep.",
         "artCastIds": [
@@ -575,40 +911,136 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Tempo",
-          "Budget Defense"
+          "Rush Order"
         ],
         "archetypes": [
           "Tempo",
           "Budget Defense"
         ],
-        "decision": "Spend the round's Tempo on a slow fighter instead of saving it for offense.",
-        "weakness": "Without unused Tempo, this contributes only its printed Guard 1. Spending Tempo here gives up its ordinary use.",
-        "ruling": "This is an explicit alternative Tempo benefit, not an extra use. Mark Tempo used once; do not also add the ordinary +1 Guard. The exception waives Speed only and does not defeat a cannot-spend restriction. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "A slower DEF-4 fighter spends unused Tempo: Guard 1 becomes 3, stopping a Mid 7. Tempo remains used for the round.",
+        "decision": "Catch the last bus or sidestep the shin: a budget Low Defense that buys Guard now or speed tomorrow.",
+        "weakness": "Only one option; Guard 1 alone stops very little.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Choose Guard 3 against the Low kick, or keep Guard 1 and gain Rush Order for your next turn.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "006-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
-            "trigger": "onDefenseDeclared",
             "action": "choice",
             "target": "self",
-            "options": {
-              "resolver": "spendUnusedTempoForGuard",
-              "guard": 2,
-              "requiresFaster": false,
-              "consumesNormalTempo": true
+            "options": [
+              {
+                "label": "this strike gets +2 Guard",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "modifyGuard",
+                    "target": "self",
+                    "amount": 2,
+                    "duration": "thisStrike"
+                  }
+                ]
+              },
+              {
+                "label": "gain 1 Rush Order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "applyStatus",
+                    "target": "self",
+                    "amount": 1,
+                    "status": "Rush Order"
+                  }
+                ]
+              }
+            ],
+            "id": "shared-ability-1",
+            "trigger": "onDefenseDeclared",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
             }
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "modifyGuard",
+                    "amount": 2,
+                    "target": "self",
+                    "duration": "thisStrike"
+                  },
+                  {
+                    "verb": "applyStatus",
+                    "amount": 1,
+                    "target": "self",
+                    "status": "Rush Order"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1
+            }
+          ],
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 1 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-006_bus-shelter-slip.webp",
       "originalImageSha256": "7b7d5c64de3f0c798f61bc0e8599dadc8434261604c1f91896c6d86b12ac464e",
@@ -616,11 +1048,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-006__last-bus-sidestep__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-006__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "eece2b9fb36396e2efb83b5e0b917a93f5373d77dcef5702e2e1437c274783df",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -648,14 +1080,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-007",
         "name": "Calculated Flinch",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "guard": 2,
         "zone": "Any",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "AFTER DAMAGE",
-        "limitLabel": "EXACTLY ONE POINT",
-        "rules": "If this strike deals exactly 1 HP damage to you, draw 2 cards, discard 1 card, then apply 1 Ink Blot to the attacker.",
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "ONCE / TURN",
+        "rules": "After the Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
         "flavor": "A bruise within tolerance is technically a successful calculation.",
         "artBrief": "Alice leans away from Bob's padded training glove by a comically tiny measured distance. She holds a small drafting compass and a blank calculation sheet; one small paper impact star touches her shoulder. Wry precision, no injury or written numbers. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
         "artCastIds": [
@@ -664,67 +1096,125 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Risk Defense",
           "Draw"
         ],
         "archetypes": [
-          "Risk Defense",
-          "Draw"
+          "Cycling",
+          "Risk Defense"
         ],
-        "decision": "Accept exactly one damage to filter your hand and leave the attacker with a poison clock.",
-        "weakness": "Zero damage gives no draw; two or more damage misses the tolerance too.",
-        "ruling": "Use actual HP loss from this defended strike, not unprevented Power or later direct damage. Resolve once even if the Attack has repeated strikes. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Take exactly one HP after Barrier, draw two and discard one, then ink the attacker once. A Block or two-damage Hit triggers nothing.",
+        "decision": "A calculated flinch: whatever the strike does, you come out of it with a better-sorted hand.",
+        "weakness": "The discard follows the draw and gives no Bad Habit Focus; the limit is once per turn across copies.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "After the strike resolves in any zone, Blocked or not, draw 1 and then discard 1.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "ddb-def-core-007__art-v2.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "afterResolve",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "actualStrikeHpLoss",
-                "target": "self",
-                "operator": "==",
-                "amount": 1
-              }
-            ],
             "then": [
               {
                 "action": "draw",
                 "target": "self",
-                "amount": 2
+                "amount": 1
               },
               {
                 "action": "discard",
                 "target": "self",
-                "amount": 1
-              },
-              {
-                "action": "applyStatus",
-                "target": "opponent",
                 "amount": 1,
-                "status": "Ink Blot"
+                "options": {
+                  "from": "hand",
+                  "controllerChooses": true,
+                  "ifAble": true
+                }
               }
             ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Viewed against original: measured flinch, shoulder star, compass, calculation sheet and exact adult cast retained. One ink blot on the attacker's glove band communicates retaliation after the small hit. No new pose, limb or background.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-def-core-007__art-v2.png"
+        "artVersion": "ddb-def-core-007__art-v2.png",
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Any",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Any",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "afterStrike",
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "discard",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0.5,
+          "effects": [
+            {
+              "when": "afterStrike",
+              "base": 1,
+              "conditionFactor": 1
+            }
+          ],
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-007_calculated-flinch.webp",
       "originalImageSha256": "4b09584b29e71247762286f419d23bc848065951cbebec0a589a6215f206da76",
@@ -732,11 +1222,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-007__calculated-flinch__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-007__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "81839dfc274a962766e3a75326a5d3a3e552686563be3eab7236f2be18b4b6b8",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -764,14 +1254,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-008",
         "name": "Catch-and-File Sweep",
         "type": "Defense",
-        "cost": 5,
+        "cost": 4,
         "focus": 1,
-        "guard": 3,
+        "guard": 2,
         "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "IF A KICK IS BLOCKED",
-        "limitLabel": "REOPEN AN OLD COUNTER",
-        "rules": "If this Blocks a Kick, your normal Reversal may use a Low Attack from your discard pile instead of your hand. Put that Attack on the bottom of your deck after it resolves.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "ONCE / TURN",
+        "rules": "On Block: return 1 Attack from your discard to your hand, if able. Once per turn.",
         "flavor": "We have received your leg and opened a corresponding file.",
         "artBrief": "Alice crouches and catches Bob's padded extended ankle between the two soft covers of an open manila folder. Her other foot is braced for a low sweep. Bob balances on his one supporting leg and looks bureaucratically offended. One clear ankle catch.",
         "artCastIds": [
@@ -780,42 +1270,116 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Counter",
-          "Recursion"
+          "Recovery"
         ],
         "archetypes": [
           "Counter",
           "Recursion"
         ],
-        "decision": "Turn a caught Kick into an old Low technique without spending another hand card.",
-        "weakness": "Only a blocked Kick qualifies; the normal once-per-round Reversal must remain unused.",
-        "ruling": "Select an owned Low Attack in discard when declaring the normal Reversal. Pay its actual costs and resolve its rules. It is an actual Attack play, grants normal eligible XP, grants no off-turn Focus, cannot trigger a Reversal, and goes to the bottom instead of its normal post-combat destination. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block a Low Kick of 7 with DEF 4 and Guard 3. Spend your unused Reversal on a discarded Low Power-2 kick, using your own ATK and Weapons, then bottom-deck that kick.",
+        "decision": "The leg is received and a file is opened: a Low Block pulls an Attack back from the discard to answer with.",
+        "weakness": "It must Block and needs an Attack already in your discard.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a Low kick, then return a discarded Attack to your hand.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "008-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "choice",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "normalReversalFromDiscard",
-              "requiresAttackTag": "Kick",
-              "zone": "Low",
-              "destinationAfterResolve": "deckBottom",
-              "noExtraAllowance": true,
-              "notDraw": true
-            }
+            "then": [
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Attack",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Attack"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-008_catch-and-sweep.webp",
       "originalImageSha256": "404250c8d441d640a9bc77e92ee2a4750c9c21c3646b8640382afc97b001d9a2",
@@ -823,11 +1387,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-008__catch-and-file-sweep__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-008__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "ed752a28be0fa9b10938f53dafeed89aa6339893719603953421d0e77f1d3467",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -855,14 +1419,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-009",
         "name": "Clipboard Cover",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
         "guard": 2,
         "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "AGAINST A WEAPON",
-        "limitLabel": "DOCUMENT ONE SOURCE",
-        "rules": "Against a strike with a Weapon ATK bonus, this gets +1 Guard. If this Blocks, choose 1 contributing Weapon; it gives no ATK bonus against your fighter for the rest of this turn.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: if the opponent has an equipped Weapon, this strike gets +2 Guard.",
         "flavor": "The weapon has been documented into temporary compliance.",
         "artBrief": "Bob catches Alice's padded ruler-sword on a rigid office clipboard held above his head. A small blank inspection tag hangs from that single ruler. Bob looks sternly at the clipboard clip rather than at the blade. Clear High block, no sharp injury.",
         "artCastIds": [
@@ -871,48 +1435,114 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Anti-Weapon",
           "Guard"
         ],
         "archetypes": [
           "Anti-Weapon",
           "Guard"
         ],
-        "decision": "Record the exact Weapon that contributed and contain it for later strikes.",
-        "weakness": "No bonus against unarmed strikes; it suppresses only one Weapon, against one fighter, for one turn.",
-        "ruling": "Determine Weapon contribution from the final strike calculation. Choose a Weapon that actually provided ATK to this strike, not one merely equipped. Passive text unrelated to that ATK bonus remains active; the restriction does not follow a tagged replacement fighter. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "A Weapon raises a High strike from 6 to 7. DEF 4 plus Guard 3 Blocks it. That Weapon adds no ATK against this fighter on the attacker's later strikes this turn.",
+        "decision": "Document the weapon into compliance: the clipboard braces harder against an armed attacker.",
+        "weakness": "An unarmed attacker faces only Guard 2.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Against an attacker with a Weapon equipped, defend High at Guard 4.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "009-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
+            "conditions": [
+              {
+                "kind": "hasEquipment",
+                "target": "opponent",
+                "value": "Weapon"
+              }
+            ],
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "guardAgainstContributingWeapon",
-              "guard": 1
-            }
-          },
-          {
-            "trigger": "onBlock",
-            "action": "choice",
-            "target": "self",
-            "options": {
-              "resolver": "suppressOneContributingWeaponAgainstSelf",
-              "expires": "thisTurnEnd",
-              "attributionRequired": true
-            }
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 2,
+                "duration": "thisStrike"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "hasEquipment",
+                "equipmentType": "Weapon",
+                "target": "opponent"
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-009_clipboard-cover.webp",
       "originalImageSha256": "3dd02984b0b2240ce32991b99b19d4283cf842d970ec322abc42b4064f26c626",
@@ -920,11 +1550,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-009__clipboard-cover__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-009__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "1c2c24bddc7564535384c17f7af9026eb7211a0d2f74d7793aa5b610b19aef8d",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -952,14 +1582,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-010",
         "name": "Crossed-Out X-Block",
         "type": "Defense",
-        "cost": 5,
-        "focus": 0,
-        "guard": 3,
-        "zone": "Any",
+        "cost": 4,
+        "focus": 1,
+        "guard": 2,
+        "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "COUNTERARGUMENT WAIVED",
-        "rules": "You may discard 1 Attack for +3 Guard. After this resolves, you cannot make a Reversal for the rest of this round.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: discard 1 card if able; then this strike gets +2 Guard.",
         "flavor": "The form has two boxes. Both say absolutely not.",
         "artBrief": "Alice crosses two thick blank rejection forms over her forearms in a large X against Bob's padded practice strike. One spare red attack practice sheet drops into a wastebasket beside her. The forearm X is readable, with both hands attached correctly.",
         "artCastIds": [
@@ -967,41 +1597,114 @@
           "ILL-BOB"
         ],
         "artMode": "scene",
-        "tags": [
-          "Heavy Guard",
-          "Hand Cost"
-        ],
+        "tags": [],
         "archetypes": [
           "Heavy Guard",
           "Hand Cost"
         ],
-        "decision": "Convert a real offensive card into a large emergency guard.",
-        "weakness": "Costs an Attack, offers no printed Focus, and gives up the round's remaining counterattack permission.",
-        "ruling": "Discard the Attack before final combat calculation. The prohibition lasts through round end, including after this card is discarded. It prevents an otherwise available Reversal and does not consume or refresh other players' uses. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "DEF 4 and Guard 3 stop 7. Discard an Attack for Guard 6 to stop 10, but do not make a Reversal even if that strike is Blocked.",
+        "decision": "Two boxes, both saying absolutely not: discard a card to cross the High lane out at Guard 4.",
+        "weakness": "The discard is mandatory if able and gives no Bad Habit Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Discard a spare card as you defend High; this strike gets +2 Guard.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "010-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "discardAttackForGuardAndWaiveReversal",
-              "guard": 3,
-              "expires": "thisRound",
-              "mandatoryWaiverEvenWithoutDiscard": true
-            }
+            "then": [
+              {
+                "action": "discard",
+                "target": "self",
+                "amount": 1,
+                "options": {
+                  "from": "hand",
+                  "controllerChooses": true,
+                  "ifAble": true
+                }
+              },
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 2,
+                "duration": "thisStrike"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "discard",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-010_cross-block-x-block.webp",
       "originalImageSha256": "4690fae4532f5c1ee74d84da7c9c385d41d8295e79937fb2dc13b091cfd6792f",
@@ -1009,11 +1712,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-010__crossed-out-x-block__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-010__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "914bfb35842c1ff0825227972bdd48cc1c3775bc0926098a73798222ed59a511",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1041,14 +1744,14 @@
         "sourceCatalogId": "DDB-DEF-CORE-011",
         "name": "Do-Not-Enter Stance",
         "type": "Defense",
-        "cost": 4,
+        "cost": 3,
         "focus": 1,
         "guard": 2,
         "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "IF BLOCKED",
-        "limitLabel": "BARRICADE ONE OTHER ZONE",
-        "rules": "If this Blocks, apply Stapled to the attacker. Record High or Low; they may discard 1 card before their next Attack to escape.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "NO LIMIT",
+        "rules": "On Block: give the opponent 1 Stapled, recording Low.",
         "flavor": "This entrance is closed. The other two remain regrettably operational.",
         "artBrief": "Bob stands in a serious Mid guard behind a tiny folding office barricade, pointing its blank red diagonal panel toward a small upper opening. Alice tests the middle with a padded palm. The barricade is visibly narrow and leaves the low route open.",
         "artCastIds": [
@@ -1057,44 +1760,104 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Zone Control",
-          "Fortress"
+          "Stapled"
         ],
         "archetypes": [
           "Zone Control",
-          "Fortress"
+          "Stapled"
         ],
-        "decision": "Turn a successful Mid guard into a choice between awkward Attack lanes and a discard payment.",
-        "weakness": "The attacker can switch zones or wait for expiry; the mark protects only the original fighter.",
-        "ruling": "Recording a zone grants no zone permission and never forces an illegal Attack. The attacker can decline to Attack. Consume and expire Stapled normally. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block in Mid, then record High. The attacker must use High legally for their next Attack or pay the normal discard escape.",
+        "decision": "This entrance is closed: a Mid Block staples the attacker to the Low lane for their next Attack.",
+        "weakness": "Stapled can be removed by discarding a card and grants no new zone permission.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a Mid strike to give Stapled recording Low.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "011-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "chooseRecordedZoneAndApplyStatus",
-              "status": "Stapled",
-              "amount": 1,
-              "zones": [
-                "High",
-                "Low"
-              ],
-              "target": "opponent"
-            }
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Stapled",
+                "options": {
+                  "zone": "Low"
+                }
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Stapled",
+                "zone": "Low"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-011_do-not-enter-stance.webp",
       "originalImageSha256": "ad4e61ee2d3388f2431df1ab6ae85dd4fbd526d1a398864276990e30f7f7f5dc",
@@ -1102,11 +1865,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-011__do-not-enter-stance__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-011__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "bea602a6ef9bf6ad0ee335b1060747aa1d4492886949c000950cf6b643221dee",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1139,9 +1902,9 @@
         "guard": 2,
         "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "TWO SUPPORTING FORMS",
-        "rules": "Reveal up to 2 other Defense cards from your hand for +1 Guard each. Keep them in hand; they cannot be discarded to pay costs during this combat.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: if you have 2 or more cards in hand, this strike gets +2 Guard.",
         "flavor": "Please submit one supporting document per forearm.",
         "artBrief": "Bob braces both forearms horizontally against Alice's padded Mid strike. Exactly two blue-gray folders reinforce the forearms, one per arm; extra forms are tucked neatly at his belt. His expression is excessively official. Two forearms, two folders, one incoming glove.",
         "artCastIds": [
@@ -1149,41 +1912,112 @@
           "ILL-ALICE"
         ],
         "artMode": "scene",
-        "tags": [
-          "Hand Commitment",
-          "Fortress"
-        ],
+        "tags": [],
         "archetypes": [
           "Hand Commitment",
           "Fortress"
         ],
-        "decision": "Keep future guards in hand while publicly proving you have them.",
-        "weakness": "Reveals your defensive inventory and cannot help an empty hand.",
-        "ruling": "Reveal distinct physical cards, not two names for one card. They remain in hand and may defend later strikes. The restriction ends with this combat, and Defense Practice on another card cannot supply a reveal retroactively. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Reveal High Guard and Low Guard. Printed Guard 2 becomes 4; with DEF 4 this stops a Mid 8 while both revealed guards stay in hand.",
+        "decision": "One supporting document per forearm: holding two more cards in hand proves the guard.",
+        "weakness": "The hand is counted without this card; a nearly empty hand leaves Guard 2.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With 2 other cards in hand, defend Mid at Guard 4.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "012-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 2,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "revealOtherDefensesForGuard",
-              "max": 2,
-              "guardPerCard": 1,
-              "lockFromCostsDuringCombat": true
-            }
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 2,
+                "duration": "thisStrike"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtLeast",
+                "amount": 2
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-012_double-forearm-guard.webp",
       "originalImageSha256": "498708ef0d3e8dbdaefc9668e5fbdd494e7bac148e9dc93e1b9897450eb34d34",
@@ -1191,11 +2025,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-012__two-forearm-filing__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-012__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "78ade83911c407c49617c4ac6b11c4d4fbe1cecb1b10ab7f881f40f9c316f8d7",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1228,9 +2062,9 @@
         "guard": 2,
         "zone": "Low",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "IF BLOCKED",
-        "limitLabel": "CLEAR ONE BAD HABIT",
-        "rules": "If this Blocks, apply Wet Floor to the attacker. You may then discard 1 Junk from hand to draw 1 card.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "NO LIMIT",
+        "rules": "On Block: give the opponent 1 Wet Floor.",
         "flavor": "The backlog has been swept below shin level.",
         "artBrief": "Alice executes a crisp low downward forearm block against Bob's padded low kick while sweeping a crumpled blank form from the corner of a low office desk into a small outgoing tray. A single tidy replacement sheet rises from the tray. No text. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
         "artCastIds": [
@@ -1239,54 +2073,107 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Junk Cycling",
-          "Guard"
+          "Guard",
+          "Wet Floor"
         ],
         "archetypes": [
-          "Junk Cycling",
+          "Spill Setup",
           "Guard"
         ],
-        "decision": "Spill the attacker’s footing after stopping a Low strike, with a separate optional Junk exchange.",
-        "weakness": "Needs Junk in hand and a successful Block; it destroys nothing.",
-        "ruling": "The spill does not depend on paying the optional Junk cost. Wet Floor changes Speed and Character DEF only; it does not affect this already-resolved strike, Armor or Guard. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block a Low strike, spill the attacker into Wet Floor, then discard one Bad Habit to draw one replacement.",
+        "decision": "The backlog is swept below shin level and the attacker is left standing in the spill.",
+        "weakness": "It must Block; Wet Floor never reduces Armor or Guard.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a Low strike to give Wet Floor (Speed −2, Character DEF −1) to the attacker.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "ddb-def-core-013__art-v2.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "applyStatus",
-            "target": "opponent",
-            "amount": 1,
-            "status": "Wet Floor"
-          },
-          {
-            "trigger": "onBlock",
-            "action": "choice",
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "optionalDiscardJunkToDraw",
-              "discard": 1,
-              "draw": 1,
-              "from": "hand"
-            }
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Compared to original: exact adult cast, downward block, low kick and desk paper exchange preserved. One small tipped cup and blue spill added under the attacker's planted foot for Wet Floor. Two hands per performer, no broad new scene or background.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-def-core-013__art-v2.png"
+        "artVersion": "ddb-def-core-013__art-v2.png",
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Wet Floor"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-013_downward-block-gedan-barai.webp",
       "originalImageSha256": "4e6b0eb6223c86ebbd071ae1de7529830453fb5bef5371e476d9382949c2c4b6",
@@ -1294,11 +2181,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-013__desk-sweep-down-block__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-013__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "0a3101e4f30cc73c8a04f3ca75de0fa2b68f1cd1b81a6c46226b2265ddb1e07b",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1327,13 +2214,13 @@
         "name": "Emergency Cubicle",
         "type": "Defense",
         "cost": 5,
-        "focus": 0,
+        "focus": 1,
         "guard": 3,
         "zone": "Any",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "TWO TEMPORARY WALLS",
-        "rules": "Set aside up to 2 cards from hand under this for +1 Guard each. Keep this in play. At your next Initiate, return 1 stored card to hand, discard the rest, then discard this.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: if you have half your maximum HP or less, this strike gets +1 Guard.",
         "flavor": "Your new office has no doors, benefits, or escape plan.",
         "artBrief": "Bob crouches behind exactly two folding cardstock cubicle panels as Alice's padded glove thumps the outside. Two blank personal forms are tucked visibly behind the panels as temporary walls. Bob's worried face peeks above the low divider. Wide compact shelter.",
         "artCastIds": [
@@ -1341,45 +2228,111 @@
           "ILL-ALICE"
         ],
         "artMode": "scene",
-        "tags": [
-          "Escrow",
-          "Heavy Guard"
-        ],
+        "tags": [],
         "archetypes": [
-          "Escrow",
-          "Heavy Guard"
+          "Heavy Guard",
+          "Comeback"
         ],
-        "decision": "Borrow two hand cards as walls, knowing that only one is recoverable.",
-        "weakness": "No printed Focus, fewer cards available for later defenses, and a real loss if two cards were stored.",
-        "ruling": "Store zero, one or two owned hand cards before combat. They are outside hand and discard and cannot pay other costs. This card stays only as a container, not ongoing Guard. If the protected fighter is KO'd, discard this and all contents; otherwise the next Initiate returns one if present. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Store two cards: DEF 4 plus Guard 5 stops 9. At your next Initiate return one stored card and discard the other plus the Cubicle; no extra card is drawn.",
+        "decision": "A cubicle with no doors or benefits still gets sturdier when the emergency is real.",
+        "weakness": "Above half HP it is only Guard 3.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "At 12 of 25 HP, defend any zone at Guard 4; at 13 HP, at Guard 3.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "014-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
-            "target": "self",
-            "options": {
-              "resolver": "reserveCardsForGuard",
-              "maximum": 2,
-              "guardPerCard": 1,
-              "atNextInitiate": {
-                "returnToHand": 1,
-                "discardRest": true,
-                "discardSource": true
+            "conditions": [
+              {
+                "kind": "currentHPAtMostHalfMax",
+                "target": "self",
+                "compare": "2*currentHP<=maxHP"
               }
-            }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 1,
+                "duration": "thisStrike"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Any",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Any",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "hpAtMostHalf"
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 3,
+          "zone": 0.5,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.6
+            }
+          ],
+          "total": 4.1,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 3 stat + 0.5 zone + 0.6 effects = 4.1 -> 5",
+          "printedAcquisitionCost": 5
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-014_emergency-turtling.webp",
       "originalImageSha256": "0d3ed43472bc171be6884d3c89970c620bf42f2a0647dd8ef548652528e888c0",
@@ -1387,11 +2340,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-014__emergency-cubicle__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-014__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "df0a85f8e746d780b1efce618873ea868e7b8ea9367af4893654635bdc4ee8c7",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1422,11 +2375,11 @@
         "cost": 4,
         "focus": 1,
         "guard": 2,
-        "zone": "Any",
+        "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "IF BLOCKED",
-        "limitLabel": "SWAP TWO SPEED VALUES",
-        "rules": "If this Blocks and the attacker has Rush Order, you may discard 1 card: remove their Rush Order and gain Rush Order yourself.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "ONCE / TURN",
+        "rules": "On Block: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent; then gain 1 Rush Order. Once per turn.",
         "flavor": "The spreadsheet has pivoted. So has the problem.",
         "artBrief": "Alice pivots neatly on one foot around the corner of a small wheeled office table as Bob's padded glove passes her shoulder. Two small blank arrow-shaped paper tabs exchange places on the tabletop. Clear evasive rotation, no actual spreadsheet text or extra figures. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
         "artCastIds": [
@@ -1435,48 +2388,140 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Tempo",
-          "Counter"
+          "Rush Order"
         ],
         "archetypes": [
           "Tempo",
           "Counter"
         ],
-        "decision": "Pay a spare card to transfer an actual rush token rather than merely matching raw Speed.",
-        "weakness": "Requires the opponent’s Rush Order and a discard. Refreshing your existing token cannot duplicate its draw.",
-        "ruling": "Require the opponent’s real token before paying. Removing it cannot undo an already-taken draw or spent Tempo. Do not reorder initiative. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Block a rushed attacker and discard a card. Their unused extra draw is cancelled; you gain your own Rush Order token. If you already had one, it merely refreshes.",
+        "decision": "The spreadsheet pivots: a Block takes the attacker’s Rush Order and books it to you.",
+        "weakness": "It must Block an opponent who holds Rush Order; otherwise it is Guard 2.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a rushing attacker to remove their Rush Order and gain your own.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "ddb-def-core-015__art-v2.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
-            "action": "choice",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Rush Order",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "transferRushOrderWithDiscard",
-              "mandatoryExistingOpponentToken": true,
-              "discard": 1,
-              "target": "opponent",
-              "selfRefreshNeverQueuesExtraDraw": true
-            }
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Rush Order"
+              },
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Compared to original: faces, adult scale, pivot, Bob and wheeled table retained. Corrected source's stray chest palm, leaving Alice with exactly two arms/hands: outstretched left and right on tabletop. One blank express envelope between existing arrow tabs supports the Rush Order transfer.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-def-core-015__art-v2.png"
+        "artVersion": "ddb-def-core-015__art-v2.png",
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Rush Order",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Rush Order"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 2.5,
+              "conditionFactor": 0.6
+            }
+          ],
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-015_evade-and-pivot.webp",
       "originalImageSha256": "63bd9968f1e0e54353264951674c975b788707aaa1f6e3ec2461162d7a42efef",
@@ -1484,11 +2529,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-015__pivot-table-evade__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-015__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "052dd599e84eacbfeeb1ee59cb43b84dab62f6531d806d23ae45b4705293a5fc",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1519,11 +2564,11 @@
         "cost": 3,
         "focus": 1,
         "guard": 1,
-        "zone": "Any",
+        "zone": "Mid",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "TWO CARDS OR FEWER",
-        "rules": "If you have 2 or fewer cards left in hand after playing this, it gets +2 Guard. After this resolves, put it on the bottom of your deck.",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: if you have 2 or fewer cards in hand, this strike gets +2 Guard.",
         "flavor": "You have exhausted every appeal except curling into a ball.",
         "artBrief": "Bob curls into a compact defensive shell behind a final small manila notice folder while Alice's padded glove stops against it. His two remaining blank forms are clearly visible beside him. Empty file tray and absurdly determined expression; no words.",
         "artCastIds": [
@@ -1531,41 +2576,112 @@
           "ILL-ALICE"
         ],
         "artMode": "scene",
-        "tags": [
-          "Low-Hand Defense",
-          "Recursion"
-        ],
+        "tags": [],
         "archetypes": [
           "Low-Hand Defense",
-          "Recursion"
+          "Guard"
         ],
-        "decision": "Save the final notice for the point when your defensive hand is nearly empty.",
-        "weakness": "Only Guard 1 in a large hand; returning to the deck delays discard-pile recovery.",
-        "ruling": "Check hand size during final calculation, not when this was bought. This card is no longer in hand. Bottom-deck it after result effects; that movement is not a draw or a new Defense play. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "With two cards left after this is played, Guard becomes 3 and DEF 4 stops 7. With three cards left, the same strike deals 2. Bottom-deck the Defense either way.",
+        "decision": "Every appeal is exhausted except curling into a ball: the shell hardens when your hand is nearly empty.",
+        "weakness": "With 3 or more other cards in hand it is Guard 1.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With 2 or fewer other cards in hand, defend Mid at Guard 3.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "016-art-v1.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
+            "id": "shared-ability-1",
             "trigger": "onDefenseDeclared",
-            "action": "choice",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 2,
+                "operator": "<="
+              }
+            ],
+            "action": "conditional",
             "target": "self",
-            "options": {
-              "resolver": "lastHandGuardAndBottomSource",
-              "maximumRemainingHand": 2,
-              "guard": 2,
-              "afterResolve": "deckBottom"
-            }
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 2,
+                "duration": "thisStrike"
+              }
+            ]
           }
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
-        ]
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 2
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-016_final-notice-shell.webp",
       "originalImageSha256": "962aa7609283ec6f2070d79980f4586da6227d1df3f217835fca3e163ddbd8c5",
@@ -1573,11 +2689,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-016__final-notice-shell__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-016__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "0799ad581ede1470bce8db1338ba93d6d993cc05916b21fe621b517fb9bbf07a",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -1608,11 +2724,11 @@
         "cost": 4,
         "focus": 1,
         "guard": 2,
-        "zone": "High / Mid",
+        "zone": "High",
         "timing": "Reaction; protect a legal declared zone",
-        "triggerLabel": "BEFORE COMBAT",
-        "limitLabel": "FOLD ONE EQUIPPED TOOL",
-        "rules": "You may exhaust 1 ready permanent item for +2 Guard. If you did and this Blocks, apply Laminate to the attacker.",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "NO LIMIT",
+        "rules": "On Block: give the opponent 1 Laminate.",
         "flavor": "Portable privacy. Retractable survival.",
         "artBrief": "Alice unfolds a small office privacy screen reinforced by one removable folder shield while Bob's padded glove hits the screen. Alice's free hand begins folding the supporting folder back toward herself. The screen has two clear paper panels, not a wall of clutter. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
         "artCastIds": [
@@ -1621,46 +2737,29 @@
         ],
         "artMode": "scene",
         "tags": [
-          "Equipment",
-          "Re-equip"
+          "Laminate"
         ],
         "archetypes": [
-          "Equipment",
-          "Re-equip"
+          "Laminate Control",
+          "Fortress"
         ],
-        "decision": "Use an item as a folding-screen support, then sleeve the attacker if the defense holds.",
-        "weakness": "Costs a ready item use; a failed Block gives no Laminate, and its reapply lock can deny the rider.",
-        "ruling": "The item use qualifies for hidden quality wear once this Attack action finishes. Check Laminate’s reapplication lock; a failed application never refunds the paid use. Defense effects resolve only when legally used as a Defense, never Practice. No off-turn printed Focus is gained. A Block means zero actual HP loss after prevention; direct/status damage is not a strike. Normal Reversals use the existing once-per-round nonchaining allowance. Costs are preflighted and paid atomically. Repeated strikes are not new Attack plays. No card resets initiative, spent Tempo, equipment condition or an item’s action-use record. Shared status caps/expiry follow the combat-v3 contract. Implementation and match balance remain unverified.",
-        "example": "Exhaust a ready shield for Guard four. On a Block, sleeve the attacker in Laminate; their next Attack has the normal first-strike penalty.",
+        "decision": "Portable privacy: a High Block snaps the folding screen around the attacker as Laminate.",
+        "weakness": "It must Block; Laminate obeys its reapply lock.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block a High strike to give Laminate; their next Attack declaration loses 2 first-strike Power.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "ddb-def-core-017__art-v2.png",
-        "reviewStatus": "Individually reviewed combat-v3 Defense proposal; runtime and full-match balance pending",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Defense",
-        "artNeedsRevision": false,
+        "artNeedsRevision": true,
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "mechanicsReviewPending": false,
         "effectProgram": [
           {
-            "trigger": "onDefenseDeclared",
-            "action": "choice",
-            "target": "self",
-            "options": {
-              "resolver": "exhaustOneItemForGuard",
-              "guard": 2,
-              "qualityWear": true,
-              "bind": "screenSupport"
-            }
-          },
-          {
+            "id": "shared-ability-1",
             "trigger": "onBlock",
             "action": "conditional",
             "target": "self",
-            "conditions": [
-              {
-                "kind": "paidBoundItemUse",
-                "binding": "screenSupport"
-              }
-            ],
             "then": [
               {
                 "action": "applyStatus",
@@ -1673,14 +2772,71 @@
         ],
         "parentReviewPending": false,
         "runtimeNotes": [
-          "Explicit resolver specifications are authored plans. Their presence is not proof of runtime support."
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
         "artStatus": "Illustration visually inspected and accepted for this design.",
         "artReused": false,
         "approvedPrototype": false,
         "artAcceptance": "Compared with original: two-panel screen, loose folder, exact adult cast and blocking pose unchanged. One clear curled laminate sleeve wraps the attacker's padded glove. Transparent, no added hand or scenery.",
         "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-def-core-017__art-v2.png"
+        "artVersion": "ddb-def-core-017__art-v2.png",
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Laminate"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 2,
+              "conditionFactor": 0.8
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
       },
       "originalImage": "app/assets/cards/defenses/ddb-def-core-017_folding-screen.webp",
       "originalImageSha256": "f7aa45ff54d8e3c5f6b56ba2db08a8797928de0b2848c5fc08ac8b160c26b555",
@@ -1688,11 +2844,11 @@
       "newPng": "output/rebuilt/DDB-DEF-CORE-017__folding-screen-guard__new.png",
       "comparisonPng": "output/comparisons/DDB-DEF-CORE-017__comparison.png",
       "retune": null,
-      "artReady": true,
+      "artReady": false,
       "baselineNote": "Original legacy image converted without changing pixels; its baked wording may predate canonical v2.3 text shown separately.",
       "categoryLabel": "Defenses",
-      "pngReady": true,
-      "renderFingerprint": "ad0299e3f26ae9ffc40ede204b175d0bf460e6215270b4b7bdedcb5eaa559950",
+      "pngReady": false,
+      "renderFingerprint": null,
       "baselineReady": true
     },
     {
@@ -5144,7 +6300,7 @@
   ],
   "label": "Defenses",
   "expected": 53,
-  "pngReady": 53,
+  "pngReady": 36,
   "jsonOnlyUpdate": true,
   "printExportsDeferred": true
 }

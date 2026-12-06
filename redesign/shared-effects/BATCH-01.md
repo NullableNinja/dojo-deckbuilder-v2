@@ -15,3 +15,11 @@ Reply-All Side Kick (14) has complete tabletop wording/data but is excluded by t
 `batch-01-checks.json` checks the 50 source/export/program pairs. `batch-01-mechanics.test.mjs` exercises the new adapter boundaries on actual generated cards. `batch-01-trials.json` records real seeded trials, skips, and any unexercised branches. Match balance remains unverified. Fixed migration examples preserve the old interpreter regression cases for rewritten identities; current-pack coverage and actual rewritten-card trials remain separate.
 
 Next batch: the remaining 33 illustrated Attacks, followed by the first 17 Defenses, in catalog order. Continue JSON batches of 50; defer further image work.
+
+## Amended after review (2026-12-06)
+
+The batch was repriced and corrected under the lead rulings R1–R10 (`docs/card-writing-guidelines.md` section 8). Attack base is now 0 and the average cost fell from 4.82 to 3.98. Non-renewable abilities lost their once-per-turn limits.
+
+- Blockers fixed: Fire-Drill Feint (20) now starts a Scorch or puts out your own; Clarification Kick (44) chooses a draw or Stapled recording the declared zone; Reply-All Side Kick (14) prints a working 1 direct damage to the opponent and is dealt again (intended all-opponent version is a reported engine gap); the physical tags Jump, Spin, Sweep, Thrust, Head, Strike and Push are restored (2, 7, 18, 19, 22, 23, 24, 37, 38, 46, 50).
+- Should-fix items applied: 1 (Rush Order payoff), 6 (draw on Hit, R5), 7 (one merged ability), 15 (1 direct damage), 16 (+3 at the 0.6 factor), 21 (fire exit Scorch cleanse), 22 (Power 2, R5), 24 (revolving door +2 next Attack; R8 forbids an Attack cleansing your own Crumpled), 25 (Ink Blot rider dropped), 27 (zone Any), 29 (opposing Gear payoff), 32 (Power 2, R5), 33 (Power 3), 34 (one Barrier plus Paper Cut), 42 (2 Ink Blot).
+- Generic `check-batch.mjs` and `trial-batch.mjs` replace the batch-01-only scripts. `batch-01-trials.json` is a fresh seeded receipt on the repriced pack.

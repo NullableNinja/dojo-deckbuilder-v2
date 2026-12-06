@@ -168,9 +168,8 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Rush Order": {
-      "printedApplicationCandidates": 22,
+      "printedApplicationCandidates": 21,
       "catalogIds": [
-        "DDB-ATK-CORE-001",
         "DDB-ATK-CORE-022",
         "DDB-ATK-CORE-068",
         "DDB-CON-CORE-006",

@@ -2,8 +2,8 @@
   "pass": true,
   "scope": 61,
   "coreRuleOnly": 1,
-  "interpreterSupported": 59,
-  "blocked": 1,
+  "interpreterSupported": 60,
+  "blocked": 0,
   "perCardResolversAdded": 0,
   "artFilesDeleted": 0,
   "baselineSha256": "08d9987a6783145d0bb42b1eec6360191e70e81bf036d9dc22d42b63c18c258e",
@@ -40,19 +40,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 0.5,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
+        "total": 2.4,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.4 effects = 2.4 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -73,19 +73,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 1 stat + 0 zone + 1 effects = 3 -> 3",
+        "total": 1.8,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -106,19 +106,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -172,19 +172,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -205,19 +205,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0.5,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -271,19 +271,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -304,19 +304,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onBlock",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -337,19 +337,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0.5,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 1 stat + 0.5 zone + 1.5 effects = 3 -> 3",
         "printedAcquisitionCost": null,
         "exception": "Fixed starter-only card; equivalent Market price is shown for comparison, not charged during setup or offered for purchase."
       },
@@ -370,20 +370,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.5,
-            "conditionFactor": 1
+            "base": 2,
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -402,20 +402,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -434,7 +434,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -444,10 +444,10 @@
             "conditionFactor": 0.8
           }
         ],
-        "total": 3.8,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 0.8 effects = 3.8 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -466,19 +466,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 5,
+        "total": 4.5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1 effects = 5 -> 5",
+        "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -498,7 +498,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
@@ -508,10 +508,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 3 stat + 0 zone + 1 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -530,20 +530,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
-            "when": "afterStrike",
+            "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -552,10 +552,9 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-007",
-      "abilities": 2,
+      "abilities": 1,
       "effects": [
-        1,
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -563,25 +562,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
           {
             "when": "afterStrike",
-            "base": 1,
-            "conditionFactor": 1
-          },
-          {
-            "when": "afterStrike",
-            "base": 0.5,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 1.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.5,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 1 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -600,19 +594,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 4,
+        "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -632,20 +626,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 3,
+            "base": 1.8,
             "conditionFactor": 1
           }
         ],
-        "total": 6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 2 stat + 0 zone + 3 effects = 6 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 3.8,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -664,7 +658,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -674,10 +668,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -696,20 +690,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.8,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 3 stat + 0 zone + 0.8 effects = 3.8 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -729,7 +723,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -744,10 +738,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5.6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2.6 effects = 5.6 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 4.6,
+        "marketEquivalent": 5,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2.6 effects = 4.6 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -766,7 +760,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -776,10 +770,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -798,31 +792,25 @@
         1
       ],
       "runtime": {
-        "status": "blocked",
-        "blockers": [
-          "loseHP target allOpponents"
-        ],
+        "status": "interpreter-supported",
+        "blockers": [],
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "afterStrike",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects + 1 provisional scope premium = 5 -> 5",
-        "printedAcquisitionCost": 5,
-        "exception": "The supplied formula does not price all-opponent scope. A provisional 1-Focus scope premium is added. Multi-opponent engine targeting remains blocked, not silently mapped to one opponent.",
-        "provisionalPrices": {},
-        "provisionalScopePremium": 1,
-        "publishedFormulaComplete": false
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -841,20 +829,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 2 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.5,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 1 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -873,20 +861,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
-            "conditionFactor": 0.8
+            "base": 3,
+            "conditionFactor": 0.6
           }
         ],
-        "total": 4.6,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.6 effects = 4.6 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.8,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.8 effects = 3.8 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -905,7 +893,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -915,10 +903,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1 effects = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -938,7 +926,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -950,13 +938,13 @@
           {
             "when": "afterStrike",
             "base": 0.5,
-            "conditionFactor": 0.8
+            "conditionFactor": 0.6
           }
         ],
-        "total": 4.4,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.4 effects = 4.4 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.3,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.3 effects = 3.3 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -975,7 +963,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -985,10 +973,10 @@
             "conditionFactor": 0.8
           }
         ],
-        "total": 4.6,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.6 effects = 4.6 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1007,19 +995,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0.5,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.5,
+            "base": 2,
             "conditionFactor": 1
           }
         ],
-        "total": 4,
+        "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0.5 zone + 1.5 effects = 4 -> 4",
+        "arithmetic": "0 base + 1 stat + 0.5 zone + 2 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -1039,20 +1027,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 1.2,
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.2,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects = 3.2 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1071,8 +1059,8 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
-        "stat": 1,
+        "base": 0,
+        "stat": 2,
         "zone": 0,
         "effects": [
           {
@@ -1083,7 +1071,7 @@
         ],
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -1103,20 +1091,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 4,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 2,
-            "conditionFactor": 0.8
+            "conditionFactor": 0.6
           }
         ],
-        "total": 6.6,
-        "marketEquivalent": 7,
-        "arithmetic": "1 base + 4 stat + 0 zone + 1.6 effects = 6.6 -> 7",
-        "printedAcquisitionCost": 7
+        "total": 5.2,
+        "marketEquivalent": 6,
+        "arithmetic": "0 base + 4 stat + 0 zone + 1.2 effects = 5.2 -> 6",
+        "printedAcquisitionCost": 6
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1127,39 +1115,6 @@
       "catalogId": "DDB-ATK-CORE-024",
       "abilities": 1,
       "effects": [
-        2
-      ],
-      "runtime": {
-        "status": "interpreter-supported",
-        "blockers": [],
-        "behavioralTrials": "not run"
-      },
-      "costCheck": {
-        "base": 1,
-        "stat": 2,
-        "zone": 0.5,
-        "effects": [
-          {
-            "when": "afterStrike",
-            "base": 1.5,
-            "conditionFactor": 1
-          }
-        ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0.5 zone + 1.5 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
-      },
-      "namePreserved": true,
-      "flavorPreserved": true,
-      "artMasterRetained": "024-art-v1.png",
-      "artFilesDeleted": 0
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-025",
-      "abilities": 2,
-      "effects": [
-        1,
         1
       ],
       "runtime": {
@@ -1168,7 +1123,39 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
+        "stat": 2,
+        "zone": 0.5,
+        "effects": [
+          {
+            "when": "afterStrike",
+            "base": 1,
+            "conditionFactor": 1
+          }
+        ],
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "namePreserved": true,
+      "flavorPreserved": true,
+      "artMasterRetained": "024-art-v1.png",
+      "artFilesDeleted": 0
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "abilities": 1,
+      "effects": [
+        1
+      ],
+      "runtime": {
+        "status": "interpreter-supported",
+        "blockers": [],
+        "behavioralTrials": "not run"
+      },
+      "costCheck": {
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
@@ -1176,17 +1163,12 @@
             "when": "onPlay",
             "base": 1,
             "conditionFactor": 0.8
-          },
-          {
-            "when": "afterStrike",
-            "base": 1,
-            "conditionFactor": 1
           }
         ],
-        "total": 3.8,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 1.8 effects = 3.8 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 1.8,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 1 stat + 0 zone + 0.8 effects = 1.8 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1205,7 +1187,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1215,10 +1197,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1237,9 +1219,9 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
-        "zone": 0,
+        "zone": 0.5,
         "effects": [
           {
             "when": "afterStrike",
@@ -1247,9 +1229,9 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4,
+        "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
+        "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -1269,7 +1251,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1279,10 +1261,10 @@
             "conditionFactor": 0.8
           }
         ],
-        "total": 4.6,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.6 effects = 4.6 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1301,19 +1283,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
-            "conditionFactor": 1
+            "base": 2,
+            "conditionFactor": 0.8
           }
         ],
-        "total": 5,
+        "total": 4.6,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1 effects = 5 -> 5",
+        "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -1333,7 +1315,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
@@ -1343,10 +1325,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 3 stat + 0 zone + 2 effects = 6 -> 6",
-        "printedAcquisitionCost": 6,
+        "total": 5,
+        "marketEquivalent": 5,
+        "arithmetic": "0 base + 3 stat + 0 zone + 2 effects = 5 -> 5",
+        "printedAcquisitionCost": 5,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -1371,7 +1353,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1386,10 +1368,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5.6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2.6 effects = 5.6 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 4.6,
+        "marketEquivalent": 5,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2.6 effects = 4.6 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1408,8 +1390,8 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
-        "stat": 1,
+        "base": 0,
+        "stat": 2,
         "zone": 0,
         "effects": [
           {
@@ -1420,7 +1402,7 @@
         ],
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for top-three, take-at-most-one Kata search without reshuffling.",
         "provisionalPrices": {
@@ -1445,8 +1427,8 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
-        "stat": 2,
+        "base": 0,
+        "stat": 3,
         "zone": 0,
         "effects": [
           {
@@ -1457,7 +1439,7 @@
         ],
         "total": 4.5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.5 effects = 4.5 -> 5",
+        "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -1467,8 +1449,9 @@
     },
     {
       "catalogId": "DDB-ATK-CORE-034",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
+        1,
         1
       ],
       "runtime": {
@@ -1477,20 +1460,25 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 0.6,
+            "conditionFactor": 1
+          },
+          {
+            "when": "afterStrike",
+            "base": 1,
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1509,20 +1497,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 0.8
+            "conditionFactor": 0.6
           }
         ],
-        "total": 4.8,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 0.8 effects = 4.8 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1541,20 +1529,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.8,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1573,7 +1561,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
@@ -1583,10 +1571,10 @@
             "conditionFactor": 0.8
           }
         ],
-        "total": 5.6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1.6 effects = 5.6 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 4.6,
+        "marketEquivalent": 5,
+        "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1605,7 +1593,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1615,10 +1603,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -1642,19 +1630,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 2.5,
             "conditionFactor": 1
           }
         ],
-        "total": 6,
+        "total": 5.5,
         "marketEquivalent": 6,
-        "arithmetic": "1 base + 3 stat + 0 zone + 2 effects = 6 -> 6",
+        "arithmetic": "0 base + 3 stat + 0 zone + 2.5 effects = 5.5 -> 6",
         "printedAcquisitionCost": 6
       },
       "namePreserved": true,
@@ -1674,20 +1662,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 2,
-            "conditionFactor": 0.8
+            "conditionFactor": 0.6
           }
         ],
-        "total": 5.6,
-        "marketEquivalent": 6,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1.6 effects = 5.6 -> 6",
-        "printedAcquisitionCost": 6
+        "total": 4.2,
+        "marketEquivalent": 5,
+        "arithmetic": "0 base + 3 stat + 0 zone + 1.2 effects = 4.2 -> 5",
+        "printedAcquisitionCost": 5
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1706,7 +1694,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1716,10 +1704,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward.",
         "provisionalPrices": {
           "destroyJunk": 2
@@ -1743,19 +1731,19 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 3,
         "zone": 0,
         "effects": [
           {
             "when": "afterStrike",
-            "base": 1,
+            "base": 2,
             "conditionFactor": 1
           }
         ],
         "total": 5,
         "marketEquivalent": 5,
-        "arithmetic": "1 base + 3 stat + 0 zone + 1 effects = 5 -> 5",
+        "arithmetic": "0 base + 3 stat + 0 zone + 2 effects = 5 -> 5",
         "printedAcquisitionCost": 5
       },
       "namePreserved": true,
@@ -1775,7 +1763,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1785,10 +1773,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 2 effects = 5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1807,20 +1795,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0.5,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 1.5,
             "conditionFactor": 1
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0.5 zone + 1 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0.5 zone + 1.5 effects = 4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1839,7 +1827,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1849,10 +1837,10 @@
             "conditionFactor": 0.8
           }
         ],
-        "total": 4.6,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.6 effects = 4.6 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -1877,13 +1865,13 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
           {
             "when": "onPlay",
-            "base": 1,
+            "base": 0.6,
             "conditionFactor": 1
           },
           {
@@ -1892,10 +1880,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 1 stat + 0 zone + 2 effects = 4 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.6,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 1 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1914,20 +1902,20 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 1,
         "zone": 0,
         "effects": [
           {
             "when": "onHit",
             "base": 0.5,
-            "conditionFactor": 1
+            "conditionFactor": 0.8
           }
         ],
-        "total": 2.5,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 1 stat + 0 zone + 0.5 effects = 2.5 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 1.4,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 1 stat + 0 zone + 0.4 effects = 1.4 -> 2",
+        "printedAcquisitionCost": 2
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1946,7 +1934,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1956,10 +1944,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 2 stat + 0 zone + 0.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.5,
+        "marketEquivalent": 3,
+        "arithmetic": "0 base + 2 stat + 0 zone + 0.5 effects = 2.5 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -1978,7 +1966,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0,
         "effects": [
@@ -1988,10 +1976,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0 zone + 1.5 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 1.5 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -2010,7 +1998,7 @@
         "behavioralTrials": "not run"
       },
       "costCheck": {
-        "base": 1,
+        "base": 0,
         "stat": 2,
         "zone": 0.5,
         "effects": [
@@ -2020,10 +2008,10 @@
             "conditionFactor": 1
           }
         ],
-        "total": 4.5,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2 stat + 0.5 zone + 1 effects = 4.5 -> 5",
-        "printedAcquisitionCost": 5
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0.5 zone + 1 effects = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
