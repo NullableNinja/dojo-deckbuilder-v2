@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
-import { inspectProgram, normalizeLimit } from "../engine/effect-program.mjs";
+import { inspectCardProgram, inspectProgram, normalizeLimit } from "../engine/effect-program.mjs";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const livePack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -111,6 +111,42 @@ test("Reply-All: every opposing active fighter loses the HP; the attacker, teamm
   assert.deepEqual(losses.map((event) => event.player).sort(), [target.id, other.id].sort());
 });
 
+/** A three-seat free-for-all Reply-All: the attack targets the second opponent in seat order, the first sits at `firstHp`. */
+function freeForAllReply({ firstHp, targetHpOverStrike = null }) {
+  const setUp = () => {
+    const game = yell({ mode: "standard-clash", players: 3 });
+    const me = game.players[game.activePlayer];
+    const [first, target] = game.activeOpponentsOf(me);
+    return { game, me, first, target };
+  };
+  // The strike's damage is seeded, so a rehearsal on the same table measures it.
+  const rehearsal = setUp();
+  attackWith(rehearsal.game, rehearsal.me, replyAllAttack, rehearsal.target);
+  const struck = lastAttack(rehearsal.game).damage;
+  const table = setUp();
+  table.first.hp = firstHp;
+  if (targetHpOverStrike !== null) table.target.hp = struck + targetHpOverStrike;
+  const targetBefore = table.target.hp;
+  attackWith(table.game, table.me, replyAllAttack, table.target);
+  return { ...table, struck, targetBefore };
+}
+
+test("free-for-all Reply-All: the first opponent K.O.'d by the reply does not end the match; the next still loses the HP", () => {
+  const { game, first, target, struck, targetBefore } = freeForAllReply({ firstHp: 1 });
+  assert.ok(first.eliminated, "the reply knocked the first opponent out");
+  assert.equal(game.winner, null, "another opponent is still standing");
+  assert.equal(target.hp, targetBefore - struck - 1, "the rest of the thread still gets the reply");
+});
+
+test("free-for-all Reply-All: when the reply K.O.s every opponent the attacker wins, and nothing lands after the win", () => {
+  const { game, me, first, target } = freeForAllReply({ firstHp: 1, targetHpOverStrike: 1 });
+  assert.ok(first.eliminated && target.eliminated);
+  assert.equal(game.winner, me.id);
+  assert.equal(game.reason, "last-fighter-standing");
+  const victory = game.events.findIndex((event) => event.type === "victory");
+  assert.ok(!game.events.slice(victory).some((event) => event.type === "direct-hp-loss"), "no HP is lost once the match is decided");
+});
+
 test("Reply-All in a duel reaches the one opponent", () => {
   const game = yell({ mode: "standard-clash", players: 2 });
   const me = game.players[game.activePlayer], them = game.opponentOf(me);
@@ -124,6 +160,26 @@ test("Reply-All in a duel reaches the one opponent", () => {
 test("a keyword limit needs its keyword, and is keyed by player and keyword", () => {
   assert.deepEqual(normalizeLimit({ per: "round", count: 1, sharedBy: "player+keyword", keyword: "reimburse" }), { period: "round", max: 1, ability: "", keyword: "reimburse" });
   assert.equal(normalizeLimit({ per: "round", count: 1, sharedBy: "player+keyword" }), "limit keyword");
+});
+
+test("a keyword limit is one limit whatever the case: \"Reimburse\" and \"reimburse\" share it", () => {
+  const limit = (keyword) => normalizeLimit({ per: "round", count: 1, sharedBy: "player+keyword", keyword });
+  assert.deepEqual(limit("Reimburse"), limit("reimburse"));
+  assert.equal(limit("  "), "limit keyword");
+});
+
+test("a keyword limit must name a keyword its card prints, or the card does not run", () => {
+  const program = [{ trigger: "onHit", action: "heal", target: "self", amount: 1, limit: { per: "round", count: 1, sharedBy: "player+keyword", keyword: "reimburse" } }];
+  assert.deepEqual(inspectCardProgram({ tags: ["Weapon", "Reimburse"] }, program), []);
+  assert.deepEqual(inspectCardProgram({ tags: ["Weapon"] }, program), ["limit keyword reimburse not printed on the card"]);
+  const typo = [{ ...program[0], then: [{ ...program[0], limit: { ...program[0].limit, keyword: "reimburs" } }] }];
+  assert.ok(inspectCardProgram({ tags: ["Reimburse"] }, typo).includes("limit keyword reimburs not printed on the card"), "nested operations are checked too");
+});
+
+test("every keyword limit in the live pack names a keyword its card prints", () => {
+  const keywordLimited = livePack.cards.filter((card) => JSON.stringify(livePack.programs[card.catalogId] ?? []).includes("player+keyword"));
+  assert.ok(keywordLimited.length, "the pack has keyword limits to check");
+  for (const card of keywordLimited) assert.deepEqual(inspectCardProgram(card, livePack.programs[card.catalogId]).filter((reason) => reason.startsWith("limit keyword")), [], card.catalogId);
 });
 
 test("Reimburse is once per round across all of a player's Reimburse sources, not once per card", () => {

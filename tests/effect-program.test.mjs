@@ -44,6 +44,17 @@ function fakeHost({ answers = [], active = 0, hand = [], deck = [], hp = [20, 20
 const card = (instanceId, designType = "Attack") => ({ instanceId, designType, subtype: designType });
 const runOf = (host, ctx = {}) => ({ host, actorId: 0, sourceId: "src#1", catalogId: "X", ctx, actionKey: 1 });
 
+test("allOpponents loses HP opponent by opponent, and stops once a hit ends the match", () => {
+  const host = { ...fakeHost({ hp: [20, 1, 5] }), opponentIds: () => [1, 2] };
+  const program = [{ trigger: "afterResolve", action: "loseHP", target: "allOpponents", amount: 1 }];
+  runTrigger(runOf(host), program, "afterResolve");
+  assert.deepEqual(host.log, [["loseHP", 1, 1], ["loseHP", 2, 1]], "a host without isOver: every opponent is hit");
+  const ending = { ...fakeHost({ hp: [20, 1, 5] }), opponentIds: () => [1, 2] };
+  ending.isOver = () => ending.state.hp[1] <= 0; // the first opponent's K.O. decides this match
+  runTrigger(runOf(ending), program, "afterResolve");
+  assert.deepEqual(ending.log, [["loseHP", 1, 1]], "nothing lands after the match is decided");
+});
+
 test("simple actions run in order through the host", () => {
   const host = fakeHost();
   const program = [

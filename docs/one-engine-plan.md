@@ -136,7 +136,10 @@ Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests i
   teammates, benches or knocked-out fighters). The interpreter's `loseHP` (the shared `dealDamage`) takes
   `target: "allOpponents"` through it; never as a cost. *Reply-All Side Kick* prints its multi-opponent text.
 - **Limits shared by keyword.** `limit: { sharedBy: "player+keyword", keyword }` gives one use per player across every
-  card carrying the keyword: Reimburse is once per round across all Reimburse sources.
+  card carrying the keyword: Reimburse is once per round across all Reimburse sources. The keyword is matched without
+  regard to case, and it must be one the card prints (its tags): `inspectCardProgram` blocks a card whose limit names
+  any other word, so a typo cannot quietly open a separate limit. All-opponents HP loss stops once a hit ends the
+  match (the host's optional `isOver`).
 - **Hand-slot Equipment takes Hands.** `definition.equipment.weaponHands.slotStat` reads a printed Slot of
   "1 Hand" or "2 Hands" (glossary: Slot) as Hands occupied, against the same two-Hand limit and replacement rule as
   Weapons. The "no two-handed Weapon" restriction stays Weapon-only. This lives in the shared core, so it also applies

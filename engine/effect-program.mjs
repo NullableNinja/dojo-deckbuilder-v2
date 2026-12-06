@@ -280,10 +280,12 @@ const paidUnder = (run, name) => run.bindings?.paid?.[name] ?? run.host.paidThis
 
 // ---------- Limits ----------
 
-/** A limit as { period: "action" | "turn" | "round", max, ability }, or a reason string when it is not supported. */
 const SHARED_BY_PLAYER_AND_CATALOG = new Set(["player+catalog", "playerCatalog", "playerAndCatalog", "player+catalogId", "player+sourceCatalogId"]);
 /** "Once per round across all Reimburse sources": one use per player, shared by every card carrying the keyword. */
 const SHARED_BY_PLAYER_AND_KEYWORD = "player+keyword";
+
+/** A keyword as limits share it: "Reimburse" and "reimburse" are one keyword, so one limit. */
+const keywordKey = (keyword) => keyword.trim().toLowerCase();
 
 /**
  * A limit as { period: "action" | "turn" | "round", max, ability, keyword? }, or a reason string when it is not
@@ -297,9 +299,28 @@ export function normalizeLimit(limit) {
   const period = limit.period ?? limit.per ?? (["turn", "round"].includes(limit.scope) ? limit.scope : null);
   if (!["turn", "round"].includes(period)) return `limit period ${period ?? limit.scope}`;
   const shared = limit.sharedBy ?? (["turn", "round"].includes(limit.scope) ? null : limit.scope);
-  if (shared === SHARED_BY_PLAYER_AND_KEYWORD) return typeof limit.keyword === "string" && limit.keyword ? { period, max, ability: "", keyword: limit.keyword } : "limit keyword";
+  if (shared === SHARED_BY_PLAYER_AND_KEYWORD) return typeof limit.keyword === "string" && limit.keyword.trim() ? { period, max, ability: "", keyword: keywordKey(limit.keyword) } : "limit keyword";
   if (!SHARED_BY_PLAYER_AND_CATALOG.has(shared)) return `limit shared by ${shared}`;
   return { period, max, ability: limit.ability ?? "" };
+}
+
+/** Every keyword a player+keyword limit names anywhere in a printed program (nested operations included). */
+function limitKeywords(node, found = new Set()) {
+  if (Array.isArray(node)) { for (const entry of node) limitKeywords(entry, found); return found; }
+  if (!node || typeof node !== "object") return found;
+  const limit = node.limit ? normalizeLimit(node.limit) : null;
+  if (limit?.keyword) found.add(limit.keyword);
+  for (const value of Object.values(node)) limitKeywords(value, found);
+  return found;
+}
+
+/**
+ * A keyword limit names a keyword its card carries: a limit naming any other word (a typo) would quietly open a
+ * separate limit, so it is a reason the card cannot run. `keywords` are the card's printed keywords (its tags).
+ */
+function unprintedLimitKeywords(printed, keywords = []) {
+  const carried = new Set(keywords.filter((keyword) => typeof keyword === "string").map(keywordKey));
+  return [...limitKeywords(printed)].filter((keyword) => !carried.has(keyword)).map((keyword) => `limit keyword ${keyword} not printed on the card`);
 }
 
 function limitKey(run, op, limit) {
@@ -892,6 +913,13 @@ export function inspectProgram(printed) {
     inspectOp(op, reasons);
   }
   return [...new Set(reasons)].sort();
+}
+
+/** Every reason a card's program cannot run as printed on that card: inspectProgram, plus its keyword limits. */
+export function inspectCardProgram(card, printed) {
+  const reasons = inspectProgram(printed);
+  if (!Array.isArray(printed) || !printed.length) return reasons;
+  return [...new Set([...reasons, ...unprintedLimitKeywords(printed, card?.tags ?? [])])].sort();
 }
 
 // ---------- Execution ----------
@@ -1549,7 +1577,11 @@ function step(run, task, queue) {
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false)) host.heal(run.actorId, amount); break;
-    case "loseHP": for (const id of targetIds(run, op.target)) host.loseHP(run, id, amount); break;
+    case "loseHP": {
+      // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
+      for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount); }
+      break;
+    }
     case "modifyAttackPower": {
       if (op.duration === "nextAttackThisTurnFirstStrike") { host.modifyAttackPower(run, op, amount, "nextAttackThisTurn"); break; }
       // A Reaction's change to the Attack it answers: nothing to change outside that Attack.

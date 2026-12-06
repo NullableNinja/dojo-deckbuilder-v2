@@ -15,7 +15,7 @@ import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
-import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, costedUseOpen, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
@@ -56,7 +56,7 @@ export function createSecondPrintingData(base, pack) {
   for (const card of pack.cards) {
     if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
     const program = pack.programs[card.catalogId];
-    const reasons = program ? inspectProgram(program) : ["no effect program"];
+    const reasons = program ? inspectCardProgram(card, program) : ["no effect program"];
     const runs = !reasons.length && MARKET_SUBTYPES.has(card.subtype);
     support.push({ catalogId: card.catalogId, name: card.name, type: card.designType, runs, reasons: runs || reasons.length ? reasons : [`not dealt yet: ${card.designType}`] });
     if (!runs) continue;
@@ -970,6 +970,7 @@ export class SecondPrintingGame extends Game {
       heal: (id, amount) => { const player = seat(id); player.hp = Math.min(player.maxHp, player.hp + amount); },
       // HP lost to an effect can end the match at any moment (a reflected hit after the strike's own K.O. check).
       loseHP: (run, id, amount) => { game.loseHp(seat(id), amount, run.catalogId); game.checkWinner(); },
+      isOver: () => game.winner !== null,
       modifyAttackPower: (run, op, amount, scope) => {
         const ctx = strike(run);
         const player = seat(run.actorId);

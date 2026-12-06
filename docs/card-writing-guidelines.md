@@ -192,7 +192,8 @@ them; the batch builders cannot produce a card that breaks them.
 - **Keyword Reimburse (price 1).** "Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more
   damage, recover 1 HP)." Shared once per round across all Reimburse sources; no benefit from direct damage, a Block or
   pre-Barrier damage. The engine shares the limit by player and keyword (`sharedBy: "player+keyword"`), so any number
-  of Reimburse catalogs may exist.
+  of Reimburse catalogs may exist. The limit's `keyword` must be a keyword the card prints (case does not matter);
+  otherwise the card is blocked.
 - **R23 Persistent self-state is player-controlled.** For R5/R12, free Hands, your own equipped Weapon/Gear/Armor and
   "N or more cards in hand" on your own turn do not make cheap draw conditional. Use them to gate non-draw effects, or
   price the draw as unconditional (cost 4 or more).
