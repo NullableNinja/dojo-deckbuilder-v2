@@ -559,7 +559,11 @@ Built as section 2.6 describes, with these differences:
 - **Old saves**: the session setup records `tableRevision: 1`. A Second Printing save without it is rebuilt with
   Durability on (`currentSetup` in `app/engine-session.ts`, used by `restore` and replay codes). A save that no longer
   replays (it dealt or bought one of the 28 rewritten cards) makes `restore` return null, and each page treats it as it
-  treats any save that no longer replays. No real pre-Durability save was available to test this end to end.
+  treats any save that no longer replays. No real pre-Durability save was available; the test replays a whole default
+  match from a save with its revision removed and checks that `restore` returns null rather than throwing.
+- **Fight a Friend** stamps the table revision in `friendSetup` (step 3 review). Pass-and-play and postcard guests start
+  from a hand-built save that goes through `restore`, so without the stamp a new Second Printing friend match would
+  have been read as a pre-Durability save and played with Durability on, against section 2.6 ("stays off in version 1").
 - The Quality rail cell is muted outside a Durability match; the face reads the rail label `QUALITY` (a presentation
   label, not a card ID) instead of a new `houseRule` field, so no generated card data changed.
 - Checked with Playwright in light and dark at 390 px and 1440 px (setup, mat, phone menu, Market, match summary,

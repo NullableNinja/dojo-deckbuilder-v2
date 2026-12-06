@@ -100,3 +100,24 @@ test("older Second Printing saves replay with Durability on; new sessions record
   assert.equal(wearTableOf(restored.game.definition), "on", "restoring an unrevised save plays Durability");
   assert.equal(wearTableOf(EngineSession.restore(fresh.save()).game.definition), "off", "restoring a new save keeps it off");
 });
+
+test("a new friend match on the Second Printing plays the default table, not the pre-Durability migration", async () => {
+  const { friendSetup } = await import("../app/friend-duel.ts");
+  // Pass-and-play and postcard guests start from a hand-built save ({ setup, decisions: [] }) that goes through restore.
+  const setup = friendSetup({ seed: 5, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rulesVersion: "t", id: "x", kind: "hotseat", edition: "second-printing" });
+  const session = EngineSession.restore({ format: 1, setup, decisions: [] });
+  assert.ok(session, "the friend match opens");
+  assert.equal(wearTableOf(session.game.definition), "off", "Fight a Friend stays on the default table (no Durability) in version 1");
+  assert.deepEqual(session.setup.table.houseRules, []);
+});
+
+test("a save that no longer replays under the old-save rule does not open, and does not throw", () => {
+  // A whole match on the default table, then its save without the table revision: restore reads it as a
+  // pre-Durability save, replays it with Durability on, the Market prices differ, and the recorded moves stop fitting.
+  const session = new EngineSession({ mode: "quick-duel", seed: 41, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [], rulesVersion: "test", difficulty: "certified", table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: null }, "second-printing") });
+  for (let step = 0; step < 400 && !session.over; step += 1) session.stepBots(200);
+  const saved = session.save();
+  const { tableRevision: _drop, ...unrevised } = saved.setup;
+  assert.ok(EngineSession.restore(saved), "the save replays at its own revision");
+  assert.equal(EngineSession.restore({ ...saved, setup: unrevised }), null, "a diverging old save is treated like any save that no longer replays");
+});
