@@ -27,6 +27,8 @@ const DELIVERY_NOTE: Record<string, string> = {
   silent_gesture_or_written_note: "written note",
   captioned_bag_noise_no_voice: "captioned",
   stage_direction: "stage direction",
+  minutes: "The Minutes",
+  night_book: "The Night Book",
 };
 
 function SpeakerArt({ id, pose }: { id: string; pose: PoseId }) {
@@ -95,7 +97,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
           : <div className={`story-beat story-beat--${frame.beat.kind}${narration ? " is-narration" : ""}`}>
             {speaker && <SpeakerArt id={speaker} pose={pose} />}
             <div className="story-beat-copy">
-              {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || "Narrator"}</b>}
+              {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || "Narrator"}</b>}
               <p className="story-line" aria-live="polite">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
             </div>
           </div>}

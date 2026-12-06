@@ -7,7 +7,8 @@ import { useSyncExternalStore } from "react";
 
 // ---------- Content shapes (scripts/project-living-dojo.mjs writes them from roster.json) ----------
 
-export type Beat = { id: string; kind: string; text: string; speakerId: string | null; delivery: string };
+/** `speakerName` is set for speakers who are not fighters (supporting cast and content/story/speakers.json). */
+export type Beat = { id: string; kind: string; text: string; speakerId: string | null; speakerName?: string | null; delivery: string };
 export type Scene = { id: string; beats: Beat[] };
 export type CampaignNode = { id: string; order: number; title: string; opponentId: string; opponentName: string; requiresNode: string | null; scene: string; preMatch: Beat[]; victory: Beat[]; defeat: Beat[] };
 export type Campaign = { id: string; title: string; format: string; template: string; style?: string; intertitles: { opening?: string; nodes?: Record<string, string>; ending?: string; postCredits?: string }; opening: Scene | null; ending: Scene | null; nodes: CampaignNode[]; postCredits: { id: string; beats: Beat[]; relatedCaseFileIds: string[] } | null };
