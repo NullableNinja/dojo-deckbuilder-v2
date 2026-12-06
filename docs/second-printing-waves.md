@@ -128,7 +128,9 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Attack) is over, happens once per entry, and is the same change as a K.O. or Honor change at that moment. 455
   cards: Surplus Supply Grand Reopening, Shredding Bay Behind Records, Night-Shift Reception Kiosk, Basement
   Lost-Property Office, Rail Archive Mezzanine, Wellness Stretch Office, Break Room Sink. Computer opponents use a
-  scene action while above half HP. The trials stage a Location under test as the current scene.
+  scene action while above half HP. The trials stage a Location under test as the current scene. Review fix: Junk
+  that a Fighter's own ability destroys (the core's "destroy the discarded Junk" choice) is a `junkDestroyed` scene
+  event too, so it counts toward Basement Lost-Property Office's Scene Change.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock

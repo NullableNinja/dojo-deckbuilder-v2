@@ -654,6 +654,14 @@ export class SecondPrintingGame extends Game {
     return eventActionUsable(run, program) ? [{ type: "use-location", playerId: player.id, cardId: location.instanceId }] : [];
   }
 
+  /** Junk a Fighter's own ability destroyed (the core's "destroy the discarded Junk" choice) is a scene event too; card
+   * programs report theirs from the host (destroyJunk). */
+  characterEvent(player, type, event = {}) {
+    const result = super.characterEvent(player, type, event);
+    if (type === "junkDestroyed") this.locationEvent("junkDestroyed", player, { junkCount: 1 });
+    return result;
+  }
+
   useLocation(action) {
     const player = this.players[action.playerId ?? this.activePlayer];
     if (!this.locationActions(player).some((legal) => legal.cardId === action.cardId)) return false;

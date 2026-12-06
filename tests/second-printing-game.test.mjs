@@ -1918,6 +1918,34 @@ test("Locations wave 1: Basement Lost-Property Office takes 1 HP and a Junk for 
   assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-014", "the third Junk destroyed here changed the scene");
 });
 
+test("Locations wave 1: Junk a Fighter's own ability destroys counts toward Basement Lost-Property Office's Scene Change", () => {
+  const game = newGame();
+  const me = toYell(game);
+  const office = stageScene(game, "DDB-LOC-CORE-022", ["DDB-LOC-CORE-014"]);
+  for (let junk = 1; junk <= 3; junk += 1) {
+    // The core's "Destroy the discarded Junk" choice (Custodian Kwon, Honorable Trash Panda).
+    const card = game.cardInstance(data.byId.get(JUNK));
+    me.discard.push(card);
+    assert.ok(game.queueDiscardOrDestroyChoice(me, { id: "fighter ability" }, { discardedCard: card }));
+    assert.ok(game.resolveChoice({ optionId: "destroy" }));
+    if (junk < 3) assert.equal(game.currentLocation, office, `${junk} Junk destroyed here`);
+  }
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-014", "the third Junk destroyed here changed the scene");
+});
+
+test("Locations wave 1: Surplus Supply's first purchase each turn is spent even when its player declines to pay", () => {
+  const game = newGame();
+  const me = toYell(game);
+  stageScene(game, "DDB-LOC-CORE-013");
+  game.phase = "Ascend"; me.focus = 30;
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: game.market[0].instanceId }));
+  assert.ok(game.resolveChoice({ optionId: "option:1" }), "Not now");
+  assert.equal(game.scene().counts.reopeningSales, 1);
+  game.scene().counts = {}; // keep the scene for a second purchase
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: game.market[0].instanceId }));
+  assert.equal(game.pendingChoice, null, "the opportunity went with the first purchase");
+});
+
 test("Locations wave 1: Shredding Bay moves the discard pile's top card to the deck and draws it; Rail Archive swaps a Defense for a discarded Attack", () => {
   const game = newGame();
   const me = toYell(game);
