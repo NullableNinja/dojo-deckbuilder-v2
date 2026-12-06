@@ -61,25 +61,10 @@
   .personnel-overheard { display: grid; gap: 6px; margin: 0; padding: 10px 12px; border-left: 3px solid var(--pf-line-strong); list-style: none; font-size: 14px; line-height: 1.45; }
   .personnel-overheard b { margin-right: 6px; font: 700 11px/1.2 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; }
 
-  /* The campaign: three chapters, each won, up next or locked. */
-  .personnel-campaign header h3 { margin: 2px 0 6px; font: 400 26px/1.05 var(--pf-display); letter-spacing: 0; text-transform: uppercase; }
-  .personnel-campaign header p { margin: 0 0 6px; }
-  .personnel-campaign-progress { color: var(--pf-ink-soft); font-size: 14px; }
-  .personnel-chapters { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
-  .personnel-chapters > li { display: grid; grid-template-columns: 34px 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1.5px solid var(--pf-line); border-radius: 4px; background: var(--pf-surface); }
-  .personnel-chapters > li.is-next { border: 2px solid var(--pf-action); box-shadow: 4px 4px 0 var(--pf-action); }
-  .personnel-chapters > li.is-locked { opacity: .62; }
-  .personnel-chapters img { width: 64px; height: 76px; object-fit: contain; }
-  .personnel-chapter-number { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--pf-ink); border-radius: 50%; font: 400 18px/1 var(--pf-display); }
-  .personnel-chapters > li.is-won .personnel-chapter-number { border-color: var(--pf-brass-text); color: var(--pf-brass-text); }
-  :root[data-theme="dark"] .personnel-chapters > li.is-won .personnel-chapter-number { border-color: var(--pf-brass); color: var(--pf-brass); }
-  .personnel-chapter-copy { display: grid; gap: 3px; min-width: 0; }
-  .personnel-chapter-copy small { color: var(--pf-ink-soft); font: 700 10px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .personnel-chapter-copy b { font: 400 19px/1.1 var(--pf-display); text-transform: uppercase; }
-  .personnel-chapter-copy p { margin: 2px 0 0; font-size: 13.5px; }
-  .personnel-chapter-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-  .personnel-chapter-actions .button, .personnel-campaign-outro .button { min-height: 44px; }
-  .personnel-campaign-outro { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  /* The Campaign tab is the shared campaign panel (app/campaign-panel.css); under it, the link to every campaign. */
+  .personnel-campaign-more { margin: 14px 0 0; }
+  /* The campaign's title stays a title inside the record sheet (whose panel headings are small typed labels). */
+  .pf-sheet .personnel-panel .campaign-panel header h3 { color: var(--pf-ink); font: 400 26px/1.05 var(--pf-display); letter-spacing: 0; }
 
   /* Classified records: stamped, and redacted until earned. */
   .personnel-classified { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -131,7 +116,7 @@
   .archive-cast ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
   .archive-cast span { color: var(--pf-ink-soft); }
 
-  @media (max-width: 860px) { .personnel-panel-grid { grid-template-columns: 1fr; } .personnel-chapters > li { grid-template-columns: 30px 52px minmax(0, 1fr); } .personnel-chapter-actions { grid-column: 1 / -1; justify-content: flex-start; } }
+  @media (max-width: 860px) { .personnel-panel-grid { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .personnel-seal-list li { grid-template-columns: 1fr; }
     .personnel-panel { padding: 14px 12px; }
@@ -288,7 +273,13 @@
     .pf-photo { grid-row: span 3; padding: 6px; }
     .pf-open-right { padding: 14px 10px 0; border-left: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-radius: 0 0 6px 6px; overflow: visible; }
     .pf-sheet { padding: 18px 14px 20px; }
-    .pf-sheet .personnel-tabs { flex-wrap: nowrap; overflow-x: auto; }
+    /* Phones: the file's tabs stay at the top of the sheet while a long section scrolls, at full touch height. */
+    /* The tabs and the ‹ 2 of 6 › pager stick together just under the sticky previous/next bar (56px). */
+    .pf-sheet .personnel-tabs-dock { position: sticky; top: 56px; z-index: 3; margin: 0 -14px; padding: 6px 14px 0; background: var(--pf-surface-raised); }
+    .pf-sheet .personnel-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
+    .pf-sheet .personnel-tabs-dock .page-tabs-pager { padding: 4px 0; }
+    .pf-sheet .personnel-panel { scroll-margin-top: 170px; }
+    .pf-sheet .personnel-tabs button { min-height: 44px; }
     .pf-open-left .pf-file-number, .pf-open-left .personnel-seals { justify-content: flex-start; text-align: left; }
     .pf-cover { inset: calc(22px + var(--pf-nav-h, 56px)) 8px 12px; }
     .file-modal.is-hinging .pf-cover { animation: file-fold-away .3s ease both; }

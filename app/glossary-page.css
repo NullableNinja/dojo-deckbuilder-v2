@@ -52,8 +52,13 @@
     .term-of-day { padding: 74px 18px 18px 20px; }
     .term-of-day-stamp { top: 14px; right: 14px; width: 70px; height: 70px; font-size: 10px; }
     .term-of-day-foot .button { flex: 1 1 100%; }
-    .glossary-index { grid-template-columns: 1fr; }
-    .glossary-index-card { min-height: 0; }
+    .glossary-index { grid-template-columns: 1fr; gap: 8px; padding-top: 14px; }
+    /* Phones: a compact entry (title, the first two lines, and the passage count with Open on one line). */
+    .glossary-index-card { min-height: 0; gap: 4px; padding: 12px 14px 10px; background: linear-gradient(180deg, transparent 0 34px, color-mix(in srgb, var(--pf-action) 35%, transparent) 34px 35px, transparent 35px), var(--pf-surface-raised); }
+    .glossary-index-card strong { font-size: 18px; }
+    .glossary-index-card p { display: -webkit-box; margin-top: 7px; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.45; }
+    .glossary-index-foot { padding-top: 4px; }
+    .term-of-day { margin-bottom: 18px; }
     .term-passages li button { grid-template-columns: 1fr auto; }
     .term-passages li button small { grid-column: 1 / -1; }
   }

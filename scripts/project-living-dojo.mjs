@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { loadStoryCampaigns, loadStorySpeakers, storyCampaignProblems } from "./story-campaigns.mjs";
 
 const source = process.argv[2] ?? "redesign/reference-inputs/2026-12-05/personnel-v7";
 const out = "app/data/living-dojo";
@@ -23,8 +24,38 @@ const cardById = new Map(cards.map((card) => [card.catalogId, card]));
 const names = new Map(roster.fighters.map((fighter) => [fighter.id, fighter.name]));
 const junior = new Set(contract.audiencePolicy?.juniorFighterIds ?? []);
 const delivery = contract.audiencePolicy?.delivery ?? {};
+// Campaign scripts rewritten against the Story Bible replace the roster's campaign text (structure stays the roster's).
+const speakerNames = new Map([...names, ...loadStorySpeakers(supporting)]);
+const storyScripts = loadStoryCampaigns();
+const fightersById = new Map(roster.fighters.map((fighter) => [fighter.id, fighter]));
+const storyProblems = [...storyScripts].flatMap(([id, script]) => storyCampaignProblems(id, script, { fighter: fightersById.get(id), fighterNames: names, speakers: speakerNames, delivery, juniorIds: junior }));
+if (storyProblems.length) throw new Error(`Story campaign scripts have problems (node scripts/check-story-campaigns.mjs):\n${storyProblems.join("\n")}`);
 
-const beat = ({ id, kind, text, speakerId, delivery: how }) => ({ id, kind, text, speakerId: speakerId ?? null, delivery: how ?? (speakerId ? delivery[speakerId] ?? "spoken" : "narrator_caption") });
+const beat = ({ id, kind, text, speakerId, delivery: how }) => ({ id, kind, text, speakerId: speakerId ?? null, ...(speakerId && !names.has(speakerId) ? { speakerName: speakerNames.get(speakerId) ?? null } : {}),
+  delivery: how ?? (speakerId ? delivery[speakerId] ?? "spoken" : kind === "action" ? "stage_direction" : "narrator_caption") });
+/** A rewritten script's beats carry no IDs; they get stable ones from where they sit. */
+const storyBeats = (prefix, beats) => (beats ?? []).map((value, index) => ({ ...value, id: `${prefix}-${String(index + 1).padStart(2, "0")}` }));
+
+/** The roster campaign with a Story Bible rewrite (content/story/campaigns) laid over its text, when there is one. */
+function storyCampaign(fighter) {
+  const campaign = fighter.campaign;
+  const script = storyScripts.get(fighter.id);
+  if (!campaign || !script) return campaign;
+  const swap = (scene, prefix, beats) => scene || beats?.length ? { ...(scene ?? { id: prefix }), beats: storyBeats(prefix, beats) } : scene;
+  return {
+    ...campaign, title: script.title ?? campaign.title, scriptVersion: "story-bible",
+    presentation: script.intertitles ? { ...campaign.presentation, intertitles: { ...(campaign.presentation?.intertitles ?? {}), ...script.intertitles } } : campaign.presentation,
+    openingScene: swap(campaign.openingScene, `${campaign.openingScene?.id ?? `${fighter.id}-opening`}-sb`, script.opening),
+    endingScene: swap(campaign.endingScene, `${campaign.endingScene?.id ?? `${fighter.id}-ending`}-sb`, script.ending),
+    postCredits: campaign.postCredits ? { ...campaign.postCredits, beats: script.postCredits?.length ? storyBeats(`${campaign.postCredits.id}-sb`, script.postCredits) : campaign.postCredits.beats } : campaign.postCredits,
+    nodes: campaign.nodes.map((node) => {
+      const chapter = script.chapters[node.id];
+      return { ...node, scene: chapter.scene, script: { ...node.script, preMatch: storyBeats(`${node.id}-sb-pre`, chapter.preMatch), victory: storyBeats(`${node.id}-sb-win`, chapter.victory), defeat: storyBeats(`${node.id}-sb-loss`, chapter.defeat) } };
+    }),
+    storyMode: script.storyMode,
+  };
+}
+
 const scene = (value) => value ? { id: value.id, beats: (value.beats ?? []).map(beat) } : null;
 const pairSafe = (fighters, audience) => !fighters.some((id) => junior.has(id)) || audience === "junior_safe";
 
@@ -39,7 +70,7 @@ function cardLore(fighter) {
 
 function dossier(fighter) {
   const bio = fighter.biography ?? {};
-  const campaign = fighter.campaign;
+  const campaign = storyCampaign(fighter);
   return {
     schemaVersion: 6, id: fighter.id, name: fighter.name, delivery: delivery[fighter.id] ?? "spoken", junior: junior.has(fighter.id),
     biography: { origin: bio.origin, innerLife: bio.innerLife, offMat: bio.offMat, motivation: bio.motivation, flaw: bio.flaw, speechPattern: bio.speechPattern, signatureConcept: bio.signatureConcept, arcTitle: bio.arcTitle, campaignArc: bio.campaignArc },
@@ -54,6 +85,7 @@ function dossier(fighter) {
       nodes: campaign.nodes.map((node) => ({ id: node.id, order: node.order, title: node.title, opponentId: node.opponentId, opponentName: names.get(node.opponentId) ?? node.opponentId, requiresNode: node.requiresNode, scene: node.scene,
         preMatch: (node.script?.preMatch ?? []).map(beat), victory: (node.script?.victory ?? []).map(beat), defeat: (node.script?.defeat ?? []).map(beat) })),
       postCredits: campaign.postCredits ? { id: campaign.postCredits.id, beats: campaign.postCredits.beats.map(beat), relatedCaseFileIds: campaign.postCredits.relatedCaseFileIds ?? [] } : null,
+      ...(campaign.storyMode ? { storyMode: campaign.storyMode, scriptVersion: campaign.scriptVersion } : {}),
     } : null,
     caseFileIds: fighter.caseFileIds ?? [], incidentIds: fighter.incidentIds ?? [], cardLore: cardLore(fighter),
   };

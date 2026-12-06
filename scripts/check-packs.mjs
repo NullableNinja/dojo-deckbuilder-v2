@@ -16,6 +16,7 @@ export function loadPackInputs(root = resolve(dirname(fileURLToPath(import.meta.
   const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
   return {
     packs: readJson("content/packs.json"),
+    stamps: readJson("content/card-stamps.json"),
     schema: readJson("content/packs.schema.json"),
     cards: readJson("content/cards.json").cards,
     comboRequirements: readJson("content/combo-requirements.json").cards,
@@ -125,6 +126,15 @@ function checkBoosterSizes(ctx, fail) {
   for (const pack of ctx.packs.packs.filter((candidate) => candidate.kind === "booster")) {
     if (pack.cards.length < cardsPerPack) fail(`booster "${pack.id}" has ${pack.cards.length} cards, fewer than one pack of ${cardsPerPack}`);
   }
+}
+
+// Foil orders: the stamped price starts at a rung of the card-stamp ladder (content/card-stamps.json).
+function checkFoilOrders(ctx, fail) {
+  const order = ctx.packs.boosterRules.foil?.order;
+  if (!order) return;
+  const rungs = ctx.stamps.ladder.map((rung) => rung.id);
+  if (order.stampedFrom && !rungs.includes(order.stampedFrom)) fail(`foil order stampedFrom "${order.stampedFrom}" is not a card-stamp rung (${rungs.join(", ")})`);
+  if (order.stampedCost > order.cost) fail(`foil order stampedCost ${order.stampedCost} is above its cost ${order.cost}`);
 }
 
 function checkMembership(ctx, fail) {
@@ -345,7 +355,7 @@ export function checkPacks(inputs) {
   const ctx = context(inputs);
   const errors = [];
   const fail = (message) => errors.push(message);
-  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkComboCoherence, checkEarnRules, checkLevelTrack]) check(ctx, fail);
+  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkFoilOrders, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkComboCoherence, checkEarnRules, checkLevelTrack]) check(ctx, fail);
   return { errors, summary: summarize(ctx) };
 }
 

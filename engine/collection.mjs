@@ -10,7 +10,7 @@
 import { Rng } from "./rng.mjs";
 
 export const CAREER_SCHEMA = 1;
-import { mergeUsage, recordPlays, stampLadder } from "./card-stamps.mjs";
+import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const ZONES = ["High", "Mid", "Low"];
@@ -110,7 +110,8 @@ export function createEconomy(packs, cards, stamps = null) {
     return boosters.map((pack) => {
       const ids = packIds(pack);
       const have = ids.filter((id) => owned.has(id)).length;
-      return { id: pack.id, name: pack.name, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, completionReward: pack.completionReward ?? null };
+      const foiled = ids.filter((id) => (state.foils ?? []).includes(id)).length;
+      return { id: pack.id, name: pack.name, foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, completionReward: pack.completionReward ?? null };
     });
   }
 
@@ -277,17 +278,70 @@ export function createEconomy(packs, cards, stamps = null) {
     return null;
   }
 
-  /** Spend tickets on one foil reprint from a completed series: one card not yet held in foil, seeded like a pack. */
-  function openFoilReprint(state, seriesId, at = null) {
+  /** How many foils a foil pack from `seriesId` holds right now: the pack size, limited by what is left and the tickets. */
+  function foilPackSize(state, seriesId, count = foilRules?.reprintPackSize ?? 1) {
+    if (!foilRules || !packById.has(seriesId)) return 0;
+    const foils = ownedFoils(state);
+    const left = packIds(packById.get(seriesId)).filter((id) => !foils.has(id)).length;
+    return Math.max(0, Math.min(count, left, Math.floor((state.wallet[TICKET] ?? 0) / foilRules.reprintCost)));
+  }
+
+  /** Spend tickets on a foil pack from a completed series: up to `count` cards not yet held in foil (one ticket each),
+   *  never a repeat, seeded like a pack. Results are stored in the save, so they are never re-derived. */
+  function openFoilReprint(state, seriesId, at = null, count = foilRules?.reprintPackSize ?? 1) {
     const blocker = foilReprintBlocker(state, seriesId);
     if (blocker) return { state, cards: [], foils: [], error: blocker };
     const foils = ownedFoils(state);
     const candidates = packIds(packById.get(seriesId)).filter((id) => !foils.has(id));
-    const card = packRng(state.rngSeed, state.packSerial).pick(candidates);
+    const size = foilPackSize(state, seriesId, count);
+    const picked = packRng(state.rngSeed, state.packSerial).shuffle([...candidates]).slice(0, size);
     const serial = state.packSerial + 1;
-    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), card], wallet: addWallet(state.wallet, TICKET, -foilRules.reprintCost), packHistory: [...state.packHistory, { serial, series: seriesId, cards: [card], foils: [card], kind: "foil-reprint", at }] };
+    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), ...picked], wallet: addWallet(state.wallet, TICKET, -foilRules.reprintCost * picked.length), packHistory: [...state.packHistory, { serial, series: seriesId, cards: picked, foils: picked, kind: "foil-reprint", at }] };
     const settled = settle(next);
-    return { state: settled.state, cards: [card], foils: [card], error: null, report: settled.report };
+    return { state: settled.state, cards: picked, foils: picked, error: null, report: settled.report };
+  }
+
+  // ---- Foil orders: pick the card (content/packs.json boosterRules.foil.order) ----------------
+  const orderRules = foilRules?.order ?? null;
+  const seriesOfCard = new Map(boosters.flatMap((pack) => packIds(pack).map((id) => [id, pack.id])));
+  /** What ordering this card's foil costs: the full price, or the stamped price once the card has reached the rung. */
+  function foilOrderCost(state, key) {
+    if (!orderRules) return null;
+    const reached = ladder && orderRules.stampedFrom ? stampsOf(state.usage?.[key], ladder).some((rung) => rung.id === orderRules.stampedFrom) : false;
+    return reached ? orderRules.stampedCost : orderRules.cost;
+  }
+  /** Why this card's foil cannot be ordered right now, or null when it can. */
+  function foilOrderBlocker(state, key) {
+    if (!foilRules || !orderRules) return "no-foils";
+    const seriesId = seriesOfCard.get(key);
+    if (!seriesId) return "not-booster";
+    if (!seriesStatus(state).find((entry) => entry.id === seriesId)?.complete) return "incomplete";
+    if (ownedFoils(state).has(key)) return "already-foil";
+    if ((state.wallet[TICKET] ?? 0) < foilOrderCost(state, key)) return "no-ticket";
+    return null;
+  }
+  /** Order one card's foil: no randomness, a fixed price in tickets, recorded like a pack so merges keep it. */
+  function orderFoil(state, key, at = null) {
+    const blocker = foilOrderBlocker(state, key);
+    if (blocker) return { state, cards: [], foils: [], error: blocker };
+    const serial = state.packSerial + 1;
+    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), key], wallet: addWallet(state.wallet, TICKET, -foilOrderCost(state, key)), packHistory: [...state.packHistory, { serial, series: seriesOfCard.get(key), cards: [key], foils: [key], kind: "foil-order", at }] };
+    const settled = settle(next);
+    return { state: settled.state, cards: [key], foils: [key], error: null, report: settled.report };
+  }
+
+  /** What a Booster Ticket does now: open a pack, print foils, wait for the next series, or file as Merit. */
+  function ticketUse(state) {
+    if (nothingLeftToCollect(state)) return "merit";
+    const series = seriesStatus(state);
+    if (series.some((entry) => entry.unlocked && !entry.complete)) return "packs";
+    if (foilRules && series.some((entry) => entry.complete && !entry.gilded)) return "foils";
+    return "wait";
+  }
+  /** Foils held against every booster card, and how many series are gilded. */
+  function foilTally(state) {
+    const series = seriesStatus(state);
+    return { held: boosterIds.filter((id) => ownedFoils(state).has(id)).length, total: boosterIds.length, gilded: series.filter((entry) => entry.gilded).length, series: series.length };
   }
 
   /**
@@ -629,7 +683,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, foilReprintBlocker, openFoilReprint, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

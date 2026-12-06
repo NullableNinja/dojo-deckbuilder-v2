@@ -11,7 +11,7 @@ export type PoseFrame = { pose: PoseId; ms: number };
 export function poseSequence(main: PoseId, moment: PoseMoment, drawn: (pose: PoseId) => boolean, hold = 1200): PoseFrame[] {
   const big = (moment.damage ?? 0) >= 7;
   const plan: { pose: PoseId; ms: number; optional?: boolean }[] =
-    main.startsWith("strike-") ? [{ pose: "attack-windup", ms: 220, optional: true }, { pose: big && drawn("critical-strike") ? "critical-strike" : main, ms: 620 }, { pose: "attack-recovery", ms: 360, optional: true }]
+    main.startsWith("strike-") ? [{ pose: "attack-windup", ms: 420, optional: true }, { pose: big && drawn("critical-strike") ? "critical-strike" : main, ms: 480 }, { pose: "attack-recovery", ms: 300, optional: true }]
     : main === "reversal" ? [{ pose: "reversal", ms: 820 }, { pose: "attack-recovery", ms: 360, optional: true }]
     : main.startsWith("guard-") ? [{ pose: main, ms: 640 }, { pose: "block-impact", ms: 560, optional: true }]
     : main === "heavy-hit" ? [{ pose: "heavy-hit", ms: 820 }, { pose: "get-up", ms: 420, optional: true }]
@@ -20,6 +20,26 @@ export function poseSequence(main: PoseId, moment: PoseMoment, drawn: (pose: Pos
     : main === "combo-flourish" ? [{ pose: "advance-lunge", ms: 300, optional: true }, { pose: "combo-flourish", ms: 1200 }]
     : [{ pose: main, ms: hold }];
   return plan.filter((frame) => !frame.optional || drawn(frame.pose)).map(({ pose, ms }) => ({ pose, ms }));
+}
+
+/** Engine events the mat tells as its own moment (a strike, a K.O., a promotion): the table reads them a render after a
+ * fighter does, so a fighter must wait for that moment instead of posing for the same events on its own. */
+const MAT_MOMENT_EVENTS: ReadonlySet<string> = new Set(["attack", "knockout", "promotion"]);
+export const awaitsMatMoment = (events: { type: string }[]) => events.some((event) => MAT_MOMENT_EVENTS.has(event.type));
+
+/** The least time a pose stays on the standee, so no pose flashes up and away whatever asked for it. */
+export const MIN_POSE_MS = 260;
+/** A resting pose (Yell, Thinking, Winded, Ready Stance) must hold this long before the standee turns to it, so a
+ * phase the computer passes straight through never shows. */
+export const REST_SETTLE_MS = 350;
+/** A pose held at least this long is a fresh look: the standee turns edge-on to change it. A shorter one is a frame of
+ * a moment in progress (wind-up into strike, guard into impact), which snaps on with a pop instead. */
+export const TURN_AFTER_MS = 600;
+export type PoseChange = "turn" | "pop" | "cut";
+/** How the standee changes pose: a paper turn, a quick pop, or a plain cut with reduced motion. */
+export function poseChange(heldMs: number, still: boolean): PoseChange {
+  if (still) return "cut";
+  return heldMs >= TURN_AFTER_MS ? "turn" : "pop";
 }
 
 /** What a mat moment shows: each fighter's reaction (attack, hit, block, ko, promotion) and whether a cue banner reads. */

@@ -1,8 +1,10 @@
 // Personnel Files (#personnel): a manila folder for every fighter, now with the Living Dojo behind it (LD-05).
 // Each file has tabs: the public profile and biography, the match record and seals, relationships with overheard
-// exchanges, the fighter's three-chapter campaign, classified records (sealed until the campaign, then the Gold
-// Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
+// exchanges, the fighter's three-chapter campaign (the shared app/campaign-panel.tsx; every campaign also has its
+// own home at #campaigns), classified records (sealed until the campaign, then the Gold Seal), and the cases and
+// cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
+import { PagerSteps, usePager } from "./page-tabs";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -16,10 +18,11 @@ import { clashCardByCatalogId } from "./clash-engine.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
-import { campaignDone, caseAccess, nextNode, recordOpen, unlockHint, useLivingSave, type CampaignNode, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
+import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
-import { ChapterLauncher, StoryScene, campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
+import { CampaignPanel } from "./campaign-panel";
 import "./personnel.css";
+import { HeroIntro } from "./hero-intro";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null; stats?: Record<string, string | number> };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -52,6 +55,8 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "profile", label: "Profile" }, { id: "record", label: "Record" }, { id: "relationships", label: "Relationships" },
   { id: "campaign", label: "Campaign" }, { id: "classified", label: "Classified" }, { id: "cases", label: "Cases & lore" },
 ];
+
+const TAB_LABELS = TABS.map((entry) => entry.label);
 
 function FileTabs({ value, onChange, badges }: { value: TabId; onChange: (tab: TabId) => void; badges: Partial<Record<TabId, string>> }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -138,42 +143,6 @@ function RelationshipsPanel({ dossier, onOpen }: { dossier: Dossier; onOpen: (id
   })}</ul>;
 }
 
-function CampaignPanel({ dossier, save, onPlay, onReplay }: { dossier: Dossier; save: LivingSave; onPlay: (node: CampaignNode, withOpening: boolean) => void; onReplay: (label: string, scripts: StoryScript[]) => void }) {
-  const campaign = dossier.campaign;
-  if (!campaign) return <p className="personnel-empty">No campaign on file.</p>;
-  const won = new Set(save.campaigns[dossier.id]?.nodes ?? []);
-  const upcoming = nextNode(campaign, save, dossier.id);
-  const done = campaignDone(save, dossier.id);
-  const nodes = [...campaign.nodes].sort((a, b) => a.order - b.order);
-  return <div className="personnel-campaign">
-    <header>
-      <span className="eyebrow">Character campaign · three fights</span>
-      <h3>{campaign.title}</h3>
-      {dossier.biography.campaignArc && <p>{dossier.biography.campaignArc}</p>}
-      <p className="personnel-campaign-progress">{done ? "Campaign complete. Confidential records are open." : `${won.size} of ${nodes.length} chapters won.`} Story scenes can be skipped, and a lost chapter can always be retried.</p>
-    </header>
-    <ol className="personnel-chapters">{nodes.map((node) => {
-      const state = won.has(node.id) ? "won" : node.id === upcoming?.id ? "next" : "locked";
-      const opponent = byId.get(node.opponentId);
-      return <li key={node.id} className={`is-${state}`}>
-        <span className="personnel-chapter-number" aria-hidden="true">{node.order}</span>
-        {opponent && <img src={fighterIllustrationUrl(opponent)} alt="" loading="lazy" decoding="async" />}
-        <div className="personnel-chapter-copy">
-          <small>{state === "won" ? "Won" : state === "next" ? "Up next" : "Locked"} · vs. {node.opponentName}</small>
-          <b>{campaign.intertitles.nodes?.[node.id] ?? node.title}</b>
-          {state !== "locked" ? <p>{node.scene}</p> : <p>Win the chapter before it to open this one.</p>}
-        </div>
-        <div className="personnel-chapter-actions">
-          {state === "next" && <button type="button" className="button primary" onClick={() => onPlay(node, won.size === 0)}>{won.size === 0 ? "Begin the campaign" : "Play this chapter"} <span aria-hidden="true">→</span></button>}
-          {state === "won" && <button type="button" className="button ghost" onClick={() => onPlay(node, false)}>Replay</button>}
-          {state === "won" && <button type="button" className="button ghost" onClick={() => onReplay(`${campaign.title}: ${node.title}`, [...chapterIntro(dossier, node, false), { beats: node.victory, pose: "victory" }])}>Watch the scenes</button>}
-        </div>
-      </li>;
-    })}</ol>
-    {done && <div className="personnel-campaign-outro">{campaign.opening && <button type="button" className="button ghost" onClick={() => onReplay(`${campaign.title}: opening`, [{ intertitle: campaign.intertitles.opening ?? campaign.title, beats: campaign.opening!.beats }])}>Replay the opening</button>}<button type="button" className="button primary" onClick={() => onReplay(`${campaign.title}: ending`, campaignOutro(dossier))}>Ending & post-credits</button></div>}
-  </div>;
-}
-
 const CLASS_LABEL: Record<string, string> = { confidential: "Confidential", highly_classified: "Highly classified" };
 
 function ClassifiedPanel({ dossier, facts }: { dossier: Dossier; facts: Facts }) {
@@ -208,8 +177,11 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
 function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase, prev, next, position, total }: { fighter: Fighter; record: FighterRecord | undefined; save: LivingSave; facts: Facts; onClose: () => void; onOpen: (id: string) => void; onOpenCase: (id: string) => void; prev: Fighter | null; next: Fighter | null; position: number; total: number }) {
   const dossier = useDossier(fighter.catalogId);
   const [tab, setTab] = useState<TabId>("profile");
-  const [playing, setPlaying] = useState<{ node: CampaignNode; withOpening: boolean } | null>(null);
-  const [replay, setReplay] = useState<{ label: string; scripts: StoryScript[] } | null>(null);
+  // Left/right between the file's sections: swipe the panel or the ‹ › counter (app/page-tabs.tsx usePager).
+  const tabIndex = Math.max(0, TABS.findIndex((entry) => entry.id === tab));
+  const pager = usePager({ labels: TAB_LABELS, at: tabIndex, onTurn: (index) => setTab(TABS[index].id) });
+  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen.
+  useEffect(() => { document.getElementById(`personnel-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest" }); }, [tab]);
   const seals = sealsFor(record);
   const title = sealTitle(fighter.name, seals);
   const entry = livingEntry(fighter.catalogId);
@@ -222,7 +194,7 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
   else panel = tab === "profile" ? <ProfilePanel fighter={fighter} dossier={dossier} onOpen={onOpen} />
     : tab === "record" ? <RecordPanel fighter={fighter} record={record} />
     : tab === "relationships" ? <RelationshipsPanel dossier={dossier} onOpen={onOpen} />
-    : tab === "campaign" ? <CampaignPanel dossier={dossier} save={save} onPlay={(node, withOpening) => setPlaying({ node, withOpening })} onReplay={(label, scripts) => setReplay({ label, scripts })} />
+    : tab === "campaign" ? <><CampaignPanel dossier={dossier} save={save} /><p className="personnel-campaign-more"><button type="button" className="text-link" onClick={() => navigate({ page: "campaigns" })}>All campaigns <span aria-hidden="true">→</span></button></p></>
     : tab === "classified" ? <ClassifiedPanel dossier={dossier} facts={facts} />
     : <CasesPanel dossier={dossier} facts={facts} onOpenCase={onOpenCase} />;
   const stats: [string, string][] = [
@@ -261,13 +233,15 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
           {fighter.flavorText && <p className="pf-sheet-flavor">{fighter.flavorText}</p>}
           <dl className="pf-sheet-fields">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {dossier?.biography.motivation ? <div className="pf-sheet-wants"><span>Wants</span><p>{dossier.biography.motivation}</p></div> : <blockquote className="pf-sheet-wants"><span>On the record</span><p>“{voiceLine(fighter.catalogId, "taunt", 0)}”</p></blockquote>}
-          <FileTabs value={tab} onChange={setTab} badges={badges} />
-          <div className="personnel-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+          <div className="personnel-tabs-dock">
+            <FileTabs value={tab} onChange={(next) => pager.turnTo(TABS.findIndex((entry) => entry.id === next), false)} badges={badges} />
+            <PagerSteps labels={TAB_LABELS} at={tabIndex} onStep={(index) => pager.turnTo(index, true)} />
+          </div>
+          <div {...pager.panelProps} key={tab} className={`personnel-panel${pager.slideClass}`} role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+          {pager.announcement}
         </article>
       </div>
     </div>
-    {playing && dossier && <ChapterLauncher dossier={dossier} node={playing.node} withOpening={playing.withOpening} onClose={() => setPlaying(null)} />}
-    {replay && dossier?.campaign && <StoryScene label={replay.label} template={dossier.campaign.template} scripts={replay.scripts} onDone={() => setReplay(null)} />}
   </section>;
 }
 
@@ -404,7 +378,7 @@ export default function PersonnelPage() {
     setOpen(id);
   };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
-    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><p>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</p></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}

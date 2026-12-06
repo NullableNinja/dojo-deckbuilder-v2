@@ -3,6 +3,7 @@ export type SitePage =
   | "home"
   | "playtest"
   | "quickstart"
+  | "campaigns"
   | "story"
   | "rules"
   | "cards"
@@ -31,6 +32,8 @@ export type SiteRoute =
   | { page: "home" }
   | { page: "playtest" }
   | { page: "quickstart" }
+  /** The campaigns home. `fighterId` opens that fighter's campaign sheet (Home's "Continue your campaign"). */
+  | { page: "campaigns"; fighterId?: string }
   | { page: "story" }
   | { page: "rules"; chapterId?: string; sectionId?: string }
   /** The Card Library. `edition` picks the printing tab; without it the Library opens on its main printing, and a bare
@@ -59,6 +62,7 @@ const SITE_PAGES = new Set<SitePage>([
   "home",
   "playtest",
   "quickstart",
+  "campaigns",
   "story",
   "rules",
   "cards",
@@ -176,6 +180,7 @@ export function parseRoute(location: string): SiteRoute {
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
+    case "campaigns": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "campaigns", fighterId } : { page: "campaigns" }; }
     case "kata": return { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
@@ -215,6 +220,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "collection": return "#collection";
     case "cases": return "#cases";
     case "personnel": return "#personnel";
+    case "campaigns": return `#campaigns${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
     case "kata": return "#kata";
     case "fieldtest": return "#ladder";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
@@ -317,6 +323,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
+    case "campaigns": return { page: "campaigns" };
     case "kata": return { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": return { page: "forge" };

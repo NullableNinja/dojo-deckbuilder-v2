@@ -1814,3 +1814,25 @@ test("Phase 4 wave 31: Binder-Ring Knuckles returns the resolved Punch; Collapsi
   assert.equal(lastAttack(pole).damage, 0);
   assert.equal(defender.deck.at(-1), guard, "the Defense is on top of the deck");
 });
+
+test("an Any-zone Attack asks its as-you-play choice once: picking the zone resumes the same Attack", () => {
+  // Found by the card reviewer (Dec 6): the zone pick used to restart the Attack and ask the choice again. A minimal
+  // program on a running Any-zone Attack: as you play it, gain 1 Focus or draw 1.
+  const host = pack.cards.find((card) => data.byId.has(card.catalogId) && /any/i.test(card.zone ?? "") && card.designType === "Attack");
+  const choice = { trigger: "onPlay", action: "choice", target: "self", options: [{ label: "Gain 1 Focus", effects: [{ action: "gainFocus", target: "self", amount: 1 }] }, { label: "Draw 1", effects: [{ action: "draw", target: "self", amount: 1 }] }] };
+  const custom = createSecondPrintingData(base, { ...pack, programs: { ...pack.programs, [host.catalogId]: [choice] } });
+  const game = new SecondPrintingGame(custom, { seed: 11, characters: [fighters[0], fighters[1]] });
+  for (const player of game.players) player.deck.push(...player.hand.splice(0));
+  const attacker = toYell(game);
+  const card = game.cardInstance(custom.byId.get(host.catalogId));
+  attacker.hand.push(card);
+  assert.ok(game.applyAction({ type: "play-attack", playerId: attacker.id, cardId: card.instanceId }));
+  const asked = [];
+  for (let guard = 0; game.pendingChoice && guard < 20; guard += 1) {
+    const pending = game.pendingChoice;
+    asked.push(pending.kind);
+    game.resolveChoice({ optionId: ["defense", "reaction"].includes(pending.kind) ? "pass" : pending.options[0].id });
+  }
+  assert.ok(asked.includes("attack-zone"), `asked: ${asked.join(", ")}`);
+  assert.equal(asked.filter((kind) => kind === "sp-precommit").length, 1, `asked: ${asked.join(", ")}`);
+});

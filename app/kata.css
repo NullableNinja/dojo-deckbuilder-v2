@@ -109,3 +109,5 @@ body:has(.phone-shell) .kata-goal-actions button { padding: 0 8px; font-size: 11
   .kata-form-count { grid-column: 2; grid-row: 1; }
   .kata-ladder { padding: 14px; }
 }
+/* Phones: the problems come first; the reward ladder follows them (mobile audit). */
+@media (max-width: 600px) { .kata-page > .kata-ladder { order: 10; } }

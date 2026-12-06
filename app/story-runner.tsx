@@ -4,6 +4,7 @@
 // the victory or defeat scene, then the next chapter, the ending and the post-credits beat. Presentation and save
 // progress only: no new rules, effects or difficulty.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
@@ -26,6 +27,8 @@ const DELIVERY_NOTE: Record<string, string> = {
   silent_gesture_or_written_note: "written note",
   captioned_bag_noise_no_voice: "captioned",
   stage_direction: "stage direction",
+  minutes: "The Minutes",
+  night_book: "The Night Book",
 };
 
 function SpeakerArt({ id, pose }: { id: string; pose: PoseId }) {
@@ -45,15 +48,22 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
     ...(script.intertitle ? [{ kind: "title" as const, script: index, text: script.intertitle, kicker: script.kicker }] : []),
     ...script.beats.map((beat) => ({ kind: "beat" as const, script: index, beat })),
   ]);
-  const [at, setAt] = useState(0);
+  const [at, setFrame] = useState(0);
+  // Which way the page turns: forward on Next, back on Back (the animation only; none with reduced motion).
+  const [turn, setTurn] = useState<"forward" | "back">("forward");
+  const setAt = (index: number) => { setTurn(index < at ? "back" : "forward"); setFrame(index); };
   const dialog = useRef<HTMLDivElement>(null);
   const done = useRef(false);
   const finish = () => { if (!done.current) { done.current = true; onDone(); } };
   const next = () => (at + 1 >= frames.length ? finish() : setAt(at + 1));
+  // Where focus was before the scene, read while rendering: by the time an effect runs, the Next button's autoFocus
+  // has already taken focus, and returning focus there (a removed button) would drop it on the page body.
+  const returnFocus = useRef<HTMLElement | null>(null);
+  if (returnFocus.current === null && typeof document !== "undefined") returnFocus.current = document.activeElement as HTMLElement | null;
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
     dialog.current?.focus();
-    return () => previous?.focus?.();
+    const previous = returnFocus.current;
+    return () => { if (previous?.isConnected) previous.focus({ preventScroll: true }); };
   }, []);
   useEffect(() => { if (!frames.length) finish(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const frame = frames[Math.min(at, frames.length - 1)];
@@ -73,24 +83,32 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
   const pose = scripts[frame.script]?.pose ?? "ready-stance";
   const speaker = frame.kind === "beat" ? frame.beat.speakerId : null;
   const note = frame.kind === "beat" ? DELIVERY_NOTE[frame.beat.delivery] ?? "" : "";
-  return <div className="story-scene" data-template={template} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
-    <div className="story-card" key={at} onClick={next}>
-      {frame.kind === "title" ? <div className="story-intertitle"><span className="eyebrow">{frame.kicker ?? label}</span><h2>{frame.text}</h2></div>
-        : <div className={`story-beat story-beat--${frame.beat.kind}${speaker ? "" : " is-narration"}`}>
-          {speaker && <SpeakerArt id={speaker} pose={pose} />}
-          <div className="story-beat-copy">
-            {speaker ? <b className="story-speaker">{fighterName(speaker) || "Someone"}{note && <small> · {note}</small>}</b> : <b className="story-speaker is-narrator">{note || "Narration"}</b>}
-            <p aria-live="polite">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
-          </div>
-        </div>}
+  const narration = frame.kind === "beat" && !speaker;
+  // On the page body: inside an animated result panel a fixed overlay would be confined to (and on a long phone
+  // result, centred far below) that panel, which reads as a blank screen. `data-pager-ignore`: a tap or swipe here
+  // belongs to the scene, never to a pager the scene was opened from (the Campaigns sheet, the Personnel File).
+  return createPortal(<div className="story-scene" data-template={template} data-pager-ignore="" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
+    {/* A printed page of the story. Its text is written to be read as subtitles when the narrator is voiced. */}
+    <div className="story-card" onClick={next}>
+      <article className={`story-page${frame.kind === "title" ? " is-title" : narration ? " is-narration" : " is-dialogue"}`} data-turn={turn} key={at}>
+        <i className="story-scene-tape" aria-hidden="true" />
+        <header className="story-page-head" aria-hidden="true"><span>{label}</span><span>{at + 1} / {frames.length}</span></header>
+        {frame.kind === "title" ? <div className="story-intertitle"><span className="eyebrow">{frame.kicker ?? label}</span><h2>{frame.text}</h2><i className="story-intertitle-rule" aria-hidden="true" /></div>
+          : <div className={`story-beat story-beat--${frame.beat.kind}${narration ? " is-narration" : ""}`}>
+            {speaker && <SpeakerArt id={speaker} pose={pose} />}
+            <div className="story-beat-copy">
+              {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || "Narrator"}</b>}
+              <p className="story-line" aria-live="polite">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
+            </div>
+          </div>}
+      </article>
     </div>
     <div className="story-controls" onClick={(event) => event.stopPropagation()}>
-      <span className="story-progress" aria-hidden="true">{at + 1} / {frames.length}</span>
       <button type="button" className="button ghost" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0}>Back</button>
       <button type="button" className="button ghost" onClick={finish}>Skip</button>
       <button type="button" className="button primary" onClick={next} autoFocus>{at + 1 >= frames.length ? "Continue" : "Next"} <span aria-hidden="true">→</span></button>
     </div>
-  </div>;
+  </div>, document.body);
 }
 
 // ---------- Chapters ----------
@@ -128,12 +146,15 @@ export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossi
 const filed = new WeakSet<object>();
 
 /** Under the result certificate of a story chapter: record the win once, then the scene, the next chapter or the ending. */
-export function StoryVerdict({ game, eventId, won }: { game: object; eventId: string; won: boolean }) {
+export function StoryVerdict({ game, eventId, won, held = false }: { game: object; eventId: string; won: boolean; held?: boolean }) {
   const [fighterId, nodeId] = eventId.split("/");
   const dossier = useDossier(fighterId);
   const [scene, setScene] = useState<"result" | "next" | "outro" | null>(null);
   const [save, setSave] = useState(readLivingSave);
   const [foil, setFoil] = useState(false);
+  // The scene a win plays by itself waits until nothing is on top of the result (the payroll pop-up).
+  const [queued, setQueued] = useState<"result" | "outro" | null>(null);
+  useEffect(() => { if (queued && !held) { setScene(queued); setQueued(null); } }, [queued, held]);
   const node = dossier?.campaign?.nodes.find((entry) => entry.id === nodeId) ?? null;
   useEffect(() => {
     if (!won || !dossier?.campaign || !node || filed.has(game)) return;
@@ -144,7 +165,7 @@ export function StoryVerdict({ game, eventId, won }: { game: object; eventId: st
     const finished = !wasDone && campaignDone(next, fighterId);
     // First completion: a foil of this fighter's character card, cosmetic only, granted once (Command Center CHAR-02).
     if (finished) setFoil(careerStore.awardFoil(fighterId));
-    setScene(finished ? "outro" : "result");
+    setQueued(finished ? "outro" : "result");
   }, [dossier, node]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!dossier?.campaign || !node) return null;
   const campaign = dossier.campaign;
@@ -162,7 +183,7 @@ export function StoryVerdict({ game, eventId, won }: { game: object; eventId: st
         {!won && <button type="button" className="button primary" onClick={() => setScene("next")}>Retry the chapter</button>}
         {won && upcoming && <button type="button" className="button primary" onClick={() => setScene("next")}>Next chapter <span aria-hidden="true">→</span></button>}
         {won && complete && <button type="button" className="button primary" onClick={() => setScene("outro")}>Ending & post-credits</button>}
-        <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel" })}>Personnel File</button>
+        <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", fighterId })}>All campaigns</button>
       </div>
     </div>
     {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[{ beats, pose: won ? "victory" : "defeat" }]} onDone={() => setScene(null)} />}

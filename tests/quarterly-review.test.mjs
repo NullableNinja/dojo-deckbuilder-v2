@@ -51,3 +51,42 @@ test("milestones pay once a week each: a better attempt pays only the milestones
   assert.deepEqual(better.payroll.lines.map((line) => line.times), [milestones[2].damage, milestones[3].damage]);
   assert.equal(economy.applyWeeklyBoss(better.state, { week: "2026-W50", damage: milestones[0].damage }).payroll.lines.length, 1, "a new week pays again");
 });
+
+// ---------- The coached auto-battle (owner decision 185) ----------
+import { coachedPolicy, validateGamePlan } from "../engine/difficulty.mjs";
+import { COACHING, CoachedBout, PLANS, callRounds } from "../app/quarterly-coaching.ts";
+
+const coachTable = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+function coachedRun(week, fighterId, calls) {
+  const setup = reviewSetup(week, fighterId);
+  const bout = new CoachedBout({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], table: coachTable, difficulty: setup.difficulty, position: setup.position, event: setup.event });
+  const stretches = [bout.playStretch()];
+  while (!stretches.at(-1).done) { bout.coach(calls[Math.min(stretches.length - 1, calls.length - 1)]); stretches.push(bout.playStretch()); }
+  return { bout, stretches, damage: stretches.at(-1).damage };
+}
+
+test("every coaching plan is a valid game plan, and bad habits are refused", () => {
+  assert.ok(PLANS.some((plan) => plan.id === COACHING.opening));
+  for (const plan of PLANS) assert.deepEqual(validateGamePlan(plan.habits), [], plan.id);
+  assert.match(validateGamePlan({ cheat: true })[0], /unknown habit/);
+  assert.match(validateGamePlan({ skipDefenseChance: 2 })[0], /cannot be/);
+  assert.throws(() => coachedPolicy("master", { market: "everything" }));
+});
+
+test("a coached review pauses at the call rounds, ends on a finish and scores the damage dealt", () => {
+  const { bout, stretches, damage } = coachedRun("2026-W49", "DDB-CHR-CORE-004", ["cover-up"]);
+  assert.ok(bout.done);
+  assert.deepEqual(callRounds().slice(0, 2), [COACHING.firstRound, COACHING.firstRound + COACHING.every]);
+  assert.ok(stretches.length <= COACHING.calls + 1, "never more calls than the content allows");
+  for (const stretch of stretches.slice(0, -1)) assert.equal(stretch.beats.at(-1).kind, "break");
+  assert.equal(stretches.at(-1).beats.at(-1).kind, "finish");
+  assert.equal(damage, REVIEW.bossHp - bout.session.game.players[1].hp);
+  assert.deepEqual(bout.plans.slice(0, 2), [COACHING.opening, "cover-up"]);
+});
+
+test("the same calls give the same bout; the calls can change it", () => {
+  const calls = ["all-out", "cover-up"];
+  assert.equal(coachedRun("2026-W48", "DDB-CHR-CORE-001", calls).damage, coachedRun("2026-W48", "DDB-CHR-CORE-001", calls).damage);
+  const outcomes = new Set(["by-the-book", "all-out", "cover-up"].map((plan) => coachedRun("2026-W48", "DDB-CHR-CORE-007", [plan]).damage));
+  assert.ok(outcomes.size > 1, "the plans make a difference");
+});

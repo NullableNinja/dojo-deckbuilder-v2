@@ -14,6 +14,7 @@ import { readUserPreferences } from "./user-preferences";
 import rulesData from "./data/rules.json";
 import "./friends.css";
 import "./paste-field.css";
+import { HeroIntro } from "./hero-intro";
 
 type Fighter = { catalogId: string; name: string; cardType: string; stats?: Record<string, string | number>; image?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character").sort((a, b) => a.name.localeCompare(b.name));
@@ -188,7 +189,7 @@ export default function FriendsPage({ code }: { code?: string }) {
   }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
   const intro = useMemo(() => "Play a friend on this device, or by link from anywhere. No accounts, no server: the whole match travels in the link.", []);
   return <main className="page-shell shell friends-page" aria-labelledby="friends-title">
-    <header className="page-hero"><div><span className="eyebrow">Friendly bouts · no payroll, all glory</span><h1 id="friends-title">Fight a friend</h1><p>{intro}</p></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Friends desk</button>}</header>
+    <header className="page-hero"><div><span className="eyebrow">Friendly bouts · no payroll, all glory</span><h1 id="friends-title">Fight a friend</h1><HeroIntro>{intro}</HeroIntro></div>{code && <button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Friends desk</button>}</header>
     {state?.kind === "loading" && <p className="replay-quiet">Opening the envelope…</p>}
     {state?.kind === "bad" && <p className="replay-error">That link could not be opened. It may be cut short, or from a different version of the rules.</p>}
     {state?.kind === "invite" && <Challenge invite={state.invite} code={code!} />}

@@ -21,7 +21,7 @@ export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup"
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
-export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-reprint"; at: string | null };
+export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-reprint" | "foil-order"; at: string | null };
 export type CareerState = {
   schema: number;
   profileId: string;
@@ -65,7 +65,7 @@ export type Payroll = {
   unlocked: { characters: string[]; bosses: string[] };
 };
 export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string };
-export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null };
+export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null; foils: number; gilded: boolean };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
   | { kind: "level"; level: number }
@@ -103,11 +103,18 @@ export type Economy = {
   chooseStarterKit(state: CareerState, kitId: string): CareerState;
   boosterBlocker(state: CareerState, seriesId: string): "unknown-series" | "locked" | "complete" | "no-ticket" | null;
   openBooster(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
-  foilRules: { chance: number; reprintCost: number } | null;
+  foilRules: { chance: number; reprintCost: number; reprintPackSize?: number; order?: { cost: number; stampedCost: number; stampedFrom: string } } | null;
+  foilPackSize(state: CareerState, seriesId: string, count?: number): number;
+  foilOrderCost(state: CareerState, key: string): number | null;
+  foilOrderBlocker(state: CareerState, key: string): "no-foils" | "not-booster" | "incomplete" | "already-foil" | "no-ticket" | null;
+  orderFoil(state: CareerState, key: string, at?: string | null): { state: CareerState; foils: string[]; error: string | null };
+  ticketUse(state: CareerState): "merit" | "packs" | "foils" | "wait";
+  foilTally(state: CareerState): { held: number; total: number; gilded: number; series: number };
+  nothingLeftToCollect(state: CareerState): boolean;
   ownedFoils(state: CareerState): Set<string>;
   foilsComplete(state: CareerState): boolean;
   foilReprintBlocker(state: CareerState, seriesId: string): "no-foils" | "unknown-series" | "incomplete" | "all-foil" | "no-ticket" | null;
-  openFoilReprint(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
+  openFoilReprint(state: CareerState, seriesId: string, at?: string | null, count?: number): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
@@ -375,13 +382,23 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       });
       return awarded;
     },
-    /** One foil reprint from a completed series. */
-    openFoilReprint(seriesId: string) {
+    /** A foil pack from a completed series: up to reprintPackSize new foils, one ticket each. */
+    openFoilReprint(seriesId: string, count?: number) {
       let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };
       update((state) => {
-        const opened = economy.openFoilReprint(state, seriesId, now().toISOString());
+        const opened = economy.openFoilReprint(state, seriesId, now().toISOString(), count);
         result = { cards: opened.cards, foils: opened.foils, error: opened.error };
         return opened.error ? state : opened.state;
+      });
+      return result;
+    },
+    /** Order one chosen card's foil from a completed series (cheaper once the card has earned its stamp). */
+    orderFoil(key: string) {
+      let result: { foils: string[]; error: string | null } = { foils: [], error: get().status === "career" ? null : "no-career" };
+      update((state) => {
+        const ordered = economy.orderFoil(state, key, now().toISOString());
+        result = { foils: ordered.foils, error: ordered.error };
+        return ordered.error ? state : ordered.state;
       });
       return result;
     },

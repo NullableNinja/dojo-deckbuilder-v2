@@ -42,3 +42,30 @@ test("a mat moment lasts as long as its longest fighter sequence, and at least l
   assert.equal(beatLength({ kinds: ["attack", "block"] }, true), 700);
   assert.ok(beatLength({ kinds: ["promotion"] }, true) > 700);
 });
+
+test("a wind-up is held long enough to read, not just to flip through", () => {
+  const frames = poseSequence("strike-mid", { vfx: "attack", zone: "Mid" }, all, 1200);
+  assert.ok(frames[0].ms >= 300, `wind-up holds ${frames[0].ms}ms`);
+  assert.equal(frames.reduce((sum, frame) => sum + frame.ms, 0), 1200);
+});
+
+test("a fighter waits for the mat's own moment before posing for a strike, K.O. or promotion", async () => {
+  const { awaitsMatMoment } = await import("../app/pose-sequence.ts");
+  assert.equal(awaitsMatMoment([{ type: "focus-gained" }, { type: "attack" }]), true);
+  assert.equal(awaitsMatMoment([{ type: "knockout" }]), true);
+  assert.equal(awaitsMatMoment([{ type: "promotion" }]), true);
+  assert.equal(awaitsMatMoment([{ type: "purchase" }, { type: "defense-practice" }]), false);
+  assert.equal(awaitsMatMoment([]), false);
+});
+
+test("a fresh pose turns in, a frame of a moment in progress pops, and reduced motion just cuts", async () => {
+  const { poseChange, MIN_POSE_MS, TURN_AFTER_MS } = await import("../app/pose-sequence.ts");
+  assert.equal(poseChange(5000, false), "turn");
+  assert.equal(poseChange(TURN_AFTER_MS, false), "turn");
+  assert.equal(poseChange(360, false), "pop");
+  assert.equal(poseChange(5000, true), "cut");
+  // Every planned frame outlasts the minimum hold, so the minimum never stretches a moment.
+  for (const main of ["strike-high", "reversal", "guard-low", "heavy-hit", "ko-flat", "belt-up-bow", "combo-flourish"]) {
+    for (const frame of poseSequence(main, { damage: 9 }, all, 1200)) assert.ok(frame.ms >= MIN_POSE_MS, `${main} ${frame.pose} ${frame.ms}ms`);
+  }
+});

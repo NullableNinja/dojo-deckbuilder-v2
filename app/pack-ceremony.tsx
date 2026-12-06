@@ -1,12 +1,15 @@
-// Pack-opening ceremony: one click tears the wrapper, the cards fan out and flip in a quick cascade.
-// "Keep going" opens the next pack of the same series; "Done" closes. In the career the pack has
-// already been saved (a ticket spent, the cards filed) before the ceremony starts; in preview nothing is.
-import { useEffect, useRef, type ReactNode } from "react";
+// Pack-opening ceremony: a sealed foil pack waits for you to tear it (tap, click or Enter); the strip flies off, light
+// bursts out of the opening, the cards fan out and flip in a cascade, and paper confetti falls once they have all
+// landed, with a stamp and extra (gold) confetti for a foil pull or a completed series. "Keep going" brings the next
+// sealed pack of the same series; "Done" closes. In the career the pack has already been saved (a ticket spent, the
+// cards filed) before the ceremony starts; in preview nothing is. Reduced motion: no tear, no confetti, cards at once.
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { UnlockSource } from "./collection";
 import { prefersReducedMotion } from "./paper-toast-context";
 import type { CardEntry } from "./search";
 import { playFoley } from "./paper-foley";
+import { PaperConfetti } from "./paper-confetti";
 import "./foil.css";
 import "./pack-ceremony.css";
 
@@ -34,6 +37,8 @@ type PackCeremonyProps = {
 };
 
 const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
+/** When the last card has flipped, for `count` cards (CSS: fan from .35s, flips .6s + .12s per card, .5s long). */
+const landedMs = (count: number) => 600 + Math.max(0, count - 1) * 120 + 500;
 
 export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
   const career = mode === "career";
@@ -42,6 +47,11 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
   const reduced = prefersReducedMotion();
+  // Each pack arrives sealed (unless motion is reduced): tearing it is yours to do.
+  const [opened, setOpened] = useState(reduced);
+  const foilCount = cards.filter((card) => foils.includes(card.catalogId)).length;
+  const completed = !daily && remaining === 0;
+  const bigMoment = foilCount > 0 || completed;
 
   // Modal behaviour: scroll lock, Escape, focus trap, and focus back where the ceremony was started.
   useEffect(() => {
@@ -66,12 +76,21 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
     };
   }, []);
 
-  // Each new pack hands focus to the main action, so Enter, Enter, Enter keeps ripping.
+  // Each new pack arrives sealed with focus on the pack, so Enter tears it and Enter again spends the next ticket.
   useEffect(() => {
-    // Paper Foley: the wrapper rips, then the cards fan out and flip one after another.
-    if (!reduced) { playFoley("rip", 1.2); cards.forEach((_, index) => playFoley("card", 1, 260 + index * 110)); }
-    dialogRef.current?.querySelector<HTMLElement>(".pack-ceremony-actions .button")?.focus({ preventScroll: true });
-  }, [packNumber]);
+    setOpened(reduced);
+    const target = reduced ? ".pack-ceremony-actions .button" : ".pack-sealed";
+    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true }));
+  }, [packNumber]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tear = () => {
+    if (opened) return;
+    setOpened(true);
+    // Paper Foley: the wrapper rips, the cards fan out and flip one after another, then a chime (a fanfare for a big pull).
+    playFoley("rip", 1.2);
+    cards.forEach((_, index) => playFoley("card", 1, 260 + index * 110));
+    playFoley(bigMoment ? "fanfare" : "chime", 0.8, landedMs(cards.length) - 100);
+    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(".pack-ceremony-actions .button")?.focus({ preventScroll: true }));
+  };
 
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
     <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
@@ -80,12 +99,29 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
         <h2 id="pack-ceremony-title">{source.name}</h2>
         <p>{source.tagline}</p>
       </header>
-      <div className="pack-ceremony-stage" key={packNumber}>
-        {!reduced && <div className="pack-wrapper" aria-hidden="true">
-          <span className="pack-wrapper-top" />
-          <span className="pack-wrapper-body"><b>{source.name}</b><small>{daily ? "Today's special issue" : `${cards.length} cards · Department issue`}</small></span>
-        </div>}
-        <ol className="pack-fan" style={{ ["--count" as string]: cards.length }}>
+      <div className={`pack-ceremony-stage${opened ? " is-open" : " is-sealed"}`} key={`${packNumber}-${opened}`}>
+        {!opened && <button type="button" className="pack-sealed" onClick={tear} aria-label={`Tear open ${source.name}`}>
+          <span className="pack-foil" aria-hidden="true">
+            <span className="pack-foil-crimp pack-foil-crimp--top" />
+            <span className="pack-foil-holo" />
+            <span className="pack-foil-shine" />
+            <span className="pack-foil-brand">Paper-Fu · Department issue</span>
+            <b className="pack-foil-name">{source.name}</b>
+            <small className="pack-foil-count">{daily ? "Today's special issue" : `${cards.length} cards inside`}</small>
+            <span className="pack-foil-seal">Sealed</span>
+            <span className="pack-foil-crimp pack-foil-crimp--bottom" />
+          </span>
+          <span className="pack-sealed-hint">Tap to tear it open</span>
+        </button>}
+        {opened && !reduced && <>
+          <div className="pack-burst" aria-hidden="true" />
+          <div className="pack-wrapper" aria-hidden="true">
+            <span className="pack-wrapper-top" />
+            <span className="pack-wrapper-body"><b>{source.name}</b></span>
+          </div>
+        </>}
+        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? (reprint ? "Series gilded!" : "Series complete!") : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
+        {opened && <ol className="pack-fan" style={{ ["--count" as string]: cards.length }}>
           {cards.map((card, index) => <li key={card.id} className={`pack-card${foils.includes(card.catalogId) ? " is-foil" : ""}`} style={{ ["--i" as string]: index, ["--offset" as string]: index - (cards.length - 1) / 2 }}>
             <span className="pack-card-inner">
               <span className="pack-card-back" aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>
@@ -96,16 +132,17 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
             {career && !reprint && <span className="pack-card-new" aria-hidden="true">New</span>}
             {foils.includes(card.catalogId) && <span className="foil-badge pack-card-foil-badge" aria-hidden="true">Foil</span>}
           </li>)}
-        </ol>
+        </ol>}
       </div>
-      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">Revealed{career ? " and added to your collection" : ""}: {cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.</p>
+      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is ${reprint ? "gilded" : "complete"}.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
       <footer className="pack-ceremony-actions">
-        <span>{daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is complete in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
+        <span>{daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
         <div>
-          {canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
-          <button type="button" className={`button ${canKeepGoing ? "ghost" : "primary"}`} onClick={onDone}>Done</button>
+          {opened && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
+          <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? "Done" : "Later"}</button>
         </div>
       </footer>
     </div>
+    {opened && !reduced && <PaperConfetti key={packNumber} seed={packNumber + cards.length} count={bigMoment ? 110 : 60} delay={landedMs(cards.length) - 250} gold={bigMoment} />}
   </div>, document.body);
 }

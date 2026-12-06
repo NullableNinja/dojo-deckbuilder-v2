@@ -1,22 +1,18 @@
-// The win celebration, in the Department's own materials instead of party confetti: one fall of receipt-paper
-// ticker tape (printed lines, perforated edges) and, from the CERTIFIED stamp, a single burst of shredded
+// The win celebration: two party poppers of paper confetti from the bottom corners (app/paper-confetti.tsx), thrown as
+// the certificate lands and fluttering down before the payroll slip opens (it waits for them on a win), and, from the CERTIFIED stamp, a burst of shredded
 // paperwork with a brass shine across the seal. It plays once and is gone; with reduced motion it never plays.
-// Paper, ink, ember and brass only, from tokens, so light and dark are both designed.
+// Paper, ink, ember and brass, from tokens, so light and dark are both designed.
 import type { CSSProperties } from "react";
+import { PaperConfetti } from "./paper-confetti";
 import "./victory-tape.css";
 
 const TONES = ["paper", "receipt", "ember", "paper", "brass", "receipt"] as const;
+/** When the certificate has landed on the result (playtest.css times it at about 1.7 s; the poppers go a little before). */
+const POPPER_DELAY_MS = 1300;
 
-/** Ticker tape: long receipt strips that fall once, curling as they go. */
-export function VictoryTape() {
-  return <div className="victory-tape" aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} className={`victory-tape__strip is-${TONES[index % TONES.length]}`} style={{
-    "--x": `${4 + ((index * 53) % 92)}%`,
-    "--delay": `${(index % 6) * 0.12 + Math.floor(index / 6) * 0.22}s`,
-    "--len": `${70 + ((index * 37) % 90)}px`,
-    "--sway": `${((index * 29) % 70) - 35}px`,
-    "--spin": `${(index % 2 ? 1 : -1) * (160 + ((index * 41) % 260))}deg`,
-    "--fall": `${2.6 + ((index * 13) % 9) / 10}s`,
-  } as CSSProperties} />)}</div>;
+/** The won match's confetti: two poppers from the bottom corners. `seed` keeps one match's confetti the same. */
+export function VictoryTape({ seed = 1 }: { seed?: number }) {
+  return <PaperConfetti mode="poppers" seed={seed} count={96} delay={POPPER_DELAY_MS} className="victory-confetti" />;
 }
 
 /** The stamp's moment: shredded paperwork bursts out of the seal once, and a brass shine crosses it. */

@@ -1,40 +1,155 @@
-/* The K.O. Comic Strip: three paper panels with ink borders over the dimmed mat. Panels are paper in both
-   themes (a printed strip); captions use ink. Each panel lands in turn; reduced motion shows all three. */
-.ko-comic { position: fixed; inset: 0; z-index: 130; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 16px; padding: 24px 16px; background: color-mix(in srgb, var(--pf-stage-deep) 86%, transparent); backdrop-filter: blur(4px); }
-.ko-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(1180px, 100%); padding: 12px; border: 4px solid #0b1320; background: #0b1320; box-shadow: 10px 12px 0 var(--pf-action); transform: rotate(-.6deg); }
-.ko-panel { position: relative; min-height: min(52vh, 420px); overflow: hidden; border: 3px solid #0b1320; background: #fffaf0 radial-gradient(circle, rgba(11, 19, 32, .12) 1.2px, transparent 1.4px) 0 0 / 9px 9px; }
-.ko-panel--2 { background: #ffd23f radial-gradient(circle, rgba(200, 76, 53, .35) 1.6px, transparent 1.8px) 0 0 / 10px 10px; }
-.ko-panel--3 { background: #e9e2d3 radial-gradient(circle, rgba(11, 19, 32, .14) 1.2px, transparent 1.4px) 0 0 / 9px 9px; }
-.ko-caption { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; padding: 6px 10px; border: 2px solid #0b1320; color: #0b1320; background: #fff3b0; font: 700 13px/1.3 var(--pf-sans); }
-.ko-caption--bottom { top: auto; bottom: 10px; }
-.ko-figure { position: absolute; display: block; }
-.ko-figure img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(4px 5px 0 rgba(11, 19, 32, .5)); }
-.ko-figure--attacker { left: 4%; bottom: 0; width: 70%; height: 78%; }
-.ko-figure--attacker.is-portrait img { transform: rotate(-8deg) translateX(6%); }
-.ko-figure--reel { right: -6%; bottom: 0; width: 62%; height: 70%; }
-.ko-figure--reel img { transform: scaleX(-1) rotate(-14deg); }
-.ko-figure--reel.is-portrait img { filter: drop-shadow(4px 5px 0 rgba(11, 19, 32, .5)) brightness(1.15) saturate(.7); }
-.ko-figure--down { left: 8%; right: 8%; bottom: 14%; height: 52%; }
-.ko-figure--down.is-portrait img { transform: rotate(84deg) scale(.86); filter: grayscale(.6) drop-shadow(4px 5px 0 rgba(11, 19, 32, .5)); }
-.ko-card { position: absolute; right: 6%; top: 26%; width: 34%; aspect-ratio: 5 / 7; object-fit: cover; border: 3px solid #0b1320; border-radius: 6px; transform: rotate(9deg); box-shadow: 4px 4px 0 #0b1320; }
-.ko-lines { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(11, 19, 32, .14) 22px 24px); pointer-events: none; }
-.ko-burst { position: absolute; left: 50%; top: 46%; width: 120%; aspect-ratio: 1; background: conic-gradient(from 0deg, #fffaf0 0 6deg, transparent 6deg 14deg, #fffaf0 14deg 19deg, transparent 19deg 30deg, #fffaf0 30deg 34deg, transparent 34deg 45deg); border-radius: 50%; opacity: .55; transform: translate(-50%, -50%); }
-.ko-word { position: absolute; left: 6%; top: 10%; z-index: 2; color: #c84c35; font: 400 clamp(40px, 6vw, 76px)/1 var(--pf-display); -webkit-text-stroke: 3px #0b1320; text-shadow: 5px 5px 0 #0b1320; transform: rotate(-10deg); }
-.ko-damage { position: absolute; left: 10%; top: 40%; z-index: 2; padding: 4px 10px; border: 3px solid #0b1320; color: #fffaf0; background: #0b1320; font: 400 clamp(24px, 3vw, 34px)/1 var(--pf-display); transform: rotate(6deg); }
-.ko-stamp { position: absolute; right: 8%; top: 12%; z-index: 2; padding: 8px 12px; border: 5px double #c84c35; color: #c84c35; font: 400 clamp(22px, 3vw, 34px)/.95 var(--pf-display); text-align: center; transform: rotate(14deg); }
-.ko-continue { grid-row: 2; }
-@media (prefers-reduced-motion: no-preference) {
-  .ko-comic:not(.is-still) .ko-panel { animation: ko-panel-in .35s cubic-bezier(.2, .9, .3, 1.2) both; }
-  .ko-comic:not(.is-still) .ko-panel--2 { animation-delay: 1.3s; }
-  .ko-comic:not(.is-still) .ko-panel--3 { animation-delay: 2.7s; }
-  .ko-comic:not(.is-still) .ko-word { animation: ko-word .4s 1.55s cubic-bezier(.3, 1.6, .5, 1) both; }
-  .ko-comic:not(.is-still) .ko-stamp { animation: ko-stamp .3s 3.3s cubic-bezier(.3, 1.6, .5, 1) both; }
+/* The K.O. Comic (app/ko-comic.tsx): a printed comic page over the dimmed mat. The page is ink with paper panels,
+   so gutters and frames come from the page showing between slanted panels (clip-path), like a real page. It is a
+   printed object, so it looks the same in both themes: ink #0b1320, paper #fffaf0, ember #c84c35, caption yellow.
+   Panels land in reading order; reduced motion (or .is-still) shows the whole page at once. */
+.ko-comic {
+  position: fixed; inset: 0; z-index: 130; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center;
+  gap: 14px; padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow: auto;
+  background: color-mix(in srgb, var(--pf-stage-deep) 88%, transparent); backdrop-filter: blur(4px);
+  --ko-ink: #0b1320; --ko-paper: #fffaf0; --ko-ember: #c84c35; --ko-caption: #fff3b0; --ko-yellow: #ffd23f;
 }
-@keyframes ko-panel-in { from { opacity: 0; transform: translateY(24px) rotate(-3deg) scale(.94); } }
-@keyframes ko-word { from { opacity: 0; transform: scale(2.6) rotate(-10deg); } }
-@keyframes ko-stamp { from { opacity: 0; transform: scale(2.2) rotate(14deg); } }
+.ko-page {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto repeat(2, clamp(150px, 31vh, 300px)); gap: 9px;
+  width: min(1120px, 100%); padding: 10px; background: var(--ko-ink); border: 6px solid var(--ko-paper);
+  box-shadow: 10px 12px 0 var(--ko-ember), 0 24px 60px rgba(0, 0, 0, .45); transform: rotate(-.5deg);
+}
+.ko-masthead { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 2px 4px 4px; color: var(--ko-paper); }
+.ko-masthead b { font: 400 clamp(20px, 2.6vw, 30px)/1 var(--pf-display); letter-spacing: .02em; text-transform: uppercase; }
+.ko-masthead span { color: var(--ko-yellow); font: 700 clamp(9px, 1vw, 11px)/1.2 var(--pf-mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- Panels: two rows of two, the shared edges slanted the same way ---------- */
+.ko-panel { position: relative; min-width: 0; overflow: hidden; background: var(--ko-paper) radial-gradient(circle, rgba(11, 19, 32, .12) 1.2px, transparent 1.4px) 0 0 / 9px 9px; }
+.ko-panel--setup { grid-column: 1 / 8; clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); }
+.ko-panel--windup { grid-column: 8 / 13; clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%); background: var(--ko-paper) repeating-conic-gradient(from 0deg at var(--ko-focus, 30%) 60%, rgba(200, 76, 53, .2) 0 4deg, transparent 4deg 11deg); }
+.ko-panel--windup.is-right { --ko-focus: 70%; }
+.ko-panel--impact { grid-column: 1 / 6; clip-path: polygon(0 0, 96% 0, 100% 100%, 0 100%); background: var(--ko-yellow) radial-gradient(circle, rgba(200, 76, 53, .38) 1.7px, transparent 1.9px) 0 0 / 10px 10px; }
+.ko-panel--after { grid-column: 6 / 13; clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%); background: #e9e2d3 radial-gradient(circle, rgba(11, 19, 32, .14) 1.2px, transparent 1.4px) 0 0 / 9px 9px; }
+
+/* The scene: the Location's own backdrop, printed (halftone over a warm wash); a plain stage when there is none. */
+.ko-scene { position: absolute; inset: 0; background: linear-gradient(180deg, #2a3b55 0%, #1a2638 62%, #c9b896 62%, #b9a682 100%); }
+.ko-page.has-backdrop .ko-scene { background: radial-gradient(circle, rgba(11, 19, 32, .22) 1.1px, transparent 1.3px) 0 0 / 6px 6px, linear-gradient(rgba(255, 240, 210, .18), rgba(255, 240, 210, .18)), var(--ko-backdrop) center / cover no-repeat; filter: saturate(.85) contrast(1.05); }
+.ko-scene--dim { opacity: .55; filter: grayscale(.7) !important; }
+.ko-speed { position: absolute; inset: 0; background: repeating-linear-gradient(var(--ko-speed-angle, 100deg), transparent 0 18px, rgba(11, 19, 32, .12) 18px 20px); }
+.ko-panel--windup.is-right .ko-speed { --ko-speed-angle: 80deg; }
+.ko-burst { position: absolute; left: var(--ko-hit, 62%); top: 50%; width: 130%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: .7;
+  background: conic-gradient(from 0deg, var(--ko-paper) 0 6deg, transparent 6deg 14deg, var(--ko-paper) 14deg 19deg, transparent 19deg 30deg, var(--ko-paper) 30deg 34deg, transparent 34deg 45deg); }
+.ko-panel--impact.is-left { --ko-hit: 38%; }
+
+/* ---------- Figures: you on the left, the opponent on the right, facing each other ---------- */
+.ko-figure { position: absolute; z-index: 1; display: block; }
+.ko-figure img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(3px 0 0 var(--ko-paper)) drop-shadow(-3px 0 0 var(--ko-paper)) drop-shadow(0 -3px 0 var(--ko-paper)) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+.ko-figure--right img { transform: scaleX(-1); }
+.ko-figure--stand { bottom: 0; width: 40%; height: 74%; }
+.ko-figure--stand.ko-figure--left { left: 5%; }
+.ko-figure--stand.ko-figure--right { right: 5%; }
+/* The close-up: the attacker fills the panel, cropped at the knees. */
+.ko-figure--close { bottom: -38%; width: 92%; height: 138%; }
+.ko-figure--close.ko-figure--left { left: -10%; }
+.ko-figure--close.ko-figure--right { right: -10%; }
+/* The impact: the striker half out of frame, the defender thrown back. */
+.ko-figure--striker { bottom: 0; width: 58%; height: 84%; }
+.ko-figure--striker.ko-figure--left { left: -16%; }
+.ko-figure--striker.ko-figure--right { right: -16%; }
+.ko-figure--reel { bottom: 0; width: 60%; height: 80%; z-index: 2; }
+.ko-figure--reel.ko-figure--right { right: -2%; }
+.ko-figure--reel.ko-figure--left { left: -2%; }
+.ko-figure--reel.ko-figure--right img { transform: scaleX(-1) rotate(-10deg); }
+.ko-figure--reel.ko-figure--left img { transform: rotate(-10deg); }
+.ko-figure--reel.is-portrait img { filter: brightness(1.12) saturate(.75) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+/* The aftermath: the winner standing, the fallen fighter flat on the floor. */
+.ko-figure--winner { bottom: 0; width: 38%; height: 82%; }
+.ko-figure--winner.ko-figure--left { left: 6%; }
+.ko-figure--winner.ko-figure--right { right: 6%; }
+.ko-figure--down { bottom: 2%; width: 60%; height: 54%; }
+.ko-figure--down.ko-figure--right { right: 4%; }
+.ko-figure--down.ko-figure--left { left: 4%; }
+.ko-figure--down.is-portrait img { transform: rotate(84deg) scale(.9); filter: grayscale(.55) drop-shadow(5px 6px 0 rgba(11, 19, 32, .55)); }
+.ko-figure--down.is-portrait.ko-figure--right img { transform: scaleX(-1) rotate(84deg) scale(.9); }
+
+/* ---------- Lettering ---------- */
+.ko-caption { position: absolute; top: 8px; left: 8px; z-index: 3; max-width: 70%; padding: 4px 9px; border: 2px solid var(--ko-ink); color: var(--ko-ink); background: var(--ko-caption); box-shadow: 2px 2px 0 var(--ko-ink); font: 700 clamp(9px, 1vw, 11.5px)/1.25 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ko-caption--bottom { top: auto; bottom: 8px; left: auto; right: 8px; }
+.ko-panel--after.is-right .ko-caption--bottom { left: 8%; right: auto; }
+.ko-balloon { position: absolute; z-index: 3; max-width: 46%; padding: 8px 12px; border: 2.5px solid var(--ko-ink); border-radius: 18px; color: var(--ko-ink); background: #fff; box-shadow: 3px 3px 0 rgba(11, 19, 32, .5); font: 700 clamp(10px, 1.15vw, 13.5px)/1.25 var(--pf-sans); text-transform: uppercase; }
+.ko-balloon > span { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* The tail: a small ink-edged wedge pointing down toward the speaker. */
+.ko-balloon::after { content: ""; position: absolute; bottom: -12px; width: 18px; height: 14px; background: #fff; border-right: 2.5px solid var(--ko-ink); border-bottom: 2.5px solid var(--ko-ink); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.ko-balloon--left::after { left: 24px; transform: skewX(-20deg); }
+.ko-balloon--right::after { right: 24px; transform: scaleX(-1) skewX(-20deg); }
+.ko-balloon--setup { top: 22%; }
+.ko-balloon--setup.ko-balloon--left { left: 22%; }
+.ko-balloon--setup.ko-balloon--right { right: 22%; }
+.ko-balloon--after { top: 10%; max-width: 40%; }
+.ko-balloon--after.ko-balloon--left { left: 28%; }
+.ko-balloon--after.ko-balloon--right { right: 28%; }
+/* The shout: the move's name in a jagged burst balloon. */
+.ko-balloon.is-shout { top: 9%; max-width: 62%; padding: 12px 16px; border: 3px solid var(--ko-ink); border-radius: 4px; background: #fff; font: 400 clamp(15px, 2vw, 24px)/1 var(--pf-display); letter-spacing: .02em;
+  clip-path: polygon(0 12%, 8% 0, 22% 9%, 38% 0, 52% 10%, 70% 0, 84% 9%, 100% 2%, 94% 30%, 100% 52%, 93% 72%, 100% 100%, 78% 90%, 60% 100%, 44% 90%, 26% 100%, 12% 90%, 0 98%, 5% 70%, 0 46%, 6% 28%); }
+.ko-balloon.is-shout::after { content: none; }
+.ko-balloon--move.ko-balloon--left { right: 6%; transform: rotate(4deg); }
+.ko-balloon--move.ko-balloon--right { left: 9%; transform: rotate(-4deg); }
+.ko-tag { position: absolute; bottom: 8px; z-index: 3; padding: 3px 8px; color: var(--ko-paper); background: var(--ko-ink); font: 700 clamp(9px, 1vw, 11px)/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+.ko-panel--windup.is-left .ko-tag { right: 8px; }
+.ko-panel--windup.is-right .ko-tag { left: 8%; }
+.ko-word { position: absolute; top: 8%; z-index: 4; color: var(--ko-ember); font: 400 clamp(34px, 5.4vw, 72px)/1 var(--pf-display); -webkit-text-stroke: 3px var(--ko-ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ko-ink); transform: rotate(-9deg); }
+.ko-panel--impact.is-right .ko-word { left: 20%; }
+.ko-panel--impact.is-left .ko-word { right: 20%; transform: rotate(9deg); }
+.ko-damage { position: absolute; top: 50%; z-index: 4; padding: 4px 10px; border: 3px solid var(--ko-ink); color: var(--ko-paper); background: var(--ko-ink); font: 400 clamp(20px, 2.6vw, 32px)/1 var(--pf-display); transform: rotate(6deg); }
+.ko-panel--impact.is-right .ko-damage { right: 8%; top: 12%; }
+.ko-panel--impact.is-left .ko-damage { left: 8%; top: 12%; transform: rotate(-6deg); }
+.ko-stamp { position: absolute; top: 30%; z-index: 4; padding: 6px 12px; border: 5px double var(--ko-ember); color: var(--ko-ember); background: rgba(255, 250, 240, .75); font: 400 clamp(18px, 2.4vw, 30px)/.95 var(--pf-display); text-align: center; text-transform: uppercase; transform: rotate(14deg); }
+.ko-panel--after.is-right .ko-stamp { right: 8%; }
+.ko-panel--after.is-left .ko-stamp { left: 10%; transform: rotate(-12deg); }
+.ko-panel--after.is-right .ko-balloon--after.ko-balloon--left { left: 34%; }
+.ko-continue { grid-row: 2; min-height: 44px; }
+
+/* ---------- Reading order ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ko-comic:not(.is-still) .ko-page { animation: ko-page-in .35s ease-out both; }
+  .ko-comic:not(.is-still) .ko-panel { animation: ko-panel-in .4s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: var(--ko-at); }
+  .ko-comic:not(.is-still) .ko-panel--setup { --ko-at: .25s; }
+  .ko-comic:not(.is-still) .ko-panel--windup { --ko-at: 1.2s; }
+  .ko-comic:not(.is-still) .ko-panel--impact { --ko-at: 2.2s; animation-name: ko-panel-in, ko-shake; animation-duration: .4s, .35s; animation-delay: 2.2s, 2.55s; }
+  .ko-comic:not(.is-still) .ko-panel--after { --ko-at: 3.3s; }
+  .ko-comic:not(.is-still) .ko-balloon { animation: ko-pop .3s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--ko-at) + .45s); }
+  .ko-comic:not(.is-still) .ko-panel--windup .ko-figure--close { animation: ko-zoom .9s ease-out both; animation-delay: var(--ko-at); }
+  .ko-comic:not(.is-still) .ko-word { animation: ko-word .4s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--ko-at) + .3s); }
+  .ko-comic:not(.is-still) .ko-damage { animation: ko-pop .3s both; animation-delay: calc(var(--ko-at) + .55s); }
+  .ko-comic:not(.is-still) .ko-stamp { animation: ko-stamp .3s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--ko-at) + .8s); }
+}
+@keyframes ko-page-in { from { opacity: 0; transform: rotate(-.5deg) scale(.97); } }
+@keyframes ko-panel-in { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes ko-shake { 25% { transform: translate(-5px, 2px); } 50% { transform: translate(4px, -3px); } 75% { transform: translate(-2px, 1px); } }
+@keyframes ko-pop { from { opacity: 0; scale: .6; } }
+@keyframes ko-zoom { from { scale: .86; } }
+@keyframes ko-word { from { opacity: 0; scale: 2.4; } }
+@keyframes ko-stamp { from { opacity: 0; scale: 2.1; } }
+
+/* ---------- Phones: the same page, tighter, and still two by two ---------- */
 @media (max-width: 760px) {
-  .ko-strip { grid-template-columns: 1fr; gap: 8px; padding: 8px; transform: none; }
-  .ko-panel { min-height: 24vh; }
-  .ko-caption { font-size: 12px; }
+  .ko-comic { padding: 12px 8px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .ko-page { grid-template-rows: auto repeat(2, clamp(170px, 30vh, 240px)); gap: 6px; padding: 6px; border-width: 4px; box-shadow: 6px 7px 0 var(--ko-ember); transform: none; }
+  .ko-panel--setup { grid-column: 1 / 7; }
+  .ko-panel--windup { grid-column: 7 / 13; }
+  .ko-panel--impact { grid-column: 1 / 7; }
+  .ko-panel--after { grid-column: 7 / 13; }
+  .ko-balloon { max-width: 64%; padding: 5px 8px; border-width: 2px; border-radius: 12px; }
+  .ko-balloon--setup.ko-balloon--left, .ko-balloon--after.ko-balloon--left { left: 8%; }
+  .ko-balloon--setup.ko-balloon--right, .ko-balloon--after.ko-balloon--right { right: 8%; }
+  .ko-balloon.is-shout { max-width: 86%; padding: 8px 10px; }
+  .ko-caption { max-width: 86%; padding: 3px 6px; }
+  .ko-stamp { top: 46%; border-width: 4px; padding: 4px 8px; }
+  .ko-panel--impact.is-right .ko-word { left: 4%; }
+  .ko-panel--impact.is-left .ko-word { right: 4%; }
+  .ko-panel--impact:is(.is-left, .is-right) .ko-damage { top: 42%; }
+  .ko-balloon > span { -webkit-line-clamp: 4; line-clamp: 4; }
+  /* The aftermath is narrow: the stamp says it, so the caption goes, and the two fighters stand apart. */
+  .ko-caption--bottom { display: none; }
+  .ko-balloon--after { max-width: 70%; }
+  .ko-figure--winner { width: 50%; height: 62%; }
+  .ko-figure--winner.ko-figure--left { left: 0; }
+  .ko-figure--winner.ko-figure--right { right: 0; }
+  .ko-figure--down { width: 56%; height: 36%; bottom: 0; }
+  .ko-figure--down.ko-figure--right { right: -4%; }
+  .ko-figure--down.ko-figure--left { left: -4%; }
 }

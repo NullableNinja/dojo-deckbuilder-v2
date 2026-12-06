@@ -167,7 +167,9 @@
     "randomness": "seeded-per-profile",
     "foil": {
       "chance": 0.08,
-      "reprintCost": 1
+      "reprintCost": 1,
+      "reprintPackSize": 5,
+      "order": { "cost": 3, "stampedCost": 1, "stampedFrom": "filed" }
     }
   },
   "secondPrinting": {

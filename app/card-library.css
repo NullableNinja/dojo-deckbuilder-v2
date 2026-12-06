@@ -146,6 +146,15 @@
     .library-controls .library-secondary-filters { display: none; }
     .library-controls.is-expanded .library-secondary-filters { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .library-controls .library-search-control { grid-column: 1 / -1; }
+    /* Phones: search and a Filters button in one row that stays under the site header while the cards scroll;
+       the Deck select joins the other filters behind the button. */
+    .library-controls { grid-template-columns: minmax(0, 1fr) auto; }
+    .library-controls:not(.is-expanded) .library-search-control { grid-column: 1; }
+    .library-controls:not(.is-expanded) > label.library-control { display: none; }
+    .library-controls.is-expanded > label.library-control { grid-column: 1 / -1; }
+    .library-controls:not(.is-expanded) { position: sticky; top: var(--library-sticky-top, 70px); z-index: 20; margin-inline: -4px; padding: 8px 4px; background: var(--pf-canvas); box-shadow: 0 6px 10px -8px rgba(0, 0, 0, .35); }
+    .library-controls:not(.is-expanded) .library-search-control > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .library-controls .library-more-filters { align-self: end; }
   }
   @media (max-width: 600px) {
     .library-desk { gap: 18px; margin-bottom: 22px; }
@@ -205,3 +214,7 @@
 .library-printings button[aria-current="page"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); }
 .library-printings button[aria-current="page"] small { color: inherit; opacity: .9; }
 .library-printings button:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+/* Phones: the Library's tab panel gives its width to the cards (no inner frame). */
+@media (max-width: 600px) {
+  .card-library-page .page-tabpanel { padding: 12px 0 0; border: 0; border-top: 2px solid var(--pf-line-strong); border-radius: 0; background: transparent; }
+}

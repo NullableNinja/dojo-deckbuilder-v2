@@ -1,5 +1,5 @@
 // Plain-language labels for career rewards, shared by the payroll slip, the header panel and the Collection page.
-import { economy, type Reward } from "./career";
+import { economy, type CareerState, type Reward } from "./career";
 
 export const titleCase = (key: string) => key.split(/[-:\s]+/).filter(Boolean).map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
 export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -15,4 +15,10 @@ export function rewardLabel(reward: Reward) {
   if (reward.kind === "title") return `Title: ${titleCase((reward.id ?? "").replace(/^title:/, ""))}`;
   const [slot, name] = (reward.id ?? "").split(":");
   return `${titleCase(slot ?? "")}: ${titleCase(name ?? "")} (design pending)`;
+}
+
+/** What a ticket button should say: open packs while series are open, print foils once they are finished. */
+export function ticketActionLabel(state: CareerState | null, tickets: number) {
+  if (state && economy.ticketUse(state) === "foils") return tickets === 1 ? "Print a foil" : "Print foils";
+  return tickets === 1 ? "Open your pack" : `Open ${tickets} packs`;
 }

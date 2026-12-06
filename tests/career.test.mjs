@@ -404,13 +404,63 @@ test("a completed series can be reprinted in foil, one new foil per ticket, unti
   let state = { ...withTickets(fresh(), ids.length + 1), opened: ids };
   const seen = new Set();
   for (const _ of ids) {
-    const reprint = economy.openFoilReprint(state, booster.id);
+    const reprint = economy.openFoilReprint(state, booster.id, null, 1);
     assert.equal(reprint.error, null);
     assert.equal(seen.has(reprint.cards[0]), false, "never a foil you already hold");
     seen.add(reprint.cards[0]); state = reprint.state;
   }
   assert.equal(economy.foilReprintBlocker(state, booster.id), "all-foil");
   assert.equal(economy.foilReprintBlocker({ ...state, foils: [] , wallet: { [TICKET]: 0, [STUB]: 0 } }, booster.id), "no-ticket");
+});
+
+test("a foil pack prints up to five new foils from a finished series, one ticket each, seeded and never a repeat", () => {
+  const booster = packs.packs.find((pack) => pack.kind === "booster");
+  const ids = booster.cards.map((card) => card.catalogId);
+  const size = packs.boosterRules.foil.reprintPackSize;
+  const start = { ...withTickets(fresh(), 3), opened: ids };
+  assert.equal(economy.foilPackSize(start, booster.id), Math.min(size, 3), "limited by the tickets held");
+  const pack = economy.openFoilReprint(start, booster.id);
+  assert.equal(pack.cards.length, 3);
+  assert.equal(new Set(pack.cards).size, 3);
+  assert.equal(pack.state.wallet[TICKET], 0, "one ticket a card");
+  assert.deepEqual(economy.openFoilReprint(start, booster.id).cards, pack.cards, "same seed and serial, same foils");
+  let state = { ...withTickets(fresh(), ids.length * 2), opened: ids };
+  while (!economy.foilReprintBlocker(state, booster.id)) state = economy.openFoilReprint(state, booster.id).state;
+  assert.equal(economy.foilReprintBlocker(state, booster.id), "all-foil");
+  assert.equal(new Set(state.foils).size, state.foils.length, "never a repeat");
+  assert.equal(economy.seriesStatus(state).find((series) => series.id === booster.id).gilded, true, "a series held entirely in foil is gilded");
+});
+
+test("a foil order picks the card: full price, or the stamped price once the card has been used in a match that pays", () => {
+  const booster = packs.packs.find((pack) => pack.kind === "booster");
+  const ids = booster.cards.map((card) => card.catalogId);
+  const { cost, stampedCost } = packs.boosterRules.foil.order;
+  const key = ids[0];
+  assert.equal(economy.foilOrderBlocker(withTickets(fresh(), 9), key), "incomplete", "only from a finished series");
+  assert.equal(economy.foilOrderBlocker(withTickets(fresh(), 9), "NOT-A-CARD"), "not-booster");
+  const finished = { ...withTickets(fresh(), cost), opened: ids };
+  assert.equal(economy.foilOrderCost(finished, key), cost);
+  const ordered = economy.orderFoil(finished, key, "2026-12-06T10:00:00Z");
+  assert.equal(ordered.error, null);
+  assert.deepEqual(ordered.foils, [key]);
+  assert.equal(ordered.state.wallet[TICKET], 0);
+  assert.equal(ordered.state.packHistory.at(-1).kind, "foil-order");
+  assert.equal(economy.foilOrderBlocker(ordered.state, key), "already-foil");
+  const stamped = createEconomy(packs, cards, readJson("../content/card-stamps.json"));
+  const used = { ...finished, usage: { [key]: { plays: 1, wins: 0 } } };
+  assert.equal(stamped.foilOrderCost(used, key), stampedCost, "cheaper once used");
+  assert.equal(economy.foilOrderBlocker({ ...finished, wallet: { [TICKET]: cost - 1, [STUB]: 0 } }, key), "no-ticket");
+});
+
+test("ticket use: packs while a series is open, foils once they are finished, Merit only when every card is foil", () => {
+  assert.equal(economy.ticketUse(fresh()), "packs");
+  const boosterIds = packs.packs.filter((pack) => pack.kind === "booster").flatMap((pack) => pack.cards.map((card) => card.catalogId));
+  const allOwned = { ...fresh(), merit: 10 ** 7, opened: boosterIds };
+  assert.equal(economy.ticketUse(allOwned), "foils");
+  assert.equal(economy.ticketUse({ ...allOwned, foils: boosterIds }), "merit");
+  const tally = economy.foilTally({ ...allOwned, foils: boosterIds });
+  assert.equal(tally.held, tally.total);
+  assert.equal(tally.gilded, tally.series);
 });
 
 // ---- Effort ---------------------------------------------------------------------------------
