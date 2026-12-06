@@ -17,6 +17,8 @@ export type KataProblem = {
   edition: Edition;
   /** The intended winning line, as the solver labels its moves. Checked by a test, so a card change cannot quietly change the puzzle. */
   solution?: string[];
+  /** Other lines that also win, only where they mirror the solution (the same idea, a different card chosen). Checked by a test, like the solution. */
+  alsoWins?: string[][];
   /** Lines that look right and must lose (each played from the start, then the Yell ends). */
   nearMisses?: string[][];
 };
@@ -79,6 +81,18 @@ function moves(session: EngineSession): LabelledStep[] {
   }));
 }
 
+/**
+ * Lets the computer answer until you must act again or nothing is left for it to do. stepBots pauses on every
+ * visible beat (a strike), so a Block that opens the defender's Reversal window needs another call to resolve it.
+ */
+function settle(session: EngineSession) {
+  for (let beats = 0; beats < 50; beats += 1) {
+    const before = session.decisions.length;
+    session.stepBots(200);
+    if (session.decisions.length === before) return;
+  }
+}
+
 export type Solution = { wins: number; lines: number; best: number; winning: string[][] };
 
 /**
@@ -96,7 +110,7 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
     if (result.lines >= limit) return;
     const session = EngineSession.restore({ format: 1, setup: root.setup, decisions });
     if (!session) return;
-    session.stepBots(200);
+    settle(session);
     const status = problemStatus(session);
     const options = status === "solving" ? moves(session) : [];
     if (status !== "solving" || options.length === 0) {
@@ -120,15 +134,15 @@ export function solveProblem(problem: KataProblem, { measure = false, limit = 20
 export function playLine(problem: KataProblem, line: string[]): ProblemStatus {
   const session = startProblem(problem);
   line.forEach((label, index) => {
-    session.stepBots(200);
+    settle(session);
     const move = moves(session).find((candidate) => candidate.label === label);
     if (!move) throw new Error(`${problem.id}: step ${index + 1} "${label}" is not a legal play (offered: ${moves(session).map((candidate) => candidate.label).join("; ") || "nothing"})`);
     const applied = move.step.kind === "choice" ? session.choose(move.step.optionId) : session.act(move.step.action);
     if (!applied) throw new Error(`${problem.id}: step ${index + 1} "${label}" was refused by the engine`);
   });
-  session.stepBots(200);
+  settle(session);
   const pass = session.legalFor(0).find((action) => action.type === "pass");
-  if (problemStatus(session) === "solving" && pass) { session.act(pass); session.stepBots(200); }
+  if (problemStatus(session) === "solving" && pass) { session.act(pass); settle(session); }
   return problemStatus(session);
 }
 
