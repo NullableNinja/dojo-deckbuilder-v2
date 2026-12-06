@@ -6258,12 +6258,24 @@ button.clash-seat:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .mat-stage.has-backdrop > img { animation: none; } }
 
 /* The result certificate's optional Incident Report & Sensei's Review: a closed folder tab under the actions. */
-.result-report-toggle { margin-top: 14px; border-top: 2px dashed var(--pf-line-strong); padding-top: 10px; }
-.result-report-toggle > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px 10px 4px 4px; color: var(--pf-ink); background: var(--pf-surface); font: 400 18px/1.1 var(--pf-display); text-transform: uppercase; list-style: none; cursor: pointer; }
-.result-report-toggle > summary::-webkit-details-marker { display: none; }
-.result-report-toggle > summary::before { content: "▸"; color: var(--pf-action); font-size: 14px; }
-.result-report-toggle[open] > summary::before { content: "▾"; }
-.result-report-toggle > summary small { color: var(--pf-ink-soft); font: 600 11px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
-.result-report-toggle > summary:hover { border-color: var(--pf-action); }
-.result-report-toggle > summary:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
-.result-report-toggle[open] > summary { margin-bottom: 12px; }
+
+/* The match result as pages (app/quick-duel-table.tsx ResultCertificate): Result, Incident Report, Sensei's Review.
+   Tabs and the ‹ › counter above, swipe on the panel; Rematch and Back to setup on every page. Mat tokens, so the
+   light and dark mats both follow. */
+.result-pages-bar, .result-pages-panel { width: min(1120px, 100%); min-width: 0; }
+.result-pages-bar { display: grid; gap: 4px; }
+.result-pages-bar .page-tabs { margin-bottom: 0; }
+.result-pages-bar .page-tabs button { min-height: 48px; color: var(--mat-ink-soft, var(--pf-ink-soft)); background: var(--mat-raised, var(--pf-surface)); border-color: var(--mat-line-strong, var(--pf-line-strong)); }
+.result-pages-bar .page-tabs button.is-on { color: var(--mat-ink, var(--pf-ink)); border-top-color: var(--pf-action); }
+.result-pages-bar .page-tabs button b { font-size: clamp(14px, 3.6vw, 20px); }
+.result-pages-panel { display: grid; }
+.result-pages-panel:focus { outline: none; }
+.result-pages-panel > .victory-certificate { width: 100%; }
+.result-pages-panel > [hidden] { display: none !important; }
+.result-page { display: grid; gap: 16px; border: 1px solid var(--mat-line-strong, var(--pf-line-strong)); border-top: 10px solid var(--mat-gold, var(--pf-brass)); padding: clamp(16px, 3vw, 32px); color: var(--mat-ink, var(--pf-ink)); background: var(--mat-raised, var(--pf-surface-raised)); box-shadow: 0 35px 100px rgba(0, 0, 0, .5); }
+.result-page > * { min-width: 0; }
+.result-page-actions { display: flex; justify-content: flex-end; border-top: 2px dashed var(--mat-line, var(--pf-line)); padding-top: 14px; }
+.result-pages-bar .page-tabs-step { color: var(--mat-ink, var(--pf-ink)); background: var(--mat-raised, var(--pf-surface)); border-color: var(--mat-line-strong, var(--pf-line-strong)); }
+.result-pages-bar .page-tabs-count { color: var(--mat-ink-soft, var(--pf-ink-soft)); }
+/* The result's rows pack together (tabs right above their page) instead of spreading over the full-screen grid. */
+.match-result:has(> .result-pages-bar) { align-content: center; row-gap: 0; }

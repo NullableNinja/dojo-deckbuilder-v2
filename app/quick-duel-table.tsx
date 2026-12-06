@@ -1,6 +1,7 @@
 // Quick Duel on the canonical engine. The engine owns every rule; this component renders its
 // state with the Paper-Fu mat, offers the human seat its legal actions and choices, and lets the
 // computer seat play through EngineSession. No rules live here.
+import { PagerSteps, usePager } from "./page-tabs";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
@@ -414,7 +415,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} report={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? <><IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} />{!friendly && !session.setup.position && <SenseiReviewPanel saved={finished} />}</> : null} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} />} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event?.kind)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} />} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 
@@ -1022,7 +1023,10 @@ function MatchCue({ said, name, side, still }: { said: { text: string; delivery:
   return <div className={`match-cue match-cue--${side}${note ? ` is-${note}` : ""}${still ? " is-still" : ""}`} role="status" aria-live="polite"><b>{name}</b><span>{note === "writes" ? `(writes) ${said.text}` : note === "captioned" ? `[${said.text}]` : `“${said.text}”`}</span></div>;
 }
 
-function ResultCertificate({ still = false, game, payroll, addendum, report, friendly, matchId, mode, personnelId, onRematch, onExit }: { still?: boolean; game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; report?: ReactNode; friendly?: boolean; matchId: string; mode: string; personnelId: string; onRematch: () => void; onExit: () => void }) {
+/** A page of the match result after the certificate itself (the Incident Report, Sensei's Review). */
+type ResultPage = { id: string; label: string; node: ReactNode };
+
+function ResultCertificate({ still = false, game, payroll, addendum, pages = [], friendly, matchId, mode, personnelId, onRematch, onExit }: { still?: boolean; game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; pages?: ResultPage[]; friendly?: boolean; matchId: string; mode: string; personnelId: string; onRematch: () => void; onExit: () => void }) {
   const { me: HUMAN } = useSeats();
   const won = game.winner === HUMAN;
   const winner = game.players[game.winner ?? 0].character as MatCard;
@@ -1034,10 +1038,22 @@ function ResultCertificate({ still = false, game, payroll, addendum, report, fri
   const spoken = (said: { text: string; delivery: string } | null | undefined) => said ? (deliveryNote(said.delivery) === "writes" ? `(writes) ${said.text}` : deliveryNote(said.delivery) === "captioned" ? `[${said.text}]` : said.text) : null;
   const winnerLine = spoken(banter?.winner);
   const loserLine = spoken(banter?.loser);
+  // Left/right through the result (owner: an app moves sideways, not down): the certificate, then each report page.
+  // Every page stays mounted (the report files the match in Your replays); only the current one is shown.
+  const labels = ["Result", ...pages.map((page) => page.label)];
+  const [pageAt, setPageAt] = useState(0);
+  const pager = usePager({ labels, at: pageAt, onTurn: setPageAt, enabled: pages.length > 0 });
+  const actions = <div className="match-result-actions"><button className="button primary" onClick={onRematch}>Rematch</button><button className="button ghost" onClick={onExit}>Back to setup</button></div>;
   return <section className={`match-result paper-stack ${won ? "is-victory" : "is-defeat"}`}>
     {won && !still && <VictoryTape seed={[...matchId].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, game.round)} />}
     <div className="ko-slam" aria-hidden="true"><b>K.O.!</b><span>{won ? "Opponent filed under defeated" : "You have been filed under defeated"}</span></div>
-    <div className="victory-certificate">
+    {pages.length > 0 && <div className="result-pages-bar">
+      <div className="page-tabs result-pages-tabs" role="tablist" aria-label="Match result pages" style={{ ["--tab-count" as string]: labels.length }}>{labels.map((label, index) => <button key={label} type="button" role="tab" id={`result-tab-${index}`} aria-selected={pageAt === index} aria-controls={`result-page-${index}`} tabIndex={pageAt === index ? 0 : -1} className={pageAt === index ? "is-on" : ""} onClick={() => pager.turnTo(index, false)}
+        onKeyDown={(event) => { const next = event.key === "ArrowRight" ? Math.min(labels.length - 1, index + 1) : event.key === "ArrowLeft" ? Math.max(0, index - 1) : event.key === "Home" ? 0 : event.key === "End" ? labels.length - 1 : -1; if (next < 0) return; event.preventDefault(); pager.turnTo(next, false); document.getElementById(`result-tab-${next}`)?.focus(); }}><b>{label}</b></button>)}</div>
+      <PagerSteps labels={labels} at={pageAt} onStep={(index) => pager.turnTo(index, true)} />
+    </div>}
+    <div {...pager.panelProps} className={`result-pages-panel${pager.slideClass}`} tabIndex={-1}>
+    <div className="victory-certificate" role={pages.length ? "tabpanel" : undefined} id="result-page-0" aria-labelledby={pages.length ? "result-tab-0" : undefined} hidden={pageAt !== 0}>
       <div className="victory-stamp">{won && <StampBurst />}<span>{won ? "VICTORY" : "CLOSED"}</span><b>{won ? "CERTIFIED" : "FIELD TEST"}</b></div>
       <div className="victory-fighter">
         <div className="victory-art-frame">{art ? <img src={art} alt={winner.name} /> : <NativeCardArt card={winner} />}<span>{won ? "OFFICIAL WINNER" : "OFFICIAL PROBLEM"}</span></div>
@@ -1046,10 +1062,15 @@ function ResultCertificate({ still = false, game, payroll, addendum, report, fri
       <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div></dl>
       {!friendly && payroll}
       {addendum}
-      <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div><div className="match-result-actions"><button className="button primary" onClick={onRematch}>Rematch</button><button className="button ghost" onClick={onExit}>Back to setup</button></div></div>
-      {/* The Incident Report and Sensei's Review are there when you want them, never in the way (owner, Dec 6). The panel
-          stays mounted while closed: it files the match in Your replays. */}
-      {report && <details className="result-report-toggle"><summary>Incident Report &amp; Sensei's Review <small>charts, turning points, tips</small></summary>{report}</details>}
+      <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div>{actions}</div>
     </div>
+    {/* The Incident Report and Sensei's Review are their own pages, there when you want them and never in the way
+        (owner, Dec 6). They stay mounted while hidden: the report files the match in Your replays. */}
+    {pages.map((page, index) => <div key={page.id} className="result-page" role="tabpanel" id={`result-page-${index + 1}`} aria-labelledby={`result-tab-${index + 1}`} hidden={pageAt !== index + 1}>
+      {page.node}
+      <div className="result-page-actions">{actions}</div>
+    </div>)}
+    </div>
+    {pager.announcement}
   </section>;
 }

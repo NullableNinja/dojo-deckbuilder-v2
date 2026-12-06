@@ -3,6 +3,7 @@
 // exchanges, the fighter's three-chapter campaign, classified records (sealed until the campaign, then the Gold
 // Seal), and the cases and cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
+import { PagerSteps, usePager } from "./page-tabs";
 import { jobsByFighter, jobsForClient, readJobProgress, trusts, TRUST_JOBS, type JobProgress } from "./job-progress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -53,6 +54,8 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "profile", label: "Profile" }, { id: "record", label: "Record" }, { id: "relationships", label: "Relationships" },
   { id: "campaign", label: "Campaign" }, { id: "classified", label: "Classified" }, { id: "cases", label: "Cases & lore" },
 ];
+
+const TAB_LABELS = TABS.map((entry) => entry.label);
 
 function FileTabs({ value, onChange, badges }: { value: TabId; onChange: (tab: TabId) => void; badges: Partial<Record<TabId, string>> }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -209,6 +212,11 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
 function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase, prev, next, position, total }: { fighter: Fighter; record: FighterRecord | undefined; save: LivingSave; facts: Facts; onClose: () => void; onOpen: (id: string) => void; onOpenCase: (id: string) => void; prev: Fighter | null; next: Fighter | null; position: number; total: number }) {
   const dossier = useDossier(fighter.catalogId);
   const [tab, setTab] = useState<TabId>("profile");
+  // Left/right between the file's sections: swipe the panel or the ‹ › counter (app/page-tabs.tsx usePager).
+  const tabIndex = Math.max(0, TABS.findIndex((entry) => entry.id === tab));
+  const pager = usePager({ labels: TAB_LABELS, at: tabIndex, onTurn: (index) => setTab(TABS[index].id) });
+  // The chosen tab stays in sight in the scrolling tab strip, however it was chosen.
+  useEffect(() => { document.getElementById(`personnel-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest" }); }, [tab]);
   const [playing, setPlaying] = useState<{ node: CampaignNode; withOpening: boolean } | null>(null);
   const [replay, setReplay] = useState<{ label: string; scripts: StoryScript[] } | null>(null);
   const seals = sealsFor(record);
@@ -262,8 +270,12 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
           {fighter.flavorText && <p className="pf-sheet-flavor">{fighter.flavorText}</p>}
           <dl className="pf-sheet-fields">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {dossier?.biography.motivation ? <div className="pf-sheet-wants"><span>Wants</span><p>{dossier.biography.motivation}</p></div> : <blockquote className="pf-sheet-wants"><span>On the record</span><p>“{voiceLine(fighter.catalogId, "taunt", 0)}”</p></blockquote>}
-          <FileTabs value={tab} onChange={setTab} badges={badges} />
-          <div className="personnel-panel" role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+          <div className="personnel-tabs-dock">
+            <FileTabs value={tab} onChange={(next) => pager.turnTo(TABS.findIndex((entry) => entry.id === next), false)} badges={badges} />
+            <PagerSteps labels={TAB_LABELS} at={tabIndex} onStep={(index) => pager.turnTo(index, true)} />
+          </div>
+          <div {...pager.panelProps} key={tab} className={`personnel-panel${pager.slideClass}`} role="tabpanel" id={`personnel-panel-${tab}`} aria-labelledby={`personnel-tab-${tab}`} tabIndex={0}>{panel}</div>
+          {pager.announcement}
         </article>
       </div>
     </div>

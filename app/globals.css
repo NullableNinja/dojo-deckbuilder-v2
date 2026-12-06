@@ -943,6 +943,27 @@
   .page-tabs button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: -3px; }
   .page-tabpanel { display: grid; gap: 22px; min-width: 0; padding: 22px; background: var(--pf-surface-raised); border: 2px solid var(--pf-line-strong); border-radius: 0 0 8px 8px; }
   .page-tabpanel > * { min-width: 0; }
+  /* The pager (left/right between sections): swipe the panel, or the ‹ › counter. Desktop keeps just the tabs; the
+     counter shows on touch screens and narrow windows. The slide is transform-only and drops with reduced motion. */
+  .page-tabs-shell { display: grid; min-width: 0; }
+  .page-tabs-pager { display: none; align-items: center; justify-content: space-between; gap: 8px; }
+  .page-tabs-step { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-radius: 8px; font: 400 26px/1 var(--pf-display); cursor: pointer; }
+  .page-tabs-step:not(:disabled):hover { border-color: var(--pf-action); color: var(--pf-action-text); }
+  .page-tabs-step:disabled { opacity: .4; cursor: default; }
+  .page-tabs-step:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
+  .page-tabs-count { color: var(--pf-ink-soft); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .page-tabs-shell.is-pager .page-tabpanel, .personnel-panel, .result-pages-panel { touch-action: pan-y; }
+  .page-tabpanel:focus { outline: none; }
+  .page-tabpanel:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
+  @media (max-width: 860px), (pointer: coarse) {
+    .page-tabs-pager { display: flex; padding: 6px 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduced"]) .is-from-right:is(.page-tabpanel, .personnel-panel, .result-pages-panel) { animation: page-turn-right .2s ease-out; }
+    :root:not([data-motion="reduced"]) .is-from-left:is(.page-tabpanel, .personnel-panel, .result-pages-panel) { animation: page-turn-left .2s ease-out; }
+  }
+  @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }
+  @keyframes page-turn-left { from { transform: translateX(-28px); opacity: .35; } }
   .settings-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
   .settings-choice { position: relative; min-height: 78px; display: grid; align-content: center; gap: 5px; border: 1px solid var(--pf-line); padding: 13px 35px 13px 14px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; }
   .settings-choice:hover, .settings-choice.is-selected { border-color: var(--pf-action); background: var(--pf-surface-raised); }

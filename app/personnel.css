@@ -289,7 +289,11 @@
     .pf-open-right { padding: 14px 10px 0; border-left: 1px solid color-mix(in srgb, var(--pf-manila-ink) 35%, transparent); border-radius: 0 0 6px 6px; overflow: visible; }
     .pf-sheet { padding: 18px 14px 20px; }
     /* Phones: the file's tabs stay at the top of the sheet while a long section scrolls, at full touch height. */
-    .pf-sheet .personnel-tabs { position: sticky; top: 56px; z-index: 3; /* just under the sticky previous/next bar (56px) */ flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 6px 14px 0; background: var(--pf-surface-raised); }
+    /* The tabs and the ‹ 2 of 6 › pager stick together just under the sticky previous/next bar (56px). */
+    .pf-sheet .personnel-tabs-dock { position: sticky; top: 56px; z-index: 3; margin: 0 -14px; padding: 6px 14px 0; background: var(--pf-surface-raised); }
+    .pf-sheet .personnel-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
+    .pf-sheet .personnel-tabs-dock .page-tabs-pager { padding: 4px 0; }
+    .pf-sheet .personnel-panel { scroll-margin-top: 170px; }
     .pf-sheet .personnel-tabs button { min-height: 44px; }
     .pf-open-left .pf-file-number, .pf-open-left .personnel-seals { justify-content: flex-start; text-align: left; }
     .pf-cover { inset: calc(22px + var(--pf-nav-h, 56px)) 8px 12px; }

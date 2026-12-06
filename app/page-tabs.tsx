@@ -1,6 +1,12 @@
 // Page tabs: index-divider tabs over one panel, for pages that would otherwise stack many sections in one long scroll
-// (Settings, Collection). Arrow keys, Home and End move between tabs; the chosen tab can be remembered for the visit.
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+// (Settings, Collection, the Card Library, the Personnel File, the match result). It is also a pager, the app's
+// left/right movement between sections: swipe the panel sideways (app/pager-swipe.ts decides), or use the ‹ › buttons
+// beside the "2 of 5" counter. Arrow keys, Home and End move between tabs. A turn by swipe or button moves focus to
+// the new panel and is announced politely; reduced motion turns pages without the slide. Inactive pages are never
+// rendered, so the screen reader and the Tab key only meet the current one. The chosen tab can be remembered.
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { swipeDirection, turnPage } from "./pager-swipe";
+import { prefersReducedMotion } from "./paper-toast-context";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
 
@@ -15,19 +21,88 @@ export function usePageTab<T extends string>(tabs: PageTab<T>[], storageKey?: st
   return [tab, choose] as const;
 }
 
-export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode }) {
-  const move = (event: KeyboardEvent<HTMLButtonElement>, current: T) => {
-    const at = tabs.findIndex((entry) => entry.id === current);
+type Start = { x: number; y: number; at: number; ignored: boolean; pointer: number };
+
+/**
+ * The pager behaviour on its own, for tab rows that keep their own look (the Personnel File): swipe handlers for the
+ * panel, the slide class, the live announcement and `turnTo`. `labels` are the page names, in order.
+ */
+export function usePager({ labels, at, onTurn, enabled = true }: { labels: string[]; at: number; onTurn: (index: number) => void; enabled?: boolean }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const start = useRef<Start | null>(null);
+  const [slide, setSlide] = useState<"" | "from-left" | "from-right">("");
+  const [announce, setAnnounce] = useState("");
+  const turnTo = (index: number, focusPanel: boolean) => {
+    if (index === at || index < 0 || index >= labels.length) return;
+    setSlide(prefersReducedMotion() ? "" : index > at ? "from-right" : "from-left");
+    onTurn(index);
+    setAnnounce(`Page ${index + 1} of ${labels.length}, ${labels[index]}`);
+    // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it.
+    if (focusPanel) window.requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const covered = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0; // room taken by sticky headers above it
+      if (panel.getBoundingClientRect().top < covered) panel.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      panel.focus({ preventScroll: true });
+    });
+  };
+  const panelProps = {
+    ref: panelRef,
+    onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
+      if (!enabled || event.pointerType === "mouse" || !event.isPrimary) return;
+      const target = event.target as Element;
+      start.current = { x: event.clientX, y: event.clientY, at: event.timeStamp, pointer: event.pointerId, ignored: Boolean(target.closest("[data-pager-ignore], input, textarea, select, [contenteditable=true]")) };
+    },
+    onPointerUp: (event: PointerEvent<HTMLDivElement>) => {
+      const begun = start.current;
+      start.current = null;
+      if (!begun || begun.pointer !== event.pointerId) return;
+      const direction = swipeDirection({ dx: event.clientX - begun.x, dy: event.clientY - begun.y, ms: event.timeStamp - begun.at, startX: begun.x, viewportWidth: window.innerWidth, ignored: begun.ignored });
+      if (direction) turnTo(turnPage(at, direction, labels.length), true);
+    },
+    onPointerCancel: () => { start.current = null; },
+    onAnimationEnd: () => setSlide(""),
+  };
+  return { turnTo, panelProps, slideClass: slide ? ` is-${slide}` : "", announcement: <span className="sr-only" aria-live="polite">{announce}</span> };
+}
+
+/**
+ * The ‹ 2 of 5 › buttons. Shown on touch screens and narrow windows (CSS), and only from `minPages` pages: with fewer,
+ * every tab fits on one row and already says where you are, so the row would only cost height (swipe still works).
+ */
+export function PagerSteps({ labels, at, onStep, minPages = 5 }: { labels: string[]; at: number; onStep: (index: number) => void; minPages?: number }) {
+  if (labels.length < Math.max(2, minPages)) return null;
+  return <div className="page-tabs-pager">
+    <button type="button" className="page-tabs-step" onClick={() => onStep(at - 1)} disabled={at === 0} aria-label={at > 0 ? `Previous: ${labels[at - 1]}` : "Previous"}><span aria-hidden="true">‹</span></button>
+    <span className="page-tabs-count" aria-hidden="true">{at + 1} of {labels.length}</span>
+    <button type="button" className="page-tabs-step" onClick={() => onStep(at + 1)} disabled={at === labels.length - 1} aria-label={at < labels.length - 1 ? `Next: ${labels[at + 1]}` : "Next"}><span aria-hidden="true">›</span></button>
+  </div>;
+}
+
+/**
+ * `pager` (default on) adds swipe and the ‹ › counter; turn it off for tab rows that sit inside something that owns
+ * horizontal drags. `className` styles a variant (for example a compact strip inside a sheet).
+ */
+export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "" }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string }) {
+  const at = Math.max(0, tabs.findIndex((entry) => entry.id === value));
+  const labels = tabs.map((entry) => entry.label);
+  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => onChange(tabs[index].id), enabled: pager });
+  const move = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = event.key === "ArrowRight" ? (at + 1) % tabs.length : event.key === "ArrowLeft" ? (at - 1 + tabs.length) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
     if (next < 0) return;
     event.preventDefault();
-    onChange(tabs[next].id);
+    turnTo(next, false);
     document.getElementById(`${id}-tab-${tabs[next].id}`)?.focus();
   };
-  return <>
-    <div className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => onChange(entry.id)} onKeyDown={(event) => move(event, entry.id)}>
-      <b>{entry.label}</b>{entry.hint && <small>{entry.hint}</small>}
-    </button>)}</div>
-    <div className="page-tabpanel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${value}`}>{children}</div>
-  </>;
+
+  return <div className={`page-tabs-shell${pager ? " is-pager" : ""}${className ? ` ${className}` : ""}`}>
+    <div className="page-tabs-bar">
+      <div className="page-tabs" role="tablist" aria-label={label} style={{ ["--tab-count" as string]: tabs.length }}>{tabs.map((entry, index) => <button key={entry.id} type="button" role="tab" id={`${id}-tab-${entry.id}`} aria-selected={value === entry.id} aria-controls={`${id}-panel`} tabIndex={value === entry.id ? 0 : -1} className={value === entry.id ? "is-on" : ""} onClick={() => turnTo(index, false)} onKeyDown={move}>
+        <b>{entry.label}</b>{entry.hint && <small>{entry.hint}</small>}
+      </button>)}</div>
+      {pager && <PagerSteps labels={labels} at={at} onStep={(index) => turnTo(index, true)} />}
+    </div>
+    <div {...panelProps} key={value} className={`page-tabpanel${slideClass}`} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${value}`} tabIndex={-1}>{children}</div>
+    {pager && announcement}
+  </div>;
 }
