@@ -145,12 +145,24 @@
         "randomness": { "enum": ["seeded-per-profile"] },
         "foil": {
           "type": "object",
-          "description": "Foil printings: a booster card may arrive foil, and a completed series can be reprinted in foil, one card per ticket. Tickets turn into Merit only once every booster card is also owned in foil.",
+          "description": "Foil printings: a booster card may arrive foil, and a completed series prints foil packs (one ticket a card) and takes foil orders for a chosen card. Tickets turn into Merit only once every booster card is also owned in foil.",
           "required": ["chance", "reprintCost"],
           "additionalProperties": false,
           "properties": {
             "chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Chance that each card in a booster arrives foil, rolled from the pack's own seed." },
-            "reprintCost": { "$ref": "#/$defs/positiveInteger", "description": "Booster Tickets for one foil reprint from a completed series." }
+            "reprintCost": { "$ref": "#/$defs/positiveInteger", "description": "Booster Tickets for each card in a foil pack from a completed series." },
+            "reprintPackSize": { "$ref": "#/$defs/positiveInteger", "description": "Most cards in one foil pack (never a repeat; limited by the cards left and the tickets held)." },
+            "order": {
+              "type": "object",
+              "description": "Order one chosen card's foil from a completed series: a fixed price, or a lower one once that card has reached a stamp rung.",
+              "required": ["cost", "stampedCost", "stampedFrom"],
+              "additionalProperties": false,
+              "properties": {
+                "cost": { "$ref": "#/$defs/positiveInteger" },
+                "stampedCost": { "$ref": "#/$defs/positiveInteger" },
+                "stampedFrom": { "type": "string", "description": "A rung id from content/card-stamps.json." }
+              }
+            }
           }
         }
       }

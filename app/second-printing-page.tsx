@@ -10,6 +10,7 @@ import { careerStore, economy, TICKET } from "./career";
 import { useCareer } from "./use-career";
 import { PackCeremony } from "./pack-ceremony";
 import { usePaperToast } from "./paper-toast-context";
+import { FoilOrder } from "./foil-order";
 import type { CardEntry } from "./search";
 import type { UnlockSource } from "./collection";
 import { CARD_LAYOUTS, pickCardLayout, useCardLook, type CardLayout } from "./card-style";
@@ -129,10 +130,11 @@ function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void })
   return <section className="sp-packs" aria-labelledby="sp-packs-title">
     <header><div><span className="eyebrow">Second Printing · packs</span><h2 id="sp-packs-title">Collect the redesigned cards</h2></div><b className="sp-packs-tickets">{tickets} <small>{tickets === 1 ? "ticket" : "tickets"}</small></b></header>
     <ul>{series.map((entry) => <li key={entry.id} className={`${entry.unlocked ? "" : "is-locked"}${entry.complete ? " is-complete" : ""}`}>
-      <span className="sp-pack-name"><b>{entry.name.replace(" · Second Printing", "")}</b><small>{entry.complete ? "Complete" : entry.unlocked ? `${entry.owned} of ${entry.total} collected` : `Opens at Clearance Level ${entry.unlockLevel}`}</small></span>
-      <i className="sp-pack-meter" aria-hidden="true"><em style={{ width: `${(entry.owned / Math.max(1, entry.total)) * 100}%` }} /></i>
+      <span className="sp-pack-name"><b>{entry.name.replace(" · Second Printing", "")}</b><small>{entry.gilded ? "Gilded: every card in foil" : entry.complete ? `Complete · ${entry.foils} of ${entry.total} in foil` : entry.unlocked ? `${entry.owned} of ${entry.total} collected` : `Opens at Clearance Level ${entry.unlockLevel}`}</small></span>
+      <i className={`sp-pack-meter${entry.complete ? " is-foil" : ""}`} aria-hidden="true"><em style={{ width: `${((entry.complete ? entry.foils : entry.owned) / Math.max(1, entry.total)) * 100}%` }} /></i>
       {!entry.unlocked ? <span className="sp-pack-state">Locked</span>
-        : entry.complete ? <span className="sp-pack-state is-complete">Complete</span>
+        : entry.gilded ? <span className="sp-pack-state is-gilded">Gilded</span>
+        : entry.complete ? (() => { const size = economy.foilPackSize(state, entry.id); return <button type="button" className={`button ${size ? "primary" : "ghost"}`} disabled={!size} onClick={() => onOpen(entry.id)}>{size ? `Foil pack · ${size} ${size === 1 ? "ticket" : "tickets"}` : "Foil pack · no ticket"}</button>; })()
         : <button type="button" className={`button ${tickets ? "primary" : "ghost"}`} disabled={tickets < 1} onClick={() => onOpen(entry.id)}>{tickets ? "Open a pack" : "No ticket"}</button>}
     </li>)}</ul>
   </section>;
@@ -149,8 +151,12 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const seriesOf = useMemo(() => new Map(economy.boosters.filter((pack) => pack.edition === "second-printing").flatMap((pack) => pack.cards.map((entry) => [entry.catalogId, pack.name.replace(" · Second Printing", "")]))), []);
   const toast = usePaperToast();
   const [ceremony, setCeremony] = useState<{ source: UnlockSource; ids: string[]; foils: string[]; number: number } | null>(null);
+  const [reprint, setReprint] = useState(false);
   const openPack = (seriesId: string) => {
-    const opened = careerStore.openBooster(seriesId);
+    // A completed series opens foil packs: up to five new foils, one ticket each.
+    const foilPack = Boolean(career.state && economy.seriesStatus(career.state).find((entry) => entry.id === seriesId)?.complete && economy.foilRules);
+    setReprint(foilPack);
+    const opened = foilPack ? careerStore.openFoilReprint(seriesId) : careerStore.openBooster(seriesId);
     if (opened.error) { toast({ kind: "note", eyebrow: "Second Printing", title: "That pack stays sealed", message: PACK_REFUSAL[opened.error] ?? "Try again later.", duration: 3600 }); return; }
     const pack = economy.boosters.find((entry) => entry.id === seriesId)!;
     setCeremony((current) => ({ source: { id: pack.id, kind: "booster", name: pack.name, tagline: pack.tagline, catalogIds: pack.cards.map((entry) => entry.catalogId) }, ids: opened.cards, foils: opened.foils, number: current?.source.id === seriesId ? current.number + 1 : 1 }));
@@ -200,7 +206,8 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
     {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))}
       owned={owned ? owned.has(KEY(open.catalogId)) : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
     {ceremony && <PackCeremony source={ceremony.source} cards={ceremonyCards} packNumber={ceremony.number} mode="career" foils={ceremony.foils}
-      remaining={(() => { const series = economy.seriesStatus(careerStore.get().state!).find((entry) => entry.id === ceremony.source.id); return series ? series.total - series.owned : 0; })()}
+      reprint={reprint}
+      remaining={(() => { const series = economy.seriesStatus(careerStore.get().state!).find((entry) => entry.id === ceremony.source.id); return series ? series.total - (reprint ? series.foils : series.owned) : 0; })()}
       tickets={careerStore.get().state?.wallet?.[TICKET] ?? 0} imageUrlFor={() => ""}
       faceFor={(card) => { const face = byId.get(card.catalogId.replace(/^SP:/, "")); return face ? <CardFace card={face} /> : null; }}
       onKeepGoing={() => openPack(ceremony.source.id)} onDone={() => setCeremony(null)} />}
@@ -237,7 +244,8 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     onClose={onClose}
     reveal
     provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
-      <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foilPreview} onClick={() => setFoilPreview(!foilPreview)} disabled={foil}>{foil ? "Foil printing on file" : foilPreview ? "Show the plain printing" : "Preview the foil printing"}</button></div>}
+      <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foilPreview} onClick={() => setFoilPreview(!foilPreview)} disabled={foil}>{foil ? "Foil printing on file" : foilPreview ? "Show the plain printing" : "Preview the foil printing"}</button>
+      {owned !== null && series && <FoilOrder cardKey={key} name={card.name} />}</div>}
     related={<><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}
   /></Suspense>;
 }

@@ -14,12 +14,12 @@ import { QuarterlyVerdict } from "./quarterly-review-panel";
 import { StoryVerdict } from "./story-runner";
 
 /** What a verdict knows: the finished game, its setup, the human seat and a stable id for this result. */
-type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string };
+type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string; held: boolean };
 const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
   daily: ({ game, setup }) => <DailyReceipt game={game} setup={setup} />,
   orientation: ({ game, human }) => <OrientationDiploma won={game.winner === human} />,
   case: ({ game, human, id }) => <CaseVerdict game={game} caseId={id} won={game.winner === human} />,
-  story: ({ game, human, id }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} />,
+  story: ({ game, human, id, held }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} held={held} />,
   "field-test": ({ game, setup, human, id }) => <FieldTestVerdict eventId={id} opponentId={setup.fighters[1]} won={game.winner === human} hpAfter={game.players[human].hp} />,
   weekly: ({ game, setup, resultId, id }) => <QuarterlyVerdict week={id} damage={Math.max(0, game.players[1].maxHp - game.players[1].hp)} fighterId={setup.fighters[0]} resultId={resultId} />,
   exam: ({ game, human, resultId, id }) => <ExamVerdict examinerId={id} won={game.winner === human} resultId={resultId} />,
@@ -28,10 +28,13 @@ const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
 // Kinds whose verdict needs no event id.
 const NEEDS_NO_ID = new Set(["daily", "orientation"]);
 
-/** The verdict for a finished special match, or null for an ordinary one. `decisions` makes the result id unique. */
-export function EventVerdict({ game, setup, human, decisions }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number }) {
+/**
+ * The verdict for a finished special match, or null for an ordinary one. `decisions` makes the result id unique.
+ * `held` is true while something else is still on top of the result (the payroll pop-up): scenes wait for it.
+ */
+export function EventVerdict({ game, setup, human, decisions, held = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean }) {
   const kind = setup.event?.kind;
   const verdict = kind ? VERDICTS[kind] : undefined;
   if (!verdict || (!setup.event?.id && !NEEDS_NO_ID.has(kind!))) return null;
-  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "" })}</>;
+  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "", held })}</>;
 }

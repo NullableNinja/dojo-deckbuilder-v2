@@ -22,6 +22,7 @@ import { PageTabs, usePageTab } from "./page-tabs";
 import { LIBRARY_TAB_KEY, LIBRARY_TABS, onLibraryTabRequest } from "./library-tabs";
 import { useCareer } from "./use-career";
 import "./foil.css";
+import { FoilOrder } from "./foil-order";
 import "./card-library.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -162,14 +163,17 @@ type LedgerActions = {
 function CareerWallet({ career }: { career: NonNullable<CollectionSnapshot["career"]> }) {
   const { tickets, stubs, stubRate } = walletOf(career);
   const progress = economy.levelProgress(career.merit);
-  const complete = economy.collectionComplete(career);
+  const use = economy.ticketUse(career);
+  const foils = economy.foilTally(career);
   return <div className="career-wallet">
     <div className="career-wallet-ticket" aria-label={`${tickets} Booster ${tickets === 1 ? "Ticket" : "Tickets"}`}><b>{tickets}</b><span>Booster {tickets === 1 ? "Ticket" : "Tickets"}</span></div>
     <div className="career-wallet-facts">
       <span><b>{stubs}/{stubRate}</b> Ticket Stubs</span>
       <span><b>Clearance Level {progress.level}</b> · {career.merit.toLocaleString()} Merit</span>
     </div>
-    <p className="career-wallet-note">{complete ? `Collection complete. Every new ticket files as ${economy.packs.boosterRules.completedCollection.ticketConvertsToMerit} Merit.` : tickets ? "Pick any open series below and rip a pack: five cards you do not own yet." : "Win a match for a Booster Ticket. A loss earns a Ticket Stub; three stubs make a ticket."}</p>
+    <p className="career-wallet-note">{use === "merit" ? `Every card is filed, every foil too. Each new ticket files as ${economy.packs.boosterRules.completedCollection.ticketConvertsToMerit} Merit.`
+      : use === "foils" ? `Every open series is complete: tickets now print foils. ${foils.held} of ${foils.total} foils on file${foils.gilded ? `, ${foils.gilded} ${foils.gilded === 1 ? "series" : "series"} gilded` : ""}. Open a foil pack below, or order a single foil from its card.`
+      : tickets ? "Pick any open series below and rip a pack: five cards you do not own yet." : "Win a match for a Booster Ticket. A loss earns a Ticket Stub; three stubs make a ticket."}</p>
     <button type="button" className="button ghost career-wallet-link" onClick={() => navigate({ page: "collection" })}>Level track and unlocks <span aria-hidden="true">→</span></button>
   </div>;
 }
@@ -178,9 +182,12 @@ function ripLabel(snapshot: CollectionSnapshot, source: UnlockSource, sealed: nu
   if (locked) return { text: `CL ${source.unlockLevel}`, label: `${source.name} opens at Clearance Level ${source.unlockLevel}`, enabled: false };
   if (!sealed && snapshot.mode === "career" && snapshot.career && economy.foilRules) {
     const blocker = economy.foilReprintBlocker(snapshot.career, source.id);
-    if (blocker === "all-foil") return { text: "All foil", label: `${source.name} is complete in foil`, enabled: false };
-    if (blocker === "no-ticket") return { text: "Foil · no ticket", label: `Reprint a ${source.name} card in foil: you need a Booster Ticket`, enabled: false };
-    if (!blocker) return { text: "Foil reprint", label: `Spend a Booster Ticket on a foil reprint from ${source.name}`, enabled: true };
+    if (blocker === "all-foil") return { text: "Gilded", label: `${source.name} is gilded: every card is foil`, enabled: false };
+    if (blocker === "no-ticket") return { text: "Foil pack · no ticket", label: `Open a ${source.name} foil pack: you need a Booster Ticket`, enabled: false };
+    if (!blocker) {
+      const size = economy.foilPackSize(snapshot.career, source.id);
+      return { text: `Foil pack · ${size} ${size === 1 ? "ticket" : "tickets"}`, label: `Spend ${size} Booster ${size === 1 ? "Ticket" : "Tickets"} on a ${source.name} foil pack: ${size} new ${size === 1 ? "foil" : "foils"}`, enabled: true };
+    }
   }
   if (!sealed) return { text: "Done", label: `${source.name} is complete`, enabled: false };
   if (snapshot.mode === "career" && !walletOf(snapshot.career).tickets) return { text: "No ticket", label: `Rip a ${source.name} pack: you need a Booster Ticket`, enabled: false };
@@ -270,6 +277,7 @@ function DossierProvenance({ card, sealed, ownership }: { card: CardEntry; seale
   return <div className={`dossier-provenance${sealed ? " is-sealed" : ""}`}>
     <OriginTag card={card} />
     <p><b>{where}</b> {source.tagline} <span className="dossier-provenance-status">{ownership}</span></p>
+    {source.kind === "booster" && <FoilOrder cardKey={card.catalogId} name={card.name} />}
   </div>;
 }
 
@@ -421,7 +429,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
     const nextNumber = (current: typeof ceremony) => current?.source.id === source.id ? current.number + 1 : 1;
     if (realPacks) {
       const firstPack = (snapshot.career?.packSerial ?? 0) === 0;
-      // A completed series reprints in foil instead: one card per ticket.
+      // A completed series opens foil packs instead: up to five new foils, one ticket each.
       const reprint = Boolean(snapshot.career && snapshot.series.get(source.id)?.complete && economy.foilRules);
       const opened = reprint ? careerStore.openFoilReprint(source.id) : careerStore.openBooster(source.id);
       if (opened.error) { pushToast(PACK_REFUSALS[opened.error] ?? PACK_REFUSALS.locked); return; }

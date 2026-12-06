@@ -120,7 +120,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
             <span className="pack-wrapper-body"><b>{source.name}</b></span>
           </div>
         </>}
-        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? "Series complete!" : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
+        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? (reprint ? "Series gilded!" : "Series complete!") : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
         {opened && <ol className="pack-fan" style={{ ["--count" as string]: cards.length }}>
           {cards.map((card, index) => <li key={card.id} className={`pack-card${foils.includes(card.catalogId) ? " is-foil" : ""}`} style={{ ["--i" as string]: index, ["--offset" as string]: index - (cards.length - 1) / 2 }}>
             <span className="pack-card-inner">
@@ -134,9 +134,9 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
           </li>)}
         </ol>}
       </div>
-      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is complete.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
+      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is ${reprint ? "gilded" : "complete"}.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
       <footer className="pack-ceremony-actions">
-        <span>{daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is complete in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
+        <span>{daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
         <div>
           {opened && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
           <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? "Done" : "Later"}</button>

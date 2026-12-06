@@ -94,3 +94,5 @@
 .sp-dossier-notes dd { margin: 3px 0 0; color: var(--pf-ink); line-height: 1.5; }
 .dossier-provenance .sp-foil-toggle { min-height: 44px; margin-top: 8px; }
 .universal-card-inspector .sp-detail-face { width: 100%; max-width: 360px; margin: 0 auto; }
+.sp-pack-meter.is-foil em { background: linear-gradient(90deg, var(--pf-brass), var(--pf-brass-soft) 50%, var(--pf-brass)); }
+.sp-packs li .sp-pack-state.is-gilded { color: var(--pf-brass-text); border-style: double; border-width: 3px; border-color: var(--pf-brass); }

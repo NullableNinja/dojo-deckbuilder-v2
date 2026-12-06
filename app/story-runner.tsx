@@ -4,6 +4,7 @@
 // the victory or defeat scene, then the next chapter, the ending and the post-credits beat. Presentation and save
 // progress only: no new rules, effects or difficulty.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
@@ -73,7 +74,9 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
   const pose = scripts[frame.script]?.pose ?? "ready-stance";
   const speaker = frame.kind === "beat" ? frame.beat.speakerId : null;
   const note = frame.kind === "beat" ? DELIVERY_NOTE[frame.beat.delivery] ?? "" : "";
-  return <div className="story-scene" data-template={template} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
+  // On the page body: inside an animated result panel a fixed overlay would be confined to (and on a long phone
+  // result, centred far below) that panel, which reads as a blank screen.
+  return createPortal(<div className="story-scene" data-template={template} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
     <div className="story-card" key={at} onClick={next}>
       {frame.kind === "title" ? <div className="story-intertitle"><span className="eyebrow">{frame.kicker ?? label}</span><h2>{frame.text}</h2></div>
         : <div className={`story-beat story-beat--${frame.beat.kind}${speaker ? "" : " is-narration"}`}>
@@ -90,7 +93,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
       <button type="button" className="button ghost" onClick={finish}>Skip</button>
       <button type="button" className="button primary" onClick={next} autoFocus>{at + 1 >= frames.length ? "Continue" : "Next"} <span aria-hidden="true">→</span></button>
     </div>
-  </div>;
+  </div>, document.body);
 }
 
 // ---------- Chapters ----------
@@ -128,12 +131,15 @@ export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossi
 const filed = new WeakSet<object>();
 
 /** Under the result certificate of a story chapter: record the win once, then the scene, the next chapter or the ending. */
-export function StoryVerdict({ game, eventId, won }: { game: object; eventId: string; won: boolean }) {
+export function StoryVerdict({ game, eventId, won, held = false }: { game: object; eventId: string; won: boolean; held?: boolean }) {
   const [fighterId, nodeId] = eventId.split("/");
   const dossier = useDossier(fighterId);
   const [scene, setScene] = useState<"result" | "next" | "outro" | null>(null);
   const [save, setSave] = useState(readLivingSave);
   const [foil, setFoil] = useState(false);
+  // The scene a win plays by itself waits until nothing is on top of the result (the payroll pop-up).
+  const [queued, setQueued] = useState<"result" | "outro" | null>(null);
+  useEffect(() => { if (queued && !held) { setScene(queued); setQueued(null); } }, [queued, held]);
   const node = dossier?.campaign?.nodes.find((entry) => entry.id === nodeId) ?? null;
   useEffect(() => {
     if (!won || !dossier?.campaign || !node || filed.has(game)) return;
@@ -144,7 +150,7 @@ export function StoryVerdict({ game, eventId, won }: { game: object; eventId: st
     const finished = !wasDone && campaignDone(next, fighterId);
     // First completion: a foil of this fighter's character card, cosmetic only, granted once (Command Center CHAR-02).
     if (finished) setFoil(careerStore.awardFoil(fighterId));
-    setScene(finished ? "outro" : "result");
+    setQueued(finished ? "outro" : "result");
   }, [dossier, node]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!dossier?.campaign || !node) return null;
   const campaign = dossier.campaign;

@@ -796,3 +796,11 @@ body:has(.universal-card-inspector-backdrop) {
   .card-inspector-print.is-revealing, .card-inspector-filed.is-fresh { animation: none; }
 }
 :root[data-motion="reduced"] :is(.card-inspector-print.is-revealing, .card-inspector-filed.is-fresh) { animation: none; }
+
+/* Foil panel on a dossier (app/foil-order.tsx): order a chosen card's foil once its series is complete. */
+.foil-order { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-top: 1px dashed var(--pf-line-strong); padding-top: 10px; }
+.foil-order p { flex: 1 1 260px; margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.5; }
+.foil-order p b { color: var(--pf-brass-text); }
+.foil-order .button { min-height: 44px; }
+.foil-order-confirm { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.foil-order.is-held p { color: var(--pf-ink); }
