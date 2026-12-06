@@ -145,14 +145,13 @@
       "policy": "Current ordinary-Market proposals only; printed application candidates, including conditional effects. Text triage, not runtime or match-balance verification."
     },
     "Crumpled": {
-      "printedApplicationCandidates": 9,
+      "printedApplicationCandidates": 8,
       "catalogIds": [
         "DDB-CON-CORE-042",
         "DDB-CON-CORE-051",
         "DDB-CON-CORE-062",
         "DDB-DEQ-CORE-017",
         "DDB-GEA-CORE-024",
-        "DDB-KAT-CORE-048",
         "DDB-RIT-CORE-010",
         "DDB-WPN-CORE-062",
         "DDB-WPN-PPR-004"

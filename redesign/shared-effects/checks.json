@@ -4411,7 +4411,7 @@
       },
       "costCheck": {
         "base": 0,
-        "stat": 1,
+        "stat": 2,
         "zone": 1,
         "effects": [
           {
@@ -4421,10 +4421,10 @@
             "total": 0.4
           }
         ],
-        "total": 2.4,
-        "marketEquivalent": 3,
-        "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 1 zone + 0.4 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -5177,9 +5177,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -5481,15 +5482,16 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.7,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 1.7
+            "total": 2
           }
         ],
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -5646,15 +5648,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
-            "conditionFactor": 1,
-            "total": 2.5
+            "base": 2,
+            "conditionFactor": 0.8,
+            "total": 1.6
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.6,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -5920,15 +5922,16 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.7,
+            "base": 2.2,
             "conditionFactor": 1,
-            "total": 1.7
+            "total": 2.2
           }
         ],
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.7,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.2 effects + 0.5 cross-family = 3.7 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -6057,14 +6060,14 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 3,
+            "base": 2.5,
             "conditionFactor": 1,
-            "total": 3
+            "total": 2.5
           }
         ],
-        "total": 4,
+        "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
         "provisionalPrices": {
@@ -6270,9 +6273,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -6431,14 +6435,14 @@
           {
             "when": "onPlay",
             "base": 2.5,
-            "conditionFactor": 1,
-            "total": 2.5
+            "conditionFactor": 0.8,
+            "total": 2
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+        "printedAcquisitionCost": 3,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -6473,10 +6477,11 @@
             "total": 2
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -6600,14 +6605,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 2.5
+            "total": 2
           }
         ],
+        "crossFamilyPremium": 0.5,
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "namePreserved": true,
@@ -6619,7 +6625,7 @@
       "catalogId": "DDB-KAT-CORE-048",
       "abilities": 1,
       "effects": [
-        3
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -6704,10 +6710,11 @@
             "total": 2
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -6737,9 +6744,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,
@@ -6765,15 +6773,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 2.5
+            "total": 2
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "namePreserved": true,
       "flavorPreserved": true,
@@ -7079,15 +7087,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 3,
             "conditionFactor": 0.8,
-            "total": 1.6
+            "total": 2.4
           }
         ],
-        "total": 2.6,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
-        "printedAcquisitionCost": 3,
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -7103,7 +7111,7 @@
       "catalogId": "DDB-KAT-CORE-062",
       "abilities": 1,
       "effects": [
-        1
+        2
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -7117,14 +7125,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 0.8,
-            "total": 1.6
+            "total": 1.2
           }
         ],
-        "total": 2.6,
+        "crossFamilyPremium": 0.5,
+        "total": 2.7,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.2 effects + 0.5 cross-family = 2.7 -> 3",
         "printedAcquisitionCost": 3
       },
       "namePreserved": true,

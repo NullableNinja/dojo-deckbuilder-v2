@@ -129,16 +129,16 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: you may destroy up to 1 Junk from your hand; then draw 1 card. Once per turn.",
+      "rulesText": "As you play this: you may destroy up to 1 Junk from your hand; then gain 1 Focus. Once per turn.",
       "flavorText": "Your worst habit now has a surprisingly competitive trade-in value.",
       "tags": [
         "Kata",
         "Deck-Thin",
-        "Draw"
+        "Focus"
       ],
       "buildPaths": [
         "Deck-Thin",
-        "Draw"
+        "Economy"
       ],
       "stats": {
         "Value": "—"
@@ -156,13 +156,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: you may destroy up to 1 Junk from your hand; then draw 1 card. Once per turn.",
+        "Rules Text": "As you play this: you may destroy up to 1 Junk from your hand; then gain 1 Focus. Once per turn.",
         "Flavor Text": "Your worst habit now has a surprisingly competitive trade-in value.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Your worst habit has a competitive trade-in value: shred a Bad Habit and draw its replacement.",
-        "Playtest Focus": "The draw happens even without Junk; Junk removal gives no Bad Habit Focus.",
+        "Design Purpose": "Your worst habit has a competitive trade-in value: shred a Bad Habit and pocket the refund.",
+        "Playtest Focus": "The Junk must already be in hand; the Focus is limited once per turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -532,16 +532,16 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
+        "Rules Text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 3 HP. Once per turn.",
         "Flavor Text": "Please breathe before submitting the breathing request.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+        "Design Purpose": "Breathe before submitting the breathing request: put out 2 Scorch or recover 3 HP.",
         "Playtest Focus": "One option; healing is capped by maximum HP and limited once per turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
@@ -556,11 +556,11 @@
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Technique",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
+      "rulesText": "As you play this: choose one: remove 2 Scorch from yourself; or heal 3 HP. Once per turn.",
       "flavorText": "Please breathe before submitting the breathing request.",
       "tags": [
         "Kata"
@@ -589,11 +589,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have 2 or more free Hands, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have 2 or more free Hands, your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
       "flavorText": "No weapon. No reimbursement form. Incredible savings.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "buildPaths": [
         "Unarmed",
@@ -615,12 +615,12 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have 2 or more free Hands, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have 2 or more free Hands, your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
         "Flavor Text": "No weapon. No reimbursement form. Incredible savings.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "No weapon, no reimbursement form, incredible savings: with both Hands free, a card and a big empty-handed swing.",
+        "Design Purpose": "No weapon, no reimbursement form, incredible savings: with both Hands free, bank a Focus and swing hard empty-handed.",
         "Playtest Focus": "Any equipped Weapon that occupies a Hand turns it off.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
@@ -1673,35 +1673,35 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have 2 or fewer cards in hand, draw 2 cards; then discard 1 card if able. Once per turn.",
         "Flavor Text": "The fast-forward button has been promoted beyond your authority.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The mandatory training video: two cards and one lesson for the next Attack, whether you wanted them or not.",
-        "Playtest Focus": "Limited once per turn; the prepared Power expires at Hide.",
+        "Design Purpose": "The mandatory training video plays when your desk is nearly clear: two cards in, one filed away.",
+        "Playtest Focus": "It needs 2 or fewer other cards in hand; the discard follows the draw.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Draw",
-        "Setup"
+        "Catch-Up",
+        "Cycling"
       ],
       "rulesVersion": "v2.3",
       "name": "Mandatory Training Video",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 4,
+      "fpCost": 3,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have 2 or fewer cards in hand, draw 2 cards; then discard 1 card if able. Once per turn.",
       "flavorText": "The fast-forward button has been promoted beyond your authority.",
       "tags": [
         "Kata",
@@ -2010,12 +2010,12 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 4,
+      "fpCost": 3,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "rulesText": "As you play this: if you have 2 or fewer cards in hand, choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
       "flavorText": "The rehearsal notes are simply a smaller pile of mistakes.",
       "tags": [
         "Kata",
@@ -2023,7 +2023,7 @@
       ],
       "buildPaths": [
         "Recovery",
-        "Combat Selection"
+        "Low-Hand Combo"
       ],
       "stats": {
         "Value": "—"
@@ -2037,17 +2037,17 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
+        "Rules Text": "As you play this: if you have 2 or fewer cards in hand, choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
         "Flavor Text": "The rehearsal notes are simply a smaller pile of mistakes.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "One more time from the top: rehearse a discarded Attack or Defense back into hand.",
-        "Playtest Focus": "It needs a matching card already in your discard; one option only.",
+        "Design Purpose": "One more time from the top: with the hand nearly spent, rehearse a discarded Attack or Defense back into it.",
+        "Playtest Focus": "It needs 2 or fewer other cards in hand and a matching card already in your discard.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -2127,7 +2127,7 @@
       "v2Status": "Proposed",
       "rulesVersion": "v2.3",
       "lineage": "Paper-Fu Original",
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
@@ -2154,7 +2154,7 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Technique",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
@@ -2182,12 +2182,12 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: remove 2 Paper Cut from yourself; then heal 1 HP. Once per turn.",
+      "rulesText": "As you play this: remove 2 Paper Cut from yourself; then heal 2 HP. Once per turn.",
       "flavorText": "Inner peace is paid in discontinued elbows.",
       "tags": [
         "Kata"
@@ -2208,11 +2208,11 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: remove 2 Paper Cut from yourself; then heal 1 HP. Once per turn.",
+        "Rules Text": "As you play this: remove 2 Paper Cut from yourself; then heal 2 HP. Once per turn.",
         "Flavor Text": "Inner peace is paid in discontinued elbows.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
@@ -2586,15 +2586,15 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: heal 3 HP; then draw 1 card. Once per turn.",
+      "rulesText": "As you play this: heal 3 HP; then gain 1 Focus. Once per turn.",
       "flavorText": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "buildPaths": [
         "Recovery",
-        "Draw"
+        "Economy"
       ],
       "stats": {
         "Value": "—"
@@ -2612,12 +2612,12 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: heal 3 HP; then draw 1 card. Once per turn.",
+        "Rules Text": "As you play this: heal 3 HP; then gain 1 Focus. Once per turn.",
         "Flavor Text": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Desk duty, doctor’s orders: 3 HP and a card while you rest.",
+        "Design Purpose": "Desk duty, doctor’s orders: 3 HP and a little sick pay while you rest.",
         "Playtest Focus": "Healing is capped by maximum HP; limited once per turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
@@ -2645,13 +2645,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus; then give the opponent 1 Crumpled. Once per turn.",
+      "rulesText": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
       "flavorText": "The syllabus has been successfully applied to a colleague.",
       "tags": [
         "Kata",
-        "Draw",
-        "Focus",
-        "Crumpled"
+        "Draw"
       ],
       "buildPaths": [
         "Sequence",
@@ -2673,12 +2671,12 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus; then give the opponent 1 Crumpled. Once per turn.",
+        "Rules Text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
         "Flavor Text": "The syllabus has been successfully applied to a colleague.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Red-stamp graduation after a full sequence: two cards, a Focus and a crease on the classmate.",
+        "Design Purpose": "Red-stamp graduation after a full sequence: two cards and a +3 diploma for the next Attack.",
         "Playtest Focus": "It needs three Attacks already played this turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
@@ -2754,7 +2752,7 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
@@ -2781,7 +2779,7 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
@@ -2872,39 +2870,39 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 4,
+        "Focus Cost": 3,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: draw 1 card; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
         "Flavor Text": "The first cup made you awake. The second made you a department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The second cup makes you a department: a card and a lot of caffeine behind the next Attack.",
-        "Playtest Focus": "The draw is limited once per turn; the Power expires at Hide.",
+        "Design Purpose": "The second cup makes you a department: a lot of caffeine behind the next Attack and a little Focus.",
+        "Playtest Focus": "The Focus is limited once per turn; the Power expires at Hide.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
-        "Draw",
-        "Setup"
+        "Setup",
+        "Economy"
       ],
       "rulesVersion": "v2.3",
       "name": "Second-Cup Centering",
       "cardType": "Technique",
       "subtype": "Kata",
       "category": "Kata",
-      "fpCost": 4,
+      "fpCost": 3,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: draw 1 card; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
       "flavorText": "The first cup made you awake. The second made you a department.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "stats": {
         "Value": "—"
@@ -3158,7 +3156,7 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 3 Attacks this turn, draw 1 card. Once per turn.",
+      "rulesText": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have 2 or fewer cards in hand, draw 1 card. Once per turn.",
       "flavorText": "The ballet was elegant until someone opened the stationery cupboard.",
       "tags": [
         "Kata",
@@ -3166,7 +3164,7 @@
       ],
       "buildPaths": [
         "Setup",
-        "Sequence"
+        "Low-Hand Combo"
       ],
       "stats": {
         "Value": "—"
@@ -3184,13 +3182,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 3 Attacks this turn, draw 1 card. Once per turn.",
+        "Rules Text": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have 2 or fewer cards in hand, draw 1 card. Once per turn.",
         "Flavor Text": "The ballet was elegant until someone opened the stationery cupboard.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Swan Lake in the supply closet: always elegant, and a card for dancing it deep in a sequence.",
-        "Playtest Focus": "The draw needs three Attacks already played this turn.",
+        "Design Purpose": "Swan Lake in the supply closet: always elegant, and a card for dancing it when the hand is nearly spent.",
+        "Playtest Focus": "The draw needs 2 or fewer other cards in hand.",
         "Trigger / Requirement": "ON PLAY / ON PLAY",
         "Limit": "NO LIMIT · ONCE / TURN",
         "Value": "—"
@@ -3215,15 +3213,15 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards. Once per turn.",
+      "rulesText": "As you play this: if the opponent has 1 or more Paper Cut, draw 2 cards. Once per turn.",
       "flavorText": "The printer has discovered jazz. Facilities is furious.",
       "tags": [
         "Kata",
         "Draw"
       ],
       "buildPaths": [
-        "Draw",
-        "Sequence"
+        "Paper Cut Payoff",
+        "Draw"
       ],
       "stats": {
         "Value": "—"
@@ -3241,13 +3239,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards. Once per turn.",
+        "Rules Text": "As you play this: if the opponent has 1 or more Paper Cut, draw 2 cards. Once per turn.",
         "Flavor Text": "The printer has discovered jazz. Facilities is furious.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
-        "Playtest Focus": "It needs three Attacks already played this turn; limited once per turn.",
+        "Design Purpose": "The printer jams, and a jam leaves cuts: while the opponent carries a Paper Cut, the syncopated rhythm pays two cards.",
+        "Playtest Focus": "It needs existing Paper Cut on the opponent.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -3386,7 +3384,7 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have 3 or more cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have 2 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavorText": "Not ignored. Strategically awaiting a more convenient disaster.",
       "tags": [
         "Kata",
@@ -3394,7 +3392,7 @@
       ],
       "buildPaths": [
         "Tempo",
-        "Setup"
+        "Patience"
       ],
       "stats": {
         "Value": "—"
@@ -3412,13 +3410,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have 3 or more cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have 2 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
         "Flavor Text": "Not ignored. Strategically awaiting a more convenient disaster.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Strategically awaiting a more convenient disaster: a patient, well-stocked hand books a Rush Order and leans into the next Attack.",
-        "Playtest Focus": "It needs 3 or more other cards in hand; Rush Order cannot be refreshed.",
+        "Design Purpose": "Strategically awaiting a more convenient disaster: played late, with the in-tray nearly empty, it books a Rush Order and leans into the next Attack.",
+        "Playtest Focus": "It needs 2 or fewer other cards in hand; Rush Order cannot be refreshed.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -3446,13 +3444,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell; after playing an Attack and using a Consumable this Yell",
-        "Rules Text": "As you play this: if you have played at least 3 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
+        "Rules Text": "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
         "Flavor Text": "Combat, refreshments, training. All three must be itemized.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Combat, refreshments, training, all itemized: after three Attacks, a card and 2 Focus.",
-        "Playtest Focus": "It needs three Attacks already played this turn.",
+        "Design Purpose": "Combat, refreshments, training, all itemized: two Attacks in, 2 Focus and +2 for the next.",
+        "Playtest Focus": "It needs two Attacks already played this turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -3470,11 +3468,10 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell; after playing an Attack and using a Consumable this Yell",
-      "rulesText": "As you play this: if you have played at least 3 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
+      "rulesText": "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
       "flavorText": "Combat, refreshments, training. All three must be itemized.",
       "tags": [
         "Kata",
-        "Draw",
         "Focus"
       ],
       "stats": {
@@ -3727,12 +3724,12 @@
       "category": "Kata",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 3,
+      "fpCost": 4,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
       "flavorText": "Read the manual before swinging the manual's recommended implement.",
       "tags": [
         "Kata",
@@ -3755,17 +3752,17 @@
         "Card Type": "Technique",
         "Subtype": "Kata",
         "Category": "Kata",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
         "Flavor Text": "Read the manual before swinging the manual's recommended implement.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack to use it with.",
-        "Playtest Focus": "No equipped Weapon means no search.",
+        "Design Purpose": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack and put the full manual behind it.",
+        "Playtest Focus": "No equipped Weapon means nothing; priced as unconditional search (R23).",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
@@ -3790,16 +3787,15 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have an equipped Weapon, draw 2 cards. Once per turn.",
+      "rulesText": "As you play this: if you have an equipped Weapon, your next Attack this turn gets +2 Power on its first strike; then heal 1 HP. Once per turn.",
       "flavorText": "A resting weapon remains a weapon. A resting clerk remains underpaid.",
       "tags": [
         "Kata",
-        "Weapon",
-        "Draw"
+        "Weapon"
       ],
       "buildPaths": [
         "Weapon Synergy",
-        "Draw"
+        "Setup"
       ],
       "stats": {
         "Value": "—"
@@ -3817,13 +3813,13 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have an equipped Weapon, draw 2 cards. Once per turn.",
+        "Rules Text": "As you play this: if you have an equipped Weapon, your next Attack this turn gets +2 Power on its first strike; then heal 1 HP. Once per turn.",
         "Flavor Text": "A resting weapon remains a weapon. A resting clerk remains underpaid.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "A resting weapon remains a weapon: with one equipped, the form draws two.",
-        "Playtest Focus": "No equipped Weapon means no draw.",
+        "Design Purpose": "A resting weapon remains a weapon: with one equipped, catch your breath and ready a big next swing.",
+        "Playtest Focus": "No equipped Weapon means nothing; healing is limited once per turn.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"

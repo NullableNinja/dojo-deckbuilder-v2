@@ -196,8 +196,8 @@
     {
       "catalogId": "DDB-DEF-CORE-036",
       "subtype": "Defense",
-      "cost": 3,
-      "Guard": 1,
+      "cost": 4,
+      "Guard": 2,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -493,7 +493,7 @@
     {
       "catalogId": "DDB-KAT-CORE-014",
       "subtype": "Kata",
-      "cost": 3,
+      "cost": 4,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

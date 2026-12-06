@@ -52,7 +52,7 @@
     {
       "catalogId": "DDB-KAT-CORE-019",
       "subtype": "Kata",
-      "cost": 4,
+      "cost": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -124,7 +124,7 @@
     {
       "catalogId": "DDB-KAT-CORE-027",
       "subtype": "Kata",
-      "cost": 3,
+      "cost": 4,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -259,7 +259,7 @@
     {
       "catalogId": "DDB-KAT-CORE-042",
       "subtype": "Kata",
-      "cost": 4,
+      "cost": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -268,7 +268,7 @@
     {
       "catalogId": "DDB-KAT-CORE-043",
       "subtype": "Kata",
-      "cost": 3,
+      "cost": 4,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -331,7 +331,7 @@
     {
       "catalogId": "DDB-KAT-CORE-050",
       "subtype": "Kata",
-      "cost": 3,
+      "cost": 4,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -349,7 +349,7 @@
     {
       "catalogId": "DDB-KAT-CORE-052",
       "subtype": "Kata",
-      "cost": 4,
+      "cost": 3,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
@@ -430,7 +430,7 @@
     {
       "catalogId": "DDB-KAT-CORE-061",
       "subtype": "Kata",
-      "cost": 3,
+      "cost": 4,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],

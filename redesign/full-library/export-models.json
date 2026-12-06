@@ -47198,9 +47198,9 @@
       "sourceCatalogId": "DDB-DEF-CORE-036",
       "name": "Rolling-Chair Retreat",
       "type": "Defense",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
-      "guard": 1,
+      "guard": 2,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
       "triggerLabel": "ON BLOCK",
@@ -47215,13 +47215,13 @@
       "artMode": "scene",
       "tags": [],
       "archetypes": [
-        "Budget Guard",
+        "Zone Flex",
         "Recovery"
       ],
-      "decision": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
-      "weakness": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
+      "decision": "The appointment rolls forward: an any-zone retreat that patches 1 HP when it holds.",
+      "weakness": "Healing is limited once per turn; Any zone costs the full Defense premium.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With Character DEF 1, Block a Power-2 strike in any zone and recover 1 HP.",
+      "example": "Block a Power-2 strike in any zone at Guard 2 and recover 1 HP.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
       "artFile": "036-art-v1.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -47255,7 +47255,7 @@
       "rail": [
         {
           "label": "Guard",
-          "value": 1,
+          "value": 2,
           "role": "power"
         },
         {
@@ -47267,7 +47267,7 @@
       "fullRail": [
         {
           "label": "Guard",
-          "value": 1,
+          "value": 2,
           "role": "power"
         },
         {
@@ -47293,7 +47293,7 @@
       "authoringStandard": "second-printing-shared-effects-01",
       "costCheck": {
         "base": 0,
-        "stat": 1,
+        "stat": 2,
         "zone": 1,
         "effects": [
           {
@@ -47303,10 +47303,10 @@
             "total": 0.4
           }
         ],
-        "total": 2.4,
-        "marketEquivalent": 3,
-        "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
-        "printedAcquisitionCost": 3
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 1 zone + 0.4 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4
       },
       "artNeedsRevision": true,
       "detailsPending": false,
@@ -63038,9 +63038,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -63335,15 +63336,15 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards. Once per turn.",
+      "rules": "As you play this: if the opponent has 1 or more Paper Cut, draw 2 cards. Once per turn.",
       "flavor": "The printer has discovered jazz. Facilities is furious.",
       "tags": [
         "Kata",
         "Draw"
       ],
       "archetypes": [
-        "Draw",
-        "Sequence"
+        "Paper Cut Payoff",
+        "Draw"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -63353,18 +63354,20 @@
         "ILL-BOB",
         "ILL-DUMMY"
       ],
-      "decision": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
-      "weakness": "It needs three Attacks already played this turn; limited once per turn.",
+      "decision": "The printer jams, and a jam leaves cuts: while the opponent carries a Paper Cut, the syncopated rhythm pays two cards.",
+      "weakness": "It needs existing Paper Cut on the opponent.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Play three Attacks, then this Kata to draw 2.",
+      "example": "After giving a Paper Cut, play this to draw 2.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onPlay",
           "conditions": [
             {
-              "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Paper Cut",
+              "amount": 1,
               "operator": ">="
             }
           ],
@@ -63422,8 +63425,9 @@
           "when": "onPlay",
           "if": [
             {
-              "is": "attacksThisTurn",
-              "amount": 3
+              "is": "targetHasStatus",
+              "status": "Paper Cut",
+              "amount": 1
             }
           ],
           "do": [
@@ -64229,10 +64233,10 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Emergency Oxygen Circular",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
+      "rules": "As you play this: choose one: remove 2 Scorch from yourself; or heal 3 HP. Once per turn.",
       "flavor": "Please breathe before submitting the breathing request.",
       "tags": [
         "Kata"
@@ -64248,10 +64252,10 @@
       "artCastIds": [
         "ILL-ALICE"
       ],
-      "decision": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+      "decision": "Breathe before submitting the breathing request: put out 2 Scorch or recover 3 HP.",
       "weakness": "One option; healing is capped by maximum HP and limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 2 HP.",
+      "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 3 HP.",
       "effectProgram": [
         {
           "action": "choice",
@@ -64270,13 +64274,13 @@
               ]
             },
             {
-              "label": "heal 2 HP",
+              "label": "heal 3 HP",
               "costs": [],
               "effects": [
                 {
                   "action": "heal",
                   "target": "self",
-                  "amount": 2
+                  "amount": 3
                 }
               ]
             }
@@ -64330,7 +64334,7 @@
                 },
                 {
                   "verb": "heal",
-                  "amount": 2,
+                  "amount": 3,
                   "target": "self"
                 }
               ]
@@ -64348,15 +64352,16 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.7,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 1.7
+            "total": 2
           }
         ],
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -64525,11 +64530,11 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have 2 or more free Hands, draw 1 card; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
+      "rules": "As you play this: if you have 2 or more free Hands, your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
       "flavor": "No weapon. No reimbursement form. Incredible savings.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "archetypes": [
         "Unarmed",
@@ -64542,10 +64547,10 @@
       "artCastIds": [
         "ILL-FORM"
       ],
-      "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, a card and a big empty-handed swing.",
+      "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, bank a Focus and swing hard empty-handed.",
       "weakness": "Any equipped Weapon that occupies a Hand turns it off.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With no Weapon equipped, draw 1 and your next Attack gets +2 first-strike Power.",
+      "example": "With no Weapon equipped, gain 1 Focus and your next Attack gets +3 first-strike Power.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -64567,15 +64572,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -64601,25 +64606,25 @@
       "zone": "—",
       "rail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+2",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
       "fullRail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+2",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -64634,16 +64639,16 @@
           ],
           "do": [
             {
-              "verb": "draw",
-              "amount": 1,
-              "target": "self"
-            },
-            {
               "verb": "modifyAttackPower",
-              "amount": 2,
+              "amount": 3,
               "target": "self",
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
+            },
+            {
+              "verb": "gainFocus",
+              "amount": 1,
+              "target": "self"
             }
           ],
           "limit": "oncePerTurn"
@@ -64966,18 +64971,18 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Mandatory Training Video",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rules": "As you play this: if you have 2 or fewer cards in hand, draw 2 cards; then discard 1 card if able. Once per turn.",
       "flavor": "The fast-forward button has been promoted beyond your authority.",
       "tags": [
         "Kata",
         "Draw"
       ],
       "archetypes": [
-        "Draw",
-        "Setup"
+        "Catch-Up",
+        "Cycling"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -64986,14 +64991,21 @@
       "artCastIds": [
         "ILL-ALICE"
       ],
-      "decision": "The mandatory training video: two cards and one lesson for the next Attack, whether you wanted them or not.",
-      "weakness": "Limited once per turn; the prepared Power expires at Hide.",
+      "decision": "The mandatory training video plays when your desk is nearly clear: two cards in, one filed away.",
+      "weakness": "It needs 2 or fewer other cards in hand; the discard follows the draw.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Draw 2, then your next Attack gets +1 first-strike Power.",
+      "example": "Late in the turn with two cards left, draw 2 and discard 1.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -65008,10 +65020,14 @@
               "amount": 2
             },
             {
-              "action": "modifyAttackPower",
+              "action": "discard",
               "target": "self",
               "amount": 1,
-              "duration": "nextAttackThisTurnFirstStrike"
+              "options": {
+                "from": "hand",
+                "controllerChooses": true,
+                "ifAble": true
+              }
             }
           ]
         }
@@ -65042,8 +65058,8 @@
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+1",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -65054,14 +65070,20 @@
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+1",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
       "abilities": [
         {
           "when": "onPlay",
+          "if": [
+            {
+              "is": "handSizeAtMost",
+              "amount": 2
+            }
+          ],
           "do": [
             {
               "verb": "draw",
@@ -65069,11 +65091,9 @@
               "target": "self"
             },
             {
-              "verb": "modifyAttackPower",
+              "verb": "discard",
               "amount": 1,
-              "target": "self",
-              "duration": "thisTurn",
-              "appliesTo": "nextAttack"
+              "target": "self"
             }
           ],
           "limit": "oncePerTurn"
@@ -65088,15 +65108,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
-            "conditionFactor": 1,
-            "total": 2.5
+            "base": 2,
+            "conditionFactor": 0.8,
+            "total": 1.6
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 2.6,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "printedAcquisitionCost": 3
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -65129,7 +65149,7 @@
       "decision": "Fold the safety manual between you and the foot: laminate the opponent and find a Defense for their turn.",
       "weakness": "Laminate obeys its reapply lock; the search takes at most one Defense.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Give Laminate, then look at the top 3 cards and take a Defense.",
+      "example": "Best played after your last Attack (your own next Hit would tear it): give Laminate, then look at the top 3 cards and take a Defense.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -66166,10 +66186,10 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Peaceful Retirement of the Fist",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: remove 2 Paper Cut from yourself; then heal 1 HP. Once per turn.",
+      "rules": "As you play this: remove 2 Paper Cut from yourself; then heal 2 HP. Once per turn.",
       "flavor": "Inner peace is paid in discontinued elbows.",
       "tags": [
         "Kata"
@@ -66188,7 +66208,7 @@
       "decision": "The fist retires peacefully: pull out the paper cuts and recover a little.",
       "weakness": "It removes Paper Cut only; healing is limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Paper Cut, remove both before your next Attack play and recover 1 HP.",
+      "example": "Carrying 2 Paper Cut, remove both before your next Attack play and recover 2 HP.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -66210,7 +66230,7 @@
             {
               "action": "heal",
               "target": "self",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -66245,7 +66265,7 @@
         },
         {
           "label": "Heal",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         }
       ],
@@ -66257,7 +66277,7 @@
         },
         {
           "label": "Heal",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         }
       ],
@@ -66273,7 +66293,7 @@
             },
             {
               "verb": "heal",
-              "amount": 1,
+              "amount": 2,
               "target": "self"
             }
           ],
@@ -66289,15 +66309,16 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 1.7,
+            "base": 2.2,
             "conditionFactor": 1,
-            "total": 1.7
+            "total": 2.2
           }
         ],
-        "total": 2.7,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.7,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.2 effects + 0.5 cross-family = 3.7 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -66311,7 +66332,7 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have 3 or more cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rules": "As you play this: if you have 2 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
       "flavor": "Not ignored. Strategically awaiting a more convenient disaster.",
       "tags": [
         "Kata",
@@ -66319,17 +66340,17 @@
       ],
       "archetypes": [
         "Tempo",
-        "Setup"
+        "Patience"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
       "artFile": "ddb-kat-core-028__art-v2.png",
       "artBrief": "Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.",
       "artCastIds": [],
-      "decision": "Strategically awaiting a more convenient disaster: a patient, well-stocked hand books a Rush Order and leans into the next Attack.",
-      "weakness": "It needs 3 or more other cards in hand; Rush Order cannot be refreshed.",
+      "decision": "Strategically awaiting a more convenient disaster: played late, with the in-tray nearly empty, it books a Rush Order and leans into the next Attack.",
+      "weakness": "It needs 2 or fewer other cards in hand; Rush Order cannot be refreshed.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With three other cards in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
+      "example": "With two cards left in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -66337,8 +66358,8 @@
           "conditions": [
             {
               "kind": "handSizeAtDeclaration",
-              "value": 3,
-              "operator": ">="
+              "value": 2,
+              "operator": "<="
             }
           ],
           "limit": {
@@ -66412,8 +66433,8 @@
           "when": "onPlay",
           "if": [
             {
-              "is": "handSizeAtLeast",
-              "amount": 3
+              "is": "handSizeAtMost",
+              "amount": 2
             }
           ],
           "do": [
@@ -66764,16 +66785,16 @@
       "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: you may destroy up to 1 Junk from your hand; then draw 1 card. Once per turn.",
+      "rules": "As you play this: you may destroy up to 1 Junk from your hand; then gain 1 Focus. Once per turn.",
       "flavor": "Your worst habit now has a surprisingly competitive trade-in value.",
       "tags": [
         "Kata",
         "Deck-Thin",
-        "Draw"
+        "Focus"
       ],
       "archetypes": [
         "Deck-Thin",
-        "Draw"
+        "Economy"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -66782,10 +66803,10 @@
       "artCastIds": [
         "ILL-BOB"
       ],
-      "decision": "Your worst habit has a competitive trade-in value: shred a Bad Habit and draw its replacement.",
-      "weakness": "The draw happens even without Junk; Junk removal gives no Bad Habit Focus.",
+      "decision": "Your worst habit has a competitive trade-in value: shred a Bad Habit and pocket the refund.",
+      "weakness": "The Junk must already be in hand; the Focus is limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Destroy a Bad Habit from hand, then draw 1.",
+      "example": "Destroy a Bad Habit from hand and gain 1 Focus.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -66808,7 +66829,7 @@
               }
             },
             {
-              "action": "draw",
+              "action": "gainFocus",
               "target": "self",
               "amount": 1
             }
@@ -66869,7 +66890,7 @@
               "from": "hand"
             },
             {
-              "verb": "draw",
+              "verb": "gainFocus",
               "amount": 1,
               "target": "self"
             }
@@ -66886,14 +66907,14 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 3,
+            "base": 2.5,
             "conditionFactor": 1,
-            "total": 3
+            "total": 2.5
           }
         ],
-        "total": 4,
+        "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 3 effects = 4 -> 4",
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
         "printedAcquisitionCost": 4,
         "exception": "Owner approved the shared destroyJunk verb. The supplied formula omits Junk-removal pricing; a provisional 2-Focus premium is used, with no automatic Focus reward, as in batch 01.",
         "provisionalPrices": {
@@ -67679,9 +67700,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -68241,10 +68263,10 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "One More Time From the Top",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "rules": "As you play this: if you have 2 or fewer cards in hand, choose one: return 1 Attack from your discard to your hand, if able; or return 1 Defense from your discard to your hand, if able. Once per turn.",
       "flavor": "The rehearsal notes are simply a smaller pile of mistakes.",
       "tags": [
         "Kata",
@@ -68252,7 +68274,7 @@
       ],
       "archetypes": [
         "Recovery",
-        "Combat Selection"
+        "Low-Hand Combo"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -68261,10 +68283,10 @@
       "artCastIds": [
         "ILL-BOB"
       ],
-      "decision": "One more time from the top: rehearse a discarded Attack or Defense back into hand.",
-      "weakness": "It needs a matching card already in your discard; one option only.",
+      "decision": "One more time from the top: with the hand nearly spent, rehearse a discarded Attack or Defense back into it.",
+      "weakness": "It needs 2 or fewer other cards in hand and a matching card already in your discard.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Choose Attack and return a discarded Basic Jab to hand.",
+      "example": "With two cards left, choose Attack and return a discarded Basic Jab to hand.",
       "effectProgram": [
         {
           "action": "choice",
@@ -68307,6 +68329,13 @@
           ],
           "id": "shared-ability-1",
           "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -68338,6 +68367,12 @@
       "abilities": [
         {
           "when": "onPlay",
+          "if": [
+            {
+              "is": "handSizeAtMost",
+              "amount": 2
+            }
+          ],
           "do": [
             {
               "verb": "chooseOne",
@@ -68371,14 +68406,14 @@
           {
             "when": "onPlay",
             "base": 2.5,
-            "conditionFactor": 1,
-            "total": 2.5
+            "conditionFactor": 0.8,
+            "total": 2
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4,
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+        "printedAcquisitionCost": 3,
         "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
         "provisionalPrices": {
           "returnFromDiscard": 2
@@ -68394,7 +68429,7 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Parking-Lot Physics Seminar",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Yell",
       "rules": "As you play this: give the opponent 1 Wet Floor; then heal 2 HP. Once per turn.",
@@ -68521,10 +68556,11 @@
             "total": 2
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -68984,15 +69020,15 @@
       "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: heal 3 HP; then draw 1 card. Once per turn.",
+      "rules": "As you play this: heal 3 HP; then gain 1 Focus. Once per turn.",
       "flavor": "Doctor's orders: avoid strenuous punching and all reply-all chains.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "archetypes": [
         "Recovery",
-        "Draw"
+        "Economy"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -69001,10 +69037,10 @@
       "artCastIds": [
         "ILL-BOB"
       ],
-      "decision": "Desk duty, doctor’s orders: 3 HP and a card while you rest.",
+      "decision": "Desk duty, doctor’s orders: 3 HP and a little sick pay while you rest.",
       "weakness": "Healing is capped by maximum HP; limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 18 HP recover to 21 and draw 1.",
+      "example": "At 18 HP recover to 21 and gain 1 Focus.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -69023,7 +69059,7 @@
               "amount": 3
             },
             {
-              "action": "draw",
+              "action": "gainFocus",
               "target": "self",
               "amount": 1
             }
@@ -69083,7 +69119,7 @@
               "target": "self"
             },
             {
-              "verb": "draw",
+              "verb": "gainFocus",
               "amount": 1,
               "target": "self"
             }
@@ -69100,14 +69136,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 2.5
+            "total": 2
           }
         ],
+        "crossFamilyPremium": 0.5,
         "total": 3.5,
         "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
         "printedAcquisitionCost": 4
       },
       "detailsPending": false,
@@ -69122,13 +69159,11 @@
       "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then gain 1 Focus; then give the opponent 1 Crumpled. Once per turn.",
+      "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
       "flavor": "The syllabus has been successfully applied to a colleague.",
       "tags": [
         "Kata",
-        "Draw",
-        "Focus",
-        "Crumpled"
+        "Draw"
       ],
       "archetypes": [
         "Sequence",
@@ -69142,10 +69177,10 @@
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
-      "decision": "Red-stamp graduation after a full sequence: two cards, a Focus and a crease on the classmate.",
+      "decision": "Red-stamp graduation after a full sequence: two cards and a +3 diploma for the next Attack.",
       "weakness": "It needs three Attacks already played this turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 2, gain 1 Focus and give 1 Crumpled.",
+      "example": "After three Attacks, draw 2 and your fourth Attack gets +3 first-strike Power.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -69171,15 +69206,10 @@
               "amount": 2
             },
             {
-              "action": "gainFocus",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1
-            },
-            {
-              "action": "applyStatus",
-              "target": "opponent",
-              "amount": 1,
-              "status": "Crumpled"
+              "amount": 3,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -69210,8 +69240,8 @@
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -69222,8 +69252,8 @@
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -69243,15 +69273,11 @@
               "target": "self"
             },
             {
-              "verb": "gainFocus",
-              "amount": 1,
-              "target": "self"
-            },
-            {
-              "verb": "applyStatus",
-              "amount": 1,
-              "target": "opponent",
-              "status": "Crumpled"
+              "verb": "modifyAttackPower",
+              "amount": 3,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
             }
           ],
           "limit": "oncePerTurn"
@@ -69441,7 +69467,7 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Sanchin: Lock the Desk",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Yell",
       "rules": "As you play this: discard 1 card if able; then gain 2 Barrier.",
@@ -69566,10 +69592,11 @@
             "total": 2
           }
         ],
-        "total": 3,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
-        "printedAcquisitionCost": 3
+        "crossFamilyPremium": 0.5,
+        "total": 3.5,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+        "printedAcquisitionCost": 4
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -69716,9 +69743,10 @@
             "total": 1.5
           }
         ],
-        "total": 2.5,
+        "crossFamilyPremium": 0.5,
+        "total": 3,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
         "printedAcquisitionCost": 3
       },
       "detailsPending": false,
@@ -69730,18 +69758,18 @@
       "sourceCategory": "Kata",
       "type": "Kata",
       "name": "Second-Cup Centering",
-      "cost": 4,
+      "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: draw 1 card; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
+      "rules": "As you play this: your next Attack this turn gets +3 Power on its first strike; then gain 1 Focus. Once per turn.",
       "flavor": "The first cup made you awake. The second made you a department.",
       "tags": [
         "Kata",
-        "Draw"
+        "Focus"
       ],
       "archetypes": [
-        "Draw",
-        "Setup"
+        "Setup",
+        "Economy"
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -69750,10 +69778,10 @@
       "artCastIds": [
         "ILL-BOB"
       ],
-      "decision": "The second cup makes you a department: a card and a lot of caffeine behind the next Attack.",
-      "weakness": "The draw is limited once per turn; the Power expires at Hide.",
+      "decision": "The second cup makes you a department: a lot of caffeine behind the next Attack and a little Focus.",
+      "weakness": "The Focus is limited once per turn; the Power expires at Hide.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Draw 1, then your next Attack gets +3 first-strike Power.",
+      "example": "Gain 1 Focus, then your next Attack gets +3 first-strike Power.",
       "effectProgram": [
         {
           "id": "shared-ability-1",
@@ -69767,15 +69795,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "modifyAttackPower",
               "target": "self",
               "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -69801,25 +69829,25 @@
       "zone": "—",
       "rail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+3",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
       "fullRail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+3",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -69828,16 +69856,16 @@
           "when": "onPlay",
           "do": [
             {
-              "verb": "draw",
-              "amount": 1,
-              "target": "self"
-            },
-            {
               "verb": "modifyAttackPower",
               "amount": 3,
               "target": "self",
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
+            },
+            {
+              "verb": "gainFocus",
+              "amount": 1,
+              "target": "self"
             }
           ],
           "limit": "oncePerTurn"
@@ -69852,15 +69880,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2.5,
+            "base": 2,
             "conditionFactor": 1,
-            "total": 2.5
+            "total": 2
           }
         ],
-        "total": 3.5,
-        "marketEquivalent": 4,
-        "arithmetic": "1 base + 0 stat + 0 zone + 2.5 effects = 3.5 -> 4",
-        "printedAcquisitionCost": 4
+        "total": 3,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2 effects = 3 -> 3",
+        "printedAcquisitionCost": 3
       },
       "detailsPending": false,
       "runtimeImplemented": false
@@ -70317,7 +70345,7 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have played at least 3 Attacks this turn, draw 1 card. Once per turn.",
+      "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. As you play this: if you have 2 or fewer cards in hand, draw 1 card. Once per turn.",
       "flavor": "The ballet was elegant until someone opened the stationery cupboard.",
       "triggerLabel": "ON PLAY / ON PLAY",
       "limitLabel": "NO LIMIT · ONCE / TURN",
@@ -70339,12 +70367,12 @@
       ],
       "archetypes": [
         "Setup",
-        "Sequence"
+        "Low-Hand Combo"
       ],
-      "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it deep in a sequence.",
-      "weakness": "The draw needs three Attacks already played this turn.",
+      "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it when the hand is nearly spent.",
+      "weakness": "The draw needs 2 or fewer other cards in hand.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 1 and your next Attack gets +1 first-strike Power.",
+      "example": "With two cards left, draw 1 and your next Attack gets +1 first-strike Power.",
       "artMode": "scene",
       "artCastIds": [
         "ILL-ALICE",
@@ -70374,9 +70402,9 @@
           "trigger": "onPlay",
           "conditions": [
             {
-              "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
-              "operator": ">="
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
             }
           ],
           "limit": {
@@ -70442,8 +70470,8 @@
           "when": "onPlay",
           "if": [
             {
-              "is": "attacksThisTurn",
-              "amount": 3
+              "is": "handSizeAtMost",
+              "amount": 2
             }
           ],
           "do": [
@@ -70787,35 +70815,34 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell; after playing an Attack and using a Consumable this Yell",
-      "rules": "As you play this: if you have played at least 3 Attacks this turn, draw 1 card; then gain 2 Focus. Once per turn.",
+      "rules": "As you play this: if you have played at least 2 Attacks this turn, gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike. Once per turn.",
       "flavor": "Combat, refreshments, training. All three must be itemized.",
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
       "rail": [
         {
           "label": "Effect",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
           "role": "utility"
         }
       ],
       "tags": [
         "Kata",
-        "Draw",
         "Focus"
       ],
       "archetypes": [
         "Sequence",
         "Economy"
       ],
-      "decision": "Combat, refreshments, training, all itemized: after three Attacks, a card and 2 Focus.",
-      "weakness": "It needs three Attacks already played this turn.",
+      "decision": "Combat, refreshments, training, all itemized: two Attacks in, 2 Focus and +2 for the next.",
+      "weakness": "It needs two Attacks already played this turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 1 and gain 2 Focus.",
+      "example": "After two Attacks, gain 2 Focus and your third Attack gets +2 first-strike Power.",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB"
@@ -70831,7 +70858,7 @@
           "conditions": [
             {
               "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
+              "value": 2,
               "operator": ">="
             }
           ],
@@ -70844,14 +70871,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "gainFocus",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -70876,12 +70904,12 @@
       "fullRail": [
         {
           "label": "Effect",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
           "role": "utility"
         }
       ],
@@ -70891,19 +70919,21 @@
           "if": [
             {
               "is": "attacksThisTurn",
-              "amount": 3
+              "amount": 2
             }
           ],
           "do": [
             {
-              "verb": "draw",
-              "amount": 1,
-              "target": "self"
-            },
-            {
               "verb": "gainFocus",
               "amount": 2,
               "target": "self"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 2,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
             }
           ],
           "limit": "oncePerTurn"
@@ -71093,10 +71123,10 @@
       "sourceCatalogId": "DDB-KAT-CORE-061",
       "name": "Weapon Familiarization: Appendix B",
       "type": "Kata",
-      "cost": 3,
+      "cost": 4,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rules": "As you play this: if you have an equipped Weapon, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +3 Power on its first strike. Once per turn.",
       "flavor": "Read the manual before swinging the manual's recommended implement.",
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
@@ -71108,7 +71138,7 @@
         },
         {
           "label": "Next Power",
-          "value": "+1",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -71121,10 +71151,10 @@
         "Weapon Synergy",
         "Attack Search"
       ],
-      "decision": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack to use it with.",
-      "weakness": "No equipped Weapon means no search.",
+      "decision": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack and put the full manual behind it.",
+      "weakness": "No equipped Weapon means nothing; priced as unconditional search (R23).",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give it +1 first-strike Power.",
+      "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give your next Attack +3 first-strike Power.",
       "artMode": "scene",
       "artCastIds": [
         "ILL-BOB"
@@ -71178,7 +71208,7 @@
             {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
+              "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
@@ -71209,7 +71239,7 @@
         },
         {
           "label": "Next Power",
-          "value": "+1",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -71233,7 +71263,7 @@
             },
             {
               "verb": "modifyAttackPower",
-              "amount": 1,
+              "amount": 3,
               "target": "self",
               "duration": "thisTurn",
               "appliesTo": "nextAttack"
@@ -71251,15 +71281,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 3,
             "conditionFactor": 0.8,
-            "total": 1.6
+            "total": 2.4
           }
         ],
-        "total": 2.6,
-        "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
-        "printedAcquisitionCost": 3,
+        "total": 3.4,
+        "marketEquivalent": 4,
+        "arithmetic": "1 base + 0 stat + 0 zone + 2.4 effects = 3.4 -> 4",
+        "printedAcquisitionCost": 4,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -71278,30 +71308,34 @@
       "cost": 3,
       "focus": 1,
       "timing": "Yell",
-      "rules": "As you play this: if you have an equipped Weapon, draw 2 cards. Once per turn.",
+      "rules": "As you play this: if you have an equipped Weapon, your next Attack this turn gets +2 Power on its first strike; then heal 1 HP. Once per turn.",
       "flavor": "A resting weapon remains a weapon. A resting clerk remains underpaid.",
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
       "rail": [
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
+          "role": "utility"
+        },
+        {
+          "label": "Heal",
+          "value": "1",
           "role": "utility"
         }
       ],
       "tags": [
         "Kata",
-        "Weapon",
-        "Draw"
+        "Weapon"
       ],
       "archetypes": [
         "Weapon Synergy",
-        "Draw"
+        "Setup"
       ],
-      "decision": "A resting weapon remains a weapon: with one equipped, the form draws two.",
-      "weakness": "No equipped Weapon means no draw.",
+      "decision": "A resting weapon remains a weapon: with one equipped, catch your breath and ready a big next swing.",
+      "weakness": "No equipped Weapon means nothing; healing is limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With a Weapon equipped, draw 2.",
+      "example": "With a Weapon equipped, recover 1 HP and your next Attack gets +2 first-strike Power.",
       "artMode": "instruction",
       "artCastIds": [
         "ILL-FORM"
@@ -71330,9 +71364,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 2
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -71356,8 +71396,13 @@
       "zone": "—",
       "fullRail": [
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
+          "role": "utility"
+        },
+        {
+          "label": "Heal",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -71373,8 +71418,15 @@
           ],
           "do": [
             {
-              "verb": "draw",
+              "verb": "modifyAttackPower",
               "amount": 2,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            },
+            {
+              "verb": "heal",
+              "amount": 1,
               "target": "self"
             }
           ],
@@ -71390,14 +71442,15 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 0.8,
-            "total": 1.6
+            "total": 1.2
           }
         ],
-        "total": 2.6,
+        "crossFamilyPremium": 0.5,
+        "total": 2.7,
         "marketEquivalent": 3,
-        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.2 effects + 0.5 cross-family = 2.7 -> 3",
         "printedAcquisitionCost": 3
       },
       "runtimeImplemented": false
@@ -71579,7 +71632,7 @@
       "decision": "Permanent record, temporary mobility: laminate the opponent and take a card.",
       "weakness": "Laminate obeys its reapply lock; the draw is limited once per turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Give Laminate, then draw 1.",
+      "example": "Best played after your last Attack (your own next Hit would tear it): give Laminate, then draw 1.",
       "artMode": "object",
       "artCastIds": [
         "ILL-DUMMY"

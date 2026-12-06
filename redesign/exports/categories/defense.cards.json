@@ -2298,7 +2298,7 @@
         "Card Type": "Technique",
         "Subtype": "Defense",
         "Category": "Defense",
-        "Focus Cost": 3,
+        "Focus Cost": 4,
         "Focus Value": 1,
         "Zone": "Any",
         "Timing": "Reaction; protect a legal declared zone",
@@ -2307,14 +2307,14 @@
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
-        "Playtest Focus": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
+        "Design Purpose": "The appointment rolls forward: an any-zone retreat that patches 1 HP when it holds.",
+        "Playtest Focus": "Healing is limited once per turn; Any zone costs the full Defense premium.",
         "Trigger / Requirement": "ON BLOCK",
         "Limit": "ONCE / TURN",
-        "Guard": "1"
+        "Guard": "2"
       },
       "buildPaths": [
-        "Budget Guard",
+        "Zone Flex",
         "Recovery"
       ],
       "rulesVersion": "v2.3",
@@ -2322,7 +2322,7 @@
       "cardType": "Technique",
       "subtype": "Defense",
       "category": "Defense",
-      "fpCost": 3,
+      "fpCost": 4,
       "focusValue": 1,
       "zone": "Any",
       "timing": "Reaction; protect a legal declared zone",
@@ -2330,7 +2330,7 @@
       "flavorText": "Your appointment has been rolled forward to the next hand.",
       "tags": [],
       "stats": {
-        "Guard": "1"
+        "Guard": "2"
       },
       "sourceSheet": "500 Main Pool Completion",
       "deck": "Technique Deck",

@@ -61,8 +61,8 @@ test('file in triplicate: the Barrier option goes up before damage and absorbs t
 test('Collate and Conquer takes a revealed Attack and powers up the next Attack',()=>{
  const {game,me}=setup();give(game,me,JUNK,'deck');const jab=give(game,me,JAB,'deck');playKata(game,me,'DDB-KAT-CORE-001',{pick:/Basic Jab/});assert.ok(me.hand.includes(jab));playAttack(game,me,jab);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value,2);
 });
-test('the syncopated jam draws 2 after three Attacks and nothing after two',()=>{
- for(const [attacks,drawn] of [[2,0],[3,2]]){const {game,me}=setup();for(let i=0;i<attacks;i++)playAttack(game,me,SHIN);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-008');assert.equal(me.hand.length,hand+drawn);}
+test('the syncopated jam draws 2 only while the opponent carries a Paper Cut',()=>{
+ for(const cut of [true,false]){const {game,me,them}=setup();if(cut)game.giveStatus(them,'Paper Cut',1);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-008');assert.equal(me.hand.length,hand+(cut?2:0));}
 });
 test('the evacuation drill draws 1 and prepares +2 only against Crumpled',()=>{
  for(const crumpled of [true,false]){const {game,me,them}=setup();if(crumpled)game.giveStatus(them,'Crumpled',1);const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-003');assert.equal(me.hand.length,hand+(crumpled?1:0));playAttack(game,me,JAB);assert.equal(event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value??0,crumpled?2:0);}

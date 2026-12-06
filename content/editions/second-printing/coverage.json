@@ -10885,11 +10885,14 @@
           "draw"
         ],
         "targets": [
+          "opponent",
           "self"
         ],
-        "statuses": [],
+        "statuses": [
+          "Paper Cut"
+        ],
         "conditions": [
-          "actualAttackCardsPlayedThisTurn"
+          "hasStatus"
         ],
         "resolvers": []
       }
@@ -11083,7 +11086,7 @@
         ],
         "actions": [
           "conditional",
-          "draw",
+          "gainFocus",
           "modifyAttackPower"
         ],
         "targets": [
@@ -11162,14 +11165,16 @@
         ],
         "actions": [
           "conditional",
-          "draw",
-          "modifyAttackPower"
+          "discard",
+          "draw"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -11466,7 +11471,7 @@
         "actions": [
           "conditional",
           "destroyJunk",
-          "draw"
+          "gainFocus"
         ],
         "targets": [
           "self"
@@ -11734,7 +11739,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -11854,7 +11861,7 @@
         ],
         "actions": [
           "conditional",
-          "draw",
+          "gainFocus",
           "heal"
         ],
         "targets": [
@@ -11876,18 +11883,14 @@
           "onPlay"
         ],
         "actions": [
-          "applyStatus",
           "conditional",
           "draw",
-          "gainFocus"
+          "modifyAttackPower"
         ],
         "targets": [
-          "opponent",
           "self"
         ],
-        "statuses": [
-          "Crumpled"
-        ],
+        "statuses": [],
         "conditions": [
           "actualAttackCardsPlayedThisTurn"
         ],
@@ -11982,7 +11985,7 @@
         ],
         "actions": [
           "conditional",
-          "draw",
+          "gainFocus",
           "modifyAttackPower"
         ],
         "targets": [
@@ -12085,7 +12088,7 @@
         ],
         "statuses": [],
         "conditions": [
-          "actualAttackCardsPlayedThisTurn"
+          "handSizeAtDeclaration"
         ],
         "resolvers": []
       }
@@ -12151,8 +12154,8 @@
         ],
         "actions": [
           "conditional",
-          "draw",
-          "gainFocus"
+          "gainFocus",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"
@@ -12228,7 +12231,8 @@
         ],
         "actions": [
           "conditional",
-          "draw"
+          "heal",
+          "modifyAttackPower"
         ],
         "targets": [
           "self"

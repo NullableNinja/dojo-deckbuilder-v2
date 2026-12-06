@@ -76,3 +76,27 @@ So the probe does not show Katas overpriced against Attacks under R18. It does s
 ## Next batch
 
 DDB-WPN-CORE-001 to 050, the first 50 of the 69 Weapons in catalog order. Petty Cash Letter Opener (DDB-WPN-PPR-003) falls in the following batch unless the owner wants it pulled forward. It gets the owner-requested Reimburse keyword, which will be added once to the shared vocabulary.
+
+## Amended after review round 4 (2026-12-06)
+
+Rulings R23–R26 were added (guidelines section 8):
+
+- Free Hands, your own equipped items and a large own-turn hand no longer make cheap draw conditional.
+- Katas that heal or give Barrier pay +0.5.
+- Unconditional card-making Katas are capped at about one in five.
+- New Katas do not give Laminate.
+
+Changes in this batch and in batch 03:
+
+- **Syncopated Paper Jam (008):** now pays off an opponent's Paper Cut.
+- **Red-Stamp Graduation (048):** draw 2 and +3 on your fourth Attack.
+- **Mandatory Training Video (019):** needs 2 or fewer cards in hand; draw 2, discard 1.
+- **Empty-Hand Expense Account (016):** free Hands now gate 1 Focus and +3, with no draw.
+- **The Patient In-Tray (028):** needs 2 or fewer cards in hand.
+- **R25 conversions:** Bad-Habit Buyback (Junk for Focus), Desk Duty (heal and Focus), Second Cup (+3 and Focus) and One More Time (now needs a low hand). Rest the Implement heals and prepares +2.
+- **Under R23:** Weapon Familiarization is priced as an unconditional search.
+- **Swan Lake and Three-Receipt Rhythm** are off the three-Attack condition. Only 023, 048 and 060 need three Attacks.
+- **Laminate Katas:** Fold the Safety Manual and Laminating Press now tell you to play them after your last Attack.
+- **R24 repricing:** Peaceful Retirement heals 2, Emergency Oxygen heals 3. Rolling-Chair Retreat (batch 03) is now Guard 2 Any.
+
+Unconditional card-making Katas: 12 of the 64 done. The four remaining Katas (KAT-PPR-003 to 006) are in batch 06.

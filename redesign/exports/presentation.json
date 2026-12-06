@@ -2177,10 +2177,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob trades one crumpled Junk ball into a shredder, files one current sheet beneath a stack, and receives two clean sheets. Existing red, navy and ivory layers, teal felt and soft shadows; no payout coins or text.",
-      "counterplay": "The draw happens even without Junk; Junk removal gives no Bad Habit Focus.",
-      "decision": "Your worst habit has a competitive trade-in value: shred a Bad Habit and draw its replacement.",
+      "counterplay": "The Junk must already be in hand; the Focus is limited once per turn.",
+      "decision": "Your worst habit has a competitive trade-in value: shred a Bad Habit and pocket the refund.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Destroy a Bad Habit from hand, then draw 1.",
+      "example": "Destroy a Bad Habit from hand and gain 1 Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -2204,7 +2204,7 @@
               }
             },
             {
-              "action": "draw",
+              "action": "gainFocus",
               "target": "self",
               "amount": 1
             }
@@ -17984,9 +17984,9 @@
       ],
       "artBrief": "Alice kneels at a wall-mounted emergency bellows, choosing between cooling a singed paper sleeve and filling a soft round breathing cushion. One blank circular flutters overhead. Ivory, teal and rust tactile layers, calm soft shadows; no medical lettering.",
       "counterplay": "One option; healing is capped by maximum HP and limited once per turn.",
-      "decision": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+      "decision": "Breathe before submitting the breathing request: put out 2 Scorch or recover 3 HP.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 2 HP.",
+      "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 3 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18006,13 +18006,13 @@
               ]
             },
             {
-              "label": "heal 2 HP",
+              "label": "heal 3 HP",
               "costs": [],
               "effects": [
                 {
                   "action": "heal",
                   "target": "self",
-                  "amount": 2
+                  "amount": 3
                 }
               ]
             }
@@ -18854,13 +18854,13 @@
       "catchupDeliverablesReady": false,
       "statRail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+2",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -18874,9 +18874,9 @@
       ],
       "artBrief": "A featureless paper form presents two completely empty palms above an empty weapons tray. Two clean forms float between the palms like a ceremonial offering. Ivory body, slate joints, navy tray, tactile felt mat and strong separated shadows, no symbols.",
       "counterplay": "Any equipped Weapon that occupies a Hand turns it off.",
-      "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, a card and a big empty-handed swing.",
+      "decision": "No weapon, no reimbursement form, incredible savings: with both Hands free, bank a Focus and swing hard empty-handed.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With no Weapon equipped, draw 1 and your next Attack gets +2 first-strike Power.",
+      "example": "With no Weapon equipped, gain 1 Focus and your next Attack gets +3 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -18899,15 +18899,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 2,
+              "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -22647,7 +22647,7 @@
       "counterplay": "Laminate obeys its reapply lock; the search takes at most one Defense.",
       "decision": "Fold the safety manual between you and the foot: laminate the opponent and find a Defense for their turn.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Give Laminate, then look at the top 3 cards and take a Defense.",
+      "example": "Best played after your last Attack (your own next Hit would tear it): give Laminate, then look at the top 3 cards and take a Defense.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -31361,7 +31361,7 @@
       "counterplay": "Laminate obeys its reapply lock; the draw is limited once per turn.",
       "decision": "Permanent record, temporary mobility: laminate the opponent and take a card.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Give Laminate, then draw 1.",
+      "example": "Best played after your last Attack (your own next Hit would tear it): give Laminate, then draw 1.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -35208,8 +35208,8 @@
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+1",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -35222,15 +35222,22 @@
         "ILL-ALICE"
       ],
       "artBrief": "Alice watches an entirely blank office training screen while three physical fresh sheets emerge from a nearby tray. Padded Attack cues wait behind a closed gate for this lesson. Ivory, teal, rust and tactile felt; no UI or lettering.",
-      "counterplay": "Limited once per turn; the prepared Power expires at Hide.",
-      "decision": "The mandatory training video: two cards and one lesson for the next Attack, whether you wanted them or not.",
+      "counterplay": "It needs 2 or fewer other cards in hand; the discard follows the draw.",
+      "decision": "The mandatory training video plays when your desk is nearly clear: two cards in, one filed away.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Draw 2, then your next Attack gets +1 first-strike Power.",
+      "example": "Late in the turn with two cards left, draw 2 and discard 1.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
           "id": "shared-ability-1",
           "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -35245,10 +35252,14 @@
               "amount": 2
             },
             {
-              "action": "modifyAttackPower",
+              "action": "discard",
               "target": "self",
               "amount": 1,
-              "duration": "nextAttackThisTurnFirstStrike"
+              "options": {
+                "from": "hand",
+                "controllerChooses": true,
+                "ifAble": true
+              }
             }
           ]
         }
@@ -39677,10 +39688,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob, acting as an overly serious rehearsal conductor, lifts a padded Low-kick cue from an out-tray while pushing a heavy tool folder under a tall stack. A tiny empty music stand holds blank paper. Red, navy, ivory layers and soft shadows, no notes or text.",
-      "counterplay": "It needs a matching card already in your discard; one option only.",
-      "decision": "One more time from the top: rehearse a discarded Attack or Defense back into hand.",
+      "counterplay": "It needs 2 or fewer other cards in hand and a matching card already in your discard.",
+      "decision": "One more time from the top: with the hand nearly spent, rehearse a discarded Attack or Defense back into it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Choose Attack and return a discarded Basic Jab to hand.",
+      "example": "With two cards left, choose Attack and return a discarded Basic Jab to hand.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -39724,6 +39735,13 @@
           ],
           "id": "shared-ability-1",
           "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
+            }
+          ],
           "limit": {
             "per": "turn",
             "count": 1,
@@ -43208,7 +43226,7 @@
         },
         {
           "label": "Heal",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         }
       ],
@@ -43224,7 +43242,7 @@
       "counterplay": "It removes Paper Cut only; healing is limited once per turn.",
       "decision": "The fist retires peacefully: pull out the paper cuts and recover a little.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Carrying 2 Paper Cut, remove both before your next Attack play and recover 1 HP.",
+      "example": "Carrying 2 Paper Cut, remove both before your next Attack play and recover 2 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -43247,7 +43265,7 @@
             {
               "action": "heal",
               "target": "self",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -49624,9 +49642,9 @@
       ],
       "artBrief": "Bob sits in a rolling office chair in a dignified recovery stance. One clean sheet waits on a desk-duty cushion and a padded Weapon hangs out of reach. Existing red, navy, ivory paper and felt; no injury or text.",
       "counterplay": "Healing is capped by maximum HP; limited once per turn.",
-      "decision": "Desk duty, doctor’s orders: 3 HP and a card while you rest.",
+      "decision": "Desk duty, doctor’s orders: 3 HP and a little sick pay while you rest.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "At 18 HP recover to 21 and draw 1.",
+      "example": "At 18 HP recover to 21 and gain 1 Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -49646,7 +49664,7 @@
               "amount": 3
             },
             {
-              "action": "draw",
+              "action": "gainFocus",
               "target": "self",
               "amount": 1
             }
@@ -49922,8 +49940,8 @@
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -49938,9 +49956,9 @@
       ],
       "artBrief": "Alice stamps a blank graduation folder after three practice props have fallen beside the square dummy. Two clean sheets and one brass disk emerge; one creased attachment waits at the dummy for the next lesson. Teal, ivory, rust and felt, no letters.",
       "counterplay": "It needs three Attacks already played this turn.",
-      "decision": "Red-stamp graduation after a full sequence: two cards, a Focus and a crease on the classmate.",
+      "decision": "Red-stamp graduation after a full sequence: two cards and a +3 diploma for the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 2, gain 1 Focus and give 1 Crumpled.",
+      "example": "After three Attacks, draw 2 and your fourth Attack gets +3 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -49967,15 +49985,10 @@
               "amount": 2
             },
             {
-              "action": "gainFocus",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1
-            },
-            {
-              "action": "applyStatus",
-              "target": "opponent",
-              "amount": 1,
-              "status": "Crumpled"
+              "amount": 3,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -52147,7 +52160,7 @@
       "statRail": [
         {
           "label": "Guard",
-          "value": 1,
+          "value": 2,
           "role": "power"
         },
         {
@@ -52166,10 +52179,10 @@
         "ILL-ALICE"
       ],
       "artBrief": "Bob rolls backward in an ordinary caster chair beneath Alice's padded practice glove, holding one folded blue-gray guard form in a small appointment envelope. A single curved paper trail leads toward an empty incoming tray. Clear retreat and intact chair wheels.",
-      "counterplay": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
-      "decision": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
+      "counterplay": "Healing is limited once per turn; Any zone costs the full Defense premium.",
+      "decision": "The appointment rolls forward: an any-zone retreat that patches 1 HP when it holds.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With Character DEF 1, Block a Power-2 strike in any zone and recover 1 HP.",
+      "example": "Block a Power-2 strike in any zone at Guard 2 and recover 1 HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -53886,13 +53899,13 @@
       "catchupDeliverablesReady": false,
       "statRail": [
         {
-          "label": "Effect",
-          "value": "1",
+          "label": "Next Power",
+          "value": "+3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+3",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -53905,10 +53918,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob balances two plain mugs in a centered stance. Two clean sheets steam from one mug while an optional discarded sheet catches one warm spill headed toward an empty paper target. Red, navy, ivory and felt; no injury or lettering.",
-      "counterplay": "The draw is limited once per turn; the Power expires at Hide.",
-      "decision": "The second cup makes you a department: a card and a lot of caffeine behind the next Attack.",
+      "counterplay": "The Focus is limited once per turn; the Power expires at Hide.",
+      "decision": "The second cup makes you a department: a lot of caffeine behind the next Attack and a little Focus.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Draw 1, then your next Attack gets +3 first-strike Power.",
+      "example": "Gain 1 Focus, then your next Attack gets +3 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -53923,15 +53936,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "modifyAttackPower",
               "target": "self",
               "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -59820,10 +59833,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "Alice performs an extravagant swan-like pivot between two open supply-cupboard doors, aiming first low then middle at felt tabs on the square dummy. Folded blank envelopes resemble wings without changing her anatomy. Teal, ivory, rust paper, soft shadows, no text.",
-      "counterplay": "The draw needs three Attacks already played this turn.",
-      "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it deep in a sequence.",
+      "counterplay": "The draw needs 2 or fewer other cards in hand.",
+      "decision": "Swan Lake in the supply closet: always elegant, and a card for dancing it when the hand is nearly spent.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 1 and your next Attack gets +1 first-strike Power.",
+      "example": "With two cards left, draw 1 and your next Attack gets +1 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -59845,9 +59858,9 @@
           "trigger": "onPlay",
           "conditions": [
             {
-              "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
-              "operator": ">="
+              "kind": "handSizeAtDeclaration",
+              "value": 2,
+              "operator": "<="
             }
           ],
           "limit": {
@@ -60331,10 +60344,10 @@
         "ILL-DUMMY"
       ],
       "artBrief": "Bob changes from a high to a low practice cue against the same square dummy. Three blank fresh sheets fan out and one falls into an out-tray, showing the change of rhythm. Red, navy, ivory, teal felt and deep soft paper shadows; no text.",
-      "counterplay": "It needs three Attacks already played this turn; limited once per turn.",
-      "decision": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
+      "counterplay": "It needs existing Paper Cut on the opponent.",
+      "decision": "The printer jams, and a jam leaves cuts: while the opponent carries a Paper Cut, the syncopated rhythm pays two cards.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Play three Attacks, then this Kata to draw 2.",
+      "example": "After giving a Paper Cut, play this to draw 2.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -60342,8 +60355,10 @@
           "trigger": "onPlay",
           "conditions": [
             {
-              "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Paper Cut",
+              "amount": 1,
               "operator": ">="
             }
           ],
@@ -61526,10 +61541,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Two blank sheets wait face down in a private lower in-tray beside a separate fresh next-hand stack. One closed Kata scroll rests beyond reach until cleanup. Ivory paper, teal felt, rust dividers and heavy soft shadows; no letters.",
-      "counterplay": "It needs 3 or more other cards in hand; Rush Order cannot be refreshed.",
-      "decision": "Strategically awaiting a more convenient disaster: a patient, well-stocked hand books a Rush Order and leans into the next Attack.",
+      "counterplay": "It needs 2 or fewer other cards in hand; Rush Order cannot be refreshed.",
+      "decision": "Strategically awaiting a more convenient disaster: played late, with the in-tray nearly empty, it books a Rush Order and leans into the next Attack.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With three other cards in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
+      "example": "With two cards left in hand, gain Rush Order and +1 first-strike Power on your next Attack.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -61538,8 +61553,8 @@
           "conditions": [
             {
               "kind": "handSizeAtDeclaration",
-              "value": 3,
-              "operator": ">="
+              "value": 2,
+              "operator": "<="
             }
           ],
           "limit": {
@@ -62679,12 +62694,12 @@
       "statRail": [
         {
           "label": "Effect",
-          "value": "1",
+          "value": "2",
           "role": "utility"
         },
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
           "role": "utility"
         }
       ],
@@ -62697,10 +62712,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob uses a padded fist, an empty snack wrapper and a rolled drill sheet as three absurd percussion instruments on a small receipt printer. Three blank receipts hang at distinct lengths. Red, navy and ivory paper, teal felt, soft shadows, no writing.",
-      "counterplay": "It needs three Attacks already played this turn.",
-      "decision": "Combat, refreshments, training, all itemized: after three Attacks, a card and 2 Focus.",
+      "counterplay": "It needs two Attacks already played this turn.",
+      "decision": "Combat, refreshments, training, all itemized: two Attacks in, 2 Focus and +2 for the next.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "After three Attacks, draw 1 and gain 2 Focus.",
+      "example": "After two Attacks, gain 2 Focus and your third Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -62709,7 +62724,7 @@
           "conditions": [
             {
               "kind": "actualAttackCardsPlayedThisTurn",
-              "value": 3,
+              "value": 2,
               "operator": ">="
             }
           ],
@@ -62722,14 +62737,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
-              "target": "self",
-              "amount": 1
-            },
-            {
               "action": "gainFocus",
               "target": "self",
               "amount": 2
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
         }
@@ -67609,7 +67625,7 @@
         },
         {
           "label": "Next Power",
-          "value": "+1",
+          "value": "+3",
           "role": "utility"
         }
       ],
@@ -67622,10 +67638,10 @@
         "ILL-BOB"
       ],
       "artBrief": "Bob studies a tiny blank foldout appendix while cautiously attaching a padded desk-tool handle to his grip. A three-pocket manual holder offers one punch-shaped cue among mismatched folders. Red gi, navy tool, ivory paper, felt depth, soft shadows, no writing.",
-      "counterplay": "No equipped Weapon means no search.",
-      "decision": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack to use it with.",
+      "counterplay": "No equipped Weapon means nothing; priced as unconditional search (R23).",
+      "decision": "Read the appendix before swinging the recommended implement: with a Weapon equipped, find an Attack and put the full manual behind it.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give it +1 first-strike Power.",
+      "example": "With a Weapon equipped, look at the top 3 cards, take an Attack and give your next Attack +3 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -67672,7 +67688,7 @@
             {
               "action": "modifyAttackPower",
               "target": "self",
-              "amount": 1,
+              "amount": 3,
               "duration": "nextAttackThisTurnFirstStrike"
             }
           ]
@@ -67712,8 +67728,13 @@
       "catchupDeliverablesReady": false,
       "statRail": [
         {
-          "label": "Effect",
-          "value": "2",
+          "label": "Next Power",
+          "value": "+2",
+          "role": "utility"
+        },
+        {
+          "label": "Heal",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -67726,10 +67747,10 @@
         "ILL-FORM"
       ],
       "artBrief": "A featureless paper form rests a long padded two-grip office-tool staff across its knees, with one clean blank sheet balanced above each grip. The staff remains intact and held. Ivory form, slate joints, teal felt, rust bindings and deep soft shadows, no text.",
-      "counterplay": "No equipped Weapon means no draw.",
-      "decision": "A resting weapon remains a weapon: with one equipped, the form draws two.",
+      "counterplay": "No equipped Weapon means nothing; healing is limited once per turn.",
+      "decision": "A resting weapon remains a weapon: with one equipped, catch your breath and ready a big next swing.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With a Weapon equipped, draw 2.",
+      "example": "With a Weapon equipped, recover 1 HP and your next Attack gets +2 first-strike Power.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -67751,9 +67772,15 @@
           "target": "self",
           "then": [
             {
-              "action": "draw",
+              "action": "modifyAttackPower",
               "target": "self",
-              "amount": 2
+              "amount": 2,
+              "duration": "nextAttackThisTurnFirstStrike"
+            },
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 1
             }
           ]
         }

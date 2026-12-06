@@ -5754,9 +5754,9 @@
         "sourceCatalogId": "DDB-DEF-CORE-036",
         "name": "Rolling-Chair Retreat",
         "type": "Defense",
-        "cost": 3,
+        "cost": 4,
         "focus": 1,
-        "guard": 1,
+        "guard": 2,
         "zone": "Any",
         "timing": "Reaction; protect a legal declared zone",
         "triggerLabel": "ON BLOCK",
@@ -5771,13 +5771,13 @@
         "artMode": "scene",
         "tags": [],
         "archetypes": [
-          "Budget Guard",
+          "Zone Flex",
           "Recovery"
         ],
-        "decision": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
-        "weakness": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
+        "decision": "The appointment rolls forward: an any-zone retreat that patches 1 HP when it holds.",
+        "weakness": "Healing is limited once per turn; Any zone costs the full Defense premium.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With Character DEF 1, Block a Power-2 strike in any zone and recover 1 HP.",
+        "example": "Block a Power-2 strike in any zone at Guard 2 and recover 1 HP.",
         "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
         "artFile": "036-art-v1.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -5811,7 +5811,7 @@
         "rail": [
           {
             "label": "Guard",
-            "value": 1,
+            "value": 2,
             "role": "power"
           },
           {
@@ -5823,7 +5823,7 @@
         "fullRail": [
           {
             "label": "Guard",
-            "value": 1,
+            "value": 2,
             "role": "power"
           },
           {
@@ -5849,7 +5849,7 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 0,
-          "stat": 1,
+          "stat": 2,
           "zone": 1,
           "effects": [
             {
@@ -5859,10 +5859,10 @@
               "total": 0.4
             }
           ],
-          "total": 2.4,
-          "marketEquivalent": 3,
-          "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
-          "printedAcquisitionCost": 3
+          "total": 3.4,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 1 zone + 0.4 effects = 3.4 -> 4",
+          "printedAcquisitionCost": 4
         },
         "artNeedsRevision": true,
         "detailsPending": false,

@@ -1051,7 +1051,7 @@
     "subtype": "Defense",
     "zone": "Any",
     "stats": {
-      "Guard": 1
+      "Guard": 2
     },
     "focusValue": 1,
     "rarity": "Common",
@@ -1071,17 +1071,17 @@
     "flavor": "Your appointment has been rolled forward to the next hand.",
     "tags": [],
     "archetypes": [
-      "Budget Guard",
+      "Zone Flex",
       "Recovery"
     ],
-    "designIntent": "The appointment rolls forward: a cheap any-zone retreat that patches 1 HP when it holds.",
-    "weakness": "Guard 1 rarely Blocks alone; healing is limited once per turn.",
-    "example": "With Character DEF 1, Block a Power-2 strike in any zone and recover 1 HP.",
-    "cost": 3,
+    "designIntent": "The appointment rolls forward: an any-zone retreat that patches 1 HP when it holds.",
+    "weakness": "Healing is limited once per turn; Any zone costs the full Defense premium.",
+    "example": "Block a Power-2 strike in any zone at Guard 2 and recover 1 HP.",
+    "cost": 4,
     "text": "On Block: heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 0,
-      "stat": 1,
+      "stat": 2,
       "zone": 1,
       "effects": [
         {
@@ -1091,10 +1091,10 @@
           "total": 0.4
         }
       ],
-      "total": 2.4,
-      "marketEquivalent": 3,
-      "arithmetic": "0 base + 1 stat + 1 zone + 0.4 effects = 2.4 -> 3",
-      "printedAcquisitionCost": 3
+      "total": 3.4,
+      "marketEquivalent": 4,
+      "arithmetic": "0 base + 2 stat + 1 zone + 0.4 effects = 3.4 -> 4",
+      "printedAcquisitionCost": 4
     }
   },
   {
@@ -2433,9 +2433,10 @@
           "total": 1.5
         }
       ],
-      "total": 2.5,
+      "crossFamilyPremium": 0.5,
+      "total": 3,
       "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects = 2.5 -> 3",
+      "arithmetic": "1 base + 0 stat + 0 zone + 1.5 effects + 0.5 cross-family = 3 -> 3",
       "printedAcquisitionCost": 3
     }
   },
@@ -2576,8 +2577,9 @@
         "when": "onPlay",
         "if": [
           {
-            "is": "attacksThisTurn",
-            "amount": 3
+            "is": "targetHasStatus",
+            "status": "Paper Cut",
+            "amount": 1
           }
         ],
         "do": [
@@ -2596,14 +2598,14 @@
       "Draw"
     ],
     "archetypes": [
-      "Draw",
-      "Sequence"
+      "Paper Cut Payoff",
+      "Draw"
     ],
-    "designIntent": "The printer discovers jazz deep in the sequence: after three Attacks, the jam pays out two cards.",
-    "weakness": "It needs three Attacks already played this turn; limited once per turn.",
-    "example": "Play three Attacks, then this Kata to draw 2.",
+    "designIntent": "The printer jams, and a jam leaves cuts: while the opponent carries a Paper Cut, the syncopated rhythm pays two cards.",
+    "weakness": "It needs existing Paper Cut on the opponent.",
+    "example": "After giving a Paper Cut, play this to draw 2.",
     "cost": 3,
-    "text": "As you play this: if you have played at least 3 Attacks this turn, draw 2 cards. Once per turn.",
+    "text": "As you play this: if the opponent has 1 or more Paper Cut, draw 2 cards. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -2983,7 +2985,7 @@
               },
               {
                 "verb": "heal",
-                "amount": 2,
+                "amount": 3,
                 "target": "self"
               }
             ]
@@ -3000,11 +3002,11 @@
       "Recovery",
       "Scorch Answer"
     ],
-    "designIntent": "Breathe before submitting the breathing request: put out 2 Scorch or recover 2 HP.",
+    "designIntent": "Breathe before submitting the breathing request: put out 2 Scorch or recover 3 HP.",
     "weakness": "One option; healing is capped by maximum HP and limited once per turn.",
-    "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 2 HP.",
-    "cost": 3,
-    "text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 2 HP. Once per turn.",
+    "example": "Carrying 2 Scorch, choose to remove both; otherwise recover 3 HP.",
+    "cost": 4,
+    "text": "As you play this: choose one: remove 2 Scorch from yourself; or heal 3 HP. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -3012,15 +3014,16 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 1.7,
+          "base": 2,
           "conditionFactor": 1,
-          "total": 1.7
+          "total": 2
         }
       ],
-      "total": 2.7,
-      "marketEquivalent": 3,
-      "arithmetic": "1 base + 0 stat + 0 zone + 1.7 effects = 2.7 -> 3",
-      "printedAcquisitionCost": 3
+      "crossFamilyPremium": 0.5,
+      "total": 3.5,
+      "marketEquivalent": 4,
+      "arithmetic": "1 base + 0 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+      "printedAcquisitionCost": 4
     }
   }
 ]

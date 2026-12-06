@@ -134,7 +134,7 @@ section 3, priced by section 5. Add a short list of any new verb, condition or s
 definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
 rather than inventing a one-off; that is the conversation we want to have before it is printed.
 
-## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R22)
+## 8. Lead rulings for the Second Printing rewrite (2026-12-06, R1–R26)
 
 These rulings amend sections 3 and 5 for the current Second Printing. `redesign/shared-effects/standard.mjs` enforces
 them; the batch builders cannot produce a card that breaks them.
@@ -191,6 +191,14 @@ them; the batch builders cannot produce a card that breaks them.
 - **Keyword Reimburse (price 1).** "Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more
   damage, recover 1 HP)." Shared once per round across all Reimburse sources; no benefit from direct damage, a Block or
   pre-Barrier damage. The engine has no limit shared across catalogs yet, so only one Reimburse catalog is allowed.
+- **R23 Persistent self-state is player-controlled.** For R5/R12, free Hands, your own equipped Weapon/Gear/Armor and
+  "N or more cards in hand" on your own turn do not make cheap draw conditional. Use them to gate non-draw effects, or
+  price the draw as unconditional (cost 4 or more).
+- **R24 Cross-family, Katas.** A Kata that gives Barrier or Guard, or heals, pays the +0.5 premium.
+- **R25 Card-making Katas.** Unconditional card-making Katas (draw, search, recovery, Rush Order) are capped at about one
+  in five Katas; Katas needing three Attacks this turn are capped at three.
+- **R26 Katas and Laminate.** New Katas do not give Laminate: a Kata plays before your Attacks, so your next Hit tears it.
+  The two existing ones say they are best played after your last Attack.
 - **Physical tags** (Punch, Hand, Kick, Leg, Elbow, Knee, Palm, Headbutt, Improvised, Unarmed, Jump, Spin, Sweep, Thrust,
   Head, Strike, Push, Guard, Parry, Dodge) are kept: Learned Combos, fighters and engine code read them.
 - **Durations.** Guard and Power modifiers adapt this strike (or the next Attack this turn) only. A longer Guard

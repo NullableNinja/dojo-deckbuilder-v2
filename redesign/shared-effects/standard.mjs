@@ -128,7 +128,7 @@ export function compile(card){
   return {...common,action:'conditional',target:'self',then:a.do.map(compileEffect)};
  })];
 }
-// Lead rulings R1-R21 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
+// Lead rulings R1-R26 (2026-12-06) are recorded in docs/card-writing-guidelines.md section 8.
 const familyBase={Attack:0,Defense:0,Kata:1,Weapon:1}; // R1: Attack/Defense base 0. R18: Kata base 1. R22: Weapon base 1 (provisional).
 const opponentsTurn=card=>['Defense','Reaction Item'].includes(card?.subtype);
 // R6/R13: hard conditions. On the opponent's turn the hand is nearly full, so a small-hand condition is hard there.
@@ -156,7 +156,9 @@ function effectPrice(e,card,a,provisional={}){
 export const renewable=e=>e.verb==='chooseOne'?e.options.some(renewable):['draw','gainFocus','heal','ready','returnFromDiscard','searchDeck'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 const drawLike=e=>e.verb==='chooseOne'?e.options.some(drawLike):['draw','searchDeck','returnFromDiscard'].includes(e.verb)||(e.verb==='applyStatus'&&e.status==='Rush Order'&&(e.target??'self')==='self');
 // R14: +0.5 once when a card does another family's job: an Attack that gives Barrier or Guard, a Defense that draws or loots.
-const crossFamily=card=>card.abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>card.subtype==='Attack'?e.verb==='modifyGuard'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self'):card.subtype==='Defense'?drawLike(e)||['gainFocus','destroyJunk'].includes(e.verb):false); // R20: Focus and Junk removal on a Defense too.
+const crossFamily=card=>card.abilities.flatMap(a=>a.do).flatMap(e=>e.verb==='chooseOne'?e.options:[e]).some(e=>card.subtype==='Attack'?e.verb==='modifyGuard'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self'):card.subtype==='Defense'?drawLike(e)||['gainFocus','destroyJunk'].includes(e.verb) // R20: Focus and Junk removal on a Defense too.
+ :card.subtype==='Kata'?e.verb==='modifyGuard'||e.verb==='heal'||(e.verb==='applyStatus'&&e.status==='Barrier'&&(e.target??'self')==='self') // R24
+ :false);
 const tidy=n=>Math.round(n*1000)/1000;
 // R16: the published starters keep the prices they were printed with (the pre-ruling formula).
 function frozenStarterCostCheck(card){
@@ -188,8 +190,9 @@ export function costCheck(card){
  return {base,stat,zone,effects,...(keywordPrice?{keywords:card.keywords,keywordPrice}:{}),...(cross?{crossFamilyPremium:cross}:{}),total:raw,marketEquivalent:rounded,arithmetic:`${base} base + ${stat} ${equipment?'lasting Attack Bonus':'stat'} + ${zone} zone + ${effectTotal} effects${keywordPrice?' + '+keywordPrice+' '+card.keywords.join(', '):''}${cross?' + 0.5 cross-family':''}${premium?' + '+premium+' provisional scope premium':''} = ${raw} -> ${rounded}`,printedAcquisitionCost:rounded,...(card.pricingException?{exception:card.pricingException,provisionalPrices:provisional,...(premium?{provisionalScopePremium:premium}:{}),publishedFormulaComplete:false}:{})};
 }
 // R5/R12: a draw counts as conditional only through a trigger or condition the player does not control.
-const playerControlled=c=>c.is==='firstAttackThisTurn'||(c.is==='attacksThisTurn'&&c.amount<=2);
-const drawIsConditional=a=>['onHit','onBlock'].includes(a.when)||(a.if??[]).some(c=>!playerControlled(c));
+// R23: persistent self-state also counts as player-controlled: free Hands, your own equipped items, a large hand on your own turn.
+const playerControlled=(c,card)=>c.is==='firstAttackThisTurn'||(c.is==='attacksThisTurn'&&c.amount<=2)||c.is==='freeHands'||(c.is==='hasEquipment'&&(c.target??'self')==='self')||(c.is==='handSizeAtLeast'&&!opponentsTurn(card));
+const drawIsConditional=(a,card)=>['onHit','onBlock'].includes(a.when)||(a.if??[]).some(c=>!playerControlled(c,card));
 export function validate(card){
  assert.ok(card.catalogId&&card.name&&card.type&&card.subtype,'Card identity incomplete');
  assert.ok(Array.isArray(card.abilities),'Abilities must be explicit data');
@@ -234,7 +237,7 @@ export function validate(card){
  // R21: never leave about 0.75+ Focus on the table to rounding; spend the slack or trim to the lower whole number.
  if(!card.starterCopies&&priced.total!==undefined){const fraction=tidy(priced.total-Math.floor(priced.total));assert.ok(fraction===0||fraction>=.25,'R21: price '+priced.total+' rounds up by '+tidy(1-fraction)+'; spend the slack or trim: '+card.catalogId);}
  // R5: Rush Order and other card draw are never unconditional on a card costing 3 or less.
- if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a)&&a.do.some(drawLike)),'R5/R12: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
+ if(!card.starterCopies&&priced.marketEquivalent<=3)assert.ok(!card.abilities.some(a=>!drawIsConditional(a,card)&&a.do.some(drawLike)),'R5/R12/R23: unconditional card draw on a cost-3-or-less card: '+card.catalogId);
  const effectProgram=compile(card),blockers=card.subtype==='Junk'?[]:inspectProgram(effectProgram);
  return {text:rulesText(card),effectProgram,costCheck:priced,runtime:{status:card.subtype==='Junk'?'core-rule-only':blockers.length?'blocked':'interpreter-supported',blockers,behavioralTrials:'not run'}};
 }

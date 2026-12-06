@@ -32,8 +32,8 @@ const packCard=id=>read('../../content/editions/second-printing/cards.json').car
 function equip(game,player,id){const card=data.byId.get(id)??packCard(id);assert.ok(card,id);const c=game.cardInstance(card);player.equipment.push(c);return c;}
 const nextPower=game=>event(game).breakdown.attackParts.find(p=>p.label==='Next Attack')?.value??0;
 
-test('R17 free Hands: the expense account draws 1 and prepares +2 with both Hands free, nothing behind a two-Handed Weapon',()=>{
- for(const armed of [false,true]){const {game,me}=setup();if(armed)equip(game,me,'DDB-WPN-CORE-001');const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-016');assert.equal(me.hand.length,hand+(armed?0:1),String(armed));playAttack(game,me,JAB);assert.equal(nextPower(game),armed?0:2);}
+test('R17 free Hands: the expense account gives 1 Focus and +3 with both Hands free, nothing behind a two-Handed Weapon',()=>{
+ for(const armed of [false,true]){const {game,me}=setup();if(armed)equip(game,me,'DDB-WPN-CORE-001');const focus=me.focus;playKata(game,me,'DDB-KAT-CORE-016');assert.equal(me.focus,focus+1+(armed?0:1),String(armed));playAttack(game,me,JAB);assert.equal(nextPower(game),armed?0:3);}
 });
 test('R17 free Hands: a one-Handed Weapon still leaves a free Hand for the provisional seminar',()=>{
  const {game,me,them}=setup();equip(game,me,'DDB-WPN-CORE-003');playKata(game,me,'DDB-KAT-CORE-046');assert.equal(game.statusStacks(them,'Crumpled'),1);them.def=50;playAttack(game,me,JAB);assert.equal(nextPower(game),2);
@@ -53,16 +53,16 @@ test('the parked Gear pays 2 Focus only with a Gear equipped',()=>{
 test('the zoning permit asks its player and records the chosen zone',()=>{
  const {game,me,them}=setup();playKata(game,me,'DDB-KAT-CORE-026',{pick:/Low/});assert.equal(stapledZone(game.sp().ledger,them.id),'Low');
 });
-test('Collate-style setup: the second cup draws 1 and prepares +3',()=>{
- const {game,me}=setup();const hand=me.hand.length;playKata(game,me,'DDB-KAT-CORE-052');assert.equal(me.hand.length,hand+1);playAttack(game,me,JAB);assert.equal(nextPower(game),3);
+test('the second cup gives 1 Focus and prepares +3',()=>{
+ const {game,me}=setup();const focus=me.focus;playKata(game,me,'DDB-KAT-CORE-052');assert.equal(me.focus,focus+2);playAttack(game,me,JAB);assert.equal(nextPower(game),3);
 });
 test('the peaceful retirement removes your Paper Cut before later Attack plays',()=>{
- const {game,me}=setup();game.giveStatus(me,'Paper Cut',2);me.hp=20;playKata(game,me,'DDB-KAT-CORE-027');assert.equal(game.statusStacks(me,'Paper Cut'),0);assert.equal(me.hp,21);
+ const {game,me}=setup();game.giveStatus(me,'Paper Cut',2);me.hp=20;playKata(game,me,'DDB-KAT-CORE-027');assert.equal(game.statusStacks(me,'Paper Cut'),0);assert.equal(me.hp,22);
 });
 test('persistent knocking deals 1 direct damage and prepares +1',()=>{
  const {game,me,them}=setup();const hp=them.hp;playKata(game,me,'DDB-KAT-CORE-040');assert.equal(them.hp,hp-1);playAttack(game,me,JAB);assert.equal(nextPower(game),1);
 });
 test('rotate the in-trays discards 2 for 2 Crumpled, and graduation needs three Attacks',()=>{
  const a=setup();give(a.game,a.me,JUNK);give(a.game,a.me,JUNK);const hand=a.me.hand.length;playKata(a.game,a.me,'DDB-KAT-CORE-058');assert.equal(a.me.hand.length,hand-2);assert.equal(a.game.statusStacks(a.them,'Crumpled'),2);assert.equal(a.game.checkInvariants().length,0);
- const b=setup();for(let i=0;i<3;i++)playAttack(b.game,b.me,SHIN);playKata(b.game,b.me,'DDB-KAT-CORE-048');assert.equal(b.game.statusStacks(b.them,'Crumpled'),1);
+ const b=setup();for(let i=0;i<3;i++)playAttack(b.game,b.me,SHIN);const before=b.me.hand.length;playKata(b.game,b.me,'DDB-KAT-CORE-048');assert.equal(b.me.hand.length,before+2);playAttack(b.game,b.me,JAB);assert.equal(nextPower(b.game),3);
 });
