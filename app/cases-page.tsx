@@ -37,6 +37,13 @@ function Briefing({ file }: { file: CaseFile }) {
   </section>;
 }
 
+/** On a phone the briefing sits below the folders: bring it up after a case is picked. */
+function showBriefing() {
+  if (!window.matchMedia("(max-width: 760px)").matches) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.requestAnimationFrame(() => document.querySelector(".case-briefing")?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
+}
+
 export default function CasesPage() {
   const [progress] = useState(readCaseProgress);
   const firstOpen = CASE_FILES.findIndex((file, index) => caseOpen(index, progress) && !progress[file.id]?.closed);
@@ -47,7 +54,7 @@ export default function CasesPage() {
     <ol className="case-folders">{CASE_FILES.map((file, index) => {
       const open = caseOpen(index, progress);
       const entry = progress[file.id];
-      return <li key={file.id}><button type="button" disabled={!open} aria-pressed={chosen === index} className={`case-folder${entry?.closed ? " is-closed" : ""}${open ? "" : " is-sealed"}${chosen === index ? " is-chosen" : ""}`} onClick={() => setChosen(index)}>
+      return <li key={file.id}><button type="button" disabled={!open} aria-pressed={chosen === index} className={`case-folder${entry?.closed ? " is-closed" : ""}${open ? "" : " is-sealed"}${chosen === index ? " is-chosen" : ""}`} onClick={() => { setChosen(index); showBriefing(); }}>
         <span className="case-folder-number">Case {file.number}</span>
         <b>{file.title}</b>
         <span className="case-folder-bosses" aria-hidden="true">{file.bosses.map((id) => { const boss = byId.get(id); return <img key={id} src={boss ? fighterIllustrationUrl(boss) ?? artistUrl(boss) : undefined} alt="" />; })}</span>
