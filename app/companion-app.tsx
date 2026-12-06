@@ -458,6 +458,9 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
   }, [initialTab, initialQuery]);
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const [topic, setTopic] = useState("");
+  // Phones list the rulings by title; "Read the ruling" opens one (a search shows them all in full).
+  const [readRulings, setReadRulings] = useState<Set<string>>(() => new Set());
+  const toggleRuling = (id: string) => setReadRulings((current) => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const pushToast = usePaperToast();
   const rulings = OFFICIAL_RULINGS.filter((entry) => (!topic || entry.tag === topic) && (!normalizedQuery || Object.values(entry).join(" ").toLocaleLowerCase().includes(normalizedQuery)));
   const copyCitation = async (entry: OfficialRuling) => {
@@ -503,11 +506,11 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
       <section className="priority-panel"><div><span className="eyebrow">Rule priority</span><h2>When two things disagree</h2><p>Use this order. Stop as soon as the conflict is resolved.</p></div><ol>{RULE_PRIORITY.map((rule, index) => <li key={rule}><span>{index + 1}</span>{rule}</li>)}</ol></section>
       <section className="ruling-list-section"><div className="rulings-heading"><div><span className="eyebrow">Official clarifications</span><h2>{OFFICIAL_RULINGS.length} current rulings</h2></div></div>
         <div className="docket-topics" role="group" aria-label="Settle a dispute by topic"><span>Settle a dispute about</span>{["", ...RULING_TOPICS].map((entry) => <button type="button" key={entry || "all"} aria-pressed={topic === entry} onClick={() => setTopic(entry)}>{entry || "Anything"}<small>{entry ? OFFICIAL_RULINGS.filter((ruling) => ruling.tag === entry).length : OFFICIAL_RULINGS.length}</small></button>)}</div>
-        {rulings.length ? <div className="ruling-list docket">{rulings.map((entry) => <article className="docket-slip" key={entry.id}>
+        {rulings.length ? <div className="ruling-list docket">{rulings.map((entry) => { const full = Boolean(normalizedQuery) || readRulings.has(entry.id); return <article className={`docket-slip${full ? " is-full" : ""}`} key={entry.id}>
           <span className="docket-tab">{entry.tag}</span>
-          <div className="docket-body"><small>{entry.id}</small><h3>{entry.title}</h3><p>{entry.ruling}</p></div>
+          <div className="docket-body"><small>{entry.id}</small><h3>{entry.title}</h3><p id={`ruling-text-${entry.id}`}>{entry.ruling}</p>{!normalizedQuery && <button type="button" className="docket-read" aria-expanded={full} aria-controls={`ruling-text-${entry.id}`} onClick={() => toggleRuling(entry.id)}>{full ? "Show less" : "Read the ruling"}</button>}</div>
           <div className="docket-side"><strong className="docket-stamp" aria-label={entry.filed}>{entry.filed.replace(/^Filed\s*/i, "")}<small>Filed</small></strong><button type="button" className="docket-cite" onClick={() => void copyCitation(entry)} aria-label={`Copy citation for ${entry.id}`}>Cite</button></div>
-        </article>)}</div> : <div className="empty-state"><strong>No official ruling found.</strong><p>Try a shorter term, pick another topic, or switch to House Rules for optional variants.</p></div>}</section>
+        </article>; })}</div> : <div className="empty-state"><strong>No official ruling found.</strong><p>Try a shorter term, pick another topic, or switch to House Rules for optional variants.</p></div>}</section>
       <section className="judge-procedure"><div><span className="step-stamp">?</span><h2>The two-minute table judge</h2></div><ol>{TABLE_JUDGE_STEPS.map((step) => <li key={step}>{step}</li>)}</ol></section>
     </> : <>
       <section className="house-grid">{variants.map((entry, index) => { const support = entry; return <button className="paper-stack interactive-paper" onClick={() => navigate({ page: "rulings", tab: "house", query: entry.name })} key={entry.name}><span>{String(index + 1).padStart(2, "0")}</span><small>{entry.category}</small><h2>{entry.name}</h2><p>{entry.summary || entry.rule}</p>{support?.quickDuel.status === "supported" && <span className="variant-playtest-badge">Quick Duel option</span>}<b>Open full variant →</b></button>; })}</section>
