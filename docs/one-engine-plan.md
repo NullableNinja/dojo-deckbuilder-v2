@@ -128,7 +128,9 @@ parts of E-T8, E-A1, E-D8, E-E3, E-X19):
   statuses are read.
 
 With the two passes above and the table-option changes on `main` (`28c8388a8cfb253c91af935b`), the
-Quick Duel fingerprint is now `28bbde920723dc2a96d66806`.
+Quick Duel fingerprint was then `28bbde920723dc2a96d66806`. Re-measured on Dec 6 at `82a4381` (200 games,
+`npm run engine:fingerprint`): `faa460963bf8e556baf2bbbc`. The change came from work before the card-gap fixes below,
+which did not move it.
 
 Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests in `tests/engine-card-gaps.test.mjs`):
 
