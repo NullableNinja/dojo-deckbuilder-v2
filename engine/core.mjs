@@ -2750,7 +2750,9 @@ export class Game {
     const reversal = Boolean(action.reversal);
     const zoneOptions = this.attackZoneOptions(attacker, card, { defender, reversal });
     this.removeStatus(attacker, "untargetable");
-    if (!action.zone && zoneOptions.length > 1) return this.offerChoice({ kind: "attack-zone", playerId, cardId: card.instanceId, targetId: defenderId, ...(reversal ? { reversal: true } : {}), options: zoneOptions.map(({ zone }) => ({ id: zone, label: zone })) });
+    // The rest of the action (anything already settled before the zone, such as a choice made as the card was played)
+    // rides along, so picking the zone resumes the same Attack instead of asking those questions again.
+    if (!action.zone && zoneOptions.length > 1) return this.offerChoice({ kind: "attack-zone", playerId, cardId: card.instanceId, targetId: defenderId, ...(reversal ? { reversal: true } : {}), attackAction: action, options: zoneOptions.map(({ zone }) => ({ id: zone, label: zone })) });
     const paidOption = action.zoneCostPaid ? { zone: action.zone, grant: "character.discardToChangeDeclaredZone", cost: "discard" } : null;
     // A `zone` must be one this Attack may be declared in (printed or granted).
     const zoneOption = paidOption ?? zoneOptions.find((option) => option.zone === (action.zone ?? zoneOptions[0]?.zone)) ?? (zoneOptions.length ? null : { zone: action.zone ?? card.zone, grant: null });
@@ -3040,7 +3042,7 @@ export class Game {
       this.pendingChoice = null; return true;
     }
     if (pending.kind === "reaction") return this.resolveReactionChoice(pending, selected);
-    if (pending.kind === "attack-zone") { const card = this.cardByInstance(pending.playerId, pending.cardId); this.pendingChoice = null; return this.beginAttack(pending.playerId, card, { zone: selected, targetId: pending.targetId, reversal: Boolean(pending.reversal) }); }
+    if (pending.kind === "attack-zone") { const card = this.cardByInstance(pending.playerId, pending.cardId); this.pendingChoice = null; return this.beginAttack(pending.playerId, card, { ...(pending.attackAction ?? {}), zone: selected, targetId: pending.targetId, reversal: Boolean(pending.reversal) }); }
     const attacker = this.players[pending.attackerId]; const defender = this.players[pending.playerId]; const card = this.cardByInstance(pending.attackerId, pending.cardId); const defense = selected === "pass" ? null : defender.hand.find((candidate) => candidate.instanceId === selected); this.pendingChoice = null; return Boolean(this.resolveAttack(attacker, defender, card, { defenseCard: defense, zone: pending.zone, reactionPrevention: pending.reactionPrevention ?? 0, reactionAttackModifier: pending.reactionAttackModifier ?? 0, reactionDefense: pending.reactionDefense ?? 0, reversal: Boolean(pending.reversal), declared: Boolean(pending.declared), openWindows: true, strike: pending.strike ?? {} }));
   }
 
