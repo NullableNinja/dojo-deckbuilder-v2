@@ -9079,7 +9079,6 @@
         ],
         "statuses": [],
         "conditions": [
-          "attackZone",
           "strikeRole"
         ],
         "resolvers": []
@@ -14670,8 +14669,7 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "modifyAttackPower"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -14901,6 +14899,7 @@
           "Wet Floor"
         ],
         "conditions": [
+          "attackZone",
           "hasStatus"
         ],
         "resolvers": []
@@ -15085,12 +15084,9 @@
           "self"
         ],
         "statuses": [
-          "Scorch",
-          "Wet Floor"
+          "Scorch"
         ],
-        "conditions": [
-          "hasStatus"
-        ],
+        "conditions": [],
         "resolvers": []
       }
     },
@@ -15238,7 +15234,9 @@
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -15285,8 +15283,7 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "heal"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -15759,8 +15756,7 @@
         "actions": [
           "applyStatus",
           "choice",
-          "conditional",
-          "modifyAttackPower"
+          "conditional"
         ],
         "targets": [
           "opponent",
@@ -16375,6 +16371,7 @@
         ],
         "statuses": [],
         "conditions": [
+          "firstAttack",
           "missingHP",
           "sourceStrikeHPDamage"
         ],

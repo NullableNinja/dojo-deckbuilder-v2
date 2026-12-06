@@ -256,9 +256,9 @@ them; the batch builders cannot produce a card that breaks them.
   (Dec 6): Weapon 3.25 per point and rider ×2.25; Armor one zone 1.25 and ×2, two zones 2.5 and ×2.5, every zone 5 and
   ×3 (capped at Gear's ×3). Band: at most 7 for a Common and 8 for a Rare. R21 is read at this price and at the Wear
   price (R46), and the validator refuses a Weapon or Armor that fails either check or the band; R32 is judged at this
-  price. To trim, a Weapon
-  or Armor may print Focus Value 0 (R28, −0.5): it is an investment kept all match, so it may bring no Focus when
-  equipped.
+  price. To trim, a Weapon or Armor may print Focus Value 0 (R28, −0.5): it is an investment kept all match, so it may
+  bring no Focus when equipped. Rewrite only a card that fails a check at the frozen table; a card that passes keeps its
+  rules.
 - **R46 Wear price.** Derived, never authored: the price a table pays under the Durability house rule, printed beside
   the permanent one (`costByHouseRule.durability`; `fpCostByHouseRule` in the edition pack, which the engine charges
   while the rule is on). It is the R22/R27/R33/R39 price, except that Quality's multiplier never prices a stat point

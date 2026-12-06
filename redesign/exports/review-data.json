@@ -17602,7 +17602,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
         "flavor": "The handle is intact. The relationship is not.",
         "tags": [
           "Weapon",
@@ -17610,7 +17610,7 @@
         ],
         "archetypes": [
           "Scorch",
-          "Combo"
+          "Weapon"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
         "limitLabel": "NO LIMIT",
@@ -17620,10 +17620,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch, and the caffeine puts +1 on your next Attack.",
-        "weakness": "Only Mid Hits; Scorch can be cleansed; the +1 expires at Hide.",
+        "decision": "The handle is intact, the relationship is not: a Mid Hit splashes hot coffee for a Scorch.",
+        "weakness": "Only Mid Hits; Scorch can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Mid Hit gives 1 Scorch; your next Attack this turn gets +1 first-strike Power.",
+        "example": "A Mid Hit gives 1 Scorch.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -17656,12 +17656,6 @@
                 "target": "opponent",
                 "amount": 1,
                 "status": "Scorch"
-              },
-              {
-                "action": "modifyAttackPower",
-                "target": "self",
-                "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -17761,13 +17755,6 @@
                 "amount": 1,
                 "target": "opponent",
                 "status": "Scorch"
-              },
-              {
-                "verb": "modifyAttackPower",
-                "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -17782,15 +17769,15 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 2.7
+              "total": 2.025
             }
           ],
-          "total": 6.95,
+          "total": 6.275,
           "marketEquivalent": 7,
-          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
           "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
@@ -17801,15 +17788,15 @@
               "effects": [
                 {
                   "when": "onHit",
-                  "base": 2,
+                  "base": 1.5,
                   "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 1.8
+                  "total": 1.35
                 }
               ],
-              "total": 4.8,
+              "total": 4.35,
               "marketEquivalent": 5,
-              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
               "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
@@ -40230,7 +40217,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
         "flavor": "One end creates the incident. The other bills for cleanup.",
         "tags": [
           "Weapon",
@@ -40249,10 +40236,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "One end creates the incident, the other bills for cleanup: every Hit spills the floor, and Hits on a wet floor pay a card.",
+        "decision": "One end creates the incident, the other bills for cleanup: Low Hits spill the floor, and Hits on a wet floor pay a card.",
         "weakness": "It occupies both Hands; the draw is limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
+        "example": "A Low Hit gives Wet Floor, and that Wet Floor already satisfies the draw condition, so the same Hit draws 1 (once per turn).",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -40271,6 +40258,12 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "attackZone",
+                "value": "Low"
+              }
+            ],
             "action": "conditional",
             "target": "self",
             "then": [
@@ -40394,6 +40387,12 @@
         "abilities": [
           {
             "when": "onHit",
+            "if": [
+              {
+                "is": "attackZone",
+                "zone": "Low"
+              }
+            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -40433,9 +40432,9 @@
             {
               "when": "onHit",
               "base": 1,
-              "conditionFactor": 0.8,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 1.8
+              "total": 1.35
             },
             {
               "when": "onHit",
@@ -40445,9 +40444,9 @@
               "total": 1.35
             }
           ],
-          "total": 6.9,
+          "total": 6.45,
           "marketEquivalent": 7,
-          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 3.15 effects = 6.9 -> 7",
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
           "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
@@ -40459,9 +40458,9 @@
                 {
                   "when": "onHit",
                   "base": 1,
-                  "conditionFactor": 0.8,
+                  "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 1.2
+                  "total": 0.9
                 },
                 {
                   "when": "onHit",
@@ -40471,9 +40470,9 @@
                   "total": 0.9
                 }
               ],
-              "total": 4.6,
+              "total": 4.3,
               "marketEquivalent": 5,
-              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 2.1 effects = 4.6 -> 5",
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
               "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
@@ -52830,10 +52829,10 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Extension-Cord Nunchaku",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Wet Floor, give the opponent 1 Scorch.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
         "flavor": "The warranty explicitly excludes becoming the circuit.",
         "tags": [
           "Weapon",
@@ -52841,7 +52840,7 @@
         ],
         "archetypes": [
           "Scorch",
-          "Spill Payoff"
+          "Weapon"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
         "limitLabel": "NO LIMIT",
@@ -52851,10 +52850,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The warranty excludes becoming the circuit: Hits on an opponent standing on a Wet Floor leave a Scorch.",
-        "weakness": "It occupies both Hands; it needs existing Wet Floor; Scorch shares one two-Honor timer and can be cleansed.",
+        "decision": "The warranty excludes becoming the circuit: every Hit leaves a Scorch.",
+        "weakness": "It occupies both Hands; Scorch shares one two-Honor timer and can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Hit an opponent on a Wet Floor: give 1 Scorch; reapplying refreshes the timer.",
+        "example": "A Hit gives 1 Scorch; reapplying refreshes the timer.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -52873,15 +52872,6 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
-            "conditions": [
-              {
-                "kind": "hasStatus",
-                "target": "opponent",
-                "status": "Wet Floor",
-                "amount": 1,
-                "operator": ">="
-              }
-            ],
             "action": "conditional",
             "target": "self",
             "then": [
@@ -52955,7 +52945,7 @@
         "artVersion": "ddb-wpn-core-021__art-v2.png",
         "zone": "—",
         "costByHouseRule": {
-          "durability": 4
+          "durability": 5
         },
         "fullRail": [
           {
@@ -52977,13 +52967,6 @@
         "abilities": [
           {
             "when": "onHit",
-            "if": [
-              {
-                "is": "targetHasStatus",
-                "status": "Wet Floor",
-                "amount": 1
-              }
-            ],
             "do": [
               {
                 "verb": "applyStatus",
@@ -53005,15 +52988,15 @@
             {
               "when": "onHit",
               "base": 1.5,
-              "conditionFactor": 0.6,
+              "conditionFactor": 0.8,
               "lifetimeFactor": 2.25,
-              "total": 2.025
+              "total": 2.7
             }
           ],
-          "total": 5.775,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 5.775 -> 6",
-          "printedAcquisitionCost": 6,
+          "total": 6.45,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+          "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
               "base": 0.5,
@@ -53024,15 +53007,15 @@
                 {
                   "when": "onHit",
                   "base": 1.5,
-                  "conditionFactor": 0.6,
+                  "conditionFactor": 0.8,
                   "lifetimeFactor": 1.5,
-                  "total": 1.35
+                  "total": 1.8
                 }
               ],
-              "total": 3.85,
-              "marketEquivalent": 4,
-              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 3.85 -> 4",
-              "printedAcquisitionCost": 4,
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
             }
@@ -65110,7 +65093,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "flavor": "Today's defense has been moved into tomorrow's folder.",
         "tags": [
           "Weapon",
@@ -65129,10 +65112,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Today’s defense moved into tomorrow’s folder: a Hit finds a Defense for their turn, once per turn.",
-        "weakness": "Limited once per turn; the search takes at most one Defense and does not reshuffle.",
+        "decision": "Today’s defense moved into tomorrow’s folder: the opening Hit finds a Defense for their turn.",
+        "weakness": "Only the first Attack’s Hit; the search takes at most one Defense and does not reshuffle.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "An Attack Hits: look at the top 3 cards and take a Defense.",
+        "example": "Your first Attack Hits: look at the top 3 cards and take a Defense.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -65151,6 +65134,12 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
             "limit": {
               "per": "turn",
               "count": 1,
@@ -65268,6 +65257,11 @@
         "abilities": [
           {
             "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
             "do": [
               {
                 "verb": "searchDeck",
@@ -65291,14 +65285,14 @@
             {
               "when": "onHit",
               "base": 1.5,
-              "conditionFactor": 0.8,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 2.7
+              "total": 2.025
             }
           ],
-          "total": 6.95,
+          "total": 6.275,
           "marketEquivalent": 7,
-          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
           "printedAcquisitionCost": 7,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
@@ -65315,14 +65309,14 @@
                 {
                   "when": "onHit",
                   "base": 1.5,
-                  "conditionFactor": 0.8,
+                  "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 1.8
+                  "total": 1.35
                 }
               ],
-              "total": 4.8,
+              "total": 4.35,
               "marketEquivalent": 5,
-              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
               "printedAcquisitionCost": 5,
               "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
               "provisionalPrices": {
@@ -67731,7 +67725,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch. When your Attack Hits: if the opponent has an equipped Armor, heal 1 HP. Once per turn.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch.",
         "flavor": "In an emergency, open the cabinet. The cabinet disagrees.",
         "tags": [
           "Weapon",
@@ -67741,18 +67735,18 @@
           "Anti-Armor",
           "Scorch"
         ],
-        "triggerLabel": "WHILE EQUIPPED / ON HIT / ON HIT",
-        "limitLabel": "NO LIMIT · ONCE / TURN",
+        "triggerLabel": "WHILE EQUIPPED / ON HIT",
+        "limitLabel": "NO LIMIT",
         "artFile": "ddb-wpn-core-029__art-v2.png",
         "artBrief": "A blunt fire-door hatchet catches the seam of one cardboard armor panel, leaving a single ember-shaped paper tab; a Focus token rests in a safety dish and adjacent panels stay intact. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch, and the first-aid kit in the same cabinet patches you up for 1 HP.",
-        "weakness": "It needs equipped Armor on the opponent; the healing is capped by maximum HP and limited once per turn.",
+        "decision": "In an emergency open the cabinet: Hits on an armored opponent leave a Scorch.",
+        "weakness": "It needs equipped Armor on the opponent.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Hit an opponent wearing Armor: give 1 Scorch and recover 1 HP.",
+        "example": "Hit an opponent wearing Armor: give 1 Scorch.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -67786,32 +67780,6 @@
                 "target": "opponent",
                 "amount": 1,
                 "status": "Scorch"
-              }
-            ]
-          },
-          {
-            "id": "shared-ability-2",
-            "trigger": "onHit",
-            "conditions": [
-              {
-                "kind": "hasEquipment",
-                "target": "opponent",
-                "value": "Armor"
-              }
-            ],
-            "limit": {
-              "per": "turn",
-              "count": 1,
-              "scope": "playerAndCatalog",
-              "ability": "shared-ability-2"
-            },
-            "action": "conditional",
-            "target": "self",
-            "then": [
-              {
-                "action": "heal",
-                "target": "self",
-                "amount": 1
               }
             ]
           }
@@ -67914,24 +67882,6 @@
                 "status": "Scorch"
               }
             ]
-          },
-          {
-            "when": "onHit",
-            "if": [
-              {
-                "is": "hasEquipment",
-                "equipmentType": "Armor",
-                "target": "opponent"
-              }
-            ],
-            "do": [
-              {
-                "verb": "heal",
-                "amount": 1,
-                "target": "self"
-              }
-            ],
-            "limit": "oncePerTurn"
           }
         ],
         "sharedEffectsSource": "redesign/shared-effects/batches/05-weapons-ppr003-001-049.json",
@@ -67948,18 +67898,11 @@
               "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
               "total": 2.025
-            },
-            {
-              "when": "onHit",
-              "base": 0.5,
-              "conditionFactor": 0.6,
-              "lifetimeFactor": 2.25,
-              "total": 0.675
             }
           ],
-          "total": 6.95,
+          "total": 6.275,
           "marketEquivalent": 7,
-          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
           "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
@@ -67974,18 +67917,11 @@
                   "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
                   "total": 1.35
-                },
-                {
-                  "when": "onHit",
-                  "base": 0.5,
-                  "conditionFactor": 0.6,
-                  "lifetimeFactor": 1.5,
-                  "total": 0.45
                 }
               ],
-              "total": 4.8,
+              "total": 4.35,
               "marketEquivalent": 5,
-              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
               "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
@@ -109798,7 +109734,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Scorch.",
         "flavor": "The orange stamp authorizes one controlled escalation.",
         "tags": [
           "Weapon",
@@ -109806,7 +109742,7 @@
         ],
         "archetypes": [
           "Scorch",
-          "Combo"
+          "Weapon"
         ],
         "triggerLabel": "WHILE EQUIPPED / ON HIT",
         "limitLabel": "NO LIMIT",
@@ -109816,10 +109752,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch and put +1 on your next Attack.",
-        "weakness": "Only Low Hits; Scorch can be cleansed; the +1 expires at Hide.",
+        "decision": "The orange stamp authorizes one controlled escalation: Low Hits leave a Scorch.",
+        "weakness": "Only Low Hits; Scorch can be cleansed.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Low Hit gives 1 Scorch; your next Attack this turn gets +1 first-strike Power.",
+        "example": "A Low Hit gives 1 Scorch.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -109852,12 +109788,6 @@
                 "target": "opponent",
                 "amount": 1,
                 "status": "Scorch"
-              },
-              {
-                "action": "modifyAttackPower",
-                "target": "self",
-                "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
               }
             ]
           }
@@ -109957,13 +109887,6 @@
                 "amount": 1,
                 "target": "opponent",
                 "status": "Scorch"
-              },
-              {
-                "verb": "modifyAttackPower",
-                "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
               }
             ]
           }
@@ -109978,15 +109901,15 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 2.7
+              "total": 2.025
             }
           ],
-          "total": 6.95,
+          "total": 6.275,
           "marketEquivalent": 7,
-          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
           "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
@@ -109997,15 +109920,15 @@
               "effects": [
                 {
                   "when": "onHit",
-                  "base": 2,
+                  "base": 1.5,
                   "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 1.8
+                  "total": 1.35
                 }
               ],
-              "total": 4.8,
+              "total": 4.35,
               "marketEquivalent": 5,
-              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
               "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
@@ -115573,13 +115496,13 @@
         "sourceCategory": "Defense Equipment",
         "name": "Participation Trophy Shield",
         "type": "Armor",
-        "cost": 5,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; after normal Defense XP on a Hit",
         "slot": "1 Hand",
         "hands": 1,
         "armor": 1,
-        "zone": "High / Mid",
+        "zone": "Any",
         "triggerLabel": "WHILE EQUIPPED / ON HIDE",
         "limitLabel": "ONCE / TURN",
         "rail": [
@@ -115599,7 +115522,7 @@
             "role": "utility"
           }
         ],
-        "rules": "1 Hand. High / Mid Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
         "flavor": "The committee recognizes your continued attendance.",
         "tags": [
           "Armor"
@@ -115608,8 +115531,8 @@
           "Comeback",
           "Armor"
         ],
-        "decision": "The committee recognizes your continued attendance: High and Mid Armor DEF 1, and 1 HP back at Hide when you are badly hurt.",
-        "weakness": "Low strikes get past it; the healing needs half maximum HP or less; limited once per turn.",
+        "decision": "The committee recognizes your continued attendance: Armor DEF 1 everywhere, and 1 HP back at Hide when you are badly hurt.",
+        "weakness": "The healing needs half maximum HP or less; limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "At 12 of 25 HP, end your turn and recover to 13.",
         "artMode": "scene",
@@ -115698,8 +115621,7 @@
               "handler": "paperfu.armorContribution",
               "amount": 1,
               "zones": [
-                "High",
-                "Mid"
+                "Any"
               ],
               "scope": "whileEquipped",
               "component": "matchingArmorDEF",
@@ -115741,7 +115663,7 @@
         ],
         "artNeedsRevision": true,
         "costByHouseRule": {
-          "durability": 4
+          "durability": 5
         },
         "fullRail": [
           {
@@ -115782,8 +115704,8 @@
         "authoringStandard": "second-printing-shared-effects-01",
         "costCheck": {
           "base": 1,
-          "stat": 2.5,
-          "statPerPoint": 2.5,
+          "stat": 5,
+          "statPerPoint": 5,
           "zone": 0,
           "effects": [
             {
@@ -115794,15 +115716,15 @@
               "total": 0.9
             }
           ],
-          "total": 4.4,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 2.5 lasting Armor DEF (2.5 per point, never breaks) + 0 zone + 0.9 effects = 4.4 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 6.9,
+          "marketEquivalent": 7,
+          "arithmetic": "1 base + 5 lasting Armor DEF (5 per point, never breaks) + 0 zone + 0.9 effects = 6.9 -> 7",
+          "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
               "base": 1,
-              "stat": 1.75,
-              "statPerPoint": 1.75,
+              "stat": 2.5,
+              "statPerPoint": 2.5,
               "zone": 0,
               "effects": [
                 {
@@ -115813,10 +115735,10 @@
                   "total": 0.9
                 }
               ],
-              "total": 3.65,
-              "marketEquivalent": 4,
-              "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 3.65 -> 4",
-              "printedAcquisitionCost": 4,
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
             }
@@ -162165,7 +162087,7 @@
         "sourceCategory": "Defense Equipment",
         "name": "Three-Ring Binder Cuirass",
         "type": "Armor",
-        "cost": 5,
+        "cost": 6,
         "focus": 1,
         "timing": "Initiate · Equip and type choice; after a matching Yell play",
         "slot": "Chest",
@@ -162191,7 +162113,7 @@
             "role": "utility"
           }
         ],
-        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
         "flavor": "Three rings. One actual filing preference.",
         "tags": [
           "Armor",
@@ -162201,10 +162123,10 @@
           "Selection",
           "Armor"
         ],
-        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Mid Block files an Attack or a Defense into hand.",
-        "weakness": "The search needs a Mid Block with a Defense card; at most one card, limited once per turn.",
+        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+        "weakness": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Block a Mid strike with a Defense card, choose Defense, look at the top 3 cards and take one.",
+        "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A three-ring binder torso plate has three distinct plain tab shapes and accepts one chosen form while two fresh sheets emerge from its open edge.",
@@ -162398,10 +162320,6 @@
               {
                 "kind": "strikeRole",
                 "value": "defender"
-              },
-              {
-                "kind": "attackZone",
-                "value": "Mid"
               }
             ],
             "limit": {
@@ -162419,7 +162337,7 @@
         ],
         "artNeedsRevision": true,
         "costByHouseRule": {
-          "durability": 4
+          "durability": 5
         },
         "fullRail": [
           {
@@ -162441,12 +162359,6 @@
         "abilities": [
           {
             "when": "onBlock",
-            "if": [
-              {
-                "is": "attackZone",
-                "zone": "Mid"
-              }
-            ],
             "do": [
               {
                 "verb": "chooseOne",
@@ -162483,15 +162395,15 @@
             {
               "when": "onBlock",
               "base": 2,
-              "conditionFactor": 0.6,
+              "conditionFactor": 0.8,
               "lifetimeFactor": 2,
-              "total": 2.4
+              "total": 3.2
             }
           ],
-          "total": 4.65,
-          "marketEquivalent": 5,
-          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.4 effects = 4.65 -> 5",
-          "printedAcquisitionCost": 5,
+          "total": 5.45,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 3.2 effects = 5.45 -> 6",
+          "printedAcquisitionCost": 6,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
@@ -162507,15 +162419,15 @@
                 {
                   "when": "onBlock",
                   "base": 2,
-                  "conditionFactor": 0.6,
+                  "conditionFactor": 0.8,
                   "lifetimeFactor": 1.5,
-                  "total": 1.8
+                  "total": 2.4
                 }
               ],
-              "total": 3.8,
-              "marketEquivalent": 4,
-              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
-              "printedAcquisitionCost": 4,
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 2.4 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
               "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
               "provisionalPrices": {
                 "searchDeck": 1.5
@@ -184355,7 +184267,7 @@
         "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: gain 1 Focus. Once per turn.",
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Reimburse (once per round, when an Attack made with this Weapon hits for 2 or more damage, recover 1 HP). When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
         "flavor": "One small recovery, provided the impact has receipts.",
         "tags": [
           "Weapon",
@@ -184374,10 +184286,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Petty cash and a reimbursement desk in one letter opener: the first Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
-        "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus comes once per turn and needs a Hit.",
+        "decision": "Petty cash and a reimbursement desk in one letter opener: the opening Hit each turn draws 1 Focus from the tin, and every solid Hit of 2 or more files a 1-HP reimbursement once per round. The +1 edge helps small Attacks qualify.",
+        "weakness": "Reimburse needs an actual Hit of 2 or more HP after Guard and Barrier while you are below maximum HP; a Block, a 1-damage Hit or direct damage earns nothing, and it pays once per round. The Focus needs your first Attack to Hit.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Equipped, an Attack Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
+        "example": "Equipped, your first Attack of the turn Hits for 2: gain 1 Focus and recover 1 HP. A second qualifying Hit that round recovers nothing more; at full HP Reimburse waits for a Hit that can heal.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -184428,6 +184340,12 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
             "limit": {
               "per": "turn",
               "count": 1,
@@ -184527,6 +184445,11 @@
         "abilities": [
           {
             "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
             "do": [
               {
                 "verb": "gainFocus",
@@ -184548,18 +184471,18 @@
             {
               "when": "onHit",
               "base": 0.5,
-              "conditionFactor": 0.8,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 0.9
+              "total": 0.675
             }
           ],
           "keywords": [
             "Reimburse"
           ],
           "keywordPrice": 1.5,
-          "total": 6.65,
+          "total": 6.425,
           "marketEquivalent": 7,
-          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 0.9 effects + 1.5 Reimburse = 6.65 -> 7",
+          "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 0.675 effects + 1.5 Reimburse = 6.425 -> 7",
           "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
@@ -184571,18 +184494,18 @@
                 {
                   "when": "onHit",
                   "base": 0.5,
-                  "conditionFactor": 0.8,
+                  "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 0.6
+                  "total": 0.45
                 }
               ],
               "keywords": [
                 "Reimburse"
               ],
               "keywordPrice": 1,
-              "total": 4.6,
+              "total": 4.45,
               "marketEquivalent": 5,
-              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.6 effects + 1 Reimburse = 4.6 -> 5",
+              "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
               "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1

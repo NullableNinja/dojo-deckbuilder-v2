@@ -107,14 +107,14 @@
     {
       "catalogId": "DDB-DEQ-CORE-032",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 7,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": false,
       "costByHouseRule": {
-        "durability": 4
+        "durability": 5
       }
     },
     {
@@ -237,14 +237,14 @@
     {
       "catalogId": "DDB-DEQ-CORE-042",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "Armor DEF": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": true,
       "costByHouseRule": {
-        "durability": 4
+        "durability": 5
       }
     },
     {

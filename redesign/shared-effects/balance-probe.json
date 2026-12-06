@@ -25,49 +25,49 @@
   ],
   "baseline": {
     "matches": 8,
-    "seat0WinRate": 0.625
+    "seat0WinRate": 0.5
   },
   "families": {
     "Attack": {
       "cards": 83,
       "matches": 664,
-      "seat0WinRate": 0.7243975903614458,
+      "seat0WinRate": 0.7274096385542169,
       "averageCost": 3.96
     },
     "Defense": {
       "cards": 53,
       "matches": 424,
-      "seat0WinRate": 0.11556603773584906,
+      "seat0WinRate": 0.1179245283018868,
       "averageCost": 4.11
     },
     "Kata": {
       "cards": 68,
       "matches": 544,
-      "seat0WinRate": 0.17463235294117646,
+      "seat0WinRate": 0.1801470588235294,
       "averageCost": 3.25
     },
     "Weapon": {
       "cards": 69,
       "matches": 552,
-      "seat0WinRate": 0.6539855072463768,
-      "averageCost": 6.36
+      "seat0WinRate": 0.6612318840579711,
+      "averageCost": 6.38
     },
     "Defense Equipment": {
       "cards": 49,
       "matches": 392,
-      "seat0WinRate": 0.5612244897959183,
-      "averageCost": 5.08
+      "seat0WinRate": 0.5688775510204082,
+      "averageCost": 5.14
     },
     "Gear": {
       "cards": 26,
       "matches": 208,
-      "seat0WinRate": 0.6298076923076923,
+      "seat0WinRate": 0.6346153846153846,
       "averageCost": 3.77
     },
     "Consumable": {
       "cards": 71,
       "matches": 568,
-      "seat0WinRate": 0.38028169014084506,
+      "seat0WinRate": 0.36971830985915494,
       "averageCost": 1.9
     },
     "Reaction Item": {
@@ -327,7 +327,7 @@
       "catalogId": "DDB-ATK-CORE-036",
       "subtype": "Attack",
       "cost": 3,
-      "seat0WinRate": 0.625,
+      "seat0WinRate": 0.75,
       "unfinished": 0
     },
     {
@@ -586,7 +586,7 @@
       "catalogId": "DDB-ATK-PPR-002",
       "subtype": "Attack",
       "cost": 4,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
@@ -754,7 +754,7 @@
       "catalogId": "DDB-DEF-CORE-014",
       "subtype": "Defense",
       "cost": 5,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -908,7 +908,7 @@
       "catalogId": "DDB-DEF-CORE-036",
       "subtype": "Defense",
       "cost": 4,
-      "seat0WinRate": 0.125,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -1013,7 +1013,7 @@
       "catalogId": "DDB-DEF-PPR-001",
       "subtype": "Defense",
       "cost": 4,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -1034,7 +1034,7 @@
       "catalogId": "DDB-KAT-CORE-001",
       "subtype": "Kata",
       "cost": 4,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -1139,7 +1139,7 @@
       "catalogId": "DDB-KAT-CORE-016",
       "subtype": "Kata",
       "cost": 3,
-      "seat0WinRate": 0.125,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -1209,7 +1209,7 @@
       "catalogId": "DDB-KAT-CORE-026",
       "subtype": "Kata",
       "cost": 3,
-      "seat0WinRate": 0.125,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -1419,7 +1419,7 @@
       "catalogId": "DDB-KAT-CORE-056",
       "subtype": "Kata",
       "cost": 3,
-      "seat0WinRate": 0,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -1454,7 +1454,7 @@
       "catalogId": "DDB-KAT-CORE-061",
       "subtype": "Kata",
       "cost": 4,
-      "seat0WinRate": 0,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -1580,7 +1580,7 @@
       "catalogId": "DDB-WPN-CORE-014",
       "subtype": "Weapon",
       "cost": 7,
-      "seat0WinRate": 0.875,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -1628,8 +1628,8 @@
     {
       "catalogId": "DDB-WPN-CORE-021",
       "subtype": "Weapon",
-      "cost": 6,
-      "seat0WinRate": 0.375,
+      "cost": 7,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -1741,7 +1741,7 @@
       "catalogId": "DDB-WPN-CORE-037",
       "subtype": "Weapon",
       "cost": 7,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -1825,7 +1825,7 @@
       "catalogId": "DDB-WPN-CORE-049",
       "subtype": "Weapon",
       "cost": 7,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -1874,7 +1874,7 @@
       "catalogId": "DDB-WPN-CORE-052",
       "subtype": "Weapon",
       "cost": 7,
-      "seat0WinRate": 0.75,
+      "seat0WinRate": 0.875,
       "unfinished": 0
     },
     {
@@ -1979,7 +1979,7 @@
       "catalogId": "DDB-WPN-PPR-002",
       "subtype": "Weapon",
       "cost": 7,
-      "seat0WinRate": 0.625,
+      "seat0WinRate": 0.75,
       "unfinished": 0
     },
     {
@@ -1993,7 +1993,7 @@
       "catalogId": "DDB-DEQ-CORE-001",
       "subtype": "Defense Equipment",
       "cost": 5,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
@@ -2028,7 +2028,7 @@
       "catalogId": "DDB-DEQ-CORE-006",
       "subtype": "Defense Equipment",
       "cost": 4,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
@@ -2042,7 +2042,7 @@
       "catalogId": "DDB-DEQ-CORE-008",
       "subtype": "Defense Equipment",
       "cost": 5,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2105,7 +2105,7 @@
       "catalogId": "DDB-DEQ-CORE-017",
       "subtype": "Defense Equipment",
       "cost": 4,
-      "seat0WinRate": 0.625,
+      "seat0WinRate": 0.75,
       "unfinished": 0
     },
     {
@@ -2126,14 +2126,14 @@
       "catalogId": "DDB-DEQ-CORE-020",
       "subtype": "Defense Equipment",
       "cost": 5,
-      "seat0WinRate": 0.875,
+      "seat0WinRate": 0.75,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-DEQ-CORE-021",
       "subtype": "Defense Equipment",
       "cost": 5,
-      "seat0WinRate": 0.625,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2147,14 +2147,14 @@
       "catalogId": "DDB-DEQ-CORE-023",
       "subtype": "Defense Equipment",
       "cost": 3,
-      "seat0WinRate": 0.75,
+      "seat0WinRate": 0.875,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-DEQ-CORE-024",
       "subtype": "Defense Equipment",
       "cost": 6,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -2182,7 +2182,7 @@
       "catalogId": "DDB-DEQ-CORE-025",
       "subtype": "Defense Equipment",
       "cost": 4,
-      "seat0WinRate": 0.625,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2230,8 +2230,8 @@
     {
       "catalogId": "DDB-DEQ-CORE-032",
       "subtype": "Defense Equipment",
-      "cost": 5,
-      "seat0WinRate": 0,
+      "cost": 7,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2266,14 +2266,14 @@
       "catalogId": "DDB-DEQ-CORE-037",
       "subtype": "Defense Equipment",
       "cost": 4,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-DEQ-CORE-038",
       "subtype": "Defense Equipment",
       "cost": 4,
-      "seat0WinRate": 0.75,
+      "seat0WinRate": 0.875,
       "unfinished": 0
     },
     {
@@ -2300,7 +2300,7 @@
     {
       "catalogId": "DDB-DEQ-CORE-042",
       "subtype": "Defense Equipment",
-      "cost": 5,
+      "cost": 6,
       "seat0WinRate": 0.375,
       "unfinished": 0
     },
@@ -2343,14 +2343,14 @@
       "catalogId": "DDB-DEQ-PPR-002",
       "subtype": "Defense Equipment",
       "cost": 6,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-DEQ-PPR-003",
       "subtype": "Defense Equipment",
       "cost": 6,
-      "seat0WinRate": 0.125,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -2420,7 +2420,7 @@
       "catalogId": "DDB-GEA-CORE-011",
       "subtype": "Gear",
       "cost": 4,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -2546,7 +2546,7 @@
       "catalogId": "DDB-CON-CORE-003",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2560,7 +2560,7 @@
       "catalogId": "DDB-CON-CORE-005",
       "subtype": "Consumable",
       "cost": 3,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -2574,14 +2574,14 @@
       "catalogId": "DDB-CON-CORE-007",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-008",
       "subtype": "Consumable",
       "cost": 1,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2595,14 +2595,14 @@
       "catalogId": "DDB-CON-CORE-010",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-011",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -2623,14 +2623,14 @@
       "catalogId": "DDB-CON-CORE-014",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-015",
       "subtype": "Consumable",
       "cost": 1,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2700,28 +2700,28 @@
       "catalogId": "DDB-CON-CORE-025",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-026",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-027",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-028",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
@@ -2770,14 +2770,14 @@
       "catalogId": "DDB-CON-CORE-035",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-036",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
@@ -2791,14 +2791,14 @@
       "catalogId": "DDB-CON-CORE-038",
       "subtype": "Consumable",
       "cost": 3,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-039",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2812,14 +2812,14 @@
       "catalogId": "DDB-CON-CORE-041",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.125,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-042",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
@@ -2833,14 +2833,14 @@
       "catalogId": "DDB-CON-CORE-044",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-045",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2854,7 +2854,7 @@
       "catalogId": "DDB-CON-CORE-047",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2889,7 +2889,7 @@
       "catalogId": "DDB-CON-CORE-052",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.5,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -2903,7 +2903,7 @@
       "catalogId": "DDB-CON-CORE-054",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2931,7 +2931,7 @@
       "catalogId": "DDB-CON-CORE-058",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -2952,28 +2952,28 @@
       "catalogId": "DDB-CON-CORE-061",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-CORE-062",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-PPR-002",
       "subtype": "Consumable",
       "cost": 3,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.5,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-PPR-004",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -3001,28 +3001,28 @@
       "catalogId": "DDB-CON-PPR-008",
       "subtype": "Consumable",
       "cost": 1,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-CON-PPR-009",
       "subtype": "Consumable",
       "cost": 2,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.375,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-RIT-CORE-001",
       "subtype": "Reaction Item",
       "cost": 3,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
       "catalogId": "DDB-RIT-CORE-002",
       "subtype": "Reaction Item",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.625,
       "unfinished": 0
     },
     {
@@ -3071,7 +3071,7 @@
       "catalogId": "DDB-RIT-CORE-009",
       "subtype": "Reaction Item",
       "cost": 3,
-      "seat0WinRate": 0.25,
+      "seat0WinRate": 0.125,
       "unfinished": 0
     },
     {
@@ -3085,7 +3085,7 @@
       "catalogId": "DDB-RIT-CORE-011",
       "subtype": "Reaction Item",
       "cost": 2,
-      "seat0WinRate": 0.375,
+      "seat0WinRate": 0.25,
       "unfinished": 0
     },
     {
@@ -3099,7 +3099,7 @@
       "catalogId": "DDB-RIT-PPR-001",
       "subtype": "Reaction Item",
       "cost": 3,
-      "seat0WinRate": 0.75,
+      "seat0WinRate": 0.875,
       "unfinished": 0
     },
     {
@@ -3124,11 +3124,11 @@
     },
     "Attack cost 3": {
       "cards": 19,
-      "meanSeat0WinRate": 0.579
+      "meanSeat0WinRate": 0.586
     },
     "Attack cost 4": {
       "cards": 47,
-      "meanSeat0WinRate": 0.723
+      "meanSeat0WinRate": 0.726
     },
     "Attack cost 5": {
       "cards": 14,
@@ -3140,35 +3140,35 @@
     },
     "Consumable cost 1": {
       "cards": 14,
-      "meanSeat0WinRate": 0.277
+      "meanSeat0WinRate": 0.268
     },
     "Consumable cost 2": {
       "cards": 50,
-      "meanSeat0WinRate": 0.395
+      "meanSeat0WinRate": 0.385
     },
     "Consumable cost 3": {
       "cards": 7,
-      "meanSeat0WinRate": 0.482
+      "meanSeat0WinRate": 0.464
     },
     "Defense Equipment cost 3": {
       "cards": 2,
-      "meanSeat0WinRate": 0.625
+      "meanSeat0WinRate": 0.688
     },
     "Defense Equipment cost 4": {
       "cards": 14,
-      "meanSeat0WinRate": 0.491
+      "meanSeat0WinRate": 0.482
     },
     "Defense Equipment cost 5": {
-      "cards": 15,
-      "meanSeat0WinRate": 0.583
+      "cards": 13,
+      "meanSeat0WinRate": 0.625
     },
     "Defense Equipment cost 6": {
-      "cards": 15,
+      "cards": 16,
       "meanSeat0WinRate": 0.508
     },
     "Defense Equipment cost 7": {
-      "cards": 2,
-      "meanSeat0WinRate": 1
+      "cards": 3,
+      "meanSeat0WinRate": 0.833
     },
     "Defense Equipment cost 8": {
       "cards": 1,
@@ -3188,7 +3188,7 @@
     },
     "Defense cost 5": {
       "cards": 15,
-      "meanSeat0WinRate": 0.142
+      "meanSeat0WinRate": 0.15
     },
     "Defense cost 6": {
       "cards": 1,
@@ -3204,7 +3204,7 @@
     },
     "Gear cost 4": {
       "cards": 8,
-      "meanSeat0WinRate": 0.672
+      "meanSeat0WinRate": 0.688
     },
     "Gear cost 5": {
       "cards": 6,
@@ -3220,7 +3220,7 @@
     },
     "Kata cost 3": {
       "cards": 37,
-      "meanSeat0WinRate": 0.182
+      "meanSeat0WinRate": 0.193
     },
     "Kata cost 4": {
       "cards": 21,
@@ -3232,23 +3232,23 @@
     },
     "Reaction Item cost 2": {
       "cards": 7,
-      "meanSeat0WinRate": 0.143
+      "meanSeat0WinRate": 0.161
     },
     "Reaction Item cost 3": {
       "cards": 8,
-      "meanSeat0WinRate": 0.203
+      "meanSeat0WinRate": 0.188
     },
     "Weapon cost 5": {
       "cards": 3,
       "meanSeat0WinRate": 0.542
     },
     "Weapon cost 6": {
-      "cards": 39,
-      "meanSeat0WinRate": 0.609
+      "cards": 38,
+      "meanSeat0WinRate": 0.615
     },
     "Weapon cost 7": {
-      "cards": 26,
-      "meanSeat0WinRate": 0.721
+      "cards": 27,
+      "meanSeat0WinRate": 0.727
     },
     "Weapon cost 8": {
       "cards": 1,

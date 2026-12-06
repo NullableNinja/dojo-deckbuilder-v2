@@ -55,6 +55,9 @@ two-zone Armor about 0.7 to 0.9 Focus, and every-zone Armor about 3 Focus. The W
 one fix: an item never costs more because it can break. That fix only changes two Industrial cards (Desktop Guillotine
 7 → 6, Dojo Door 5 → 4). [D1]
 
+After step 2 (section 2.13): a Weapon now costs 6.4 on average (Wear price 4.5; today 4.5) and an Armor 5.1 (Wear price
+4.0; today 4.3). Because some cards were rewritten, 17 of the 118 Wear prices now differ from today's price, not 2.
+
 ### Which cards need rewriting
 
 With the recommended limit (a Common Weapon or Armor costs at most 7, a Rare at most 8), **12 cards** need a real
@@ -63,6 +66,10 @@ is to cover two zones instead of every zone. Names, flavor and card IDs stay the
 tiny trim to meet the existing rounding rule, and about 20 cards need one line of text ("Flimsy: breaks quickly") made
 conditional on Durability. The full list is in section 2.8. If you would rather allow Commons up to 8, only 3 cards
 need a real rewrite.
+
+After step 2 (section 2.13): 28 Weapons and Armor changed their rules and 12 more changed only a wording line. The
+final price table charges every-zone Armor more than this estimate did, so 13 of the 16 every-zone Armor now cover two
+zones or one. A card that passes every check keeps its rules unchanged.
 
 ### What we need from you
 
@@ -78,7 +85,8 @@ whole match, so their printed price counts every use they get in a typical six-r
 "when it Hits / when it Blocks" riders are priced from one generated lifetime table measured in seeded matches across
 the full roster. Each Weapon and Armor also prints a smaller Wear price, used when Durability is on; it is today's
 Quality-based price, except that an item never costs more because it can break. A Common Weapon or Armor costs at most
-7 and a Rare at most 8; twelve cards get small rewrites to fit, keeping their names, flavor and IDs.
+7 and a Rare at most 8; 28 Weapons and Armor get small rule changes to fit (most every-zone Armor now covers two zones),
+keeping their names, flavor and IDs, and both prices follow the existing rounding rule.
 
 ---
 
@@ -158,7 +166,9 @@ Provisional values from the table above:
 | Ppoint, permanent | 3 | 1.25 | 2.75 | 4.25 |
 | Rider factor Fperm (today 1.5) | 2.25 | 1.75 | 2.5 | 3 |
 
-Rounding: ceiling, as today. R21 (no fraction under 0.25) is enforced on P only. Cost range 1 to 9.
+Rounding: ceiling, as today. R21 (no fraction under 0.25) is enforced on P only. Cost range 1 to 9. (Step 2 also holds
+W to R21, unless W is the minimum 1 or clamped to P: on origin/main R21 already held these cards' single price, which is
+now W, so the Durability game keeps that standard.)
 
 **Wear price W (under the Durability house rule)** [D1]
 
@@ -303,8 +313,9 @@ All of this is presentation only. No `app/playtest.tsx` contract changes.
 - **Inspector, dossier and Library**: a price row "7 Focus · 4 with Durability", both arithmetic lines, and the
   Quality explanation. [D1 + D2]
 - **Old Second Printing saves** [D1]: new setups record a `rulesRevision`. When the loader finds a Second Printing
-  setup with no revision, it adds `durability` to its house rules. Because W equals today's price for 116 of 118 cards,
-  old replays stay exact unless they bought a capped Industrial or a rewritten card.
+  setup with no revision, it adds `durability` to its house rules. After step 2, W equals today's price for 101 of 118
+  cards and 28 cards have new rules, so an old replay stays exact only if it never dealt or bought one of the changed
+  cards; step 3 must test what a diverging replay shows.
 - Search and Rulings pick the rule up from `content/rules.json`, tagged "Second Printing only".
 
 ### 2.7 Clean-code notes for the build
@@ -483,30 +494,46 @@ fitted to it. Three of those moves are small shifts across a rounding line (the 
 before rounding to the nearest 0.25). The every-zone rate rests on only 360 items, since few every-zone Armor remain,
 and has a standard error of about 0.3. Matches still last 6.4 rounds.
 
-**Cards.** 37 Weapons and Armor changed rules and 12 more changed only their weakness or example wording (list C); names,
+**Cards.** 28 Weapons and Armor changed rules and 12 more changed only their weakness or example wording (list C); names,
 flavor, IDs, Hands, slots and Quality are unchanged. Changes, in order of preference: spend the slack with a small rider
 (often "+1 on your next Attack"), drop or add a condition, move every-zone Armor to two zones (or one), or print Focus
-Value 0 (R28, −0.5; equipping it gives no Focus), which keeps an ability exactly as it was. Retractable Laser Pointer
-and Paper-Ream Scythe needed a fix at pass 1 and none at pass 2, so they are back to their original rules. The full
-before and after list is in the step 2 commit message.
+Value 0 (R28, −0.5; equipping it gives no Focus), which keeps an ability exactly as it was. Eleven cards needed a fix
+at pass 1 and none at pass 2, so they keep their original rules: Retractable Laser Pointer, Paper-Ream Scythe and (put
+back in the step 2 review) Petty Cash Letter Opener, Chipped Coffee Mug, Dojo Mop, Extension-Cord Nunchaku,
+Inbox-Divider Gladius, Fire-Door Hatchet, Orange Permit Puncher, Participation Trophy Shield and Three-Ring Binder
+Cuirass. The full before and after list is in the step 2 commit message, less those nine.
 
 **Price curves** (118 Weapons and Armor)
 
 | Price | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|
 | Today (origin/main) | 4 | 12 | 43 | 48 | 10 | 1 | |
-| Permanent price (printed) | | 2 | 14 | 18 | 54 | 28 | 2 |
-| Wear price | 4 | 15 | 51 | 42 | 6 | | |
+| Permanent price (printed) | | 2 | 14 | 16 | 54 | 30 | 2 |
+| Wear price | 4 | 15 | 48 | 45 | 6 | | |
 
-Average Weapon: today 4.52, permanent 6.36, Wear 4.46. Average Armor: today 4.31, permanent 5.08, Wear 3.98. 20 cards
+Average Weapon: today 4.52, permanent 6.38, Wear 4.48. Average Armor: today 4.31, permanent 5.14, Wear 4.02. 17 cards
 now have a Wear price different from today's price.
 
-Only 3 of the 16 every-zone Armor stay every-zone (Emotional Support Pillow, Padded Gi, Pool Noodle Shield): at 5 Focus
-per point, any every-zone Armor with a Block rider is above the Common band. Two new zone-only pairs follow the
+Only 4 of the 16 every-zone Armor stay every-zone (Emotional Support Pillow, Padded Gi, Participation Trophy Shield,
+Pool Noodle Shield): at 5 Focus per point, any every-zone Armor with a Block rider is above the Common band. Two new zone-only pairs follow the
 existing zone cycles (Forearm Guards and No Soliciting Sign; Kote and Bureaucratic Wall). One older identical pair is
 gone (Mop-Handle Polearm and Charging-Cable Rope Dart now differ); Coat-Hook Swords and Three-Section Tripod Staff are
 still identical.
 
 **Balance probe.** `balance-probe.mjs` (Durability off, the default game) and `balance-probe.mjs --durability` write
-`balance-probe.json` and `balance-probe-durability.json`; the results are in the step 2 commit message.
+`balance-probe.json` and `balance-probe-durability.json` (seeds 3 and 11, 4 pairings, 8 copies stacked for seat 0;
+coarse, not certification). Re-run in the step 2 review on the final pool. Seat-0 win rate and average cost:
+
+| Family | No wear (default) | Durability on |
+|---|---|---|
+| Weapon | 0.661 at 6.38 | 0.719 at 4.48 |
+| Armor | 0.569 at 5.14 | 0.548 at 4.02 |
+| Gear | 0.635 at 3.77 | 0.625 at 3.77 |
+| Attack | 0.727 | 0.771 |
+| Defense | 0.118 | 0.259 |
+| The 28 rewritten Weapons and Armor | 0.594 | 0.563 |
+| Unstacked baseline (8 games) | 0.500 | 0.500 |
+
+No match stalled. The Weapon family's edge over the baseline is similar in both modes, which is what pricing by uses
+aims for; the sample is small.
 

@@ -289,14 +289,14 @@
     {
       "catalogId": "DDB-WPN-CORE-021",
       "subtype": "Weapon",
-      "cost": 6,
+      "cost": 7,
       "Attack Bonus": 1,
       "nameAndFlavorPreserved": true,
       "printedTextMatchesData": true,
       "engineBlockers": [],
       "provisionalPricing": false,
       "costByHouseRule": {
-        "durability": 4
+        "durability": 5
       }
     },
     {

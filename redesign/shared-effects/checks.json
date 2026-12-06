@@ -7227,18 +7227,18 @@
           {
             "when": "onHit",
             "base": 0.5,
-            "conditionFactor": 0.8,
+            "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 0.9
+            "total": 0.675
           }
         ],
         "keywords": [
           "Reimburse"
         ],
         "keywordPrice": 1.5,
-        "total": 6.65,
+        "total": 6.425,
         "marketEquivalent": 7,
-        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 0.9 effects + 1.5 Reimburse = 6.65 -> 7",
+        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 0.675 effects + 1.5 Reimburse = 6.425 -> 7",
         "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
@@ -7250,18 +7250,18 @@
               {
                 "when": "onHit",
                 "base": 0.5,
-                "conditionFactor": 0.8,
+                "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 0.6
+                "total": 0.45
               }
             ],
             "keywords": [
               "Reimburse"
             ],
             "keywordPrice": 1,
-            "total": 4.6,
+            "total": 4.45,
             "marketEquivalent": 5,
-            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.6 effects + 1 Reimburse = 4.6 -> 5",
+            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 0.45 effects + 1 Reimburse = 4.45 -> 5",
             "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
@@ -7582,7 +7582,7 @@
       "catalogId": "DDB-WPN-CORE-006",
       "abilities": 1,
       "effects": [
-        2
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -7597,15 +7597,15 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 2.7
+            "total": 2.025
           }
         ],
-        "total": 6.95,
+        "total": 6.275,
         "marketEquivalent": 7,
-        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
         "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
@@ -7616,15 +7616,15 @@
             "effects": [
               {
                 "when": "onHit",
-                "base": 2,
+                "base": 1.5,
                 "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 1.8
+                "total": 1.35
               }
             ],
-            "total": 4.8,
+            "total": 4.35,
             "marketEquivalent": 5,
-            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
             "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
@@ -8081,9 +8081,9 @@
           {
             "when": "onHit",
             "base": 1,
-            "conditionFactor": 0.8,
+            "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 1.8
+            "total": 1.35
           },
           {
             "when": "onHit",
@@ -8093,9 +8093,9 @@
             "total": 1.35
           }
         ],
-        "total": 6.9,
+        "total": 6.45,
         "marketEquivalent": 7,
-        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 3.15 effects = 6.9 -> 7",
+        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
         "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
@@ -8107,9 +8107,9 @@
               {
                 "when": "onHit",
                 "base": 1,
-                "conditionFactor": 0.8,
+                "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 1.2
+                "total": 0.9
               },
               {
                 "when": "onHit",
@@ -8119,9 +8119,9 @@
                 "total": 0.9
               }
             ],
-            "total": 4.6,
+            "total": 4.3,
             "marketEquivalent": 5,
-            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 2.1 effects = 4.6 -> 5",
+            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
             "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
@@ -8503,15 +8503,15 @@
           {
             "when": "onHit",
             "base": 1.5,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 2.25,
-            "total": 2.025
+            "total": 2.7
           }
         ],
-        "total": 5.775,
-        "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 5.775 -> 6",
-        "printedAcquisitionCost": 6,
+        "total": 6.45,
+        "marketEquivalent": 7,
+        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+        "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
             "base": 0.5,
@@ -8522,15 +8522,15 @@
               {
                 "when": "onHit",
                 "base": 1.5,
-                "conditionFactor": 0.6,
+                "conditionFactor": 0.8,
                 "lifetimeFactor": 1.5,
-                "total": 1.35
+                "total": 1.8
               }
             ],
-            "total": 3.85,
-            "marketEquivalent": 4,
-            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 3.85 -> 4",
-            "printedAcquisitionCost": 4,
+            "total": 4.3,
+            "marketEquivalent": 5,
+            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+            "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
           }
@@ -8837,14 +8837,14 @@
           {
             "when": "onHit",
             "base": 1.5,
-            "conditionFactor": 0.8,
+            "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 2.7
+            "total": 2.025
           }
         ],
-        "total": 6.95,
+        "total": 6.275,
         "marketEquivalent": 7,
-        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
         "printedAcquisitionCost": 7,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
@@ -8861,14 +8861,14 @@
               {
                 "when": "onHit",
                 "base": 1.5,
-                "conditionFactor": 0.8,
+                "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 1.8
+                "total": 1.35
               }
             ],
-            "total": 4.8,
+            "total": 4.35,
             "marketEquivalent": 5,
-            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
             "printedAcquisitionCost": 5,
             "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
             "provisionalPrices": {
@@ -8945,9 +8945,8 @@
     },
     {
       "catalogId": "DDB-WPN-CORE-029",
-      "abilities": 2,
+      "abilities": 1,
       "effects": [
-        1,
         1
       ],
       "runtime": {
@@ -8967,18 +8966,11 @@
             "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
             "total": 2.025
-          },
-          {
-            "when": "onHit",
-            "base": 0.5,
-            "conditionFactor": 0.6,
-            "lifetimeFactor": 2.25,
-            "total": 0.675
           }
         ],
-        "total": 6.95,
+        "total": 6.275,
         "marketEquivalent": 7,
-        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
         "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
@@ -8993,18 +8985,11 @@
                 "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
                 "total": 1.35
-              },
-              {
-                "when": "onHit",
-                "base": 0.5,
-                "conditionFactor": 0.6,
-                "lifetimeFactor": 1.5,
-                "total": 0.45
               }
             ],
-            "total": 4.8,
+            "total": 4.35,
             "marketEquivalent": 5,
-            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
             "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
@@ -9960,7 +9945,7 @@
       "catalogId": "DDB-WPN-CORE-046",
       "abilities": 1,
       "effects": [
-        2
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -9975,15 +9960,15 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 2.7
+            "total": 2.025
           }
         ],
-        "total": 6.95,
+        "total": 6.275,
         "marketEquivalent": 7,
-        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.95 -> 7",
+        "arithmetic": "1 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.025 effects = 6.275 -> 7",
         "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
@@ -9994,15 +9979,15 @@
             "effects": [
               {
                 "when": "onHit",
-                "base": 2,
+                "base": 1.5,
                 "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 1.8
+                "total": 1.35
               }
             ],
-            "total": 4.8,
+            "total": 4.35,
             "marketEquivalent": 5,
-            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.8 -> 5",
+            "arithmetic": "1 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.35 effects = 4.35 -> 5",
             "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
@@ -13249,8 +13234,8 @@
       },
       "costCheck": {
         "base": 1,
-        "stat": 2.5,
-        "statPerPoint": 2.5,
+        "stat": 5,
+        "statPerPoint": 5,
         "zone": 0,
         "effects": [
           {
@@ -13261,15 +13246,15 @@
             "total": 0.9
           }
         ],
-        "total": 4.4,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 2.5 lasting Armor DEF (2.5 per point, never breaks) + 0 zone + 0.9 effects = 4.4 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 6.9,
+        "marketEquivalent": 7,
+        "arithmetic": "1 base + 5 lasting Armor DEF (5 per point, never breaks) + 0 zone + 0.9 effects = 6.9 -> 7",
+        "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
             "base": 1,
-            "stat": 1.75,
-            "statPerPoint": 1.75,
+            "stat": 2.5,
+            "statPerPoint": 2.5,
             "zone": 0,
             "effects": [
               {
@@ -13280,10 +13265,10 @@
                 "total": 0.9
               }
             ],
-            "total": 3.65,
-            "marketEquivalent": 4,
-            "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 3.65 -> 4",
-            "printedAcquisitionCost": 4,
+            "total": 4.4,
+            "marketEquivalent": 5,
+            "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+            "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
           }
@@ -13802,15 +13787,15 @@
           {
             "when": "onBlock",
             "base": 2,
-            "conditionFactor": 0.6,
+            "conditionFactor": 0.8,
             "lifetimeFactor": 2,
-            "total": 2.4
+            "total": 3.2
           }
         ],
-        "total": 4.65,
-        "marketEquivalent": 5,
-        "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.4 effects = 4.65 -> 5",
-        "printedAcquisitionCost": 5,
+        "total": 5.45,
+        "marketEquivalent": 6,
+        "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 3.2 effects = 5.45 -> 6",
+        "printedAcquisitionCost": 6,
         "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
         "provisionalPrices": {
           "searchDeck": 1.5
@@ -13826,15 +13811,15 @@
               {
                 "when": "onBlock",
                 "base": 2,
-                "conditionFactor": 0.6,
+                "conditionFactor": 0.8,
                 "lifetimeFactor": 1.5,
-                "total": 1.8
+                "total": 2.4
               }
             ],
-            "total": 3.8,
-            "marketEquivalent": 4,
-            "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
-            "printedAcquisitionCost": 4,
+            "total": 4.4,
+            "marketEquivalent": 5,
+            "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 2.4 effects = 4.4 -> 5",
+            "printedAcquisitionCost": 5,
             "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
             "provisionalPrices": {
               "searchDeck": 1.5

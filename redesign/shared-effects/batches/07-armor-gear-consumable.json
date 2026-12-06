@@ -570,7 +570,7 @@
     "name": "Participation Trophy Shield",
     "type": "Item",
     "subtype": "Defense Equipment",
-    "zone": "High / Mid",
+    "zone": "Any",
     "stats": {
       "Armor DEF": 1,
       "Slot": "1 Hand",
@@ -604,18 +604,18 @@
       "Comeback",
       "Armor"
     ],
-    "designIntent": "The committee recognizes your continued attendance: High and Mid Armor DEF 1, and 1 HP back at Hide when you are badly hurt.",
-    "weakness": "Low strikes get past it; the healing needs half maximum HP or less; limited once per turn.",
+    "designIntent": "The committee recognizes your continued attendance: Armor DEF 1 everywhere, and 1 HP back at Hide when you are badly hurt.",
+    "weakness": "The healing needs half maximum HP or less; limited once per turn.",
     "example": "At 12 of 25 HP, end your turn and recover to 13.",
-    "cost": 5,
+    "cost": 7,
     "costByHouseRule": {
-      "durability": 4
+      "durability": 5
     },
-    "text": "1 Hand. High / Mid Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+    "text": "1 Hand. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
     "costCheck": {
       "base": 1,
-      "stat": 2.5,
-      "statPerPoint": 2.5,
+      "stat": 5,
+      "statPerPoint": 5,
       "zone": 0,
       "effects": [
         {
@@ -626,15 +626,15 @@
           "total": 0.9
         }
       ],
-      "total": 4.4,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 2.5 lasting Armor DEF (2.5 per point, never breaks) + 0 zone + 0.9 effects = 4.4 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 6.9,
+      "marketEquivalent": 7,
+      "arithmetic": "1 base + 5 lasting Armor DEF (5 per point, never breaks) + 0 zone + 0.9 effects = 6.9 -> 7",
+      "printedAcquisitionCost": 7,
       "byHouseRule": {
         "durability": {
           "base": 1,
-          "stat": 1.75,
-          "statPerPoint": 1.75,
+          "stat": 2.5,
+          "statPerPoint": 2.5,
           "zone": 0,
           "effects": [
             {
@@ -645,10 +645,10 @@
               "total": 0.9
             }
           ],
-          "total": 3.65,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1.75 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 3.65 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 4.4,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 2.5 lasting Armor DEF (x1 Office Grade) + 0 zone + 0.9 effects = 4.4 -> 5",
+          "printedAcquisitionCost": 5,
           "quality": "Office Grade",
           "qualityMultiplier": 1
         }
@@ -1413,12 +1413,6 @@
     "abilities": [
       {
         "when": "onBlock",
-        "if": [
-          {
-            "is": "attackZone",
-            "zone": "Mid"
-          }
-        ],
         "do": [
           {
             "verb": "chooseOne",
@@ -1453,18 +1447,18 @@
       "Selection",
       "Armor"
     ],
-    "designIntent": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Mid Block files an Attack or a Defense into hand.",
-    "weakness": "The search needs a Mid Block with a Defense card; at most one card, limited once per turn.",
-    "example": "Block a Mid strike with a Defense card, choose Defense, look at the top 3 cards and take one.",
+    "designIntent": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+    "weakness": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
+    "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
     "provisionalPrices": {
       "searchDeck": 1.5
     },
     "pricingException": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
-    "cost": 5,
+    "cost": 6,
     "costByHouseRule": {
-      "durability": 4
+      "durability": 5
     },
-    "text": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+    "text": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 1.25,
@@ -1474,15 +1468,15 @@
         {
           "when": "onBlock",
           "base": 2,
-          "conditionFactor": 0.6,
+          "conditionFactor": 0.8,
           "lifetimeFactor": 2,
-          "total": 2.4
+          "total": 3.2
         }
       ],
-      "total": 4.65,
-      "marketEquivalent": 5,
-      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 2.4 effects = 4.65 -> 5",
-      "printedAcquisitionCost": 5,
+      "total": 5.45,
+      "marketEquivalent": 6,
+      "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 3.2 effects = 5.45 -> 6",
+      "printedAcquisitionCost": 6,
       "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
       "provisionalPrices": {
         "searchDeck": 1.5
@@ -1498,15 +1492,15 @@
             {
               "when": "onBlock",
               "base": 2,
-              "conditionFactor": 0.6,
+              "conditionFactor": 0.8,
               "lifetimeFactor": 1.5,
-              "total": 1.8
+              "total": 2.4
             }
           ],
-          "total": 3.8,
-          "marketEquivalent": 4,
-          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 1.8 effects = 3.8 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 4.4,
+          "marketEquivalent": 5,
+          "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 2.4 effects = 4.4 -> 5",
+          "printedAcquisitionCost": 5,
           "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
           "provisionalPrices": {
             "searchDeck": 1.5
