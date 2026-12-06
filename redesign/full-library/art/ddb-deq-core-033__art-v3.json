@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-033",
+  "name": "Phone Book Chest Guard",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-033__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-033__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT illustration. Remove ALL of the broad dark background, uneven cloudy black corners, floor haze, vignette and halo. Make the whole background genuinely transparent, including between the legs, outside the curly hair and underneath the loose practice deck. Do not substitute a flat color or checkerboard. Remove the literal TELEPHONE DIRECTORY lettering on the navy cover; retain the small telephone pictogram and tiny flat elbow doodle, all physical book edges, tabs, belts and buckles. Preserve Alice's EXACT anatomy, two natural connected hands, arms, face, head/body scale, hairstyle, clothing, pose, book thickness, deck, card and material rendering. Do not restage, enlarge the head, add digits or redraw the human identity. Keep the same framing and all feet. Preserve only local contact shadows on actual objects; no free-floating backdrop shadow.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-506ba6e6-90e8-4acc-89e9-162d0787acd7.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Alice and book retained; text and opaque remnants removed. Natural two-arm card pinch and cover grip; no halo on either browser background.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-033-v3_core-034-v3.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

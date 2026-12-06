@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-030",
+  "name": "No Soliciting Sign",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-030__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-030__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit target: this exact No Soliciting Sign illustration. Correct ONLY Bob's anatomically impossible foreground hand and wrist. Remove the flat flipper-like splayed palm that is pressed against the red padded glove. Replace it with an anatomically ordinary CLOSED GRIP around a short vertical navy handle on the placard's near LEFT edge. The visible forearm extends naturally from the existing bent elbow, and the wrist stays NEUTRAL, in line with the forearm and the back of the gripping hand, not bent upward at a right angle. Four individually readable fingers curl naturally around the handle; ONE thumb rests across the outside of those curled fingers. Thumb must attach to the correct side of this hand. Exactly five digits and a credible shoulder-to-elbow-to-wrist-to-hand connection. Keep the handle small and clearly part of the existing placard, not a separate weapon. Keep Bob's other top-edge gripping hand unchanged. Preserve his EXACT face, hair, adult body scale, outfit, stance, all legs/feet, red practice glove, padded inset, placard flap, ink-stained subscription papers, layout, palette, cut-paper/felt texture and shadows. No extra hand or arm, no longer fingers or duplicated thumb, no changed pose elsewhere. Genuine transparent background and same landscape framing. Do not restage or redesign the image.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-60407526-c7c3-4a21-bf0d-2eb7eefa3129.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: User-rejected splayed hand replaced by a closed handle grip with four curled fingers, one correctly placed thumb and neutral connected wrist. Other supported hand retained. Exact Bob/placard/glove preserved; clean alpha on both backgrounds.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-029-v2_core-030-v3.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

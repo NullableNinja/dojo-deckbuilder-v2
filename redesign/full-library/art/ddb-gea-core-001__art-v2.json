@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-GEA-CORE-001",
+  "name": "Carbon Copy Clip",
+  "category": "Gear",
+  "file": "ddb-gea-core-001__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: new props-only illustration. Paper-Fu CARBON COPY CLIP. Object-first hero shot of ONE oversized navy office binder clip with warm brass wire handles clamping one ivory practice form with a slate-blue carbon sheet behind it. Exactly ONE clean matching ivory carbon copy emerges slightly offset so the duplicate relationship is readable, not a pile of papers. Plain forms with small geometric nonverbal block shapes only. Tactile layered ivory/slate-blue paper, restrained brass, deep local overlap shadows, simple silhouette, no people, body parts, faces, labels, writing or symbols. The empty space is true transparent alpha, no floor, vignette, display base or cloudy backdrop. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6ffacf63-2df8-47f0-ba0b-05568ba20e1b.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Two printed patterns failed to match as carbon copies; v3 restores two matching blank sheets.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

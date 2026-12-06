@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-007",
+  "name": "Dojo Suggestion Slot",
+  "category": "Gear",
+  "file": "ddb-gea-core-007__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu DOJO SUGGESTION SLOT. A compact ivory and slate-teal office suggestion box shown in a neat cutaway view. One narrow upper slot swallows ONE crumpled blank ivory sheet; inside exactly THREE stacked manila sorting trays form a literal paper bureaucracy. A lower output slot dispenses ONE unusually thick plain ivory budget envelope closed with a small rust circular seal. Clean rectangular architecture, no banknotes, numbers, letters, labels or extra paper piles. Strong readable paperwork-in/envelope-out gag. Object-only composition, no character, human hand, physical limb or face. Genuine transparent alpha and clear margins, no background room, haze, vignette or decorative display slab. Shadows stay on local material overlaps. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-773537eb-2f24-4761-94d4-8906c3b02ebb.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Cutaway suggestion box shows three trays, one crumpled input and one thick sealed envelope. No labels/actor; clean alpha. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-004-v2_ddb-gea-core-007-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

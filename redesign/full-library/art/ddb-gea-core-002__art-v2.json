@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-002",
+  "name": "Belt-Exam Punch Card",
+  "category": "Gear",
+  "file": "ddb-gea-core-002__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "New Paper-Fu BELT-EXAM PUNCH CARD. Thick blank ivory punch card hangs from a small rust martial-arts belt loop tied in a real simple knot. One tidy row of physical round punched holes runs along the card. A tiny brass office hole punch is poised by the final freshly punched hole; exactly two loose ivory paper chads sit beside it, one curled like a miniature sheet. No printed exam text or numerals, no graduation cap, no body wearing the belt. The joke is martial-arts credentials as office loyalty stamps. Props only, no characters, physical hands, faces or detached human limbs. True transparent alpha, all objects contained with clear margins; only local overlap shadows, no cloudy vignette, floor or decorative felt stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-de7117c1-fa68-499c-954f-3d69ae31e1df.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Blank punch card, tidy real holes, belt knot, single lever punch and two loose chads. No body parts or background haze. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-002-v2_ddb-gea-core-003-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

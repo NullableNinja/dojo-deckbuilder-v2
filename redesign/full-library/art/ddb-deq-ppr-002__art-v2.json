@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-PPR-002",
+  "name": "Accordion Folder",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-ppr-002__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: new prop illustration. New Paper-Fu ACCORDION FOLDER, props only. A wide manila office accordion folder with slate-teal edges opens its visibly EMPTY front pocket into ONE broad projecting protective ivory pleat. Behind it the deeper pleated folder sections remain crisp layered cut-paper, bound by a single navy strap and plain brass button. A separate SINGLE crumpled ivory sheet enters a clearly separate narrow side slot. Front pocket has no cards or hands inside; empty pocket is the joke. Compact readable still life, genuine paper fibers, no characters, face, body parts, tools, words, symbols or background scene. Entire object comfortably contained in landscape frame. True transparent background, no floor, vignette, display platform or cloudy backdrop. Heavy contact shadows remain local to real overlapping objects only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-151fcb93-36d3-4b14-90c4-0d0c3d7b149c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Single accordion folder has empty expanded front pocket and separate crumpled sheet in side slot. No characters or body parts; both browser composites clean.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ppr-002-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

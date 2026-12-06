@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-031",
+  "name": "Padded Gi",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-031__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Create ONE Paper-Fu Padded Gi illustration. Reference role: ONLY the original anonymous folded-paper training form's identity, blank head, connected ivory hands and original adult angular proportions. The form now wears a visibly thick padded ivory gi with small quilt-like folded paper panels across chest and forearms, simple slate-teal edging, rust joints and original ivory feet. Both empty palms are open and plainly attached to its two forearms. Beside one lowered cuff sits a SMALL ivory rinse tray: a single dark ink fleck has rinsed off the cuff into the tray. Calm stable full-body training stance; padded garment is the dominant readable prop. Only this one faceless actor; absolutely no eyes, mouth, other fighter, training target, extra hand or floating arm. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-9a81ae49-957f-4086-9b0f-f5d08757d6aa.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Original blank-faced anonymous form has two connected arms/legs, deliberate paper mitten hands and one padded gi. Small rinse tray only; clean alpha on light/dark composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-031-v2_core-032-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-046",
+  "name": "Yoga Mat Cape",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-046__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu YOGA MAT CAPE. Original adult broad Bob, swept brown hair, iris eyes, restrained determined face, rust gi/ivory belt/navy trousers. ONE slate-teal exercise mat clipped lightly over his shoulders as an awkward modest cape; its lower edge retains a small cylindrical roll, not a giant platform. Bob sorts ONE plain ivory rectangular form from a small manila tray at waist height into an adjacent navy tray, using an ordinary relaxed corner pinch; his other connected hand steadies the near tray from below. A short rust folded-paper practice jab ribbon curls harmlessly against the mat's outside shoulder and stops there, no extra glove or disembodied hand. Full pose, two arms/two legs with naturally connected feet and generous margins. Exactly two anatomically attached human arms, natural elbows and neutral connected wrists, correctly sided thumbs and plausible grips. Keep partly hidden digits hidden rather than adding fingers. True transparent background with no haze, floor or shadow cloud. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-3ee4230e-955b-49c9-aa3c-89bf6a3d225e.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Bob has natural card pinch and tray-supporting hand with connected elbows/wrists. One modest rolled mat cape, two trays and stopped paper jab; clean alpha on both backgrounds.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-046-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

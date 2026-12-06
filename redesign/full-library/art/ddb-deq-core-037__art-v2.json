@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-037",
+  "name": "Sensei's Disapproving Stare",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-037__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu SENSEI'S DISAPPROVING STARE illustration. The original anonymous ivory/gray folded-paper faceless training form, in an embarrassed straight posture, carefully flattens ONE creased rectangular practice form with TWO original simple paper mitten hands on a small manila discard tray. Both connected elbows/wrists rest naturally; each mitten's thumb at the right side. On the other side a small freestanding navy/brass desk portrait shows a flat INK SILHOUETTE of an elderly stern martial-arts teacher, brows lowered; the portrait is an artwork on paper, not a real head or extra person. It silently judges the form's paperwork. No human actor, no writing, no background desk/room, no action blast. Blank faceless oval head and angular paper proportions EXACTLY as supplied. Every pixel outside the actual objects is transparent, including internal openings and gaps; preserve heavy LOCAL shadows only where one physical material overlaps another. No shadow cloud, dark vignette or floor. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0c1b7397-2eae-454c-b318-464e492a9553.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Blank-faced original form flattens one creased form with two connected paper mittens. Stern portrait is a flat drawing, not extra actor; both alpha composites clean.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-037-v2_core-039-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

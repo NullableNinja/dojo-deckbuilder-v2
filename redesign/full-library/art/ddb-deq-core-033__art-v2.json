@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-DEQ-CORE-033",
+  "name": "Phone Book Chest Guard",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-033__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. ONE Paper-Fu Phone Book Chest Guard illustration. Exact adult Alice from reference: brown skin, dark curly updo, white-and-iris eyes, ivory vest with slate-teal sleeves/trousers, rust sash, charcoal shoes and original angular proportions. Alice wears ONE very thick old-fashioned navy telephone directory as an improvised strapped chest protector. Its many ivory page edges and small yellow paper index tabs make it clearly a book, not a plain armor plate. One ordinary connected hand lifts a small front cover flap to reveal a simple flat sketched bent-elbow pictogram on the inside page: this must be a tiny flat ink doodle, never an extra physical limb. Her OTHER connected hand puts ONE plain rectangular ivory card onto the top of a small neat deck beside her. Exactly two arms, natural wrists and fingers. The chest book is dominant. Only Alice, the chest book, one card and one deck. undefined",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-5ec5b3d9-521c-4570-be02-8c30f7964d82.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Actual browser composites show opaque black background remnants; accidental cover text. Hold for reference-preserving v3.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

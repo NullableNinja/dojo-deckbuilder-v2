@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-GEA-CORE-014",
+  "name": "Noise-Cancelling Headband",
+  "category": "Gear",
+  "file": "ddb-gea-core-014__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu NOISE-CANCELLING HEADBAND, props only. A thick slate-teal paper/felt headband wraps around a featureless ivory folded oval display-head stand on a SHORT narrow post, not a character. A small rust buckle holds ONE replaceable rolled ivory drill-sheet filter at the side. Several small jagged blank paper scraps are caught in the filter's pleats before reaching the blank head. No eyes, face, ears, mouth, human neck/arms or writing; the noise is physical paper clutter, no sound lettering or glow. True transparent alpha including all gaps, clear margins, local overlap shadows only, no broad stage or backdrop. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-621365a4-1cf0-4736-9945-9e4b02b870d6.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Featureless paper display head wears teal band and one rolled filter catching jagged scraps. No ears/eyes/limbs; clean transparency on both backgrounds. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-013-v2_ddb-gea-core-014-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

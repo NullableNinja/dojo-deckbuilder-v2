@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-032",
+  "name": "Participation Trophy Shield",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-032__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. ONE Paper-Fu Participation Trophy Shield illustration. Preserve EXACT reference adult broad Bob, brown swept hair/face/skin, white-and-iris eyes, rust gi, navy trousers, ivory belt and charcoal shoes. Bob proudly holds a modest navy-and-manila padded clipboard shield by ONE clearly connected hand and one visible rear grip. An ABSURDLY TINY plain brass trophy is permanently attached at the top of the shield. One bent shield corner hints at an unimpressive practice impact. His other ordinary attached hand makes a bashful small open-palm shrug. Restrained dry pride, not a giant grin. Only Bob, one shield, one tiny attached trophy; no additional fighter, award, coins, loose glove, writing or third arm. Shield and tiny trophy are the focus, full pose remains comfortably framed. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d338de9c-9ff6-4f85-93e9-a9462ae45c91.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Adult Bob has a natural shield grip and plausible palm-up shrug, two connected arms and feet; one tiny attached trophy. Clean silhouettes and transparent light/dark composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-031-v2_core-032-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

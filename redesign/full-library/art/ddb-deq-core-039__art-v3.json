@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-039",
+  "name": "Sparring Headgear",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-039__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-039__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit / uncrop. Keep this EXACT two-headgear illustration and original layered paper/felt rendering. Both outer side padding edges currently touch or clip the left/right frame. Restore the complete outside curve of each helmet, reduce the whole two-helmet arrangement slightly and give it generous clear transparent margins on ALL sides. Retain the rust helmet left, teal helmet right, ivory padding and straps, single slack connecting ivory ribbon, same orientation and scale relative to one another. Do not add people, heads, faces, letters, new props, floor or background. Both hollow face apertures and all empty space must remain truly transparent. No helmet silhouette may run into the edge of the canvas.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f82fe2ef-114c-402d-912f-36f900c48682.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Two hollow rust/teal sparring headpieces retain one slack ribbon. Outer curves restored inside clear margins; apertures and background transparent on both composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-039-v3_ppr-001-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

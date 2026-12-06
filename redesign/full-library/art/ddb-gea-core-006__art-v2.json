@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-GEA-CORE-006",
+  "name": "Department-Issue Stopwatch",
+  "category": "Gear",
+  "file": "ddb-gea-core-006__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu DEPARTMENT-ISSUE STOPWATCH. A chunky slate-teal stopwatch with one rust button, unmarked ivory dial and ONE thin physical paper hand leans forward as if straining to catch a tiny navy office chair on comically tall caster wheels just ahead. Both props are pinned to a SHORT narrow folded ivory/teal paper running-lane strip, a real prop only as wide as the little wheels, not a broad display stage. The chase is ridiculous but all objects simple and distinct. No clock numerals, dial ticks, speed lettering, smoke or motion glow. Object-only composition, no character, human hand, physical limb or face. Genuine transparent alpha and clear margins, no background room, haze, vignette or decorative display slab. Shadows stay on local material overlaps. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c385fda9-0727-4b13-b358-9267ac0c72d2.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Unrequested cartoon face on prop-only stopwatch; pending precise v3 removal.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

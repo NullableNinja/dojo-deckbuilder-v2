@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-003",
+  "name": "Blue Belt Equipment Trolley",
+  "category": "Gear",
+  "file": "ddb-gea-core-003__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "New Paper-Fu BLUE BELT EQUIPMENT TROLLEY. A tiny slate-blue folded-cardstock utility trolley on four small charcoal caster wheels. The top tray has ONE visibly empty fitted weapon cradle; its lower tray carries ONE oversized brass office stapler replacement tool. A blue martial-arts belt tied around the load is its cargo strap. ONE little stack of loose manila folders sits just in front of the front caster as though about to be rolled over. Distinct wheel/cradle/tool/folder silhouettes, no additional tools, no floor slab. Props only, no characters, physical hands, faces or detached human limbs. True transparent alpha, all objects contained with clear margins; only local overlap shadows, no cloudy vignette, floor or decorative felt stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-fcc089b1-bfca-4329-aad7-f257a416908e.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Blue-belt trolley with empty upper cradle, one oversized replacement stapler and loose folders by caster. Occluded rear wheel is plausible; all props contained. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-002-v2_ddb-gea-core-003-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -2533,6 +2533,474 @@
       "inspection": "Approved after actual light and dark raw inspection: Rear arm corrected to a visible shoulder, bent elbow and connected palm at waist height; one disk, forward scroll arm unchanged. Approved cast proportions, tactile paper style and transparent margins retained.",
       "method": "Included image_gen; reference-based targeted correction",
       "provenance": "redesign/full-library/art/ddb-sta-core-011__art-v3.json"
+    },
+    "DDB-DEQ-CORE-025": {
+      "artFile": "ddb-deq-core-025__art-v2.png",
+      "modelArtIdentity": "1ad2ff9b714bc6368731401609893a35255fc4c355ca7b277822230970075cbe",
+      "rawSha256": "87e07c0fecee4858ff8e9b30cc44ed73cb3cde9e6057e9af59fa34754571d9be",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Adult Bob has two connected arms and credible open palm/cuff grip; two nested cuffs remain readable. Clean transparent edges, no haze or floor on light/dark composites.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-025__art-v2.json"
+    },
+    "DDB-DEQ-CORE-026": {
+      "artFile": "ddb-deq-core-026__art-v2.png",
+      "modelArtIdentity": "e0f3563be787cb357d455189c0fcf88cd41f7e9a4ea6ab42ea4b01e1ddfa0aee",
+      "rawSha256": "7386d5ed06dae91d9188a1e9fde657c2153cfcc01b7232d55e0046313b0dfa01",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Two crossed anonymous paper forearms wear matching bracers and grip one rectangular blue card. Original faceless-form hand construction retained; clean alpha on both backgrounds.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-026__art-v2.json"
+    },
+    "DDB-DEQ-CORE-027": {
+      "artFile": "ddb-deq-core-027__art-v3.png",
+      "modelArtIdentity": "fcb79da6533008f70a44db55866cbf065b68f113d9fa4b205c454fb1fc35fc06",
+      "rawSha256": "658f60c7ac4caba44f19dcd3c957e4d1724aa8a17713aa34819445f3587a85f4",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Exact adult Bob and lid retained; tray contains three rectangular cards rather than hand cutouts. Natural connected grips; transparent light/dark composites clean.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-027__art-v3.json"
+    },
+    "DDB-DEQ-CORE-028": {
+      "artFile": "ddb-deq-core-028__art-v2.png",
+      "modelArtIdentity": "d0b02d6fb0a982361864b418df756e88eac2bb4cc03099bc4dcf1e18dde565b9",
+      "rawSha256": "187f36209fa227a071333ea6706a224fb21dca33e04097013a83f721ab26e432",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Alice has two connected arms with natural card pinch and mouthguard contact; one card and one deck. Intentional upper-body framing; both alpha composites clean.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-028__art-v2.json"
+    },
+    "DDB-DEQ-CORE-029": {
+      "artFile": "ddb-deq-core-029__art-v2.png",
+      "modelArtIdentity": "501ec839ba53ca3f397d6dba9bb69f394c082c8245cc0d315dd42ab4c30c895d",
+      "rawSha256": "1070371531d5d85f20d3f0f2d16f6771c30f544b87e8567745c417ad958d66ed",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Three paper entry frames, one rope barrier and one intentional anonymous paper presentation forearm. Open arch apertures remain genuinely transparent on light/dark backgrounds.",
+      "method": "included image_gen reference-based cast/prop illustration",
+      "provenance": "redesign/full-library/art/ddb-deq-core-029__art-v2.json"
+    },
+    "DDB-DEQ-CORE-030": {
+      "artFile": "ddb-deq-core-030__art-v3.png",
+      "modelArtIdentity": "7f981d2f9ad52715e3ed4aa25e16840b5b7ed46e068f9ac91215ec47f16d220d",
+      "rawSha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: User-rejected splayed hand replaced by a closed handle grip with four curled fingers, one correctly placed thumb and neutral connected wrist. Other supported hand retained. Exact Bob/placard/glove preserved; clean alpha on both backgrounds.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-030__art-v3.json"
+    },
+    "DDB-DEQ-CORE-031": {
+      "artFile": "ddb-deq-core-031__art-v2.png",
+      "modelArtIdentity": "892abeddee231677c26b8c0812464b7cc6bce1dfbf0549af9c731b52d89857f7",
+      "rawSha256": "538327eaf6437247742d0b3781567f6f8efa1d347e51c26881ca1df7c2cf72df",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Original blank-faced anonymous form has two connected arms/legs, deliberate paper mitten hands and one padded gi. Small rinse tray only; clean alpha on light/dark composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-031__art-v2.json"
+    },
+    "DDB-DEQ-CORE-032": {
+      "artFile": "ddb-deq-core-032__art-v2.png",
+      "modelArtIdentity": "4f9c511f440bf4d21d2b0dfd440234c51891bf19975ac5e2f41b120359b89426",
+      "rawSha256": "318500ec77c566a29843ccad8587d70fc5373da758901bbe89339abdbd3f14fa",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Adult Bob has a natural shield grip and plausible palm-up shrug, two connected arms and feet; one tiny attached trophy. Clean silhouettes and transparent light/dark composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-032__art-v2.json"
+    },
+    "DDB-DEQ-CORE-033": {
+      "artFile": "ddb-deq-core-033__art-v3.png",
+      "modelArtIdentity": "f9589ebf08ed4089129a390c0f48d2fc044d3600caeaef8b59bf401f51e8ec31",
+      "rawSha256": "ebd8a95752984201429ca02ceb4c26ba971865e5c498760b3f652a3381ddf9e0",
+      "nativeCanvas": {
+        "width": 1024,
+        "height": 1536
+      },
+      "inspection": "Pass: Alice and book retained; text and opaque remnants removed. Natural two-arm card pinch and cover grip; no halo on either browser background.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-033__art-v3.json"
+    },
+    "DDB-DEQ-CORE-034": {
+      "artFile": "ddb-deq-core-034__art-v3.png",
+      "modelArtIdentity": "75d9d07f4ddf4144571e39542dd2228f3c5fb635d4cfb2a2faf8ceab51faa52c",
+      "rawSha256": "d784b92741b2608298371a2c6423ec8c547072203ac2db555bd08be3b280264d",
+      "nativeCanvas": {
+        "width": 1199,
+        "height": 1312
+      },
+      "inspection": "Pass: Faceless paper form and limb-free square dummy retained. One noodle, connected paper grip and one practice ribbon; false floor/cloud removed on both backgrounds.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-034__art-v3.json"
+    },
+    "DDB-DEQ-CORE-035": {
+      "artFile": "ddb-deq-core-035__art-v4.png",
+      "modelArtIdentity": "e7e4869892f4c154f1ac86051b050a98cb72c984def0f5a5a02b4b0e83de3fd5",
+      "rawSha256": "ba3d5f6919713774b0120b4fb7930fdef29ceb794c33664f6bb35f3461cb2c10",
+      "nativeCanvas": {
+        "width": 1219,
+        "height": 1290
+      },
+      "inspection": "Pass: Both adult actors retain natural connected hands and wrists. One airplane remains at reflective vest, one physical ribbon and held form; background haze and duplicate plane removed.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-035__art-v4.json"
+    },
+    "DDB-DEQ-CORE-036": {
+      "artFile": "ddb-deq-core-036__art-v2.png",
+      "modelArtIdentity": "1072ceb0e127ada14ddd779f6620386f71ceb475daabcfa0ad7620eb43277782",
+      "rawSha256": "4f680eb15389e1709eb64afa06f4575fa4619ec2da7502d4e1be1df228ced098",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Intentional lower-leg detail shows two connected anonymous paper legs/feet, matching shin guards and one unfolded bumper. Clear silhouette and alpha on both backgrounds.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-036__art-v2.json"
+    },
+    "DDB-DEQ-CORE-037": {
+      "artFile": "ddb-deq-core-037__art-v2.png",
+      "modelArtIdentity": "57124b1501ec6540fdf5854ea72c728c089454a4ae36a1972c9c217d1f8dbaf0",
+      "rawSha256": "8cf19c697465e97860fdbb10271010dfe98a53e6e28a47550b3cb1fc21cf5cc6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Blank-faced original form flattens one creased form with two connected paper mittens. Stern portrait is a flat drawing, not extra actor; both alpha composites clean.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-037__art-v2.json"
+    },
+    "DDB-DEQ-CORE-038": {
+      "artFile": "ddb-deq-core-038__art-v2.png",
+      "modelArtIdentity": "e4b3d6fc4a93abfcfaed344e4328773d531e4e0cf5600352499e27021ed7f9ae",
+      "rawSha256": "6f9b3f214a075c5670bb8079c5258669b2f67f33d35952d6ee2e472f00d3d069",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Matching reinforced guard pair shelters blue card; one spent rectangular form moves between real trays. No actor/body parts; clean alpha on light/dark backgrounds.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-038__art-v2.json"
+    },
+    "DDB-DEQ-CORE-039": {
+      "artFile": "ddb-deq-core-039__art-v3.png",
+      "modelArtIdentity": "2a565fba128c567c8607c79693dfc594aa154a624cf84da1cb6191aae9998a53",
+      "rawSha256": "29ac08a291afca285055c43d184827549527c7f48390123396a76dd74f899080",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Two hollow rust/teal sparring headpieces retain one slack ribbon. Outer curves restored inside clear margins; apertures and background transparent on both composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-039__art-v3.json"
+    },
+    "DDB-DEQ-CORE-040": {
+      "artFile": "ddb-deq-core-040__art-v3.png",
+      "modelArtIdentity": "bc3333a6013925426219ef258592c84d62776a756ee82a6cc7f621f7ad5b180d",
+      "rawSha256": "78aff3c5d0255eee5cbc53349368313fb9842cee27f5f22c66277fdb54fd15c4",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Dummy retains round punched eyes and narrow bent red mouth; no limbs. Original form has connected paper mittens/legs and one rectangular sheet. Glove mounted to spring, no loose human fist; clean alpha.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-040__art-v3.json"
+    },
+    "DDB-DEQ-CORE-041": {
+      "artFile": "ddb-deq-core-041__art-v2.png",
+      "modelArtIdentity": "757e0c094585cb186414bb1c4c73d51ef6f23f5b51a96a704c675b3df0d558ce",
+      "rawSha256": "2771cdcf587a5cad2a2ec135b392ad2f54e65e05e8b4a26be767e67bca7711e3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Hollow single Hogu protector has two physical practice strips converging at tiny Mid crease. Straps and ties intact; no body parts, haze or backdrop on both composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-041__art-v2.json"
+    },
+    "DDB-DEQ-CORE-042": {
+      "artFile": "ddb-deq-core-042__art-v2.png",
+      "modelArtIdentity": "efe444ea59aa1bb896b62b9929e499b472c888045327c06213d2778031f80177",
+      "rawSha256": "a64e664c55ff2f2c779e927ff4e3082dd08a0e2942a565bc1cedd3e3e0e7981a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: One binder cuirass has three brass rings, three distinct plain tabs, one inserted sheet and two emerging sheets. No hands; clean alpha and clear contour.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-042__art-v2.json"
+    },
+    "DDB-DEQ-CORE-043": {
+      "artFile": "ddb-deq-core-043__art-v2.png",
+      "modelArtIdentity": "e747c8cbd7116ba9df9f3db803a1c7330649cd36383ad93199f3e2869db534bb",
+      "rawSha256": "ef7b9d2b98ceec3453cd199d085ae8ca58337f0916cd982e9fabb1a473c6358f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Adult Bob has two connected forearms with neutral wrists and ordinary pad-handle grips. Cone and spring-mounted training glove readable; no injury, loose hand or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-043__art-v2.json"
+    },
+    "DDB-DEQ-CORE-044": {
+      "artFile": "ddb-deq-core-044__art-v2.png",
+      "modelArtIdentity": "608873ec66d36948ee3a08a93b8a111083c8a8c47886d3c628d5852ea00d89c4",
+      "rawSha256": "a898ec1d6a0ff484c30907b0cd4a295446b88150dccbb462ba9feaf5f8383e3d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Adult Alice has two connected arms; shield grip plausibly hidden behind real handle, other hand naturally compresses one crumpled sheet. Clean light/dark alpha.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-044__art-v2.json"
+    },
+    "DDB-DEQ-CORE-045": {
+      "artFile": "ddb-deq-core-045__art-v2.png",
+      "modelArtIdentity": "fb7ade2ab519237682080e239186b667431d7d1954f4bb3f6d7064d734171780",
+      "rawSha256": "fa212af1c96aa82051a05813bea01f3e7f61bcd72b28b0d3ac59a3283559fa59",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Alice has natural card pinch and neutral forearm/fist; mirror glove stays inside bracer, sheet illustration stays flat. Exactly two physical arms; clean alpha.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-045__art-v2.json"
+    },
+    "DDB-DEQ-CORE-046": {
+      "artFile": "ddb-deq-core-046__art-v2.png",
+      "modelArtIdentity": "28b0c0f80d0a9e9045e14ef080dab5307b317bb113ab1f32eeac55773065cd04",
+      "rawSha256": "677d791da49b839da727f26bcce7ced03f237ca025853b255a681cfb7bc9e40a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Bob has natural card pinch and tray-supporting hand with connected elbows/wrists. One modest rolled mat cape, two trays and stopped paper jab; clean alpha on both backgrounds.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-core-046__art-v2.json"
+    },
+    "DDB-DEQ-PPR-001": {
+      "artFile": "ddb-deq-ppr-001__art-v2.png",
+      "modelArtIdentity": "2cc0530e1e6f42bddc4bf99137061d06b74f21db9996649ee6bee89c548126d6",
+      "rawSha256": "31626f6c4c3eccec27330596ca1084dfc0bfa6d3faf5d56f7ccc712244998110",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Original faceless form has two connected paper arms/legs; rear clipboard grip is intentionally hidden. One returned form and future sheet behind flap; clean alpha.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-ppr-001__art-v2.json"
+    },
+    "DDB-DEQ-PPR-002": {
+      "artFile": "ddb-deq-ppr-002__art-v2.png",
+      "modelArtIdentity": "69b77702dab6a9ee375310864c3010a039aaac4c2643791d47f6a345dcf36fbb",
+      "rawSha256": "d03dd4e1b8f3c4979c1fe5de1a5cdffb7dc1268aac93ec05609a810cace98b32",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single accordion folder has empty expanded front pocket and separate crumpled sheet in side slot. No characters or body parts; both browser composites clean.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-ppr-002__art-v2.json"
+    },
+    "DDB-DEQ-PPR-003": {
+      "artFile": "ddb-deq-ppr-003__art-v2.png",
+      "modelArtIdentity": "e56e29fe28456a23c83b5a372b3153851a3c3e69a307dd0685cf42a74bcc4c4d",
+      "rawSha256": "3ca5cca341540d110d1bcc8b90fcf130ff95f1cc18b5e98796e42753c07e3caa",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Adult Bob has credible attached receipt-pinch hand, second arm hidden behind real rear buckler grip. Exactly two bandage curls and one separate receipt; ink on cuff retained, alpha clean.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-deq-ppr-003__art-v2.json"
+    },
+    "DDB-GEA-CORE-001": {
+      "artFile": "ddb-gea-core-001__art-v3.png",
+      "modelArtIdentity": "1d43dcf64d2621e98780a6b07c558078a7b7a45c363cc84d06e6cd6a93e7b6c7",
+      "rawSha256": "5db2e1f96f3d2cfdd4f14cef0ee9c342c8003d2af49c30d148bd46f11eaf79fe",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: One oversized clip, one carbon sheet and two matching blank ivory forms; no pattern mismatch, faces or backdrop. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-001__art-v3.json"
+    },
+    "DDB-GEA-CORE-002": {
+      "artFile": "ddb-gea-core-002__art-v2.png",
+      "modelArtIdentity": "5f7cdc0fa98b96e5c9e66b4bc149096974b7d0f671f36b2d76b2f2a0df5d1b06",
+      "rawSha256": "f38f59e713129749410ab703d06ef5f11b01e228b7d5bdcdbdd8c781c989b2c2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Blank punch card, tidy real holes, belt knot, single lever punch and two loose chads. No body parts or background haze. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-002__art-v2.json"
+    },
+    "DDB-GEA-CORE-003": {
+      "artFile": "ddb-gea-core-003__art-v2.png",
+      "modelArtIdentity": "293ca5715e386a1d99ce94746c04d944ace03dc18ad4d4202a84f0337dd135c5",
+      "rawSha256": "47ec8ccb716322455b12ab0609f8f8ff47d25296bcb5474d0e7d021f0dfc29fe",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Blue-belt trolley with empty upper cradle, one oversized replacement stapler and loose folders by caster. Occluded rear wheel is plausible; all props contained. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-003__art-v2.json"
+    },
+    "DDB-GEA-CORE-004": {
+      "artFile": "ddb-gea-core-004__art-v2.png",
+      "modelArtIdentity": "31144272b1300a1fe45bd23dde592e0fb277f44c037eadf5aa9fedb25573801f",
+      "rawSha256": "a736976071f890109dc212b77e9688318b965404742d213875e6c3699f5d3995",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single low tape cord, one guide post and clearly hollow practice boot. No actual foot or limb; upper space remains transparent. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-004__art-v2.json"
+    },
+    "DDB-GEA-CORE-005": {
+      "artFile": "ddb-gea-core-005__art-v2.png",
+      "modelArtIdentity": "aadf2c2196a72dd2a8bbcccf0108e4cb23e6ba1550eee974a5a26b80bd2a75ce",
+      "rawSha256": "e09e3d1783919ed062c62ca44591e4511f8b9ae417b6620bc5070864b8510cc7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single pendulum on belt-clipped metronome, one incoming and one outgoing plain sheet. No dial marks or faces; all alpha openings clean. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-005__art-v2.json"
+    },
+    "DDB-GEA-CORE-006": {
+      "artFile": "ddb-gea-core-006__art-v3.png",
+      "modelArtIdentity": "bce7e4e7295dc569dac5dba8efd52c8e35b27aefeaa65410dc69f077498bdd4f",
+      "rawSha256": "ea9e9ccb1630d5986fd54886da51c48d8bf130da8f57497af2d8e200f2f829a0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Stopwatch face drift removed; one genuine clock hand remains. Tall-caster office chair and narrow functional lane retained, clean light/dark composites. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-006__art-v3.json"
+    },
+    "DDB-GEA-CORE-007": {
+      "artFile": "ddb-gea-core-007__art-v2.png",
+      "modelArtIdentity": "0a3b7da3314640f44431fd1c6fe913407256a6b5d40a53f21854e88ce1c8676c",
+      "rawSha256": "99509aafa72e5350d8dcc89310f977a52771149730dabbbec037d9318c8180a3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Cutaway suggestion box shows three trays, one crumpled input and one thick sealed envelope. No labels/actor; clean alpha. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-007__art-v2.json"
+    },
+    "DDB-GEA-CORE-008": {
+      "artFile": "ddb-gea-core-008__art-v2.png",
+      "modelArtIdentity": "15d819a7260ef506965ec35f6d2ab2b762f787fa05502e66b5e34c5e7b148909",
+      "rawSha256": "7baec3496c93e7db2c90b7daab28eebe5e7caff27b5eaea12ceef600786f0094",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single whistle/lanyard, physical folded ripple, three paused sheets and one separate sheet entering tray. Clean transparent gaps on both backgrounds. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-008__art-v2.json"
+    },
+    "DDB-GEA-CORE-009": {
+      "artFile": "ddb-gea-core-009__art-v2.png",
+      "modelArtIdentity": "3f8ae3db1622bfc4913f3fc1f14c55a6135b2b7217043cb320f9d339f4a0d9e7",
+      "rawSha256": "d365fafcab7732ddce97f1852b883e7a1a169652cbe1d05c129fcc14175aea8c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Two die-cut practice forms cross under one green clamp/seal and belt loop. Boot is a flat form, no severed limb; clean alpha. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-009__art-v2.json"
+    },
+    "DDB-GEA-CORE-010": {
+      "artFile": "ddb-gea-core-010__art-v2.png",
+      "modelArtIdentity": "dfe3d53554f0df9e88d242d0a775c1ebdf111695efcec94746023878672c627c",
+      "rawSha256": "4478102789ea94a0fdb74740bfad5a2a87afa3ac43d229f8a3166c7cba0b399c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single translucent folded laminate sheet exposes ivory armor seam beneath one rust clip. No blueprint marks; transparent exterior and clear edges. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-010__art-v2.json"
+    },
+    "DDB-GEA-CORE-011": {
+      "artFile": "ddb-gea-core-011__art-v2.png",
+      "modelArtIdentity": "5f10b056b4711e401d030620d33df9ce5527181e85099b87c4c8b5d45bb44b3d",
+      "rawSha256": "d0c5d25462fd8d7535dffc62142fadeeb1511ae21a6d8c4d6a2409f39f203bab",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Empty wrist strap, single counter/token recess, one tethered brass disk and unopened envelope. No body, labels or backdrop. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-011__art-v2.json"
+    },
+    "DDB-GEA-CORE-012": {
+      "artFile": "ddb-gea-core-012__art-v2.png",
+      "modelArtIdentity": "5c83950e1672d7f5a1980a61fa35ec8cd4e55238b68fe86c9bfe78e5b70073d7",
+      "rawSha256": "61aad81f4fa7e951ee5a6deaeab2bff02947d1fe928d9af61aab468dd8a5e8aa",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Seven distinct market pedestals with end ramps, small trolley and far paper stack. Compact physical paper corridor; no UI or background room. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-012__art-v2.json"
+    },
+    "DDB-GEA-CORE-013": {
+      "artFile": "ddb-gea-core-013__art-v2.png",
+      "modelArtIdentity": "a36214e592e1adf027a86ff6153ac9299c7752cf1b3c926b6c1edecc9e7e730e",
+      "rawSha256": "0f158264afe4eeffe47fd9a3b50dce440f042bf53de6c9d4b8c940a027bd8044",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Blank municipal badge/lanyard with small protective gadget on hollow stand and single fee disk. No insignia, face or body; clean alpha. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-013__art-v2.json"
+    },
+    "DDB-GEA-CORE-014": {
+      "artFile": "ddb-gea-core-014__art-v2.png",
+      "modelArtIdentity": "e8d983eab50fd97c1ab6b6e5f6f9d57d8b2eb0ebd77b33f45c148c19acd9b444",
+      "rawSha256": "d2c20853ea30ed2abeb3d66418aec7a0af0bbb6e07790cfc24b76e34a84b895f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Featureless paper display head wears teal band and one rolled filter catching jagged scraps. No ears/eyes/limbs; clean transparency on both backgrounds. Actual light/dark browser composites inspected.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-014__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

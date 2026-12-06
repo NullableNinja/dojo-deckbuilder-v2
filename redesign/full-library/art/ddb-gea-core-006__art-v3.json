@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-006",
+  "name": "Department-Issue Stopwatch",
+  "category": "Gear",
+  "file": "ddb-gea-core-006__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-gea-core-006__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT illustration. Remove the cartoon eyes, eyebrows and mouth from the stopwatch's ivory dial. It must be a plain unmarked office stopwatch, not a character. Retain its SINGLE thin rust clock hand and center pin, original slate-teal case, rust button, outer loop, tilted posture and all paper/material detail. Keep the tall-caster navy office chair, narrow physical folded running-lane strip and existing layout unchanged. No extra dial hand, tick marks, writing, limbs or facial features. Preserve true transparent alpha, no new backdrop or floor. Do not restage or change unrelated objects.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-44b0ba4d-ae4f-437f-a3a1-5389b04aca6d.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Stopwatch face drift removed; one genuine clock hand remains. Tall-caster office chair and narrow functional lane retained, clean light/dark composites. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-006-v3_ddb-gea-core-011-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

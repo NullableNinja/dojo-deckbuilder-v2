@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-005",
+  "name": "Clip-On Tempo Meter",
+  "category": "Gear",
+  "file": "ddb-gea-core-005__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "New Paper-Fu CLIP-ON TEMPO METER. A small mechanical metronome in a slate-teal/rust angular cut-paper housing is clipped directly over a short folded ivory martial-arts belt with a simple knot, no person. ONE brass pendulum with a small sliding weight leans toward ONE blank ivory sheet being nudged into a miniature manila tray; ONE other plain ivory sheet slides out the opposite side. No dial numerals, no clocks, no musical notes or text. Clean rhythm gag, physical office materials. Props only, no characters, physical hands, faces or detached human limbs. True transparent alpha, all objects contained with clear margins; only local overlap shadows, no cloudy vignette, floor or decorative felt stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e61f25a7-08d5-42b7-8118-b7e58eb01054.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Single pendulum on belt-clipped metronome, one incoming and one outgoing plain sheet. No dial marks or faces; all alpha openings clean. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-005-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

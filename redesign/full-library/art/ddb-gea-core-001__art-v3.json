@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-001",
+  "name": "Carbon Copy Clip",
+  "category": "Gear",
+  "file": "ddb-gea-core-001__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-gea-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT Carbon Copy Clip illustration. Remove ALL rust and teal rectangular printed blocks from BOTH ivory sheets, making BOTH ivory sheets completely plain blank ivory paper. Preserve the oversized navy binder clip, two brass wire handles, slate-blue carbon sheet, exact two ivory sheet silhouettes and positions, thickness, texture, local overlap shadows, scale and framing. No other change. This makes the two sheets read as matching plain copies without mismatched printed patterns. Genuine transparent alpha outside real objects, no floor, background or haze.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-8156cc3c-4f7e-4182-baa1-8dc69de1e136.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: One oversized clip, one carbon sheet and two matching blank ivory forms; no pattern mismatch, faces or backdrop. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-001-v3_ddb-gea-core-008-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-DEQ-CORE-045",
+  "name": "Two-Way Mirror Bracer",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-045__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu TWO-WAY MIRROR BRACER. Preserve exact adult Alice identity, clothing, face and body proportions from the reference. One simple silver/navy mirrored bracer strapped to her LEFT forearm. That forearm is held horizontally across her waist, its hand relaxed as a natural loose fist with straight wrist. Her right attached arm holds ONE rectangular ivory practice sheet by an ordinary corner pinch beside the bracer. The sheet carries only a small flat navy padded-glove silhouette, no writing. In the bracer's mirrored surface show the same-sized simple rust padded-glove reflection from Bob's side of the drill: reflection ONLY, fully contained inside the little mirror, no face/body or physical glove emerging. ONE actor, one bracer, one sheet; the visual joke is calibrating a punch like office equipment. Exactly two anatomically attached human arms, natural elbows and neutral connected wrists, correctly sided thumbs and plausible grips. Keep partly hidden digits hidden rather than adding fingers. True transparent background with no haze, floor or shadow cloud. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-cffcf42a-826f-4630-a5f9-27f9484b403c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Alice has natural card pinch and neutral forearm/fist; mirror glove stays inside bracer, sheet illustration stays flat. Exactly two physical arms; clean alpha.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-035-v4_core-045-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

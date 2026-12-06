@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-035",
+  "name": "Reflective Safety Vest",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-035__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. ONE Paper-Fu Reflective Safety Vest illustration. Preserve EXACT adult Alice (brown skin, curly updo, ivory/slate-teal/rust outfit) and broad adult Bob (brown swept hair, rust gi/navy trousers/ivory belt); same reference faces, white-and-iris eyes, proportions and angular paper anatomy. Alice wears ONE slate-teal safety vest with broad pale reflective paper strips over her familiar ivory gi, torso unobscured. A single small folded ivory office-paper airplane has bounced off the reflective chest strip and follows one SHORT curled silver paper ribbon toward a small plain practice form Bob holds at his middle. Alice has two attached hands in a restrained open guard; Bob has two attached hands holding the same form. Friendly absurd workplace safety demonstration, no injury or explosion. One vest, one plane, one receiving form, just these two actors. No extra people, literal arrows, extra hands or borrowed background props. undefined",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-4599a00e-5197-40e3-8018-302e82354156.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Actual light-background composite shows diffuse gray backdrop haze. Hold for reference-preserving alpha correction.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

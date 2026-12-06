@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-040",
+  "name": "Stunt Double",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-040__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-040__art-v2.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Target FIRST reference, current Stunt Double illustration. Correct ONLY the training dummy's face to its established identity in the SECOND reference: TWO simple round dark punched-paper eyes, and ONE narrow bent red paper-strip mouth. Remove the new arched eyelid-style eyes and broad open smiling mouth. The square page-stack face stays tilted from the gentle practice impact, but keeps the original punched eyes and red strip, no new teeth, tongue or white eye detail. Preserve everything else EXACTLY: leaning square dummy, accordion body, clips/post/base, oversized rust practice glove and attached spring mechanism, anonymous faceless form with its same connected paper arms and legs, rectangular rust form, manila bin, pose, framing, palette and texture. Genuine transparent alpha, no floor or backdrop. No added limbs on dummy or human face on form.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-5ec8dc12-357a-46dc-a9b5-1a8b0986c822.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Dummy retains round punched eyes and narrow bent red mouth; no limbs. Original form has connected paper mittens/legs and one rectangular sheet. Glove mounted to spring, no loose human fist; clean alpha.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-040-v3.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

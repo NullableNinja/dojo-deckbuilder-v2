@@ -43179,7 +43179,7 @@
     },
     {
       "id": "PF-E025",
-      "artFile": "ddb-deq-core-025__art-v1.png",
+      "artFile": "ddb-deq-core-025__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-025",
       "sourceCategory": "Defense Equipment",
@@ -43497,11 +43497,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Adult Bob has two connected arms and credible open palm/cuff grip; two nested cuffs remain readable. Clean transparent edges, no haze or floor on light/dark composites.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-025__art-v2.png"
     },
     {
       "id": "PF-E026",
-      "artFile": "ddb-deq-core-026__art-v1.png",
+      "artFile": "ddb-deq-core-026__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-026",
       "sourceCategory": "Defense Equipment",
@@ -43653,11 +43657,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Two crossed anonymous paper forearms wear matching bracers and grip one rectangular blue card. Original faceless-form hand construction retained; clean alpha on both backgrounds.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-026__art-v2.png"
     },
     {
       "id": "PF-E027",
-      "artFile": "ddb-deq-core-027__art-v1.png",
+      "artFile": "ddb-deq-core-027__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-027",
       "sourceCategory": "Defense Equipment",
@@ -43873,11 +43881,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Exact adult Bob and lid retained; tray contains three rectangular cards rather than hand cutouts. Natural connected grips; transparent light/dark composites clean.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-027__art-v3.png"
     },
     {
       "id": "PF-E028",
-      "artFile": "ddb-deq-core-028__art-v1.png",
+      "artFile": "ddb-deq-core-028__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-028",
       "sourceCategory": "Defense Equipment",
@@ -44069,11 +44081,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Alice has two connected arms with natural card pinch and mouthguard contact; one card and one deck. Intentional upper-body framing; both alpha composites clean.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-028__art-v2.png"
     },
     {
       "id": "PF-E029",
-      "artFile": "ddb-deq-core-029__art-v1.png",
+      "artFile": "ddb-deq-core-029__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-029",
       "sourceCategory": "Defense Equipment",
@@ -44339,11 +44355,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Three paper entry frames, one rope barrier and one intentional anonymous paper presentation forearm. Open arch apertures remain genuinely transparent on light/dark backgrounds.",
+      "artSource": "included image_gen reference-based cast/prop illustration",
+      "artVersion": "ddb-deq-core-029__art-v2.png"
     },
     {
       "id": "PF-E030",
-      "artFile": "ddb-deq-core-030__art-v1.png",
+      "artFile": "ddb-deq-core-030__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-030",
       "sourceCategory": "Defense Equipment",
@@ -44539,11 +44559,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: User-rejected splayed hand replaced by a closed handle grip with four curled fingers, one correctly placed thumb and neutral connected wrist. Other supported hand retained. Exact Bob/placard/glove preserved; clean alpha on both backgrounds.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-030__art-v3.png"
     },
     {
       "id": "PF-E031",
-      "artFile": "ddb-deq-core-031__art-v1.png",
+      "artFile": "ddb-deq-core-031__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-031",
       "sourceCategory": "Defense Equipment",
@@ -44717,11 +44741,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Original blank-faced anonymous form has two connected arms/legs, deliberate paper mitten hands and one padded gi. Small rinse tray only; clean alpha on light/dark composites.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-031__art-v2.png"
     },
     {
       "id": "PF-E032",
-      "artFile": "ddb-deq-core-032__art-v1.png",
+      "artFile": "ddb-deq-core-032__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-032",
       "sourceCategory": "Defense Equipment",
@@ -44913,11 +44941,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Adult Bob has a natural shield grip and plausible palm-up shrug, two connected arms and feet; one tiny attached trophy. Clean silhouettes and transparent light/dark composites.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-032__art-v2.png"
     },
     {
       "id": "PF-E033",
-      "artFile": "ddb-deq-core-033__art-v1.png",
+      "artFile": "ddb-deq-core-033__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-033",
       "sourceCategory": "Defense Equipment",
@@ -45117,11 +45149,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Alice and book retained; text and opaque remnants removed. Natural two-arm card pinch and cover grip; no halo on either browser background.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-033__art-v3.png"
     },
     {
       "id": "PF-E034",
-      "artFile": "ddb-deq-core-034__art-v1.png",
+      "artFile": "ddb-deq-core-034__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-034",
       "sourceCategory": "Defense Equipment",
@@ -45278,11 +45314,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Faceless paper form and limb-free square dummy retained. One noodle, connected paper grip and one practice ribbon; false floor/cloud removed on both backgrounds.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-034__art-v3.png"
     },
     {
       "id": "PF-E035",
-      "artFile": "ddb-deq-core-035__art-v1.png",
+      "artFile": "ddb-deq-core-035__art-v4.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-035",
       "sourceCategory": "Defense Equipment",
@@ -45467,11 +45507,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Both adult actors retain natural connected hands and wrists. One airplane remains at reflective vest, one physical ribbon and held form; background haze and duplicate plane removed.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-035__art-v4.png"
     },
     {
       "id": "PF-E036",
-      "artFile": "ddb-deq-core-036__art-v1.png",
+      "artFile": "ddb-deq-core-036__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-036",
       "sourceCategory": "Defense Equipment",
@@ -45627,11 +45671,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Intentional lower-leg detail shows two connected anonymous paper legs/feet, matching shin guards and one unfolded bumper. Clear silhouette and alpha on both backgrounds.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-036__art-v2.png"
     },
     {
       "id": "PF-E037",
-      "artFile": "ddb-deq-core-037__art-v1.png",
+      "artFile": "ddb-deq-core-037__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-037",
       "sourceCategory": "Defense Equipment",
@@ -45884,11 +45932,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Blank-faced original form flattens one creased form with two connected paper mittens. Stern portrait is a flat drawing, not extra actor; both alpha composites clean.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-037__art-v2.png"
     },
     {
       "id": "PF-E038",
-      "artFile": "ddb-deq-core-038__art-v1.png",
+      "artFile": "ddb-deq-core-038__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-038",
       "sourceCategory": "Defense Equipment",
@@ -46088,11 +46140,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Matching reinforced guard pair shelters blue card; one spent rectangular form moves between real trays. No actor/body parts; clean alpha on light/dark backgrounds.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-038__art-v2.png"
     },
     {
       "id": "PF-E039",
-      "artFile": "ddb-deq-core-039__art-v1.png",
+      "artFile": "ddb-deq-core-039__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-039",
       "sourceCategory": "Defense Equipment",
@@ -46231,11 +46287,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Two hollow rust/teal sparring headpieces retain one slack ribbon. Outer curves restored inside clear margins; apertures and background transparent on both composites.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-039__art-v3.png"
     },
     {
       "id": "PF-E040",
-      "artFile": "ddb-deq-core-040__art-v1.png",
+      "artFile": "ddb-deq-core-040__art-v3.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-040",
       "sourceCategory": "Defense Equipment",
@@ -46399,11 +46459,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Dummy retains round punched eyes and narrow bent red mouth; no limbs. Original form has connected paper mittens/legs and one rectangular sheet. Glove mounted to spring, no loose human fist; clean alpha.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-040__art-v3.png"
     },
     {
       "id": "PF-E041",
-      "artFile": "ddb-deq-core-041__art-v1.png",
+      "artFile": "ddb-deq-core-041__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-041",
       "sourceCategory": "Defense Equipment",
@@ -46604,11 +46668,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Hollow single Hogu protector has two physical practice strips converging at tiny Mid crease. Straps and ties intact; no body parts, haze or backdrop on both composites.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-041__art-v2.png"
     },
     {
       "id": "PF-E042",
-      "artFile": "ddb-deq-core-042__art-v1.png",
+      "artFile": "ddb-deq-core-042__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-042",
       "sourceCategory": "Defense Equipment",
@@ -46862,11 +46930,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: One binder cuirass has three brass rings, three distinct plain tabs, one inserted sheet and two emerging sheets. No hands; clean alpha and clear contour.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-042__art-v2.png"
     },
     {
       "id": "PF-E043",
-      "artFile": "ddb-deq-core-043__art-v1.png",
+      "artFile": "ddb-deq-core-043__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-043",
       "sourceCategory": "Defense Equipment",
@@ -47042,11 +47114,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Adult Bob has two connected forearms with neutral wrists and ordinary pad-handle grips. Cone and spring-mounted training glove readable; no injury, loose hand or background haze.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-043__art-v2.png"
     },
     {
       "id": "PF-E044",
-      "artFile": "ddb-deq-core-044__art-v1.png",
+      "artFile": "ddb-deq-core-044__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-044",
       "sourceCategory": "Defense Equipment",
@@ -47244,11 +47320,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Adult Alice has two connected arms; shield grip plausibly hidden behind real handle, other hand naturally compresses one crumpled sheet. Clean light/dark alpha.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-044__art-v2.png"
     },
     {
       "id": "PF-E045",
-      "artFile": "ddb-deq-core-045__art-v1.png",
+      "artFile": "ddb-deq-core-045__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-045",
       "sourceCategory": "Defense Equipment",
@@ -47461,11 +47541,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Alice has natural card pinch and neutral forearm/fist; mirror glove stays inside bracer, sheet illustration stays flat. Exactly two physical arms; clean alpha.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-045__art-v2.png"
     },
     {
       "id": "PF-E046",
-      "artFile": "ddb-deq-core-046__art-v1.png",
+      "artFile": "ddb-deq-core-046__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-046",
       "sourceCategory": "Defense Equipment",
@@ -47685,11 +47769,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Bob has natural card pinch and tray-supporting hand with connected elbows/wrists. One modest rolled mat cape, two trays and stopped paper jab; clean alpha on both backgrounds.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-core-046__art-v2.png"
     },
     {
       "id": "PF-EP001",
-      "artFile": "ddb-deq-ppr-001__art-v1.png",
+      "artFile": "ddb-deq-ppr-001__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-PPR-001",
       "sourceCategory": "Defense Equipment",
@@ -47879,11 +47967,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Original faceless form has two connected paper arms/legs; rear clipboard grip is intentionally hidden. One returned form and future sheet behind flap; clean alpha.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-ppr-001__art-v2.png"
     },
     {
       "id": "PF-EP002",
-      "artFile": "ddb-deq-ppr-002__art-v1.png",
+      "artFile": "ddb-deq-ppr-002__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-PPR-002",
       "sourceCategory": "Defense Equipment",
@@ -48071,11 +48163,15 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Single accordion folder has empty expanded front pocket and separate crumpled sheet in side slot. No characters or body parts; both browser composites clean.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-ppr-002__art-v2.png"
     },
     {
       "id": "PF-EP003",
-      "artFile": "ddb-deq-ppr-003__art-v1.png",
+      "artFile": "ddb-deq-ppr-003__art-v2.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-PPR-003",
       "sourceCategory": "Defense Equipment",
@@ -48267,7 +48363,11 @@
       "runtimeNotes": [
         "Named procedures and event windows are explicit implementation specifications, not installed handlers."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Adult Bob has credible attached receipt-pinch hand, second arm hidden behind real rear buckler grip. Exactly two bandage curls and one separate receipt; ink on cuff retained, alpha clean.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-deq-ppr-003__art-v2.png"
     },
     {
       "id": "PF-P10",
@@ -48298,7 +48398,7 @@
       "artCastIds": [],
       "artMode": "object",
       "artBrief": "Object-first hero shot of an oversized binder clip clamping a drill form and producing one clean matching carbon copy. Align the duplicate sheets so copying is readable without a person. Tactile ivory/slate-blue paper, restrained warm metal handle, deep soft contact shadows, simple silhouette and no faces, labels or printed symbols.",
-      "artFile": "carbon-copy-clip-review-v1.png",
+      "artFile": "ddb-gea-core-001__art-v3.png",
       "example": "A printed-Focus-2 Kata under Denied grants only 1 printed Focus and spends Denied. Exhaust the clip afterward for 2 bonus Focus, for a total of 3; no Kata effect repeats.",
       "ruling": "Read the resolved Kata's printed number, not the amount actually received, and treat a missing or nonnumeric value as zero. This is explicit bonus Focus, so Denied cannot reduce it. Copy no rules text, extra draws or other Focus bonuses. Practice, universal actions and Combo activations are not hand Kata plays. Readying or re-equipping never grants a second copy activation. Selection and retrieval are not draw. Shared limits survive movement, readying and tags. Item condition is hidden and persists; no ordinary Scrap recovery. Current shared status caps and expiry apply.",
       "exampleCheck": {
@@ -48382,7 +48482,7 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "afterActualHandKataFullyResolves must bind the actual resolved card and its printed Focus; it cannot copy the Kata effect or its modified payout."
       ],
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "rail": [
         {
           "label": "Slot",
@@ -48394,11 +48494,15 @@
           "value": "Office Grade",
           "role": "zone"
         }
-      ]
+      ],
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: One oversized clip, one carbon sheet and two matching blank ivory forms; no pattern mismatch, faces or backdrop. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-001__art-v3.png"
     },
     {
       "id": "PF-G002",
-      "artFile": "ddb-gea-core-002__art-v1.png",
+      "artFile": "ddb-gea-core-002__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-002",
       "name": "Belt-Exam Punch Card",
@@ -48509,11 +48613,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "currentPromotionTaskNewlyPassedAfterAction needs the actual PASSED transition, not a requirement counter or the later promotion event."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Blank punch card, tidy real holes, belt knot, single lever punch and two loose chads. No body parts or background haze. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-002__art-v2.png"
     },
     {
       "id": "PF-G003",
-      "artFile": "ddb-gea-core-003__art-v1.png",
+      "artFile": "ddb-gea-core-003__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-003",
       "name": "Blue Belt Equipment Trolley",
@@ -48650,11 +48758,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "selectCards must preflight the mandatory return before exhausting. equipFromHand must preserve the replacement instance and allow the committed effect to finish after source displacement."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Blue-belt trolley with empty upper cradle, one oversized replacement stapler and loose folders by caster. Occluded rear wheel is plausible; all props contained. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-003__art-v2.png"
     },
     {
       "id": "PF-G004",
-      "artFile": "ddb-gea-core-004__art-v1.png",
+      "artFile": "ddb-gea-core-004__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-004",
       "name": "Caution-Tape Spool",
@@ -48786,11 +48898,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "The finite ward needs a pre-comparison strike event and wearer/zone bindings. Its scheduled trigger consumes the ward even when the final strike is Blocked."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Single low tape cord, one guide post and clearly hollow practice boot. No actual foot or limb; upper space remains transparent. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-004__art-v2.png"
     },
     {
       "id": "PF-G005",
-      "artFile": "ddb-gea-core-005__art-v1.png",
+      "artFile": "ddb-gea-core-005__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-005",
       "name": "Clip-On Tempo Meter",
@@ -48901,11 +49017,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "afterNormalCombatTempoSpend requires a real Tempo-spend event distinct from alternative costs; filtering opens no extra card-play window."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Single pendulum on belt-clipped metronome, one incoming and one outgoing plain sheet. No dial marks or faces; all alpha openings clean. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-005__art-v2.png"
     },
     {
       "id": "PF-G006",
-      "artFile": "ddb-gea-core-006__art-v1.png",
+      "artFile": "ddb-gea-core-006__art-v3.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-006",
       "name": "Department-Issue Stopwatch",
@@ -49039,11 +49159,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "currentSpeedLessThanBoundOpponent needs the post-modification, status-adjusted Speed of the exact bound fighters."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Stopwatch face drift removed; one genuine clock hand remains. Tall-caster office chair and narrow functional lane retained, clean light/dark composites. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-006__art-v3.png"
     },
     {
       "id": "PF-G007",
-      "artFile": "ddb-gea-core-007__art-v1.png",
+      "artFile": "ddb-gea-core-007__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-007",
       "name": "Dojo Suggestion Slot",
@@ -49209,11 +49333,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "selectionMovedCardToHand must use the actual inspection transaction. The optional target selection occurs after the take, not before the paid bottom-deck."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Cutaway suggestion box shows three trays, one crumpled input and one thick sealed envelope. No labels/actor; clean alpha. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-007__art-v2.png"
     },
     {
       "id": "PF-G008",
-      "artFile": "ddb-gea-core-008__art-v1.png",
+      "artFile": "ddb-gea-core-008__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-008",
       "name": "Emergency Whistle Lanyard",
@@ -49333,11 +49461,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "preventBoundDiscardInstruction needs an actual pre-discard replacement dispatcher and a pending instruction ID; it must not cancel other effect text."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Single whistle/lanyard, physical folded ripple, three paused sheets and one separate sheet entering tray. Clean transparent gaps on both backgrounds. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-008__art-v2.png"
     },
     {
       "id": "PF-G009",
-      "artFile": "ddb-gea-core-009__art-v1.png",
+      "artFile": "ddb-gea-core-009__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-009",
       "name": "Green Counter-Signature",
@@ -49464,11 +49596,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "revealAndBindHandAttack needs a temporary in-hand lock. restrictNextNormalReversalCard needs player-wide persistence through tags and target validation, including RUL-119 expiry."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Two die-cut practice forms cross under one green clamp/seal and belt loop. Boot is a flat form, no severed limb; clean alpha. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-009__art-v2.png"
     },
     {
       "id": "PF-G010",
-      "artFile": "ddb-gea-core-010__art-v1.png",
+      "artFile": "ddb-gea-core-010__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-010",
       "name": "Laminated Floor Plan",
@@ -49577,11 +49713,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "ignoreSpecificArmorContribution needs per-instance matching Armor attribution and cannot be implemented as modifyGuard, Character DEF reduction or Boss Guard bypass."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Single translucent folded laminate sheet exposes ivory armor seam beneath one rust clip. No blueprint marks; transparent exterior and clear edges. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-010__art-v2.png"
     },
     {
       "id": "PF-G011",
-      "artFile": "ddb-gea-core-011__art-v1.png",
+      "artFile": "ddb-gea-core-011__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-011",
       "name": "Late-Fee Wrist Counter",
@@ -49767,11 +49907,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "storeSourceToken/removeSourceToken need physical-instance token storage and leave-equipped cleanup. noMarketPurchaseThisTurnAndNoFeeToken counts free buys but not Combo learning. The two ability limits are separate and shared across copies."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Empty wrist strap, single counter/token recess, one tethered brass disk and unopened envelope. No body, labels or backdrop. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-011__art-v2.png"
     },
     {
       "id": "PF-G012",
-      "artFile": "ddb-gea-core-012__art-v1.png",
+      "artFile": "ddb-gea-core-012__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-012",
       "name": "Market Aisle Map",
@@ -49891,11 +50035,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "The purchase event must retain the original slot and physical instance through refill; validate discard availability before exhausting."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Seven distinct market pedestals with end ramps, small trolley and far paper stack. Compact physical paper corridor; no UI or background room. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-012__art-v2.png"
     },
     {
       "id": "PF-G013",
-      "artFile": "ddb-gea-core-013__art-v1.png",
+      "artFile": "ddb-gea-core-013__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-013",
       "name": "Municipal Lanyard of Authority",
@@ -50038,11 +50186,15 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "spendFocus is economy.spendFocus, which is resolver-required in the native registry. Preselect Equip legality before any costs, then finish after source displacement."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Blank municipal badge/lanyard with small protective gadget on hollow stand and single fee disk. No insignia, face or body; clean alpha. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-013__art-v2.png"
     },
     {
       "id": "PF-G014",
-      "artFile": "ddb-gea-core-014__art-v1.png",
+      "artFile": "ddb-gea-core-014__art-v2.png",
       "reviewStatus": "Complete individual card wording and mechanical specification; runtime integration and match balance unverified",
       "sourceCatalogId": "DDB-GEA-CORE-014",
       "name": "Noise-Cancelling Headband",
@@ -50178,7 +50330,11 @@
         "Explicit effect programs are implementation specifications, not runtime certification.",
         "afterNegativeStatusApplicationToWearer must bind the exact negative status and physical wearer. The dynamic removeStatus uses that binding, not the illustrative literal; no old status or application side effect is undone."
       ],
-      "artNeedsRevision": true
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Featureless paper display head wears teal band and one rolled filter catching jagged scraps. No ears/eyes/limbs; clean transparency on both backgrounds. Actual light/dark browser composites inspected.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-gea-core-014__art-v2.png"
     },
     {
       "id": "PF-G015",

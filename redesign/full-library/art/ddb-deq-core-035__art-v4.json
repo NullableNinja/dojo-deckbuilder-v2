@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-035",
+  "name": "Reflective Safety Vest",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-035__art-v4.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-035__art-v3.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT illustration and make ONLY this correction: remove the SECOND ivory paper airplane hovering in front of Bob's upper chest, above his held rectangular form. Keep the one paper airplane touching Alice's reflective vest. Keep the narrow silver paper ribbon, including its loop, but its far end now is just a tapered silver paper strip, not another airplane. Exactly ONE paper airplane in the whole illustration. Preserve EVERYTHING else: two original adult actors, natural connected hands and wrists, head/body proportions, expressions, hair, eyes, clothes, one held form, full feet, existing placement, palette and paper/felt rendering. Preserve genuine transparent alpha; no background, halo, floor or new shadow cloud. No restaging or new prop.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-1979c95d-3a54-41b4-935c-903738e7f448.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Both adult actors retain natural connected hands and wrists. One airplane remains at reflective vest, one physical ribbon and held form; background haze and duplicate plane removed.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-035-v4_core-045-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

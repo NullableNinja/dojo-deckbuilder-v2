@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-PPR-003",
+  "name": "Expense Report Buckler",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-ppr-003__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu EXPENSE REPORT BUCKLER. Exact original adult Bob, rust gi/navy trousers/ivory belt, brown swept hair and iris eyes, dry amused expression. He holds ONE small round navy-edged ivory expense-form buckler by ONE real rear handle, arm connected and wrist neutral. The other ordinary attached hand feeds ONE separate rectangular blank receipt into a little side slot behind the buckler using a relaxed natural corner pinch. Exactly TWO soft ivory paper bandage curls emerge from a lower side opening of the buckler; a few tiny dark ink flecks remain on Bob's cuff. These are clearly bandage material, not fingers, arms or prop ropes. Buckler's expense-sheet face contains small plain checkbox shapes only, no writing. Exactly two human arms, credible elbows/wrists, correct thumb sides, no fused or extra digits. Full pose/props and all feet inside clear margins. True transparent background, no floor, vignette, display platform or cloudy backdrop. Heavy contact shadows remain local to real overlapping objects only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-27f758d2-026e-4915-81e9-44fe7d06b6e6.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Adult Bob has credible attached receipt-pinch hand, second arm hidden behind real rear buckler grip. Exactly two bandage curls and one separate receipt; ink on cuff retained, alpha clean.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ppr-003-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

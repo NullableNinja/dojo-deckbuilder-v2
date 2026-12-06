@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-DEQ-CORE-035",
+  "name": "Reflective Safety Vest",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-035__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-035__art-v2.png"
+  ],
+  "prompt": "Use case: background-removal. Edit this EXACT illustration. Remove the diffuse gray cloudy backdrop, halo and floor shadow visible around Alice and Bob, especially between their bodies and legs, outside their trousers, and underneath all feet. Make true transparent alpha everywhere outside the actual subjects and the physical narrow silver ribbon. Preserve all local overlap shadows ON the real materials. Keep the composition, natural hand poses and connected wrists, adult proportions, facial identities, iris eyes, outfit, teal reflective vest, one real paper airplane and one rust/ivory form unchanged. Do not add hands, digits, planes or props, do not restage or change faces. Keep all heads/feet comfortably inside the same canvas. No flat-color or checkerboard background.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-eaa4ddff-7a02-4adf-a4a4-ec674f653504.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Duplicate second airplane retained after alpha correction; inspected v4 has one.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

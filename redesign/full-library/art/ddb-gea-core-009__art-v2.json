@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-009",
+  "name": "Green Counter-Signature",
+  "category": "Gear",
+  "file": "ddb-gea-core-009__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu GREEN COUNTER-SIGNATURE, props only. TWO plain ivory practice forms cross at a simple diagonal under ONE translucent forest-green paper countersignature clamp attached to a tiny folded navy belt loop. One form has a shield-shaped outer silhouette, the other has the simple angular outline of a padded practice boot; they are FLAT paper forms, never a physical limb or real shield. A SINGLE round green wax-paper seal fastens the clamp. No writing, scribbles, labels, human characters, hands or faces. Compact tactile ivory/navy/green still life, strong LOCAL overlap shadows and true transparent alpha, no floor or cloud backdrop. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-725dcc21-d1c3-44f3-9795-e736717ca4fc.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Two die-cut practice forms cross under one green clamp/seal and belt loop. Boot is a flat form, no severed limb; clean alpha. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-009-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

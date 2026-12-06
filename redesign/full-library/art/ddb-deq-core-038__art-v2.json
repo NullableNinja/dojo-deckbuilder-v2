@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-038",
+  "name": "Shin Guards",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-038__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu SHIN GUARDS. Props-only still life, no characters or hands. TWO matching sturdy ivory reinforced shin guards with slate-teal edging and navy canvas straps stand as a little protective shelter around ONE blue rectangular practice card. In front, ONE spent ivory practice card slides up the sloped lip of a modest manila discard tray toward a second small teal receiving tray. The moving card remains a real plain rectangle, with a small rust bent-corner mark only, no text or pictorial body part. Reinforced office-supply construction, distinct from flimsy rush-hour shin guards. No arms, legs or mannequins. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-328c5049-ae91-4cc0-86f4-1a65fadd61e4.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Matching reinforced guard pair shelters blue card; one spent rectangular form moves between real trays. No actor/body parts; clean alpha on light/dark backgrounds.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-036-v2_core-038-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

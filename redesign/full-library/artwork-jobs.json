@@ -2067,7 +2067,7 @@
       "catalogId": "DDB-GEA-CORE-001",
       "name": "Carbon Copy Clip",
       "category": "Gear",
-      "source": "redesign/gear/art/carbon-copy-clip-review-v1.png",
+      "source": "redesign/full-library/art/ddb-gea-core-001__art-v3.png",
       "output": "redesign/artwork/DDB-GEA-CORE-001.png",
       "imageUrl": "/artwork/DDB-GEA-CORE-001.png",
       "cardPng": null,
@@ -3551,6 +3551,386 @@
       "output": "redesign/artwork/DDB-WPN-PPR-004.png",
       "imageUrl": "/artwork/DDB-WPN-PPR-004.png",
       "cardPng": "weapons/output/rebuilt/DDB-WPN-PPR-004__red-pen__new.png",
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "name": "Layers of Hoodies",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-025__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-025.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-025.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "name": "Leather Bracers",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-026__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-026.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-026.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "name": "Mom's Tupperware Lid",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-027__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-027.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-027.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "name": "Mouthguard",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-028__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-028.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-028.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "name": "Museum Rope Barrier",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-029__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-029.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-029.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "name": "No Soliciting Sign",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-030__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-030.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-030.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-031",
+      "name": "Padded Gi",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-031__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-031.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-031.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "name": "Participation Trophy Shield",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-032__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-032.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-032.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "name": "Phone Book Chest Guard",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-033__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-033.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-033.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "name": "Pool Noodle Shield",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-034__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-034.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-034.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "name": "Reflective Safety Vest",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-035__art-v4.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-035.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-035.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "name": "Rush-Hour Shin Guards",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-036__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-036.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-036.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "name": "Sensei's Disapproving Stare",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-037__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-037.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-037.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "name": "Shin Guards",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-038__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-038.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-038.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "name": "Sparring Headgear",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-039__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-039.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-039.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "name": "Stunt Double",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-040__art-v3.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-040.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-040.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "name": "Taekwondo Hogu",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-041__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-041.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-041.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "name": "Three-Ring Binder Cuirass",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-042__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-042.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-042.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "name": "Traffic Cone Helmet",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-043__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-043.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-043.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "name": "Trash Can Lid",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-044__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-044.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-044.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "name": "Two-Way Mirror Bracer",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-045__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-045.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-045.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "name": "Yoga Mat Cape",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-core-046__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-CORE-046.png",
+      "imageUrl": "/artwork/DDB-DEQ-CORE-046.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "name": "Bureaucratic Wall",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-PPR-001.png",
+      "imageUrl": "/artwork/DDB-DEQ-PPR-001.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "name": "Accordion Folder",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-PPR-002.png",
+      "imageUrl": "/artwork/DDB-DEQ-PPR-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "name": "Expense Report Buckler",
+      "category": "Defense Equipment",
+      "source": "redesign/full-library/art/ddb-deq-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-DEQ-PPR-003.png",
+      "imageUrl": "/artwork/DDB-DEQ-PPR-003.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-002",
+      "name": "Belt-Exam Punch Card",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-002__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-002.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-003",
+      "name": "Blue Belt Equipment Trolley",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-003__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-003.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-003.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "name": "Caution-Tape Spool",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-004__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-004.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-004.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-005",
+      "name": "Clip-On Tempo Meter",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-005__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-005.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-005.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-006",
+      "name": "Department-Issue Stopwatch",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-006__art-v3.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-006.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-006.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-007",
+      "name": "Dojo Suggestion Slot",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-007__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-007.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-007.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-008",
+      "name": "Emergency Whistle Lanyard",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-008__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-008.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-008.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-009",
+      "name": "Green Counter-Signature",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-009__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-009.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-009.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-010",
+      "name": "Laminated Floor Plan",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-010__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-010.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-010.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-011",
+      "name": "Late-Fee Wrist Counter",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-011__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-011.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-011.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-012",
+      "name": "Market Aisle Map",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-012__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-012.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-012.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-013",
+      "name": "Municipal Lanyard of Authority",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-013__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-013.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-013.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-014",
+      "name": "Noise-Cancelling Headband",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-014__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-014.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-014.png",
+      "cardPng": null,
       "retained": false
     }
   ]

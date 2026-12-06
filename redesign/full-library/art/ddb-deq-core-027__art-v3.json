@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-027",
+  "name": "Mom's Tupperware Lid",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-027__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-027__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit target: the supplied existing Mom's Tupperware Lid illustration. Change ONLY the contents of the small navy tray at lower right: remove every literal hand-shaped paper cutout and replace them with exactly THREE plain ivory RECTANGULAR playing-card-sized sheets with four straight edges and square corners, slightly offset in a neat stack. There are NO fingers, thumbs, hand silhouettes or hand symbols in this tray. Preserve Bob's EXACT existing face, adult proportions, connected natural hands, gi, belt, legs and shoes; preserve his teal food-container lid, its single navy grip, manila take-home sleeve, pose, composition, textures, palette, local shadows and the tray itself. All other pixels should remain as close as possible. Preserve transparent background. No added props, text or scene restaging.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-4013d1f1-1471-4889-ab94-14fcf1029d71.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Exact adult Bob and lid retained; tray contains three rectangular cards rather than hand cutouts. Natural connected grips; transparent light/dark composites clean.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-027-v3_core-028-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

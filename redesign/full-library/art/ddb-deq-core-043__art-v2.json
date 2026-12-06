@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-043",
+  "name": "Traffic Cone Helmet",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-043__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu TRAFFIC CONE HELMET. Preserve exact adult Bob reference, swept brown hair, iris-and-white eyes, rust gi, navy trousers, ivory belt and charcoal shoes. He wears ONE squat orange paper traffic cone with broad ivory band as an absurd improvised helmet. A rust padded practice glove on a small ivory paper spring bounces off the cone's sloped upper side and follows ONE curved physical ivory merge ribbon down toward a separate small manila practice pad held against his torso. His two hands hold the pad by its ordinary rear side grips; natural connected forearms and neutral wrists, no palms forced upward at a right angle. No real injury, body impact, extra fighter, floating flesh hand, text or written road sign. Glove and pad visibly training props. Human anatomy must be credible: exactly two attached arms, natural elbows, neutral wrists, correctly sided thumbs and ordinary grips. A partly hidden hand may remain hidden; do not invent extra fingers. Only the objects cast local overlap shadows; the empty space is true transparent alpha, no cloudy halo, backdrop, floor or display slab. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-4b624077-5542-44e5-b24f-93de3b809aa3.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Adult Bob has two connected forearms with neutral wrists and ordinary pad-handle grips. Cone and spring-mounted training glove readable; no injury, loose hand or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-043-v2_core-044-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

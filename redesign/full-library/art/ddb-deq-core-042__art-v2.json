@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-042",
+  "name": "Three-Ring Binder Cuirass",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-042__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: new prop illustration matching reference material. Paper-Fu THREE-RING BINDER CUIRASS, props only, no character or hands. A thick navy office binder converted into a wearable breastplate with two ordinary brown shoulder straps, an ivory page block and exactly THREE visible brass binder rings down its open spine. Three plain divider tabs use simple distinct shapes and muted rust/teal/ivory color. A single rectangular practice sheet slips into one side while exactly TWO new ivory rectangular sheets emerge from the open upper edge. Quiet ridiculous office armor: it files the blow in triplicate. Simple readable composition and strong tactile overlap shadows. No weapons, floating body parts, digits, writing, labels or pseudo-writing. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-81182817-cb73-4661-aca3-1e251c3803e6.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: One binder cuirass has three brass rings, three distinct plain tabs, one inserted sheet and two emerging sheets. No hands; clean alpha and clear contour.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-042-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

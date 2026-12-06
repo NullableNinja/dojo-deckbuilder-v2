@@ -12,14 +12,16 @@
     "Iris-and-white eye construction and restrained expressions",
     "Angular layered paper folds, muted palette and tactile shadows",
     "Existing character costume, skin tone and face identity",
-    "Transparent illustration without an added decorative felt stage"
+    "Transparent illustration without an added decorative felt stage",
+    "Natural human hand anatomy: credible connected limbs, neutral wrist alignment, correct thumb side and plausible grips"
   ],
   "rejectedDrift": [
     "Oversized chibi heads",
     "Solid oval cartoon eyes",
     "Wide generic open smile on every pose",
     "Rounded toy or doll proportions",
-    "Unrequested large rectangular felt display bases"
+    "Unrequested large rectangular felt display bases",
+    "Anatomically impossible hands, fused digits, reversed thumbs or contorted wrist connections"
   ],
   "workflow": "For existing illustrations, edit the actual approved original and preserve its characters, pose, composition and material rendering. Change only the prop or status detail required by current rules. Inspect the correction against the original before approving another batch.",
   "heldFiles": [
@@ -42,7 +44,16 @@
     "ddb-wpn-ppr-002__art-v2.png",
     "ddb-deq-core-004__art-v2.png",
     "ddb-deq-core-007__art-v2.png",
-    "ddb-deq-core-027__art-v2.png"
+    "ddb-deq-core-027__art-v2.png",
+    "ddb-deq-core-030__art-v2.png",
+    "ddb-deq-core-033__art-v2.png",
+    "ddb-deq-core-034__art-v2.png",
+    "ddb-deq-core-035__art-v2.png",
+    "ddb-deq-core-035__art-v3.png",
+    "ddb-deq-core-039__art-v2.png",
+    "ddb-deq-core-040__art-v2.png",
+    "ddb-gea-core-001__art-v2.png",
+    "ddb-gea-core-006__art-v2.png"
   ],
   "holdReasons": {
     "ddb-atk-ppr-007__art-v2.png": "Gray background haze; corrected v3 is accepted.",
@@ -61,7 +72,16 @@
     "ddb-wpn-ppr-002__art-v2.png": "Inherited cutter handle instead of envelope weapon/sleeve; corrected v3 has actual envelope and empty sleeve.",
     "ddb-deq-core-004__art-v2.png": "Cropped red reply form became arrow-like; v3 corrects framing and form shape.",
     "ddb-deq-core-007__art-v2.png": "Revealed Defense incorrectly became blue glove; v3 restores real hand holding a rectangular card.",
-    "ddb-deq-core-027__art-v2.png": "Literal paper hands in future-hand tray instead of cards; pending v3 correction."
+    "ddb-deq-core-027__art-v2.png": "Literal paper hands in future-hand tray instead of cards; pending v3 correction.",
+    "ddb-deq-core-030__art-v2.png": "User rejected the anatomically impossible foreground hand/wrist; corrected closed neutral grip in inspected v3.",
+    "ddb-deq-core-033__art-v2.png": "Actual browser composites show opaque black background remnants; accidental cover text. Hold for reference-preserving v3.",
+    "ddb-deq-core-034__art-v2.png": "Actual browser composites show broad dark cloudy backdrop and false floor. Hold for alpha-only v3 correction.",
+    "ddb-deq-core-035__art-v2.png": "Actual light-background composite shows diffuse gray backdrop haze. Hold for reference-preserving alpha correction.",
+    "ddb-deq-core-035__art-v3.png": "Duplicate second airplane retained after alpha correction; inspected v4 has one.",
+    "ddb-deq-core-039__art-v2.png": "Outer headgear edges touch/crop the native frame; v3 restores complete curves and clear margins.",
+    "ddb-deq-core-040__art-v2.png": "Dummy face drifted to new arched eyes/open mouth; inspected v3 restores round punched eyes and bent red strip.",
+    "ddb-gea-core-001__art-v2.png": "Two printed patterns failed to match as carbon copies; v3 restores two matching blank sheets.",
+    "ddb-gea-core-006__art-v2.png": "Unrequested cartoon face on prop-only stopwatch; pending precise v3 removal."
   },
   "alphaInspectionPolicy": "For transparent PNGs, inspect actual browser composites on light and dark backgrounds. Generator previews can expose arbitrary RGB color beneath alpha-zero pixels; that invisible data is not visible haze and is not grounds for regeneration. Preserve original alpha.",
   "inspectionCorrections": {

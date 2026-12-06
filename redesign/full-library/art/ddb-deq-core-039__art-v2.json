@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-DEQ-CORE-039",
+  "name": "Sparring Headgear",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-039__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: new prop illustration matching supplied material. New Paper-Fu SPARRING HEADGEAR. Props-only composition: TWO hollow padded paper/felt sparring helmets face one another in three-quarter profile, one muted rust and the other slate teal. Clearly open empty face holes, ivory inner padding, simple canvas chin straps. ONE soft ivory folded practice ribbon hangs slack from the upper rim of one headpiece toward the other, suggesting a shared gentle High practice drill. The hollow gear itself is the focus; NO heads, eyes, faces, actors, hands, human bodies, display stands or detached body parts. The comic pair looks overly safe and politely competitive. Keep both helmets entirely in view. Every pixel outside the actual objects is transparent, including internal openings and gaps; preserve heavy LOCAL shadows only where one physical material overlaps another. No shadow cloud, dark vignette or floor. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b572ae07-4b9d-4b0f-9c63-46d4f3e2b702.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Outer headgear edges touch/crop the native frame; v3 restores complete curves and clear margins.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

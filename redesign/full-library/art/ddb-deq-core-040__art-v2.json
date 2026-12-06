@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-040",
+  "name": "Stunt Double",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-040__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu STUNT DOUBLE illustration. The original square paper-stack training dummy on its small physical post/base leans back safely as ONE oversized rust padded PRACTICE GLOVE, mounted to a clearly visible short ivory spring mechanism, presses its accordion torso. Dummy retains two punched black paper eyes, crooked red paper-strip mouth, manila accordion body and brass clips; NO arms/legs. Beside it the original faceless ivory/gray folded-paper form drops ONE rust rectangular Attack practice sheet into a small manila prop bin with ONE connected mitten hand; its other connected arm is relaxed at its side. Exactly one dummy and one anonymous form, no human actor. Dummy is absurdly willing to do the stunt, form is doing paperwork. Both remain entirely within the canvas. Only the objects cast local overlap shadows; the empty space is true transparent alpha, no cloudy halo, backdrop, floor or display slab. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c7b178cc-c691-4de8-9a14-1b781ed29aaf.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Dummy face drifted to new arched eyes/open mouth; inspected v3 restores round punched eyes and bent red strip.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

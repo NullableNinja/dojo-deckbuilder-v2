@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-044",
+  "name": "Trash Can Lid",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-044__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu TRASH CAN LID. Exact original adult Alice, brown skin, curly dark updo, iris eyes, ivory vest/slate-teal sleeves and trousers, rust sash. In a stable guard she holds ONE round corrugated slate-gray paper-metal trash can lid as a shield by one real navy rear handle, elbow bent naturally; gripping hand stays mostly hidden behind the shield, wrist neutral. Her other connected hand, near her chest, gently compresses ONE crumpled ivory practice sheet into a small reinforcing puck behind the lid, not into or through any hand. A three-quarter angle makes the corrugated lid and its actual back handle readable. Two arms only; all shoulders and elbows attached. Restrained pleased expression at this terrible office improvisation. No garbage can body, other fighters, lettering, extra loose fists or realistic injury. Human anatomy must be credible: exactly two attached arms, natural elbows, neutral wrists, correctly sided thumbs and ordinary grips. A partly hidden hand may remain hidden; do not invent extra fingers. Only the objects cast local overlap shadows; the empty space is true transparent alpha, no cloudy halo, backdrop, floor or display slab. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-96c1c576-e8a7-4d68-977e-a00da5110672.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Adult Alice has two connected arms; shield grip plausibly hidden behind real handle, other hand naturally compresses one crumpled sheet. Clean light/dark alpha.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-043-v2_core-044-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

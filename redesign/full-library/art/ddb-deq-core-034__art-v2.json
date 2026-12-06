@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-034",
+  "name": "Pool Noodle Shield",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-034__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. ONE Paper-Fu Pool Noodle Shield illustration. First reference is ONLY the original completely faceless adult ivory folded-paper form; second is ONLY the square paper training dummy with accordion torso, post and square base and NO LIMBS. The form stands to the left and holds one curved SLATE-TEAL soft foam pool-noodle shield in one connected ivory hand by a single navy handle; other attached hand stays in guard. Its flexible tube forms a broad protective curve. One narrow physical ivory practice ribbon bends over this shield from a High route and curls down toward the LOWER accordion section of the dummy at right, showing a softened redirected practice blow. No literal UI arrows and no free-floating fist. No desk or other actors. Original faceless head, costume and proportions; clearly separate hands and legs. Pool noodle must look soft, flexible and tubular, not metal or a sword. undefined",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f76cd29c-9950-47ab-9999-d42df9e8f49f.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Actual browser composites show broad dark cloudy backdrop and false floor. Hold for alpha-only v3 correction.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

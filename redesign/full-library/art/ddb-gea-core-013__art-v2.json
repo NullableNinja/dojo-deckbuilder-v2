@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-013",
+  "name": "Municipal Lanyard of Authority",
+  "category": "Gear",
+  "file": "ddb-gea-core-013__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu MUNICIPAL LANYARD OF AUTHORITY, props only. ONE oversized plain blank ivory municipal badge hangs on a teal lanyard. Its small rust fastening clips a tiny protective navy office gadget onto a hollow fitted ivory armor-equipment stand. ONE plain brass fee disk rests beside the stand foot. Bureaucratic authority as comically oversized ID hardware. No insignia, words, ID photograph, face, physical human head or hands. Compact object silhouette, clear margins, true transparent alpha; no background, room, floor slab or haze. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-acef24e3-fb22-4bc8-a300-45b0caf8b898.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Blank municipal badge/lanyard with small protective gadget on hollow stand and single fee disk. No insignia, face or body; clean alpha. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-013-v2_ddb-gea-core-014-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

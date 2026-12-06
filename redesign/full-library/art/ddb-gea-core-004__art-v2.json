@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-004",
+  "name": "Caution-Tape Spool",
+  "category": "Gear",
+  "file": "ddb-gea-core-004__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu CAUTION-TAPE SPOOL. One small ivory office tape spool unrolls a SINGLE plain ochre caution-tape cord at low ankle height to one modest navy guide post. The cord is low, the clear empty space above it remains open. ONE empty ivory padded practice boot sits just outside the cord, clearly hollow gear rather than a severed foot or human leg. The absurd miniature office hazard cord is dominant. No caution lettering/stripes, route labels or UI arrows, no large floor patch. Object-only composition, no character, human hand, physical limb or face. Genuine transparent alpha and clear margins, no background room, haze, vignette or decorative display slab. Shadows stay on local material overlaps. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-53ef9eba-405c-418a-af89-9e9a11b2702e.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Single low tape cord, one guide post and clearly hollow practice boot. No actual foot or limb; upper space remains transparent. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-004-v2_ddb-gea-core-007-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

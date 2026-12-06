@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-PPR-001",
+  "name": "Bureaucratic Wall",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-ppr-001__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu BUREAUCRATIC WALL. Original anonymous ivory/gray angular folded-paper training form holds ONE large vertical manila clipboard as a bureaucratic shield using ONE natural rear navy grip; that paper mitten hand remains largely hidden but its attached elbow and forearm are clear. The other connected original paper mitten rests at its side. A small real horizontal signature slot through the clipboard returns ONE rectangular plain ivory form toward the viewer. ONE clean future form waits behind a CLOSED navy side flap visible through a small window. Brassy top clip, deep navy edging, office barricade visual gag. No literal words/signature/scribbles, no real human hands, no eyes or mouth on the blank faceless form, no extra arms or large stage. Full figure and clipboard comfortably inside canvas with generous transparent margin. True transparent background, no floor, vignette, display platform or cloudy backdrop. Heavy contact shadows remain local to real overlapping objects only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-33793f79-0981-4e48-8601-74df378f9932.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Original faceless form has two connected paper arms/legs; rear clipboard grip is intentionally hidden. One returned form and future sheet behind flap; clean alpha.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-039-v3_ppr-001-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

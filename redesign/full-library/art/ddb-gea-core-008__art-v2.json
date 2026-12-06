@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-008",
+  "name": "Emergency Whistle Lanyard",
+  "category": "Gear",
+  "file": "ddb-gea-core-008__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu EMERGENCY WHISTLE LANYARD, props only. ONE small rust-red referee whistle on a loop of ivory lanyard. From its mouthpiece ONE physical ripple made of pleated ivory paper curls toward THREE falling plain rectangular practice sheets, which pause in a tidy staggered fan. A separate fourth plain sheet drops into a small navy discard tray below. A silent office emergency made out of paperwork; no sound words, lettering, musical notes, faces, actors or body parts. No teal backdrop, floor patch, glow or decorative stage. Every object fully within clear margins on genuine transparent alpha. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-bbf2b577-d688-4e82-84e4-8e412223386c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Single whistle/lanyard, physical folded ripple, three paused sheets and one separate sheet entering tray. Clean transparent gaps on both backgrounds. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-001-v3_ddb-gea-core-008-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

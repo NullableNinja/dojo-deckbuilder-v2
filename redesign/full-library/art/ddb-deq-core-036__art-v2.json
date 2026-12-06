@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-DEQ-CORE-036",
+  "name": "Rush-Hour Shin Guards",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-036__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. New Paper-Fu RUSH-HOUR SHIN GUARDS illustration. Prop-centered close view of TWO angular ivory/teal reinforced shin guards worn on the LOWER LEGS ONLY of the original anonymous folded-paper training form. One foot planted and the other in a plausible running step. One guard unfolds a small single ivory paper bumper at ankle height. A single narrow rust paper route ribbon passes BEHIND the moving leg like rush-hour paperwork. Preserve the reference's gray/ivory angular folded-paper feet and rust knee joints. No actor head, torso, hands or upper body needed. Two matching guards, two connected legs, two paper feet, not an additional free-floating limb. The comedy comes from an office bumper fending off traffic. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f43ff95e-cc69-4cd0-ba27-1819c84938a7.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Intentional lower-leg detail shows two connected anonymous paper legs/feet, matching shin guards and one unfolded bumper. Clear silhouette and alpha on both backgrounds.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-036-v2_core-038-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

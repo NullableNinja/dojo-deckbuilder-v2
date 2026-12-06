@@ -1,0 +1,50 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-025",
+    "file": "ddb-deq-core-025__art-v2.png",
+    "inspection": "Pass: Adult Bob has two connected arms and credible open palm/cuff grip; two nested cuffs remain readable. Clean transparent edges, no haze or floor on light/dark composites.",
+    "proof": "redesign/art-production/inspections/core-025-v2_core-026-v2.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-026",
+    "file": "ddb-deq-core-026__art-v2.png",
+    "inspection": "Pass: Two crossed anonymous paper forearms wear matching bracers and grip one rectangular blue card. Original faceless-form hand construction retained; clean alpha on both backgrounds.",
+    "proof": "redesign/art-production/inspections/core-025-v2_core-026-v2.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-027",
+    "file": "ddb-deq-core-027__art-v3.png",
+    "inspection": "Pass: Exact adult Bob and lid retained; tray contains three rectangular cards rather than hand cutouts. Natural connected grips; transparent light/dark composites clean.",
+    "proof": "redesign/art-production/inspections/core-027-v3_core-028-v2.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-028",
+    "file": "ddb-deq-core-028__art-v2.png",
+    "inspection": "Pass: Alice has two connected arms with natural card pinch and mouthguard contact; one card and one deck. Intentional upper-body framing; both alpha composites clean.",
+    "proof": "redesign/art-production/inspections/core-027-v3_core-028-v2.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-029",
+    "file": "ddb-deq-core-029__art-v2.png",
+    "inspection": "Pass: Three paper entry frames, one rope barrier and one intentional anonymous paper presentation forearm. Open arch apertures remain genuinely transparent on light/dark backgrounds.",
+    "proof": "redesign/art-production/inspections/core-029-v2_core-030-v3.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-030",
+    "file": "ddb-deq-core-030__art-v3.png",
+    "inspection": "Pass: User-rejected splayed hand replaced by a closed handle grip with four curled fingers, one correctly placed thumb and neutral connected wrist. Other supported hand retained. Exact Bob/placard/glove preserved; clean alpha on both backgrounds.",
+    "proof": "redesign/art-production/inspections/core-029-v2_core-030-v3.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-031",
+    "file": "ddb-deq-core-031__art-v2.png",
+    "inspection": "Pass: Original blank-faced anonymous form has two connected arms/legs, deliberate paper mitten hands and one padded gi. Small rinse tray only; clean alpha on light/dark composites.",
+    "proof": "redesign/art-production/inspections/core-031-v2_core-032-v2.png"
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-032",
+    "file": "ddb-deq-core-032__art-v2.png",
+    "inspection": "Pass: Adult Bob has a natural shield grip and plausible palm-up shrug, two connected arms and feet; one tiny attached trophy. Clean silhouettes and transparent light/dark composites.",
+    "proof": "redesign/art-production/inspections/core-031-v2_core-032-v2.png"
+  }
+]

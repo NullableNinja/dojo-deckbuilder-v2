@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-041",
+  "name": "Taekwondo Hogu",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-041__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: new prop illustration matching supplied material. New Paper-Fu TAEKWONDO HOGU. Props-only, ONE hollow slate-teal/ivory taekwondo torso protector with crisp layered paper panels, modest padded quilting, rust laces and two ordinary shoulder straps. A tiny softly dented practice-point crease in the Mid panel guides two thin ivory folded paper practice ribbons, one slightly behind the other, along the SAME gentle curved approach route into that dent. The second ribbon is a narrow physical strip with visible paper edges, not a luminous beam, arrow or separate attack weapon. Elegant office-supply construction, harmless practice wear, no blood or injury. No people, physical legs, human hands, mannequins, floating limbs, pedestal or surrounding room. Every pixel outside the actual objects is transparent, including internal openings and gaps; preserve heavy LOCAL shadows only where one physical material overlaps another. No shadow cloud, dark vignette or floor. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0200d5bf-8cde-4b78-bc70-6f6408d38a6c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Hollow single Hogu protector has two physical practice strips converging at tiny Mid crease. Straps and ties intact; no body parts, haze or backdrop on both composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-041-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-DEQ-CORE-034",
+  "name": "Pool Noodle Shield",
+  "category": "Defense Equipment",
+  "file": "ddb-deq-core-034__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-034__art-v2.png"
+  ],
+  "prompt": "Use case: background-removal. Edit this EXACT Pool Noodle Shield illustration. Remove the entire cloudy dark vignette and false dark floor around and underneath BOTH subjects. Make genuine transparent alpha between form's arms and torso, between legs, around the whole noodle/ribbon/dummy, and around the dummy stand. Keep the dummy's small actual square physical base; remove only the added broad shadow/floor beneath it. Keep ONLY local overlap shadows contained on real paper/material surfaces. Preserve EVERY existing character/prop, their EXACT shapes, proportions, blank faceless head, two arms with paper hands, two legs, ivory/gray/rust outfit, single teal noodle, single ivory practice ribbon, square-faced paper accordion dummy with punched eyes/red bent mouth and post/base. No added human eyes or limbs on dummy, no changed body pose, no added fingers. Same framing, no crop, no flat-color or checkerboard background.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b2b876ba-7d51-4a41-be16-e0c6016cd368.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Faceless paper form and limb-free square dummy retained. One noodle, connected paper grip and one practice ribbon; false floor/cloud removed on both backgrounds.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/core-033-v3_core-034-v3.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

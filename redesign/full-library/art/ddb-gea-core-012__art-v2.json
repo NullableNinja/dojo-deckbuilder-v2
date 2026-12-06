@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-012",
+  "name": "Market Aisle Map",
+  "category": "Gear",
+  "file": "ddb-gea-core-012__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu MARKET AISLE MAP. A small blank ivory folded aisle map unfolds into a physical paper shopping corridor formed by SEVEN modest alternating ivory/teal display pedestals in a single zigzag row, with tiny plain rust rectangular merchandise folders on top. Only the two END pedestals have short narrow felt ramps; middle five have no ramps. A miniature navy shopping trolley follows the OUTSIDE of this corridor toward the top of a small paper stack at the far end. Treat this as one compact tabletop pop-up paper object, no actual room, people, writing, grid, arrows or UI. All seven pedestal silhouettes distinct but simple. Props only; no characters, human body, hands, faces or extra limbs. All objects inside generous clear margins on true transparent alpha. No broad display base, floor or cloud backdrop. Heavy shadows are local to overlapping materials only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a5b86b96-f418-443b-b4a4-f4c0e2f52759.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Seven distinct market pedestals with end ramps, small trolley and far paper stack. Compact physical paper corridor; no UI or background room. Actual light/dark browser composites inspected.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-010-v2_ddb-gea-core-012-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}
