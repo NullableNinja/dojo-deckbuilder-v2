@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "starterArtifactCommit": "9b56ff9",
+  "upstreamIntegrated": "710e48b",
+  "mergedCommit": "844469d",
+  "fullProjectSuite": {
+    "tests": 753,
+    "pass": 753,
+    "fail": 0,
+    "receipt": "redesign/shared-effects/test-project-check.json"
+  },
+  "afterUpstreamMerge": {
+    "targetedTests": 141,
+    "pass": 141,
+    "fail": 0,
+    "buildReceipt": "redesign/shared-effects/build-project-check.json"
+  },
+  "canonicalCatalogUnchanged": true,
+  "starterLiveLoaderIntegration": false,
+  "balanceVerified": false
+}
