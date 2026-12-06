@@ -26,13 +26,29 @@ test("the switch is off today, and it is the only switch: the policy names the m
   for (const activity of ACTIVITIES) assert.ok(["player", "main", "first-printing"].includes(EDITION_POLICY.activities[activity].rule), activity);
 });
 
-test("switch off: every activity deals the First Printing, whatever the player picked", () => {
+test("switch off, no preview: every activity deals the First Printing, whatever the player picked", () => {
+  const closed = { ...OFF, secondPrintingPreview: false };
   for (const activity of ACTIVITIES) for (const player of [newcomer, veteranPicksFirst, { pick: "second-printing", firstPrintingCleared: true }]) {
-    assert.equal(editionFor(activity, player, OFF), "first-printing", activity);
+    assert.equal(editionFor(activity, player, closed), "first-printing", activity);
   }
-  assert.equal(defaultMatchEdition(OFF), "first-printing");
-  assert.equal(printingLock("second-printing", newcomer, OFF), "not-playable");
-  assert.equal(printingLock("first-printing", newcomer, OFF), null, "the First Printing stays free while matches use it");
+  assert.equal(defaultMatchEdition(closed), "first-printing");
+  assert.equal(printingLock("second-printing", newcomer, closed), "not-playable");
+  assert.equal(printingLock("first-printing", newcomer, closed), null, "the First Printing stays free while matches use it");
+});
+
+test("switch off, preview on: only a player who picks the Second Printing gets it, in their own matches where its engine runs", () => {
+  const preview = { ...OFF, secondPrintingPreview: true };
+  const picksSecond = { pick: "second-printing", firstPrintingCleared: false };
+  for (const activity of ACTIVITIES) {
+    for (const player of [newcomer, veteranPicksFirst]) assert.equal(editionFor(activity, player, preview), "first-printing", `${activity}: nobody gets the preview unasked`);
+    const rule = preview.activities[activity].rule;
+    const expected = rule === "player" ? editionForMode("second-printing", "quick-duel", preview) : "first-printing";
+    assert.equal(editionFor(activity, picksSecond, preview), expected, `${activity} (${rule})`);
+  }
+  assert.equal(editionFor("play", picksSecond, preview, "tag-team"), "first-printing", "a mode the Second Printing engine does not run stays on the First Printing");
+  assert.equal(defaultMatchEdition(preview), "first-printing");
+  assert.equal(printingLock("second-printing", newcomer, preview), null, "the preview can be picked");
+  assert.equal(printingLock("first-printing", newcomer, preview), null, "the First Printing stays free");
 });
 
 test("switch on: each activity follows its written rule", () => {
