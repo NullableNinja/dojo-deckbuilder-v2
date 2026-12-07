@@ -293,9 +293,13 @@ test("Night Book callbacks: a noted flag's written line, at most one a page and 
   const next = CAMPAIGNS.filter((campaign) => campaign.act === "I")[1];
   const turned = sm.startPage(run, next.id, save, facts);
   assert.equal(turned.callbacks[next.id], undefined);
-  // Drafts are never heard.
-  const drafted = sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 21 }, { ...save, story: { ...story, nightBook: { flags: ["one-hp-win"], seenScenes: [], outtakes: [] } } }, facts);
-  assert.equal(drafted.callbacks, undefined);
+  // Drafts are never heard (one line marked draft for this check).
+  const callback = STORY.nightBook.callbacks.find((entry) => entry.flag === "one-hp-win");
+  callback.draft = true;
+  try {
+    const drafted = sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 21 }, { ...save, story: { ...story, nightBook: { flags: ["one-hp-win"], seenScenes: [], outtakes: [] } } }, facts);
+    assert.equal(drafted.callbacks, undefined);
+  } finally { delete callback.draft; }
   // The save keeps them.
   assert.deepEqual(parseStorySave(JSON.stringify({ ...save, run })).run.callbacks, run.callbacks);
 });

@@ -416,6 +416,21 @@ test("conditions on the board: the Auditor in Act IV, Thursday Dinner in Act II,
   assert.equal(shown(factsFrom(chaptersOf(ronin))), house.boxes.length);
 });
 
+test("each act's key object is picked up right after the chapter whose victory finds it, at both lengths", () => {
+  for (const act of STORY.acts) {
+    const node = act.keyObject.at.node;
+    for (const length of ["standard", "short"]) {
+      const kinds = trunkKinds(sm.buildPage(act.keyObject.campaign, length, 3, factsFrom(actsBefore(act.id)), context(act.id, storyFiled(act.id))));
+      const placed = kinds.indexOf(`key-object:${act.keyObject.corkId}`);
+      const between = kinds.slice(kinds.indexOf(`chapter:${node}`) + 1, placed);
+      assert.ok(placed > 0 && between.every((kind) => /^(special|act-elite):/.test(kind)), `${act.id} ${length}: ${kinds.join(" > ")}`);
+    }
+  }
+  const facts = factsFrom([...actsBefore("IV"), "015-chapter-1"]);
+  assert.ok(sm.syncStory(sm.emptyStory(), facts, null).corkboard.includes("key-orange-lid"), "found in Panda's chapter 1, not at the page's end");
+  assert.ok(!sm.syncStory(sm.emptyStory(), facts, "DDB-CHR-CORE-015").corkboard.includes("key-orange-lid"), "on the board it waits for the player's hand");
+});
+
 test("syncStory files what the chapters reached, wherever they were won, and never removes anything", () => {
   const facts = factsFrom([...chaptersOf("DDB-CHR-CORE-033", "DDB-CHR-CORE-028", "DDB-CHR-CORE-006"), "015-chapter-1", "015-chapter-2"]);
   const story = sm.syncStory(sm.emptyStory(), facts, "DDB-CHR-CORE-006");

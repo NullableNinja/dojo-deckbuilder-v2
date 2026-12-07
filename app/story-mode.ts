@@ -125,15 +125,15 @@ export function placementReached(placement: Placement, facts: Pick<Facts, "won" 
 
 /**
  * Bring the story up to date with the chapters won (here, or in the retired Campaigns flow): record lines added, Corkboard
- * items pinned at their placement, special events' awards, and the key objects of finished campaigns other than the
- * page on the board (that one is picked up by hand). Idempotent; never removes anything.
+ * items pinned at their placement, special events' awards, and the key objects whose placement has been reached on a
+ * page other than the one on the board (that one is picked up by hand). Idempotent; never removes anything.
  */
 export function syncStory(story: StoryProgress, facts: Facts, currentPage: string | null = null): StoryProgress {
   const recordAdded = STORY.record.filter((line) => placementReached(line.added, facts, story)).map((line) => line.line);
   const pinned = [
     ...STORY.corkboard.filter((item) => !item.draft && item.pinnedAt && placementReached(item.pinnedAt, facts, story)).map((item) => item.id),
     ...STORY.specialEvents.filter((event) => placementReached(event.placement, facts, story)).flatMap((event) => event.awards?.corkboard ?? []),
-    ...ACTS.filter((act) => act.keyObject.campaign !== currentPage && facts.complete(act.keyObject.campaign)).map((act) => act.keyObject.corkId),
+    ...ACTS.filter((act) => act.keyObject.campaign !== currentPage && placementReached(act.keyObject.at, facts, story)).map((act) => act.keyObject.corkId),
   ].filter((id) => !corkItem(id)?.draft);
   const corkboard = addUnique(story.corkboard, ...pinned);
   const added = unique([...story.recordAdded, ...recordAdded]).sort((a, b) => a - b);

@@ -85,14 +85,19 @@ function dealLane(rng: SeededRng, lane: Lane, length: number, counts: Counts, av
   return kinds;
 }
 
-/** The trunk spaces placed just before (or just after) a chapter: special events and act elites. */
+/**
+ * The trunk spaces placed just before (or just after) a chapter: special events, act elites, then the act's key object
+ * (picked up right after the chapter whose victory finds it).
+ */
 function placedAround(campaign: StoryCampaign, nodeId: string, when: "before" | "after", act: ActId): { kind: SpaceKind; ref: string }[] {
   const types = when === "before" ? ["beforeNode"] : ["afterNode", "duringNode"];
   const here = (placement: { type: string; node?: string }) => types.includes(placement.type) && placement.node === nodeId;
   const specials = STORY.specialEvents.filter((event) => here(event.placement)).map((event) => ({ kind: "special" as SpaceKind, ref: event.id }));
   const elites = (actById(act)?.elites ?? []).filter((elite) => elite.page === campaign.id && here(elite.placement))
     .map((elite) => ({ kind: "act-elite" as SpaceKind, ref: elite.bossProfileId }));
-  return [...specials, ...elites];
+  const keyObject = actById(act)?.keyObject;
+  const keyObjects = keyObject?.campaign === campaign.id && here(keyObject.at) ? [{ kind: "key-object" as SpaceKind, ref: keyObject.corkId }] : [];
+  return [...specials, ...elites, ...keyObjects];
 }
 
 /** One stretch's fork: its two lanes, dealt from the stretch's own generator and what the page could deal by then. */

@@ -221,6 +221,22 @@ Encounter opponents are always one of:
 
 The round 6 Act I card *The Auditor's Terminal* is retired: the Auditor is now his own space with his own lines (5.6).
 
+**Torn Pages the deck awards** (each the paper itself, never more than the player has learned): *Twelve-Minute Renewal*, the coupon's back, "One lifetime of karate, four cents. This lifetime renews every twelve minutes." (Carl's opening), and "Each copy carries a renewal clause the one before it did not." (Carl ch1); *Three Playbills*, three posters for one hall, each "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE." with the Baron promising "the finest finale of your life", "a finale with variations" or "Please do not touch the cape" (his opening and ch1; ch3 for the hour); *Another Lot*, "Lot: one registration, holder named overleaf. Remit to: account -0606." (Panda ch2's register); *Carbon Offset*, the method as entered, "date, pressure, offset" (Lin ch2); *Plumbing Issue*, the toner ending at Room 6's door and the slip from its in-tray, "a signature nobody remembers" (Joe ch3). The playbills are also dealt by Act III's Torn Page spaces, so every act now has at least two.
+
+**Office Incidents** (round 8). Besides the choice and puzzle cards above, each act's "?" spaces deal short incidents written as data (`incidents[]`). Every act now has at least three. Each stays inside what its act has revealed by the chapter named.
+
+| Act | Incident | Event | From | What happens (choices) |
+|---|---|---|---|---|
+| I | Help, Itemized | EVT-17 | Parry ch2 | The Recruit helps a student up; an invoice arrives first, "Assistance, instructional, per WX-19 section 4." File a Demonstration Notice (Carbon bout) or help the next one up anyway (HP; the page's fighter remembers it). |
+| I | The Second Witness | EVT-05 | Parry ch2 | A Demonstration Notice needs two witnesses and has one. Sign as the second (max HP) or go on to the mat (move on). |
+| I | A Benefit in Kind | EVT-13 | Parry ch2 | Parry's leftovers on the front desk; the terminal lists them as a benefit in kind, and Parry covers it with a tea towel. Eat now (heal) or keep the tub (the leftovers-tub Desk Item). |
+| V | The Original in the Bin | EVT-21 | Lin ch1 | An original attendance slip in the burn bin; "The original outranks the copy. Somebody upstairs would rather it didn't." Carry it to Lin (max HP) or leave it. |
+| V | Two Fees, One Student | EVT-23 | Monk ch2 | A register bills one student twice, Form A and Form B. "One name, one person." Strike the duplicate (Carbon bout) or pay both for now (HP). |
+| V | Sign Here | EVT-23 | Ink Fist ch3 | A sign-in sheet whose small print runs on to a second page. "A signature proves you were there. It does not prove what you agreed to." Read both pages (max HP, one space back) or sign unread (a gamble). |
+| VI | The Tarp | EVT-10 | any page | Rain, the sagging tarp, a full bucket. "Ten years of buckets. The landlord takes fifteen per cent of every one." Empty the bucket (heal) or hold Sensei's ladder (max HP). |
+| VI | Nobody on the Line | EVT-13 | any page | The front-desk phone at three a.m., nobody there; she answers anyway, "It is in my job description, and it is polite." Answer the next (heal) or let it ring (move on). |
+| VI | Written Down | EVT-25 | Lee ch1 | Lee's bell rings with nobody at the rope. "Somewhere in this building, somebody has written down now." Find the paper (a gamble) or keep walking (move on). |
+
 ### 5.4 Special events (scripted; placed, not drawn)
 
 Every special event is on the key path. Each is one short scene: at most four text boxes (8.1).
@@ -291,7 +307,17 @@ Act VI pages before Gramma's carry no mustard exchange: the narrator notes that 
 
 **Director Clipwell, read before he is seen** (CR-06). Every memo from upstairs ends "Dictated but not read. D.C.", the mirror of the signature Ducktape never read. From Act III the memos come with his dictation on a cassette (Do Not Editorialize); in Act IV his recorded message answers the phone (Recoverable Assets); both are shown as printed transcripts; in Act V a dictation is clipped to the 999th rejection ("Creases are a quality issue, full stop."). When he appears at the Renewal Hearing, the player already knows how he talks. The Three Staplers of Doom close on the Board's copy of the ruling and leave three holes in a row: the triplicate stamp was never a stamp. It was his staplers.
 
-**The Dummy** (the Fundamentals training Dummy, never C-07), stranger every act: I, it has been issued a rescue invoice for being helped off the floor; II, it is inventoried as both student and equipment and seems fine with it; III, it has somehow sold out three shows; IV, it is register "Lot 0: priceless (unsellable)"; V, Lin files its attendance certificate as one of the building's oldest originals; VI, the Board appoints it a non-voting member ("It has never once interrupted"); finale, it falls over in what Alice insists is applause.
+**The Dummy** (the Fundamentals training Dummy, never C-07), stranger every act: I, it has been issued a rescue invoice for being helped off the floor; II, it is inventoried as both student and equipment and seems fine with it; III, it has somehow sold out three shows; IV, it is register "Lot 0: priceless (unsellable)"; V, Lin files its attendance certificate as one of the building's oldest originals; VI, the Board appoints it a non-voting member ("It has never once interrupted"); finale, it falls over in what Alice insists is applause. The lines at the Dummy space (round 8):
+
+| Act | Line |
+|---|---|
+| I | "Entry. The training Dummy has been issued a rescue invoice for being helped off the floor. It has filed no notice to contest it. It seems to be thinking about it." |
+| II | "The equipment register lists the training Dummy twice: once as a student, once as equipment. It seems fine with both." |
+| III | "The training Dummy has somehow sold out three shows. It has not left its corner of the hall. The reviews are very good." |
+| IV | (from Panda ch2, when the register's lots are known; no line before it) "Register page, last line: 'Lot 0: one training Dummy. Priceless (unsellable).' The only line on the page I agree with." |
+| V | "Librarian Lin has filed the training Dummy's attendance certificate with the building's oldest originals. It has never missed a class." |
+| VI | (Minutes) "The Board appoints the training Dummy a non-voting member. Reason, as minuted: 'It has never once interrupted.'" |
+| Finale | "The training Dummy falls over in what Alice insists is applause." (The Fundamentals' own line.) |
 
 **The pens** (from Act II): bridges and callbacks credit a borrowed pen and its lender ("Pen courtesy of Mr. Kwon."). At the finale Coach Karen returns the second-best pen she took in Act I, and the narrator signs with it.
 
@@ -299,7 +325,7 @@ Act VI pages before Gramma's carry no mustard exchange: the narrator notes that 
 
 ### 5.7 The Renewal Hearing (finale; CR-10)
 
-The hearing is played, not read. The Board sits; Director Clipwell, in person for the first time, makes five claims. After each, the player opens the Corkboard and **presents** one exhibit. A wrong exhibit costs nothing but a dry line from the narrator ("That is a lid.") and a second try. A right one gets a one-sentence ruling on screen.
+The hearing is played, not read. The Board sits; Director Clipwell, in person for the first time, makes five claims. After each, the player opens the Corkboard and **presents** one exhibit. A wrong exhibit costs nothing but a dry line from the narrator ("That is a lid." for the orange lid; for anything else, "That is a very good exhibit. For something else.") and a second try. A right one gets a one-sentence ruling on screen.
 
 | Clipwell's claim | Present | Ruling on screen |
 |---|---|---|
@@ -313,7 +339,7 @@ Then Clipwell says, pleasantly, "Every invoice was technically authorized," and 
 
 **The Board's full ruling** (an unlockable document, never read out in full) holds the six findings exactly as BIBLE EVT-28 sets them out, including the money: the cleanup crews' back wages, the bookers' refunds, the insurer's ten years of interest, the void policies and the service-charge refund. Side testimonies add their annex precedents to it.
 
-**The coda on screen** is four images with one narrator line each: roofers on the roof; Ducktape folding the tarp; Ida in the empty chair; mustard on the side. The rest goes to the Night Book's last pages and the post-credits: the insurer's cheque with the adjuster's initials; Gramma's yarn; Kwon delivering the crews' envelopes; the Baron's "royal dividend" spent on Dan's drink tickets, in lemonade; the lid tried on the orange dish (it fits neither); Chairman Foldwell reading the Minutes; Leasehold's "The lease is still mine."; the copier's last hum; a recall notice; a league poster; a missing manual.
+**The coda on screen** is four images with one narrator line each: roofers on the roof ("Roofers on the roof, paid by the people who should have paid ten years ago. The bucket in the hall has retired."); Ducktape folding the tarp ("Sensei took the tarp down and folded it into a square. He kept the tape."); Ida in the empty chair ("Mrs. Parry keeps a chair for anyone who hasn't yet found their way home. I sat in it. Nobody asked me to move."); mustard on the side ("Mustard on the side. Not as a warning, this time. As a hope."). The rest goes to the Night Book's last pages and the post-credits: the insurer's cheque with the adjuster's initials; Gramma's yarn; Kwon delivering the crews' envelopes; the Baron's "royal dividend" spent on Dan's drink tickets, in lemonade; the lid tried on the orange dish (it fits neither); Chairman Foldwell reading the Minutes; Leasehold's "The lease is still mine."; the copier's last hum; a recall notice; a league poster; a missing manual.
 
 ## 6. What carries between campaigns
 
@@ -325,7 +351,7 @@ Then Clipwell says, pleasantly, "Every invoice was technically authorized," and 
 | **The Night Book:** flags the narrator calls back to (a 1-HP win, the third retry, a returned belt, a declined interview, a Witness helped, a borrowed pen, a side testimony played) | |
 | **Claims Cleared:** a ledger counter that starts at 2,113 and drops with every chapter; zero at the finale (cosmetic) | |
 
-**What the Recruit finds** (one key object per act, picked up by the player's own hand): I, the mustard receipt in Carl's sleeve; II, the Administrator's stamp under C-07's decal; III, the press release on the last page of Pete's script; IV, the orange lid in Panda's crate; V, the adjuster's sleeve at the edge of the lobby photograph; VI, the maintenance slip in Room 6's tray.
+**What the Recruit finds** (one key object per act, picked up by the player's own hand on a board space right after the chapter whose victory finds it, as in BIBLE EVT-15 and the campaign scripts): I, the mustard receipt in Carl's sleeve (Carl ch3); II, the Administrator's stamp under C-07's decal (C-07 ch2); III, the press release on the last page of Pete's script (Pete ch3); IV, the orange lid in Panda's crate (Panda ch1); V, the adjuster's sleeve at the edge of the lobby photograph (Monk ch3); VI, the maintenance slip in Room 6's tray (Joe ch3, after *Entry. My fourth night*).
 
 **Losing.** A chapter you have won stays won; it is a checkpoint. A knockout with the Spare Uniform spent ends the run and returns you to the last checkpoint with a fresh run. Story is never taken away. Each defeat scene you have seen is kept in the Night Book as an **Outtake**, so losing is content too.
 
@@ -360,7 +386,7 @@ Then Clipwell says, pleasantly, "Every invoice was technically authorized," and 
 - **Act openers:** one Night Book line per act, always ending at the door upstairs (section 3).
 - **Board narration:** one short line per space type, varied by act; Torn Pages shown as the torn paper itself.
 - **Captions during chapters:** the Minutes (in Act I, Night Book entries that become Minutes at Karen's chapter 3). The existing `narrator_caption` and `stage_direction` beats are rewritten in her written register.
-- **Callbacks:** a shared bank of reactive lines chosen from Night Book flags ("Third attempt. I have stopped writing the time.").
+- **Callbacks:** a shared bank of reactive lines chosen from Night Book flags, at most one a page and each flag once a run: the third retry ("Third attempt. I have stopped writing the time."); a win at 1 HP ("Won on the last of everything. I wrote the result down slowly, in case it fell over."); a returned belt ("A belt went back to the name sewn under it. The register had it as a lot. I have it as a belt."); a declined interview ("The Recruit declined an interview. I minuted the silence in full. It was the best thing said all week."); a Witness helped ("Somebody stepped into the Recruit's corner today. No invoice followed. I waited up for one."); a borrowed pen ("The tally of borrowed pens grows. I give every one back. Nobody has given me back mine."); a side testimony played ("One more testimony on the record. Nobody had to give it. I wrote it down neatly, for that reason."); an Outtake ("The Recruit went down tonight and got up again. I kept the page. I keep all of them.").
 - **Interim Rulings:** read in the Minutes register at each act's end, one sentence per finding.
 - **Others who address the player:** the Temporary Auditor and Clipwell's dictations (5.6) are the only others who speak to the player directly; the dictations appear as printed transcripts ("Cassette transcript:"). She never speaks for Mimen, Davey or the squirrels (BIBLE section 2).
 - **Text only:** nobody is voiced (owner decision 205); the paper text is the whole of what she says.

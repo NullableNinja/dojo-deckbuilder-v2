@@ -165,9 +165,10 @@
         "corkId": "key-mustard-receipt",
         "campaign": "DDB-CHR-CORE-006",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-006"
-        }
+          "type": "afterNode",
+          "node": "006-chapter-3"
+        },
+        "confirmed": true
       },
       "ruling": 1
     },
@@ -233,9 +234,10 @@
         "corkId": "key-administrator-stamp",
         "campaign": "DDB-CHR-CORE-007",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-007"
-        }
+          "type": "afterNode",
+          "node": "007-chapter-2"
+        },
+        "confirmed": true
       },
       "ruling": 2
     },
@@ -301,9 +303,10 @@
         "corkId": "key-press-release",
         "campaign": "DDB-CHR-CORE-028",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-028"
-        }
+          "type": "afterNode",
+          "node": "028-chapter-3"
+        },
+        "confirmed": true
       },
       "ruling": 3
     },
@@ -383,9 +386,10 @@
         "corkId": "key-orange-lid",
         "campaign": "DDB-CHR-CORE-015",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-015"
-        }
+          "type": "afterNode",
+          "node": "015-chapter-1"
+        },
+        "confirmed": true
       },
       "ruling": 4
     },
@@ -451,9 +455,10 @@
         "corkId": "key-adjuster-sleeve",
         "campaign": "DDB-CHR-CORE-003",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-003"
-        }
+          "type": "afterNode",
+          "node": "003-chapter-3"
+        },
+        "confirmed": true
       },
       "ruling": 5
     },
@@ -575,9 +580,10 @@
         "corkId": "exhibit-maintenance-slip",
         "campaign": "DDB-CHR-CORE-017",
         "at": {
-          "type": "afterPage",
-          "campaign": "DDB-CHR-CORE-017"
-        }
+          "type": "afterNode",
+          "node": "017-chapter-3"
+        },
+        "confirmed": true
       },
       "ruling": 6
     }
@@ -2161,9 +2167,8 @@
           "delivery": "stage_direction"
         },
         {
-          "text": "I wrote down your count, not mine.",
-          "delivery": "night_book",
-          "draft": true
+          "text": "I will write down your count, not mine.",
+          "delivery": "night_book"
         }
       ],
       "choices": [
@@ -2656,7 +2661,290 @@
       "effects": {}
     }
   ],
-  "incidents": [],
+  "incidents": [
+    {
+      "id": "inc-help-itemized",
+      "act": "I",
+      "eventId": "EVT-17",
+      "title": "Help, Itemized",
+      "text": [
+        {
+          "text": "Entry. The Recruit helped a student up off the mat. An invoice reached my desk before the student was standing: 'Assistance, instructional, per WX-19 section 4.'",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "File a Demonstration Notice",
+          "effects": {
+            "bout": {
+              "carbonOf": "random-eligible"
+            }
+          }
+        },
+        {
+          "label": "Help the next one up anyway",
+          "effects": {
+            "hp": -2,
+            "witnessGratitude": "page"
+          }
+        }
+      ],
+      "availableAfter": "001-chapter-2"
+    },
+    {
+      "id": "inc-second-witness",
+      "act": "I",
+      "eventId": "EVT-05",
+      "title": "The Second Witness",
+      "text": [
+        {
+          "text": "Entry. A student filed a Demonstration Notice at my desk to contest a fee. The form wants two witnesses. She has one, and she is looking at the Recruit.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Sign as her second witness",
+          "effects": {
+            "maxHp": 2
+          }
+        },
+        {
+          "label": "You are due on the mat",
+          "effects": {
+            "move": 1
+          }
+        }
+      ],
+      "availableAfter": "001-chapter-2"
+    },
+    {
+      "id": "inc-benefit-in-kind",
+      "act": "I",
+      "eventId": "EVT-13",
+      "title": "A Benefit in Kind",
+      "text": [
+        {
+          "text": "Entry. Mrs. Parry left a tub of leftovers on the front desk for whoever trains late. The terminal has listed it as a benefit in kind. Mrs. Parry has covered the terminal with a tea towel.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Eat it now",
+          "effects": {
+            "hp": 5
+          }
+        },
+        {
+          "label": "Keep the tub for later",
+          "effects": {
+            "deskItem": "desk-leftovers-tub"
+          }
+        }
+      ],
+      "availableAfter": "001-chapter-2"
+    },
+    {
+      "id": "inc-original-in-the-bin",
+      "act": "V",
+      "eventId": "EVT-21",
+      "title": "The Original in the Bin",
+      "text": [
+        {
+          "text": "In the burn bin, under the destruction order: an original attendance slip. Its copy sits safe on the open shelf.",
+          "delivery": "stage_direction"
+        },
+        {
+          "text": "The original outranks the copy. Somebody upstairs would rather it didn't.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Carry it to Librarian Lin",
+          "effects": {
+            "maxHp": 2
+          }
+        },
+        {
+          "label": "Leave it to the bin",
+          "effects": {}
+        }
+      ],
+      "availableAfter": "021-chapter-1"
+    },
+    {
+      "id": "inc-two-fees-one-student",
+      "act": "V",
+      "eventId": "EVT-23",
+      "title": "Two Fees, One Student",
+      "text": [
+        {
+          "text": "A class register lists one student twice, Form A and Form B, and bills both. The student is standing in front of you, once.",
+          "delivery": "stage_direction"
+        },
+        {
+          "text": "One name, one person. The register has not caught up.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Strike the duplicate",
+          "effects": {
+            "bout": {
+              "carbonOf": "random-eligible"
+            }
+          }
+        },
+        {
+          "label": "Pay both fees for now",
+          "effects": {
+            "hp": -3
+          }
+        }
+      ],
+      "availableAfter": "003-chapter-2"
+    },
+    {
+      "id": "inc-sign-here",
+      "act": "V",
+      "eventId": "EVT-23",
+      "title": "Sign Here",
+      "text": [
+        {
+          "text": "A sign-in sheet on the reading room door: 'Sign to confirm attendance.' Under the line, the small print runs on to a second page.",
+          "delivery": "stage_direction"
+        },
+        {
+          "text": "Ink Fist says a signature proves you were there. It does not prove what you agreed to. I would read the second page.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Read both pages first",
+          "effects": {
+            "maxHp": 2,
+            "move": -1
+          }
+        },
+        {
+          "label": "Sign it unread",
+          "effects": {
+            "gamble": {
+              "chance": 0.5,
+              "win": {
+                "hp": 3
+              },
+              "lose": {
+                "hp": -4
+              }
+            }
+          }
+        }
+      ],
+      "availableAfter": "016-chapter-3"
+    },
+    {
+      "id": "inc-the-tarp",
+      "act": "VI",
+      "eventId": "EVT-10",
+      "title": "The Tarp",
+      "text": [
+        {
+          "text": "Rain on the roof. The tarp over the hall sags, and the bucket under it is nearly full.",
+          "delivery": "stage_direction"
+        },
+        {
+          "text": "Ten years of buckets. The landlord takes fifteen per cent of every one.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Empty the bucket",
+          "effects": {
+            "hp": 3
+          }
+        },
+        {
+          "label": "Hold the ladder while Sensei tapes it",
+          "effects": {
+            "maxHp": 2,
+            "hp": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "inc-nobody-on-the-line",
+      "act": "VI",
+      "eventId": "EVT-13",
+      "title": "Nobody on the Line",
+      "text": [
+        {
+          "text": "Entry. The front desk phone rang at three a.m. Nobody on the line. I answered it anyway. It is in my job description, and it is polite.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Answer the next one, politely",
+          "effects": {
+            "hp": 3
+          }
+        },
+        {
+          "label": "Let it ring",
+          "effects": {
+            "move": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "inc-written-down",
+      "act": "VI",
+      "eventId": "EVT-25",
+      "title": "Written Down",
+      "text": [
+        {
+          "text": "Lee's bell rings as you pass under it. Nobody is near the rope.",
+          "delivery": "stage_direction"
+        },
+        {
+          "text": "The bell rings for whatever is written down. Somewhere in this building, somebody has written down now.",
+          "delivery": "night_book"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Find the paper it rang for",
+          "effects": {
+            "gamble": {
+              "chance": 0.5,
+              "win": {
+                "card": "market"
+              },
+              "lose": {
+                "hp": -2
+              }
+            }
+          }
+        },
+        {
+          "label": "Keep walking",
+          "effects": {
+            "move": 1
+          }
+        }
+      ],
+      "availableAfter": "020-chapter-1"
+    }
+  ],
   "specialEvents": [
     {
       "id": "se-cold-open",
@@ -3557,7 +3845,7 @@
       "title": "Clip's attachment power",
       "text": [
         {
-          "text": "Mr. Clip's attachment power, on file.",
+          "text": "From a memo: Mr. Clip is to attach the enclosed paragraph to every registration on file. Wherever it is attached, a debt comes with it.",
           "delivery": "stage_direction"
         }
       ],
@@ -3565,8 +3853,7 @@
       "pinnedAt": {
         "type": "afterPage",
         "campaign": "DDB-CHR-CORE-031"
-      },
-      "draft": true
+      }
     },
     {
       "id": "prop-fourth-count",
@@ -3654,12 +3941,11 @@
       "title": "Mimen's thank-you card",
       "text": [
         {
-          "text": "(Master Mimen holds up a card.)",
+          "text": "(Master Mimen holds up a card: THANK YOU FOR THE QUIET.)",
           "delivery": "stage_direction"
         }
       ],
-      "act": "III",
-      "draft": true
+      "act": "III"
     },
     {
       "id": "prop-rejected-creased",
@@ -3737,13 +4023,16 @@
       "title": "The renewal clause",
       "text": [
         {
-          "text": "(The coupon's renewal clause.)",
+          "text": "\"One lifetime of karate, four cents. This lifetime renews every twelve minutes.\"",
           "delivery": "minutes"
+        },
+        {
+          "text": "Each copy carries a renewal clause the one before it did not.",
+          "delivery": "stage_direction"
         }
       ],
       "act": "I",
-      "availableAfter": "006-chapter-1",
-      "draft": true
+      "availableAfter": "006-chapter-1"
     },
     {
       "id": "torn-repair-log",
@@ -3790,12 +4079,11 @@
       "title": "A playbill (first show)",
       "text": [
         {
-          "text": "(The first show's playbill page.)",
+          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip, in the finest finale of your life.",
           "delivery": "stage_direction"
         }
       ],
-      "act": "III",
-      "draft": true
+      "act": "III"
     },
     {
       "id": "torn-playbill-2",
@@ -3803,12 +4091,11 @@
       "title": "A playbill (second show)",
       "text": [
         {
-          "text": "(The second show's playbill page.)",
+          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip, in a finale with variations.",
           "delivery": "stage_direction"
         }
       ],
-      "act": "III",
-      "draft": true
+      "act": "III"
     },
     {
       "id": "torn-playbill-3",
@@ -3816,12 +4103,11 @@
       "title": "A playbill (third show)",
       "text": [
         {
-          "text": "(The third show's playbill page.)",
+          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip. Please do not touch the cape.",
           "delivery": "stage_direction"
         }
       ],
-      "act": "III",
-      "draft": true
+      "act": "III"
     },
     {
       "id": "torn-lot-14",
@@ -3842,13 +4128,12 @@
       "title": "Another lot",
       "text": [
         {
-          "text": "(The register's lot line for the fighter the Carbon copied.)",
+          "text": "\"Lot: one registration, holder named overleaf. Remit to: account -0606.\"",
           "delivery": "minutes"
         }
       ],
       "act": "IV",
-      "availableAfter": "015-chapter-2",
-      "draft": true
+      "availableAfter": "015-chapter-2"
     },
     {
       "id": "torn-authorized-by",
@@ -3882,13 +4167,12 @@
       "title": "A carbon and a stroke",
       "text": [
         {
-          "text": "(How to tell a carbon from a stroke.)",
-          "delivery": "stage_direction"
+          "text": "The method, as entered: date, pressure, offset. A stroke presses into the page from the front. A carbon sits a hair to one side, its dent rising from behind.",
+          "delivery": "minutes"
         }
       ],
       "act": "V",
-      "availableAfter": "021-chapter-3",
-      "draft": true
+      "availableAfter": "021-chapter-3"
     },
     {
       "id": "torn-closing-notice",
@@ -3922,13 +4206,12 @@
       "title": "The slip",
       "text": [
         {
-          "text": "(The maintenance slip, as the toner trail found it.)",
+          "text": "The toner on the stairs ends at Room 6's door. The slip from its in-tray: 'Service deferral authorized by', and a signature nobody remembers.",
           "delivery": "stage_direction"
         }
       ],
       "act": "VI",
-      "availableAfter": "017-chapter-3",
-      "draft": true
+      "availableAfter": "017-chapter-3"
     }
   ],
   "record": [
@@ -4371,66 +4654,59 @@
   "dummy": [
     {
       "act": "I",
-      "line": "It has been issued a rescue invoice for being helped off the floor.",
+      "line": "Entry. The training Dummy has been issued a rescue invoice for being helped off the floor. It has filed no notice to contest it. It seems to be thinking about it.",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "night_book"
     },
     {
       "act": "II",
-      "line": "It is inventoried as both student and equipment and seems fine with it.",
+      "line": "The equipment register lists the training Dummy twice: once as a student, once as equipment. It seems fine with both.",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "night_book"
     },
     {
       "act": "III",
-      "line": "It has somehow sold out three shows.",
+      "line": "The training Dummy has somehow sold out three shows. It has not left its corner of the hall. The reviews are very good.",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "night_book"
     },
     {
       "act": "IV",
-      "line": "It is register \"Lot 0: priceless (unsellable)\".",
+      "line": "Register page, last line: 'Lot 0: one training Dummy. Priceless (unsellable).' The only line on the page I agree with.",
       "when": {
-        "all": []
+        "nodeWon": "015-chapter-2"
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "night_book"
     },
     {
       "act": "V",
-      "line": "Lin files its attendance certificate as one of the building's oldest originals.",
+      "line": "Librarian Lin has filed the training Dummy's attendance certificate with the building's oldest originals. It has never missed a class.",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "night_book"
     },
     {
       "act": "VI",
-      "line": "The Board appoints it a non-voting member. \"It has never once interrupted.\"",
+      "line": "The Board appoints the training Dummy a non-voting member. Reason, as minuted: 'It has never once interrupted.'",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "minutes"
     },
     {
       "act": "finale",
-      "line": "It falls over in what Alice insists is applause.",
+      "line": "The training Dummy falls over in what Alice insists is applause.",
       "when": {
         "all": []
       },
-      "delivery": "stage_direction",
-      "draft": true
+      "delivery": "stage_direction"
     }
   ],
   "witnesses": {
@@ -4490,38 +4766,31 @@
       },
       {
         "flag": "one-hp-win",
-        "line": "",
-        "draft": true
+        "line": "Won on the last of everything. I wrote the result down slowly, in case it fell over."
       },
       {
         "flag": "returned-belt",
-        "line": "",
-        "draft": true
+        "line": "A belt went back to the name sewn under it. The register had it as a lot. I have it as a belt."
       },
       {
         "flag": "declined-interview",
-        "line": "",
-        "draft": true
+        "line": "The Recruit declined an interview. I minuted the silence in full. It was the best thing said all week."
       },
       {
         "flag": "witness-helped",
-        "line": "",
-        "draft": true
+        "line": "Somebody stepped into the Recruit's corner today. No invoice followed. I waited up for one."
       },
       {
         "flag": "borrowed-pen",
-        "line": "",
-        "draft": true
+        "line": "The tally of borrowed pens grows. I give every one back. Nobody has given me back mine."
       },
       {
         "flag": "side-testimony-played",
-        "line": "",
-        "draft": true
+        "line": "One more testimony on the record. Nobody had to give it. I wrote it down neatly, for that reason."
       },
       {
         "flag": "outtake",
-        "line": "",
-        "draft": true
+        "line": "The Recruit went down tonight and got up again. I kept the page. I keep all of them."
       }
     ]
   },
@@ -4587,8 +4856,7 @@
       "line": "That is a lid."
     },
     "dryLine": {
-      "line": "That is not it.",
-      "draft": true
+      "line": "That is a very good exhibit. For something else."
     },
     "contest": {
       "line": "Every invoice was technically authorized.",
@@ -4664,26 +4932,22 @@
       {
         "image": "roofers",
         "caption": "Roofers on the roof.",
-        "line": "",
-        "draft": true
+        "line": "Roofers on the roof, paid by the people who should have paid ten years ago. The bucket in the hall has retired."
       },
       {
         "image": "tarp",
         "caption": "Ducktape folding the tarp.",
-        "line": "",
-        "draft": true
+        "line": "Sensei took the tarp down and folded it into a square. He kept the tape."
       },
       {
         "image": "empty-chair",
         "caption": "Ida in the empty chair.",
-        "line": "",
-        "draft": true
+        "line": "Mrs. Parry keeps a chair for anyone who hasn't yet found their way home. I sat in it. Nobody asked me to move."
       },
       {
         "image": "mustard",
         "caption": "Mustard on the side.",
-        "line": "",
-        "draft": true
+        "line": "Mustard on the side. Not as a warning, this time. As a hope."
       }
     ],
     "postCredits": [
