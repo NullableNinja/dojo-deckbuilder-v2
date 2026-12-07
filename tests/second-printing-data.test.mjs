@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { inspectProgram } from "../engine/effect-program.mjs";
+import { inspectCardProgram } from "../engine/effect-program.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const dir = "content/editions/second-printing";
@@ -29,17 +29,19 @@ test("every card has a unique catalog ID, a known engine type, and its program k
 test("coverage adds up, and a card only counts as running when nothing blocks it", () => {
   const { runs, blocked, unprogrammed, locked } = coverage.totals;
   assert.equal(runs + blocked + unprogrammed + locked, cards.length);
-  // The interpreter's own inspection is the only judge: a card runs exactly when it reports nothing missing.
+  // The interpreter's own inspection is the only judge: a card runs exactly when it reports nothing missing (its
+  // program, and what the card itself prints about it: keyword limits, a Learned Combo's window and completeness).
+  const byId = new Map(cards.map((card) => [card.catalogId, card]));
   for (const card of coverage.cards) {
-    const missing = effects[card.catalogId] ? inspectProgram(effects[card.catalogId]) : ["no program"];
+    const missing = effects[card.catalogId] ? inspectCardProgram(byId.get(card.catalogId), effects[card.catalogId]) : ["no program"];
     if (card.status === "runs") assert.deepEqual(missing, [], card.catalogId);
     if (card.status === "blocked") { assert.ok(missing.length > 0, card.catalogId); assert.deepEqual(card.blockers, missing, card.catalogId); }
   }
 });
 
-test("the runtime pack the mat plays holds exactly the Market cards that run", () => {
+test("the runtime pack the mat plays holds exactly the Market cards and Locations that run", () => {
   const runtime = read(`${dir}/runtime.json`);
-  const market = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"]);
+  const market = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location"]);
   const runs = coverage.cards.filter((card) => card.status === "runs" && market.has(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual(runtime.cards.map((card) => card.catalogId).sort(), runs);
   for (const id of runs) assert.deepEqual(runtime.programs[id], effects[id]);

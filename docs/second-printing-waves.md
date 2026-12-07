@@ -114,6 +114,45 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   (the deck's bottom card into hand, a hand card onto the deck, the resolved Punch or the blocking Defense back from
   play or discard). Fixes: X-Ray Paper's window was never recognised as a strike window (it could not be played); a
   Weapon paid away at declaration takes back only the Weapon ATK it actually gave: 238 cards.
+  Locations wave 1 (2026-12-06, after the card rewrite brought the total to 448): Locations enter the Second Printing.
+  The Location deck holds every Second Printing Location that runs (never the Market); the table's Locations switch
+  decides whether scenes appear, as in the First Printing. The current Location hears the scene events the game reports
+  (`LOCATION_EVENTS` in `engine/effect-program.mjs`: `sceneReveal`, `manualSceneAction`, `purchase`, `junkDestroyed`);
+  an effect answering any other event keeps its card blocked under `condition locationEvent <event>`. A Location's
+  own action is a legal action (`use-location`) in its player's Yell, offered only when it would do something. Its
+  `location.v3.*` resolvers are compositions (`engine/location-compositions.mjs`): `payCosts` (costs paid together
+  before the effects; "Not now" except on a manual action; a first opportunity spent by the first event, paid or
+  not), `countSceneEvents` (a count shared by every player for this scene entry), `requestSceneChange`,
+  `forEachPlayer` (each conscious active non-Boss player in turn, as that player) and `moveCards` (three printed
+  shapes), plus `chooseSinkCleanse`. A requested Scene Change waits until the enclosing action (choices, a whole
+  Attack) is over, happens once per entry, and is the same change as a K.O. or Honor change at that moment. 455
+  cards: Surplus Supply Grand Reopening, Shredding Bay Behind Records, Night-Shift Reception Kiosk, Basement
+  Lost-Property Office, Rail Archive Mezzanine, Wellness Stretch Office, Break Room Sink. Computer opponents use a
+  scene action while above half HP. The trials stage a Location under test as the current scene. Review fix: Junk
+  that a Fighter's own ability destroys (the core's "destroy the discarded Junk" choice) is a `junkDestroyed` scene
+  event too, so it counts toward Basement Lost-Property Office's Scene Change.
+  Learned Combos wave 2 (2026-12-06): a Learned Combo is an equipped ultimate in its player's one **Combo slot**
+  (`SecondPrintingGame.slotLearnedCombo`), never a Market, deck, hand or discard card. Its activation is a legal action
+  (`activate-combo`) in its player's own Yell, once per controller cycle (reset at that player's Initiate), offered only
+  when its whole program could finish now: every fighter it must choose, every Attack it must play and every mandatory
+  cost is available (`comboActivationReady`). Native choices (`engine/combo-programs.mjs`, exact printed shapes only):
+  `select` a conscious, legally targetable opposing fighter (later "opponent" effects land on it) or a wholly Blocked
+  Attack still in your play area from this Yell; `moveCards` that card to the top of the deck; `playPhysicalAttack` one
+  actual Attack from hand (tag and declared-zone filters) through the normal pipeline, with riders on that Attack only
+  (+N or "N + Barrier removed" first-strike Power, Piercing, any legal zone, an on-Hit and an after-resolve effect);
+  `endAttacks`. The Combo's Attack gives its attacker no Focus. A look at the top of the deck may now take cards of
+  different card types (one per type). A Combo whose window is not its own Yell, or whose authors marked its program
+  `partial-proposed` (Block, Stock, and Barrel; Guarded Optimism), stays blocked. Five of the 16 unprogrammed Combos were
+  programmed from their printed text in `redesign/combat-v3/combo-overrides.mjs` (Bird Law, Body Shop Special, Comment
+  Period Closed, Flexible Schedule, High-Low Budget Cut; synced into `published-models.json`, awaiting the D7 review).
+  Running Combos: Bird Law, Body Shop Special, Budget Breathe Bonk, Comment Period Closed, Curriculum Vitae, Flexible
+  Schedule, High-Low Budget Cut, Low-Hanging Fruit, Lowered Expectations, Personal Space Violation, Questionable
+  Geometry, Permit and Roundhouse, Return Receipt: 465 cards. Nothing deals a Combo into a slot in a real match yet (the
+  Combo redesign decides how Combos are acquired and what Momentum costs); the trials slot the Combo under test for seat
+  0, and computer opponents use a slotted Combo whenever it is offered. Review fixes: an Attack declared in its
+  Stapled zone now uses the staple up ("use the recorded zone legally and consume it"; it used to stay until Hide), and
+  a Combo whose Attack "may use any legal zone" (Bird Law, Questionable Geometry) counts that permission when it checks
+  a Stapled zone, so it is offered (and finds its Attack) when only the permission reaches the staple.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
@@ -162,7 +201,12 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: the Second Printing table turns Locations off. Their 56 cards share a scene-event system
-  (`condition locationEvent`, `location.v3.*` resolvers); the first 40 pieces finish 24 of them.
-- **Learned Combos**: waiting on the combo redesign (Tommy and ChatGPT). 16 have no program yet.
+- **Locations**: 7 of 56 run (Locations wave 1). The rest wait on scene events the game does not report yet (most
+  often `attack`, `afterAttack`, `strikeResult`, `block`, `defense`: strike-time effects that mark an Attack or change
+  its first strike) and on their own one-card resolvers. `markEventAttack` and `eventAttackMarked` belong with those
+  strike events, in a later wave.
+- **Learned Combos**: 13 of 59 run (Learned Combos wave 2), but none reaches a slot in a real match until the combo
+  redesign (Tommy and ChatGPT) decides acquisition and Momentum. 11 have no program yet. The rest wait on their
+  windows (a Reaction, a Reversal, Ascend), on choices from the hand, discard or Equipment, on replaying an Attack from
+  the play area, on repeated strikes and on their own `ultimate.v3.*` resolvers.
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

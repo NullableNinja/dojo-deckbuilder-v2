@@ -59,8 +59,18 @@ function decide(game, policy) {
   return null;
 }
 
-/** Stack copies of the card for seat 0: some in hand, some on top of the deck. */
+/** A Location under test is the current scene, with copies on top of the Location deck for the rounds that follow. */
+const SCENE_COPIES = 8;
+function stage(game, card) {
+  for (let copy = 0; copy < SCENE_COPIES; copy += 1) game.locationDeck.push(game.cardInstance(card));
+  game.revealLocation();
+}
+
+/** Stack copies of the card for seat 0: some in hand, some on top of the deck (a Location is staged as the scene, and a
+ * Learned Combo takes seat 0's Combo slot). */
 function stack(game, card) {
+  if (card.cardType === "Location") { stage(game, card); return; }
+  if (card.subtype === "Learned Combo") { game.slotLearnedCombo(0, card); return; }
   const player = game.players[0];
   for (let copy = 0; copy < COPIES_IN_HAND; copy += 1) player.hand.push(game.cardInstance(card));
   // The engine draws from the end of the deck array: that end is the top.
@@ -79,9 +89,11 @@ export function trialMatch(createGame, card, seed) {
       game.advanceAutomaticEvents();
       if (game.winner !== null) break;
       const seat = game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer;
+      // A question the card's own program asks (a Location's "pay to ..." after a purchase) is a use of the card.
+      const asked = game.pendingChoice?.continuation?.catalogId === card.catalogId;
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
-      if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId))) result.plays += 1;
+      if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;
       const failures = game.checkInvariants();
       if (failures.length) { result.invariant = failures[0]; break; }
     }

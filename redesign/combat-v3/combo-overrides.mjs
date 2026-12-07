@@ -61,6 +61,18 @@ const reversalWindow = 'Declaration of your already-legal unused normal Reversal
 const A = (action, target, amount, extra = {}) => ({ trigger: 'activate', action, target, ...(amount === undefined ? {} : { amount }), ...extra });
 const S = (status, amount = 1, target = 'self', extra = {}) => A('applyStatus', target, amount, { status, ...extra });
 const D = n => A('draw', 'self', n);
+// Native choices (engine/combo-programs.mjs), in the same shapes as combo-complete.mjs: choose the target, then play
+// one actual hand Attack against it with riders on that Attack only.
+const Q = (operation, options) => A('choice', 'self', undefined, { nativeEffect: 'core.choice', options: { operation, ...options } });
+const TARGET = () => Q('select', { bind: 'target', owner: 'opponent', from: 'activeFighters', min: 1, max: 1, filter: { conscious: true, legallyTargetable: true }, distinctInstances: true });
+const ATTACK = (filter, program, extra = {}) => Q('playPhysicalAttack', { from: 'hand', owner: 'self', filter, min: 1, max: 1, mode: 'play', targetBind: 'target', bind: 'attack', mandatoryCostPreflight: true, provenance: 'comboRoot', program, ...extra });
+const FIRST_POWER = amount => ({ trigger: 'onAttackDeclared', action: 'modifyAttackPower', target: 'source', amount, nativeEffect: 'combat.modifyAttackPower', options: { strikeOrdinals: [1] } });
+const FIRST_PIERCE = amount => ({ trigger: 'onAttackDeclared', action: 'piercing', target: 'source', amount, nativeEffect: 'combat.piercing', options: { strikeOrdinals: [1], matchingArmorOnly: true } });
+const ANY_ZONE = () => ({ trigger: 'onAttackDeclared', action: 'chooseZone', target: 'source', nativeEffect: 'combat.chooseZone', options: { zones: ['High', 'Mid', 'Low'], chooseBeforeReactions: true, respectProhibitions: true } });
+const ON_HIT = (conditions, ...then) => ({ trigger: 'onHit', action: 'conditional', target: 'source', conditions, limit: { per: 'action', max: 1 }, then });
+const FIRST_HIT = [{ kind: 'attackHit', value: true }, { kind: 'strikeOrdinal', value: 1 }];
+const ANY_HIT = [{ kind: 'attackHit', value: true }];
+const AFTER = (...then) => ({ trigger: 'afterResolve', action: 'conditional', target: 'source', conditions: [{ kind: 'selectedActionFinished', value: true }], limit: { per: 'action', max: 1 }, then });
 const entries = [];
 
 function author(code, spec) {
@@ -147,6 +159,8 @@ author('CORE-003', {
   example: 'Play a normally Mid Jump as High under the permission. Its first strike gets +2; after all strikes finish, gain Rush Order, with one draw at the next new Initiate.',
   identity: ['Aerial Law', 'Flexible Zones', 'Delayed Speed'], tags: ['Jump', 'Kick', 'Rush Order'],
   operations: ['Play one real hand Attack with tag filter, declaration-time zone permission and first-strike modifier.', 'After-action Rush Order application to the original source fighter.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), ATTACK({ actualTagIncludesAny: ['Jump', 'Kick'] }, [ANY_ZONE(), FIRST_POWER(2), AFTER(S('Rush Order', 1, 'self'))])],
   assessment: 'Kept the bird-law altitude joke as immediate legal-zone choice plus a bounded future delivery.',
 });
 
@@ -200,6 +214,8 @@ author('CORE-007', {
   example: 'At 20/25 HP, a two-strike Mid Kick Hits twice. Recover 3 once, reaching 23; not 26. If neither strike loses HP, heal 0.',
   identity: ['Body-Shop Brawler', 'Hit-Gated Recovery'], tags: ['Mid', 'Punch', 'Kick', 'Recovery'],
   operations: ['Actual hand Attack with first-strike Power.', 'One action-scoped post-Barrier Hit latch and capped recovery.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), ATTACK({ legalDeclaredZone: 'Mid', actualTagIncludesAny: ['Punch', 'Kick'] }, [FIRST_POWER(2), ON_HIT(ANY_HIT, A('heal', 'self', 3, { options: { capAtMaxHP: true, consciousOriginalSourceOnly: true } }))], { declaredZone: 'Mid' })],
   notes: ['Ink Blot does not reduce this recovery; its only intrinsic effect is the v3 Honor poison tick.'],
   assessment: 'Replaced a Punch-then-Kick sequence with one brawler action and an explicitly once-per-action repair payoff.',
 });
@@ -280,6 +296,8 @@ author('CORE-013', {
   example: 'The first strike Hits through Barrier: apply Denied and Paper Cut 1. If it is absorbed and only the repeat Hits, apply neither.',
   identity: ['Public-Comment Closer', 'First-Hit Bureaucracy'], tags: ['Mid', 'Denied', 'Paper Cut'],
   operations: ['Actual Mid hand play with first-strike modifier and two first-strike-only status riders.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), ATTACK({ legalDeclaredZone: 'Mid' }, [FIRST_POWER(2), ON_HIT(FIRST_HIT, S('Denied', 1, 'opponent'), S('Paper Cut', 1, 'opponent'))], { declaredZone: 'Mid' })],
   assessment: 'Kept the comment-closing joke as an explicit first-contact action rather than Block-then-Hit sequencing.',
 });
 
@@ -320,6 +338,9 @@ author('CORE-016', {
   example: 'Exhaust the flexible Weapon and record High. The target may discard one before its next Attack to remove Stapled; Wet Floor still lowers Speed and Character DEF until expiry.',
   identity: ['Calendar Control', 'Weapon Exhaustion'], tags: ['Weapon', 'Wet Floor', 'Stapled'],
   operations: ['Ready-Weapon mandatory exhaustion with final-use reservation check.', 'Choose a recorded zone and apply two bounded status tokens to the same target.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), A('choice', 'self', undefined, { options: { operation: 'exhaustChosenEquipmentAsCost', owner: 'self', equipped: true, ready: true, unbroken: true, naturalWear: false, type: 'Weapon' } }),
+    A('chooseZone', 'opponent', undefined, { options: { zones: ['High', 'Mid', 'Low'], bind: 'stapleZone' } }), S('Wet Floor', 1, 'opponent'), S('Stapled', 1, 'opponent', { options: { recordedZone: 'stapleZone' } })],
   assessment: 'Kept the flexible scheduling prop as a concrete weapon commitment and two answerable tokens.',
 });
 
@@ -373,6 +394,8 @@ author('CORE-020', {
   example: 'A target with Barrier 3 loses one stack before the Low Attack. Piercing bypasses up to 3 Armor on strike 1; the remaining two Barrier still function.',
   identity: ['Low Budget Breach', 'Layered Protection Answer'], tags: ['Low', 'Piercing', 'Barrier Removal'],
   operations: ['Pre-Attack bounded Barrier removal followed by one actual Low hand play with first-strike Armor-only Piercing.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), A('removeStatus', 'opponent', 1, { status: 'Barrier', options: { explicitRemoval: true, noTearDamage: true, upTo: true } }), ATTACK({ legalDeclaredZone: 'Low' }, [FIRST_PIERCE(3)], { declaredZone: 'Low' })],
   assessment: 'Made the budget cut an actual protection-layer decision and removed the old attack-generated Focus payout.',
 });
 

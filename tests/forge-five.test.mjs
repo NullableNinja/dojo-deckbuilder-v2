@@ -102,3 +102,28 @@ test("every Play format with the Forge Five plays to the end, and either side ca
     assert.notEqual(session.game.winner, null, `${setup.mode} finishes`);
   }
 });
+
+test("a Forge Five table records and replays: a new one at the current table revision, an older one with its fixed Market caps", async () => {
+  const { TABLE_REVISION, currentSetup } = await import("../app/engine-session.ts");
+  const table = { ...withForgeFive("play", withEdition(TABLE, "first-printing"), THREE), cardPool: null };
+  const setup = { mode: "quick-duel", fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], seed: 11, humanSeats: [], rulesVersion: "test", difficulty: "certified", table };
+  const snapshot = (session) => JSON.stringify({ round: session.game.round, winner: session.game.winner, market: session.game.market.map((card) => card.instanceId), players: session.game.players.map((seat) => [seat.hp, seat.focus, seat.hand.map((card) => card.instanceId), seat.deck.length]) });
+  const session = new EngineSession(setup);
+  assert.equal(session.setup.tableRevision, TABLE_REVISION);
+  assert.equal("balancedMarketCaps" in session.setup.table, false, "a new balanced table widens its caps");
+  assert.equal(session.setup.table.customCardPlacement, "market");
+  for (let beat = 0; beat < 80 && !session.over; beat += 1) session.stepBots();
+  const restored = EngineSession.restore(JSON.parse(JSON.stringify(session.save())));
+  assert.ok(restored);
+  assert.equal(snapshot(restored), snapshot(session));
+  // A Forge Five table saved before table revision 3 keeps its forged cards and the older fixed caps.
+  const older = currentSetup({ ...setup, tableRevision: 2 });
+  assert.equal(older.table.balancedMarketCaps, "fixed");
+  assert.deepEqual(older.table.customCards, table.customCards);
+  assert.equal(older.table.customCardPlacement, "market");
+  const oldSession = new EngineSession({ ...setup, tableRevision: 2 });
+  for (let beat = 0; beat < 80 && !oldSession.over; beat += 1) oldSession.stepBots();
+  const oldRestored = EngineSession.restore(JSON.parse(JSON.stringify(oldSession.save())));
+  assert.equal(snapshot(oldRestored), snapshot(oldSession));
+  assert.ok(oldSession.game.market.concat(oldSession.game.marketDeck).some((card) => card.custom), "the forged cards are still in its Market");
+});

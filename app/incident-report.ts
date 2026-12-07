@@ -3,6 +3,7 @@
 // damage broken down by round, by zone and (for the human) by card.
 // Pure apart from the engine it replays; the result screen and the replay archive both use it.
 import { EngineSession, type EngineEvent, type SavedSession } from "./engine-session.ts";
+import { carePackageUsed } from "./care-package.ts";
 
 export type RoundHp = { round: number; hp: number[] };
 export type SeatTotals = { dealt: number; hits: number; blocks: number; purchases: number; promotions: number; combos: number };
@@ -28,6 +29,8 @@ export type IncidentReport = {
   totals: SeatTotals[];
   winner: number | null;
   rounds: number;
+  /** The player opened a Care Package (an assist house rule) for this match. */
+  carePackage: boolean;
 };
 
 const blankTotals = (): SeatTotals => ({ dealt: 0, hits: 0, blocks: 0, purchases: 0, promotions: 0, combos: 0 });
@@ -48,7 +51,7 @@ export function incidentReport(saved: SavedSession, human = saved.setup.humanSea
     sample();
   }
   const timeline = [...byRound].sort(([a], [b]) => a - b).map(([round, hp]) => ({ round, hp }));
-  return { seats, timeline, ...summarise(game.events, seats.length, human, timeline, game.winner, game.round), winner: game.winner, rounds: game.round };
+  return { seats, timeline, ...summarise(game.events, seats.length, human, timeline, game.winner, game.round), winner: game.winner, rounds: game.round, carePackage: carePackageUsed(session.setup) };
 }
 
 function summarise(events: EngineEvent[], seatCount: number, human: number, timeline: RoundHp[], winner: number | null, rounds: number) {

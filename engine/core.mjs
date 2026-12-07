@@ -3,7 +3,9 @@ import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
 import { applyHouseRuleCosts, effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
 import { applyExperiments } from "./experiments.mjs";
+import { guaranteePriceCap } from "./market-guarantees.mjs";
 import { applyCustomCards, marketRules } from "./custom-cards.mjs";
+import { openingPacks } from "./opening-pack.mjs";
 
 import { Rng } from "./rng.mjs";
 
@@ -219,6 +221,7 @@ export class Game {
     // and experiments (engine/experiments.mjs) can add or retune cards. A house rule may also set the price a card
     // is bought at (its fpCostByHouseRule), so every later reader of fpCost (Market, discounts, bots) sees that price.
     this.tableOptions = resolveTableOptions(data.definition, table, data.edition, data.forge);
+    const printing = data;
     data = applyExperiments(data, this.tableOptions.experiments);
     data = applyCustomCards(data, this.tableOptions.customCards);
     data = applyHouseRuleCosts(data, this.tableOptions.houseRules);
@@ -254,10 +257,15 @@ export class Game {
       market: { opportunities: 0, cardsAvailable: 0, affordableCards: 0, skippedAffordableCards: 0, chosenCards: 0 },
       families: Object.fromEntries(CARD_FAMILIES.map((family) => [family, emptyFamilyTelemetry()])),
     };
+    // An opening pack (the Care Package house rule) comes from the printing's own Market cards, never from
+    // experimental or forged ones, and is dealt into its seat's deck before the opening hand.
+    this.openingPacks = openingPacks(printing.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck)), this.definition.openingPack, { seed: this.seed, players: this.playerCount });
     const charactersCatalog = data.cards.filter((card) => card.cardType === "Character");
     const rosterCards = Array.from({ length: this.playerCount }, (_, id) => this.rosterCardsFor(id, rosters[id], characters[id], charactersCatalog));
     this.players = rosterCards.map((cards, id) => this.makePlayer(id, cards[0], strategies[id] ?? "balanced"));
     this.setup = { mode: this.mode.id, players: this.playerCount, rosters: rosterCards.map((cards) => cards.map((card) => card?.catalogId ?? null)), teams: Array.isArray(teams) ? structuredClone(teams) : null, table: structuredClone(this.tableOptions) };
+    // Recorded only when dealt, so the setups of tables without an opening pack stay exactly as they were.
+    if (this.openingPacks.length) this.setup.openingPacks = structuredClone(this.openingPacks);
     for (const player of this.players) { player.team = Array.isArray(teams) ? Math.max(0, teams.findIndex((team) => team.includes(player.id))) : player.id; player.beltBonus = { atk: 0, def: 0, speed: 0 }; player.eliminated = false; player.lastDamagedBy = null; player.tempo = this.tableOptions.tempo; this.initRoster(player, rosterCards[player.id]); }
     for (const player of this.players) {
       const passive = this.cardEffects(player.character, "passive").filter((effect) => effect.resolver === "character.cannotEquipWeapons");
@@ -299,22 +307,35 @@ export class Game {
   /** Whether this table deals its custom cards (the Forge Five) into the Market rather than into a seat's deck. */
   customCardsInMarket() { return this.tableOptions.customCardPlacement === "market"; }
 
+  /** The printed Market: every card in the Market decks that is in the card pool (never a custom card, whose deck is "Forge"). */
+  printedMarketPool() {
+    return this.data.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck) && this.inCardPool(card));
+  }
+
   /**
-   * Market cards for this table: every card in the Market decks that is in the card pool, then, when the table places
-   * its custom cards in the Market, `market.copiesEach` copies of each (content/card-forge.json).
+   * Market cards for this table: the printed Market, then, when the table places its custom cards in the Market,
+   * `market.copiesEach` copies of each (content/card-forge.json).
    */
   marketPool() {
-    const printed = this.data.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck) && this.inCardPool(card));
+    const printed = this.printedMarketPool();
     if (!this.customCardsInMarket()) return printed;
     const { copiesEach } = marketRules(this.data.forge);
     const custom = this.data.cards.filter((card) => card.custom === true);
     return [...printed, ...custom.flatMap((card) => Array.from({ length: copiesEach }, () => card))];
   }
 
-  /** The guarantees the opening row pulls in draw order: a balanced Market's kinds, then a Market-placed custom card. */
+  /**
+   * The guarantees the opening row pulls, in order, each as a card test: a balanced Market's kinds within each
+   * guarantee's price cap (engine/market-guarantees.mjs, widened over the printed Market so forged cards never move a
+   * printed guarantee), then a Market-placed custom card.
+   */
   openingRowGuarantees() {
     const balanced = this.tableOptions.balancedMarket ? tableOption(this.definition, "balancedMarket")?.whenOn?.openingRowGuarantees ?? [] : [];
-    const kinds = balanced.map((guarantee) => (card) => cardIsKind(card, guarantee.kind) && cost(card) <= Number(guarantee.maxCost ?? Infinity));
+    const printed = balanced.length ? this.printedMarketPool() : [];
+    const kinds = balanced.map((guarantee) => {
+      const priceCap = guaranteePriceCap(guarantee, printed, { isKind: cardIsKind, price: cost, caps: this.tableOptions.balancedMarketCaps });
+      return (card) => cardIsKind(card, guarantee.kind) && cost(card) <= priceCap;
+    });
     const custom = this.customCardsInMarket() ? Array.from({ length: marketRules(this.data.forge).openingRow }, () => (card) => card.custom === true) : [];
     return [...kinds, ...custom];
   }
@@ -351,6 +372,7 @@ export class Game {
   makePlayer(id, character, strategy) {
     const deck = [];
     for (const entry of this.definition.starterDeck) for (let copy = 0; copy < entry.copies; copy += 1) deck.push(this.cardInstance(this.data.byId.get(entry.catalogId)));
+    deck.push(...this.openingPackCards(id));
     this.rng.shuffle(deck);
     const player = { id, name: `Player ${id + 1}`, character, strategy, hp: this.mode.startingHp, maxHp: this.mode.startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboOffered: null, comboAttemptedThisTurn: false, comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
     this.draw(player, this.definition.turn.handSize);
@@ -359,6 +381,12 @@ export class Game {
     const required = this.definition.openingMulligan.requiredTypes;
     if (required.length && !required.some((type) => new Set(player.hand.map(cardType)).has(type))) { player.deck.push(...player.hand); player.hand = []; this.rng.shuffle(player.deck); this.draw(player, this.definition.turn.handSize); }
     return player;
+  }
+
+  /** The cards of a seat's opening pack, as instances marked `openingPack` (for this game only, never collected). */
+  openingPackCards(seat) {
+    const pack = this.openingPacks.find((entry) => entry.seat === seat);
+    return (pack?.cards ?? []).map(({ catalogId }) => Object.assign(this.cardInstance(this.data.byId.get(catalogId)), { openingPack: true }));
   }
 
   emit(event) {

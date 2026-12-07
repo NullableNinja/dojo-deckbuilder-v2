@@ -5,7 +5,7 @@ import type { SavedSession, SessionMode, SessionSetup, TableOptions } from "./en
 import type { FriendMeta } from "./friend-duel.ts";
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
-export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number };
+export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean };
 
 export type LaunchRequest = {
   mode?: SessionMode;
@@ -23,6 +23,9 @@ export type LaunchRequest = {
   viewSeat?: number;
   /** Boss Blitz: the Bosses to face, in ladder order (a Case File). */
   bossProfiles?: string[];
+  /** Boss Blitz: the stages to play (a Story Mode act elite plays one) and a personal encounter per stage. */
+  bossStages?: SessionSetup["bossStages"];
+  encounters?: SessionSetup["encounters"];
   /** A match between friends: pass-and-play or a postcard duel. */
   friends?: FriendMeta;
   /** Start mid-run (a Field Test bout): the run's HP, deck changes, Focus and Equipment (engine/positions.mjs). */

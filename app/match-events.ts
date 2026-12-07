@@ -11,23 +11,45 @@ type EventSpec = {
   pays: boolean;
   /** Story chapters keep their scripts: no generic banter around them. */
   banter?: "campaign";
+  /** Everyone plays the same match (a shared daily, weekly or puzzle table, a Case File): no assist house rule. */
+  shared?: true;
+  /** Where the result screen leads instead of Rematch and Back to setup: the mode's own home (a hash route). */
+  returnTo?: { label: string; hash: string };
 };
 
 export const MATCH_EVENTS: Record<string, EventSpec> = {
-  daily: { label: "Daily Bout", pays: true },
+  daily: { label: "Daily Bout", pays: true, shared: true },
   orientation: { label: "Orientation Day", pays: true },
-  incident: { label: "Weekly Incident", pays: true },
-  case: { label: "Case Files", pays: true },
+  incident: { label: "Weekly Incident", pays: true, shared: true },
+  case: { label: "Case Files", pays: true, shared: true },
   story: { label: "Campaign chapter", pays: true, banter: "campaign" },
   "field-test": { label: "Corporate Ladder", pays: true },
-  weekly: { label: "Quarterly Review", pays: true },
+  /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
+  "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story" } },
+  weekly: { label: "Quarterly Review", pays: true, shared: true },
   contract: { label: "Job Board", pays: true },
   exam: { label: "The Fundamentals", pays: true },
   personnel: { label: "Personnel Files", pays: false },
-  kata: { label: "Kata Problems", pays: false },
+  kata: { label: "Kata Problems", pays: false, shared: true },
 };
 
 export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.pays);
+/** Whether everyone plays this kind of match alike, so no assist house rule may join it. */
+export const eventIsShared = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.shared);
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
+/** Where a finished match of this kind leads back to, if its mode has a home of its own (Story Mode's board). */
+export const eventReturn = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.returnTo) || null;
 /** The banter mode around a match: campaign chapters keep their own scripts. */
 export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";
+
+/**
+ * The banter mode for a match's event. A Story Mode Carbon (`event.carbon`) is "carbon": it copies a fighter's card,
+ * never their voice, so nobody speaks with the copied fighter's lines before, during or after the bout
+ * (docs/story/story-mode.md §5.6: its only words are its invoice, shown on the board).
+ */
+export type BanterMode = "campaign" | "match" | "carbon";
+export const matchBanterMode = (event: { kind?: string; carbon?: boolean } | undefined): BanterMode =>
+  event?.carbon ? "carbon" : eventBanterMode(event?.kind);
+
+/** Modes where the mat says nothing generic: a chapter's script, or a Carbon's invoice, speaks instead. */
+export const isScriptedBanter = (mode: string) => mode === "campaign" || mode === "carbon";

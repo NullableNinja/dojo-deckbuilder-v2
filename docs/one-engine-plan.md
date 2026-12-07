@@ -132,6 +132,14 @@ Quick Duel fingerprint was then `28bbde920723dc2a96d66806`. Re-measured on Dec 6
 `npm run engine:fingerprint`): `faa460963bf8e556baf2bbbc`. The change came from work before the card-gap fixes below,
 which did not move it.
 
+Balanced opening Market (Dec 7, table revision 3): `npm run engine:fingerprint -- 200 --table='{"balancedMarket":true}'`
+is now `5b3430d35b11f3d30530d647` (was `5d9c09c8377751fec241448b`), because each opening-row guarantee's price cap widens
+until `minChoices` different cards qualify, so the same few cheap cards no longer open most games. The default-table
+fingerprint above does not move (that table has no balanced Market). A table with `balancedMarketCaps: "fixed"` (what
+`currentSetup` gives every balanced setup made before revision 3) plays the old games move for move: its digest is
+`9c72425f431ab97562b3e7ce` only because the result records that option, and with it removed from the recorded setup it is
+`5d9c09c8377751fec241448b` exactly.
+
 Also fixed on Dec 6, the gaps the Second Printing card rewrite reported (tests in `tests/engine-card-gaps.test.mjs`):
 
 - **Each opposing active fighter.** `game.activeOpponentsOf(player)` is the one enumeration (clockwise; never

@@ -1,10 +1,11 @@
 // Campaigns (#campaigns): the home of the character campaigns, out of the Personnel File and onto its own page (owner,
 // Dec 6: "it's such a huge thing and it's hard to know how to do it"). Your progress at a glance, the campaign to
-// continue with one big button, a reserved place for Story Mode (one board across every campaign, not built yet),
+// continue with one big button, Story Mode's entry (one board across every campaign, #campaigns/story),
 // and all 41 campaigns as a grid with filters and a search. A card opens that campaign in a sheet with the shared
 // chapter list (app/campaign-panel.tsx); on phones the sheet swipes left/right between campaigns (app/page-tabs.tsx).
 // Presentation and navigation only: chapters still launch as Quick Duels through app/story-runner.tsx.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { lazyWithRetry } from "./lazy-with-retry";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { fighterIllustrationUrl } from "./card-art";
 import { CampaignPanel } from "./campaign-panel";
@@ -13,9 +14,13 @@ import { HeroIntro } from "./hero-intro";
 import { nextNode, useLivingSave, type CampaignNode, type Dossier, type LivingSave } from "./living-dojo";
 import { LIVING_INDEX, useDossier } from "./living-dojo-load";
 import { PagerSteps, usePager } from "./page-tabs";
-import { replaceTransientRoute } from "./routing";
+import { navigate, replaceTransientRoute, type StoryActId, type StoryView } from "./routing";
+import { storyModeOrder, storyModeStatus } from "./story-mode-status";
 import { ChapterLauncher } from "./story-runner";
 import "./campaigns.css";
+
+// Story Mode is its own chunk: its data and run module load only when it is opened (#campaigns/story).
+const StoryModePage = lazyWithRetry(() => import("./story-mode-page"));
 
 const portraitOf = (entry: CampaignSummary) => fighterIllustrationUrl({ name: entry.name, catalogId: entry.fighterId });
 
@@ -57,17 +62,40 @@ function ContinueCard({ entry, starting, save, onLaunch, onOpen }: { entry: Camp
   </section>;
 }
 
-/** Reserved for Story Mode: one board across every campaign. Honest: nothing to press until it exists. */
+/**
+ * Story Mode's door on the Campaigns home: where the run stands (or how to begin), and the board's row of 41 stops in
+ * story order, key testimonies round and side testimonies small, inked as campaigns are finished. Reads only the small
+ * status record (app/story-mode-status.ts), never Story Mode's data, so the grid stays light.
+ */
 function StoryModeCard({ list }: { list: CampaignSummary[] }) {
-  return <section className="campaigns-story-mode" aria-labelledby="campaigns-story-mode-title">
-    <span className="campaigns-stamp is-soon" aria-hidden="true">Coming soon</span>
+  const status = useMemo(() => storyModeStatus(), []);
+  const order = useMemo(() => storyModeOrder(), []);
+  const byId = new Map(list.map((entry) => [entry.fighterId, entry]));
+  const active = status.active;
+  const page = active ? byId.get(active.page) : null;
+  const open = (act?: string) => navigate({ page: "campaigns", story: act ? { act: act as StoryActId } : {} });
+  const openView = (view: StoryView) => navigate({ page: "campaigns", story: { view } });
+  const renewed = status.finale === "renewed";
+  const hearing = !active && status.finale === "hearing";
+  return <section className={`campaigns-story-mode is-live${renewed ? " is-renewed" : ""}`} aria-labelledby="campaigns-story-mode-title">
+    <span className="campaigns-stamp is-live" aria-hidden="true">{renewed ? "Renewed" : status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "New"}</span>
     <div>
-      <span className="eyebrow">Story Mode</span>
-      <h2 id="campaigns-story-mode-title">Every campaign in order. One board. The whole story.</h2>
-      <p>A board-game journey across all {list.length} fighters' campaigns is being drawn up. <b>Coming soon.</b> Until then, play the campaigns below in any order you like.</p>
+      <span className="eyebrow">Story Mode · every testimony in order</span>
+      <h2 id="campaigns-story-mode-title">One board. The whole story.</h2>
+      <p>{active && page ? <>Your run is in <b>Act {active.act}</b>, on <b>{page.name}'s page</b>, with {active.hp}/{active.maxHp} HP.</>
+        : renewed ? <><b>Renewed. Ida Holloway signed.</b> Every act is filed and the license is renewed; the coda, the Board's full ruling and the Night Book are waiting.</>
+        : hearing ? <>Every act is filed. <b>The Renewal Hearing</b> is in session: five claims, five exhibits, and the last line on your record.</>
+        : <>All {list.length} campaigns as one board game in six acts: 24 key testimonies, 17 side ones. Spin, take the risky or the safe route, fight Carbons and elites, and build a deck as you go. The run lasts an act; the story is never lost.</>}</p>
     </div>
-    {/* The board's stops, one per campaign, inked as you finish them. Decoration: the totals above say the same. */}
-    <ol className="campaigns-board" aria-hidden="true">{list.map((entry) => <li key={entry.fighterId} className={`is-${entry.state}`} />)}</ol>
+    <div className="campaigns-story-actions">
+      {hearing ? <button type="button" className="button primary" onClick={() => openView("hearing")}>Go to the Renewal Hearing <span aria-hidden="true">→</span></button>
+        : renewed && !active ? <button type="button" className="button primary" onClick={() => openView("hearing")}>Read the coda <span aria-hidden="true">→</span></button>
+        : <button type="button" className="button primary" onClick={() => open(active?.act)}>{active && page ? `Continue: Act ${active.act}, ${page.name}'s page, ${active.hp}/${active.maxHp} HP` : status.actsFiled.length ? "Open Story Mode" : "Begin Story Mode"} <span aria-hidden="true">→</span></button>}
+      {(active || hearing || renewed) && <button type="button" className="button ghost" onClick={() => open()}>Open Story Mode</button>}
+      {status.actsFiled.length > 0 && <button type="button" className="button ghost" onClick={() => openView("night-book")}>Night Book</button>}
+    </div>
+    {/* The board's stops in story order, by act. Decoration: the line above says where you are. */}
+    <ol className="campaigns-board is-story" aria-hidden="true">{order.map((stop, index) => <li key={stop.id} className={`is-${byId.get(stop.id)?.state ?? "not-started"} is-${stop.path}${index > 0 && order[index - 1].act !== stop.act ? " is-act-start" : ""}${active?.page === stop.id ? " is-here" : ""}`} />)}</ol>
   </section>;
 }
 
@@ -133,7 +161,12 @@ function CampaignSheet({ list, at, save, onTurn, onClose }: { list: CampaignSumm
   </div>, document.body);
 }
 
-export default function CampaignsPage({ art, fighterId }: { art: string; fighterId?: string }) {
+export default function CampaignsPage({ art, fighterId, story }: { art: string; fighterId?: string; story?: { act?: StoryActId; view?: StoryView } }) {
+  if (story) return <Suspense fallback={<main className="page-shell shell"><p role="status">Opening Story Mode…</p></main>}><StoryModePage act={story.act} view={story.view} /></Suspense>;
+  return <CampaignsHome art={art} fighterId={fighterId} />;
+}
+
+function CampaignsHome({ art, fighterId }: { art: string; fighterId?: string }) {
   const save = useLivingSave();
   const list = useMemo(() => campaignSummaries(save, LIVING_INDEX), [save]);
   const totals = campaignTotals(list);

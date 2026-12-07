@@ -38,7 +38,7 @@ export function replayGame(data, original, { maxSteps = 100000 } = {}) {
   // Results carry their setup (mode, seats, rosters, teams, table options) so the replay matches.
   // Quick Duel omits it when every table option is at its default.
   const setup = original.setup ?? {};
-  const game = createModeGame(data, { seed: original.seed, strategies, mode: setup.mode ?? null, players: setup.players ?? null, rosters: setup.rosters ?? [], teams: setup.teams ?? null, bossProfiles: setup.bossProfiles ?? null, table: setup.table ?? {} });
+  const game = createModeGame(data, { seed: original.seed, strategies, mode: setup.mode ?? null, players: setup.players ?? null, rosters: setup.rosters ?? [], teams: setup.teams ?? null, bossProfiles: setup.bossProfiles ?? null, ...(setup.stagePlan ? { stagePlan: setup.stagePlan } : {}), ...(setup.encounters ? { encounters: setup.encounters } : {}), table: setup.table ?? {} });
   return game.run({ policy: replayPolicy(original.decisions ?? []), maxSteps });
 }
 

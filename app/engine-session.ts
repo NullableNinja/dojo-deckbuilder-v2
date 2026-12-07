@@ -12,6 +12,8 @@ import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
 import { DURABILITY } from "./durability.ts";
+import { openingPackSeats, withAllowedAssists } from "./care-package.ts";
+import { assistHouseRules } from "../engine/table-options.mjs";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -58,10 +60,17 @@ export type SessionSetup = {
   characterCards?: EngineCard[];
   /** Boss Blitz: the three Boss Profiles for Rival, Mini-Boss and Final Boss (a Case File), by Catalog ID. */
   bossProfiles?: string[];
+  /** Boss Blitz: the stages to play, in ladder order (a Story Mode act elite plays one); all three when left out. */
+  bossStages?: string[];
+  /** Boss Blitz: a personal encounter per planned stage (engine/boss-encounter.mjs), or null for the shared Arsenal. */
+  encounters?: (Record<string, unknown> | null)[];
   /** Start mid-fight (engine/positions.mjs): HP, hands, Equipment, Focus, XP, round. Applied before the first decision. */
   position?: { round?: number; seats?: { hp?: number; maxHp?: number; focus?: number; xp?: number; hand?: string[]; equipment?: string[]; deckTop?: string[]; discard?: string[]; deck?: string[]; remove?: string[]; redeal?: boolean }[] };
-  /** A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads it. */
-  event?: { kind: string; id?: string; day?: number };
+  /**
+   * A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads
+   * it. `carbon`: a Story Mode Carbon bout, where the copied fighter never speaks (app/match-events.ts matchBanterMode).
+   */
+  event?: { kind: string; id?: string; day?: number; carbon?: boolean };
   /** A career table (it pays and records card stamps), decided when the table is set up. Older saves: a table with a card pool. */
   career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */
@@ -74,7 +83,8 @@ export type SessionSetup = {
 /** `customCards` and `customCardPlacement`: forged cards (engine/custom-cards.mjs), dealt into a deck (the Forge's test
  * bench) or placed in the Market (the Forge Five, app/forge-five.ts). */
 /** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; printing?: "combat-v3" };
+/** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
+export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -96,19 +106,33 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
 
 /**
  * The meaning of a table's options, newest last. 1 (Dec 2026): item wear became the optional Durability house rule; a
- * Second Printing table made before it always wore its Weapons and Armor.
+ * Second Printing table made before it always wore its Weapons and Armor. 2 (Dec 2026): Second Printing Locations
+ * follow the table's Locations switch; a Second Printing table made before it never had a Location. 3 (Dec 2026): a
+ * balanced opening Market widens each guarantee's price cap until enough different cards qualify (engine/
+ * market-guarantees.mjs); a balanced table of either printing made before it kept the caps fixed.
  */
-export const TABLE_REVISION = 1;
+export const TABLE_REVISION = 3;
+
+type TableUpgrade = { revision: number; applies: (setup: SessionSetup) => boolean; upgrade: (table: TableOptions) => TableOptions };
+
+/** What a table set up before each revision must keep to rebuild the game it was played in. */
+const TABLE_UPGRADES: TableUpgrade[] = [
+  { revision: 1, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, houseRules: [...new Set([...(table.houseRules ?? []), DURABILITY])] }) },
+  { revision: 2, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, locations: false }) },
+  { revision: 3, applies: (setup) => setup.table?.balancedMarket === true, upgrade: (table) => ({ ...table, balancedMarketCaps: "fixed" }) },
+];
 
 /**
  * A saved setup brought up to the current table revision, so it rebuilds the game it was played in: an older Second
- * Printing setup plays with Durability. A setup already at the current revision is returned as it is.
+ * Printing setup plays with Durability and without Locations, and an older balanced Market keeps its fixed price caps.
+ * A setup already at the current revision is returned as it is.
  */
 export function currentSetup(setup: SessionSetup): SessionSetup {
-  if ((setup.tableRevision ?? 0) >= TABLE_REVISION) return setup;
-  if (!playsSecondPrinting(setup)) return { ...setup, tableRevision: TABLE_REVISION };
-  const houseRules = [...new Set([...(setup.table?.houseRules ?? []), DURABILITY])];
-  return { ...setup, tableRevision: TABLE_REVISION, table: { ...setup.table, houseRules } };
+  const revision = setup.tableRevision ?? 0;
+  if (revision >= TABLE_REVISION) return setup;
+  const upgrades = TABLE_UPGRADES.filter((step) => step.revision > revision && step.applies(setup));
+  if (!upgrades.length) return { ...setup, tableRevision: TABLE_REVISION };
+  return { ...setup, tableRevision: TABLE_REVISION, table: upgrades.reduce((table, step) => step.upgrade(table), { ...setup.table }) };
 }
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
@@ -145,7 +169,13 @@ export class EngineSession {
   static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
+    // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
+    const { tableRevision, ...revised } = currentSetup({ ...setup, tableRevision: setup.tableRevision ?? TABLE_REVISION });
+    // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it, nor one where a
+    // seat it would deal a pack to is not the player's.
+    const { definition } = clashData();
+    const assisted = withAllowedAssists(withCardPool(revised, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
+    this.setup = { ...assisted, edition: editionOf(setup), tableRevision, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     if (playsSecondPrinting(this.setup)) {
@@ -165,6 +195,8 @@ export class EngineSession {
       ...(this.setup.table ? { table: (({ printing: _printing, ...table }) => table)(this.setup.table) } : {}),
       ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
       ...(setup.bossProfiles ? { bossProfiles: setup.bossProfiles } : {}),
+      ...(setup.bossStages ? { stagePlan: setup.bossStages } : {}),
+      ...(setup.encounters ? { encounters: setup.encounters } : {}),
     }) as unknown as EngineGame;
     if (setup.position) applyPosition(this.game, setup.position);
     this.game.advanceAutomaticEvents();

@@ -22116,8 +22116,105 @@
         "Select the real hand Attack and choose High, Mid or Low before Reactions; the permission respects Stapled and prohibitions.",
         "Play it with +2 first-strike Power. After the complete Attack, apply one Rush Order to the source fighter if conscious; do not require a Hit."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "playPhysicalAttack",
+            "from": "hand",
+            "owner": "self",
+            "filter": {
+              "actualTagIncludesAny": [
+                "Jump",
+                "Kick"
+              ]
+            },
+            "min": 1,
+            "max": 1,
+            "mode": "play",
+            "targetBind": "target",
+            "bind": "attack",
+            "mandatoryCostPreflight": true,
+            "provenance": "comboRoot",
+            "program": [
+              {
+                "trigger": "onAttackDeclared",
+                "action": "chooseZone",
+                "target": "source",
+                "nativeEffect": "combat.chooseZone",
+                "options": {
+                  "zones": [
+                    "High",
+                    "Mid",
+                    "Low"
+                  ],
+                  "chooseBeforeReactions": true,
+                  "respectProhibitions": true
+                }
+              },
+              {
+                "trigger": "onAttackDeclared",
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "nativeEffect": "combat.modifyAttackPower",
+                "options": {
+                  "strikeOrdinals": [
+                    1
+                  ]
+                }
+              },
+              {
+                "trigger": "afterResolve",
+                "action": "conditional",
+                "target": "source",
+                "conditions": [
+                  {
+                    "kind": "selectedActionFinished",
+                    "value": true
+                  }
+                ],
+                "limit": {
+                  "per": "action",
+                  "max": 1
+                },
+                "then": [
+                  {
+                    "trigger": "activate",
+                    "action": "applyStatus",
+                    "target": "self",
+                    "amount": 1,
+                    "status": "Rush Order"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Play one real hand Attack with tag filter, declaration-time zone permission and first-strike modifier.",
         "After-action Rush Order application to the original source fighter."
@@ -22125,7 +22222,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Kept the bird-law altitude joke as immediate legal-zone choice plus a bounded future delivery.",
@@ -22801,8 +22898,95 @@
         "Play the selected actual Attack; apply +2 only to strike 1.",
         "Register one recovery for the first actual Hit of this action. Heal at most 3 and never above Max HP or revive; a second/third Hit cannot heal again."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "playPhysicalAttack",
+            "from": "hand",
+            "owner": "self",
+            "filter": {
+              "legalDeclaredZone": "Mid",
+              "actualTagIncludesAny": [
+                "Punch",
+                "Kick"
+              ]
+            },
+            "min": 1,
+            "max": 1,
+            "mode": "play",
+            "targetBind": "target",
+            "bind": "attack",
+            "mandatoryCostPreflight": true,
+            "provenance": "comboRoot",
+            "program": [
+              {
+                "trigger": "onAttackDeclared",
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "nativeEffect": "combat.modifyAttackPower",
+                "options": {
+                  "strikeOrdinals": [
+                    1
+                  ]
+                }
+              },
+              {
+                "trigger": "onHit",
+                "action": "conditional",
+                "target": "source",
+                "conditions": [
+                  {
+                    "kind": "attackHit",
+                    "value": true
+                  }
+                ],
+                "limit": {
+                  "per": "action",
+                  "max": 1
+                },
+                "then": [
+                  {
+                    "trigger": "activate",
+                    "action": "heal",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "capAtMaxHP": true,
+                      "consciousOriginalSourceOnly": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "declaredZone": "Mid"
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Actual hand Attack with first-strike Power.",
         "One action-scoped post-Barrier Hit latch and capped recovery."
@@ -22810,7 +22994,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state.",
         "Ink Blot does not reduce this recovery; its only intrinsic effect is the v3 Honor poison tick."
       ],
@@ -23846,15 +24030,106 @@
         "Play the actual Mid Attack with +2 on strike 1 only.",
         "Only if strike 1 Hits, apply one Denied and one Paper Cut, respecting caps and next-turn expiry. Later strikes cannot earn the rider."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "playPhysicalAttack",
+            "from": "hand",
+            "owner": "self",
+            "filter": {
+              "legalDeclaredZone": "Mid"
+            },
+            "min": 1,
+            "max": 1,
+            "mode": "play",
+            "targetBind": "target",
+            "bind": "attack",
+            "mandatoryCostPreflight": true,
+            "provenance": "comboRoot",
+            "program": [
+              {
+                "trigger": "onAttackDeclared",
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 2,
+                "nativeEffect": "combat.modifyAttackPower",
+                "options": {
+                  "strikeOrdinals": [
+                    1
+                  ]
+                }
+              },
+              {
+                "trigger": "onHit",
+                "action": "conditional",
+                "target": "source",
+                "conditions": [
+                  {
+                    "kind": "attackHit",
+                    "value": true
+                  },
+                  {
+                    "kind": "strikeOrdinal",
+                    "value": 1
+                  }
+                ],
+                "limit": {
+                  "per": "action",
+                  "max": 1
+                },
+                "then": [
+                  {
+                    "trigger": "activate",
+                    "action": "applyStatus",
+                    "target": "opponent",
+                    "amount": 1,
+                    "status": "Denied"
+                  },
+                  {
+                    "trigger": "activate",
+                    "action": "applyStatus",
+                    "target": "opponent",
+                    "amount": 1,
+                    "status": "Paper Cut"
+                  }
+                ]
+              }
+            ],
+            "declaredZone": "Mid"
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Actual Mid hand play with first-strike modifier and two first-strike-only status riders."
       ],
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Kept the comment-closing joke as an explicit first-contact action rather than Block-then-Hit sequencing.",
@@ -24375,8 +24650,72 @@
         "Choose opponent and recorded zone; exhaust the selected Weapon as mandatory payment.",
         "Apply one Wet Floor and one Stapled with the selected recorded zone, respecting nonstacking tokens and expiry. Exhaustion itself is not the Weapon's printed activation or natural wear."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "options": {
+            "operation": "exhaustChosenEquipmentAsCost",
+            "owner": "self",
+            "equipped": true,
+            "ready": true,
+            "unbroken": true,
+            "naturalWear": false,
+            "type": "Weapon"
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "chooseZone",
+          "target": "opponent",
+          "options": {
+            "zones": [
+              "High",
+              "Mid",
+              "Low"
+            ],
+            "bind": "stapleZone"
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "applyStatus",
+          "target": "opponent",
+          "amount": 1,
+          "status": "Wet Floor"
+        },
+        {
+          "trigger": "activate",
+          "action": "applyStatus",
+          "target": "opponent",
+          "amount": 1,
+          "status": "Stapled",
+          "options": {
+            "recordedZone": "stapleZone"
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Ready-Weapon mandatory exhaustion with final-use reservation check.",
         "Choose a recorded zone and apply two bounded status tokens to the same target."
@@ -24384,7 +24723,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Kept the flexible scheduling prop as a concrete weapon commitment and two answerable tokens.",
@@ -25058,15 +25397,84 @@
         "Preflight the complete Low Attack; remove at most one existing Barrier before declaration/Reactions.",
         "Play the actual Low Attack against the recorded target with Piercing 3 on strike 1 only. Piercing bypasses at most three applicable Armor DEF, never Guard, Character DEF or remaining Barrier."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "removeStatus",
+          "target": "opponent",
+          "amount": 1,
+          "status": "Barrier",
+          "options": {
+            "explicitRemoval": true,
+            "noTearDamage": true,
+            "upTo": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "playPhysicalAttack",
+            "from": "hand",
+            "owner": "self",
+            "filter": {
+              "legalDeclaredZone": "Low"
+            },
+            "min": 1,
+            "max": 1,
+            "mode": "play",
+            "targetBind": "target",
+            "bind": "attack",
+            "mandatoryCostPreflight": true,
+            "provenance": "comboRoot",
+            "program": [
+              {
+                "trigger": "onAttackDeclared",
+                "action": "piercing",
+                "target": "source",
+                "amount": 3,
+                "nativeEffect": "combat.piercing",
+                "options": {
+                  "strikeOrdinals": [
+                    1
+                  ],
+                  "matchingArmorOnly": true
+                }
+              }
+            ],
+            "declaredZone": "Low"
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Pre-Attack bounded Barrier removal followed by one actual Low hand play with first-strike Armor-only Piercing."
       ],
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Made the budget cut an actual protection-layer decision and removed the old attack-generated Focus payout.",

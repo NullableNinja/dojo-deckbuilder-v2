@@ -5,6 +5,8 @@
 // - "main": the main printing for everyone (shared tables such as the Daily Bout);
 // - "first-printing": always the First Printing (Kata Problems, and activities whose content still names First
 //   Printing cards; `waitsFor` names their item in docs/second-printing-backlog.md).
+// `secondPrintingPreview`: while the switch is off, a player may still pick the Second Printing for their own matches
+// ("player" rule) as a preview; nobody gets it unasked, and shared tables ("main") stay on the First Printing.
 // Whatever the rule, a mode the Second Printing engine does not run (`secondPrintingModes`) deals the First Printing:
 // there is no "First Printing cards with v1.7 modules" preview any more.
 // Saves, replays and postcards never ask: a session replays in the printing stamped on its setup (editionOf).
@@ -16,6 +18,8 @@ export type EditionRule = "player" | "main" | "first-printing";
 export type ActivityPolicy = { label: string; rule: EditionRule; note?: string; waitsFor?: string };
 export type EditionPolicy = {
   secondPrintingPlayable: boolean;
+  /** While not playable: the player may still pick the main printing for their own matches, as a preview. */
+  secondPrintingPreview?: boolean;
   /** The printing matches deal once the Second Printing is playable. */
   mainEdition: Edition;
   /** The printing the Card Library opens on. */
@@ -38,7 +42,7 @@ export const defaultMatchEdition = (policy: EditionPolicy = EDITION_POLICY): Edi
 
 /** Whether the player may pick this printing for their own matches. */
 export function printingOpen(edition: Edition, player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY) {
-  if (!policy.secondPrintingPlayable) return edition === FIRST;
+  if (!policy.secondPrintingPlayable) return edition === FIRST || (edition === policy.mainEdition && Boolean(policy.secondPrintingPreview));
   return edition === policy.mainEdition || (edition === FIRST && player.firstPrintingCleared);
 }
 
@@ -50,7 +54,7 @@ export function printingLock(edition: Edition, player: PlayerPrinting, policy: E
 
 /** The printing the player's own matches deal: their pick when it is open, otherwise the main printing. */
 export function playerEdition(player: PlayerPrinting, policy: EditionPolicy = EDITION_POLICY): Edition {
-  if (!policy.secondPrintingPlayable) return FIRST;
+  if (!policy.secondPrintingPlayable) return player.pick && player.pick !== FIRST && printingOpen(player.pick, player, policy) ? player.pick : FIRST;
   return player.pick && printingOpen(player.pick, player, policy) ? player.pick : policy.mainEdition;
 }
 
@@ -63,8 +67,9 @@ export const editionForMode = (edition: Edition, mode: string, policy: EditionPo
 /** The printing an activity deals, in a session mode (Quick Duel unless said). Unknown activities follow the player. */
 export function editionFor(activity: Activity, player: PlayerPrinting = ANYONE, policy: EditionPolicy = EDITION_POLICY, mode = "quick-duel"): Edition {
   const rule = policy.activities[activity]?.rule ?? "player";
-  if (rule === "first-printing" || !policy.secondPrintingPlayable) return FIRST;
-  return editionForMode(rule === "main" ? policy.mainEdition : playerEdition(player, policy), mode, policy);
+  if (rule === "first-printing") return FIRST;
+  if (rule === "main") return policy.secondPrintingPlayable ? editionForMode(policy.mainEdition, mode, policy) : FIRST;
+  return editionForMode(playerEdition(player, policy), mode, policy);
 }
 
 /**

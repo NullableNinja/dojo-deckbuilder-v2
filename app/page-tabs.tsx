@@ -3,8 +3,9 @@
 // left/right movement between sections: swipe the panel sideways (app/pager-swipe.ts decides), or use the ‹ › buttons
 // beside the "2 of 5" counter. Arrow keys, Home and End move between tabs. A turn by swipe or button moves focus to
 // the new panel and is announced politely; reduced motion turns pages without the slide. Inactive pages are never
-// rendered, so the screen reader and the Tab key only meet the current one. The chosen tab can be remembered.
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+// rendered, so the screen reader and the Tab key only meet the current one. The chosen tab can be remembered. A page
+// can also turn itself (`advance`: The Fundamentals moving on to the next exam after a pass).
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { swipeDirection, turnPage } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
 
@@ -32,11 +33,12 @@ export function usePager({ labels, at, onTurn, enabled = true }: { labels: strin
   const start = useRef<Start | null>(null);
   const [slide, setSlide] = useState<"" | "from-left" | "from-right">("");
   const [announce, setAnnounce] = useState("");
-  const turnTo = (index: number, focusPanel: boolean) => {
+  /** Turns to `index`; `announcement` replaces the plain "Page 2 of 5, Alice" when the page has more to say. */
+  const turnTo = (index: number, focusPanel: boolean, announcement?: string) => {
     if (index === at || index < 0 || index >= labels.length) return;
     setSlide(prefersReducedMotion() ? "" : index > at ? "from-right" : "from-left");
     onTurn(index);
-    setAnnounce(`Page ${index + 1} of ${labels.length}, ${labels[index]}`);
+    setAnnounce(announcement ?? `Page ${index + 1} of ${labels.length}, ${labels[index]}`);
     // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it.
     if (focusPanel) window.requestAnimationFrame(() => {
       const panel = panelRef.current;
@@ -79,11 +81,15 @@ export function PagerSteps({ labels, at, onStep, minPages = 5 }: { labels: strin
   </div>;
 }
 
+/** A turn the page asks for by itself: to the tab `to`, saying `announce`. A new object turns again. */
+export type PageAdvance<T extends string> = { to: T; announce: string };
+
 /**
  * `pager` (default on) adds swipe and the ‹ › counter; turn it off for tab rows that sit inside something that owns
- * horizontal drags. `className` styles a variant (for example a compact strip inside a sheet).
+ * horizontal drags. `className` styles a variant (for example a compact strip inside a sheet). `advance` turns the
+ * page like the › button does (slide, focus on the new panel), with the page's own announcement.
  */
-export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "" }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string }) {
+export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "", advance = null }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string; advance?: PageAdvance<T> | null }) {
   const at = Math.max(0, tabs.findIndex((entry) => entry.id === value));
   const labels = tabs.map((entry) => entry.label);
   const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => { onChange(tabs[index].id); revealTab(index); }, enabled: pager });
@@ -96,6 +102,8 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
     if (left < row.scrollLeft) row.scrollLeft = left - 8;
     else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
   });
+  // Turns once per request (a new `advance` object), whatever else re-renders.
+  useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = event.key === "ArrowRight" ? (at + 1) % tabs.length : event.key === "ArrowLeft" ? (at - 1 + tabs.length) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
     if (next < 0) return;

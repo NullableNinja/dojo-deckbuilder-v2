@@ -1,0 +1,66 @@
+// What the rest of the site shows about Story Mode (Home, Play, the chapter result) without loading its data or run
+// module: the active run's act, page and HP, the acts filed, the chapter the board is waiting on, and the finale. Reads the same
+// saved record as app/story-mode-store.ts (the pattern of app/field-test-status.ts). A run dealt on another board plan
+// is not shown: Story Mode will drop it when it opens.
+export const STORY_MODE_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
+/**
+ * The board plan of content/story/story-mode.json, copied here so this reader stays free of the 125 KB data file.
+ * tests/story-mode-run.test.mjs fails when the two differ: bump both together.
+ */
+export const STORY_MODE_PLAN = 1;
+/** The act whose filing calls the Renewal Hearing (the data's `finale.act`), copied for the same reason; the same test checks it. */
+export const STORY_MODE_FINALE_ACT = "VI";
+/** The scene the hearing waits for (the data's `finale.opensAfter`, Five Exhibits), copied and checked the same way. */
+export const STORY_MODE_FINALE_OPENS_AFTER = "se-five-exhibits";
+/**
+ * Story Mode's order in short, for the Campaigns home's board row without the data file: each act's campaigns in full
+ * order by catalog number, side testimonies marked `*`. tests/story-mode-ui.test.mjs fails when it drifts from
+ * content/story/story-mode.json.
+ */
+export const STORY_MODE_ORDER: Record<string, string> = {
+  I: "001 023* 006 033 005",
+  II: "031* 037* 040 007 012* 019* 018* 036 026",
+  III: "009* 002 041* 028 013* 039 024* 025",
+  IV: "015 034 032* 035* 011* 029*",
+  V: "021 004 027* 003 016 022* 010 038",
+  VI: "008* 020 017 014 030",
+};
+/** The full order as { id, act, path }, read from STORY_MODE_ORDER. */
+export const storyModeOrder = () => Object.entries(STORY_MODE_ORDER).flatMap(([act, row]) => row.split(" ").map((entry) => ({
+  id: `DDB-CHR-CORE-${entry.replace("*", "")}`, act, path: entry.endsWith("*") ? "side" as const : "key" as const,
+})));
+
+/**
+ * `finale`: "hearing" once the finale's act is filed and the scene it waits for has played (as the hearing screen
+ * opens), while the final bout is not yet won; "renewed" once it is.
+ */
+export type StoryModeStatus = {
+  active: { act: string; page: string; hp: number; maxHp: number } | null; actsFiled: string[]; awaitingChapter: string | null;
+  finale: "none" | "hearing" | "renewed";
+};
+const EMPTY: StoryModeStatus = { active: null, actsFiled: [], awaitingChapter: null, finale: "none" };
+
+/** Status from a raw saved string (pure, for tests). */
+export function storyModeStatusFrom(raw: string | null): StoryModeStatus {
+  try {
+    const saved = JSON.parse(raw ?? "null");
+    if (saved?.version !== 1) return EMPTY;
+    const run = saved.run?.version === 1 && saved.run.status === "active" && saved.run.plan === STORY_MODE_PLAN ? saved.run : null;
+    const actsFiled = Array.isArray(saved.story?.actsFiled) ? saved.story.actsFiled.filter((act: unknown) => typeof act === "string") : [];
+    const seenScenes: unknown[] = Array.isArray(saved.story?.nightBook?.seenScenes) ? saved.story.nightBook.seenScenes : [];
+    const called = actsFiled.includes(STORY_MODE_FINALE_ACT)
+      && seenScenes.some((id) => typeof id === "string" && id.endsWith(`:special:${STORY_MODE_FINALE_OPENS_AFTER}`));
+    return {
+      active: run ? { act: String(run.act), page: String(run.page), hp: Number(run.hp) || 0, maxHp: Number(run.maxHp) || 0 } : null,
+      actsFiled,
+      awaitingChapter: run?.pending?.kind === "chapter" && typeof run.pending.nodeId === "string" ? run.pending.nodeId : null,
+      finale: saved.story?.finale?.bossWon === true ? "renewed" : called ? "hearing" : "none",
+    };
+  } catch {
+    return EMPTY;
+  }
+}
+
+export function storyModeStatus(): StoryModeStatus {
+  try { return storyModeStatusFrom(window.localStorage.getItem(STORY_MODE_KEY)); } catch { return storyModeStatusFrom(null); }
+}

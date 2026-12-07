@@ -1,0 +1,75 @@
+// The Care Package's pieces on screen (app/care-package.ts): the parcel stamp a match wears, the result note, the
+// skippable reveal that opens the pack with the pack-opening ceremony, and Story Mode's one-tap offer.
+// Presentation only; colours come from the Paper-Fu tokens in both themes.
+import type { EngineCard } from "./clash-engine";
+import type { EngineGame } from "./engine-session";
+import type { CardEntry } from "./search";
+import type { UnlockSource } from "./collection";
+import { CARE_PACKAGE_USED, carePackageOf } from "./care-package";
+import { CardPicture } from "./mat-parts";
+import { PackCeremony } from "./pack-ceremony";
+import "./care-package.css";
+
+const STAMP_HINT = "Assist: Care Package. Five Common cards were shuffled into your deck for this bout only.";
+
+/** The manila parcel stamp a Care Package match wears by its round counter and in its summary. */
+export function CarePackageStamp({ size = "md" }: { size?: "sm" | "md" }) {
+  return <span className="care-package-stamp" data-size={size} role="note" aria-label={STAMP_HINT} title={STAMP_HINT}>Care Package</span>;
+}
+
+/** The result's line: the match used an assist, so it paid as usual but its win is never a clean one. */
+export function CarePackageNote({ won }: { won: boolean }) {
+  return <p className="result-house-rule care-package-note"><CarePackageStamp /><span><b>{CARE_PACKAGE_USED}.</b> {won ? "The win pays as usual, but it never counts as clean or flawless." : "It pays as usual."}</span></p>;
+}
+
+type PackEntry = ReturnType<typeof carePackageOf>[number];
+const listed = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words.join("");
+
+/** The pack's line, from what was opened: its slots, and its rarity when every card shares one (a slot may fall back). */
+function taglineOf(pack: PackEntry[]) {
+  const rarities = [...new Set(pack.map((entry) => entry.rarity))];
+  return `One ${listed(pack.map((entry) => entry.slot))}${rarities.length === 1 ? `, all ${rarities[0]}` : ""}.`;
+}
+
+/** What the reveal calls the pack, by the ceremony's booster shape (its cards are the seat's, not a series'). */
+const sourceOf = (pack: PackEntry[], cards: EngineCard[]): UnlockSource => ({ id: "care-package", kind: "booster", name: "Care Package", tagline: taglineOf(pack), catalogIds: cards.map((card) => card.catalogId) });
+
+/** The seat's Care Package cards, in the order the pack lists them (at the start of a bout they are all in deck or hand). */
+function packCards(game: EngineGame, seat: number): EngineCard[] {
+  const player = game.players[seat];
+  const loaned = [...player.hand, ...player.deck].filter((card) => (card as EngineCard & { openingPack?: boolean }).openingPack);
+  return carePackageOf(game, seat).flatMap(({ catalogId }) => {
+    const card = loaned.find((entry) => entry.catalogId === catalogId);
+    if (card) loaned.splice(loaned.indexOf(card), 1);
+    return card ? [card] : [];
+  });
+}
+
+/**
+ * The reveal before the first bell: the pack-opening ceremony on loan. Tear it open or skip it; with reduced motion
+ * (the device's, or the match's Combat motion set to Reduced or Off: `still`) the five cards show at once. The cards are
+ * already shuffled into the deck either way.
+ */
+export function CarePackageReveal({ game, seat, still, onDone }: { game: EngineGame; seat: number; still: boolean; onDone: () => void }) {
+  const cards = packCards(game, seat);
+  if (!cards.length) return null;
+  const entries = cards.map((card) => ({ id: card.instanceId ?? card.catalogId, catalogId: card.catalogId, name: card.name }) as unknown as CardEntry);
+  const byEntry = new Map(entries.map((entry, index) => [entry.id, cards[index]]));
+  return <PackCeremony source={sourceOf(carePackageOf(game, seat), cards)} cards={entries} packNumber={1} remaining={0} mode="loan" still={still} imageUrlFor={() => ""}
+    faceFor={(entry) => { const card = byEntry.get(entry.id); return card ? <CardPicture card={card} lazy={false} /> : null; }}
+    onKeepGoing={onDone} onDone={onDone} />;
+}
+
+/**
+ * Story Mode's offer after a knockout sent the run back to its checkpoint: one tap to take a Care Package for this
+ * bout (no by default), one more to change your mind.
+ */
+export function CarePackageAsk({ accepted, onAccept, onDecline }: { accepted: boolean; onAccept: () => void; onDecline: () => void }) {
+  return <div className={`care-package-ask${accepted ? " is-on" : ""}`}>
+    <button type="button" role="switch" aria-checked={accepted} aria-describedby="care-package-ask-note" className="care-package-ask__switch" onClick={accepted ? onDecline : onAccept}>
+      <span className="care-package-ask__text"><b>Want a Care Package for this bout?</b><small>{accepted ? "Packed: five Common cards go into your deck for this bout." : "No thanks, for now. Tap to take one."}</small></span>
+      <span className="care-package-ask__track" aria-hidden="true"><i /></span>
+    </button>
+    <p id="care-package-ask-note" className="care-package-ask__note">One Attack, Defense, Armor, Weapon and Consumable, all Common, for this bout only: they never join your run deck. The bout pays as usual, but a win with it never counts as clean.</p>
+  </div>;
+}

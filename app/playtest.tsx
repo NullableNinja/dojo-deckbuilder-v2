@@ -5,7 +5,7 @@ import { lazyWithRetry } from "./lazy-with-retry";
 import { MODE_META, type ModeMeta } from "./mode-card";
 import { ModeBoard, ReadyBar, SetupStep, plainModeName, type FormatCard, type SpecialCard } from "./play-stepper";
 import { launchDailyBout } from "./daily-launch";
-import { navigate } from "./routing";
+import { navigate, type StoryActId } from "./routing";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -53,7 +53,7 @@ import { fetchRulesManifest, rulesSyncState, type RulesSyncState } from "./rules
 import { clearLaunch, LAUNCH_EVENT, peekLaunch, takeLaunch } from "./launch-queue";
 import type { QuickDuelStart } from "./quick-duel-table";
 import { normalizePendingDamageChoice } from "./playtest-state-recovery";
-import { QUICK_DUEL_HOUSE_RULES, effectiveBeltThresholds, hasQuickDuelHouseRule, houseRuleFitsEdition, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
+import { QUICK_DUEL_HOUSE_RULES, classicMatHouseRules, effectiveBeltThresholds, hasQuickDuelHouseRule, houseRuleFitsEdition, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
 import { QUICK_DUEL_TRAINING_STRIPE_HEAL_REQUEST_EVENT, quickDuelTrainingStripeHealingAvailability, spendQuickDuelTrainingStripeForHealing } from "./quick-duel-training-stripes.ts";
 import { markQuickDuelBeltCheckAction, quickDuelBeltCheckActionAvailability } from "./quick-duel-belt-check-actions.ts";
 import { canonicalTrainingStripeBelts, canonicalTrainingStripeConfig } from "./training-stripes-config.ts";
@@ -72,6 +72,7 @@ import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, Save
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
 import { fieldTestStatus } from "./field-test-status";
+import { storyModeStatus } from "./story-mode-status";
 import { campaignSummaries, campaignToContinue, campaignTotals } from "./campaign-progress";
 import { readLivingSave } from "./living-dojo";
 import { LIVING_INDEX } from "./living-dojo-load";
@@ -3022,8 +3023,10 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     return () => window.removeEventListener("keydown", onKey);
   });
   const allowed = new Set(roster.map((character) => character.id));
-  // A house rule of another printing stays chosen on this device but does not apply to this table, so it is not counted.
-  const activeHouseRuleIds = houseRulesForEdition(settings.houseRuleIds, edition);
+  // A house rule of another printing stays chosen on this device but does not apply to this table, so it is not counted;
+  // nor is one the classic mat does not run (the Care Package), while the classic mat is chosen.
+  const classicTable = !clashMode && settings.rulesEngine === "classic";
+  const activeHouseRuleIds = classicTable ? classicMatHouseRules(settings.houseRuleIds) : houseRulesForEdition(settings.houseRuleIds, edition);
   const houseNames = QUICK_DUEL_HOUSE_RULES.filter((rule) => activeHouseRuleIds.includes(rule.id)).map((rule) => rule.name);
   const printingNames = (editions: string[]) => editions.map((id) => EDITIONS[id as keyof typeof EDITIONS]?.name ?? id).join(" and ");
   const onlyIn = (rule: { id: string; editions?: string[] }) => `Only the ${printingNames(rule.editions ?? [])} has this rule${settings.houseRuleIds.includes(rule.id) ? "; it stays switched on for those matches" : ""}.`;
@@ -3042,8 +3045,10 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const campaign = campaignToContinue(campaigns);
   const campaignTally = campaignTotals(campaigns);
   const forgeBinder = useForgeBinder();
+  const storyMode = storyModeStatus();
   const specials: SpecialCard[] = [
     { id: "campaigns", group: "practice", kicker: campaign ? `In progress · ${campaign.name}, ${campaign.won} of ${campaign.chapters}` : `${campaignTally.complete} of ${campaignTally.campaigns} complete`, title: "Campaigns", hook: "Every fighter's story in three chapters, each one a Quick Duel with a scene before and after.", action: campaign ? "Continue your campaign" : "Open the campaigns", badge: campaign ? "Continue" : undefined, onSelect: () => navigate(campaign ? { page: "campaigns", fighterId: campaign.fighterId } : { page: "campaigns" }) },
+    { id: "story-mode", group: "practice", kicker: storyMode.active ? `Run in progress · Act ${storyMode.active.act}, ${storyMode.active.hp}/${storyMode.active.maxHp} HP` : storyMode.finale === "renewed" ? "Renewed · every act filed" : storyMode.finale === "hearing" ? "The Renewal Hearing is in session" : `${storyMode.actsFiled.length} of 6 acts filed`, title: "Story Mode", hook: "Every campaign in order as one board game: spin, take the risky or the safe route, fight Carbons and elites, and build a deck as you go.", action: storyMode.active ? "Continue Story Mode" : "Open Story Mode", badge: storyMode.active || storyMode.finale === "hearing" ? "Continue" : undefined, onSelect: () => navigate({ page: "campaigns", story: storyMode.active ? { act: storyMode.active.act as StoryActId } : storyMode.finale === "hearing" ? { view: "hearing" } : {} }) },
     { id: "daily", group: "today", kicker: "Same matchup for everyone today", title: "Daily Bout", hook: "One fight a day. Your first finish is your score; keep a streak going.", action: "Fight today's bout", onSelect: () => launchDailyBout() },
     { id: "jobs", group: "today", kicker: `${jobsPosted} contracts posted today${jobsDone ? ` · ${jobsDone} done` : ""}`, title: "The Job Board", hook: "Short stories that end in a fight. Win a contract and the client pays a fee; new jobs every day.", action: "Read the board", onSelect: () => navigate({ page: "jobs" }) },
     { id: "friends", group: "today", kicker: "Same device or by link", title: "Fight a Friend", hook: "Pass one phone back and forth, or send a duel by link and take turns over days.", action: "Find an opponent", onSelect: () => navigate({ page: "duel" }) },
@@ -3127,7 +3132,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
             <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
-            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : undefined} description={fits ? rule.summary || rule.rule : `${rule.summary || rule.rule} ${onlyIn(rule)}`} checked={fits && settings.houseRuleIds.includes(rule.id)} disabled={!fits} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
+            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>
             <h3 className="play-panel-title">{selectedMode.title}</h3>
@@ -5050,7 +5055,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     return withForgeFiveOnMat(table, start, currentForgeFive());
   };
   // The classic mat is the First Printing's retiring runtime.
-  const classicHouseRuleIds = houseRulesForEdition(settings.houseRuleIds, "first-printing");
+  const classicHouseRuleIds = classicMatHouseRules(settings.houseRuleIds);
   useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={settings.motion} /></Suspense>;
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;

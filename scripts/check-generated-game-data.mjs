@@ -218,6 +218,7 @@ for (const [where, editions] of [...(canonicalRules.houseRules ?? []).map((rule)
   for (const edition of editions ?? []) if (!knownEditions.has(edition)) fail(`${where} names unknown edition ${edition}`);
 }
 for (const rule of canonicalRules.houseRules ?? []) if (variants.has(rule.id) && !sameJson(rule.editions ?? null, variants.get(rule.id).editions ?? null)) fail(`House rule ${rule.id} and its engine variant disagree on editions`);
+for (const rule of canonicalRules.houseRules ?? []) if (variants.has(rule.id) && Boolean(rule.assist) !== Boolean(variants.get(rule.id).assist)) fail(`House rule ${rule.id} and its engine variant disagree on whether it is an assist`);
 
 if (failures.length) {
   console.error("Dojo canonical-source check FAILED:\n");

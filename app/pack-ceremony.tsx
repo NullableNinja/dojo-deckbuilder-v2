@@ -2,7 +2,8 @@
 // bursts out of the opening, the cards fan out and flip in a cascade, and paper confetti falls once they have all
 // landed, with a stamp and extra (gold) confetti for a foil pull or a completed series. "Keep going" brings the next
 // sealed pack of the same series; "Done" closes. In the career the pack has already been saved (a ticket spent, the
-// cards filed) before the ceremony starts; in preview nothing is. Reduced motion: no tear, no confetti, cards at once.
+// cards filed) before the ceremony starts; in preview nothing is. A loan (the Care Package) is opened for one bout and
+// filed nowhere: it can be skipped, and its cards never say "New". Reduced motion: no tear, no confetti, cards at once.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { UnlockSource } from "./collection";
@@ -19,8 +20,8 @@ type PackCeremonyProps = {
   /** Changes for every pack so the tear and the cascade replay. */
   packNumber: number;
   remaining: number;
-  /** "career": a real pack, already filed. "preview": a free pack, nothing saved. */
-  mode: "career" | "preview";
+  /** "career": a real pack, already filed. "preview": a free pack, nothing saved. "loan": cards for one bout only. */
+  mode: "career" | "preview" | "loan";
   /** Booster Tickets left after this pack (career only). */
   tickets?: number;
   imageUrlFor: (card: CardEntry) => string;
@@ -34,23 +35,34 @@ type PackCeremonyProps = {
   foils?: string[];
   /** A foil reprint of a completed series: every card shown is a new foil, not a new card. */
   reprint?: boolean;
+  /** The caller's own motion setting asks for stillness (a match's Combat motion): cards at once, as with reduced motion. */
+  still?: boolean;
 };
 
 const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
 /** When the last card has flipped, for `count` cards (CSS: fan from .35s, flips .6s + .12s per card, .5s long). */
 const landedMs = (count: number) => 600 + Math.max(0, count - 1) * 120 + 500;
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
+/** The ceremony's header line: what kind of pack this is and where its cards go. */
+function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "reprint" | "packNumber">) {
+  if (daily) return "Card of the day · filed to your collection";
+  if (mode === "loan") return "For this bout only · not filed to your collection";
+  if (reprint) return `Foil reprint ${packNumber} · filed to your collection`;
+  return mode === "career" ? `Pack ${packNumber} · filed to your collection` : `Preview only · pack ${packNumber}`;
+}
+
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false }: PackCeremonyProps) {
   const career = mode === "career";
-  const canKeepGoing = !daily && remaining > 0 && (!career || tickets > 0);
+  const loan = mode === "loan";
+  const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
-  const reduced = prefersReducedMotion();
+  const reduced = still || prefersReducedMotion();
   // Each pack arrives sealed (unless motion is reduced): tearing it is yours to do.
   const [opened, setOpened] = useState(reduced);
   const foilCount = cards.filter((card) => foils.includes(card.catalogId)).length;
-  const completed = !daily && remaining === 0;
+  const completed = !daily && !loan && remaining === 0;
   const bigMoment = foilCount > 0 || completed;
 
   // Modal behaviour: scroll lock, Escape, focus trap, and focus back where the ceremony was started.
@@ -93,9 +105,9 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   };
 
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
-    <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
+    <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
-        <span className="eyebrow">{daily ? "Card of the day · filed to your collection" : reprint ? `Foil reprint ${packNumber} · filed to your collection` : career ? `Pack ${packNumber} · filed to your collection` : `Preview only · pack ${packNumber}`}</span>
+        <span className="eyebrow">{eyebrowFor({ mode, daily, reprint, packNumber })}</span>
         <h2 id="pack-ceremony-title">{source.name}</h2>
         <p>{source.tagline}</p>
       </header>
@@ -136,10 +148,10 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       </div>
       <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is ${reprint ? "gilded" : "complete"}.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
       <footer className="pack-ceremony-actions">
-        <span>{daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
+        <span>{loan ? "Shuffled into your deck for this bout. Gone when it ends." : daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
         <div>
           {opened && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
-          <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? "Done" : "Later"}</button>
+          <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? (loan ? "To the mat" : "Done") : (loan ? "Skip" : "Later")}</button>
         </div>
       </footer>
     </div>

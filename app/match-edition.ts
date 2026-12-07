@@ -11,6 +11,9 @@ type Table = Parameters<typeof withEdition>[0];
 
 const playerPrinting = (pick: Edition | null, snapshot: CareerSnapshot): PlayerPrinting => ({ pick, firstPrintingCleared: editionCleared("first-printing", snapshot) });
 
+/** The player's printing as the edition policy reads it (their pick and their First Printing clearance). */
+export const currentPrinting = (): PlayerPrinting => playerPrinting(readEditionPick(), careerStore.get());
+
 /** The printing a new match of this activity deals, in a session mode (Quick Duel unless said). */
 export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition => editionFor(activity, playerPrinting(readEditionPick(), careerStore.get()), EDITION_POLICY, mode);
 

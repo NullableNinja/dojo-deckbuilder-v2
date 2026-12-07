@@ -26,18 +26,34 @@ test("the switch is off today, and it is the only switch: the policy names the m
   for (const activity of ACTIVITIES) assert.ok(["player", "main", "first-printing"].includes(EDITION_POLICY.activities[activity].rule), activity);
 });
 
-test("switch off: every activity deals the First Printing, whatever the player picked", () => {
+test("switch off, no preview: every activity deals the First Printing, whatever the player picked", () => {
+  const closed = { ...OFF, secondPrintingPreview: false };
   for (const activity of ACTIVITIES) for (const player of [newcomer, veteranPicksFirst, { pick: "second-printing", firstPrintingCleared: true }]) {
-    assert.equal(editionFor(activity, player, OFF), "first-printing", activity);
+    assert.equal(editionFor(activity, player, closed), "first-printing", activity);
   }
-  assert.equal(defaultMatchEdition(OFF), "first-printing");
-  assert.equal(printingLock("second-printing", newcomer, OFF), "not-playable");
-  assert.equal(printingLock("first-printing", newcomer, OFF), null, "the First Printing stays free while matches use it");
+  assert.equal(defaultMatchEdition(closed), "first-printing");
+  assert.equal(printingLock("second-printing", newcomer, closed), "not-playable");
+  assert.equal(printingLock("first-printing", newcomer, closed), null, "the First Printing stays free while matches use it");
+});
+
+test("switch off, preview on: only a player who picks the Second Printing gets it, in their own matches where its engine runs", () => {
+  const preview = { ...OFF, secondPrintingPreview: true };
+  const picksSecond = { pick: "second-printing", firstPrintingCleared: false };
+  for (const activity of ACTIVITIES) {
+    for (const player of [newcomer, veteranPicksFirst]) assert.equal(editionFor(activity, player, preview), "first-printing", `${activity}: nobody gets the preview unasked`);
+    const rule = preview.activities[activity].rule;
+    const expected = rule === "player" ? editionForMode("second-printing", "quick-duel", preview) : "first-printing";
+    assert.equal(editionFor(activity, picksSecond, preview), expected, `${activity} (${rule})`);
+  }
+  assert.equal(editionFor("play", picksSecond, preview, "tag-team"), "first-printing", "a mode the Second Printing engine does not run stays on the First Printing");
+  assert.equal(defaultMatchEdition(preview), "first-printing");
+  assert.equal(printingLock("second-printing", newcomer, preview), null, "the preview can be picked");
+  assert.equal(printingLock("first-printing", newcomer, preview), null, "the First Printing stays free");
 });
 
 test("switch on: each activity follows its written rule", () => {
   const expected = {
-    play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", case: "second-printing",
+    play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
     kata: "first-printing", "field-test": "first-printing", weekly: "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing",
   };
@@ -79,12 +95,12 @@ test("activities waiting on rewritten content point at an item of the backlog fi
 });
 
 test("every special match kind maps to a policy activity", () => {
-  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata" };
+  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode" };
   for (const kind of Object.keys(MATCH_EVENTS)) assert.ok(ACTIVITIES.includes(byEvent[kind]), kind);
 });
 
 test("pages ask the policy: no match-starting page names a printing itself", () => {
-  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/kata-catalog.ts"];
+  const pages = ["app/daily-launch.ts", "app/orientation-launch.ts", "app/bulletin-board.tsx", "app/field-test-page.tsx", "app/job-board-page.tsx", "app/job-dispatch-panel.tsx", "app/quarterly-review-panel.tsx", "app/fundamentals-page.tsx", "app/card-forge-page.tsx", "app/story-runner.tsx", "app/personnel-page.tsx", "app/cases-page.tsx", "app/friends-page.tsx", "app/playtest.tsx", "app/kata-catalog.ts", "app/story-launch.ts"];
   for (const page of pages) {
     const source = read(page);
     assert.doesNotMatch(source, /withEdition\([^)]*"(first|second)-printing"\)/, page);

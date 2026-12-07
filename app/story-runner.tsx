@@ -12,8 +12,9 @@ import { campaignDone, markPostCreditsSeen, nextNode, readLivingSave, recordChap
 import { useDossier } from "./living-dojo-load";
 import { queueLaunch } from "./launch-queue";
 import { matchTable } from "./match-edition";
-import { navigate } from "./routing";
+import { navigate, type StoryActId } from "./routing";
 import { careerStore } from "./career";
+import { storyModeStatus } from "./story-mode-status";
 import "./story-runner.css";
 
 type Card = { catalogId: string; name: string; cardType: string };
@@ -40,10 +41,11 @@ function SpeakerArt({ id, pose }: { id: string; pose: PoseId }) {
 }
 
 /**
- * Plays scripts one beat at a time over the page. Escape or Skip ends it (it always calls onDone, so skipping a
- * story never blocks a match). Focus stays inside and returns to where it was.
+ * Plays scripts one beat at a time over the page. Skip ends it (it always calls onDone, so skipping a story never blocks
+ * a match). Escape ends it too, through onCancel when one is given (a chapter intro closes without starting its
+ * match), else through onDone. Focus stays inside and returns to where it was.
  */
-export function StoryScene({ scripts, template = "standard", label, onDone }: { scripts: StoryScript[]; template?: string; label: string; onDone: () => void }) {
+export function StoryScene({ scripts, template = "standard", label, onDone, onCancel }: { scripts: StoryScript[]; template?: string; label: string; onDone: () => void; onCancel?: () => void }) {
   const frames = scripts.flatMap((script, index) => [
     ...(script.intertitle ? [{ kind: "title" as const, script: index, text: script.intertitle, kicker: script.kicker }] : []),
     ...script.beats.map((beat) => ({ kind: "beat" as const, script: index, beat })),
@@ -55,6 +57,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
   const dialog = useRef<HTMLDivElement>(null);
   const done = useRef(false);
   const finish = () => { if (!done.current) { done.current = true; onDone(); } };
+  const cancel = () => { if (!done.current) { done.current = true; (onCancel ?? onDone)(); } };
   const next = () => (at + 1 >= frames.length ? finish() : setAt(at + 1));
   // Where focus was before the scene, read while rendering: by the time an effect runs, the Next button's autoFocus
   // has already taken focus, and returning focus there (a removed button) would drop it on the page body.
@@ -69,7 +72,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
   const frame = frames[Math.min(at, frames.length - 1)];
   if (!frame) return null;
   const onKey = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape") { event.preventDefault(); finish(); }
+    if (event.key === "Escape") { event.preventDefault(); cancel(); }
     else if ((event.key === "Enter" || event.key === " ") && event.target === dialog.current) { event.preventDefault(); next(); }
     else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
     else if (event.key === "Tab") {
@@ -97,7 +100,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone }: { 
           : <div className={`story-beat story-beat--${frame.beat.kind}${narration ? " is-narration" : ""}`}>
             {speaker && <SpeakerArt id={speaker} pose={pose} />}
             <div className="story-beat-copy">
-              {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || "Narrator"}</b>}
+              {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || (frame.kind === "beat" && frame.beat.speakerName) || "Narrator"}</b>}
               <p className="story-line" aria-live="polite">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
             </div>
           </div>}
@@ -138,9 +141,12 @@ export function launchChapter(fighterId: string, node: CampaignNode) {
   navigate({ page: "playtest" });
 }
 
-/** Plays a chapter's intro and then starts its match. Skipping the story starts the match too. */
+/**
+ * Plays a chapter's intro and then starts its match. Skipping the story starts the match too; Escape closes the intro
+ * without starting it (back to the board or the campaign it was opened from).
+ */
 export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossier: Dossier; node: CampaignNode; withOpening: boolean; onClose?: () => void }) {
-  return <StoryScene label={`${dossier.campaign!.title}: ${node.title}`} template={dossier.campaign!.template} scripts={chapterIntro(dossier, node, withOpening)} onDone={() => { onClose?.(); launchChapter(dossier.id, node); }} />;
+  return <StoryScene label={`${dossier.campaign!.title}: ${node.title}`} template={dossier.campaign!.template} scripts={chapterIntro(dossier, node, withOpening)} onDone={() => { onClose?.(); launchChapter(dossier.id, node); }} onCancel={onClose} />;
 }
 
 const filed = new WeakSet<object>();
@@ -172,6 +178,9 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
   const upcoming = nextNode(campaign, save, fighterId);
   const complete = campaignDone(save, fighterId);
   const beats = won ? node.victory : node.defeat;
+  // A chapter launched from the Story Mode board leads back to it (the board moves on by itself once the chapter is won).
+  const storyStatus = storyModeStatus();
+  const boardWaiting = storyStatus.awaitingChapter === nodeId;
   return <section className={`story-verdict${won ? " is-won" : " is-lost"}`} aria-labelledby="story-verdict-title" style={{ "--story-accent": won ? "var(--pf-brass)" : "var(--pf-ink-soft)" } as CSSProperties}>
     <span className="story-verdict-stamp" aria-hidden="true">{won ? complete ? "CAMPAIGN COMPLETE" : "CHAPTER WON" : "TRY AGAIN"}</span>
     <div>
@@ -183,6 +192,7 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
         {!won && <button type="button" className="button primary" onClick={() => setScene("next")}>Retry the chapter</button>}
         {won && upcoming && <button type="button" className="button primary" onClick={() => setScene("next")}>Next chapter <span aria-hidden="true">→</span></button>}
         {won && complete && <button type="button" className="button primary" onClick={() => setScene("outro")}>Ending & post-credits</button>}
+        {boardWaiting && <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: storyStatus.active?.act as StoryActId | undefined } })}>Back to the Story Mode board <span aria-hidden="true">→</span></button>}
         <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", fighterId })}>All campaigns</button>
       </div>
     </div>

@@ -1,5 +1,5 @@
 /* Campaigns (#campaigns, app/campaigns-page.tsx): the hero with a taped picture, a progress ledger, the Continue card
-   (ember offset shadow, folded corner), the reserved Story Mode card (dashed, stamped "Coming soon"), the grid of
+   (ember offset shadow, folded corner), the Story Mode card (its run, Continue, and the board's 41 stops in story order), the grid of
    campaign cards with their state stamps and chapter pips, and the campaign sheet. Tokens only; light and dark are
    both designed from them. Every motion here drops with reduced motion. Green is never used: brass means complete,
    ember means in progress, ink means not started. */
@@ -45,7 +45,7 @@
 
   /* Story Mode, reserved: dashed, quieter, stamped. Nothing to press. */
   .campaigns-story-mode { position: relative; display: grid; gap: 14px; padding: 20px 22px; background: var(--pf-surface); border: 2px dashed var(--pf-line-strong); border-radius: 4px; }
-  .campaigns-story-mode .eyebrow { color: var(--pf-brass-text); }
+  .campaigns-story-mode .eyebrow { padding-right: 150px; color: var(--pf-brass-text); }
   .campaigns-story-mode h2 { margin: 4px 0 6px; padding-right: 150px; font: 400 clamp(22px, 3vw, 30px)/1.05 var(--pf-display); text-transform: uppercase; }
   .campaigns-story-mode p { margin: 0; max-width: 70ch; color: var(--pf-ink-soft); line-height: 1.5; }
   .campaigns-story-mode p b { color: var(--pf-ink); }
@@ -54,6 +54,16 @@
   .campaigns-board li { width: 14px; height: 14px; border: 2px solid var(--pf-line-strong); border-radius: 2px; background: var(--pf-surface-raised); }
   .campaigns-board li.is-in-progress { border-color: var(--pf-action); }
   .campaigns-board li.is-complete { border-color: var(--pf-brass-text); background: var(--pf-brass); }
+  /* Story Mode's row: key testimonies are round stops, side testimonies small diamonds; a gap marks each new act. */
+  .campaigns-story-mode.is-live { border-style: solid; border-width: 1px; box-shadow: var(--pf-shadow-paper); }
+  .campaigns-stamp.is-live { color: var(--pf-ink); border-color: var(--pf-ink-soft); }
+  .campaigns-story-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .campaigns-story-actions .button { min-height: 44px; }
+  .campaigns-board.is-story { align-items: center; }
+  .campaigns-board.is-story li.is-key { border-radius: 50%; }
+  .campaigns-board.is-story li.is-side { width: 10px; height: 10px; transform: rotate(45deg); }
+  .campaigns-board.is-story li.is-act-start { margin-left: 12px; }
+  .campaigns-board.is-story li.is-here { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 
   /* The grid. */
   .campaigns-all { display: grid; gap: 12px; }
@@ -149,8 +159,9 @@
     .campaigns-continue-copy > p:not(.campaigns-continue-who), .campaigns-continue-note { grid-column: 1 / -1; }
     .campaigns-continue h2 { font-size: 26px; }
     .campaigns-story-mode { padding: 16px; }
-    .campaigns-story-mode h2 { padding-right: 0; padding-top: 30px; }
-    .campaigns-stamp { top: 12px; right: 12px; font-size: 13px; }
+    /* The stamp joins the flow on phones so it never sits on the eyebrow. */
+    .campaigns-story-mode :is(h2, .eyebrow) { padding-right: 0; }
+    .campaigns-stamp { position: static; justify-self: start; margin: 2px 0 -2px 2px; font-size: 13px; }
     .campaigns-board li { width: 11px; height: 11px; }
     .campaign-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .campaign-card { padding: 8px 8px 10px; }

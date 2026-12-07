@@ -121,3 +121,15 @@ test("a save that no longer replays under the old-save rule does not open, and d
   assert.ok(EngineSession.restore(saved), "the save replays at its own revision");
   assert.equal(EngineSession.restore({ ...saved, setup: unrevised }), null, "a diverging old save is treated like any save that no longer replays");
 });
+
+test("older Second Printing saves replay without Locations (table revision 2); a new table follows its Locations switch", () => {
+  const table = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: null }, "second-printing");
+  const revisionOne = { mode: "quick-duel", seed: 41, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [0], rulesVersion: "test", difficulty: "certified", table, tableRevision: 1 };
+  assert.equal(currentSetup(revisionOne).table.locations, false, "a Second Printing table before revision 2 had no Location");
+  assert.deepEqual(currentSetup(revisionOne).table.houseRules, [], "revision 1 already recorded its Durability choice");
+  const first = { ...revisionOne, table: withEdition({ ...table }, "first-printing") };
+  assert.equal(currentSetup(first).table.locations, true, "the First Printing always had its Locations");
+  const fresh = new EngineSession({ ...revisionOne, tableRevision: undefined });
+  assert.equal(fresh.game.currentLocation?.edition, "second-printing", "a new Second Printing table reveals a Location");
+  assert.equal(EngineSession.restore({ format: 1, setup: revisionOne, decisions: [] }).game.currentLocation, null);
+});

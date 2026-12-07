@@ -5,9 +5,10 @@ import { careerStore, matchIdFor, type CareerStore, type MatchReceipt, type Payr
 import { playsSecondPrinting, type EngineSession } from "./engine-session.ts";
 import { eventPays } from "./match-events.ts";
 import { forgedCardIds, marketForged } from "./forge-five.ts";
+import { CARE_PACKAGE, carePackageUsed, loanedInstanceIds } from "./care-package.ts";
 
 type SeatFacts = { id: number; team?: number | string; isBoss?: boolean };
-type BossFacts = { stageIndex?: number; bossRules?: { stages: { id: string }[] } };
+type BossFacts = { stageIndex?: number; stages?: { id: string }[]; bossRules?: { stages: { id: string }[] } };
 
 /**
  * The Card Forge's test bench: forged cards dealt into a deck. It never pays. Forged cards placed in the Market (the
@@ -16,15 +17,20 @@ type BossFacts = { stageIndex?: number; bossRules?: { stages: { id: string }[] }
 export const isTestBench = (table: SessionSetupTable) => Boolean(table?.customCards?.length) && !marketForged(table);
 type SessionSetupTable = EngineSession["setup"]["table"];
 
-/** The cards a seat played in this match (Attacks and support cards; not the starter deck), by card-stamp key. */
+/**
+ * The cards a seat played in this match (Attacks and support cards; not the starter deck), by card-stamp key. Care
+ * Package cards are on loan for the bout, and forged cards are not printed, so neither earns card stamps.
+ */
 export function cardsPlayed(session: EngineSession, seat: number): Record<string, number> {
   // A class name would not survive minification; the setup says which cards were on the table.
   const edition = playsSecondPrinting(session.setup) ? "second-printing" : "first-printing";
+  const loaned = loanedInstanceIds(session.game?.players[seat]);
   const played: Record<string, number> = {};
   const forged = forgedCardIds(session.setup.table);
   for (const decision of session.decisions ?? []) {
     if (decision.kind !== "action" || decision.action.playerId !== seat || !decision.action.cardId) continue;
     if (decision.action.type !== "play-attack" && decision.action.type !== "play-card") continue;
+    if (loaned.has(decision.action.cardId)) continue;
     const catalogId = decision.action.cardId.split("#")[0];
     if (catalogId.startsWith("DDB-STA-") || forged.has(catalogId)) continue;
     const key = usageKey(catalogId, edition);
@@ -56,12 +62,14 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     table: isTestBench(setup.table) ? "open-dojo" : auto ? "auto-battle" : setup.career || setup.table?.cardPool || eventPays(setup.event?.kind) ? "vs-bots" : "open-dojo",
     played: auto ? {} : cardsPlayed(session, humans[0] ?? 0),
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
+    // A Care Package match pays like any other; the receipt only notes it, so it never counts as a clean win.
+    ...(carePackageUsed(setup) ? { assist: CARE_PACKAGE } : {}),
     result: won ? "win" : "loss",
     rounds: game.round,
     difficulty: setup.difficulty,
     promotions: game.events.filter((event) => event.type === "promotion" && humans.includes(Number(event.player))).length,
     opponents: seats.filter((seat) => !humans.includes(seat.id)).length,
-    bossStage: boss.bossRules?.stages[boss.stageIndex ?? -1]?.id,
+    bossStage: (boss.stages ?? boss.bossRules?.stages)?.[boss.stageIndex ?? -1]?.id,
   };
 }
 

@@ -64,7 +64,7 @@ export type Payroll = {
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string };
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string };
 export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null; foils: number; gilded: boolean };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }

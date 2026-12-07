@@ -21,10 +21,14 @@ export class BossBlitzGame extends Game {
     this.bossRules = this.mode.boss;
     this.coop = this.playerCount > 1;
     for (const player of this.players) player.team = 0; // players win or lose together
+    // The stages this game plays: every stage of the ladder, or a planned subset in ladder order (`stagePlan`, a Story
+    // Mode act elite plays one stage). The plan is recorded in the setup so saves and replays rebuild it.
+    this.stages = this.planStages(config.stagePlan);
+    if (Array.isArray(config.stagePlan)) this.setup.stagePlan = this.stages.map((stage) => stage.id);
     this.bossProfiles = this.chooseProfiles(config.bossProfiles);
     this.setup.bossProfiles = this.bossProfiles.map((card) => card.catalogId);
-    // Optional personal encounters, one per stage (engine/boss-encounter.mjs); a stage without one plays as before.
-    this.encounters = this.bossRules.stages.map((_, index) => config.encounters?.[index] ?? null);
+    // Optional personal encounters, one per planned stage (engine/boss-encounter.mjs); a stage without one plays as before.
+    this.encounters = this.stages.map((_, index) => config.encounters?.[index] ?? null);
     for (const encounter of this.encounters.filter(Boolean)) { const errors = validateEncounter(encounter, this.data.byId); if (errors.length) throw new Error(`Boss encounter ${encounter.id}: ${errors.join("; ")}`); }
     if (this.encounters.some(Boolean)) this.setup.encounters = structuredClone(this.encounters);
     this.encounterState = null;
@@ -38,6 +42,19 @@ export class BossBlitzGame extends Game {
   // ---- Setup --------------------------------------------------------------------------
   stageFits(profile, stage) { return new RegExp(`Stage Fit:[^.]*\\b${stage.stageFit}\\b`, "i").test(profile.rulesText ?? ""); }
 
+  /** The planned stages: ids from the dojo-drama definition, in ladder order, non-empty, no repeats. Default: all. */
+  planStages(plan = null) {
+    const all = this.bossRules.stages;
+    if (plan === null || plan === undefined) return all;
+    if (!Array.isArray(plan) || !plan.length) throw new Error("Boss Blitz stagePlan must list at least one stage");
+    const indices = plan.map((id) => all.findIndex((stage) => stage.id === id));
+    indices.forEach((at, index) => {
+      if (at < 0) throw new Error(`Boss Blitz stagePlan: unknown stage ${plan[index]}`);
+      if (index > 0 && at <= indices[index - 1]) throw new Error("Boss Blitz stagePlan must list stages in ladder order, without repeats");
+    });
+    return indices.map((at) => all[at]);
+  }
+
   chooseProfiles(requested = null) {
     // The card pool decides which Boss Profiles may be drawn (the union of the seated players' unlocks).
     const profiles = this.data.cards.filter((card) => card.subtype === "Boss Profile" && this.inCardPool(card));
@@ -48,10 +65,11 @@ export class BossBlitzGame extends Game {
     const random = this.randomProfiles(profiles);
     if (Array.isArray(requested) && requested.length) {
       const chosen = requested.map((entry) => typeof entry === "string" ? this.data.byId.get(entry) : entry);
-      chosen.forEach((card, index) => { if (!card || !this.stageFits(card, this.bossRules.stages[index])) throw new Error(`Boss Profile ${card?.catalogId ?? entry} does not fit ${this.bossRules.stages[index].title}`); });
+      chosen.forEach((card, index) => { if (!card || !this.stages[index] || !this.stageFits(card, this.stages[index])) throw new Error(`Boss Profile ${card?.catalogId ?? requested[index]} does not fit ${this.stages[index]?.title ?? `planned stage ${index + 1}`}`); });
       return chosen;
     }
-    return random;
+    // The random ladder covers every stage; a plan keeps the Profiles drawn for its stages.
+    return this.stages.map((stage) => random[this.bossRules.stages.indexOf(stage)]);
   }
 
   randomProfiles(profiles) {
@@ -78,10 +96,10 @@ export class BossBlitzGame extends Game {
     return boss;
   }
 
-  stage() { return this.bossRules.stages[this.stageIndex]; }
+  stage() { return this.stages[this.stageIndex]; }
 
   loadStage(index) {
-    const stage = this.bossRules.stages[index]; const profile = this.bossProfiles[index]; const boss = this.boss;
+    const stage = this.stages[index]; const profile = this.bossProfiles[index]; const boss = this.boss;
     const hp = this.coop ? stage.coopHp : stage.hp;
     Object.assign(boss, { character: profile, hp, maxHp: hp, atk: number(profile.stats?.ATK) + number(stage.attackBonus), def: number(profile.stats?.DEF), speed: number(profile.stats?.Speed), tempSpeed: 0, statuses: [], nextAttackPower: 0, tempo: false, defeated: false, lastDamagedBy: null, guardCard: null });
     // A fresh, fully shuffled 32-card Arsenal at the start of every stage.
@@ -90,7 +108,7 @@ export class BossBlitzGame extends Game {
     this.stageIndex = index; this.pendingStage = null;
     this.profileResolver = (this.effects.get(profile.catalogId)?.effects ?? []).map((effect) => effect.resolver).find(Boolean) ?? null;
     this.startEncounter(index);
-    if (index === this.bossRules.stages.length - 1) this.styleVictoryEligible = this.players.some((player) => !player.isBoss && player.beltIndex === this.definition.progression.belts.length - 1);
+    if (index === this.stages.length - 1) this.styleVictoryEligible = this.players.some((player) => !player.isBoss && player.beltIndex === this.definition.progression.belts.length - 1);
     this.stageLog.push({ stage: stage.id, profile: profile.catalogId, round: this.round, hp });
     this.emit({ type: "boss-stage", stage: stage.id, profile: profile.catalogId, hp });
   }
@@ -334,7 +352,7 @@ export class BossBlitzGame extends Game {
 
   // ---- Stage victory, scenario victory and defeat ---------------------------------------
   defeatBoss() {
-    const boss = this.boss; const stage = this.stage(); const final = this.stageIndex === this.bossRules.stages.length - 1;
+    const boss = this.boss; const stage = this.stage(); const final = this.stageIndex === this.stages.length - 1;
     const killer = boss.lastDamagedBy !== null && boss.lastDamagedBy !== undefined ? this.players[boss.lastDamagedBy] : null;
     boss.hp = 0; boss.defeated = true;
     this.emit({ type: "boss-defeated", stage: stage.id, profile: boss.character.catalogId, by: killer?.id ?? null });

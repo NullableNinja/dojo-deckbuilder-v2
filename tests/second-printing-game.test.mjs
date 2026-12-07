@@ -58,7 +58,7 @@ test("only cards whose whole program runs are dealt; fighters and the starter de
   const coverage = read("coverage.json");
   // The canonical starter deck stays: a redesigned starter can run without being dealt.
   const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item"].includes(card.type)).map((card) => card.catalogId).sort();
+  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...currentData.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(currentData.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => currentData.byId.has(entry.catalogId)));
@@ -201,6 +201,19 @@ test("Stapled: before the next Attack, use the recorded zone or discard a card t
   settle(game, { pick: spare.instanceId });
   assert.equal(game.statusStacks(me, "Stapled"), 0);
   assert.ok(me.discard.includes(spare));
+});
+
+test("Stapled: an Attack declared in the recorded zone uses the staple up", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.giveStatus(me, "Stapled", 1, { zone: "High" });
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  assert.equal(game.pendingChoice.kind, "sp-stapled");
+  settle(game, { pick: "staple-zone" });
+  assert.equal(lastAttack(game).zone, "High");
+  assert.equal(game.statusStacks(me, "Stapled"), 0, "consumed by the declaration");
 });
 
 test("Denied trims the next own-turn printed Focus by 1", () => {
@@ -1837,4 +1850,204 @@ test("an Any-zone Attack asks its as-you-play choice once: picking the zone resu
   }
   assert.ok(asked.includes("attack-zone"), `asked: ${asked.join(", ")}`);
   assert.equal(asked.filter((kind) => kind === "sp-precommit").length, 1, `asked: ${asked.join(", ")}`);
+});
+
+// ---------- Locations wave 1: a scene enters play, answers its events, and leaves by its own rule ----------
+
+/** Make this Location the current scene; `next` Locations wait on top of the Location deck, in order. */
+function stageScene(game, catalogId, next = []) {
+  for (const id of [...next].reverse()) game.locationDeck.push(game.cardInstance(data.byId.get(id)));
+  game.locationDeck.push(game.cardInstance(data.byId.get(catalogId)));
+  assert.ok(game.revealLocation());
+  assert.equal(game.currentLocation.catalogId, catalogId);
+  return game.currentLocation;
+}
+const sceneAction = (game, seat) => game.getLegalActions(seat).find((action) => action.type === "use-location");
+const handOf = (game, seat, ids) => { game.players[seat].hand = []; return ids.map((id) => give(game, seat, id)); };
+const JUNK = "DDB-STA-CORE-001", JAB = "DDB-STA-CORE-003", BREATHING_DRILL = "DDB-STA-CORE-005", HIGH_GUARD = "DDB-STA-CORE-009";
+
+test("Locations wave 1: Locations that run form the deck; one is revealed at setup and the scene changes at Honor", async () => {
+  const { inspectProgram } = await import("../engine/effect-program.mjs");
+  const locations = data.cards.filter((card) => card.cardType === "Location");
+  assert.ok(locations.length >= 7 && locations.every((card) => card.edition === "second-printing" && card.deck === "Location Deck"), "only Second Printing Locations that run");
+  assert.ok(!data.cards.some((card) => card.deck === "Location Deck" && card.cardType !== "Location"));
+  const game = newGame();
+  assert.equal(game.currentLocation?.edition, "second-printing");
+  assert.ok(!game.market.some((card) => card.cardType === "Location"), "a Location never enters the Market");
+  const entry = game.scene().entry;
+  game.phase = "Honor"; game.advanceAutomaticEvents();
+  assert.equal(game.scene().entry, entry + 1, "Honor starts a new scene entry");
+  assert.ok(game.events.filter((event) => event.type === "scene-change").length >= 2);
+  // With Locations off there is no scene at all.
+  const off = newGame(7, { locations: false });
+  assert.equal(off.currentLocation, null);
+  assert.equal(off.tableOptions.locations, false);
+  // A Location effect answering an event the game does not report yet keeps blocking its card.
+  const printed = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [{ kind: "locationEvent", value: "attack" }] }];
+  assert.deepEqual(inspectProgram(printed), ["condition locationEvent attack"]);
+});
+
+test("Locations wave 1: Night-Shift Reception Kiosk trades 1 HP for draw 2 then discard 2, once a turn; the second use changes the scene", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  const kiosk = stageScene(game, "DDB-LOC-CORE-020", ["DDB-LOC-PPR-002"]);
+  me.hp = 1;
+  assert.equal(sceneAction(game, me.id), undefined, "a fighter at 1 HP cannot pay");
+  me.hp = 10;
+  handOf(game, me.id, [JAB, JAB, HIGH_GUARD]);
+  assert.ok(game.applyAction(sceneAction(game, me.id)));
+  assert.equal(me.hp, 9);
+  assert.equal(me.hand.length, 5, "drew 2");
+  assert.match(game.pendingChoice.prompt, /^Night-Shift Reception Kiosk: Discard 2/);
+  settle(game);
+  assert.equal(me.hand.length, 3, "then discarded 2");
+  assert.equal(sceneAction(game, me.id), undefined, "once per turn");
+  assert.equal(game.currentLocation, kiosk, "after one use the scene stays");
+  // The other player's use is the second here: the scene changes once that use (its discard included) is over.
+  game.activePlayer = them.id; them.hp = 10;
+  handOf(game, them.id, [JAB, HIGH_GUARD]);
+  assert.ok(game.applyAction(sceneAction(game, them.id)));
+  assert.equal(game.currentLocation, kiosk, "no Scene Change in the middle of the action");
+  settle(game);
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-PPR-002");
+  assert.ok(game.events.some((event) => event.type === "scene-exit-requested" && event.location === "DDB-LOC-CORE-020"));
+});
+
+test("Locations wave 1: Basement Lost-Property Office takes 1 HP and a Junk for 2 cards; the third Junk destroyed here ends the scene", () => {
+  const game = newGame();
+  const me = toYell(game);
+  const office = stageScene(game, "DDB-LOC-CORE-022", ["DDB-LOC-CORE-014"]);
+  me.hp = 10;
+  handOf(game, me.id, [JAB]);
+  assert.equal(sceneAction(game, me.id), undefined, "no Junk in hand, no use");
+  for (let use = 1; use <= 3; use += 1) {
+    give(game, me.id, JUNK);
+    assert.ok(game.applyAction(sceneAction(game, me.id)), `use ${use}`);
+    settle(game);
+    assert.deepEqual(me.destroyed.map((card) => card.catalogId), Array(use).fill(JUNK), "a Junk is destroyed for good each time");
+    assert.equal(me.hp, 10 - use);
+    if (use < 3) { assert.equal(game.currentLocation, office); game.turns += 1; } // the next turn's use
+  }
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-014", "the third Junk destroyed here changed the scene");
+});
+
+test("Locations wave 1: Junk a Fighter's own ability destroys counts toward Basement Lost-Property Office's Scene Change", () => {
+  const game = newGame();
+  const me = toYell(game);
+  const office = stageScene(game, "DDB-LOC-CORE-022", ["DDB-LOC-CORE-014"]);
+  for (let junk = 1; junk <= 3; junk += 1) {
+    // The core's "Destroy the discarded Junk" choice (Custodian Kwon, Honorable Trash Panda).
+    const card = game.cardInstance(data.byId.get(JUNK));
+    me.discard.push(card);
+    assert.ok(game.queueDiscardOrDestroyChoice(me, { id: "fighter ability" }, { discardedCard: card }));
+    assert.ok(game.resolveChoice({ optionId: "destroy" }));
+    if (junk < 3) assert.equal(game.currentLocation, office, `${junk} Junk destroyed here`);
+  }
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-014", "the third Junk destroyed here changed the scene");
+});
+
+test("Locations wave 1: Surplus Supply's first purchase each turn is spent even when its player declines to pay", () => {
+  const game = newGame();
+  const me = toYell(game);
+  stageScene(game, "DDB-LOC-CORE-013");
+  game.phase = "Ascend"; me.focus = 30;
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: game.market[0].instanceId }));
+  assert.ok(game.resolveChoice({ optionId: "option:1" }), "Not now");
+  assert.equal(game.scene().counts.reopeningSales, 1);
+  game.scene().counts = {}; // keep the scene for a second purchase
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: game.market[0].instanceId }));
+  assert.equal(game.pendingChoice, null, "the opportunity went with the first purchase");
+});
+
+test("Locations wave 1: Shredding Bay moves the discard pile's top card to the deck and draws it; Rail Archive swaps a Defense for a discarded Attack", () => {
+  const game = newGame();
+  const me = toYell(game);
+  stageScene(game, "DDB-LOC-CORE-014");
+  handOf(game, me.id, [JUNK]);
+  const guard = game.cardInstance(data.byId.get(HIGH_GUARD));
+  me.discard.push(guard);
+  assert.ok(game.applyAction(sceneAction(game, me.id)));
+  settle(game);
+  assert.deepEqual(me.hand, [guard], "the discard pile's top card came back through the deck");
+  assert.equal(me.destroyed.at(-1).catalogId, JUNK);
+
+  stageScene(game, "DDB-LOC-CORE-035");
+  const [defense] = handOf(game, me.id, [HIGH_GUARD]);
+  me.discard = [];
+  assert.equal(sceneAction(game, me.id), undefined, "no Attack in the discard pile: nothing to return");
+  const jab = game.cardInstance(data.byId.get(JAB));
+  me.discard.push(jab);
+  assert.ok(game.applyAction(sceneAction(game, me.id)));
+  settle(game);
+  assert.deepEqual(me.hand, [jab]);
+  assert.equal(me.deck[0], defense, "the Defense went to the bottom of the deck");
+});
+
+test("Locations wave 1: Surplus Supply lets the first purchase each turn go on top of the deck for 1 Focus; the second purchase here changes the scene", () => {
+  const game = newGame();
+  const me = toYell(game);
+  stageScene(game, "DDB-LOC-CORE-013", ["DDB-LOC-CORE-020"]);
+  game.phase = "Ascend"; me.focus = 30;
+  const first = game.market[0];
+  const price = game.purchasePlan(me, first).price;
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: first.instanceId }));
+  assert.equal(game.pendingChoice.options.length, 2, "pay, or not now");
+  assert.ok(game.resolveChoice({ optionId: "option:0" }));
+  assert.equal(me.focus, 30 - price - 1);
+  assert.equal(me.deck.at(-1), first, "the bought card is on top of the deck");
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-013");
+  const second = game.market[0];
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: second.instanceId }));
+  assert.equal(game.pendingChoice, null, "only the first purchase each turn is offered");
+  assert.ok(me.discard.includes(second));
+  assert.equal(game.currentLocation.catalogId, "DDB-LOC-CORE-020", "the second purchase here changed the scene");
+});
+
+test("Locations wave 1: Wellness Stretch Office unstaples every fighter on reveal; its action trades a Kata for Paper Cut removal and 1 HP", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  for (const player of game.players) game.giveStatus(player, "Stapled", 1, { zone: "High" });
+  stageScene(game, "DDB-LOC-CORE-053");
+  assert.deepEqual(game.players.map((player) => game.statusStacks(player, "Stapled")), [0, 0], "On Reveal visits each player");
+  handOf(game, me.id, [BREATHING_DRILL]);
+  game.giveStatus(me, "Paper Cut", 2);
+  me.hp = 10;
+  assert.ok(game.applyAction(sceneAction(game, me.id)));
+  settle(game);
+  assert.equal(game.statusStacks(me, "Paper Cut"), 0);
+  assert.equal(me.hp, 11);
+  assert.equal(me.hand.length, 0);
+  assert.equal(them.hp, them.maxHp, "the other fighter is untouched");
+});
+
+test("Locations wave 1: Break Room Sink removes 1 Scorch from each fighter on reveal; its wash draws only after a real removal", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  for (const player of game.players) game.giveStatus(player, "Scorch", 2);
+  stageScene(game, "DDB-LOC-PPR-002");
+  assert.deepEqual([me, them].map((player) => game.statusStacks(player, "Scorch")), [1, 1]);
+  handOf(game, me.id, [JAB, JAB]);
+  game.giveStatus(me, "Ink Blot", 2);
+  assert.ok(game.applyAction(sceneAction(game, me.id)));
+  settle(game, { pick: "option:1" }); // discard the first Jab, then wash off Ink Blot
+  assert.equal(game.statusStacks(me, "Ink Blot"), 0);
+  assert.equal(me.hand.length, 2, "discarded 1, drew 1");
+  // The other player washes a Wet Floor they do not have: no draw.
+  game.activePlayer = them.id;
+  handOf(game, them.id, [JAB]);
+  assert.ok(game.applyAction(sceneAction(game, them.id)));
+  settle(game, { pick: "option:0" });
+  assert.equal(them.hand.length, 0, "nothing removed, nothing drawn");
+});
+
+test("Locations wave 1: computer opponents use scene actions, and seeded matches with Locations finish legally", async () => {
+  const { difficultyPolicy } = await import("../engine/difficulty.mjs");
+  const seen = new Set();
+  for (const seed of [2, 5, 9]) {
+    const game = new SecondPrintingGame(data, { seed, characters: [fighters[seed % fighters.length], fighters[(seed + 4) % fighters.length]] });
+    game.run({ policy: difficultyPolicy("master") });
+    assert.notEqual(game.winner, null, `seed ${seed} finishes`);
+    for (const event of game.events) seen.add(event.type);
+  }
+  for (const type of ["scene-change", "location-used", "scene-count"]) assert.ok(seen.has(type), type);
 });

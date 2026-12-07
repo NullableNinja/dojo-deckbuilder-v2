@@ -227,6 +227,8 @@
 .qd-action-pill .qd-pill-cancel { flex: none; width: 44px; padding: 0; font-family: var(--pf-display); font-size: 22px; line-height: 1; }
 .qd-action-pill-extras button { display: grid; justify-items: start; align-content: center; gap: 1px; padding: 4px 12px; border-color: var(--pf-brass); text-align: left; text-transform: none; }
 .qd-action-pill-extras button span { color: var(--mat-ink-soft); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+/* The current Location's action: the scene's own stamp (a double brass rule), told apart without relying on colour. */
+.qd-action-pill-extras button.is-scene { border-style: double; border-width: 4px; }
 
 /* ---------- Wide screens: handle and utilities | fan | pill along the bottom of the mat ---------- */
 @media (min-width: 861px) {

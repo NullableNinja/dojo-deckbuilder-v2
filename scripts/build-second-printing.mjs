@@ -17,6 +17,9 @@ const OUT = "content/editions/second-printing";
 const checkOnly = process.argv.includes("--check");
 
 const sourceText = readFileSync(SOURCE, "utf8");
+// Rarity is authored with the shared effects (redesign/shared-effects/cards.json), not in the combat-v3 models.
+const RARITY_SOURCE = "redesign/shared-effects/cards.json";
+const rarityById = new Map(JSON.parse(readFileSync(RARITY_SOURCE, "utf8")).map((card) => [card.catalogId, card.rarity]));
 const models = JSON.parse(sourceText).models;
 const contract = JSON.parse(readFileSync(CONTRACT, "utf8"));
 const vocabulary = { triggers: new Set(contract.effectProgram.triggers), actions: new Set(contract.effectProgram.actions), targets: new Set(contract.effectProgram.targets), statuses: new Set(Object.keys(contract.statuses)) };
@@ -80,6 +83,8 @@ for (const model of models) {
   const card = {
     catalogId, id: model.id, name: model.name, cardType: type[0], subtype: type[1], designType: model.type,
     fpCost: model.cost ?? null,
+    // Common, Rare or Starter: what the Care Package house rule draws by (engine/opening-pack.mjs).
+    ...(rarityById.get(catalogId) ? { rarity: rarityById.get(catalogId) } : {}),
     // R45/R46: a Weapon's or Armor's Wear price, charged instead under the Durability house rule (only where it differs).
     ...(model.costByHouseRule ? { fpCostByHouseRule: { ...model.costByHouseRule } } : {}),
     focusValue: model.focus ?? null, zone: model.zone ?? null, timing: model.timing ?? null,
@@ -88,7 +93,9 @@ for (const model of models) {
     rulesText: model.rules ?? "", reminder: model.reminder ?? null, flavorText: model.flavor ?? null,
     decision: model.decision ?? null, weakness: model.weakness ?? null, ruling: model.ruling ?? null, example: model.example ?? null,
     art: { file: model.artFile ?? null, castIds: model.artCastIds ?? [], mode: model.artMode ?? null, needsRevision: Boolean(model.artNeedsRevision) },
-    ...(model.type === "Learned Combo" ? { combo: { requirements: model.requirements ?? null, sequenceRequired: model.sequenceRequired ?? null, activationWindow: model.activationWindow ?? null, activationMomentum: model.activationMomentum ?? null, activationFocus: model.activationFocus ?? null, comboMode: model.comboMode ?? null } } : {}),
+    ...(model.type === "Learned Combo" ? { combo: { requirements: model.requirements ?? null, sequenceRequired: model.sequenceRequired ?? null, activationWindow: model.activationWindow ?? null, activationMomentum: model.activationMomentum ?? null, activationFocus: model.activationFocus ?? null, comboMode: model.comboMode ?? null },
+      // The authors' disclosure: a "partial-proposed" program leaves part of the printed payoff out, so it never runs.
+      ...(model.effectProgramCoverage ? { programCoverage: model.effectProgramCoverage } : {}) } : {}),
     edition: "second-printing",
   };
   cards.push(card);
@@ -153,9 +160,10 @@ const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify
 write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
 write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
 write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, unlockOrder, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
-// The runtime pack the browser plays with: only Market cards whose whole program runs (small, imported by the mat).
-const MARKET_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear"]);
-const running = perCard.filter((card) => card.status === "runs" && MARKET_TYPES.has(card.type)).map((card) => card.catalogId);
+// The runtime pack the browser plays with: only Market cards and Locations whose whole program runs (small, imported
+// by the mat).
+const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location"]);
+const running = perCard.filter((card) => card.status === "runs" && DEALT_TYPES.has(card.type)).map((card) => card.catalogId);
 write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])) });
 write("statuses.json", { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] });
 // What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card

@@ -70,7 +70,7 @@ alone on purpose. New triggers and conditions need new engine resolvers and bala
 | Recognising forged cards | The engine's `card.custom` flag, never the `FORGE-` prefix | AGENTS.md: never branch on IDs. `app/personnel.ts:27` and `cardsPlayed` switch over to the flag. |
 | Binder store | One v3 record (below) that merges systems E4, creator 1 and mobile P4 | Serial stamps ("No. 0042") come from the creator; `fiveOn` from systems; the 6-second Undo from mobile and creator. |
 | Where pictures live | IndexedDB, `forge-picture:<uid>` | One uploaded picture is about 400 KB as text, so 24 designs with pictures can already fill `localStorage`. With pictures moved out, "unlimited" is real: about 1 KB per design. |
-| Which activities | `play`, `personnel`, `story`, `field-test`, `contract`, `dispatch` | These are the player's own matches against the computer. The Job Board (`contract`, `dispatch`) is included because it is a career match that already pays. Everything shared or competitive is excluded. |
+| Which activities | `play`, `personnel`, `story`, `field-test`, `contract`, `dispatch` | These are the player's own matches against the computer. The Job Board (`contract`, `dispatch`) is included because it is a career match that already pays. Everything shared or competitive is excluded. Story Mode runs (`story-mode`, merged from main after this plan) are excluded for now: a run builds its own deck and launches without `matchTable`, so bringing the Forge Five there needs a run copy like the Ladder's first. |
 | How the five reach the Market | One copy each, plus one guaranteed in the opening row | The systems simulation: shuffled in, a forged card is bought 0.15 times per match. With a guaranteed opening slot it is 0.70 to 0.85, and the buyer still wins about 50% (n = 41 and 46). Without the guarantee, measure 4's "it matters" would be empty. |
 | Phone editor | The `PageTabs` pager (Rules · Art · Play · Binder) plus a proof dock (mobile P1) | It fixes 4 of the 7 mobile issues and 3 of the 6 accessibility issues at once, and it reuses tested swipe, keyboard and reduced-motion behaviour. |
 | Power control | A 1–5 segmented radiogroup instead of the slider | One exact tap, a 44 px control, and arrow keys. |
@@ -181,7 +181,7 @@ type BinderFile = { format: "paper-fu-forge-binder"; v: 3; exportedAt: string; d
   ```json
   "forgeFive": {
     "activities": ["play", "personnel", "story", "field-test", "contract", "dispatch"],
-    "excluded":   ["daily", "incident", "orientation", "exam", "kata", "weekly", "case", "friend", "forge"]
+    "excluded":   ["daily", "incident", "orientation", "exam", "kata", "weekly", "case", "friend", "forge", "story-mode"]
   }
   ```
 - **One pure function,** `withForgeFive(activity, table, five, { on, edition })`, in a new `app/forge-five.ts`.

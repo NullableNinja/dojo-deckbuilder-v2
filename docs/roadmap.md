@@ -1,0 +1,64 @@
+# Roadmap (owner's game plan, Dec 7)
+
+Owner: "After this, our next priority is getting done the backlog of work, followed (and including) getting all of the
+cards up and working for second printing, then we're going to cut over to it and fix the pieces that are broken in
+second printing. After that, we're going to make story mode v2… but first we have to knock out the above features."
+And: "We do need to get rid of the 'campaign' as it's going to be fully replaced with storymode which will be fully
+compatible with second printing as well."
+
+Work runs in this order. A later phase does not start while an earlier one has open items, except where an item is
+marked as able to run alongside.
+
+## Phase 1: finish what is in flight, and clear the backlog
+
+In flight (Dec 7):
+- Card Forge v4: level-gated Forge slots (1 at the start, then Clearance Levels 5/10/15/20), unlimited binder, the
+  Forge Five in the Market, paying matches; then M2 leftovers, M3 (stats, gallery, sharing) and the re-score.
+- Care Package assist house rule (decision 222).
+- The Fundamentals as a sideways evidence file (decision 224 follow-up).
+- Card unlocks round 2: choice cards and Learned Combos.
+
+Backlog:
+- **Retire the Campaigns.** Story Mode replaces them. Remove the stand-alone campaign flow (the Campaigns list and
+  fighter sheets, "Continue your campaign" on Home and Play, the Personnel campaign entry points). `#campaigns` and
+  every old campaign link lead to Story Mode; chapter scenes stay replayable from Story Mode's Night Book. Existing
+  saves keep every chapter won (Story Mode already reads them). The chapter runner stays as Story Mode's machinery.
+- Story Mode v1 loose ends: the board clipped at the right edge; unwritten draft items (Corkboard, Dummy lines,
+  finale lines); Office Incidents for Act I and more for Acts V and VI; Torn Pages for Acts III and IV; confirm key
+  object placements against the rewritten scripts; Parry's bridge overlap (owner may reword story-mode.md row 1).
+- Left/right paging rollout (decision 200): desktop trackpad swipe and the ‹ › counter at every width; Case Files,
+  the card inspector and the remaining long pages.
+- Tablet portrait mat; mobile cramped pages; the site consistency audit.
+- The Department Bulletin's featured Kata problem draws from both printings.
+- Durability follow-ups: name ("Durability" or "Wear and Tear"), price cap (strict 7/8 today), Gear rider pricing.
+
+## Phase 2: every Second Printing card works, in every mode
+
+- Card unlocks: Locations round 2 (the 49 waiting on other location events), choice cards and Learned Combos (the
+  16 unprogrammed ones written from their printed text), boss cards, the Junk card. Status wash-off choices offer only
+  statuses the fighter has (decided Dec 7).
+- Boss fights on the Second Printing engine (stage 1: a data-driven boss contract; bosses are redesigned later).
+- The other formats on the Second Printing engine: Tag Team, Free-for-All, Boss Blitz, Case Files.
+- docs/second-printing-backlog.md items 3-12: Daily Bout and Incident tables, Corporate Ladder, Quarterly Review,
+  Job Board, the Forge test bench, Orientation Day and the Quick Start, starter lessons and rules copy, Collection and
+  packs, other places wired to First Printing IDs.
+- Story Mode fully on the Second Printing (its act elites are Boss Blitz bouts, so this follows the boss work).
+
+## Phase 3: cut over, then fix what breaks
+
+- Flip `secondPrintingPlayable` in content/edition-policy.json (the preview flag goes away). The First Printing stays
+  available as decided (Clearance Level 5).
+- A focused pass on whatever plays wrong once everyone is on the Second Printing: seeded balance runs per mode,
+  a per-card trial sweep, the owner's play reports first.
+
+## Phase 4: Story Mode v2 (not started until Phases 1-3 are done)
+
+Goal: "at least 100% better in every possible way", the penultimate way to play. The owner's list so far:
+- An improved story that explains major events in the Paper-Fu universe.
+- A real map.
+- Deeper roguelike elements, and more of them.
+- Inspect the cards you could draw or be offered (the full card, not just the name).
+- Auto-battle, building on the Corporate Ladder's auto-battle code and going further.
+- Stop any battle at any point and take over by hand.
+- Fully Second Printing.
+A design phase (with measurable before/after targets, as with the Card Forge scorecard) comes first.

@@ -205,7 +205,14 @@ test("golden: a deck-placed table (only the customCards array) plays and records
   applyPosition(g, { seats: [{ deck: ["FORGE-A1", "FORGE-A1", "FORGE-D1"], redeal: true }] });
   const result = g.run({ policy: difficultyPolicy("master") });
   assert.equal("customCardPlacement" in g.setup.table, false, "the placement is not recorded for a deck table");
-  assert.equal(digest({ setup: g.setup, events: result.events, winner: result.winner }), "246dc772b2e644d8", "same setup, same event log, same winner");
+  // Re-recorded at table revision 3 (balanced Market caps widen, engine/market-guarantees.mjs); identical to the engine on
+  // main without the Market placement code.
+  assert.equal(digest({ setup: g.setup, events: result.events, winner: result.winner }), "44a4106d85de4dfa", "same setup, same event log, same winner");
+  // A table that keeps the older fixed caps deals the event log recorded before revision 3.
+  const fixed = createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, balancedMarketCaps: "fixed", customCards: [attack, defense] } });
+  applyPosition(fixed, { seats: [{ deck: ["FORGE-A1", "FORGE-A1", "FORGE-D1"], redeal: true }] });
+  const before = fixed.run({ policy: difficultyPolicy("master") });
+  assert.equal(digest({ events: before.events, winner: before.winner }), "cad128da6629671e", "fixed caps play the pre-revision-3 log");
   const said = createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: [attack, defense], customCardPlacement: "deck" } });
   assert.deepEqual(said.setup, createModeGame(data, { seed: 17, characters: [FIGHTERS[0], FIGHTERS[1]], table: { balancedMarket: true, customCards: [attack, defense] } }).setup, "saying \"deck\" records nothing");
 });

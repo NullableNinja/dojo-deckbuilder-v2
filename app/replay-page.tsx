@@ -15,6 +15,7 @@ import { playFoleyCues } from "./paper-foley";
 import { decodeReplay, REPLAY_PREFIX } from "./replay-code.ts";
 import { useArchivedMatches } from "./replay-archive.ts";
 import { incidentReport } from "./incident-report.ts";
+import { CARE_PACKAGE_USED, carePackageUsed } from "./care-package.ts";
 import { IncidentFindings, replayLink } from "./incident-report-ui";
 import { SenseiReviewPanel } from "./sensei-review-ui";
 import { navigate } from "./routing";
@@ -106,9 +107,9 @@ function Viewer({ saved, code }: { saved: SavedSession; code: string | null }) {
   return <div className="replay-viewer" onKeyDown={onKey}>
     {reel && <div className="replay-film">
       <button type="button" className="button primary" onClick={() => setWatching(true)}>▶ Watch the replay</button>
-      <span>{labelsFor[0]} vs {labelsFor[1]} · {frames.at(-1)!.round} rounds · {frames.at(-1)!.winner !== null ? `${labelsFor[frames.at(-1)!.winner!]} won` : "no winner"}</span>
+      <span>{labelsFor[0]} vs {labelsFor[1]} · {frames.at(-1)!.round} rounds · {frames.at(-1)!.winner !== null ? `${labelsFor[frames.at(-1)!.winner!]} won` : "no winner"}{carePackageUsed(saved.setup) && ` · ${CARE_PACKAGE_USED}`}</span>
     </div>}
-    {reel && watching && <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Instant Replay" eyebrow={`Instant Replay · ${saved.setup.mode.replace("-", " ")}`}
+    {reel && watching && <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Instant Replay" eyebrow={`Instant Replay · ${saved.setup.mode.replace("-", " ")}${carePackageUsed(saved.setup) ? ` · ${CARE_PACKAGE_USED}` : ""}`}
       cardName={(id) => cardName(id)} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={() => setWatching(false)} />}
     <details className="replay-steps" open={stepping} onToggle={(event) => setStepping((event.currentTarget as HTMLDetailsElement).open)}>
     <summary>Step through it move by move <small>scrubber, every call, the table after each decision</small></summary>
@@ -158,7 +159,7 @@ function Archive() {
         return <li key={match.id}><button type="button" onClick={() => navigate({ page: "replay", code: match.code })}>
           <span className={`replay-result ${won ? "is-won" : "is-lost"}`}>{won ? "WON" : "LOST"}</span>
           <b>{names[match.human]} vs {names.filter((_, seat) => seat !== match.human).join(", ")}</b>
-          <small>{match.event === "daily" ? "Daily Bout · " : match.event === "orientation" ? "Orientation Day · " : ""}{match.mode.replace("-", " ")} · {match.rounds} rounds · {new Date(match.at).toLocaleDateString()}</small>
+          <small>{match.event === "daily" ? "Daily Bout · " : match.event === "orientation" ? "Orientation Day · " : ""}{match.mode.replace("-", " ")} · {match.rounds} rounds{match.carePackage ? ` · ${CARE_PACKAGE_USED}` : ""} · {new Date(match.at).toLocaleDateString()}</small>
         </button></li>;
       })}</ol> : <p className="replay-empty">Nothing filed yet. Finish a match on the engine mat and it lands here.</p>}
     </section>

@@ -4,6 +4,8 @@ Owner: "Keep the 24, and honestly, I'm ok if there are more steps too because I 
 included." This note is the build direction for Story Mode v1. Where it differs from `docs/story/story-mode.md`
 §5 and §6, this note wins for the board and the run; the story (order, reveals, scenes, text budget) does not change.
 
+Built as planned in `docs/story-mode-build-plan.md` (M1 data and run core, M2 board, M3 finale and polish; decisions 208-212).
+
 ## Decisions
 
 - **D-16 is final:** 24 key testimonies and 17 side testimonies.

@@ -22,7 +22,9 @@ export function sharedTablesNote(): string {
   const main = EDITIONS[EDITION_POLICY.mainEdition].name;
   const shared = labelsWhere((activity) => activity.rule === "main");
   const first = labelsWhere((activity) => activity.rule === "first-printing");
-  if (!EDITION_POLICY.secondPrintingPlayable) return `The Second Printing is being rewritten, so every match deals the First Printing for now. Your pick applies once it is cleared for play.`;
+  if (!EDITION_POLICY.secondPrintingPlayable) return EDITION_POLICY.secondPrintingPreview
+    ? `The Second Printing is a preview: pick it and your own matches deal it where its engine runs (Quick Duel today). ${list(shared)} and ${list(first)} stay on the First Printing for now.`
+    : `The Second Printing is being rewritten, so every match deals the First Printing for now. Your pick applies once it is cleared for play.`;
   return `Your own matches use this printing. ${list(shared)} deal the ${main} to everyone, so all agents play the same table; ${list(first)} use the First Printing.`;
 }
 
