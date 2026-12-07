@@ -46,10 +46,10 @@ test("lines from a seeded session match counts taken by hand from its events and
     assert.equal(line.buys.you, purchases.filter((event) => event.player === 0).length, `${spec.name}: your buys`);
     assert.equal(line.buys.them, purchases.filter((event) => event.player !== 0).length, `${spec.name}: their buys`);
     const attacks = session.game.events.filter((event) => event.type === "attack");
-    const myAttacks = session.decisions.filter((decision) => decision.kind === "action" && ["play-attack", "play-card"].includes(decision.action.type) && decision.action.playerId === 0 && decision.action.cardId.startsWith(`${spec.catalogId}#`)).length;
-    const myDefenses = attacks.filter((event) => event.defense === spec.catalogId && event.defender === 0).length;
-    assert.equal(line.plays.you, myAttacks + myDefenses, `${spec.name}: your plays`);
     const stats = session.game.cardStats.get(spec.catalogId) ?? {};
+    // A forged card reaches a deck only by being bought: its plays are its buyer's.
+    const buyers = new Set(purchases.map((event) => event.player));
+    if (buyers.size === 1) assert.equal(line.plays.you, buyers.has(0) ? stats.played ?? 0 : 0, `${spec.name}: your plays`);
     assert.equal(line.plays.you + line.plays.them, stats.played ?? 0, `${spec.name}: every play counted once`);
     assert.equal(line.damage, attacks.filter((event) => event.card === spec.catalogId).reduce((sum, event) => sum + Number(event.damage), 0), `${spec.name}: damage`);
     assert.equal(line.hash, rulesHash(spec));
@@ -69,6 +69,32 @@ test("a match is recorded once, by its match id", () => {
   const uid = UPPERCUT.uid;
   assert.equal(allEditions(twice.ledger, uid).matches, 1);
   assert.equal(recordForgeLines(once, lines, "quick-duel:23:a+b", AT).ledger.cards[uid].lines[lines[uid].hash].matches, 2);
+});
+
+/** A finished match's facts, by hand: the forged card's purchases, attacks and play count. */
+const factsOf = (events, played, decisions = []) => ({ setup: { table: { customCards: [SPECS[0]], customCardPlacement: "market" } }, decisions, game: { events, cardStats: new Map([[SPECS[0].catalogId, { played }]]) } });
+const UPPERCUT_ID = SPECS[0].catalogId;
+
+test("a card only you bought was played by you, Reversals included; only they bought it, by them", () => {
+  const reversal = { type: "attack", attacker: 0, defender: 1, card: UPPERCUT_ID, defense: null, damage: 2, reversal: true };
+  const yours = forgeLinesFromSession(factsOf([{ type: "purchase", player: 0, card: UPPERCUT_ID }, reversal], 2), { seats: [0], won: false, auto: false });
+  assert.deepEqual(Object.values(yours)[0].plays, { you: 2, them: 0 });
+  const theirs = forgeLinesFromSession(factsOf([{ type: "purchase", player: 1, card: UPPERCUT_ID }], 3), { seats: [0], won: false, auto: false });
+  assert.deepEqual(Object.values(theirs)[0].plays, { you: 0, them: 3 });
+});
+
+test("when both sides bought it, your Reversals, Practice and Attacks count as yours", () => {
+  const events = [
+    { type: "purchase", player: 0, card: UPPERCUT_ID }, { type: "purchase", player: 1, card: UPPERCUT_ID },
+    { type: "attack", attacker: 0, defender: 1, card: UPPERCUT_ID, defense: null, damage: 2, reversal: true },
+    { type: "attack", attacker: 1, defender: 0, card: UPPERCUT_ID, defense: null, damage: 3, reversal: false },
+  ];
+  const decisions = [
+    { kind: "action", action: { type: "practice", playerId: 0, cardId: `${UPPERCUT_ID}#7` } },
+    { kind: "action", action: { type: "play-attack", playerId: 1, cardId: `${UPPERCUT_ID}#9` } },
+  ];
+  const line = Object.values(forgeLinesFromSession(factsOf(events, 3, decisions), { seats: [0], won: true, auto: false }))[0];
+  assert.deepEqual(line.plays, { you: 2, them: 1 });
 });
 
 test("a table without the Forge Five in its Market records nothing", () => {

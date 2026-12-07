@@ -372,8 +372,21 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
       return new File([blob], `${design.name.replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "forged-card"}.png`, { type: "image/png" });
     } catch { return null; }
   };
+  // iOS Safari opens the share sheet only straight from a tap, with nothing awaited first, so the postcard is drawn
+  // ahead while the Play page is open and kept for the design it shows.
+  const postcard = useRef<{ key: string; file?: File | null; drawing: Promise<File | null> } | null>(null);
+  const postcardFor = (url: string) => {
+    const key = `${url}|${savedEntry?.serial ?? ""}|${design.picture ?? ""}`;
+    if (postcard.current?.key !== key) {
+      const entry: { key: string; file?: File | null; drawing: Promise<File | null> } = { key, drawing: postcardFile(url) };
+      entry.drawing.then((file) => { entry.file = file; });
+      postcard.current = entry;
+    }
+    return postcard.current;
+  };
+  useEffect(() => { if (tab === "play") postcardFor(linkFor().url); }, [tab, design, savedEntry?.serial, pictures]); // eslint-disable-line react-hooks/exhaustive-deps
   const savePostcard = async () => {
-    const file = await postcardFile(linkFor().url);
+    const file = await postcardFor(linkFor().url).drawing;
     if (!file) { toast({ kind: "warning", title: "No postcard", message: "This browser could not draw the card. The link still works.", duration: 3600 }); return; }
     download(file.name, file);
     toast({ kind: "stamp", title: "Postcard saved", message: `${file.name}, ready to post.`, duration: 3200 });
@@ -381,7 +394,8 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   /** Share: the phone's share sheet with the postcard and the link where there is one, else save the postcard and copy the link. */
   const share = async () => {
     const { url, notes } = linkFor();
-    const file = await postcardFile(url);
+    const drawn = postcardFor(url);
+    const file = drawn.file !== undefined ? drawn.file : await drawn.drawing;
     const data: ShareData = { title: design.name, text: `${design.name}: a card I forged in Paper-Fu.`, url, ...(file ? { files: [file] } : {}) };
     if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(data))) {
       try { await navigator.share(data); say(`Shared ${design.name}.`); return; }
@@ -416,7 +430,7 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onStartOver={startOver}
       share={{ onShare: () => void share(), onCopyLink: copyShare, onPostcard: () => void savePostcard() }}
       five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null}
-      sparring={<ForgeSparring design={design} uid={savedEntry?.uid ?? null} />} />,
+      sparring={<ForgeSparring design={design} />} />,
     binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} storedBytes={JSON.stringify(binder).length}
       onOpen={openSaved} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
       onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,

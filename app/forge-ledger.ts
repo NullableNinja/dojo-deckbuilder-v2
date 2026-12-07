@@ -7,9 +7,9 @@
 // so "since the last edit" and "all editions" can both be shown. Each match is recorded once, by its match id.
 //
 // Where the numbers come from: the engine's own card counters (`game.cardStats`, engine/core.mjs `track()`) for
-// plays, hits, blocks, damage and prevented damage; purchase events for who bought it; the seats' own decisions and
-// defense events for which plays were yours. Pride stamps are data (content/forge-stamps.json): thresholds over these
-// counts, never a card's name or ID.
+// plays, hits, blocks, damage and prevented damage; purchase events for who bought it, and so whose plays they were
+// (when both sides bought it, the seats' own decisions, reversals and defenses). Pride stamps are data
+// (content/forge-stamps.json): thresholds over these counts, never a card's name or ID.
 import stampsJson from "../content/forge-stamps.json" with { type: "json" };
 import { specOf, type ForgeDesign } from "./card-forge.ts";
 import { uidOfCatalogId } from "./forge-binder.ts";
@@ -78,12 +78,20 @@ type SessionFacts = {
 /** `seats`: the seats that are yours (seat 0 on a Ladder auto-battle); `won`: whether your side won; `auto`: an auto-battle. */
 export type MatchSide = { seats: number[]; won: boolean; auto: boolean };
 
-const PLAYS = new Set(["play-attack", "play-card"]);
-/** How many times your seats played this card: Attacks and Katas from your decisions, Defenses from the attacks you met. */
-function yourPlays(session: SessionFacts, catalogId: string, seats: number[]) {
-  const fromDecisions = session.decisions.filter((decision) => decision.kind === "action" && decision.action && PLAYS.has(decision.action.type) && seats.includes(decision.action.playerId) && decision.action.cardId?.split("#")[0] === catalogId).length;
-  const asDefense = session.game.events.filter((event) => event.type === "attack" && event.defense === catalogId && seats.includes(Number(event.defender))).length;
-  return fromDecisions + asDefense;
+const PLAYS = new Set(["play-attack", "play-card", "practice"]);
+/**
+ * How many of the card's plays were yours. A forged card reaches a deck only by being bought, so when one side bought
+ * every copy, every play was that side's. When both sides bought it, the plays are counted one by one: Attacks, Katas
+ * and Defense Practice from your decisions, Reversals from your reversal attacks, Defenses from the attacks you met.
+ */
+function yourPlays(session: SessionFacts, catalogId: string, seats: number[], played: number, buys: Split) {
+  if (buys.you && !buys.them) return played;
+  if (buys.them && !buys.you) return 0;
+  const yours = (seat: unknown) => seats.includes(Number(seat));
+  const fromDecisions = session.decisions.filter((decision) => decision.kind === "action" && decision.action && PLAYS.has(decision.action.type) && yours(decision.action.playerId) && decision.action.cardId?.split("#")[0] === catalogId).length;
+  const asReversal = session.game.events.filter((event) => event.type === "attack" && event.reversal === true && event.card === catalogId && yours(event.attacker)).length;
+  const asDefense = session.game.events.filter((event) => event.type === "attack" && event.defense === catalogId && yours(event.defender)).length;
+  return Math.min(played, fromDecisions + asReversal + asDefense);
 }
 
 /** What each of the Forge Five did in a finished match, by uid. Empty unless the table had them in its Market. */
@@ -96,11 +104,12 @@ export function forgeLinesFromSession(session: SessionFacts, side: MatchSide): R
     const counters = session.game.cardStats?.get(spec.catalogId) ?? {};
     const purchases = session.game.events.filter((event) => event.type === "purchase" && event.card === spec.catalogId);
     const boughtByYou = purchases.filter((event) => side.seats.includes(Number(event.player))).length;
+    const buys = { you: boughtByYou, them: purchases.length - boughtByYou };
     const played = Number(counters.played ?? 0);
-    const playedByYou = Math.min(played, yourPlays(session, spec.catalogId, side.seats));
+    const playedByYou = yourPlays(session, spec.catalogId, side.seats, played, buys);
     lines[uid] = {
       uid, hash: rulesHash(spec), name: spec.name, won: side.won, auto: side.auto,
-      buys: { you: boughtByYou, them: purchases.length - boughtByYou },
+      buys,
       plays: { you: playedByYou, them: played - playedByYou },
       hits: Number(counters.hits ?? 0), blocks: Number(counters.blocks ?? 0),
       damage: Number(counters.damageDealt ?? 0), prevented: Number(counters.damagePrevented ?? 0),

@@ -533,8 +533,10 @@ The aim is that a player sees what their card did, can prove it is balanced, and
   added to `ForgeField`, `playedMatches` and `playedWins`, so the strip can say "won 6 of 9 when played". `best` also
   keeps `prevented` and `won`. `recordForgeLines` returns a new ledger and the stamps the match earned instead of
   mutating. `forgeLinesFromSession(session, { seats, won, auto })` takes the side rather than one seat, so a Ladder
-  auto-battle counts seat 0 as yours. Plays come from `game.cardStats`. Your share of them comes from your seats'
-  decisions and the attacks you defended with. Buys come from purchase events. Only Market-placed tables (the Forge
+  auto-battle counts seat 0 as yours. Plays come from `game.cardStats`. A forged card reaches a deck only by being
+  bought, so when one side bought every copy, every play was that side's (review fix: Reversals, played through a
+  choice, had been counted as the opponent's). When both sides bought it, your share comes from your seats' decisions
+  (Attacks, Katas, Defense Practice), your Reversals and the attacks you defended with. Buys come from purchase events. Only Market-placed tables (the Forge
   Five) are recorded: the Forge's own test bench is practice. The record of a removed design goes once its Undo has
   passed. The ledger travels in the profile save like every other record.
 - **The receipt line** now says what each card did ("Forge Five on the mat: they bought your Stapler Parry twice and it
@@ -547,14 +549,20 @@ The aim is that a player sees what their card did, can prove it is balanced, and
   page imports only its types. There are 24 pairs, or 72 with "Longer study". Each deal is played once with the card
   guaranteed in the opening row and once without. The verdict compares the buyer's win rate with printed cards of the
   same kind at the same cost, or within one cost when fewer than three match (Field Data). It is on budget within ±12
-  points. The worker is 2.76 MB, 441 KB gzipped, and loads only on tap. It took 3.4 to 13.5 s in headless Chromium in
+  points, or within two standard errors of a coin-flip rate over the matches it was bought in when that is wider
+  (about ±20 points in the 24-pair study, ±12 in the longer one); a card no bot bought is Under budget. Review fix: the
+  study plays the card under one fixed sparring ID and seeds from its rules hash alone, so the same rules get the same
+  report for every player and for anyone it is shared with. Before, the seed included the binder uid, and the same
+  default card read Over, On and Under budget in three fresh profiles: 24 pairs cannot separate a ±12 point gap from
+  chance. The worker is 2.76 MB, 441 KB gzipped, and loads only on tap. It took 3.4 to 13.5 s in headless Chromium in
   this container; Node plays the 48 games in about 3 s. A design not yet in the binder seeds from a fixed desk uid, so
   it gets the same report every time too.
 - **Sharing.** The short link is `#forge/c/<code>`, packed by `app/forge-code.ts`. Its word list is
   `content/forge-code-words.json` and is append-only: a word not on the list is spelled out. A typical card's code is
   about 90 characters, and the whole link was 143 on the test server. The flavor is dropped only when the link would
   reach 200 characters, and the toast says so. When even that is too long, the full link is used. The Play page has
-  three buttons. "Share this card" opens the share sheet with the postcard PNG and the link; where there is no share
+  three buttons. "Share this card" opens the share sheet with the postcard PNG and the link (the postcard is drawn
+  ahead while the Play page is open, so iOS Safari still counts the tap that opens the sheet); where there is no share
   sheet, it saves the postcard and copies the link. "Copy the link" and "Save the postcard image" do one job each. The
   postcard (`app/forge-postcard.ts`) is drawn from the page's Paper-Fu tokens, so it follows the theme it was made in.
   It includes your uploaded picture, which the link never carries.

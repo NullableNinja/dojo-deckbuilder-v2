@@ -1,6 +1,6 @@
 // The Card Forge's sparring report, on the Play page: tap to have certified bots play paired Quick Duels with and
 // without this card (app/forge-sparring.ts, in a worker loaded only on tap), with a progress bar and Cancel, then a
-// verdict against printed cards of the same kind and cost. The same rules always give the same report.
+// verdict against printed cards of the same kind and cost. The same rules always give the same report, for everyone.
 import { useEffect, useRef, useState } from "react";
 import type { ForgeDesign } from "./card-forge";
 import { specOf } from "./card-forge";
@@ -11,8 +11,6 @@ import "./forge-record.css";
 
 /** The default study (about 1 s on a desktop, a few on a phone), and the longer one a player can opt into. */
 const SPARRING_PAIRS = { quick: 24, longer: 72 } as const;
-/** The seed name for a design not yet in the binder: still deterministic, so the same desk gives the same report. */
-const DESK_UID = "DESK0000";
 const VERDICT_LABEL: Record<Verdict, string> = { under: "Under budget", on: "On budget", over: "Over budget" };
 const VERDICT_TEXT: Record<Verdict, string> = {
   under: "Buyers did worse with it than with printed cards at this price. It may be worth a little more power or a better effect.",
@@ -24,25 +22,29 @@ const perPlay = (value: number) => value.toFixed(1);
 
 type Run = { status: "idle" } | { status: "running"; done: number; total: number } | { status: "done"; report: SparringReport; key: string } | { status: "failed" };
 
+/** When no bot bought it, there is no buyer to judge: say that instead of a 0% win rate. */
+const UNBOUGHT_TEXT = "No bot bought it, even with it in the opening Market row. It may cost too much for what it does.";
+
 function ReportView({ report, kind }: { report: SparringReport; kind: string }) {
   const peers = report.peers;
+  const unbought = report.bought === 0;
   return <div className="forge-sparring-report">
     <span className="forge-sparring-verdict" data-verdict={report.verdict}>{VERDICT_LABEL[report.verdict]}</span>
-    <p>{VERDICT_TEXT[report.verdict]}</p>
+    <p>{unbought ? UNBOUGHT_TEXT : VERDICT_TEXT[report.verdict]}</p>
     <dl className="forge-review-figures">
       <div><dt>Bought</dt><dd>{report.bought} of {report.pairs} matches</dd></div>
-      <div><dt>The buyer won</dt><dd>{percent(report.winWhenBought)} ({percent(report.winWithout)} in the same deals without it)</dd></div>
+      {!unbought && <div><dt>The buyer won</dt><dd>{percent(report.winWhenBought)} ({percent(report.winWithout)} in the same deals without it)</dd></div>}
       <div><dt>Per play</dt><dd>{perPlay(report.damagePerPlay)} damage · {perPlay(report.preventedPerPlay)} stopped</dd></div>
       {peers && <div><dt>Printed {kind}s at cost {peers.cost}{peers.count > 1 ? ` (${peers.count})` : ""}</dt><dd>buyer won {percent(peers.winRate)} · {perPlay(peers.damagePerPlay)} damage · {perPlay(peers.preventedPerPlay)} stopped per play</dd></div>}
     </dl>
-    <p className="forge-sparring-caution">Bots, not people: a lead, not a verdict. Certified bots on both sides, the card guaranteed in the opening Market row.</p>
+    <p className="forge-sparring-caution">Bots, not people: a lead, not a verdict. Certified bots on both sides, the card guaranteed in the opening Market row.{!unbought && ` Within ${Math.round(report.band * 100)} points of printed cards counts as on budget${report.pairs < SPARRING_PAIRS.longer ? "; the longer study narrows that" : ""}.`}</p>
   </div>;
 }
 
-export function ForgeSparring({ design, uid }: { design: ForgeDesign; uid: string | null }) {
+export function ForgeSparring({ design }: { design: ForgeDesign }) {
   const [run, setRun] = useState<Run>({ status: "idle" });
   const worker = useRef<Worker | null>(null);
-  const key = `${uid ?? DESK_UID}:${designRulesHash(design)}`;
+  const key = designRulesHash(design);
   const stop = () => { worker.current?.terminate(); worker.current = null; };
   useEffect(() => stop, []);
   // A report is for one set of rules: changing them clears it (a rename or new art does not).
@@ -60,7 +62,7 @@ export function ForgeSparring({ design, uid }: { design: ForgeDesign; uid: strin
       if (message.type === "failed") { setRun({ status: "failed" }); stop(); }
     };
     next.onerror = () => { setRun({ status: "failed" }); stop(); };
-    next.postMessage({ spec: specOf(design, uid ?? DESK_UID), pairs });
+    next.postMessage({ spec: specOf(design), pairs });
   };
   const cancel = () => { stop(); setRun({ status: "idle" }); };
 
