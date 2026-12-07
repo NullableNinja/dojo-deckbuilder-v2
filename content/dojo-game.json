@@ -806,7 +806,7 @@
         "type": "boolean",
         "label": "Balanced opening Market",
         "default": false,
-        "description": "The opening Market row starts with the first affordable Attack, Defense and Kata in the shuffled Market Deck, then fills normally. Affordable starts at maxCost and rises one cost step at a time until at least minChoices different cards of that kind can qualify, so the same few cheap cards do not open every game. Off: the opening row is the top seven cards.",
+        "description": "The opening Market row starts with an affordable Attack, Defense and Kata from the shuffled Market Deck, then fills normally. Each comes from the cheapest price range that still holds plenty of different cards of its kind, so the same few cheap cards do not open every game. Off: the opening row is the top seven cards.",
         "whenOn": {
           "openingRowGuarantees": [
             { "kind": "Attack", "maxCost": 3, "minChoices": 12 },
