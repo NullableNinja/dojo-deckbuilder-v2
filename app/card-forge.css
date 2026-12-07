@@ -184,13 +184,29 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-page .forge-hero h1 { margin: 2px 0 0; font-size: 28px; }
   .forge-hero .page-hero-intro:not(.is-open) { display: none; }
   .forge-pages .page-tabs button { min-height: 46px; padding: 8px 10px; }
-  /* The four ways to start sit as a 2 x 2 grid: all visible, nothing scrolls sideways. */
-  .forge-starters .forge-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .forge-starters .forge-chips button { padding: 0 10px; }
+  /* The four ways to start share one row, each name over its kind; nothing scrolls sideways. Under 380 px they
+     fall to a 2 x 2 grid. */
+  .forge-starters .forge-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); }
+  .forge-starters .forge-chips button { display: grid; align-content: center; padding: 4px 6px; line-height: 1.15; }
+  /* The Rules page stays short enough that Random, Mid, 4 and Weaken share one screen: the legend already says
+     "Effects", and a chosen effect keeps its help for screen readers while its stepper sits beside its name. */
+  .forge-form { gap: 8px; }
+  .forge-page fieldset { gap: 6px 10px; }
+  .forge-power .forge-field-label { margin-bottom: 3px; }
+  .forge-effect-group.is-plain > .forge-group-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .forge-effects { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .forge-effects li { padding: 0; }
+  .forge-effect-toggle { min-width: 0; gap: 2px; padding: 5px 10px; }
+  .forge-effect-help { font-size: 12px; line-height: 1.3; }
+  .forge-effects li.is-on { flex-wrap: nowrap; }
+  .forge-effects li.is-on .forge-effect-toggle { flex: 1 1 0; min-width: 0; align-self: stretch; align-content: center; }
+  .forge-effects li.is-on .forge-stepper { gap: 2px; }
+  .forge-effects li.is-on .forge-stepper b { min-width: 1.1em; }
+  .forge-effects li.is-on .forge-effect-help { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .forge-dock-thumb .pf-face-forged { display: none; }
   .forge-desk { grid-template-columns: minmax(0, 1fr); }
   .forge-preview { display: none; }
-  .forge-page fieldset { grid-template-columns: 1fr 1fr; padding: 12px 10px; }
+  .forge-page fieldset { grid-template-columns: 1fr 1fr; padding: 8px 10px 10px; }
   .forge-pages .page-tabpanel { padding: 12px 10px; }
   .forge-price, .forge-proof { grid-template-columns: minmax(0, 1fr); }
   .forge-proof .pf-face { max-width: 300px; margin: 0 auto; }
@@ -217,4 +233,7 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   /* Focus and scrolled-to controls stop clear of the dock and the thumb bar. */
   html:has(.forge-page) { scroll-padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 28px); }
+}
+@media (max-width: 379px) {
+  .forge-starters .forge-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -400,6 +400,24 @@ price.
   whole 4:3 canvas, so the layer behind can still be picked and dragged by touch.
 - **The slip's serial.** The requisition slip carries no "No." yet. Since M1 every binder design has a serial, stamped
   on its card in the binder ("No. 0007") and read out when it opens; the slip takes it with M3's filing ceremony.
+- **M2 known issues, fixed after M1.**
+  - *"Start from" on a phone.* The four ways to start share one row on a 390 px phone, each name over its kind ("Jab /
+    Attack", "🎲 / Surprise me"); under 380 px they fall to a 2 x 2 grid. Nothing scrolls sideways at 320, 360, 390
+    or 414 px, and every chip is 44 px tall.
+  - *Weaken one scroll down.* The phone Rules page is shorter: tighter fieldset spacing, the plain "Effects" heading
+    kept for screen readers only (the legend already says "Effects"), and a chosen effect puts its stepper beside its
+    name, keeping its help for screen readers. Weaken moved from 966 px to 748 px, and Random to Weaken is now 447 px,
+    inside the 452 px between the sticky header and the dock: the whole scripted Attack fits one screen. On a fresh
+    profile Random and Mid are on the first screen and one swipe brings 4 and Weaken into view together (before, Mid
+    to Weaken was 502 px and could not share a screen). No scroll at all is not possible at 44 px targets: the
+    header, the tabs, "Start from" and the 44 px controls above Weaken need about 620 px, and the first screen has 452.
+  - At 320 px a long effect name stretched the effects list past its fieldset (the list's grid track took the
+    button's 240 px basis); the list now keeps to its column.
+  - Re-checked after M1 on iPhone 13 and 1440 x 900, light and dark, fresh profiles: the scripted Attack saves
+    from the dock, the dock then offers "★ Forge Five (0/1)" with "Forge slots 0 of 1 · Slot 2 at Clearance Level
+    5", starring fills the slot ("Forge slots 1 of 1" on the Binder page), the effect limit explains itself, Surprise
+    me then Save is two taps, and the Play setup shows "Card Forge · ★ 1 of 1". No console errors, no sideways
+    scroll, no control under 44 px on the Rules, Art, Play and Binder pages.
 
 ### Scorecard movement in M2
 

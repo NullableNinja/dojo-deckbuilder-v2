@@ -329,3 +329,22 @@ M1 and M2 together take the total from 28.8 to **76.0 (2.64×)**, past the plan'
   payroll slip names it and who bought it ("Forge Five in the Market: Stapler Parry (bought by your opponent)").
   Earning slots on the level track adds a goal.
 
+## Re-check after the M2 fixes
+
+Measured 2026-12-07 on branch `card-forge-v4` after M1, production build with `vite preview`, iPhone 13 and
+1440×900, light and dark, fresh profiles. Screenshots: `/tmp/forge-shots/v4-m2-fixes/`. Light and dark gave the
+same numbers.
+
+| # | Measure | Weight | After M1 | Now | Points |
+|---|---|---:|---:|---:|---:|
+| 10 | Mobile layout issues | 8 | 9 (1) | 10 (0) | 8.0 |
+| | **Total** | **100** | **76.0** | | **76.8** |
+
+- **10 Mobile: 0 issues.** The "Start from" row no longer scrolls sideways: one row of four 44 px chips on a 390 px
+  phone (a 2 x 2 grid under 380 px), checked at 320, 360, 390 and 414 px.
+- **1 Effort stays 9.** Save is on the dock, so the method's swipes stay 0 and `I = 5`. Outside the method: Weaken
+  moved from 966 px to 748 px, and Random to Weaken is 447 px, inside the 452 px usable screen, so the scripted
+  Attack needs one swipe after Random and Mid (it needed two). No swipe at all does not fit a 664 px phone with
+  44 px targets.
+- Automated pass on the Rules, Art, Play and Binder pages: 0 controls under 44 px, 0 unnamed controls, no sideways
+  scroll, no console errors, in all four contexts.

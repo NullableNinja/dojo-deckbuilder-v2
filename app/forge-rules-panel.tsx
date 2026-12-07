@@ -36,7 +36,7 @@ export function ForgeStarters({ onStart }: { onStart: RulesPanelProps["onStart"]
     <span className="forge-group-title">Start from</span>
     <div className="forge-chips">
       {TEMPLATES.map((template) => <button type="button" key={template.id} onClick={() => onStart(template.design, template.design.name)}>{template.design.name} <small>{template.design.kind}</small></button>)}
-      <button type="button" onClick={() => onStart(surpriseDesign(Date.now()), "a surprise")}>🎲 Surprise me</button>
+      <button type="button" onClick={() => onStart(surpriseDesign(Date.now()), "a surprise")}><span aria-hidden="true">🎲</span> Surprise me</button>
     </div>
   </div>;
 }
@@ -82,7 +82,7 @@ export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onA
     </fieldset>
     <fieldset>
       <legend>Effects <small>{design.effects.length} of {FORGE_MENU.maxEffects} chosen, {range.verb.toLowerCase()}</small></legend>
-      {[{ title: "Effects", list: offered.filter((effect) => !isStatusEffect(effect)) }, { title: "Status effects", list: offered.filter(isStatusEffect) }].filter((group) => group.list.length).map((group) => <div className="forge-wide" key={group.title}>
+      {[{ title: "Effects", list: offered.filter((effect) => !isStatusEffect(effect)) }, { title: "Status effects", list: offered.filter(isStatusEffect) }].filter((group) => group.list.length).map((group) => <div className={`forge-wide forge-effect-group${group.title === "Effects" ? " is-plain" : ""}`} key={group.title}>
         <h3 className="forge-group-title">{group.title}</h3>
         <ul className="forge-effects">{group.list.map(effectButton)}</ul>
       </div>)}
