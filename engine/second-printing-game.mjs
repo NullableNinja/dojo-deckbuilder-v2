@@ -423,8 +423,9 @@ export class SecondPrintingGame extends Game {
   hide(player) {
     super.hide(player);
     this.sp().hitSinceHide[player.id] = false;
-    // "Your next Attack this Yell": unused riders end with the turn.
+    // "Your next Attack this Yell": unused riders end with the turn, and so do the names of the bonuses its Attacks took.
     this.sp().riders = this.sp().riders.filter((rider) => rider.player !== player.id);
+    delete this.sp().attackBindings;
     // A Combo's riders on an Attack that never resolved end with the turn.
     for (const [id, entry] of Object.entries(this.sp().comboAttacks ?? {})) if (entry.player === player.id) delete this.sp().comboAttacks[id];
     delete this.sp().kataBonus[player.id];
@@ -539,6 +540,9 @@ export class SecondPrintingGame extends Game {
   /** The riders the player set up for "your next Attack this Yell" are taken by this Attack (a different card), as declared. */
   takeRiders(attacker, card, zone) {
     const riders = this.sp().riders.filter((rider) => rider.player === attacker.id && rider.sourceId !== card.instanceId);
+    // Each declaration starts unnamed: a card played again (a later turn, or back from the discard pile) did not use
+    // the bonus an earlier play of it took.
+    if (this.sp().attackBindings) delete this.sp().attackBindings[card.instanceId];
     if (!riders.length) return;
     this.sp().riders = this.sp().riders.filter((rider) => !riders.includes(rider));
     for (const rider of riders) {
@@ -840,7 +844,8 @@ export class SecondPrintingGame extends Game {
   }
 
   /** "Your Market purchase here costs N less, minimum M": the current Location's discounts for this Market card (the
-   * purchasePrice event, read without spending anything). Each one names itself on the plan when it lowers the price. */
+   * purchasePrice event, read without spending anything). Each one names itself on the plan when it lowers the price,
+   * with the Focus it actually took off (a minimum can leave less than its printed amount). */
   withSceneDiscounts(player, card, plan) {
     const location = this.currentLocation;
     const program = this.program(location);
@@ -848,12 +853,15 @@ export class SecondPrintingGame extends Game {
     const run = this.runFor(player, location, "passive", this.sceneContext(player, location, "purchasePrice", { eventCard: card }));
     let { price } = plan;
     const used = [];
+    const savings = [];
     for (const discount of scenePurchaseDiscounts(run, program, card)) {
       if (price <= discount.floor) continue;
-      price = Math.max(discount.floor, price - discount.amount);
+      const lowered = Math.max(discount.floor, price - discount.amount);
       used.push(discount.bind);
+      savings.push(price - lowered);
+      price = lowered;
     }
-    return used.length ? { ...plan, price, sceneDiscounts: used } : plan;
+    return used.length ? { ...plan, price, sceneDiscounts: used, sceneDiscountSavings: savings } : plan;
   }
 
   discountedPlan(player, card) {
@@ -892,7 +900,7 @@ export class SecondPrintingGame extends Game {
     // Paying the surcharge removes it.
     if (bought && plan.spSurcharges) this.sp().surcharges = this.sp().surcharges.filter((entry) => !plan.spSurcharges.some((paid) => paid.player === entry.player && paid.catalogId === entry.catalogId));
     // A completed paid purchase spends the Location discounts its price was worked out with (they hear it again).
-    if (bought && plan.price > 0) this.locationEvent("purchasePrice", player, { eventCard: card, purchaseCompleted: true, sceneDiscounts: plan.sceneDiscounts ?? [] });
+    if (bought && plan.price > 0) this.locationEvent("purchasePrice", player, { eventCard: card, purchaseCompleted: true, sceneDiscounts: plan.sceneDiscounts ?? [], sceneDiscountSavings: plan.sceneDiscountSavings ?? [] });
     // After the purchase and the Market's refill, the current Location hears it (the bought card is the event's card,
     // with the Location discounts it used by name).
     if (bought) this.locationEvent("purchase", player, { eventCard: card, sceneDiscounts: (plan.sceneDiscounts ?? []).filter(Boolean) });
@@ -2053,7 +2061,8 @@ export class SecondPrintingGame extends Game {
       /** A completed purchase spends the Location discount it was priced with (purchaseDiscount, purchasePrice); the log
        * names it when it lowered that price. */
       notePurchaseDiscount: (run, discount) => {
-        if ((run.ctx.sceneDiscounts ?? []).includes(discount.bind ?? null)) game.emitSceneEvent("scene-discount", { player: run.actorId, amount: discount.amount, card: run.ctx.eventCard?.catalogId ?? null });
+        const at = (run.ctx.sceneDiscounts ?? []).indexOf(discount.bind ?? null);
+        if (at >= 0) game.emitSceneEvent("scene-discount", { player: run.actorId, amount: run.ctx.sceneDiscountSavings?.[at] ?? discount.amount, card: run.ctx.eventCard?.catalogId ?? null });
       },
       occupiedHands: (id) => game.handsOccupied(seat(id)),
       /** A strike procedure (engine/strike-procedures.mjs): the game performs it. */

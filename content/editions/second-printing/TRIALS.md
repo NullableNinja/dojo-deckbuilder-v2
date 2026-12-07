@@ -386,7 +386,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-LOC-CORE-023 | Staff Birthday Party Room | Location | 1 · 2 · 1 | — |
 | DDB-LOC-CORE-026 | Equipment Locker Room | Location | 5 · 7 · 11 | — |
 | DDB-LOC-CORE-027 | Canteen Tray-Return Conveyor | Location | 0 · 1 · 1 | its conditions came up in 2 of 3 matches |
-| DDB-LOC-CORE-028 | Interior Zen Atrium | Location | 11 · 13 · 11 | — |
+| DDB-LOC-CORE-028 | Interior Zen Atrium | Location | 13 · 13 · 11 | — |
 | DDB-LOC-CORE-029 | Bamboo-Partition Design Studio | Location | 0 · 0 · 2 | its conditions came up in 1 of 3 matches |
 | DDB-LOC-CORE-031 | Janitorial Hydrotherapy Room | Location | 22 · 16 · 22 | — |
 | DDB-LOC-CORE-032 | Under-Desk Night Exchange | Location | 9 · 11 · 16 | — |

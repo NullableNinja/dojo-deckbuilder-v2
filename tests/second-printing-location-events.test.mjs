@@ -428,3 +428,45 @@ test("A scene event waits for its action and is dropped once its Location has le
   game.settleSceneEvents();
   assert.equal(me.focus, focus, "the Cage left play: its event is dropped");
 });
+
+test("Review: a bonus's name stays with the Attack that took it; the same card played again later did not use it", () => {
+  const game = newGame();
+  const me = toPhase(game, "Yell"); const them = game.opponentOf(me);
+  stageScene(game, PROCUREMENT);
+  equip(game, me.id, THUMBTACKS);
+  useScene(game, me);
+  settle(game);
+  them.def = 50; // the boosted strike is soaked: no Scene Change yet
+  const jab = give(game, me.id, JAB);
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  settle(game);
+  assert.ok(sceneIs(game, PROCUREMENT));
+  // A later turn: that same Jab, no bonus paid, now lands hard.
+  me.discard = me.discard.filter((card) => card !== jab); me.played = me.played.filter((card) => card !== jab);
+  game.hide(me);
+  nextOwnTurn(game, me);
+  them.def = 0; me.atk = 5;
+  me.hand.push(jab);
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  settle(game);
+  assert.ok(game.events.findLast((event) => event.type === "attack").damage >= 3);
+  assert.ok(sceneIs(game, PROCUREMENT), "a strike that did not use the bonus does not end the scene");
+});
+
+test("Review: the log names what a Location's discount actually took off (its minimum can leave less)", () => {
+  const game = newGame();
+  const me = toPhase(game, "Ascend");
+  stageScene(game, STAMP_ROOM);
+  const card = offer(game, COFFEE);
+  me.xp = 999; me.completedTasks.push(me.beltIndex + 1);
+  assert.ok(game.applyAction({ type: "promote", playerId: me.id }));
+  settle(game);
+  const printed = game.discountedPlan(me, card).price;
+  const paid = game.purchasePlan(me, card).price;
+  assert.ok(printed > paid, "the discount applies");
+  me.focus = 20;
+  assert.ok(game.applyAction({ type: "purchase", playerId: me.id, cardId: card.instanceId }));
+  settle(game);
+  const line = game.events.findLast((event) => event.type === "scene-discount");
+  assert.equal(line.amount, printed - paid, "the Focus it actually took off");
+});
