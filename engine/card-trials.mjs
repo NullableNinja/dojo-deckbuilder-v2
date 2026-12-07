@@ -102,6 +102,48 @@ function stageExhaustedItem(game, staged, reads) {
 }
 
 /**
+ * A Learned Combo whose choices need a rare state stages it the same way, once in each of seat 0's Yells: the opposing
+ * fighter gets the statuses its target must have (Inkfire's Ink Blot and Scorch), seat 0 equips an item of the type
+ * it chooses from its own Equipment when it has none (a Weapon to discard), and the hand gets an Attack with the tag its
+ * Attack must carry when it holds none (an Improvised Attack). Each staged card is a dealt card of the edition.
+ */
+function stageComboNeeds(game, staged, program, combo) {
+  const seat = game.players[0];
+  stageBlockingDefense(game, staged, combo?.comboWindow?.defenseTag);
+  const key = `needs:${game.round}:${game.turns}`;
+  if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
+  staged.add(key);
+  const dealt = (test) => game.data.cards.find((card) => card.edition === "second-printing" && test(card));
+  for (const op of programOperations(program)) {
+    const options = op.options ?? {};
+    const opponent = game.opponentOf(seat);
+    if (options.operation === "select" && options.owner === "opponent" && opponent) for (const status of options.filter?.withStatuses ?? []) if (!game.statusStacks(opponent, status)) game.giveStatus(opponent, status, 1);
+    const type = options.operation === "select" && options.from === "ownEquipped" ? options.filter?.actualType : null;
+    if (type && !seat.equipment.some((card) => card.subtype === type || card.designType === type)) {
+      const item = dealt((card) => (card.subtype === type || card.designType === type) && game.handsOccupiedBy(card) <= game.freeHands(seat));
+      if (item) { const instance = game.cardInstance(item); seat.equipment.push(instance); seat.played.push(instance); }
+    }
+    const tag = options.operation === "playPhysicalAttack" ? options.filter?.actualTag : null;
+    if (tag && !seat.hand.some((card) => card.tags?.includes(tag))) {
+      const attack = dealt((card) => card.subtype === "Attack" && card.tags?.includes(tag));
+      if (attack) seat.hand.push(game.cardInstance(attack));
+    }
+  }
+}
+
+/** A Combo answering a Block by a Defense of one tag (a Dodge) needs that Defense in hand on the opponent's turn: one
+ * dealt Defense with the tag for each zone, once in each of the opponent's turns. */
+function stageBlockingDefense(game, staged, tag) {
+  const key = `defense:${game.round}:${game.turns}`;
+  if (!tag || game.activePlayer === 0 || staged.has(key)) return;
+  staged.add(key);
+  const seat = game.players[0];
+  const defenses = game.data.cards.filter((card) => card.edition === "second-printing" && card.subtype === "Defense" && card.tags?.includes(tag));
+  const zones = new Set();
+  for (const card of defenses) if (!zones.has(card.zone)) { zones.add(card.zone); seat.hand.push(game.cardInstance(card)); }
+}
+
+/**
  * A Location that answers an event only a few cards cause stages that cause, the same way: a completed Learned Combo
  * (comboComplete) or an Equipment exhaust cost (equipmentExhaust) needs a Learned Combo in seat 0's slot, with its
  * Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one. Null for any other Location.
@@ -137,6 +179,7 @@ export function trialMatch(createGame, card, seed) {
       const eventsBefore = game.events.length;
       if (combo) refillMomentum(game, combo);
       if (reads.length) stageExhaustedItem(game, staged, reads);
+      if (card.subtype === "Learned Combo") stageComboNeeds(game, staged, game.program(card), card);
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
       if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;

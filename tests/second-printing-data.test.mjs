@@ -33,7 +33,15 @@ test("coverage adds up, and a card only counts as running when nothing blocks it
   // program, and what the card itself prints about it: keyword limits, a Learned Combo's window and completeness), and
   // for a Boss piece, when the Boss host reaches every operation.
   const byId = new Map(cards.map((card) => [card.catalogId, card]));
-  for (const card of coverage.cards) {
+  // A retained starter with no Technique effect runs as the core rule that names it (Bad Habit: the canonical economy's
+  // once-a-Yell discard for 1 Focus), dealt in the canonical starter deck.
+  const definition = JSON.parse(readFileSync(new URL("../content/dojo-game.json", import.meta.url), "utf8")).definition;
+  for (const card of coverage.cards.filter((entry) => entry.coreRule)) {
+    assert.equal(effects[card.catalogId], undefined, card.catalogId);
+    assert.equal(definition.economy[card.coreRule.replace(/^economy\./, "")]?.catalogId, card.catalogId, card.catalogId);
+    assert.ok(definition.starterDeck.some((entry) => entry.catalogId === card.catalogId), card.catalogId);
+  }
+  for (const card of coverage.cards.filter((entry) => !entry.coreRule)) {
     const missing = effects[card.catalogId] ? programReasons(byId.get(card.catalogId), effects[card.catalogId]) : ["no program"];
     if (card.status === "runs") assert.deepEqual(missing, [], card.catalogId);
     if (card.status === "blocked") { assert.ok(missing.length > 0, card.catalogId); assert.deepEqual(card.blockers, missing, card.catalogId); }

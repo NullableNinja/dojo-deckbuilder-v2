@@ -265,7 +265,7 @@ const CHOICE_TITLE: Record<string, string> = {
   "card-movement": "Choose a card", "cycle-discard-draw": "Discard to draw?", "deck-look": "Choose from the revealed cards",
   "discard-or-destroy": "Discard or destroy", "equipment-toggle": "Choose Equipment", "hit-choice": "Choose the hit effect",
   "incoming-attack-choice": "Answer the incoming Attack", "zone-choice": "Choose a zone", structured: "Resolve the printed effect",
-  "sp-declare-use": "Use an item as you attack?",
+  "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?",
 };
 
 export function choiceTitle(pending: EnginePending) {

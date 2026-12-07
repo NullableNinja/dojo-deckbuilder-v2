@@ -23184,8 +23184,85 @@
         "Validate both physical targets; bottom the completed Kata as the mandatory payment, then return the recorded discarded Attack to hand, never from Scrap/supply.",
         "Arm Flow on the source fighter's next actual Attack this Yell; consume on that declaration or expire at Hide. That enhanced Attack inherits Combo provenance; the normal once/turn first-Flow draw cap still applies."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "lesson",
+            "owner": "self",
+            "from": "playArea",
+            "filter": {
+              "actualType": "Kata",
+              "movable": true
+            },
+            "min": 1,
+            "max": 1,
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "bottomDeck",
+          "target": "self",
+          "nativeEffect": "core.moveCard",
+          "options": {
+            "bind": "lesson",
+            "from": "playArea",
+            "to": "deckBottom",
+            "order": "controller",
+            "mandatoryPayment": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "strike",
+            "owner": "self",
+            "from": "personalDiscard",
+            "filter": {
+              "actualType": "Attack",
+              "movable": true
+            },
+            "min": 1,
+            "max": 1,
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.moveCard",
+          "options": {
+            "operation": "moveCards",
+            "bind": "strike",
+            "from": "personalDiscard",
+            "to": "hand"
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "grantFlow",
+          "target": "self",
+          "duration": "nextAttackThisYell",
+          "options": {
+            "resolver": "nextActualAttackFlow",
+            "normalSharedFlowLimit": true,
+            "consumeOnAnyNextAttack": true,
+            "playerCatalogUnique": true,
+            "comboRoot": true
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Atomic play-area Kata payment and personal-discard Attack retrieval.",
         "One finite next-Attack Flow permission with Combo provenance and shared Flow-draw limit."
@@ -23193,7 +23270,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Made breathing-to-violence a concrete zone exchange; no remembered draw-origin sequence is required.",
@@ -25182,8 +25259,86 @@
         "Record both discarded instances and return each once to hand. A dual-tagged card cannot fill both selections.",
         "Arm Flow on the source fighter's next actual Attack this Yell, consumed at declaration or expired at Hide. Preserve shared card use limits and the normal first-Flow draw cap."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "palm",
+            "owner": "self",
+            "from": "personalDiscard",
+            "filter": {
+              "actualType": "Attack",
+              "actualTag": "Hand",
+              "movable": true
+            },
+            "min": 1,
+            "max": 1,
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "foot",
+            "owner": "self",
+            "from": "personalDiscard",
+            "filter": {
+              "actualType": "Attack",
+              "actualTag": "Kick",
+              "movable": true
+            },
+            "min": 1,
+            "max": 1,
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.moveCard",
+          "options": {
+            "operation": "moveCards",
+            "bind": "palm",
+            "from": "personalDiscard",
+            "to": "hand"
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.moveCard",
+          "options": {
+            "operation": "moveCards",
+            "bind": "foot",
+            "from": "personalDiscard",
+            "to": "hand"
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "grantFlow",
+          "target": "self",
+          "duration": "nextAttackThisYell",
+          "options": {
+            "resolver": "nextActualAttackFlow",
+            "normalSharedFlowLimit": true,
+            "consumeOnAnyNextAttack": true,
+            "playerCatalogUnique": true,
+            "comboRoot": true
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Two distinct filtered personal-discard selections.",
         "Finite next-Attack Flow registration with inherited suppression."
@@ -25191,7 +25346,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Kept the alternating-limb toolkit while eliminating sequence tracking and arbitrary extra Attack plays.",

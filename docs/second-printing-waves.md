@@ -208,6 +208,26 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Under-Desk Night Exchange, No-Parking Loading Dock, Assembly-Chair Storage Room, Vending-Machine Meditation Nook:
   539 cards run.
 
+  Card unlocks wave 3 (2026-12-07): **Learned Combos 16 -> 44 of 59, and Bad Habit**. A Combo now chooses your own
+  cards (`select` from hand, play area, discard pile or Equipment, by actual type and tag, ready, unbroken, permanent;
+  several selects never take the same card, and one is offered only when the later ones stay possible), a status you
+  have (decision 226), and "that many" (`snapshot`); it bottom-decks, discards, destroys, exhausts or moves what it chose,
+  draws "count + 1" and gains a count of Barrier (`boundOperationReasons` in `engine/combo-programs.mjs`). Its Combo
+  resolvers (`ultimate.v3.*`) are written out as those pieces (`engine/combo-compositions.mjs`): play a hand Attack with
+  riders, exhaust Weapons (by Hands; two at once), discard an Attack and a Consumable together, a target chosen by its
+  statuses (Wet Floor and able to take Laminate; Ink Blot and Scorch; Crumpled), route discarded Attacks (one reserved
+  until the Hide draw, the rest bottomed), "your next Attack this Yell" as the Combo's own (no Focus, no Momentum), "your
+  next played Defense before your next Hide gets +N Guard", reserve Defenses and keep 1 after the next Hide draw.
+  **Windows**: besides its own Yell, a Combo is offered in its own Ascend (a legal action between purchases), right after
+  its player's played Defense Blocks (a question asked before after-Block Reactions and the Reversal window; a Dodge's
+  Block where printed), and in that Reversal window ("Reversal with <Combo>": the Combo's Attack is the normal Reversal,
+  spends the once-a-round allowance, and earns no Momentum or Focus). Bought this Ascend is recorded by instance; a
+  discount may let the bought card go on top of the deck. Breathe In, Violence Out and Hands, Feet, Repeat were programmed
+  from their printed text (`redesign/combat-v3/combo-overrides.mjs`, synced into `published-models.json`). Bad Habit runs
+  as the core rule that names it (`economy.badHabitFocus`; coverage records `coreRule`). The trials stage what a Combo's
+  choices need (the target's statuses, an item to choose, an Attack with the printed tag, a Dodge in hand on the
+  opponent's turn). 568 cards run.
+
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
@@ -258,11 +278,13 @@ wave 4). Switching to the redesigned starters is a separate decision.
   Market prices and completed Combos). The rest wait on their own one-card resolvers and payment shapes (COVERAGE.md
   lists them); Municipal Budget Hearing Mat needs a payment made as part of a purchase (a purchase that asks a question
   before it completes).
-- **Learned Combos**: 16 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
-  Momentum. 10 have no program yet: Per My Last Elbow (replays an Attack), Blitzed Expectations (bounded multi-strike),
-  Blunt Force Seminar (ignore one named Armor), Breathe In, Violence Out and Hands, Feet, Repeat (a "next Attack this
-  Yell gains Flow" with Combo provenance), Head, Shoulders, Knees & Regret (a defender's choice mid-strike), and the
-  Reaction/Reversal-window Combos Appeal Denied, Catch and Release Program, Catch These Hands, Clock In, Block Out.
-  The 33 blocked ones wait on their windows (a Reaction, a Reversal, Ascend), on choices from the hand, discard or Equipment, on replaying an Attack from
-  the play area, on repeated strikes and on their own `ultimate.v3.*` resolvers.
+- **Learned Combos**: 44 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
+  Momentum. 8 have no program yet: Per My Last Elbow (replays an Attack), Blitzed Expectations (bounded multi-strike),
+  Blunt Force Seminar (ignore one named Armor), Head, Shoulders, Knees & Regret (a defender's choice mid-strike), Catch
+  These Hands (a Reversal at +2 per free Hand), and the Defense-commit window Combos Appeal Denied, Catch and Release
+  Program, Clock In, Block Out. 7 are blocked: I Meant To Do That (its target is outside the authoring contract), One-Two-
+  Oh-No (repeat a strike), Pointy End Forward (ignore and discard one chosen Armor), No, YOU Come Here (return the
+  attacker's Weapon; your Weapons add nothing), Not Today, Gravity (Flow on a Reversal: an owner question), Purchase
+  Order of Pain (swap a bought Weapon in outside the Initiate), Three-Piece, No Biscuit (a "may use their Power instead"
+  choice at declaration, which a strike cannot wait for).
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

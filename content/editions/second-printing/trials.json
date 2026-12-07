@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "pass": 529,
-  "not wired": 65
+  "pass": 557,
+  "not wired": 37
  },
  "cards": [
   {
@@ -1782,9 +1782,13 @@
    "catalogId": "DDB-CMB-CORE-008",
    "name": "Breathe In, Violence Out",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 2 of 3 matches",
+   "plays": [
+    1,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-009",
@@ -1851,11 +1855,11 @@
    "name": "Empty Hands, Full Problems",
    "type": "Learned Combo",
    "verdict": "pass",
-   "reason": "its conditions came up in 2 of 3 matches",
+   "reason": "",
    "plays": [
-    0,
-    2,
-    3
+    3,
+    3,
+    5
    ]
   },
   {
@@ -1886,9 +1890,13 @@
    "catalogId": "DDB-CMB-CORE-018",
    "name": "Hands, Feet, Repeat",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-019",
@@ -1922,25 +1930,37 @@
    "catalogId": "DDB-CMB-CORE-022",
    "name": "Improvised Curriculum",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from ownEquipped; discard from ownEquipped; discard option bind, to, mandatoryPayment, preserveCondition",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    3,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-023",
    "name": "Inner Peace Was a Mistake",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from hand,playArea; moveCards shape",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    2,
+    3
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-024",
    "name": "Kata-lytic Converter",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "bottomDeck from hand,playArea; bottomDeck option bind, to, mandatoryPayment; choice operation select from hand,playArea; native effect core.moveCard",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    2,
+    6
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-025",
@@ -1970,16 +1990,20 @@
    "catalogId": "DDB-CMB-CORE-027",
    "name": "Maximum Overdojo",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from ownEquipped; choice operation snapshot; exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear; playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    3,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-028",
    "name": "No, YOU Come Here",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "choice operation select from equipped; combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window; moveCards shape; playPhysicalAttack rider activate choice; playPhysicalAttack shape; playPhysicalAttack target recordedAttacker; playPhysicalAttack without a chosen target",
+   "reason": "choice operation select from equipped; moveCards shape; playPhysicalAttack rider activate choice",
    "plays": []
   },
   {
@@ -1987,7 +2011,7 @@
    "name": "Not Today, Gravity",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "bottomDeck option bind, to, mandatoryPayment; choice operation select from hand; combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window; native effect core.moveCard; playPhysicalAttack rider onAttackDeclared grantFlow; playPhysicalAttack shape; playPhysicalAttack target recordedAttacker; playPhysicalAttack without a chosen target",
+   "reason": "choice operation select from hand; playPhysicalAttack rider onAttackDeclared grantFlow",
    "plays": []
   },
   {
@@ -2002,17 +2026,25 @@
    "catalogId": "DDB-CMB-CORE-031",
    "name": "Panic Into Purpose",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "applyStatus option amountFrom, maxApplied; choice operation select from hand; choice operation snapshot; destroyJunk option bind, to, mandatoryPayment; draw amount; draw option amountFormula, min, max",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    3,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-032",
    "name": "Paperwork and Pain",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from personalDiscard; combo window Own Ascend, between completely resolved purchases; moveCards shape",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 2 of 3 matches",
+   "plays": [
+    1,
+    1,
+    0
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-033",
@@ -2049,32 +2081,8 @@
    "catalogId": "DDB-CMB-CORE-034",
    "name": "Pocket Snack Tactics",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "bottomDeck option bind, to, mandatoryPayment; choice operation select from hand; choice operation select from selfStatuses; native effect core.moveCard; removeStatus amount; removeStatus option statusFrom, allStacks, preserveLaminateReapplicationLock",
-   "plays": []
-  },
-  {
-   "catalogId": "DDB-CMB-CORE-035",
-   "name": "Pointy End Forward",
-   "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation discardChosenArmorOnFirstHit; choice operation select from equipped; choice operation select from ownEquipped; exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear; playPhysicalAttack rider onAttackDeclared choice",
-   "plays": []
-  },
-  {
-   "catalogId": "DDB-CMB-CORE-036",
-   "name": "Purchase Order of Pain",
-   "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation procurementSwap; choice operation select from ownEquipped; choice operation select from personalDiscard; combo window Own Ascend, between completely resolved purchases",
-   "plays": []
-  },
-  {
-   "catalogId": "DDB-CMB-CORE-037",
-   "name": "Questionable Geometry",
-   "type": "Learned Combo",
    "verdict": "pass",
-   "reason": "its conditions came up in 1 of 7 matches",
+   "reason": "its conditions came up in 1 of 15 matches",
    "plays": [
     0,
     0,
@@ -2082,7 +2090,43 @@
     0,
     0,
     0,
-    2
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-035",
+   "name": "Pointy End Forward",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation discardChosenArmorOnFirstHit; choice operation select from equipped; playPhysicalAttack rider onAttackDeclared choice",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-036",
+   "name": "Purchase Order of Pain",
+   "type": "Learned Combo",
+   "verdict": "not wired",
+   "reason": "choice operation procurementSwap",
+   "plays": []
+  },
+  {
+   "catalogId": "DDB-CMB-CORE-037",
+   "name": "Questionable Geometry",
+   "type": "Learned Combo",
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    3,
+    4
    ]
   },
   {
@@ -2092,9 +2136,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    2,
     3,
-    6
+    3,
+    5
    ]
   },
   {
@@ -2113,81 +2157,129 @@
    "catalogId": "DDB-CMB-CORE-040",
    "name": "Rope-a-Dope-a-Dojo",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from personalDiscard; combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window; moveCards shape; playPhysicalAttack shape; playPhysicalAttack target recordedAttacker; playPhysicalAttack without a chosen target",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    1,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-041",
    "name": "Shell Company",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo window Reaction immediately after your played Defense Blocks, before its normal Reversal window; resolver ultimate.v3.reserveDefensesForNextHide",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    1,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-042",
    "name": "Shin Happens",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo window Normal Reversal window after your played Defense Blocks Low; resolver ultimate.v3.normalLowReversal",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    1,
+    0,
+    0
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-043",
    "name": "Stick Around",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-044",
    "name": "Swan Song",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.playHandAttack",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    2,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-045",
    "name": "Sweep Dreams",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.playHandAttack",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    2,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-046",
    "name": "The Full Tax Audit",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo window Own Ascend before purchase; resolver ultimate.v3.nextMarketDiscountAndTopdeck",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    4,
+    4,
+    9
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-047",
    "name": "Three Breaths, One Regret",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "native effect combat.dealDamage; native effect core.moveCard; resolver ultimate.v3.prepareNextAttack",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    3,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-048",
    "name": "Three Forms, No Refunds",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.routeDiscardAttacks",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    2,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-049",
    "name": "Three-Piece & Hydration",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.atomicHandCosts",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 7 matches",
+   "plays": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "unexercised": [
+    "activate discard",
+    "activate discard"
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-050",
@@ -2201,73 +2293,150 @@
    "catalogId": "DDB-CMB-CORE-051",
    "name": "Two Sticks, No Plan",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.dualWeaponDefenseRecovery",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 35 matches",
+   "plays": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-052",
    "name": "Weaponized Serenity",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.exhaustWeaponForSerenity",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-053",
    "name": "Wing It",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo window Reaction immediately after your played Defense Blocks",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    1,
+    6
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-054",
    "name": "Wrong Door, Right Elbow",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.playHandAttack",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-055",
    "name": "You Missed, Congratulations",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo window Reaction immediately after your played Dodge Defense Blocks; native effect core.moveCard; resolver ultimate.v3.returnBoundDodge",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-PPR-001",
    "name": "Slip and Seal",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.atomicStatusConversion",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    5,
+    9
+   ]
   },
   {
    "catalogId": "DDB-CMB-PPR-002",
    "name": "Inkfire",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.inkfireConversion",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    3,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-PPR-003",
    "name": "Carbon-Copy Bonfire",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.creaseToScorch",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    4,
+    7
+   ],
+   "unexercised": [
+    "activate removeStatus Crumpled",
+    "activate applyStatus Scorch",
+    "activate draw",
+    "activate discard"
+   ]
   },
   {
    "catalogId": "DDB-CMB-PPR-004",
    "name": "Paper Trail",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.optionalTrailAttackBottom",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    3,
+    4,
+    6
+   ],
+   "unexercised": [
+    "activate applyStatus Rush Order"
+   ]
   },
   {
    "catalogId": "DDB-CON-CORE-001",
@@ -2775,9 +2944,6 @@
     7,
     4,
     18
-   ],
-   "unexercised": [
-    "· modifyGuard"
    ]
   },
   {
@@ -4929,11 +5095,6 @@
     10,
     9,
     12
-   ],
-   "unexercised": [
-    "· choice",
-    "· modifyAttackPower",
-    "passive choice"
    ]
   },
   {
@@ -6042,9 +6203,6 @@
     10,
     7,
     23
-   ],
-   "unexercised": [
-    "· modifyAttackPower"
    ]
   },
   {
@@ -6471,9 +6629,6 @@
     10,
     7,
     23
-   ],
-   "unexercised": [
-    "· applyStatus Crumpled"
    ]
   },
   {

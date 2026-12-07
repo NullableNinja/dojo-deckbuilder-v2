@@ -41,6 +41,18 @@ const TYPES = {
 const STAT = { "ATK BONUS": "Attack Bonus", "ARMOR DEF": "Guard", "Armor DEF": "Guard", HANDS: "Hands", SLOT: "Slot", Slot: "Slot", QUALITY: "Quality", Quality: "Quality", Intensity: "Intensity", Exit: "Exit", MOMENTUM: "Momentum", WINDOW: "Window", Window: "Window", "Play limit": "Play limit", Disposal: "Disposal", HP: "HP", ATK: "ATK", DEF: "DEF", SPEED: "Speed", Speed: "Speed", "ATK / DEF": "ATK / DEF", "Reduce damage": "Reduce damage", Guard: "Guard", "HP Solo / Co-op": "HP Solo / Co-op", "Boss ATK+": "Boss ATK+" };
 const SKIP_RAIL = new Set(["BUY", "Power", "Zone"]);
 
+/**
+ * A retained starter with no Technique effect whose whole printed text is a core rule the engine runs: the authors
+ * mark it `mechanicallyRetainedCore` with an empty program, the canonical starter deck deals it, and a rule of the
+ * canonical definition names it (Bad Habit: `economy.badHabitFocus`, "discard 1 Bad Habit in your Yell for 1 Focus").
+ */
+const canonicalDefinition = JSON.parse(readFileSync("content/dojo-game.json", "utf8"));
+const coreRules = new Map(Object.entries(canonicalDefinition.definition.economy ?? {}).filter(([, rule]) => rule?.catalogId).map(([name, rule]) => [rule.catalogId, `economy.${name}`]));
+const starterDeck = new Set((canonicalDefinition.definition.starterDeck ?? []).map((entry) => entry.catalogId));
+/** The core rule a card's whole text is, or null. */
+const coreRuleOf = (model) => model.mechanicallyRetainedCore === true && (!Array.isArray(model.effectProgram) || !model.effectProgram.length)
+  && starterDeck.has(model.sourceCatalogId) ? coreRules.get(model.sourceCatalogId) ?? null : null;
+
 const errors = [];
 const extensions = {};
 const fail = (id, message) => errors.push(`${id}: ${message}`);
@@ -110,8 +122,9 @@ for (const model of models) {
   // The interpreter's own inspection decides: one unsupported clause blocks the card (engine/effect-program.mjs), and a
   // Boss piece also needs the Boss host to reach every operation (engine/boss-procedures.mjs).
   const blockers = program ? programReasons(card, program) : [];
-  const status = model.type === "Fighter" ? "locked" : !program ? "unprogrammed" : blockers.length ? "blocked" : "runs";
-  perCard.push({ catalogId, name: model.name, type: model.type, status, blockers, needs: Object.fromEntries(Object.entries(need).map(([kind, set]) => [kind, [...set].sort()])) });
+  const coreRule = program ? null : coreRuleOf(model);
+  const status = model.type === "Fighter" ? "locked" : !program ? (coreRule ? "runs" : "unprogrammed") : blockers.length ? "blocked" : "runs";
+  perCard.push({ catalogId, name: model.name, type: model.type, status, blockers, ...(coreRule ? { coreRule } : {}), needs: Object.fromEntries(Object.entries(need).map(([kind, set]) => [kind, [...set].sort()])) });
 }
 
 // The custom resolvers grouped by shape (a first pass by name, to plan Phase 4; each group is reviewed before coding).

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 539,
-    "blocked": 55,
-    "unprogrammed": 11,
+    "runs": 568,
+    "blocked": 29,
+    "unprogrammed": 8,
     "locked": 41
   },
   "byType": {
@@ -58,9 +58,9 @@
     },
     "Learned Combo": {
       "total": 59,
-      "runs": 16,
-      "blocked": 33,
-      "unprogrammed": 10,
+      "runs": 44,
+      "blocked": 7,
+      "unprogrammed": 8,
       "locked": 0
     },
     "Consumable": {
@@ -114,9 +114,9 @@
     },
     "Junk": {
       "total": 1,
-      "runs": 0,
+      "runs": 1,
       "blocked": 0,
-      "unprogrammed": 1,
+      "unprogrammed": 0,
       "locked": 0
     },
     "Weapon": {
@@ -129,75 +129,11 @@
   },
   "nextMostWanted": [
     {
-      "piece": "native effect core.moveCard",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "resolver location.v3.payCosts",
       "cardsBlocked": 5
     },
     {
-      "piece": "playPhysicalAttack shape",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "playPhysicalAttack without a chosen target",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "choice operation select from ownEquipped",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "moveCards shape",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "bottomDeck option bind, to, mandatoryPayment",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "playPhysicalAttack target recordedAttacker",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "choice operation select from hand",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "choice operation select from personalDiscard",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "resolver ultimate.v3.playHandAttack",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "choice operation select from hand,playArea",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "choice operation snapshot",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "choice operation select from equipped",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "combo window Own Ascend, between completely resolved purchases",
       "cardsBlocked": 2
     },
     {
@@ -225,23 +161,27 @@
       "cardsBlocked": 1
     },
     {
+      "piece": "playPhysicalAttack shape",
+      "cardsBlocked": 1
+    },
+    {
       "piece": "playPhysicalAttack target undefined",
       "cardsBlocked": 1
     },
     {
-      "piece": "discard from ownEquipped",
+      "piece": "playPhysicalAttack without a chosen target",
       "cardsBlocked": 1
     },
     {
-      "piece": "discard option bind, to, mandatoryPayment, preserveCondition",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "bottomDeck from hand,playArea",
+      "piece": "moveCards shape",
       "cardsBlocked": 1
     },
     {
       "piece": "playPhysicalAttack rider activate choice",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "choice operation select from hand",
       "cardsBlocked": 1
     },
     {
@@ -253,117 +193,127 @@
       "cardsBlocked": 1
     },
     {
+      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
+      "cardsBlocked": 1
+    },
+    {
       "piece": "playPhysicalAttack rider onAttackDeclared repeatStrike",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "applyStatus option amountFrom, maxApplied",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "destroyJunk option bind, to, mandatoryPayment",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "draw amount",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "draw option amountFormula, min, max",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "choice operation select from selfStatuses",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "removeStatus amount",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "removeStatus option statusFrom, allStacks, preserveLaminateReapplicationLock",
       "cardsBlocked": 1
     },
     {
       "piece": "choice operation discardChosenArmorOnFirstHit",
       "cardsBlocked": 1
+    },
+    {
+      "piece": "playPhysicalAttack rider onAttackDeclared choice",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "choice operation procurementSwap",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition attackHadFlowAtPlay",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition attackHasFlowAtPlay",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition attackZoneEqualsBinding",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "piercing option component, scope, firstOpportunity, requireCurrentLocation",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.collectSceneValues",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.simultaneousZoneChoices",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition consumableLegallyPreflighted",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent consumableUseCommit",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "heal option chooseFrom",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.afterBoundAction",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.countIfSourceEntryCurrent",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.replaceDefenseDiscard",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition legalLearnedComboFinishingAttackAnnounced",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.optionalEffects",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.costedPurchaseDiscount",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition boundCoverageCount",
+      "cardsBlocked": 1
     }
   ],
   "unlockOrder": [
     {
-      "piece": "resolver ultimate.v3.playHandAttack",
-      "finishes": 3,
-      "runnableAfter": 3
-    },
-    {
-      "piece": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
+      "piece": "choice operation procurementSwap",
       "finishes": 1,
-      "runnableAfter": 4
-    },
-    {
-      "piece": "resolver ultimate.v3.routeDiscardAttacks",
-      "finishes": 1,
-      "runnableAfter": 5
-    },
-    {
-      "piece": "resolver ultimate.v3.atomicHandCosts",
-      "finishes": 1,
-      "runnableAfter": 6
+      "runnableAfter": 1
     },
     {
       "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
       "finishes": 1,
-      "runnableAfter": 7
-    },
-    {
-      "piece": "resolver ultimate.v3.dualWeaponDefenseRecovery",
-      "finishes": 1,
-      "runnableAfter": 8
-    },
-    {
-      "piece": "resolver ultimate.v3.exhaustWeaponForSerenity",
-      "finishes": 1,
-      "runnableAfter": 9
-    },
-    {
-      "piece": "combo window Reaction immediately after your played Defense Blocks",
-      "finishes": 1,
-      "runnableAfter": 10
-    },
-    {
-      "piece": "resolver ultimate.v3.atomicStatusConversion",
-      "finishes": 1,
-      "runnableAfter": 11
-    },
-    {
-      "piece": "resolver ultimate.v3.inkfireConversion",
-      "finishes": 1,
-      "runnableAfter": 12
-    },
-    {
-      "piece": "resolver ultimate.v3.creaseToScorch",
-      "finishes": 1,
-      "runnableAfter": 13
-    },
-    {
-      "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
-      "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 2
     },
     {
       "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 3
     },
     {
       "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 4
     },
     {
       "piece": "resolver location.v3.costedPurchaseDiscount",
       "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 5
     }
   ],
   "contractExtensions": [
@@ -747,6 +697,13 @@
         "resolver": "location.v3.replaceTempoAttackBonus",
         "cards": [
           "DDB-LOC-CORE-042"
+        ]
+      },
+      {
+        "resolver": "nextActualAttackFlow",
+        "cards": [
+          "DDB-CMB-CORE-008",
+          "DDB-CMB-CORE-018"
         ]
       },
       {
@@ -4820,15 +4777,25 @@
       "catalogId": "DDB-CMB-CORE-008",
       "name": "Breathe In, Violence Out",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate"
+        ],
+        "actions": [
+          "bottomDeck",
+          "choice",
+          "grantFlow"
+        ],
+        "targets": [
+          "self"
+        ],
         "statuses": [],
         "conditions": [],
-        "resolvers": []
+        "resolvers": [
+          "nextActualAttackFlow"
+        ]
       }
     },
     {
@@ -5037,15 +5004,24 @@
       "catalogId": "DDB-CMB-CORE-018",
       "name": "Hands, Feet, Repeat",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate"
+        ],
+        "actions": [
+          "choice",
+          "grantFlow"
+        ],
+        "targets": [
+          "self"
+        ],
         "statuses": [],
         "conditions": [],
-        "resolvers": []
+        "resolvers": [
+          "nextActualAttackFlow"
+        ]
       }
     },
     {
@@ -5126,12 +5102,8 @@
       "catalogId": "DDB-CMB-CORE-022",
       "name": "Improvised Curriculum",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from ownEquipped",
-        "discard from ownEquipped",
-        "discard option bind, to, mandatoryPayment, preserveCondition"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5160,11 +5132,8 @@
       "catalogId": "DDB-CMB-CORE-023",
       "name": "Inner Peace Was a Mistake",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from hand,playArea",
-        "moveCards shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5186,13 +5155,8 @@
       "catalogId": "DDB-CMB-CORE-024",
       "name": "Kata-lytic Converter",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck from hand,playArea",
-        "bottomDeck option bind, to, mandatoryPayment",
-        "choice operation select from hand,playArea",
-        "native effect core.moveCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5270,13 +5234,8 @@
       "catalogId": "DDB-CMB-CORE-027",
       "name": "Maximum Overdojo",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from ownEquipped",
-        "choice operation snapshot",
-        "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
-        "playPhysicalAttack rider onAttackDeclared modifyAttackPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5305,12 +5264,8 @@
       "status": "blocked",
       "blockers": [
         "choice operation select from equipped",
-        "combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window",
         "moveCards shape",
-        "playPhysicalAttack rider activate choice",
-        "playPhysicalAttack shape",
-        "playPhysicalAttack target recordedAttacker",
-        "playPhysicalAttack without a chosen target"
+        "playPhysicalAttack rider activate choice"
       ],
       "needs": {
         "triggers": [
@@ -5333,14 +5288,8 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "bottomDeck option bind, to, mandatoryPayment",
         "choice operation select from hand",
-        "combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window",
-        "native effect core.moveCard",
-        "playPhysicalAttack rider onAttackDeclared grantFlow",
-        "playPhysicalAttack shape",
-        "playPhysicalAttack target recordedAttacker",
-        "playPhysicalAttack without a chosen target"
+        "playPhysicalAttack rider onAttackDeclared grantFlow"
       ],
       "needs": {
         "triggers": [
@@ -5395,15 +5344,8 @@
       "catalogId": "DDB-CMB-CORE-031",
       "name": "Panic Into Purpose",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus option amountFrom, maxApplied",
-        "choice operation select from hand",
-        "choice operation snapshot",
-        "destroyJunk option bind, to, mandatoryPayment",
-        "draw amount",
-        "draw option amountFormula, min, max"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5428,12 +5370,8 @@
       "catalogId": "DDB-CMB-CORE-032",
       "name": "Paperwork and Pain",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from personalDiscard",
-        "combo window Own Ascend, between completely resolved purchases",
-        "moveCards shape"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5488,15 +5426,8 @@
       "catalogId": "DDB-CMB-CORE-034",
       "name": "Pocket Snack Tactics",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option bind, to, mandatoryPayment",
-        "choice operation select from hand",
-        "choice operation select from selfStatuses",
-        "native effect core.moveCard",
-        "removeStatus amount",
-        "removeStatus option statusFrom, allStacks, preserveLaminateReapplicationLock"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5523,8 +5454,6 @@
       "blockers": [
         "choice operation discardChosenArmorOnFirstHit",
         "choice operation select from equipped",
-        "choice operation select from ownEquipped",
-        "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
         "playPhysicalAttack rider onAttackDeclared choice"
       ],
       "needs": {
@@ -5557,10 +5486,7 @@
       "type": "Learned Combo",
       "status": "blocked",
       "blockers": [
-        "choice operation procurementSwap",
-        "choice operation select from ownEquipped",
-        "choice operation select from personalDiscard",
-        "combo window Own Ascend, between completely resolved purchases"
+        "choice operation procurementSwap"
       ],
       "needs": {
         "triggers": [
@@ -5670,15 +5596,8 @@
       "catalogId": "DDB-CMB-CORE-040",
       "name": "Rope-a-Dope-a-Dojo",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from personalDiscard",
-        "combo window Declaration of your already-legal unused normal Reversal, before its Reaction Window",
-        "moveCards shape",
-        "playPhysicalAttack shape",
-        "playPhysicalAttack target recordedAttacker",
-        "playPhysicalAttack without a chosen target"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5701,11 +5620,8 @@
       "catalogId": "DDB-CMB-CORE-041",
       "name": "Shell Company",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo window Reaction immediately after your played Defense Blocks, before its normal Reversal window",
-        "resolver ultimate.v3.reserveDefensesForNextHide"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5727,11 +5643,8 @@
       "catalogId": "DDB-CMB-CORE-042",
       "name": "Shin Happens",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo window Normal Reversal window after your played Defense Blocks Low",
-        "resolver ultimate.v3.normalLowReversal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5757,10 +5670,8 @@
       "catalogId": "DDB-CMB-CORE-043",
       "name": "Stick Around",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5782,10 +5693,8 @@
       "catalogId": "DDB-CMB-CORE-044",
       "name": "Swan Song",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.playHandAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5807,10 +5716,8 @@
       "catalogId": "DDB-CMB-CORE-045",
       "name": "Sweep Dreams",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.playHandAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5837,11 +5744,8 @@
       "catalogId": "DDB-CMB-CORE-046",
       "name": "The Full Tax Audit",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo window Own Ascend before purchase",
-        "resolver ultimate.v3.nextMarketDiscountAndTopdeck"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5863,12 +5767,8 @@
       "catalogId": "DDB-CMB-CORE-047",
       "name": "Three Breaths, One Regret",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "native effect combat.dealDamage",
-        "native effect core.moveCard",
-        "resolver ultimate.v3.prepareNextAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5893,10 +5793,8 @@
       "catalogId": "DDB-CMB-CORE-048",
       "name": "Three Forms, No Refunds",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.routeDiscardAttacks"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5919,10 +5817,8 @@
       "catalogId": "DDB-CMB-CORE-049",
       "name": "Three-Piece & Hydration",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.atomicHandCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5971,10 +5867,8 @@
       "catalogId": "DDB-CMB-CORE-051",
       "name": "Two Sticks, No Plan",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.dualWeaponDefenseRecovery"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5996,10 +5890,8 @@
       "catalogId": "DDB-CMB-CORE-052",
       "name": "Weaponized Serenity",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.exhaustWeaponForSerenity"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6021,10 +5913,8 @@
       "catalogId": "DDB-CMB-CORE-053",
       "name": "Wing It",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo window Reaction immediately after your played Defense Blocks"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6044,10 +5934,8 @@
       "catalogId": "DDB-CMB-CORE-054",
       "name": "Wrong Door, Right Elbow",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.playHandAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6070,12 +5958,8 @@
       "catalogId": "DDB-CMB-CORE-055",
       "name": "You Missed, Congratulations",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo window Reaction immediately after your played Dodge Defense Blocks",
-        "native effect core.moveCard",
-        "resolver ultimate.v3.returnBoundDodge"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6099,10 +5983,8 @@
       "catalogId": "DDB-CMB-PPR-001",
       "name": "Slip and Seal",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.atomicStatusConversion"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6130,10 +6012,8 @@
       "catalogId": "DDB-CMB-PPR-002",
       "name": "Inkfire",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.inkfireConversion"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6156,10 +6036,8 @@
       "catalogId": "DDB-CMB-PPR-003",
       "name": "Carbon-Copy Bonfire",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.creaseToScorch"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -6184,10 +6062,8 @@
       "catalogId": "DDB-CMB-PPR-004",
       "name": "Paper Trail",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.optionalTrailAttackBottom"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -13892,8 +13768,9 @@
       "catalogId": "DDB-STA-CORE-001",
       "name": "Bad Habit",
       "type": "Junk",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
+      "coreRule": "economy.badHabitFocus",
       "needs": {
         "triggers": [],
         "actions": [],

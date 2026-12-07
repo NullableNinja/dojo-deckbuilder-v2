@@ -72,6 +72,13 @@ const ANY_ZONE = () => ({ trigger: 'onAttackDeclared', action: 'chooseZone', tar
 const ON_HIT = (conditions, ...then) => ({ trigger: 'onHit', action: 'conditional', target: 'source', conditions, limit: { per: 'action', max: 1 }, then });
 const FIRST_HIT = [{ kind: 'attackHit', value: true }, { kind: 'strikeOrdinal', value: 1 }];
 const ANY_HIT = [{ kind: 'attackHit', value: true }];
+// Your own cards a Combo chooses (engine/combo-programs.mjs isCardSelect), and the moves it makes with them.
+const PICK = (bind, from, filter) => Q('select', { bind, owner: 'self', from, filter: { ...filter, movable: true }, min: 1, max: 1, distinctInstances: true });
+const BOTTOM = (bind, from) => A('bottomDeck', 'self', undefined, { nativeEffect: 'core.moveCard', options: { bind, from, to: 'deckBottom', order: 'controller', mandatoryPayment: true } });
+const TO_HAND = (bind, from) => A('choice', 'self', undefined, { nativeEffect: 'core.moveCard', options: { operation: 'moveCards', bind, from, to: 'hand' } });
+// "Your next Attack this Yell gains Flow": consumed by that declaration, gone at the Hide; that Attack is the Combo's
+// (no Focus or Momentum), and the normal first-Flow draw cap still applies.
+const NEXT_ATTACK_FLOW = () => ({ trigger: 'activate', action: 'grantFlow', target: 'self', duration: 'nextAttackThisYell', options: { resolver: 'nextActualAttackFlow', normalSharedFlowLimit: true, consumeOnAnyNextAttack: true, playerCatalogUnique: true, comboRoot: true } });
 const AFTER = (...then) => ({ trigger: 'afterResolve', action: 'conditional', target: 'source', conditions: [{ kind: 'selectedActionFinished', value: true }], limit: { per: 'action', max: 1 }, then });
 // Conditions the Combos print: "If you have at least 2 unbroken permanent Equipment" and "with no Weapon equipped".
 const TWO_EQUIPMENT = { kind: 'equipmentCount', target: 'self', operator: '>=', value: 2 };
@@ -236,6 +243,8 @@ author('CORE-008', {
   example: 'Bottom a resolved Kata, retrieve a discarded Punch and then legally play it. It has Flow; its Focus/Momentum rewards are suppressed even though the returned card entered hand first.',
   identity: ['Breath Recycling', 'Selective Attack Recovery'], tags: ['Kata', 'Recursion', 'Flow'],
   operations: ['Atomic play-area Kata payment and personal-discard Attack retrieval.', 'One finite next-Attack Flow permission with Combo provenance and shared Flow-draw limit.'],
+  programCoverage: 'complete-proposed',
+  program: [PICK('lesson', 'playArea', { actualType: 'Kata' }), BOTTOM('lesson', 'playArea'), PICK('strike', 'personalDiscard', { actualType: 'Attack' }), TO_HAND('strike', 'personalDiscard'), NEXT_ATTACK_FLOW()],
   assessment: 'Made breathing-to-violence a concrete zone exchange; no remembered draw-origin sequence is required.',
 });
 
@@ -380,6 +389,8 @@ author('CORE-018', {
   example: 'Retrieve one Punch and a distinct Kick. A card tagged both Hand and Kick still counts as only one physical card and cannot satisfy the pair alone.',
   identity: ['Alternating-Limb Rehearsal', 'Typed Recursion'], tags: ['Hand', 'Kick', 'Recursion', 'Flow'],
   operations: ['Two distinct filtered personal-discard selections.', 'Finite next-Attack Flow registration with inherited suppression.'],
+  programCoverage: 'complete-proposed',
+  program: [PICK('palm', 'personalDiscard', { actualType: 'Attack', actualTag: 'Hand' }), PICK('foot', 'personalDiscard', { actualType: 'Attack', actualTag: 'Kick' }), TO_HAND('palm', 'personalDiscard'), TO_HAND('foot', 'personalDiscard'), NEXT_ATTACK_FLOW()],
   assessment: 'Kept the alternating-limb toolkit while eliminating sequence tracking and arbitrary extra Attack plays.',
 });
 

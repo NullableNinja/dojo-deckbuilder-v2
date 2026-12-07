@@ -63,8 +63,10 @@ test("Learned Combos: the ones whose choices, window and whole program the engin
   }
   const game = newGame();
   assert.ok([...game.market, ...game.marketDeck].every((card) => card.subtype !== "Learned Combo"), "no Combo in the Market");
-  // Wing It answers a Block, not the Yell: its window keeps it blocked.
-  assert.deepEqual(inspectCardProgram(packCard("DDB-CMB-CORE-053"), pack.programs["DDB-CMB-CORE-053"]), ["combo window Reaction immediately after your played Defense Blocks"]);
+  // Wing It answers a Block, not the Yell: its window is offered right after its player's Defense Blocks (wave 3).
+  assert.deepEqual(inspectCardProgram(packCard("DDB-CMB-CORE-053"), pack.programs["DDB-CMB-CORE-053"]), []);
+  // A window the engine does not offer keeps its Combo blocked.
+  assert.ok(inspectCardProgram({ ...packCard("DDB-CMB-CORE-053"), combo: { ...packCard("DDB-CMB-CORE-053").combo, activationWindow: "Opponent's Hide" } }, pack.programs["DDB-CMB-CORE-053"]).includes("combo window Opponent's Hide"));
   // Completed from their printed text this wave (they were partial: part of the printed payoff was missing).
   for (const id of ["DDB-CMB-CORE-005", "DDB-CMB-CORE-017", "DDB-CMB-CORE-015"]) assert.deepEqual(inspectCardProgram(packCard(id), pack.programs[id]), [], id);
 });

@@ -1,4 +1,5 @@
 import { LOCATION_COMPOSITIONS, LOCATION_PATTERNS } from "./location-compositions.mjs";
+import { COMBO_COMPOSITIONS } from "./combo-compositions.mjs";
 
 /**
  * Named compositions: many Second Printing resolvers are an exact combination of pieces the interpreter already runs
@@ -181,8 +182,9 @@ const COMPOSITIONS = {
   nextActualAttackBonus: (op, o) => op.action === "modifyAttackPower" && op.duration === "nextAttackThisYell" && exactly(o, { firstStrikeOnly: true, excludeSource: true, consumeOnAnyNextAttack: true })
     && { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), ...(op.conditions ? { conditions: op.conditions } : {}), options: { operation: "nextAttackRider", power: op.amount } },
   // "... to give your next Attack this Yell Flow."
-  nextActualAttackFlow: (op, o) => op.action === "grantFlow" && op.duration === "nextAttackThisYell" && exactly(o, { normalSharedFlowLimit: true, consumeOnAnyNextAttack: true, playerCatalogUnique: true })
-    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true } },
+  // (From a Learned Combo, "comboRoot": that Attack is the Combo's own, with no Focus or Momentum.)
+  nextActualAttackFlow: (op, o) => op.action === "grantFlow" && op.duration === "nextAttackThisYell" && (exactly(o, { normalSharedFlowLimit: true, consumeOnAnyNextAttack: true, playerCatalogUnique: true }) || exactly(o, { normalSharedFlowLimit: true, consumeOnAnyNextAttack: true, playerCatalogUnique: true, comboRoot: true }))
+    && { trigger: op.trigger, action: "choice", target: "self", options: { operation: "nextAttackRider", flow: true, ...(o.comboRoot ? { comboRoot: true } : {}) } },
   // "Your next Attack this Yell gets +1 first-strike Attack Power if it targets this fighter in a different zone;
   // otherwise the bonus is lost."
   nextAttackDifferentZoneSameTarget: (op, o) => op.action === "modifyAttackPower" && op.duration === "nextAttackThisYell" && exactly(o, { firstStrikeOnly: true, sourceZone: o.sourceZone, consumeOnAnyNextAttack: true }) && ["High", "Mid", "Low"].includes(o.sourceZone)
@@ -266,6 +268,8 @@ const COMPOSITIONS = {
     && choose(op, o.zones.map((zone) => ({ label: `Staple them ${zone}`, effects: [{ action: "applyStatus", target: "opponent", status: o.status, amount: o.amount, options: { zone } }] }))),
   // Locations: scene counts, scene changes, each player in turn, paid scene actions and card moves.
   ...LOCATION_COMPOSITIONS,
+  // Learned Combos: their own resolvers, as a Combo's native choices and plain operations.
+  ...COMBO_COMPOSITIONS,
 };
 
 /** "Apply Stapled ... Record High or Low for Stapled": the zone is chosen first and bound, then the status records it. */
