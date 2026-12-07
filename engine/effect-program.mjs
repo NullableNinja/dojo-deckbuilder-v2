@@ -17,7 +17,7 @@ export const PENDING = Object.freeze({ pending: true });
 import { plainProgram } from "./effect-compositions.mjs";
 import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
 import { BOSS_PROCEDURES, hostCardMoveReasons } from "./boss-procedures.mjs";
-import { BOSS_CONDITION_FIELDS, isBossCondition } from "./boss-conditions.mjs";
+import { BOSS_CONDITION_FIELDS, bossConditionReasons, isBossCondition } from "./boss-conditions.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -223,6 +223,7 @@ function inspectCondition(condition, reasons) {
   if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
   if (condition.kind === "noEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition noEquipment ${condition.value}`);
   if (condition.kind === "strikeRole" && !["attacker", "defender"].includes(condition.value)) reasons.push(`condition strikeRole ${condition.value}`);
+  if (isBossCondition(condition.kind)) reasons.push(...bossConditionReasons(condition));
   if (condition.kind === "locationEvent" && !KNOWN_LOCATION_EVENTS.has(condition.value)) reasons.push(`condition locationEvent ${condition.value}`);
   if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
 }
@@ -393,7 +394,9 @@ export function conditionsPass(run, conditions = []) {
       case "lastThreeAttackZonesDistinct": { const last = host.attackFacts(run.actorId).slice(-3); return last.length === 3 && new Set(last.map((fact) => fact.zone)).size === 3; }
       // The threshold is printed as `amount` or as `value`.
       case "actualStrikeHpLoss": return run.ctx.role === "defender" && compare(Number(run.ctx.damage) || 0, { operator: condition.operator, value: condition.amount ?? condition.value });
-      case "recordedTargetConscious": case "recordedAttackerConscious": case "recordedDefenderConscious": return compare(host.hp(targetId(run, "opponent")) > 0, condition);
+      case "recordedTargetConscious": return compare(host.hp(targetId(run, "opponent")) > 0, condition);
+      case "recordedAttackerConscious": return compare(host.hp(recordedFighterId(run, "recordedAttacker")) > 0, condition);
+      case "recordedDefenderConscious": return compare(host.hp(recordedFighterId(run, "recordedDefender")) > 0, condition);
       // "Permanent Equipment cards equipped": every card in the target's equipment.
       case "targetPermanentEquipmentCount": return compare(host.equipment(targetId(run, "opponent")).length, condition);
       case "targetControllerHandSizeAtDeclaration": return compare(host.targetHandAtDeclaration(run), condition);
@@ -410,7 +413,7 @@ export function conditionsPass(run, conditions = []) {
       }
       default:
         // A Boss condition is a fact of the Boss seat: a host that seats no Boss has none, so it never holds there.
-        if (isBossCondition(condition.kind)) return host.bossFact ? compare(host.bossFact(run, condition.kind), condition) : false;
+        if (isBossCondition(condition.kind)) return host.bossFact ? compare(host.bossFact(run, condition.kind, condition), condition) : false;
         throw new Error(`Unsupported condition ${condition.kind}`);
     }
   });
@@ -1184,6 +1187,18 @@ const opponentId = (run) => run.host.opponentId(run.actorId);
 const statusNameOf = (run, name) => run.host.statusName?.(name) ?? name;
 /** "Opponent": the fighter this resolution chose as its target (a Learned Combo's select), else the opponent. */
 const targetId = (run, target) => target === "opponent" ? run.bindings?.fighters?.target ?? opponentId(run) : run.actorId;
+/**
+ * The fighter a "recorded attacker / defender" selector or condition names: the attacker or defender of the event the
+ * effect hears, when the host records them (ctx.eventSeats); otherwise the effect's opponent (its recorded target).
+ */
+const RECORDED_SEATS = { recordedAttacker: "eventAttacker", recordedDefender: "eventDefender" };
+const recordedFighterId = (run, selector) => run.ctx.eventSeats?.[RECORDED_SEATS[selector]] ?? targetId(run, "opponent");
+/** An operation aimed at a recorded attacker or defender who is not the fighter on its side (the actor itself struck or
+ * was struck): it reaches no one, rather than landing on the other fighter. */
+const missesRecordedFighter = (run, op) => {
+  const selector = op.options?.targetFighter;
+  return Object.hasOwn(RECORDED_SEATS, selector ?? "") && recordedFighterId(run, selector) !== targetId(run, op.target);
+};
 /** Every fighter an operation lands on: each opposing active fighter for allOpponents, else the one target. */
 const targetIds = (run, target) => target === ALL_OPPONENTS ? run.host.opponentIds(run.actorId) : [targetId(run, target)];
 /** A starter card's kind comes from its stats and tags: Attack Power → Attack, Guard → Defense, the Kata and Junk tags. */
@@ -1954,6 +1969,7 @@ function step(run, task, queue) {
       return null;
     }
     case "applyStatus": {
+      if (missesRecordedFighter(run, op)) return null;
       if (op.options?.optional) {
         const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: `Apply ${op.status}?`, options: [{ index: 0, label: `Apply ${op.status}` }, { index: 1, label: "Not now" }] });
         if (picked === PENDING) return PENDING;
@@ -1970,7 +1986,7 @@ function step(run, task, queue) {
       break;
     }
     case "removeStatus": {
-      if (!wholeAttackOnce(run, op)) return null;
+      if (missesRecordedFighter(run, op) || !wholeAttackOnce(run, op)) return null;
       const subject = targetId(run, op.target);
       run.bindings.removed = { ...(run.bindings.removed ?? {}), [subject]: { ...(run.bindings.removed?.[subject] ?? {}), [op.status]: host.statusStacks(subject, op.status) } };
       const had = host.statusStacks(subject, op.status);
@@ -1985,7 +2001,7 @@ function step(run, task, queue) {
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false || op.options?.consciousOriginalSourceOnly)) host.heal(run.actorId, amount); break;
     case "loseHP": {
-      if (!wholeAttackOnce(run, op)) return null;
+      if (missesRecordedFighter(run, op) || !wholeAttackOnce(run, op)) return null;
       // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
       for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount); }
       break;

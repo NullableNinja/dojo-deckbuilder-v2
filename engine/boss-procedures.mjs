@@ -82,7 +82,8 @@ function exactly(required, optional = {}) {
   const accepts = (expected, value) => typeof expected === "function" ? expected(value) : sameJson(expected, value);
   return (op) => {
     const { procedure: _name, ...options } = op.options;
-    if (!describes(options) || op.then || op.else || op.conditions?.length) return false;
+    // A procedure carries no condition, branch or limit of its own: the conditional around it does.
+    if (!describes(options) || op.then || op.else || op.conditions?.length || op.limit) return false;
     const keys = Object.keys(options).filter((key) => !(key in DESCRIPTIVE));
     return Object.keys(required).every((key) => key in options && accepts(required[key], options[key]))
       && keys.every((key) => key in required || (key in optional && accepts(optional[key], options[key])));

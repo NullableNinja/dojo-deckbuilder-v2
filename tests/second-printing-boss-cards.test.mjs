@@ -439,3 +439,79 @@ test("every Boss card this test file covers runs; the ones it does not still say
   for (const id of COVERED) assert.equal(boss.find((card) => card.catalogId === id)?.status, "runs", id);
   for (const card of boss.filter((entry) => entry.status !== "runs")) assert.ok(card.blockers.length > 0, card.catalogId);
 });
+
+/**
+ * The same Boss cards under new IDs and names (programs unchanged) play the same seeded games: no Boss rule anywhere
+ * reads a card's ID or name. Card order is kept, so the seeded shuffles and Profile draws are the same; the log of the
+ * renamed game, mapped back, must equal the original's.
+ */
+test("renamed copies of every running Boss card (new IDs and names, same programs) play the same seeded games", () => {
+  const running = new Set(coverage.filter((card) => card.type.startsWith("Boss") && card.type !== "Boss Stage" && card.status === "runs").map((card) => card.catalogId));
+  const renames = [];
+  const rename = (card) => {
+    if (!running.has(card.catalogId)) return card;
+    const copy = { ...card, catalogId: card.catalogId.replace("-CORE-", "-COPY-"), id: `${card.id}-copy`, name: `${card.name} (Copy)` };
+    renames.push([copy.catalogId, card.catalogId], [copy.id, card.id], [copy.name, card.name]);
+    return copy;
+  };
+  const renamedPack = {
+    ...pack,
+    cards: pack.cards.map(rename),
+    programs: Object.fromEntries(Object.entries(pack.programs).map(([id, program]) => [running.has(id) ? id.replace("-CORE-", "-COPY-") : id, program])),
+  };
+  const keepRenamed = [...running].map((id) => id.replace("-CORE-", "-COPY-"));
+  const original = createSecondPrintingData(base, withFixtureBoss(pack, { size: LADDER.arsenal.size, keep: [...running], attacksOnly: true }).pack);
+  const renamed = createSecondPrintingData(base, withFixtureBoss(renamedPack, { size: LADDER.arsenal.size, keep: keepRenamed, attacksOnly: true }).pack);
+  assert.equal(renamed.cards.filter((card) => card.catalogId.includes("-COPY-")).length, running.size, "every renamed copy is dealt");
+  const mapBack = (text) => renames.reduce((out, [now, was]) => out.split(now).join(was), text);
+  for (const players of [1, 2]) for (const seed of [9, 31]) {
+    const play = (data) => new SecondPrintingBossGame(data, { seed, mode: "dojo-drama", players }).run({ policy: baselinePolicy, maxSteps: 100000 });
+    const was = play(original);
+    const now = play(renamed);
+    assert.ok(JSON.stringify(now.events).includes("-COPY-"), "the renamed cards are played");
+    assert.equal(mapBack(JSON.stringify(now.events)), JSON.stringify(was.events), `${players} player(s), seed ${seed}`);
+    assert.equal(now.winner, was.winner);
+  }
+});
+
+test("a Boss Rule aimed at the recorded attacker reaches the player who struck the Boss, never the player the Boss struck", () => {
+  const fixture = withFixtureBoss(pack, { size: LADDER.arsenal.size });
+  const courier = fixture.profiles[2];
+  const rule = [{ trigger: "afterResolve", action: "conditional", target: "self", conditions: [{ kind: "recordedAttackerConscious", operator: "==", value: true }],
+    then: [{ action: "applyStatus", target: "opponent", status: "Ink Blot", amount: 1, options: { targetFighter: "recordedAttacker" } }] }];
+  const data = createSecondPrintingData(base, { ...fixture.pack, programs: { ...fixture.pack.programs, [courier]: rule } });
+  assert.ok(data.byId.get(courier), "the rule is dealt");
+  const game = new SecondPrintingBossGame(data, { seed: 5, mode: "dojo-drama", stagePlan: ["rival"], bossProfiles: [courier] });
+  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null;
+  const [player] = game.humans();
+  player.def = 0; game.boss.def = 0;
+  bossStrikes(game, plainBossAttack(game));
+  assert.equal(game.statusStacks(player, "Ink Blot"), 0, "the Boss was the attacker: the rule reaches no one");
+  playerStrikes(game, playerAttack(game), "Mid");
+  assert.equal(game.statusStacks(player, "Ink Blot"), 1, "the player was the attacker");
+});
+
+test("a Boss Rule may leave and read any named player flag (the large-payment flag is one instance of it)", () => {
+  const fixture = withFixtureBoss(pack, { size: LADDER.arsenal.size });
+  const courier = fixture.profiles[2];
+  const flagging = (readFlag) => [
+    { trigger: "afterResolve", action: "conditional", target: "self", conditions: [{ kind: "eventIsCompletedPlayerMarketPurchase", operator: "==", value: true }],
+      then: [{ action: "conditional", target: "self", options: { procedure: "flagEventPlayerUntilHonor", automatic: true, descriptiveOnly: true, stacking: "replaceSameCatalogMarker", flag: "boughtSomething", expires: "nextHonor", scope: "player" } }] },
+    { trigger: "passive", action: "conditional", target: "self", conditions: [{ kind: "targetControllerHasFlag", flag: readFlag, operator: "==", value: true }],
+      then: [{ action: "modifyAttackPower", target: "source", amount: 1, options: { strike: "each", nativeEffect: "combat.modifyAttackPower" } }] },
+  ];
+  const bonusAfterPurchase = (readFlag) => {
+    const data = createSecondPrintingData(base, { ...fixture.pack, programs: { ...fixture.pack.programs, [courier]: flagging(readFlag) } });
+    if (!data.byId.get(courier)) return null;
+    const game = new SecondPrintingBossGame(data, { seed: 5, mode: "dojo-drama", stagePlan: ["rival"], bossProfiles: [courier] });
+    game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null;
+    const [player] = game.humans();
+    player.def = 0; game.boss.def = 0;
+    const before = bossBonus(game);
+    game.sourcesHearEvent(BOSS_EVENTS.marketPurchase, { player, card: game.data.cards.find((card) => card.subtype === "Kata"), paid: 1 });
+    return [before, bossBonus(game)];
+  };
+  assert.deepEqual(bonusAfterPurchase("boughtSomething"), [0, 1]);
+  assert.deepEqual(bonusAfterPurchase("somethingElse"), [0, 0], "another flag is not set");
+  assert.equal(bonusAfterPurchase(""), null, "a flag condition without a flag name is not dealt");
+});

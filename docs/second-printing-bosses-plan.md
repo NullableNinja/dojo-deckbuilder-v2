@@ -330,6 +330,21 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
 - **Differences from the plan above.** Profile 001 stays blocked (question 1). Technique 001 runs with the Stage card's
   Enrage (question 2). The groups were not committed one by one: the Boss cards need pieces from several groups at once,
   so part 1 is one commit (A, B, D and the C conditions the running cards use).
+- **Review (Dec 7).** No ID or name branching found; the First Printing digest and fingerprint are unchanged; coverage
+  regenerates with no change. Fixed and tested:
+  - *A Boss described by data needs no code.* A new test plays seeded solo and co-op games with every running Boss card
+    renamed (new catalog IDs and names, same programs) and checks that the event log, mapped back, is identical.
+  - *"Recorded attacker / defender" now means that fighter.* It used to mean "the event's other fighter", which is right
+    for today's cards (they use it only when a player struck or was struck) but would hit the wrong fighter for a
+    redesigned Boss Rule that reads the attacker of a Boss Attack. The host now records the event's attacker and
+    defender; the conditions read them, and a status, HP loss or removal aimed at a recorded fighter who is the Boss
+    itself reaches no one instead of landing on the player.
+  - *Player flags are generic.* `targetControllerHasFlag` (with a `flag` field) reads any flag that
+    `flagEventPlayerUntilHonor` leaves; `targetControllerHasLargeMarketPaymentFlag` is a named instance of it, so a
+    redesigned Boss can name its own flag without engine work.
+  - *A Boss procedure may not carry its own limit* (it would be checked but never spent); the conditional around it does.
+  - Left as is: "the solo Final Boss" for Technique 001 means the last stage of the planned ladder, the reading the seat
+    already uses for stage rules (question 2 is still open). `turnBegunThisRound` answers false during Honor.
 
 ---
 

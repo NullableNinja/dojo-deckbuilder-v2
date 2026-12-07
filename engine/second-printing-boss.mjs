@@ -104,7 +104,8 @@ function eventTriggers(type, event) {
 const heard = (run) => run.ctx.heard ?? {};
 const sum = (marks) => marks.reduce((total, mark) => total + mark.amount, 0);
 
-/** The value of each Boss condition (engine/boss-conditions.mjs), read from the seat and the event its sources hear. */
+/** The value of each Boss condition (engine/boss-conditions.mjs), read from the seat, the event its sources hear and the
+ * condition as printed. */
 const BOSS_FACTS = {
   hasFaceUpBossGuard: (game) => Boolean(game.boss.guardCard),
   faceUpBossGuardZone: (game) => game.guardRule(game.boss.guardCard)?.zone ?? null,
@@ -126,7 +127,8 @@ const BOSS_FACTS = {
   firstBossAttackBlockThisRound: (game) => game.roundFacts().bossAttacksBlocked === 1,
   eventIsCompletedPlayerMarketPurchase: (game, run) => heard(run).type === BOSS_EVENTS.marketPurchase,
   actualFocusPaidForEventPurchase: (game, run) => heard(run).paid ?? 0,
-  targetControllerHasLargeMarketPaymentFlag: (game, run) => game.hasFlag(run.bindings?.fighters?.target, LARGE_MARKET_PAYMENT),
+  targetControllerHasFlag: (game, run, condition) => game.hasFlag(run.bindings?.fighters?.target, condition.flag),
+  targetControllerHasLargeMarketPaymentFlag: (game, run) => BOSS_FACTS.targetControllerHasFlag(game, run, { flag: LARGE_MARKET_PAYMENT }),
 };
 for (const kind of BOSS_CONDITIONS) if (!BOSS_FACTS[kind]) throw new Error(`The Second Printing Boss host answers no Boss condition ${kind}`);
 
@@ -185,7 +187,7 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
     const game = this;
     return {
       ...super.host(),
-      bossFact: (run, kind) => BOSS_FACTS[kind](game, run),
+      bossFact: (run, kind, condition) => BOSS_FACTS[kind](game, run, condition),
       performProcedure: (run, options) => PERFORMED[options.procedure](game, run, options),
       moveHostCard: (run) => game.moveGuardToArsenalBottom(run),
     };
@@ -336,7 +338,7 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
     const role = event.attacker === boss ? "attacker" : event.defender === boss ? "defender" : null;
     // A strike's card is its Attack; any other event's card is the card it is about (played, bought, readied, placed).
     return { player: boss, opponent: other, attackCard: event.attacker ? event.card : null, eventCard: event.card ?? null, zone: event.zone ?? null, role, bossEvent: type,
-      heard: heardFacts, eventSeats: { eventPlayer: other?.id, eventDefender: event.defender?.id }, ...strike };
+      heard: heardFacts, eventSeats: { eventPlayer: other?.id, eventAttacker: event.attacker?.id, eventDefender: event.defender?.id }, ...strike };
   }
 
   // ---- The Boss's own strikes ------------------------------------------------------------------
@@ -350,7 +352,7 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
   joinOwnStrike(card, trigger, result) {
     const target = result.opponent ?? this.opponentOf(this.boss);
     const ctx = { player: this.boss, opponent: target, attackCard: card, zone: result.zone ?? null, role: "attacker", bossEvent: STRIKE_DECLARED,
-      heard: { type: STRIKE_DECLARED, attackerId: this.boss.id, defenderId: target?.id, zone: result.zone ?? null }, eventSeats: { eventPlayer: target?.id, eventDefender: target?.id } };
+      heard: { type: STRIKE_DECLARED, attackerId: this.boss.id, defenderId: target?.id, zone: result.zone ?? null }, eventSeats: { eventPlayer: target?.id, eventAttacker: this.boss.id, eventDefender: target?.id } };
     const joined = this.ongoingSources().map((source) => this.sourceHears(source, trigger, ctx));
     if (trigger === "onAttackDeclared") joined.push(this.bossAttackMarks());
     for (const added of joined) for (const key of STRIKE_TOTALS) if (added[key]) result[key] = (result[key] ?? 0) + added[key];
