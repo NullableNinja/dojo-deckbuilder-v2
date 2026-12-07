@@ -1,7 +1,6 @@
-// The #play setup desk's building blocks: the format switcher, the dice button, fighter tiles, the fight card with
-// Belt-gated powers, saved teams and the match-settings dialog. Presentation only: SetupView (playtest.tsx) owns the
-// choices and starts the match.
-import { useModalDialog } from "./modal-dialog";
+// The #play desk's building blocks (the three-step desk, app/play-stepper.tsx): the dice button, fighter tiles, the
+// fight card with Belt-gated powers, saved teams, switches and segmented choices. Presentation only: SetupView
+// (playtest.tsx) owns the choices and starts the match.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { artistUrl, fighterIllustrationUrl, type ArtCard } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
@@ -15,28 +14,6 @@ export type SetupMode = { id: string; title: string; players: string; fighters: 
 
 const stat = (fighter: SetupFighter, key: string) => Number.parseInt(String(fighter.stats[key] ?? 0), 10) || 0;
 export const fighterArt = (fighter: SetupFighter) => fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
-
-/** The four formats as one compact radio group (arrow keys move between them). */
-export function ModeSwitcher({ modes, value, onChange, numberFor }: { modes: SetupMode[]; value: string; onChange: (id: string) => void; numberFor: (id: string) => string }) {
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    const index = modes.findIndex((mode) => mode.id === value);
-    const next = modes[(index + keys[event.key] + modes.length) % modes.length];
-    onChange(next.id);
-    refs.current[modes.indexOf(next)]?.focus();
-  };
-  return <div className="play-mode-switch" role="radiogroup" aria-label="Game format" onKeyDown={onKey}>
-    {modes.map((mode, index) => {
-      const on = mode.id === value;
-      return <button type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} ref={(node) => { refs.current[index] = node; }} key={mode.id} data-mode={mode.id} className={on ? "is-on" : ""} onClick={() => onChange(mode.id)}>
-        <b>{numberFor(mode.id)}</b><span>{mode.title}</span><small>{mode.players}</small>
-      </button>;
-    })}
-  </div>;
-}
 
 /** The dice: a big, obvious way to let fate pick. Rolls for half a second unless motion is reduced. */
 export function RandomButton({ label, hint, onRoll, motion }: { label: string; hint: string; onRoll: () => void; motion?: string }) {
@@ -115,19 +92,6 @@ export function SavedTeams({ team, fighterById, available, onLoad }: { team: str
   </section>;
 }
 
-/** Match settings in a native modal dialog: focus stays inside, Escape closes, and focus returns to the opener. */
-export function SettingsDialog({ open, onClose, title, children, onReset }: { open: boolean; onClose: () => void; title: string; children: ReactNode; onReset?: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useModalDialog(ref, open);
-  return <dialog ref={ref} className="play-settings" aria-labelledby="play-settings-title" onClose={onClose} onClick={(event) => { if (event.target === ref.current) onClose(); }}>
-    <div className="play-settings__sheet">
-      <header><span className="play-label">Match settings</span><h2 id="play-settings-title">{title}</h2><button type="button" className="play-settings__close" onClick={onClose} aria-label="Close match settings">×</button></header>
-      <div className="play-settings__body">{children}</div>
-      <footer><span className="play-settings__saved" aria-live="polite">Changes save automatically</span>{onReset && <button type="button" className="button ghost" onClick={onReset}>Reset to defaults</button>}<button type="button" className="button primary" onClick={onClose}>Done</button></footer>
-    </div>
-  </dialog>;
-}
-
 /** A fighter you have not unlocked: a silhouette and how to earn it, nothing more. */
 export function MysteryTile({ fighter, hint, onReveal }: { fighter: SetupFighter; hint: string; onReveal: (hint: string) => void }) {
   return <button type="button" className="play-fighter play-fighter--mystery" aria-label={`Mystery fighter. ${hint}`} onClick={() => onReveal(hint)}>
@@ -146,17 +110,6 @@ export function SignatureAbility({ fighter }: { fighter: SetupFighter }) {
   </section>;
 }
 
-export type SettingsSummaryRow = { label: string; value: string; on?: boolean };
-
-/** The fight card's settings block: what this match will use, at a glance, and the way into the dialog. */
-export function SettingsSummary({ rows, onOpen }: { rows: SettingsSummaryRow[]; onOpen: () => void }) {
-  return <section className="play-settings-card" aria-label="Match settings">
-    <header><span className="play-settings-card__icon" aria-hidden="true"><i /><i /><i /></span><span>Match settings</span><button type="button" onClick={onOpen} aria-haspopup="dialog">Edit</button></header>
-    <dl>{rows.map((row) => <div key={row.label} className={row.on === false ? "is-off" : row.on ? "is-on" : ""}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
-  </section>;
-}
-
-/** An on/off switch (role="switch"), 44px tall with its label. */
 /**
  * An on/off switch. `badge` names a scope (a printing). A `disabled` switch stays focusable (aria-disabled), so a
  * keyboard or screen-reader user still reaches its description, which says why it cannot be changed.

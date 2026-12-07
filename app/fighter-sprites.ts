@@ -134,9 +134,6 @@ export function spritesFor(card: ArtCard | null | undefined): FighterSprites {
   return (card && SPRITES[slugOf(card)]) || { poses: {}, unmatched: [] };
 }
 
-export function hasSprites(card: ArtCard | null | undefined) {
-  return Object.keys(spritesFor(card).poses).length > 0;
-}
 
 /** The image for a fighter in a pose: the drawn pose, else its closest drawn substitute, else the portrait. */
 export function resolveSprite(card: ArtCard, pose: PoseId): ResolvedSprite {
@@ -160,8 +157,6 @@ export function resolveSprite(card: ArtCard, pose: PoseId): ResolvedSprite {
   return { url: fighterIllustrationUrl(card), source: "portrait", pose: null };
 }
 
-export const poseName = (pose: PoseId | null) => POSES.find((entry) => entry.id === pose)?.name
-  ?? (pose ? pose.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase()) : "Portrait");
 
 /** What just happened to one fighter, as the mat sees it. */
 export type PoseMoment = {

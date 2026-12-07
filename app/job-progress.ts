@@ -45,7 +45,6 @@ export const jobsForClient = (progress: JobProgress, fighterId: string) => progr
 export const jobsByFighter = (progress: JobProgress, fighterId: string) => progress.completions.filter((entry) => entry.fighters.includes(fighterId)).length;
 export const trusts = (progress: JobProgress, fighterId: string) => jobsForClient(progress, fighterId) >= TRUST_JOBS;
 export const completedOnDay = (progress: JobProgress, day: string) => new Set(progress.completions.filter((entry) => entry.day === day).map((entry) => entry.contractId));
-export const ledgerIds = (progress: JobProgress) => new Set(progress.completions.map((entry) => entry.contractId));
 
 // ---------- Store ----------
 export function readJobProgress(clientOf?: (contractId: string) => string): JobProgress {

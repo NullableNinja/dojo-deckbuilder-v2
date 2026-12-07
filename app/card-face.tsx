@@ -32,7 +32,6 @@ const CAST = new Map(Object.entries(castModules).map(([path, url]) => [path.spli
 const CAST_FILE: Record<string, string> = { "ILL-ALICE": "alice", "ILL-BOB": "bob", "ILL-DUMMY": "dummy", "ILL-FORM": "form" };
 
 export const hasFinishedArt = (card: Pick<FaceCard, "catalogId">) => ART.has(card.catalogId);
-export const finishedArtUrl = (card: Pick<FaceCard, "catalogId">) => ART.get(card.catalogId);
 
 const FAMILY: Record<string, string> = {
   Attack: "attack", Defense: "defense", Kata: "kata", Consumable: "consumable", Weapon: "weapon", Armor: "armor", Gear: "gear",

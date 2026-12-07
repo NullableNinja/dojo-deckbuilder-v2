@@ -10,7 +10,7 @@ import {
   type ActId, type Box, type CondFacts, type StoryCampaign,
 } from "./story-mode-data.ts";
 import {
-  FINALE, FINALE_SCENES, claimBox, codaDinner, codaPanels, contestBox, finaleRecordLine, finaleRuling, postCreditsBoxes, victoryBoxes,
+  FINALE, FINALE_SCENES, claimBox, codaDinner, codaPanels, contestBox, finaleRecordLine, postCreditsBoxes, victoryBoxes,
 } from "./story-finale.ts";
 import type { Facts, StoryProgress } from "./story-mode-types.ts";
 

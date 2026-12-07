@@ -40,9 +40,9 @@ const NEEDS_NO_ID = new Set(["daily", "orientation"]);
  */
 export function EventVerdict({ game, setup, human, decisions, held = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean }) {
   const kind = setup.event?.kind;
-  const id = setup.event?.id ?? "";
   // The mat has already noted this result (app/finished-bouts.ts), so it survives a verdict that fails to load.
   const verdict = kind ? VERDICTS[kind] : undefined;
-  if (!verdict || (!setup.event?.id && !NEEDS_NO_ID.has(kind!))) return null;
-  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "", held })}</>;
+  const id = setup.event?.id ?? "";
+  if (!verdict || (!id && !NEEDS_NO_ID.has(kind!))) return null;
+  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id, held })}</>;
 }

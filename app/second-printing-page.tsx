@@ -5,7 +5,7 @@
 // (content/editions/second-printing/runtime.json, written by the build) is the list of cards that run.
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { CardFace, familyOf, hasFinishedArt, RulesText, type FaceCard } from "./card-face";
+import { CardFace, familyOf, hasFinishedArt, type FaceCard } from "./card-face";
 import { careerStore, economy, TICKET } from "./career";
 import { useCareer } from "./use-career";
 import { PackCeremony } from "./pack-ceremony";

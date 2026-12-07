@@ -8,7 +8,7 @@ import menuJson from "../content/card-forge.json" with { type: "json" };
 import { customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs";
 import { careerStore, economy, type CareerState } from "./career.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
-import { activeFive, fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
+import { fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
 
 type ForgePolicy = { activities: string[]; excluded: string[] };
 export const FORGE_FIVE_POLICY = (menuJson as unknown as { forgeFive: ForgePolicy }).forgeFive;
@@ -95,8 +95,6 @@ export function currentForgeFive(): ForgeFiveHand {
   catch { return NO_FORGE_FIVE; }
 }
 
-/** How many of the binder's Forge Five are in open slots. */
-export const fiveInPlay = (binder: Binder, slots: ForgeSlots) => activeFive(binder, slots.open).length;
 
 // ---------- After the match ----------
 

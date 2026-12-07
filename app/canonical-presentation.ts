@@ -1,7 +1,6 @@
 import cardsJson from "./data/cards.json";
 import rulesJson from "./data/rules.json";
 import gameDefinitionJson from "./data/game-definition.json";
-import rulesProjectionJson from "./data/rules-projection.json";
 
 type RuleBlock =
   | { kind: "paragraph"; text: string }
@@ -45,8 +44,6 @@ const cards = (cardsJson as unknown as { cards: CardEntry[] }).cards;
 const gameDefinition = gameDefinitionJson as unknown as GameDefinition;
 
 export const HAND_SIZE = gameDefinition.turn.handSize;
-export const STARTING_HP = gameDefinition.mode.startingHp;
-export const BLACK_BELT_XP = gameDefinition.progression.belts.find((belt) => belt.id === "black")?.xp ?? 0;
 export const CANONICAL_RULES = rawRules satisfies RuleData;
 
 const rules = CANONICAL_RULES;
@@ -121,12 +118,6 @@ export const PHASES = phaseTable.slice(1).map((row) => {
   };
 });
 
-export const PHASE_RULES = (gameDefinition.turn.phaseRules ?? []).map((phase) => ({
-  ...phase,
-  actions: phase.actions ?? [],
-  automatic: phase.automatic ?? [],
-}));
-export const CANONICAL_RULES_PROJECTION = rulesProjectionJson;
 
 export const PHASE_DETAILS = PHASES.map((phase) => {
   const current = phaseSection(phase.name);
@@ -175,8 +166,6 @@ export const GAME_MODES = modeTable.slice(1).map((row) => {
   };
 }).sort((a, b) => MODE_ORDER.indexOf(a.id) - MODE_ORDER.indexOf(b.id));
 
-export const QUICKSTART_CANONICAL_SUMMARY = paragraphs(section(4, "quickstart")?.content);
-export const VICTORY_CONDITIONS = bullets(section(3, "victory-conditions")?.content);
 
 export const COMBAT_SEQUENCE = paragraphs(section(8, "attack-sequence")?.content).map(stripStepNumber);
 export const COMBAT_FORMULA_TEXT = allTableCells(section(8, "final-combat-formula")?.content)
@@ -196,7 +185,3 @@ export const TABLE_JUDGE_STEPS = TABLE_JUDGE_PROCEDURE.split(/(?<=[.!?])\s+/).fi
 
 const defensePracticeBlocks = section(7, "defense-practice")?.content;
 export const DEFENSE_PRACTICE_SUMMARY = [paragraphs(defensePracticeBlocks)[0], ...bullets(defensePracticeBlocks).slice(0, 2)].filter(Boolean).join(" ");
-const multipleAttackRule = bullets(section(8, "multiple-attacks")?.content)[0] ?? "";
-const marketRefillRule = bullets(section(10, "the-shared-market")?.content).find((text) => text.startsWith("After each purchase")) ?? "";
-const quickDuelRule = paragraphs(section(3, "quick-duel")?.content)[0] ?? "";
-export const CURRENT_RULE_HIGHLIGHTS = [multipleAttackRule, DEFENSE_PRACTICE_SUMMARY, marketRefillRule, quickDuelRule].filter(Boolean);

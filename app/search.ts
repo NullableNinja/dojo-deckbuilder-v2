@@ -279,4 +279,3 @@ export const groupSearchResults = (results: SearchResult[]) => SEARCH_GROUP_ORDE
   .map((type) => ({ type, results: results.filter((result) => result.type === type) }))
   .filter((group) => group.results.length > 0);
 
-export const searchResultRank = (result: SearchResult, query: string) => resultRank(result, normalizeSearchQuery(query));

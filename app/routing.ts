@@ -374,4 +374,3 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
   }
 };
 
-export const activePageForRoute = (route: SiteRoute): SitePage => route.page;

@@ -2,7 +2,6 @@
 // A convenience only: the table option they produce is recorded in each game's setup, so saves and replays never
 // depend on this storage.
 import registry from "../content/experimental/experiments.json" with { type: "json" };
-import type { TableOptions } from "./engine-session.ts";
 
 /** `visuals`: look-and-feel tests. They change only how the mat looks, so they never enter the engine's table option. */
 export type ExperimentSettings = { modules: string[]; exclude: string[]; visuals: string[] };
@@ -35,13 +34,6 @@ export function saveExperimentSettings(settings: ExperimentSettings) {
   try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* storage blocked: the switches last for this visit */ }
 }
 
-/** How many test updates are switched on, rules and look-and-feel together. */
-export const experimentsOnCount = (settings: ExperimentSettings) => settings.modules.length + settings.visuals.length;
 
 export const visualOn = (settings: ExperimentSettings, id: (typeof VISUAL_EXPERIMENTS)[number]["id"]) => settings.visuals.includes(id);
 
-/** The `experiments` table option for these switches, or undefined when nothing is on. */
-export function experimentsTableOption(settings: ExperimentSettings): TableOptions["experiments"] {
-  if (!settings.modules.length) return undefined;
-  return settings.exclude.length ? { modules: [...settings.modules], exclude: [...settings.exclude] } : { modules: [...settings.modules] };
-}

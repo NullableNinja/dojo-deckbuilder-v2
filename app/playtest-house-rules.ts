@@ -29,9 +29,6 @@ export const HOUSE_RULES = canonicalHouseRules;
 export const QUICK_DUEL_HOUSE_RULES = HOUSE_RULES.filter((rule) => rule.quickDuel.status === "supported");
 const QUICK_DUEL_HOUSE_RULE_IDS = new Set(QUICK_DUEL_HOUSE_RULES.map((rule) => rule.id));
 
-export function quickDuelHouseRuleForName(name: string) {
-  return HOUSE_RULES.find((rule) => rule.name === name) ?? null;
-}
 
 export function sanitizeQuickDuelHouseRuleIds(value: unknown) {
   if (!Array.isArray(value)) return [] as string[];

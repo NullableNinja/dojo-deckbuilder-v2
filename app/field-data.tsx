@@ -10,7 +10,6 @@ const DATA = fieldData as { generated: { games: number; note: string }; cards: R
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 const name = (id: string | null | undefined) => (id && clashCardByCatalogId(id)?.name) || "—";
 
-export function fieldDataFor(catalogId: string) { return DATA.cards[catalogId] ?? null; }
 
 export function FieldDataPanel({ catalogId }: { catalogId: string }) {
   const entry = DATA.cards[catalogId];

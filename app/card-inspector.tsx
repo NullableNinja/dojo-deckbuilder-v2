@@ -500,11 +500,3 @@ export function CardInspector(props: CardInspectorProps) {
   return <CardInspectorErrorBoundary onClose={props.onClose}><CardInspectorContent {...props} /></CardInspectorErrorBoundary>;
 }
 
-/**
- * Kept only so the obsolete compatibility loader still type-checks if it is
- * referenced by an old build. Current Library and Quick Duel surfaces mount
- * CardInspector directly and do not use this bridge.
- */
-export default function DeprecatedCardInspectorBridge() {
-  return null;
-}

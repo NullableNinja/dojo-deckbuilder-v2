@@ -145,12 +145,8 @@ export const ACTS = STORY.acts;
 export const ACT_IDS = ACTS.map((act) => act.id);
 export const CAMPAIGNS = STORY.campaigns;
 const CAMPAIGN_BY_ID = new Map(CAMPAIGNS.map((campaign) => [campaign.id, campaign]));
-const CAMPAIGN_BY_NODE = new Map(CAMPAIGNS.flatMap((campaign) => campaign.chapters.map((chapter) => [chapter.nodeId, campaign])));
 export const campaignById = (id: string) => CAMPAIGN_BY_ID.get(id) ?? null;
-export const campaignOfNode = (nodeId: string) => CAMPAIGN_BY_NODE.get(nodeId) ?? null;
 export const actById = (id: string) => ACTS.find((act) => act.id === id) ?? null;
-/** The act a campaign belongs to. */
-export const actOf = (campaignId: string): ActId | null => CAMPAIGN_BY_ID.get(campaignId)?.act ?? null;
 export const corkItem = (id: string) => STORY.corkboard.find((item) => item.id === id) ?? null;
 export const deskItem = (id: string) => STORY.deskItems.find((item) => item.id === id) ?? null;
 export const encounterCard = (id: string) => STORY.encounters.find((card) => card.id === id) ?? null;
