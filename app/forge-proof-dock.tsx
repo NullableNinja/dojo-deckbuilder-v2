@@ -4,7 +4,7 @@
 // editor. Tapping the thumbnail opens the full proof: the card at full size, its requisition slip and the printed
 // cards it is priced like, in the shared paper modal (focus trap, Escape, focus restored). From 861 px up the dock is
 // hidden by CSS and the sticky preview beside the editor does the same job.
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { faceFor, type ForgeDesign } from "./card-forge";
 import { DetailModal } from "./detail-modal";
@@ -24,9 +24,10 @@ export function ForgeProof({ design, pictures, eyebrow, onClose }: { design: For
 
 /** Once the card is filed: "Forge slots 1 of 1" and the next slot to earn ("Slot 2 at Clearance Level 5"), or null. */
 export type DockSlots = { line: string; next: string | null };
-type DockProps = { design: ForgeDesign; pictures: Record<string, string>; action: DockAction; pulse: string | undefined; fresh: boolean; slots: DockSlots | null };
+/** `filed`: the rubber stamp of a first save, landing on the dock while it shows. */
+type DockProps = { design: ForgeDesign; pictures: Record<string, string>; action: DockAction; pulse: string | undefined; fresh: boolean; slots: DockSlots | null; filed?: ReactNode };
 
-export function ForgeProofDock({ design, pictures, action, pulse, fresh, slots }: DockProps) {
+export function ForgeProofDock({ design, pictures, action, pulse, fresh, slots, filed }: DockProps) {
   const [open, setOpen] = useState(false);
   const face = faceFor(design, pictures);
   return <>
@@ -41,6 +42,7 @@ export function ForgeProofDock({ design, pictures, action, pulse, fresh, slots }
         {slots?.next && <small className="forge-dock-next">{slots.next}</small>}
       </div>
       <button type="button" className={`button primary forge-dock-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} onClick={action.onAct}>{action.label}</button>
+      {filed}
     </div>
     {open && <ForgeProof design={design} pictures={pictures} eyebrow="Card Forge · Proof" onClose={() => setOpen(false)} />}
   </>;

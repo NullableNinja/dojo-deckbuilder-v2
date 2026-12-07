@@ -49,7 +49,7 @@ export type SiteRoute =
   /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
   | { page: "kata"; edition?: Edition }
   | { page: "fieldtest" }
-  | { page: "forge"; code?: string }
+  | { page: "forge"; code?: string; tab?: "binder" }
   | { page: "save"; code?: string }
   | { page: "duel"; code?: string }
   | { page: "replay"; code?: string }
@@ -184,7 +184,8 @@ export function parseRoute(location: string): SiteRoute {
     case "campaigns": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "campaigns", fighterId } : { page: "campaigns" }; }
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
-    case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
+    // #forge/binder opens the binder; #forge/c/<code> is a short share link, #forge/<code> a full one.
+    case "forge": { if (parts[0] === "binder") return { page: "forge", tab: "binder" }; const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
     case "duel": { const code = nonEmpty(parts.join("/")); return code ? { page: "duel", code } : { page: "duel" }; }
     case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
@@ -224,7 +225,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "campaigns": return `#campaigns${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
     case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";
-    case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
+    case "forge": return route.tab ? `#forge/${route.tab}` : `#forge${route.code ? `/${route.code.split("/").map(encodePart).join("/")}` : ""}`;
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;

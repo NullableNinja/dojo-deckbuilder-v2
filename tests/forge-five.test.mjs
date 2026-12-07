@@ -1,11 +1,12 @@
 // The Forge Five (app/forge-five.ts): which matches add the player's starred forged cards to the Market, how many
-// slots a Clearance Level opens (content/packs.json forge-slot rewards), and what a finished match says about them.
+// slots a Clearance Level opens (content/packs.json forge-slot rewards). What a finished match says about them is
+// tests/forge-ledger.test.mjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { blankDesign, cleanDesign } from "../app/card-forge.ts";
 import { emptyBinder, saveDesign, toggleFive } from "../app/forge-binder.ts";
-import { FORGE_FIVE_POLICY, FORGE_MARKET, forgeFiveHand, forgeFiveReport, forgeFiveSentence, forgeFiveSitsOut, forgeSlots, nextSlotLine, slotsLine, withForgeFive, withForgeFiveOnMat } from "../app/forge-five.ts";
+import { FORGE_FIVE_POLICY, FORGE_MARKET, forgeFiveHand, forgeFiveSitsOut, forgeSlots, nextSlotLine, slotsLine, withForgeFive, withForgeFiveOnMat } from "../app/forge-five.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { economy } from "../app/career.ts";
 import { withEdition } from "../app/editions.ts";
@@ -100,13 +101,4 @@ test("every Play format with the Forge Five plays to the end, and either side ca
     for (let guard = 0; guard < 4000 && session.game.winner === null; guard += 1) session.stepBots(200);
     assert.notEqual(session.game.winner, null, `${setup.mode} finishes`);
   }
-});
-
-test("after the match: the receipt names the five and who bought them", () => {
-  const setup = { humanSeats: [0], table: { customCards: [{ catalogId: "FORGE-AAAAAAAA", name: "Stapler Parry" }, { catalogId: "FORGE-BBBBBBBB", name: "Jab" }, { catalogId: "FORGE-CCCCCCCC", name: "Brace" }], customCardPlacement: "market" } };
-  const events = [{ type: "purchase", player: 1, card: "FORGE-AAAAAAAA" }, { type: "purchase", player: 0, card: "FORGE-BBBBBBBB" }, { type: "purchase", player: 1, card: "FORGE-BBBBBBBB" }];
-  const lines = forgeFiveReport(setup, events);
-  assert.deepEqual(lines.map((line) => line.boughtBy), ["opponent", "both", null]);
-  assert.equal(forgeFiveSentence(lines), "Forge Five in the Market: Stapler Parry (bought by your opponent), Jab (bought by both of you), Brace (not bought)");
-  assert.deepEqual(forgeFiveReport({ ...setup, table: { customCards: setup.table.customCards } }, events), [], "the test bench is not the Forge Five");
 });

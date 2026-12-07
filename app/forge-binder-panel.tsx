@@ -1,12 +1,17 @@
 // The Card Forge's Binder page: every design kept on this device, without a limit. The Forge Five slots sit on top
 // (filled, empty, or waiting for a Clearance Level), then the designs, sorted and filtered, 48 at a time. A design is
 // opened by tapping its card, starred into the Forge Five with its ★ toggle, and removed with an Undo that waits on
-// this page. Binder tools export and import the binder as a file. While the binder is empty it offers the templates.
+// this page. Under each card its record strip (app/forge-ledger.ts) opens its Performance Review. Binder tools export
+// and import the binder as a file. While the binder is empty it offers the templates.
 import { useRef, useState } from "react";
 import { CardFace } from "./card-face";
 import { DetailModal } from "./detail-modal";
 import { BINDER_MATCH, costOf, faceFor, type ForgeDesign } from "./card-forge";
-import { activeFive, arrangeBinder, BINDER_FILTERS, BINDER_SORTS, fiveEntries, GRID_CHUNK, serialLabel, type Binder, type BinderEntry, type BinderFilter, type BinderSort, type Removal } from "./forge-binder";
+import { activeFive, arrangeBinder, BINDER_FILTERS, BINDER_SORTS, fiveEntries, GRID_CHUNK, serialLabel, type Binder, type BinderEntry, type BinderFilter, type BinderMeasures, type BinderSort, type Removal } from "./forge-binder";
+import { allEditions, earnedStamps, fieldStrip, type ForgeLedger } from "./forge-ledger";
+import { ForgePerformanceReview } from "./forge-review";
+import "./forge-stamps.css";
+import "./forge-record.css";
 import { nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
 import { ForgeStarters } from "./forge-rules-panel";
 
@@ -47,6 +52,7 @@ type BinderPanelProps = {
   slots: ForgeSlots;
   openUid: string | null;
   pictures: Record<string, string>;
+  ledger: ForgeLedger;
   removal: Removal | null;
   storedBytes: number;
   onOpen: (entry: BinderEntry) => void;
@@ -78,12 +84,16 @@ function BinderTools({ empty, storedBytes, onExport, onImport }: { empty: boolea
   </details>;
 }
 
-/** One design in the grid: open it, star it, remove it. */
-function BinderCard({ entry, open, inFive, pictures, onOpen, onToggleFive, onRemove }: { entry: BinderEntry; open: boolean; inFive: boolean; pictures: Record<string, string> } & Pick<BinderPanelProps, "onOpen" | "onToggleFive" | "onRemove">) {
+/** One design in the grid: open it, star it, remove it, and its record strip, which opens its Performance Review. */
+function BinderCard({ entry, open, inFive, pictures, ledger, onOpen, onToggleFive, onRemove, onReview }: { entry: BinderEntry; open: boolean; inFive: boolean; pictures: Record<string, string>; ledger: ForgeLedger; onReview: (entry: BinderEntry) => void } & Pick<BinderPanelProps, "onOpen" | "onToggleFive" | "onRemove">) {
   const name = entry.design.name;
+  const field = allEditions(ledger, entry.uid);
+  const stamps = earnedStamps(field);
   return <li className={open ? "is-open" : ""}>
     <button type="button" className="forge-binder-card" onClick={() => onOpen(entry)} aria-label={`Open ${name}, ${serialLabel(entry.serial)}`}><CardFace card={faceFor(entry.design, pictures)} finish={entry.design.foil ? "foil" : "plain"} size="sm" /></button>
     <span className="forge-serial" aria-hidden="true">{serialLabel(entry.serial)}</span>
+    {stamps.length > 0 && <span className="forge-binder-stamps">{stamps.slice(-2).map((stamp) => <span key={stamp.id} className="forge-pride-stamp" data-ink={stamp.ink}>{stamp.label}</span>)}</span>}
+    <button type="button" className={`forge-field-strip${field ? " has-record" : ""}`} onClick={() => onReview(entry)} aria-label={`Performance review of ${name}: ${fieldStrip(field)}`}>{fieldStrip(field)}</button>
     <span className="forge-binder-tools">
       <button type="button" className={`forge-star${inFive ? " is-on" : ""}`} aria-pressed={inFive} onClick={() => onToggleFive(entry)} aria-label={`${name} in the Forge Five`}><span aria-hidden="true">{inFive ? "★" : "☆"}</span> Five</button>
       <button type="button" className="button ghost forge-binder-remove" onClick={() => onRemove(entry)} aria-label={`Remove ${name} from the binder`}>Remove</button>
@@ -92,11 +102,17 @@ function BinderCard({ entry, open, inFive, pictures, onOpen, onToggleFive, onRem
 }
 
 export function ForgeBinderPanel(props: BinderPanelProps) {
-  const { binder, slots, openUid, pictures, removal, storedBytes, onOpen, onRemove, onUndo, onToggleFive, onMoveFive, onPlay, onStart, onExport, onImport } = props;
+  const { binder, slots, openUid, pictures, ledger, removal, storedBytes, onOpen, onRemove, onUndo, onToggleFive, onMoveFive, onPlay, onStart, onExport, onImport } = props;
   const [sort, setSort] = useState<BinderSort>("newest");
   const [filter, setFilter] = useState<BinderFilter>("all");
   const [shown, setShown] = useState(GRID_CHUNK);
-  const designs = arrangeBinder(binder, filter, sort, costOf, slots.open);
+  const [reviewing, setReviewing] = useState<BinderEntry | null>(null);
+  const measures: BinderMeasures = {
+    cost: (entry) => costOf(entry.design),
+    played: (entry) => { const field = allEditions(ledger, entry.uid); return field ? field.plays.you + field.plays.them : 0; },
+    wins: (entry) => allEditions(ledger, entry.uid)?.playedWins ?? 0,
+  };
+  const designs = arrangeBinder(binder, filter, sort, measures, slots.open);
   // A card is starred when it is in an open slot: the cards that play, as the slots above show them.
   const starred = new Set(activeFive(binder, slots.open));
   const count = binder.designs.length;
@@ -115,11 +131,12 @@ export function ForgeBinderPanel(props: BinderPanelProps) {
         <label className="forge-binder-sort"><span>Sort by</span><select value={sort} onChange={(event) => setSort(event.target.value as BinderSort)}>{BINDER_SORTS.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
       </div>
       {designs.length === 0 ? <p className="forge-hint">Nothing here yet. {filter === "five" ? "Star a design to add it to your Forge Five." : "Try another filter."}</p>
-        : <ul className="forge-binder-grid">{designs.slice(0, shown).map((entry) => <BinderCard key={entry.uid} entry={entry} open={entry.uid === openUid} inFive={starred.has(entry.uid)} pictures={pictures} onOpen={onOpen} onToggleFive={onToggleFive} onRemove={onRemove} />)}</ul>}
+        : <ul className="forge-binder-grid">{designs.slice(0, shown).map((entry) => <BinderCard key={entry.uid} entry={entry} open={entry.uid === openUid} inFive={starred.has(entry.uid)} pictures={pictures} ledger={ledger} onOpen={onOpen} onToggleFive={onToggleFive} onRemove={onRemove} onReview={setReviewing} />)}</ul>}
       {designs.length > shown && <button type="button" className="button ghost forge-binder-more" onClick={() => setShown((value) => value + GRID_CHUNK)}>Show more ({designs.length - shown} left)</button>}
       <button type="button" className="button ghost forge-binder-play" onClick={onPlay}>Test the binder on the mat ({Math.min(count, BINDER_MATCH.designs) === 1 ? "1 card" : `${Math.min(count, BINDER_MATCH.designs)} cards`}, {BINDER_MATCH.copies} copies each) <span aria-hidden="true">→</span></button>
     </>}
     <BinderTools empty={count === 0} storedBytes={storedBytes} onExport={onExport} onImport={onImport} />
+    {reviewing && <ForgePerformanceReview entry={reviewing} ledger={ledger} onClose={() => setReviewing(null)} />}
   </section>;
 }
 

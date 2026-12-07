@@ -9,7 +9,8 @@ import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { careerStore, economy, matchIdFor, type MatchReceipt, type Payroll } from "./career";
 import { matchReceipt } from "./career-match";
-import { PayrollReceipt } from "./career-payroll";
+import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
+import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
@@ -50,7 +51,7 @@ const readWatch = () => { try { return window.localStorage.getItem(WATCH_KEY) !=
 const writeWatch = (on: boolean) => { try { window.localStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
-type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; outcome: "advanced" | "spare" | "over" | "lost" };
+type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
 
 /** Your agent plays its best on auto ("master"); the opponent plays at its floor's difficulty. */
 function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
@@ -179,6 +180,7 @@ function BoutReport({ report, onContinue }: { report: Report; onContinue: () => 
     {report.story.quotes.length > 0 && <ul className="field-talk field-talk--after" aria-label="After the bell">{report.story.quotes.map((quote) => <li key={quote.speakerId} className={quote.won ? "is-you" : "is-them"}><img src={portrait(quote.speakerId)} alt="" {...facingProps(portrait(quote.speakerId))} /><p><b>{shortName(quote.speakerId)}</b>{quote.text}</p></li>)}</ul>}
     <p className="field-report-summary">{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : report.outcome === "spare" ? `Knocked out in round ${report.rounds}. You packed a Spare Uniform: back in at half HP for another go.` : `Knocked out in round ${report.rounds}.`} The bout is filed in your fighter's Personnel File.</p>
     <PayrollReceipt payroll={report.payroll} startDelay={250} />
+    <ForgeFiveReceipt record={report.forge} />
     <button type="button" className="button primary field-continue" onClick={onContinue}>{next} <span aria-hidden="true">→</span></button>
   </div>;
 }
@@ -253,9 +255,11 @@ export function FieldTestPage() {
         const game = bout.session.game;
         recordPersonnel({ id: `${matchIdFor(bout.session.setup)}:${finished.decisions.length}`, saved: finished, events: game.events, winner: game.winner, rounds: game.round, seat: 0, at: new Date().toISOString() });
         const payroll = bout.receipt && careerStore.get().status === "career" ? careerStore.recordMatch(bout.receipt) : null;
+        // Your agent's use of the Forge Five counts in the Forge's ledger, as auto-battles.
+        const forge = recordForgeMatch(bout.session, { auto: true });
         save(next);
         setReel(watch ? bout.reel : null);
-        setReport({ won: bout.won, hpAfter: bout.hpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
+        setReport({ won: bout.won, hpAfter: bout.hpAfter, rounds: bout.rounds, boss: stop.kind === "boss", opponentId: bout.setup.opponentId, story: bout.story, payroll, forge, outcome: next.status === "won" ? "over" : next.status === "lost" ? "lost" : bout.won ? "advanced" : "spare" });
         setAutoError(false);
       } catch (error) { console.error("Corporate Ladder auto-battle", error); setAutoError(true); }
       finally { setBattling(false); }

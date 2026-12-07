@@ -13,6 +13,7 @@ import { navigate } from "./routing";
 import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
+import { CollectionForgeTile } from "./forge-showcase";
 
 type CollectionTab = "progress" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
@@ -127,6 +128,8 @@ export default function CollectionPage() {
           </ol>
           {summary.progress.maxed && <p className="level-track-end">Past level {economy.levels.length}, every {economy.packs.levelTrack.afterFinalLevel?.meritPerReward?.toLocaleString() ?? "2,000"} Merit pays another Booster Ticket.</p>}
         </section>
+        {/* Forged cards: the Forge Five slots open on the track above. */}
+        <CollectionForgeTile />
         <section className="collection-block" aria-labelledby="roster-title">
           <header><span className="eyebrow">{fightersOwned} of {fightersTotal} fighters · {bossesOwned} of {bossesTotal} Bosses</span><h2 id="roster-title">Fighters and Bosses to unlock</h2><p>{nextUnlock ? <>Next up: <b>{nextUnlock.name}</b> at Level {nextUnlock.level}.</> : "Everyone has been cleared for duty."} Computer opponents may field anyone.</p></header>
           <ul className="unlock-grid">

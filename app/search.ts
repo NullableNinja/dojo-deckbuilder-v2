@@ -50,7 +50,7 @@ type SearchRulesData = {
   houseRules: HouseRule[];
 };
 
-export type SearchResultType = "card" | "rule" | "glossary" | "ruling" | "house-rule";
+export type SearchResultType = "place" | "card" | "rule" | "glossary" | "ruling" | "house-rule";
 
 export type SearchResult = {
   type: SearchResultType;
@@ -61,8 +61,9 @@ export type SearchResult = {
   route: SiteRoute;
 };
 
-export const SEARCH_GROUP_ORDER: SearchResultType[] = ["card", "rule", "glossary", "ruling", "house-rule"];
+export const SEARCH_GROUP_ORDER: SearchResultType[] = ["place", "card", "rule", "glossary", "ruling", "house-rule"];
 export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
+  place: "Places",
   card: "Cards",
   rule: "Rules",
   glossary: "Glossary",
@@ -70,6 +71,7 @@ export const SEARCH_GROUP_LABELS: Record<SearchResultType, string> = {
   "house-rule": "House Rules",
 };
 export const SEARCH_GROUP_NOTES: Record<SearchResultType, string> = {
+  place: "Rooms of the dojo you can open",
   card: "Fighters, techniques, gear, locations & more",
   rule: "Canonical chapters and sections from the rulebook",
   glossary: "Game terms and plain-language definitions",
@@ -166,6 +168,15 @@ const ruleResults = (term: string): SearchResult[] => ruleChapters.flatMap((chap
   return results;
 });
 
+/** Places a search finds by what people call them: a room of the dojo and the words that lead to it. */
+type Place = { title: string; detail: string; keywords: string[]; route: SiteRoute };
+const PLACES: Place[] = [
+  { title: "Card Forge", detail: "Make your own card · your binder and Forge Five", keywords: ["forge", "card forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"], route: { page: "forge" } },
+];
+const placeResults = (term: string): SearchResult[] => PLACES
+  .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))
+  .map((place) => ({ type: "place", title: place.title, detail: place.detail, body: place.keywords.join(" "), identifier: place.title, route: place.route }));
+
 /** Second Printing cards for search (names and families; full rules load with the Card Library). */
 const SECOND_PRINTING_CARDS = (secondPrintingCollectible as unknown as { cards: { sourceCatalogId: string; name: string; designType: string }[] }).cards;
 
@@ -230,7 +241,7 @@ export function searchDojo(query: string): SearchResult[] {
       route: { page: "rulings", tab: "house", query: entry.name },
     }));
 
-  return [...cards, ...ruleResults(term), ...glossary, ...rulings, ...houseRules]
+  return [...placeResults(term), ...cards, ...ruleResults(term), ...glossary, ...rulings, ...houseRules]
     .sort((a, b) => resultRank(a, term) - resultRank(b, term)
       || SEARCH_GROUP_ORDER.indexOf(a.type) - SEARCH_GROUP_ORDER.indexOf(b.type)
       || a.title.localeCompare(b.title));

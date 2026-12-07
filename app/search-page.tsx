@@ -26,6 +26,7 @@ function Highlighted({ text, query }: { text: string; query: string }) {
 }
 
 const SEARCH_GROUP_ICONS: Record<SearchResultType, string> = {
+  place: "➜",
   card: "◇",
   rule: "§",
   glossary: "Aa",
@@ -48,7 +49,7 @@ export default function SearchPage({ query = "" }: { query?: string }) {
   const typeCounts = useMemo(() => SEARCH_GROUP_ORDER.reduce<Record<SearchResultType, number>>((counts, type) => {
     counts[type] = results.filter((result) => result.type === type).length;
     return counts;
-  }, { card: 0, rule: 0, glossary: 0, ruling: 0, "house-rule": 0 }), [results]);
+  }, { place: 0, card: 0, rule: 0, glossary: 0, ruling: 0, "house-rule": 0 }), [results]);
   const filteredResults = useMemo(() => results.filter((result) => activeTypes.includes(result.type)), [activeTypes, results]);
   const groups = useMemo(() => groupSearchResults(filteredResults), [filteredResults]);
   const allFiltersActive = activeTypes.length === SEARCH_GROUP_ORDER.length;

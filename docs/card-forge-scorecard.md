@@ -348,3 +348,48 @@ same numbers.
   44 px targets.
 - Automated pass on the Rules, Art, Play and Binder pages: 0 controls under 44 px, 0 unnamed controls, no sideways
   scroll, no console errors, in all four contexts.
+
+## After M3
+
+Measured 2026-12-07 on branch `card-forge-v4` after M3. Production build served with `vite preview` on port 4610. iPhone 13
+and 1440×900, light and dark, fresh profiles. Screenshots, postcards and the results are in `/tmp/forge-shots/v4-m3/`.
+Light and dark gave the same numbers.
+
+| # | Measure | Weight | After M2 fixes | After M3 | Points |
+|---|---|---:|---:|---:|---:|
+| 1 | Effort to a saved, playable card (phone) | 10 | 9 | 9 | 9.0 |
+| 2 | Menu breadth | 8 | 3.5 | 3.5 | 2.8 |
+| 3 | Binder | 8 | 10 | 10 | 8.0 |
+| 4 | Your cards in real games | 14 | 10 | 10 | 14.0 |
+| 5 | Discoverability | 8 | 4 | 10 | 8.0 |
+| 6 | Cost and balance explained | 8 | 10 | 10 | 8.0 |
+| 7 | Art tools | 8 | 10 | 10 | 8.0 |
+| 8 | Sharing | 6 | 4 | 10 | 6.0 |
+| 9 | Seeing how your card performs | 8 | 0 | 10 | 8.0 |
+| 10 | Mobile layout issues | 8 | 10 (0) | 10 (0) | 8.0 |
+| 11 | Accessibility issues | 8 | 10 (0) | 10 (0) | 8.0 |
+| 12 | Delight | 6 | 9 | 10 | 6.0 |
+| | **Total** | **100** | **76.8** | | **93.8** |
+
+The total is **93.8, 3.26 times the 28.8 baseline**. The owner asked for +50%; this is +226%. The plan projected 92.2.
+
+- **5 Discoverability: 10.** Home 2: a "Your Forge Five" block with a gallery, shown after Orientation Day, a match or
+  a first card ("Forge slots 1 of 1 · Slot 2 at Clearance Level 5"; with an empty binder it offers Make a card). Play
+  setup 2 (M1). Collection 2: a "Forged cards" tile on the opening Progress tab; its button opens `#forge/binder` on
+  the Binder page. Search 2: "card forge" returns Card Forge under Places. Index 2 (unchanged).
+- **8 Sharing: 10.** Link 3: the short link opened in a fresh tab shows the same card. Share sheet 2: "Share this card"
+  calls `navigator.share` with the PNG and the link. Headless Chromium has no share sheet, so the fallback was checked
+  instead (postcard saved, link copied); a real phone is still to check. Image 2: a 1080×1350 PNG postcard of about
+  470 KB in each theme. Short link 1: 143 characters. Keep in one tap 2: the recipient's dock or preview reads "Keep".
+- **9 Performance: 10.** Times played 3 and a result figure 3: the binder strip reads "3 matches · bought 3 (you 2) ·
+  played 6 · won 2 of 2 when played". The Performance Review adds hits, blocks, damage, damage stopped, the best match
+  and the stamps. The ledger was seeded in the browser for the walkthrough; recording from real sessions is covered by
+  `tests/forge-ledger.test.mjs`. Sparring check 2: 24 pairs of seeded bot Quick Duels gave a verdict ("On budget";
+  buyer won 57% against 50% for 25 printed Attacks at cost 5) in 3.4 to 13.5 s. On the binder card 2: the strip and
+  the latest two stamps.
+- **12 Delight: 10.** Celebration 1 → 2: a design's first save lands a "FILED · No. 0001" rubber stamp on the card
+  (on the dock on phones), with one buzz where supported. It shows without landing under reduced motion.
+- **10 and 11.** Automated pass on Home, the Forge's Binder and Play pages, the Performance Review, the Collection tile
+  and search: 0 controls under 44 px, no sideways scroll, no console errors, in all four contexts. Escape closes the
+  Performance Review and focus returns to the strip that opened it. The sparring bar is a labelled `progressbar` and
+  the report lands in a status region.

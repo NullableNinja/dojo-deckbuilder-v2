@@ -1,0 +1,39 @@
+// The Forge's performance ledger on this device (app/forge-ledger.ts), shared by every screen that shows it: one cached
+// copy, written through the pure ledger functions and announced to the others. Matches are recorded through
+// app/forge-ledger-record.ts, which needs the engine; this store does not, so Home can show the ledger cheaply.
+import { useSyncExternalStore } from "react";
+import { emptyLedger, forgetCard, readLedgerFrom, writeLedgerTo, type ForgeLedger } from "./forge-ledger";
+
+const listeners = new Set<() => void>();
+let cached: ForgeLedger | null = null;
+
+const storage = () => { try { return window.localStorage; } catch { return null; } };
+const notify = () => { for (const listener of listeners) listener(); };
+
+export function ledgerNow(): ForgeLedger {
+  return cached ??= readLedgerFrom(storage());
+}
+
+/** Keep a new ledger (a ledger the browser will not store still counts for this visit) and tell the screens. */
+export function commitLedger(next: ForgeLedger) {
+  if (next === ledgerNow()) return;
+  writeLedgerTo(storage(), next);
+  cached = next;
+  notify();
+}
+
+/** Forget a removed design's record, once its Undo has passed. */
+export const forgetForgedCard = (uid: string) => commitLedger(forgetCard(ledgerNow(), uid));
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => { if (event.key === null || event.key.includes("paper-fu-forge-field")) { cached = null; listener(); } };
+  window.addEventListener("storage", onStorage);
+  return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
+}
+
+const serverLedger = emptyLedger();
+/** The ledger, re-rendering when it changes here or in another tab. */
+export function useForgeLedger(): ForgeLedger {
+  return useSyncExternalStore(subscribe, ledgerNow, () => serverLedger);
+}

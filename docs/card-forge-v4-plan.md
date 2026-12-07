@@ -526,6 +526,51 @@ The aim is that a player sees what their card did, can prove it is balanced, and
   - it replaces the toast;
   - under reduced motion, it shows the stamp without movement.
 
+### M3 as built: deviations and notes
+
+- **The ledger** (`app/forge-ledger.ts`, pure; `app/forge-ledger-store.ts`, the shared copy; `app/forge-ledger-record.ts`,
+  recording). A record is kept per uid, one line per rules hash (kind, zone, power, effects; FNV-1a). Two counts were
+  added to `ForgeField`, `playedMatches` and `playedWins`, so the strip can say "won 6 of 9 when played". `best` also
+  keeps `prevented` and `won`. `recordForgeLines` returns a new ledger and the stamps the match earned instead of
+  mutating. `forgeLinesFromSession(session, { seats, won, auto })` takes the side rather than one seat, so a Ladder
+  auto-battle counts seat 0 as yours. Plays come from `game.cardStats`. Your share of them comes from your seats'
+  decisions and the attacks you defended with. Buys come from purchase events. Only Market-placed tables (the Forge
+  Five) are recorded: the Forge's own test bench is practice. The record of a removed design goes once its Undo has
+  passed. The ledger travels in the profile save like every other record.
+- **The receipt line** now says what each card did ("Forge Five on the mat: they bought your Stapler Parry twice and it
+  blocked 6 Attacks; Jab sat in the Market"), plus any pride stamp the match earned. It replaces M1's "Forge Five in
+  the Market" line. Ladder auto-battle reports show the same line.
+- **Pride stamps** are `content/forge-stamps.json`: thresholds over `ForgeField` keys, ember or brass ink. Load-Bearing
+  Desk is 8 blocks and Field-Tested is 10 matches with 5 of your plays. The binder card shows the latest two. The
+  Performance Review lists every stamp: earned ones inked, the rest dashed, each with what earns it.
+- **The sparring report.** The core is `app/forge-sparring.ts` and the worker `app/forge-sparring.worker.ts`; the
+  page imports only its types. There are 24 pairs, or 72 with "Longer study". Each deal is played once with the card
+  guaranteed in the opening row and once without. The verdict compares the buyer's win rate with printed cards of the
+  same kind at the same cost, or within one cost when fewer than three match (Field Data). It is on budget within ±12
+  points. The worker is 2.76 MB, 441 KB gzipped, and loads only on tap. It took 3.4 to 13.5 s in headless Chromium in
+  this container; Node plays the 48 games in about 3 s. A design not yet in the binder seeds from a fixed desk uid, so
+  it gets the same report every time too.
+- **Sharing.** The short link is `#forge/c/<code>`, packed by `app/forge-code.ts`. Its word list is
+  `content/forge-code-words.json` and is append-only: a word not on the list is spelled out. A typical card's code is
+  about 90 characters, and the whole link was 143 on the test server. The flavor is dropped only when the link would
+  reach 200 characters, and the toast says so. When even that is too long, the full link is used. The Play page has
+  three buttons. "Share this card" opens the share sheet with the postcard PNG and the link; where there is no share
+  sheet, it saves the postcard and copies the link. "Copy the link" and "Save the postcard image" do one job each. The
+  postcard (`app/forge-postcard.ts`) is drawn from the page's Paper-Fu tokens, so it follows the theme it was made in.
+  It includes your uploaded picture, which the link never carries.
+- **Being found.** Home's "Your Forge Five" block shows after Orientation Day, a finished match or a first card, with a
+  fanned gallery. The Collection's "Forged cards" tile sits on the Progress tab under the level track that opens the
+  slots. Search has a new "Places" group with the Card Forge (forge, card forge, custom card, make a card, create a
+  card, Forge Five, binder, forged cards). `#forge/binder` opens the Binder page. No navigation item, Settings entry or
+  Design Lab change.
+- **The filing ceremony.** On a design's first save, a "FILED · No. 0001" stamp lands on the preview, or on the dock on
+  phones, for 1.8 s in place of the toast. The status region still says it. It buzzes once (12 ms) where supported,
+  never under reduced motion, and under reduced motion it shows without landing.
+- **Not done in M3.** The Home and Collection galleries draw a card's scene, not an uploaded picture: those stay in
+  IndexedDB and load only in the Forge. The share sheet itself could not be opened in headless Chromium, so only its
+  fallback was checked in the browser. Search has no Node test, because `app/search.ts` imports JSON without import
+  attributes. It was checked in the browser.
+
 ### Scorecard movement in M3
 
 | Measure | Change | Points |

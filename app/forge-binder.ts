@@ -224,24 +224,39 @@ export function fiveEntries(binder: Binder, slots: number): BinderEntry[] {
 
 /** The engine card spec of a binder design: catalog ID FORGE-<uid>, which no rename or edit changes. */
 export const entrySpec = (entry: BinderEntry) => specOf(entry.design, entry.uid);
+const CATALOG_PREFIX = "FORGE-";
+/** The binder uid a forged card's catalog ID was made from (entrySpec's inverse), or null for a test-bench slot number. */
+export function uidOfCatalogId(catalogId: string): string | null {
+  const uid = catalogId.startsWith(CATALOG_PREFIX) ? catalogId.slice(CATALOG_PREFIX.length) : "";
+  return UID.test(uid) ? uid : null;
+}
 
 // ---------- Organising ----------
 
-export type BinderSort = "newest" | "name" | "cost";
+export type BinderSort = "newest" | "name" | "cost" | "played" | "wins";
+/** The sorts that rank by a number, highest play first (cost: cheapest first). */
+type MeasuredSort = Extract<BinderSort, "cost" | "played" | "wins">;
+/** How each measured sort scores a design: the Forge's price, and its record in the ledger (app/forge-ledger.ts). */
+export type BinderMeasures = Record<MeasuredSort, (entry: BinderEntry) => number>;
 export type BinderFilter = "all" | ForgeKind | "five";
-export const BINDER_SORTS: { id: BinderSort; label: string }[] = [{ id: "newest", label: "Newest" }, { id: "name", label: "Name" }, { id: "cost", label: "Focus cost" }];
+export const BINDER_SORTS: { id: BinderSort; label: string }[] = [{ id: "newest", label: "Newest" }, { id: "name", label: "Name" }, { id: "cost", label: "Focus cost" }, { id: "played", label: "Most played" }, { id: "wins", label: "Most wins" }];
 export const BINDER_FILTERS: { id: BinderFilter; label: string }[] = [{ id: "all", label: "All" }, ...FORGE_KINDS.map((kind) => ({ id: kind, label: kind })), { id: "five", label: "★ Forge Five" }];
 
+const newestFirst = (left: BinderEntry, right: BinderEntry) => right.updatedAt.localeCompare(left.updatedAt) || right.serial - left.serial;
+
 /**
- * The binder's designs for one filter and sort. `costOf` is the Forge's price (passed in, so this stays pure). The
- * Forge Five filter shows the cards in the `slots` open slots: the ones that play.
+ * The binder's designs for one filter and sort. `measures` score the numeric sorts (passed in, so this stays pure):
+ * Focus cost lowest first, Most played and Most wins highest first, ties newest first. The Forge Five filter shows the
+ * cards in the `slots` open slots: the ones that play.
  */
-export function arrangeBinder(binder: Binder, filter: BinderFilter, sort: BinderSort, costOf: (design: ForgeDesign) => number, slots = FIVE_MAX): BinderEntry[] {
+export function arrangeBinder(binder: Binder, filter: BinderFilter, sort: BinderSort, measures: BinderMeasures, slots = FIVE_MAX): BinderEntry[] {
   const five = new Set(activeFive(binder, slots));
   const shown = binder.designs.filter((entry) => filter === "all" || (filter === "five" ? five.has(entry.uid) : entry.design.kind === filter));
   if (sort === "name") return [...shown].sort((left, right) => left.design.name.localeCompare(right.design.name) || right.serial - left.serial);
-  if (sort === "cost") return [...shown].sort((left, right) => costOf(left.design) - costOf(right.design) || right.serial - left.serial);
-  return [...shown].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || right.serial - left.serial);
+  if (sort === "newest") return [...shown].sort(newestFirst);
+  const measure = measures[sort];
+  const direction = sort === "cost" ? 1 : -1;
+  return [...shown].sort((left, right) => direction * (measure(left) - measure(right)) || newestFirst(left, right));
 }
 
 // ---------- Export and import ----------

@@ -4,14 +4,19 @@
 // Binder) share one pager, so a phone never scrolls far: the proof dock keeps the card and Save one tap away on every
 // page, and from 861 px up a sticky preview beside the pages does the same. Designs are kept in a binder on this device
 // without a limit (app/forge-binder.ts), and the starred ones, the Forge Five, join the Market in the player's own
-// matches (app/forge-five.ts): one slot from the start, more as Clearance Level rewards. Designs are shared as a link.
-// Forged cards are unofficial and for fun: every forged card says "Forged · Unofficial".
+// matches (app/forge-five.ts): one slot from the start, more as Clearance Level rewards. What each one did in those
+// matches is kept in a ledger (app/forge-ledger.ts) and shown on its binder card. Designs are shared as a short link
+// (app/forge-code.ts) and a postcard image (app/forge-postcard.ts), through the phone's share sheet where there is one.
+// The first save of a design is filed with a rubber stamp. Forged cards are unofficial and for fun: every forged card
+// says "Forged · Unofficial". #forge/binder opens the Binder page.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
 import { CardFace } from "./card-face";
-import { BINDER_MATCH, blankDesign, cleanDesign, costOf, decodeDesign, encodeDesign, faceFor, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
+import { BINDER_MATCH, blankDesign, cleanDesign, costOf, encodeDesign, faceFor, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
+import { decodeShared, shortCode } from "./forge-code";
 import { activeFive, binderFileName, exportBinder, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type BinderEntry, type BinderOrigin, type Removal } from "./forge-binder";
 import { binderNow, commitBinder, useForgeBinder } from "./forge-binder-store";
+import { forgetForgedCard, useForgeLedger } from "./forge-ledger-store";
 import { deletePicture, getPicture, putPicture } from "./forge-pictures";
 import { forgeSlots, nextSlotLine, slotsLine } from "./forge-five";
 import { ForgeFiveSwapSheet } from "./forge-binder-panel";
@@ -29,10 +34,12 @@ import { readCollection } from "./collection";
 import { matchTable } from "./match-edition";
 import { newSeed } from "./engine-session";
 import { queueLaunch } from "./launch-queue";
-import { paperScrollBehavior, usePaperToast, type ToastInput } from "./paper-toast-context";
+import { paperScrollBehavior, prefersReducedMotion, usePaperToast, type ToastInput } from "./paper-toast-context";
 import { navigate } from "./routing";
 import "./card-forge.css";
 import { HeroIntro } from "./hero-intro";
+import { drawPostcard } from "./forge-postcard";
+import { ForgeSparring } from "./forge-sparring-panel";
 
 type ForgeTab = "rules" | "art" | "play" | "binder";
 const TABS: PageTab<ForgeTab>[] = [{ id: "rules", label: "Rules" }, { id: "art", label: "Art" }, { id: "play", label: "Play" }, { id: "binder", label: "Binder" }];
@@ -40,6 +47,8 @@ const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-forge-tab";
 /** The design on the desk, kept for this visit so a trip to the Card Library ("Priced like") loses nothing. */
 const DRAFT_KEY = "dojo-deckbuilder-v2:paper-fu-forge-draft";
 const ANNOUNCE_DELAY_MS = 400;
+/** How long the "FILED" stamp stays on the card after a first save. */
+const FILED_MS = 1800;
 /** Where the proof dock shows (app/card-forge.css): phones and narrow windows. */
 const DOCK_MEDIA = "(max-width: 860px)";
 
@@ -86,7 +95,7 @@ function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: str
 type Desk = { design: ForgeDesign; openUid: string | null; fromShare: boolean; origin?: BinderOrigin };
 /** What the desk opens with: a shared design from the link, else this visit's draft, else the blank design. */
 function openingDesk(code?: string): Desk {
-  const shared = code ? decodeDesign(code) : null;
+  const shared = code ? decodeShared(code) : null;
   if (shared) return { design: shared, openUid: null, fromShare: true, origin: "share" };
   try {
     const draft = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) ?? "null");
@@ -136,9 +145,9 @@ const NOT_KEPT: ForgeToast = { kind: "warning", title: "Not saved", message: "Th
 
 const sameDesign = (a: ForgeDesign, b: ForgeDesign) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Download a text file (the binder export). */
-function download(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+/** Download a file: the binder export (text) or a postcard (an image). */
+function download(name: string, contents: string | Blob) {
+  const url = URL.createObjectURL(typeof contents === "string" ? new Blob([contents], { type: "application/json" }) : contents);
   const link = Object.assign(document.createElement("a"), { href: url, download: name });
   document.body.append(link);
   link.click();
@@ -171,7 +180,10 @@ function useMovePicturesOut() {
   }, []);
 }
 
-export function CardForgePage({ code }: { code?: string }) {
+/** The rubber stamp a design's first save lands on its card. Decoration: the status region says the same. */
+const FiledStamp = ({ serial }: { serial: string }) => <span className="forge-filed-stamp" aria-hidden="true">Filed · {serial}</span>;
+
+export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "binder" }) {
   const pushToast = usePaperToast();
   const [message, setMessage] = useState("");
   // A repeated message gets a trailing no-break space, so the status region still announces it.
@@ -189,8 +201,12 @@ export function CardForgePage({ code }: { code?: string }) {
   const [desk, setDesk] = useState<Desk>(() => openingDesk(code));
   const { design, openUid, fromShare } = desk;
   const binder = useForgeBinder();
+  const ledger = useForgeLedger();
   const slots = forgeSlots(useCareer().state);
-  const [tab, chooseTab] = usePageTab(TABS, TAB_KEY, code ? "rules" : undefined);
+  const [tab, chooseTab] = usePageTab(TABS, TAB_KEY, code ? "rules" : routeTab);
+  useEffect(() => { if (routeTab) chooseTab(routeTab); }, [routeTab]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [filed, setFiled] = useState<{ serial: string; at: number } | null>(null);
+  useEffect(() => { if (!filed) return; const timer = window.setTimeout(() => setFiled(null), FILED_MS); return () => window.clearTimeout(timer); }, [filed]);
   const [history, setHistory] = useState<History<Scene>>(emptyHistory);
   const [selected, setSelected] = useState<number | null>(null);
   const [removal, setRemoval] = useState<Removal | null>(null);
@@ -208,7 +224,7 @@ export function CardForgePage({ code }: { code?: string }) {
     setSelected(null);
     say(announcement);
   };
-  useEffect(() => { if (code) { const shared = decodeDesign(code); if (shared) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Keep it to add it to your binder.`); } }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (code) { const shared = decodeShared(code); if (shared) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Keep it to add it to your binder.`); } }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Opening a binder design lands on the Rules page with the Name field in view and focused.
   useEffect(() => {
@@ -218,12 +234,14 @@ export function CardForgePage({ code }: { code?: string }) {
     nameRef.current?.focus({ preventScroll: true });
   }, [tab, desk]);
 
-  // A removed design waits UNDO_MS for Undo (here or on its toast); then its stored picture goes too.
+  // A removed design waits UNDO_MS for Undo (here or on its toast); then its stored picture and its record go too.
   useEffect(() => {
     if (!removal) return;
     const timer = window.setTimeout(() => {
       setRemoval(null);
-      if (isPictureRef(removal.entry.design.picture) && !binderNow().designs.some((entry) => entry.uid === removal.entry.uid)) void deletePicture(removal.entry.uid);
+      if (binderNow().designs.some((entry) => entry.uid === removal.entry.uid)) return;
+      if (isPictureRef(removal.entry.design.picture)) void deletePicture(removal.entry.uid);
+      forgetForgedCard(removal.entry.uid);
     }, UNDO_MS);
     return () => window.clearTimeout(timer);
   }, [removal]);
@@ -274,8 +292,17 @@ export function CardForgePage({ code }: { code?: string }) {
     const pictureResult = await storePicture(entry.uid);
     if (pictureResult === "kept") setDesk((current) => current.openUid === entry.uid ? { ...current, design: { ...current.design, picture: pictureRef(entry.uid) } } : current);
     const title = asCopy ? `${design.name} filed as a copy` : created ? `${design.name} filed` : `${design.name}: changes filed`;
+    const saved: ForgeToast = { kind: "stamp", title, message: `${serialLabel(entry.serial)}, saved in your binder on this device.`, duration: 2800 };
     if (pictureResult === "lost") toast({ kind: "warning", title, message: "This browser would not store the picture, so the card was saved without it. Your scene shows instead.", duration: 5200 });
-    else confirmSaved({ kind: "stamp", title, message: `${serialLabel(entry.serial)}, saved in your binder on this device.`, duration: 2800 });
+    else if (created) fileWithStamp(entry.serial, saved);
+    else confirmSaved(saved);
+  };
+
+  /** A design's first filing: the rubber stamp lands on the card (in place of a toast), with one buzz where supported. */
+  const fileWithStamp = (serial: number, input: ForgeToast) => {
+    say(spoken(input));
+    setFiled({ serial: serialLabel(serial), at: Date.now() });
+    if (!prefersReducedMotion() && typeof navigator.vibrate === "function") { try { navigator.vibrate(12); } catch { /* refused without a recent tap */ } }
   };
 
   /** Star or unstar a binder design. With every open slot filled, the swap sheet asks which card makes room. */
@@ -325,10 +352,43 @@ export function CardForgePage({ code }: { code?: string }) {
     } catch (error) { toast({ kind: "warning", title: "Not imported", message: error instanceof Error ? error.message : "That file is not a Forge binder.", duration: 4200 }); }
   };
 
+  /** This design's link: the short one when it fits under 200 characters, else the full one; and what it leaves out. */
+  const linkFor = () => {
+    const prefix = `${window.location.origin}${window.location.pathname}#forge/`;
+    const short = shortCode(design, prefix);
+    const notes = [design.picture ? "Your uploaded picture stays on this device; the link shows your scene instead." : "", short?.flavorDropped ? "The flavor text did not fit the short link." : ""].filter(Boolean).join(" ");
+    return { url: prefix + (short?.code ?? encodeDesign(design)), notes };
+  };
+  const copyLink = async (url: string, notes: string) => {
+    try { await navigator.clipboard.writeText(url); toast({ kind: "stamp", title: "Link copied", message: notes || "Anyone with the link sees this card and can keep it.", duration: 3200 }); }
+    catch { window.prompt("Copy this link", url); }
+  };
+  const copyShare = () => { const { url, notes } = linkFor(); void copyLink(url, notes); };
+  /** The postcard PNG for this design, or null when this browser cannot draw it. */
+  const postcardFile = async (url: string) => {
+    try {
+      const picture = design.picture?.startsWith("idb:") ? pictures[design.picture.slice(4)] ?? null : design.picture ?? null;
+      const blob = await drawPostcard(design, { pictureUrl: picture, serial: savedEntry ? serialLabel(savedEntry.serial) : null, link: url });
+      return new File([blob], `${design.name.replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "forged-card"}.png`, { type: "image/png" });
+    } catch { return null; }
+  };
+  const savePostcard = async () => {
+    const file = await postcardFile(linkFor().url);
+    if (!file) { toast({ kind: "warning", title: "No postcard", message: "This browser could not draw the card. The link still works.", duration: 3600 }); return; }
+    download(file.name, file);
+    toast({ kind: "stamp", title: "Postcard saved", message: `${file.name}, ready to post.`, duration: 3200 });
+  };
+  /** Share: the phone's share sheet with the postcard and the link where there is one, else save the postcard and copy the link. */
   const share = async () => {
-    const link = `${window.location.origin}${window.location.pathname}#forge/${encodeDesign(design)}`;
-    try { await navigator.clipboard.writeText(link); toast({ kind: "stamp", title: "Link copied", message: design.picture ? "Your uploaded picture stays on this device; the link shows your scene instead." : "Anyone with the link sees this card.", duration: 3200 }); }
-    catch { window.prompt("Copy this link", link); }
+    const { url, notes } = linkFor();
+    const file = await postcardFile(url);
+    const data: ShareData = { title: design.name, text: `${design.name}: a card I forged in Paper-Fu.`, url, ...(file ? { files: [file] } : {}) };
+    if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(data))) {
+      try { await navigator.share(data); say(`Shared ${design.name}.`); return; }
+      catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; }
+    }
+    if (file) download(file.name, file);
+    await copyLink(url, [file ? "Postcard saved too." : "", notes].filter(Boolean).join(" "));
   };
   const startOver = () => { load(blankDesign(), { openUid: null, fromShare: false }, "Started over with a fresh card."); if (code) navigate({ page: "forge" }); };
   const startFrom = (next: ForgeDesign, label: string) => load(next, { openUid: null, fromShare: false, origin: "template" }, `Started from ${label}: ${next.name}. Save it when you are ready.`);
@@ -353,9 +413,11 @@ export function CardForgePage({ code }: { code?: string }) {
     rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.designs.length === 0} onStart={startFrom} say={say} />,
     art: () => <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value })} onUpload={upload} selected={selected} onSelect={setSelected}
       undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />,
-    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onShare={share} onStartOver={startOver}
-      five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null} />,
-    binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} removal={removal} storedBytes={JSON.stringify(binder).length}
+    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onStartOver={startOver}
+      share={{ onShare: () => void share(), onCopyLink: copyShare, onPostcard: () => void savePostcard() }}
+      five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null}
+      sparring={<ForgeSparring design={design} uid={savedEntry?.uid ?? null} />} />,
+    binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} storedBytes={JSON.stringify(binder).length}
       onOpen={openSaved} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
       onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,
   };
@@ -370,12 +432,15 @@ export function CardForgePage({ code }: { code?: string }) {
     </header>
     {/* Save comes early in the focus order (a few Tab presses from the top), and the pages follow: the preview column
         is placed on the right by CSS, the dock is fixed above the thumb bar. */}
-    <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} />
+    <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} />
     <div className="forge-desk">
       <aside className="forge-preview" aria-label="Live preview" data-pulse={pulse} data-fresh={fresh || undefined}>
         <button type="button" className={`button primary forge-preview-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} onClick={action.onAct}>{action.label === "Save" ? "Save to my binder" : action.label}</button>
         {dockSlots && <p className="forge-preview-slots">{dockSlots.line}{dockSlots.next ? <><br />{dockSlots.next}</> : null}</p>}
-        <CardFace card={faceFor(design, pictures)} finish={design.foil ? "foil" : "plain"} size="lg" />
+        <div className="forge-preview-card">
+          <CardFace card={faceFor(design, pictures)} finish={design.foil ? "foil" : "plain"} size="lg" />
+          {filed && <FiledStamp key={filed.at} serial={filed.serial} />}
+        </div>
       </aside>
       <PageTabs id="forge-pages" label="Card Forge pages" tabs={TABS} value={tab} onChange={chooseTab} className="forge-pages">{panels[tab]()}</PageTabs>
     </div>

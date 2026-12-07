@@ -7,7 +7,9 @@ import { createPortal } from "react-dom";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
 import { careerStore, economy, walletOf, type Payroll, type PayrollLine } from "./career";
 import { isTestBench, recordSessionResult } from "./career-match";
-import { forgeFiveReport, forgeFiveSentence } from "./forge-five";
+import { forgeReceiptSentence } from "./forge-ledger";
+import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
+import "./forge-stamps.css";
 import { eventLabel } from "./match-events";
 import type { EngineSession } from "./engine-session";
 import { navigate } from "./routing";
@@ -104,12 +106,21 @@ export function PayrollSlip({ session, motion, startDelay = 450 }: { session: En
   const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
   // The Card Forge's test bench (forged cards dealt into a deck): say so, rather than the Open Dojo note.
   const testBench = isTestBench(session.setup.table);
-  // The Forge Five in the Market: name them and who bought them, paid or not.
-  const forgeFive = forgeFiveSentence(forgeFiveReport(session.setup, session.game.events as never));
+  // The Forge Five in the Market: what each one did and who bought it, paid or not (recorded in the Forge's ledger once).
+  const [forge] = useState(() => recordForgeMatch(session));
   return <>
     <PayrollReceipt payroll={payroll && testBench && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />
-    {forgeFive && <p className="payroll-forge-five"><b aria-hidden="true">★ </b>{forgeFive}.</p>}
+    <ForgeFiveReceipt record={forge} />
   </>;
+}
+
+/** The receipt's Forge Five line, and any pride stamp a forged card earned in this match. */
+export function ForgeFiveReceipt({ record }: { record: ForgeMatchRecord }) {
+  if (!record.lines.length) return null;
+  return <div className="payroll-forge-five">
+    <p><b aria-hidden="true">★ </b>{forgeReceiptSentence(record.lines)}.</p>
+    {record.awarded.map((award) => <p key={`${award.uid}-${award.stamp.id}`} className={`payroll-forge-stamp is-${award.stamp.ink}`}><span className="forge-pride-stamp" data-ink={award.stamp.ink}>{award.stamp.label}</span> {award.name}: {award.stamp.blurb}</p>)}
+  </div>;
 }
 
 /** The slip for a payroll already filed elsewhere (a Corporate Ladder auto-battle or run commendation). */

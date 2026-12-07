@@ -9,7 +9,6 @@ import { customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs
 import { careerStore, economy, type CareerState } from "./career.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
 import { activeFive, fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
-import type { TableOptions } from "./engine-session.ts";
 
 type ForgePolicy = { activities: string[]; excluded: string[] };
 export const FORGE_FIVE_POLICY = (menuJson as unknown as { forgeFive: ForgePolicy }).forgeFive;
@@ -101,27 +100,8 @@ export const fiveInPlay = (binder: Binder, slots: ForgeSlots) => activeFive(bind
 
 // ---------- After the match ----------
 
-type ForgeTableSetup = { table?: (TableOptions & { customCards?: unknown[] }) | null; humanSeats: number[] };
-type PurchaseEvent = { type: string; player?: unknown; card?: unknown };
-export type ForgeFiveLine = { name: string; boughtBy: "you" | "opponent" | "both" | null };
-
 /** The catalog IDs of the forged cards on a table (engine/custom-cards.mjs): they have no card stamps or favourites. */
 export const forgedCardIds = (table: { customCards?: unknown[] } | null | undefined) => new Set(((table?.customCards ?? []) as { catalogId?: string }[]).map((spec) => String(spec?.catalogId)));
 
 /** Whether a table carried forged cards in its Market (the Forge Five), rather than in a deck (the Forge's test bench). */
-export const marketForged = (table: ForgeTableSetup["table"]) => Boolean(table?.customCards?.length) && table?.customCardPlacement === "market";
-
-/** The Forge Five a finished match had in its Market and who bought each one: for the payroll slip. */
-export function forgeFiveReport(setup: ForgeTableSetup, events: PurchaseEvent[]): ForgeFiveLine[] {
-  if (!marketForged(setup.table)) return [];
-  const specs = (setup.table?.customCards ?? []) as { catalogId: string; name: string }[];
-  return specs.map((spec) => {
-    const buyers = events.filter((event) => event.type === "purchase" && event.card === spec.catalogId).map((event) => setup.humanSeats.includes(Number(event.player)) ? "you" : "opponent");
-    const you = buyers.includes("you"), them = buyers.includes("opponent");
-    return { name: spec.name, boughtBy: you && them ? "both" : you ? "you" : them ? "opponent" : null };
-  });
-}
-
-const BOUGHT: Record<NonNullable<ForgeFiveLine["boughtBy"]>, string> = { you: "bought by you", opponent: "bought by your opponent", both: "bought by both of you" };
-/** "Forge Five in the Market: Stapler Parry (bought by your opponent), Jab (not bought)". */
-export const forgeFiveSentence = (lines: ForgeFiveLine[]) => lines.length ? `Forge Five in the Market: ${lines.map((line) => `${line.name} (${line.boughtBy ? BOUGHT[line.boughtBy] : "not bought"})`).join(", ")}` : "";
+export const marketForged = (table: { customCards?: unknown[]; customCardPlacement?: string } | null | undefined) => Boolean(table?.customCards?.length) && table?.customCardPlacement === "market";

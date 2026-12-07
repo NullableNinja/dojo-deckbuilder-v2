@@ -2311,7 +2311,7 @@
   }
 
   /* ---- Search: the index desk ---------------------------------------- */
-  .search-page { --search-card: var(--pf-action); --search-rule: var(--pf-blue); --search-glossary: var(--pf-brass-text, var(--pf-brass)); --search-ruling: var(--pf-violet); --search-house: var(--pf-ink-soft, var(--pf-muted)); }
+  .search-page { --search-card: var(--pf-action); --search-rule: var(--pf-blue); --search-glossary: var(--pf-brass-text, var(--pf-brass)); --search-ruling: var(--pf-violet); --search-house: var(--pf-ink-soft, var(--pf-muted)); --search-place: var(--pf-blue-deep); }
   .search-page-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -2439,6 +2439,7 @@
   .search-page .glossary { --chip: var(--search-glossary); }
   .search-page .ruling { --chip: var(--search-ruling); }
   .search-page .house-rule { --chip: var(--search-house); }
+  .search-page .place { --chip: var(--search-place); }
   :root[data-theme="dark"] .search-dashboard-filters > button > span { color: #141517; }
 
   .search-results-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 6px; }

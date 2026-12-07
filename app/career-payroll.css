@@ -83,6 +83,7 @@
   /* The Forge Five that sat in this match's Market, and who bought them: a brass note under the slip. */
   .payroll-forge-five { margin: -8px 0 18px; border: 1px dashed var(--pf-brass); padding: 8px 12px; color: var(--pf-ink-soft); background: var(--pf-surface); font-size: 13px; line-height: 1.45; text-align: left; }
   .payroll-forge-five b { color: var(--pf-brass-text); }
+  .payroll-forge-five p { margin: 0; }
 }
 
 @layer responsive {

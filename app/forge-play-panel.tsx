@@ -1,5 +1,7 @@
 // The Card Forge's Play page: this card's Forge Five slot (star it so it joins the Market in your own matches), a test
-// on the mat with a fighter you own, a share link, Save as a copy, and start over.
+// on the mat with a fighter you own, its sparring report, sharing (the share sheet, a short link, a postcard image),
+// Save as a copy, and start over.
+import type { ReactNode } from "react";
 import { nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
 import { navigate } from "./routing";
 
@@ -16,9 +18,13 @@ type PlayPanelProps = {
   onTest: () => void;
   onToggleFive: () => void;
   onSaveCopy: (() => void) | null;
-  onShare: () => void;
+  share: ShareActions;
   onStartOver: () => void;
+  /** The sparring report (app/forge-sparring-panel.tsx). */
+  sparring: ReactNode;
 };
+/** Share through the phone's share sheet (postcard and link), copy the short link, or save the postcard image. */
+export type ShareActions = { onShare: () => void; onCopyLink: () => void; onPostcard: () => void };
 
 /** This card's Forge Five slot: what starring does, the slots open, the next one to earn and the Play switch. */
 function FiveSlot({ five, onToggleFive }: Pick<PlayPanelProps, "five" | "onToggleFive">) {
@@ -33,7 +39,7 @@ function FiveSlot({ five, onToggleFive }: Pick<PlayPanelProps, "five" | "onToggl
   </fieldset>;
 }
 
-export function ForgePlayPanel({ roster, fighterId, five, onFighter, onTest, onToggleFive, onSaveCopy, onShare, onStartOver }: PlayPanelProps) {
+export function ForgePlayPanel({ roster, fighterId, five, onFighter, onTest, onToggleFive, onSaveCopy, share, onStartOver, sparring }: PlayPanelProps) {
   return <div className="forge-form">
     <FiveSlot five={five} onToggleFive={onToggleFive} />
     <fieldset>
@@ -42,9 +48,16 @@ export function ForgePlayPanel({ roster, fighterId, five, onFighter, onTest, onT
       <button type="button" className="button primary forge-wide" onClick={onTest}>Test this card (three copies in your deck) <span aria-hidden="true">→</span></button>
       <p className="forge-hint">A practice match against a random opponent. Test matches pay no Merit.</p>
     </fieldset>
+    {sparring}
     <fieldset>
-      <legend>Share, copy or start again</legend>
-      <button type="button" className="button ghost forge-wide" onClick={onShare}>Copy a share link</button>
+      <legend>Show it off</legend>
+      <button type="button" className="button primary forge-wide" onClick={share.onShare}>Share this card</button>
+      <button type="button" className="button ghost forge-wide" onClick={share.onCopyLink}>Copy the link</button>
+      <button type="button" className="button ghost forge-wide" onClick={share.onPostcard}>Save the postcard image</button>
+      <p className="forge-hint">Anyone with the link sees this card and can keep it in their binder with one tap. The postcard is a picture of the card to post anywhere.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Copy or start again</legend>
       {onSaveCopy && <button type="button" className="button ghost forge-wide" onClick={onSaveCopy}>Save as a copy</button>}
       <button type="button" className="button ghost forge-wide" onClick={onStartOver}>Start over with a fresh card</button>
     </fieldset>

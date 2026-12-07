@@ -5,6 +5,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { blankDesign, cleanDesign, costOf, FORGE_MENU } from "../app/card-forge.ts";
 import { activeFive, arrangeBinder, BINDER_KEY, BINDER_V1_KEY, designKey, emptyBinder, entrySpec, exportBinder, FIVE_MAX, importBinder, importMessage, migrateV1, moveFive, newUid, parseBinder, readBinderFrom, removeDesign, restoreDesign, saveDesign, serialLabel, swapFive, toggleFive, uidFromLegacyId, withBinderV3, writeBinderTo } from "../app/forge-binder.ts";
+/** Cost from the Forge; plays and wins from a pretend ledger, by name, for the "Most played" and "Most wins" sorts. */
+const RECORD = { Brace: { plays: 9, wins: 2 }, Zap: { plays: 3, wins: 3 }, Breathe: { plays: 9, wins: 1 } };
+const MEASURES = { cost: (entry) => costOf(entry.design), played: (entry) => RECORD[entry.design.name]?.plays ?? 0, wins: (entry) => RECORD[entry.design.name]?.wins ?? 0 };
 import { customCardProblems } from "../engine/custom-cards.mjs";
 
 const NOW = "2026-12-06T10:00:00.000Z";
@@ -129,24 +132,26 @@ test("with one slot open, Undo, Import and the Forge Five filter never show or p
   assert.deepEqual(undone.five, [uid("B")], "Undo does not push the card now in the slot out of play");
   assert.deepEqual(restoreDesign(without, removal, 1).five, [uid("A")], "with the slot free it takes it back");
   const hidden = { ...binder, five: [uid("A"), uid("B"), uid("C")] };
-  assert.deepEqual(arrangeBinder(hidden, "five", "newest", costOf, 1).map((entry) => entry.uid), [uid("A")], "the filter shows the cards that play");
+  assert.deepEqual(arrangeBinder(hidden, "five", "newest", MEASURES, 1).map((entry) => entry.uid), [uid("A")], "the filter shows the cards that play");
   let full = binderOf(["P", "Q", "R"], seeded(11));
   for (const entry of full.designs) full = toggleFive(full, entry.uid, 5).binder;
   const imported = importBinder(emptyBinder(), JSON.stringify(exportBinder(full, NOW)), { now: NOW, random: seeded(12), slots: 1 });
   assert.equal(imported.binder.five.length, 1, "a file's Forge Five fills only the open slots");
 });
 
-test("organising: filter by kind or Forge Five, sort by newest, name or Focus cost", () => {
+test("organising: filter by kind or Forge Five, sort by newest, name, Focus cost, most played or most wins", () => {
   let binder = emptyBinder();
   const random = seeded(9);
   for (const [name, kind, at] of [["Brace", "Defense", "2026-12-01"], ["Zap", "Attack", "2026-12-03"], ["Breathe", "Kata", "2026-12-02"]]) binder = saveDesign(binder, design(name, { kind }), { now: `${at}T00:00:00Z`, random }).binder;
-  assert.deepEqual(arrangeBinder(binder, "all", "newest", costOf).map((entry) => entry.design.name), ["Zap", "Breathe", "Brace"]);
-  assert.deepEqual(arrangeBinder(binder, "all", "name", costOf).map((entry) => entry.design.name), ["Brace", "Breathe", "Zap"]);
-  const byCost = arrangeBinder(binder, "all", "cost", costOf).map((entry) => costOf(entry.design));
+  assert.deepEqual(arrangeBinder(binder, "all", "newest", MEASURES).map((entry) => entry.design.name), ["Zap", "Breathe", "Brace"]);
+  assert.deepEqual(arrangeBinder(binder, "all", "name", MEASURES).map((entry) => entry.design.name), ["Brace", "Breathe", "Zap"]);
+  const byCost = arrangeBinder(binder, "all", "cost", MEASURES).map((entry) => costOf(entry.design));
   assert.deepEqual(byCost, [...byCost].sort((a, b) => a - b));
-  assert.deepEqual(arrangeBinder(binder, "Kata", "newest", costOf).map((entry) => entry.design.name), ["Breathe"]);
+  assert.deepEqual(arrangeBinder(binder, "all", "played", MEASURES).map((entry) => entry.design.name), ["Breathe", "Brace", "Zap"], "most played first, ties newest first");
+  assert.deepEqual(arrangeBinder(binder, "all", "wins", MEASURES).map((entry) => entry.design.name), ["Zap", "Brace", "Breathe"]);
+  assert.deepEqual(arrangeBinder(binder, "Kata", "newest", MEASURES).map((entry) => entry.design.name), ["Breathe"]);
   const starred = toggleFive(binder, binder.designs[2].uid, 5).binder;
-  assert.deepEqual(arrangeBinder(starred, "five", "newest", costOf).map((entry) => entry.uid), [binder.designs[2].uid]);
+  assert.deepEqual(arrangeBinder(starred, "five", "newest", MEASURES).map((entry) => entry.uid), [binder.designs[2].uid]);
 });
 
 test("export then import into an empty binder gives back the same binder, without pictures", () => {
