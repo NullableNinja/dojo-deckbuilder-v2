@@ -1,7 +1,8 @@
 import cardsJson from "./data/cards.json";
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json";
 import { CANONICAL_RULES } from "./canonical-presentation";
-import type { SiteRoute } from "./routing";
+import { topLevelRoute, type SitePage, type SiteRoute } from "./routing";
+import { SITE_NAVIGATION } from "./site-navigation";
 
 export type CardEntry = {
   id: string;
@@ -170,8 +171,35 @@ const ruleResults = (term: string): SearchResult[] => ruleChapters.flatMap((chap
 
 /** Places a search finds by what people call them: a room of the dojo and the words that lead to it. */
 type Place = { title: string; detail: string; keywords: string[]; route: SiteRoute };
+/* Every page in the Index (app/site-navigation.ts) is a place, found by its name and these extra words, including the
+   names players knew before a page was renamed or retired. Personal settings stay behind the Field Agent menu and the
+   Design Lab is internal (AGENTS.md), so neither is ever a place. */
+const PLACE_ALIASES: Partial<Record<SitePage, string[]>> = {
+  playtest: ["play", "quick duel", "fight the computer", "match"],
+  campaigns: ["campaign", "campaigns", "story", "acts", "testimony", "board"],
+  fieldtest: ["roguelike", "roguelite", "run", "ladder", "field test"],
+  fundamentals: ["exam", "exams", "examiners", "tutorial", "training"],
+  quickstart: ["setup", "first round", "learn to play"],
+  forge: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"],
+  kata: ["puzzle", "puzzles", "kata"],
+  duel: ["friend", "friends", "pass and play", "postcard", "two player"],
+  cases: ["boss", "bosses", "boss fight"],
+  daily: ["daily", "bout of the day"],
+  personnel: ["fighters", "fighter files", "dossier", "roster"],
+  replay: ["replays", "watch again"],
+  review: ["weekly boss", "quarterly"],
+  jobs: ["contracts", "job"],
+  collection: ["my cards", "packs", "booster"],
+};
 const PLACES: Place[] = [
-  { title: "Card Forge", detail: "Make your own card · your binder and Forge Five", keywords: ["forge", "card forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"], route: { page: "forge" } },
+  ...SITE_NAVIGATION.filter((item) => item.page !== "home").map((item) => ({
+    title: item.page === "playtest" ? "Play" : item.label,
+    detail: item.description,
+    keywords: [item.label, item.shortLabel, ...(PLACE_ALIASES[item.page] ?? [])],
+    route: topLevelRoute(item.page),
+  })),
+  { title: "The Night Book", detail: "Story Mode · every scene you have seen, to replay", keywords: ["night book", "scenes", "replay a scene"], route: { page: "campaigns", story: { view: "night-book" } } },
+  { title: "The Renewal Hearing", detail: "Story Mode · the finale", keywords: ["renewal hearing", "hearing", "finale"], route: { page: "campaigns", story: { view: "hearing" } } },
 ];
 const placeResults = (term: string): SearchResult[] => PLACES
   .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))

@@ -6,6 +6,7 @@
 // chapter. Presentation and save progress only: no new rules, effects or difficulty.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { trapTab } from "./focus-trap";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
@@ -76,18 +77,16 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
     if (event.key === "Escape") { event.preventDefault(); cancel(); }
     else if ((event.key === "Enter" || event.key === " ") && event.target === dialog.current) { event.preventDefault(); next(); }
     else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
-    else if (event.key === "Tab") {
-      const focusable = [...(dialog.current?.querySelectorAll<HTMLElement>("button") ?? [])];
-      if (!focusable.length) return;
-      const first = focusable[0], last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
+    else trapTab(event, dialog.current);
   };
   const pose = scripts[frame.script]?.pose ?? "ready-stance";
   const speaker = frame.kind === "beat" ? frame.beat.speakerId : null;
   const note = frame.kind === "beat" ? DELIVERY_NOTE[frame.beat.delivery] ?? "" : "";
   const narration = frame.kind === "beat" && !speaker;
+  // Read aloud from one live region that outlives the pages: a region inserted with its text (each keyed page) is
+  // usually not announced, and focus stays on Next.
+  const spoken = frame.kind === "title" ? frame.text
+    : `${speaker ? fighterName(speaker) || frame.beat.speakerName || "Someone" : note || frame.beat.speakerName || "Narrator"}: ${frame.beat.text}`;
   // On the page body: inside an animated result panel a fixed overlay would be confined to (and on a long phone
   // result, centred far below) that panel, which reads as a blank screen. `data-pager-ignore`: a tap or swipe here
   // belongs to the scene, never to a pager the scene was opened from (the Night Book's tabs, an act's tabs).
@@ -102,11 +101,12 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
             {speaker && <SpeakerArt id={speaker} pose={pose} />}
             <div className="story-beat-copy">
               {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || (frame.kind === "beat" && frame.beat.speakerName) || "Narrator"}</b>}
-              <p className="story-line" aria-live="polite">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
+              <p className="story-line">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
             </div>
           </div>}
       </article>
     </div>
+    <p className="sr-only" aria-live="polite">{spoken}</p>
     <div className="story-controls" onClick={(event) => event.stopPropagation()}>
       <button type="button" className="button ghost" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0}>Back</button>
       <button type="button" className="button ghost" onClick={finish}>Skip</button>

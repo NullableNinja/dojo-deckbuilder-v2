@@ -71,7 +71,7 @@ test("a finished bout as the run sees it: Quick Duel by seat, Boss Blitz by the 
 });
 
 test("Story Mode bouts are their own paying event kind, with campaign banter", () => {
-  assert.deepEqual(MATCH_EVENTS["story-mode"], { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story" } });
+  assert.deepEqual(MATCH_EVENTS["story-mode"], { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story", toRunAct: true } });
   assert.ok(eventPays("story-mode"));
   assert.equal(eventBanterMode("story-mode"), "campaign");
 });

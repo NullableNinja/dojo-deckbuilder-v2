@@ -37,7 +37,9 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
     }
     const restore = restoreRef.current;
     onDoneRef.current();
-    const focusTarget = restore?.isConnected ? restore : target;
+    // Back to the control that had focus, if there was one (the reveal often opens as the face-off closes, with focus
+    // on <body>, which is always "connected"); otherwise to the Scene button the card lands on.
+    const focusTarget = restore && restore !== document.body && restore.isConnected ? restore : target;
     window.requestAnimationFrame(() => focusTarget?.focus({ preventScroll: true }));
   };
 

@@ -4,7 +4,8 @@
 import { PagerSteps, usePager } from "./page-tabs";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { eventReturn } from "./match-events";
+import { eventReturn, eventReturnHash, type EventReturn } from "./match-events";
+import { storyModeStatus } from "./story-mode-status";
 import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
@@ -487,7 +488,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
@@ -1060,7 +1061,7 @@ function MatchCue({ said, name, side, still }: { said: { text: string; delivery:
 /** A page of the match result after the certificate itself (the Incident Report, Sensei's Review). */
 type ResultPage = { id: string; label: string; node: ReactNode };
 
-function ResultCertificate({ still = false, game, payroll, addendum, pages = [], friendly, matchId, mode, personnelId, returnTo, onRematch, onExit }: { still?: boolean; game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; pages?: ResultPage[]; friendly?: boolean; matchId: string; mode: string; personnelId: string; returnTo?: { label: string; hash: string } | null; onRematch: () => void; onExit: () => void }) {
+function ResultCertificate({ still = false, game, payroll, addendum, pages = [], friendly, matchId, mode, personnelId, returnTo, onRematch, onExit }: { still?: boolean; game: EngineGame; payroll: React.ReactNode; addendum?: ReactNode; pages?: ResultPage[]; friendly?: boolean; matchId: string; mode: string; personnelId: string; returnTo?: EventReturn | null; onRematch: () => void; onExit: () => void }) {
   const { me: HUMAN } = useSeats();
   const won = game.winner === HUMAN;
   const winner = game.players[game.winner ?? 0].character as MatCard;
@@ -1080,7 +1081,7 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
   const pager = usePager({ labels, at: pageAt, onTurn: setPageAt, enabled: pages.length > 0 });
   // A mode with a home of its own (Story Mode) leads back there: a rematch or the Play setup would strand its run.
   const actions = returnTo
-    ? <div className="match-result-actions"><button className="button primary" onClick={() => { window.location.hash = returnTo.hash; }}>{returnTo.label} <span aria-hidden="true">→</span></button></div>
+    ? <div className="match-result-actions"><button className="button primary" onClick={() => { window.location.hash = eventReturnHash(returnTo, storyModeStatus().active?.act ?? null); }}>{returnTo.label} <span aria-hidden="true">→</span></button></div>
     : <div className="match-result-actions"><button className="button primary" onClick={onRematch}>Rematch</button><button className="button ghost" onClick={onExit}>Back to setup</button></div>;
   return <section className={`match-result paper-stack ${won ? "is-victory" : "is-defeat"}`}>
     {won && !still && <VictoryTape seed={[...matchId].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, game.round)} />}

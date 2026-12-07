@@ -7,6 +7,7 @@ import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { deliveryNote, useFaceOffBanter } from "./banter-runtime";
 import type { Said } from "./banter";
 import { playFoley } from "./paper-foley";
+import { trapTab } from "./focus-trap";
 import type { EngineSeat } from "./engine-session.ts";
 import "./face-off.css";
 
@@ -24,12 +25,14 @@ export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: E
   const turns = talk?.kind === "conversation" ? talk.turns : [];
   const [shown, setShown] = useState(1);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
     buttonRef.current?.focus({ preventScroll: true });
     playFoley("slide");
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") done.current(); };
+    // A modal over the mat: Tab stays on its controls (Fight!), never reaching the hidden mat behind it.
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") done.current(); else trapTab(event, dialogRef.current); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -54,7 +57,7 @@ export function FaceOff({ left, right, matchId, mode, still, onDone }: { left: E
   const art = (seat: EngineSeat) => fighterIllustrationUrl(seat.character) ?? artistUrl(seat.character);
   const rivalry = talk && talk.kind !== "silence" ? talk.rivalry ?? null : null;
   const leftLine = latest("left"), rightLine = latest("right");
-  return <div className={`face-off${still ? " is-still" : ""}${talk?.kind === "conversation" ? " is-conversation" : ""}`} role="dialog" aria-modal="true" aria-labelledby="face-off-title">
+  return <div className={`face-off${still ? " is-still" : ""}${talk?.kind === "conversation" ? " is-conversation" : ""}`} role="dialog" aria-modal="true" aria-labelledby="face-off-title" ref={dialogRef}>
     <span className="face-off-rays" aria-hidden="true" />
     <h2 id="face-off-title" className="sr-only">{left.character.name} versus {right.character.name}{rivalry ? `: ${rivalry}` : ""}</h2>
     {rivalry && <p className="face-off-rivalry"><span>Rivalry on file</span><b>{rivalry}</b></p>}

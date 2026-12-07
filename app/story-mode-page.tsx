@@ -141,7 +141,7 @@ function StoryModeHome({ save, facts, play, onDrawer }: { save: StorySave; facts
       <fieldset>
         <legend>Path</legend>
         <label><input type="radio" name="sm-path" checked={save.settings.path === "key"} onChange={() => setSettings({ path: "key" })} /> <span><b>Key path · 24</b><small>The testimonies the story needs. Side testimonies wait on each act's map.</small></span></label>
-        <label><input type="radio" name="sm-path" checked={save.settings.path === "full"} onChange={() => setSettings({ path: "full" })} /> <span><b>Full order · 41</b><small>Every campaign, side testimonies in their place.</small></span></label>
+        <label><input type="radio" name="sm-path" checked={save.settings.path === "full"} onChange={() => setSettings({ path: "full" })} /> <span><b>Full order · 41</b><small>Every fighter's page, side testimonies in their place.</small></span></label>
       </fieldset>
       <fieldset>
         <legend>Board length</legend>
@@ -450,9 +450,9 @@ export default function StoryModePage({ act: actShown, view, fighter }: { act?: 
   return <main className="page-shell shell sm-page-shell" aria-labelledby="sm-title">
     <header className="page-hero sm-hero">
       <div>
-        <span className="eyebrow">{view ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"} · text only</span>
+        <span className="eyebrow">{view || act ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"} · text only</span>
         <h1 id="sm-title">{view ? VIEW_TITLE[view] : act ? `Act ${act}: ${actById(act)?.title}` : "Story Mode"}</h1>
-        <HeroIntro>{view ? VIEW_INTRO[view] : act ? `${actById(act)?.question} Spin, choose a route at each fork, fight, and pick cards as you go. The run lasts the act; the story is never lost.` : "Every testimony in order, one board per campaign. Spin, take the risky or the safe route, fight Carbons and elites, pick cards and Desk Items. A run lasts one act; every chapter, Corkboard pin and record line you earn is kept for good."}</HeroIntro>
+        <HeroIntro>{view ? VIEW_INTRO[view] : act ? `${actById(act)?.question} Spin, choose a route at each fork, fight, and pick cards as you go. The run lasts the act; the story is never lost.` : "Every testimony in order, one board per act. Spin, take the risky or the safe route, fight Carbons and elites, pick cards and Desk Items. A run lasts one act; every chapter, Corkboard pin and record line you earn is kept for good."}</HeroIntro>
       </div>
       <dl className="page-hero-tally"><div><dt>Acts filed</dt><dd>{save.story.actsFiled.length}/{ACTS.length}</dd></div><div><dt>On your record</dt><dd>{record}</dd></div></dl>
     </header>

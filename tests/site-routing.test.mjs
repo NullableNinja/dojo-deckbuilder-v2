@@ -79,3 +79,10 @@ test("Story Mode leads the Story hub and follows Play in the Play hub; no hub of
   // Personal Settings stay behind the Field Agent menu: no hub lists them.
   assert.ok(NAVIGATION_HUBS.every((entry) => !entry.pages.includes("settings")));
 });
+
+test("a fighter's Personnel File has its own address", () => {
+  assert.deepEqual(parseRoute("#personnel/DDB-CHR-CORE-001"), { page: "personnel", fighterId: "DDB-CHR-CORE-001" });
+  assert.deepEqual(parseRoute("#personnel"), { page: "personnel" });
+  assert.equal(serializeRoute({ page: "personnel", fighterId: "DDB-CHR-CORE-001" }), "#personnel/DDB-CHR-CORE-001");
+  assert.equal(serializeRoute({ page: "personnel" }), "#personnel");
+});

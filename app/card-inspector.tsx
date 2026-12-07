@@ -2,6 +2,7 @@
 
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import type { Edition } from "./editions";
 import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
 import { PageTabs, type PageTab } from "./page-tabs";
@@ -89,6 +90,8 @@ export type CardInspectorProps = {
   effectSource?: string;
   /** Show the bots' field data for this card (First Printing simulations; off for a Second Printing card). */
   fieldData?: boolean;
+  /** The card's printing, written on the Dossier (data-edition) so a host can link it: catalog IDs repeat across printings. */
+  edition?: Edition;
 };
 
 const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
@@ -418,6 +421,7 @@ function CardInspectorContent({
   face,
   effectSource,
   fieldData = true,
+  edition,
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
@@ -436,7 +440,7 @@ function CardInspectorContent({
   ].filter((entry): entry is string[] => Boolean(entry));
 
   return createPortal(<div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <article ref={dialogRef} className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1}>
+    <article ref={dialogRef} className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1} data-edition={edition}>
       <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
       <nav className="card-inspector-nav" aria-label="Browse cards">
         <button type="button" onClick={onPrevious} disabled={previousDisabled} aria-label={previousDisabled ? "No previous card" : `Previous card: ${previousName}`}><span aria-hidden="true">←</span><span><small>Previous</small><b>{previousDisabled ? "First card" : previousName}</b></span></button>

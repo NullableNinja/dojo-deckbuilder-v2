@@ -116,7 +116,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     page: "cases",
     label: "Case Files",
     shortLabel: "Cases",
-    description: "A Boss Fight campaign: four cases, every Boss on file.",
+    description: "A Boss Fight series: four cases, every Boss on file.",
     mobileBottom: false,
     order: 55.2,
   },

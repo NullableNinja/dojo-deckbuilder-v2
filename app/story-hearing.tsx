@@ -12,7 +12,7 @@ import { useCommit } from "./story-commit";
 import { StoryCoda } from "./story-coda";
 import { FighterPick } from "./story-fighter-pick";
 import {
-  FINALE, FINALE_SCENES, claimBox, contestBox, evidenceFolder, finaleAttempt, finaleCornerChoices, finaleDifficulty, finaleKit,
+  FINALE, FINALE_SCENES, claimBox, currentAct, contestBox, evidenceFolder, finaleAttempt, finaleCornerChoices, finaleDifficulty, finaleKit,
   finaleRecordLine, finaleRuling, finaleSetup, freshFinaleKit, hearingStage, hearingWaitsFor, keepFinaleKit, markSceneSeen, nextClaim,
   presentExhibit, runEdition, victoryBoxes, type Facts, type Presentation, type StorySave,
 } from "./story-mode";
@@ -222,10 +222,12 @@ function RenewedScreen({ save, facts, play }: HearingProps) {
 
 function LockedHearing({ save }: { save: StorySave }) {
   const waits = hearingWaitsFor(save.story);
+  // The furthest open act, never a sealed one: once every act is filed, the finale's act (where the hearing's scene plays).
+  const act = currentAct(save) ?? FINALE.act;
   return <section className="sm-stage paper-stack" aria-label="The hearing is not called yet">
     <Heading>The Board has not sat yet</Heading>
     <p>The Renewal Hearing is called once {waits ?? `Act ${FINALE.act} is filed`}. Until then the Board hears the case act by act.</p>
-    <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: FINALE.act } })}>Go to Act {FINALE.act}</button>
+    <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act } })}>Go to Act {act}</button>
   </section>;
 }
 

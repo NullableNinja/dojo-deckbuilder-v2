@@ -55,7 +55,7 @@ export function BulletinBoard() {
         <img src={fighterIllustrationUrl(featured)} alt="" loading="lazy" />
         <h3>{featured.name}</h3>
         {featured.flavorText && <p>“{featured.flavorText}”</p>}
-        <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel" })}>Read their file</button>
+        <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel", fighterId: featured.catalogId })}>Read their file</button>
       </article>}
       {rivalry && <article className="bulletin-notice bulletin-notice--rivalry">
         <i className="bulletin-pin" aria-hidden="true" />

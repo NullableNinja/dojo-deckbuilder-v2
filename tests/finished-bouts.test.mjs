@@ -51,8 +51,12 @@ test("the mat notes a special match's result as it ends, not under the result pa
 });
 
 test("a Story Mode bout's result screen leads back to the board, not to a rematch or the Play setup", async () => {
-  const { eventReturn } = await import("../app/match-events.ts");
-  assert.deepEqual(eventReturn("story-mode"), { label: "Back to the board", hash: "#campaigns/story" });
+  const { eventReturn, eventReturnHash } = await import("../app/match-events.ts");
+  assert.deepEqual(eventReturn("story-mode"), { label: "Back to the board", hash: "#campaigns/story", toRunAct: true });
+  // The board lives on the active run's act page; with no run on, the button opens Story Mode's home.
+  assert.equal(eventReturnHash(eventReturn("story-mode"), "II"), "#campaigns/story/ii");
+  assert.equal(eventReturnHash(eventReturn("story"), "IV"), "#campaigns/story/iv");
+  assert.equal(eventReturnHash(eventReturn("story-mode"), null), "#campaigns/story");
   assert.equal(eventReturn("daily"), null);
   assert.equal(eventReturn(undefined), null);
 });

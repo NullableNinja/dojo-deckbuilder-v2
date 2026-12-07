@@ -70,7 +70,7 @@ export default function CasesPage() {
   const at = Math.max(0, CASE_FILES.findIndex((file) => file.id === chosen));
   const file = CASE_FILES[at];
   return <main className="page-shell shell cases-page" aria-labelledby="cases-title">
-    <header className="page-hero"><div><span className="eyebrow">Boss Fight campaign · three Bosses per case</span><h1 id="cases-title">Department Case Files</h1><HeroIntro>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</HeroIntro></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Boss Fight series · three Bosses per case</span><h1 id="cases-title">Department Case Files</h1><HeroIntro>Four cases, every Boss on file. Pick a task force of three and take each ladder from Rival to Final Boss. Close the first three and the original case reopens.</HeroIntro></div><div className="page-hero-tally"><b>{closed}</b><span>of {CASE_FILES.length} closed</span></div></header>
     <PageTabs id="cases" label="Case files" className="case-file-tabs" tabs={tabs} value={file.id} onChange={setChosen}>
       {caseOpen(at, progress) ? <Briefing key={file.id} file={file} record={progress[file.id]} /> : <SealedCase file={file} finale={at === CASE_FILES.length - 1} />}
     </PageTabs>

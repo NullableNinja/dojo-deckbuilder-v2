@@ -311,7 +311,7 @@ function PrintingSwitch({ edition }: { edition: Edition }) {
   const tabs = [...PRINTING_TABS].sort(([a], [b]) => Number(b === EDITION_POLICY.libraryEdition) - Number(a === EDITION_POLICY.libraryEdition));
   return <nav className="library-printings" aria-label="Printing">
     {tabs.map(([id, label, note]) =>
-      <button type="button" key={id} aria-current={edition === id ? "page" : undefined} onClick={() => navigate({ page: "cards", edition: id })}><b>{label}</b><small>{note}</small></button>)}
+      <button type="button" key={id} aria-pressed={edition === id} onClick={() => navigate({ page: "cards", edition: id })}><b>{label}</b><small>{note}</small></button>)}
   </nav>;
 }
 

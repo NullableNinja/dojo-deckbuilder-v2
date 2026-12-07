@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { pushTransientRoute, replaceTransientRoute, serializeRoute } from "./routing";
+import type { Edition } from "./editions";
+import { pushTransientRoute, replaceTransientRoute, serializeRoute, type SiteRoute } from "./routing";
 
 const VIEWER_SELECTOR = ".universal-card-inspector";
 const VIEWER_BACKDROP_SELECTOR = ".universal-card-inspector-backdrop";
@@ -9,12 +10,15 @@ const VIEWER_CLOSE_SELECTOR = ".card-inspector-close";
 const VIEWER_ID_SELECTOR = ".card-inspector-title-block .eyebrow";
 const PLAYTEST_HASH = serializeRoute({ page: "playtest" });
 
-const catalogIdFromViewer = () => {
+/** The card the open Dossier shows, as its Card Library route. Catalog IDs repeat across printings, so a Second
+ *  Printing card (data-edition on the Dossier) links to its own printing's tab. */
+const cardRouteFromViewer = (): SiteRoute | null => {
   const eyebrow = document.querySelector<HTMLElement>(VIEWER_ID_SELECTOR)?.textContent ?? "";
-  return eyebrow.split("·")[0]?.trim() || "";
+  const cardId = eyebrow.split("·")[0]?.trim() || "";
+  if (!cardId) return null;
+  const edition = document.querySelector<HTMLElement>(VIEWER_SELECTOR)?.dataset.edition as Edition | undefined;
+  return edition === "second-printing" ? { page: "cards", edition, cardId } : { page: "cards", cardId };
 };
-
-const cardHash = (catalogId: string) => serializeRoute({ page: "cards", cardId: catalogId });
 
 /**
  * Quick Duel keeps the duel mounted while the shared card Dossier is open, but
@@ -26,16 +30,15 @@ const cardHash = (catalogId: string) => serializeRoute({ page: "cards", cardId: 
  */
 export default function PlaytestCardRouteLifecycle() {
   useEffect(() => {
-    let activeCatalogId = "";
+    let activeHash = "";
     let ownsTransientRoute = false;
 
     const restorePlaytestHash = () => {
       if (!ownsTransientRoute) return;
-      const ownedHash = activeCatalogId ? cardHash(activeCatalogId) : "";
-      if (!ownedHash || window.location.hash === ownedHash) {
+      if (!activeHash || window.location.hash === activeHash) {
         replaceTransientRoute({ page: "playtest" });
       }
-      activeCatalogId = "";
+      activeHash = "";
       ownsTransientRoute = false;
     };
 
@@ -43,7 +46,7 @@ export default function PlaytestCardRouteLifecycle() {
       // Card Library already owns #cards/... through the normal router. This
       // lifecycle exists only for the inspector mounted over Quick Duel.
       if (!document.querySelector(".playtest-shell")) {
-        activeCatalogId = "";
+        activeHash = "";
         ownsTransientRoute = false;
         return;
       }
@@ -54,24 +57,24 @@ export default function PlaytestCardRouteLifecycle() {
         return;
       }
 
-      const catalogId = catalogIdFromViewer();
-      if (!catalogId) return;
+      const cardRoute = cardRouteFromViewer();
+      if (!cardRoute) return;
 
-      const nextHash = cardHash(catalogId);
+      const nextHash = serializeRoute(cardRoute);
       if (!ownsTransientRoute) {
-        activeCatalogId = catalogId;
+        activeHash = nextHash;
         ownsTransientRoute = true;
         if (window.location.hash === PLAYTEST_HASH) {
-          pushTransientRoute({ page: "cards", cardId: catalogId });
+          pushTransientRoute(cardRoute);
         } else if (window.location.hash !== nextHash) {
-          replaceTransientRoute({ page: "cards", cardId: catalogId });
+          replaceTransientRoute(cardRoute);
         }
         return;
       }
 
-      if (activeCatalogId !== catalogId || window.location.hash !== nextHash) {
-        activeCatalogId = catalogId;
-        replaceTransientRoute({ page: "cards", cardId: catalogId });
+      if (activeHash !== nextHash || window.location.hash !== nextHash) {
+        activeHash = nextHash;
+        replaceTransientRoute(cardRoute);
       }
     };
 
@@ -90,12 +93,11 @@ export default function PlaytestCardRouteLifecycle() {
 
     const handlePopState = () => {
       if (!ownsTransientRoute) return;
-      const expectedHash = activeCatalogId ? cardHash(activeCatalogId) : "";
-      if (expectedHash && window.location.hash === expectedHash) return;
+      if (activeHash && window.location.hash === activeHash) return;
 
       // Browser Back/Forward left the Dossier history entry. Close the overlay
       // so visible state and the URL cannot disagree.
-      activeCatalogId = "";
+      activeHash = "";
       ownsTransientRoute = false;
       document.querySelector<HTMLButtonElement>(`${VIEWER_SELECTOR} ${VIEWER_CLOSE_SELECTOR}`)?.click();
     };

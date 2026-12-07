@@ -17,7 +17,7 @@ import { fighterPowers } from "./fighter-abilities";
 import { clashCardByCatalogId } from "./clash-engine.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
-import { navigate } from "./routing";
+import { navigate, replaceRoute } from "./routing";
 import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
 import { StoryPanel, storyPlace } from "./personnel-story";
@@ -364,11 +364,13 @@ function InvestigationArchive({ facts, focus }: { facts: Facts; focus: string | 
 
 // ---------- Page ----------
 
-export default function PersonnelPage() {
+/** `fighterId` (from #personnel/<catalogId>) is the file open over the cabinet: opening one pushes its address, paging
+ *  between files replaces it and closing returns to #personnel, so a file can be linked and Back reopens it. */
+export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
   const personnel = usePersonnel();
   const save = useLivingSave();
   const facts = useMemo(() => factsFor(save, personnel), [save, personnel]);
-  const [open, setOpen] = useState<string | null>(null);
+  const open = fighterId && byId.has(fighterId) ? fighterId : null;
   // Where the clicked folder sat, so the file can fly out of it. Null when switching files inside the pop-up.
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [caseFocus, setCaseFocus] = useState<string | null>(null);
@@ -381,11 +383,11 @@ export default function PersonnelPage() {
   const neighbours = (id: string) => { const at = FIGHTERS.findIndex((fighter) => fighter.catalogId === id); return { prev: FIGHTERS[at - 1] ?? null, next: FIGHTERS[at + 1] ?? null, position: at + 1, total: FIGHTERS.length }; };
   const openFile = (id: string, from?: HTMLElement) => {
     if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
-    setOpen(id);
+    (from ? navigate : replaceRoute)({ page: "personnel", fighterId: id });
   };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
     <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and three chapters of their own in Story Mode. Play them to build their record and earn Bronze, Silver and Gold seals; win all of their chapters to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} stories filed · {played.length} on file · {sealsEarned} seals</span></div></header>
-    {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
+    {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { replaceRoute({ page: "personnel" }); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
     <ol className="personnel-cabinet">{FIGHTERS.map((fighter, index) => {

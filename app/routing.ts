@@ -78,7 +78,8 @@ export type SiteRoute =
   | { page: "settings" }
   | { page: "collection" }
   | { page: "cases" }
-  | { page: "personnel" }
+  /** Personnel Files. `fighterId` opens that fighter's file over the cabinet (#personnel/DDB-CHR-CORE-001). */
+  | { page: "personnel"; fighterId?: string }
   /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
   | { page: "kata"; edition?: Edition }
   | { page: "fieldtest" }
@@ -213,7 +214,7 @@ export function parseRoute(location: string): SiteRoute {
     case "settings": return { page: "settings" };
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
-    case "personnel": return { page: "personnel" };
+    case "personnel": { const fighterId = nonEmpty(parts[0]); return fighterId ? { page: "personnel", fighterId } : { page: "personnel" }; }
     case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
@@ -254,7 +255,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "settings": return "#settings";
     case "collection": return "#collection";
     case "cases": return "#cases";
-    case "personnel": return "#personnel";
+    case "personnel": return `#personnel${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
     case "campaigns": return `#campaigns/story${storyPath(route.story)}`;
     case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";

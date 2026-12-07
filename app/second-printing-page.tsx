@@ -239,6 +239,7 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     effectRevision={programs ? "Second Printing" : "loading…"}
     effectSource="editions/second-printing/effects.json"
     fieldData={false}
+    edition="second-printing"
     saved={Boolean(binder?.savedIds.has(key))}
     onToggleSaved={() => binder?.toggle(key)}
     positionLabel={at >= 0 ? `${card.catalogId} · ${at + 1} of ${cards.length}` : card.catalogId}

@@ -14,8 +14,10 @@ type EventSpec = {
   /** Everyone plays the same match (a shared daily, weekly or puzzle table, a Case File): no assist house rule. */
   shared?: true;
   /** Where the result screen leads instead of Rematch and Back to setup: the mode's own home (a hash route). */
-  returnTo?: { label: string; hash: string };
+  returnTo?: EventReturn;
 };
+/** `toRunAct`: the home is Story Mode's, whose board lives on the active run's act page, so lead there while a run is on. */
+export type EventReturn = { label: string; hash: string; toRunAct?: true };
 
 export const MATCH_EVENTS: Record<string, EventSpec> = {
   daily: { label: "Daily Bout", pays: true, shared: true },
@@ -23,10 +25,10 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   incident: { label: "Weekly Incident", pays: true, shared: true },
   case: { label: "Case Files", pays: true, shared: true },
   /** A fighter's chapter, dealt by the Story Mode board (the stand-alone Campaigns are retired). */
-  story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story" } },
+  story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story", toRunAct: true } },
   "field-test": { label: "Corporate Ladder", pays: true },
   /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
-  "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story" } },
+  "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story", toRunAct: true } },
   weekly: { label: "Quarterly Review", pays: true, shared: true },
   contract: { label: "Job Board", pays: true },
   exam: { label: "The Fundamentals", pays: true },
@@ -40,6 +42,9 @@ export const eventIsShared = (kind: string | undefined) => Boolean(kind && MATCH
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** Where a finished match of this kind leads back to, if its mode has a home of its own (Story Mode's board). */
 export const eventReturn = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.returnTo) || null;
+/** The hash the return button opens, read when it is pressed: the active run's act (#campaigns/story/ii), else the home. */
+export const eventReturnHash = (returnTo: EventReturn, activeAct: string | null) =>
+  returnTo.toRunAct && activeAct ? `${returnTo.hash}/${activeAct.toLocaleLowerCase()}` : returnTo.hash;
 /** The banter mode around a match: campaign chapters keep their own scripts. */
 export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";
 
