@@ -350,10 +350,12 @@ test("Learned Combos: Guarded Optimism gains 3 Barrier now and draws 2 at your n
   assert.ok(game.applyAction(comboAction(game, me.id)));
   settle(game);
   assert.equal(game.statusStacks(me, "Barrier"), 3);
+  assert.equal(comboAction(game, me.id), undefined, "once per controller cycle: no second delivery can be queued this turn");
   const handBefore = me.hand.length;
-  game.deliverAtInitiate(me);
+  // The player's own next Initiate (the engine's turn start), not a direct call to the delivery.
+  game.startTurn(me);
   assert.equal(me.hand.length, handBefore + 2, "the delivery: 2 cards at the next Initiate");
-  game.deliverAtInitiate(me);
+  game.startTurn(me);
   assert.equal(me.hand.length, handBefore + 2, "delivered once, then it ends");
 });
 

@@ -178,6 +178,11 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   at most 1 pending: `registerFiniteEffect` event `nextOwnInitiate`), Empty Hands, Full Problems (`noEquipment` Weapon,
   bottom a Defense as its payment, a Hand Attack at +4). "Wholly Blocked" (Return Receipt's select) now means no actual
   HP loss from that Attack, not only a Defense card's Block (decision 226). 481 cards run.
+  Review: the table's Momentum meter was built from the same elements the score bar's life bar is styled by
+  (`.battle-hud-fighter > div`, `i`, `i em`), so it sat on the life bar as a second skewed HP bar; it is now its own
+  last row (no div, i or em), with "COMBO READY" in stage gold on the dark score bar in both themes. On the phone strip
+  it is a line of its own under the stats row, which clips, so status chips are no longer pushed out of sight. The
+  Guarded Optimism test now delivers its draw through the real Initiate (startTurn).
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models

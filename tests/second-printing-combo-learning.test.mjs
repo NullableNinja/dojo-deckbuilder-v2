@@ -206,3 +206,17 @@ test("The mat reads Combo learning from the engine: Momentum meter, known Combos
   const off = newGame(11, { learnedCombos: "off" });
   assert.equal(momentumMeter(off, off.players[0]), null, "no meter at a table without Combo learning");
 });
+
+test("The Momentum meter keeps out of the life bar's way on both mats", () => {
+  const source = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
+  // The table's score bar styles its life bar as ".battle-hud-fighter > div", "i" and "i em" (app/playtest.css): a meter
+  // built from those elements sat on top of the life bar, skewed and filled like a second HP bar.
+  const meter = source("mat-parts.tsx").match(/export function MomentumMeter[\s\S]*?\n}\n/)[0];
+  assert.doesNotMatch(meter, /<(div|i|em)[\s>]/, "the meter is drawn without div, i or em elements");
+  assert.match(source("mat-momentum.css"), /\.battle-hud-fighter > \.mat-momentum \{[^}]*grid-row: 4/, "it is the score bar's own last row");
+  // The phone strip's stats row clips (overflow hidden, no wrap): the meter is its own line, so statuses keep their room.
+  const strip = source("phone-mat.tsx");
+  const row = strip.slice(strip.indexOf('<div className="pm-hud-row">'), strip.indexOf("</div>", strip.indexOf('<div className="pm-hud-row">')));
+  assert.doesNotMatch(row, /MomentumMeter/);
+  assert.match(strip, /<MomentumMeter game=\{game\} seat=\{seat\} compact \/>/);
+});

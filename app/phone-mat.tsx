@@ -163,10 +163,10 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
       <div className="pm-hud-row">
         {([["ATK", stats.atk], ["DEF", stats.def], ["SPD", stats.speed]] as const).map(([stat, value]) => <span className="pm-stat" key={stat} title={stat}><StatGlyph stat={stat} /><b>{value}</b><small className="sr-only">{stat}</small></span>)}
         {seat.equipment.length > 0 && <span className="pm-stat pm-stat--gear" title="Equipment">⚙<b>{seat.equipment.length}</b></span>}
-        <MomentumMeter game={game} seat={seat} compact />
         {statuses.slice(0, 2).map((status) => <span className="pm-status" key={status}>{status}</span>)}
         {statuses.length > 2 && <span className="pm-status">+{statuses.length - 2}</span>}
       </div>
+      <MomentumMeter game={game} seat={seat} compact />
       {seat.roster && <ol className="pm-roster" aria-label="Team">{seat.roster.map((entry, index) => <li key={index} className={`${index === seat.activeIndex ? "is-active" : ""}${entry.knockedOut ? " is-ko" : ""}`} title={`${(entry.character as MatCard).name}${entry.knockedOut ? ", K.O." : ""}`}><img src={fighterIllustrationUrl(entry.character as MatCard) ?? artistUrl(entry.character as MatCard) ?? cardPlaceholderUrl} alt="" /></li>)}</ol>}
     </div>
     <div className="pm-hud-side">

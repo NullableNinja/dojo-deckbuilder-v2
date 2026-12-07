@@ -2,18 +2,21 @@
    Combo, and the "Use Combo" action. Shared by the table (app/quick-duel-table.tsx) and the phone mat (app/phone-mat.tsx).
    Colours are the Paper-Fu tokens, so light and dark themes each get their own values; the track takes the text colour
    of whatever strip it sits in. Ready is told by words ("COMBO READY") and a stamp edge, never by colour alone. */
-.mat-momentum { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; align-items: center; gap: 6px; margin-top: 4px; color: inherit; font: 800 10px/1 var(--pf-mono); letter-spacing: .08em; }
+.mat-momentum { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; align-items: center; gap: 6px; margin: 4px 0 0; color: inherit; font: 800 10px/1 var(--pf-mono); letter-spacing: .08em; }
 .mat-momentum__label { opacity: .85; white-space: nowrap; }
-.mat-momentum__track { position: relative; height: 8px; overflow: hidden; background: color-mix(in srgb, currentColor 16%, transparent); border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 2px; clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%); }
-.mat-momentum__track em { position: absolute; inset: 0 auto 0 0; background: var(--pf-brass); transition: width .35s ease-out; }
+.mat-momentum__track { position: relative; display: block; height: 8px; overflow: hidden; background: color-mix(in srgb, currentColor 16%, transparent); border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 2px; clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%); }
+.mat-momentum__fill { position: absolute; inset: 0 auto 0 0; background: var(--pf-brass); transition: width .35s ease-out; }
 .mat-momentum__value { min-width: 3ch; text-align: right; font-size: 11px; letter-spacing: 0; }
 .mat-momentum.is-ready .mat-momentum__label { color: var(--pf-action-text); opacity: 1; }
 .mat-momentum.is-ready .mat-momentum__track { border-color: var(--pf-action); box-shadow: 0 0 0 1px var(--pf-action); }
-.mat-momentum.is-ready .mat-momentum__track em { background: var(--pf-action); animation: mat-momentum-ready 1.6s ease-in-out infinite; }
+.mat-momentum.is-ready .mat-momentum__fill { background: var(--pf-action); animation: mat-momentum-ready 1.6s ease-in-out infinite; }
 .mat-momentum.is-compact { grid-template-columns: auto minmax(36px, 1fr) auto; gap: 4px; margin-top: 0; font-size: 9px; }
 .mat-momentum.is-compact .mat-momentum__track { height: 6px; }
-/* The phone strip's row wraps: the meter takes a line of its own so the stats never squeeze. */
-.phone-mat .pm-hud-row .mat-momentum { flex: 1 0 100%; }
+/* The table's score bar: the meter is the fighter's last row, under the life bar, on the dark stage in both themes
+   (its own element names, so the life bar's rules never reach it); "COMBO READY" in stage gold reads on that ink. */
+.battle-hud-fighter > .mat-momentum { grid-row: 4; grid-column: 1 / -1; margin: 2px 0 0; }
+.battle-hud-fighter > .mat-momentum.is-ready .mat-momentum__label { color: var(--stage-gold, var(--pf-brass)); }
+/* The phone strip: the meter is a line of its own under the stats row (which clips), so stats and statuses keep their room. */
 @keyframes mat-momentum-ready { 50% { filter: brightness(1.25); } }
 
 /* "Use Combo": ember (this is an action), with a solid left stamp so it is told from Equipment (dashed) and the scene
@@ -27,7 +30,7 @@
 .combo-station .combo-station-face { display: block; width: 64px; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mat-momentum__track em { transition: none; }
-  .mat-momentum.is-ready .mat-momentum__track em { animation: none; }
+  .mat-momentum__fill { transition: none; }
+  .mat-momentum.is-ready .mat-momentum__fill { animation: none; }
 }
-.motion-off .mat-momentum__track em, .motion-reduced .mat-momentum__track em { transition: none; animation: none !important; }
+.motion-off .mat-momentum__fill, .motion-reduced .mat-momentum__fill { transition: none; animation: none !important; }

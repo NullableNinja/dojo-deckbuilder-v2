@@ -235,11 +235,11 @@ export function MomentumMeter({ game, seat, compact = false }: { game: EngineGam
   if (!meter) return null;
   const percent = Math.max(0, Math.min(100, meter.value / Math.max(1, meter.cap) * 100));
   const label = `${seat.character.name} Momentum: ${meter.value} of ${meter.cap}${meter.ready ? ", a Combo is ready" : ""}`;
-  return <div className={`mat-momentum${compact ? " is-compact" : ""}${meter.ready ? " is-ready" : ""}`} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={meter.cap} aria-valuenow={meter.value} title={`Momentum ${meter.value}/${meter.cap}: your own Hits and Blocks fill it; a Learned Combo spends it.`}>
+  return <p className={`mat-momentum${compact ? " is-compact" : ""}${meter.ready ? " is-ready" : ""}`} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={meter.cap} aria-valuenow={meter.value} title={`Momentum ${meter.value}/${meter.cap}: your own Hits and Blocks fill it; a Learned Combo spends it.`}>
     <span className="mat-momentum__label" aria-hidden="true">{meter.ready ? "COMBO READY" : "MOMENTUM"}</span>
-    <i className="mat-momentum__track" aria-hidden="true"><em style={{ width: `${percent}%` }} /></i>
+    <span className="mat-momentum__track" aria-hidden="true"><span className="mat-momentum__fill" style={{ width: `${percent}%` }} /></span>
     <b className="mat-momentum__value" aria-hidden="true">{meter.value}</b>
-  </div>;
+  </p>;
 }
 
 /** A dock button; `prefix` names its classes (`qd-pill-primary` on the table, `pm-dock-primary` on the phone). */
