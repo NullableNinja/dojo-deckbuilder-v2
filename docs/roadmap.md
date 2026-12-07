@@ -61,6 +61,13 @@ Goal: "at least 100% better in every possible way", the penultimate way to play.
 - Auto-battle, building on the Corporate Ladder's auto-battle code and going further.
 - Stop any battle at any point and take over by hand.
 - Fully Second Printing.
+- **The paper map (owner, Dec 7):** "a paper map where it stamps the levels that you complete and you hop over the ones
+  that you go past. It would have a pop-up window that shows you the battle that you can then drill into and go into
+  the battle and take over. Other events would also be in that same pop-up style window, hopefully fully animated."
+  So: one hand-drawn paper map per act; your piece hops space to space; finished spaces get an ink stamp, skipped ones
+  stay unstamped; every space opens the same pop-up card (a battle preview with the fighters, the opponent's deck
+  and what you could win, then "Watch" or "Take over"; events, shops and story beats in the same frame), animated,
+  with a reduced-motion version.
 A design phase (with measurable before/after targets, as with the Card Forge scorecard) comes first.
 
 ## Parked ideas (owner, not yet scheduled)
