@@ -1,0 +1,2288 @@
+{
+  "title": "Story Mode v2 change ledger",
+  "version": 1,
+  "plan": "docs/story-mode-v2-plan.md",
+  "areas": [
+    "Performance",
+    "Pacing",
+    "Clarity",
+    "Map",
+    "Pop-up cards",
+    "Auto-battle and take-over",
+    "Run depth",
+    "Meta-progression",
+    "Card inspection",
+    "Story delivery",
+    "Animation and reduced motion",
+    "Phone and tablet layout",
+    "Accessibility",
+    "Save carry-over",
+    "Determinism and fairness",
+    "Second Printing"
+  ],
+  "milestones": [
+    "M1a",
+    "M1b",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "changes": [
+    {
+      "id": "SM2-001",
+      "area": "Performance",
+      "change": "The map stops downloading the match runtime and its stylesheet; they load when a bout's card opens.",
+      "metric": "Mat bytes (playtest-*.js and the mat stylesheet) fetched before the map is interactive",
+      "baseline": "2,777 KB raw JS + 454 KB raw CSS",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "0 bytes",
+      "milestone": "M1a",
+      "verify": "npm run check:story-budget (fails if the map's import closure contains the mat chunk); measure:story per-file list",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-002",
+      "area": "Performance",
+      "change": "Less JavaScript to reach a playable map, from the mat split, import hygiene and route chunks.",
+      "metric": "JS gzip to an interactive map (cold)",
+      "baseline": "808.2 KB gzip (4,154.6 KB raw)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 300 KB gzip",
+      "milestone": "M4",
+      "interim": "M1a ≤ 380, M1b-M2 ≤ 340, M3 ≤ 350",
+      "verify": "npm run measure:story, row \"JS, gzip\"; check:story-budget gzip ceiling",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-003",
+      "area": "Performance",
+      "change": "Stylesheets load by route: the map gets Story CSS only.",
+      "metric": "CSS gzip to an interactive map (cold)",
+      "baseline": "120.2 KB gzip (672.6 KB raw, 8 files)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 45 KB gzip",
+      "milestone": "M4",
+      "interim": "M1a ≤ 60, M1b-M3 ≤ 55",
+      "verify": "npm run measure:story, row \"CSS, gzip\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-004",
+      "area": "Performance",
+      "change": "Fewer files and requests before the map, by merging small Story chunks.",
+      "metric": "Requests to an interactive map (cold)",
+      "baseline": "41 requests (28 JS files)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 22 requests",
+      "milestone": "M4",
+      "interim": "M1a ≤ 30, M1b-M3 ≤ 28",
+      "verify": "npm run measure:story, row \"Requests to the board\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-005",
+      "area": "Performance",
+      "change": "Fighter portraits and art load after the map is interactive, not before.",
+      "metric": "Image bytes before the map is interactive",
+      "baseline": "69.8 KB",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 20 KB",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"Images before the board is interactive\"",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-006",
+      "area": "Performance",
+      "change": "A cold first visit paints and becomes playable much sooner on a phone.",
+      "metric": "First contentful paint / map interactive, cold (iPhone 13, 4× CPU, Fast 3G)",
+      "baseline": "6,220 ms / 9,434 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 3,500 ms / ≤ 4,500 ms",
+      "milestone": "M4",
+      "interim": "M1a ≤ 4,500 / ≤ 6,000; M1b-M3 ≤ 4,000 / ≤ 5,500",
+      "verify": "npm run measure:story, row \"Cold: first contentful paint\" and \"Cold: board interactive\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-007",
+      "area": "Performance",
+      "change": "A repeat visit is one or two round trips, because the map's whole module closure is preloaded at once.",
+      "metric": "Map interactive, warm reload",
+      "baseline": "5,873 ms (41 files revalidated in an import chain)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 2,500 ms",
+      "milestone": "M4",
+      "interim": "M1a ≤ 3,500; M1b-M3 ≤ 3,000",
+      "verify": "npm run measure:story, row \"Warm: board interactive\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-008",
+      "area": "Performance",
+      "change": "Loading the map no longer blocks the main thread with long script tasks.",
+      "metric": "Cold long tasks / longest task / total blocking time; warm long tasks",
+      "baseline": "4 / 281 ms / 74 ms; warm 3",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 2 / ≤ 150 ms / ≤ 50 ms; warm ≤ 1",
+      "milestone": "M4",
+      "interim": "longest task ≤ 150 ms from M1b",
+      "verify": "npm run measure:story, row \"Cold: long tasks, longest task, total blocking time; Warm: long tasks\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-009",
+      "area": "Performance",
+      "change": "Home prefetches the Story Mode chunk in idle time while it shows the Continue card.",
+      "metric": "Tap Story Mode → map on screen",
+      "baseline": "4.6 s",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 2.0 s",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"… of which Story Mode opened → board on screen\"",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-010",
+      "area": "Performance",
+      "change": "Tapping a space answers faster.",
+      "metric": "Tap a space → visible response / Event Timing duration",
+      "baseline": "103 ms / 136 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 80 ms / ≤ 100 ms",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"Tap a board space\"",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-011",
+      "area": "Performance",
+      "change": "The run panel opens and closes within one frame budget on a slowed phone.",
+      "metric": "Run panel open / close",
+      "baseline": "119 ms / 130 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 100 ms / ≤ 100 ms",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"Run panel\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-012",
+      "area": "Performance",
+      "change": "The Deck drawer opens and closes faster even though it now shows card faces.",
+      "metric": "Deck drawer open / close",
+      "baseline": "150 ms / 112 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 100 ms / ≤ 100 ms",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"Deck drawer\"",
+      "scorecard": [
+        6
+      ]
+    },
+    {
+      "id": "SM2-013",
+      "area": "Performance",
+      "change": "Quick-file and the odds run in a Web Worker, so resolving a bout never freezes the screen.",
+      "metric": "Quick-file: tap → result shown; main-thread long tasks during it",
+      "baseline": "absent (Story bouts cannot auto-resolve)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "≤ 1.0 s, 0 long tasks",
+      "milestone": "M2",
+      "interim": "M1a-M1b ≤ 1.5 s on the main thread",
+      "verify": "npm run measure:story, row \"Quick-file, tap → result\" (new v2 row)",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-014",
+      "area": "Performance",
+      "change": "The engine steps in slices of 8 ms or less, so a whole run stays smooth on a phone.",
+      "metric": "Long tasks / total blocking time over the seeded mid-run walk (mat included)",
+      "baseline": "120 / 4,777 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 60 / ≤ 2,000 ms",
+      "milestone": "M2",
+      "verify": "npm run measure:story, row \"Seeded mid-run: long tasks, total blocking\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-015",
+      "area": "Performance",
+      "change": "Taking over a watched bout puts you on a playable mat almost at once (mat preloaded while the card is open).",
+      "metric": "Take over tap → first playable turn on the mat",
+      "baseline": "absent (no take-over)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "≤ 1.5 s",
+      "milestone": "M4",
+      "interim": "M2-M3 ≤ 2.0 s",
+      "verify": "npm run measure:story, row \"Take over → first playable turn\" (new v2 row)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-016",
+      "area": "Performance",
+      "change": "Handing a bout back resumes the auto-battle quickly.",
+      "metric": "Hand back tap → Ringside playing",
+      "baseline": "absent (no hand back)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "≤ 1.0 s",
+      "milestone": "M2",
+      "verify": "npm run measure:story, row \"Hand back → Ringside playing\" (new v2 row)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-017",
+      "area": "Performance",
+      "change": "Panning the map stays at full frame rate.",
+      "metric": "Map pan/scroll: frame rate / dropped frames / longest frame",
+      "baseline": "53.2 fps / 17 / 34 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≥ 58 fps / ≤ 5 / ≤ 25 ms",
+      "milestone": "M4",
+      "interim": "M1b-M3 ≥ 57 fps",
+      "verify": "npm run measure:story, row \"Board scroll\"",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-018",
+      "area": "Performance",
+      "change": "The token's move and hop no longer hitch (static SVG map layer, separate token layer).",
+      "metric": "Move and hop: frame rate / dropped frames over the journey / longest frame",
+      "baseline": "51.6 fps / 88 / 117 ms",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≥ 58 fps / ≤ 20 / ≤ 33 ms",
+      "milestone": "M4",
+      "interim": "M1b ≥ 57 fps / ≤ 50 ms",
+      "verify": "npm run measure:story, row \"Spin and hop\" (v2: pass and hop)",
+      "scorecard": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "SM2-019",
+      "area": "Performance",
+      "change": "Scenes and pop-up cards animate at a smooth frame rate (no live filters, compositor-only motion).",
+      "metric": "Scenes and pop-ups: frame rate / dropped frames",
+      "baseline": "30.0 fps / 172",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≥ 55 fps / ≤ 30",
+      "milestone": "M2",
+      "interim": "M1a ≥ 45, M1b ≥ 50",
+      "verify": "npm run measure:story, row \"Scenes and pop-ups\"",
+      "scorecard": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "SM2-020",
+      "area": "Performance",
+      "change": "Other board panels settle without dropped frames.",
+      "metric": "Board panels: frame rate / dropped frames",
+      "baseline": "41.3 fps / 214",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≥ 55 fps / ≤ 40",
+      "milestone": "M1a",
+      "verify": "npm run measure:story, row \"Board panels\"",
+      "scorecard": [
+        9
+      ]
+    },
+    {
+      "id": "SM2-021",
+      "area": "Performance",
+      "change": "Ringside plays a bout at 4× without stutter.",
+      "metric": "Ringside frame rate at 4×",
+      "baseline": "absent in Story (the Ladder reel tops out at 2×)",
+      "baselineKind": "absent",
+      "baselineSource": "code: app/bout-reel-dialog.tsx",
+      "target": "≥ 58 fps",
+      "milestone": "M4",
+      "interim": "M1a-M1b ≥ 50, M2-M3 ≥ 55",
+      "verify": "npm run measure:story, row \"Ringside frame rate at 4x\" (new v2 row)",
+      "scorecard": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "SM2-022",
+      "area": "Performance",
+      "change": "The map screen holds fewer DOM nodes while drawing far more (fogged stretches use content-visibility).",
+      "metric": "DOM nodes on the map screen",
+      "baseline": "773",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 600",
+      "milestone": "M4",
+      "interim": "M1a ≤ 773, M1b-M3 ≤ 650",
+      "verify": "npm run measure:story, row \"DOM nodes on the board\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-023",
+      "area": "Performance",
+      "change": "Memory on the map drops even with the drawn map and Docket.",
+      "metric": "JS heap after a forced GC on the map",
+      "baseline": "9.1 MB",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 8 MB",
+      "milestone": "M4",
+      "interim": "M1a ≤ 8, M1b-M3 ≤ 9",
+      "verify": "npm run measure:story, row \"JS heap after a forced GC\"",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-024",
+      "area": "Pacing",
+      "change": "The way from opening Story Mode to your first fight is cut to a handful of taps.",
+      "metric": "Open Story Mode → first playable turn: taps / seconds",
+      "baseline": "17 taps / 23.2 s",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 7 taps / ≤ 9 s",
+      "milestone": "M4",
+      "interim": "M1a ≤ 14 / 16 s; M1b-M3 ≤ 9 / 12 s",
+      "verify": "npm run measure:story, row \"Open Story Mode → first playable turn of a bout\"",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-025",
+      "area": "Pacing",
+      "change": "You can be watching your first auto-battle within six taps of opening Story Mode.",
+      "metric": "Open Story Mode → first Watched bout playing: taps / seconds",
+      "baseline": "absent (no Watch)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "≤ 6 taps / ≤ 8 s",
+      "milestone": "M4",
+      "interim": "M1a ≤ 13 / 15 s; M1b-M3 ≤ 6 / 10 s",
+      "verify": "npm run measure:story, row \"First fight, watched\" (new v2 row)",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-026",
+      "area": "Pacing",
+      "change": "A bout won on the mat returns to the map in one tap (the mat's quick return for Story events), with the K.O. comic and payroll one tap away on the receipt.",
+      "metric": "Winning tap → the map's next action: taps / seconds",
+      "baseline": "4 taps / 12.4 s",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 1 tap / ≤ 3 s",
+      "milestone": "M1b",
+      "interim": "M1a ≤ 2 / 6 s",
+      "verify": "npm run measure:story, row \"Won bout (the winning tap) → the board's next action\"",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-027",
+      "area": "Pacing",
+      "change": "Moving along the board takes fewer taps and less time per space.",
+      "metric": "Seconds / taps per space on the seeded walk, bouts excluded",
+      "baseline": "2.36 s / 3.25 taps",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "≤ 1.0 s / ≤ 1.3 taps",
+      "milestone": "M4",
+      "interim": "M1b ≤ 1.2 s / 1.3",
+      "verify": "npm run measure:story, row \"Seeded mid-run: seconds per space, bouts excluded\"",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-028",
+      "area": "Pacing",
+      "change": "Fewer empty taps per real decision on the scorecard's scripted path.",
+      "metric": "Scorecard measure 8: taps to the first card pick / taps per decision",
+      "baseline": "28 taps / 7.0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "≤ 18 taps / ≤ 3.6",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: the scorecard's measure 8 scripted path (read every scene, risky at forks, first offer), taps and decisions counted",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-029",
+      "area": "Pacing",
+      "change": "A Testimony you have already read starts with \"Skip to the bout\" instead of eight scene pages.",
+      "metric": "Taps from a read Testimony's card to the first move on the mat",
+      "baseline": "11 taps, 14 s (Play chapter, 8 scene pages, Fight!, Got it)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "≤ 2 taps",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (read testimony offers Skip to the bout); npm run audit:story: replayed chapter",
+      "scorecard": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "SM2-030",
+      "area": "Pacing",
+      "change": "One-time ceremonies (cold open, act opener, map drawing itself, Lead-pick theatre) play in full once, then skip.",
+      "metric": "Ceremonies replayed in full on a second run of an act",
+      "baseline": "4",
+      "baselineKind": "counted from code",
+      "baselineSource": "docs/story-mode-v2-plan.md §5 row 122 (counted from v1 code)",
+      "target": "0",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-ui.test.mjs (second run skips each ceremony)",
+      "scorecard": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "SM2-031",
+      "area": "Clarity",
+      "change": "Story Mode is the first tile on the Play hub.",
+      "metric": "Story Mode's position among Play hub tiles",
+      "baseline": "2 of 5 (after Quick Duel)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/site-navigation.ts line 201",
+      "target": "1 of 5",
+      "milestone": "M1b",
+      "verify": "tests/site-routing.test.mjs (Play hub order)",
+      "scorecard": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "SM2-032",
+      "area": "Clarity",
+      "change": "The Story Mode cover leads with one ember button (Begin, Continue or Go to the hearing); path and board-length settings move into the run setup.",
+      "metric": "Buttons and radio groups on the Story Mode cover before a run",
+      "baseline": "6 buttons (\"Read the cold open\" twice) + 2 radio groups",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
+      "target": "1 primary, 0 radio groups",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: cover, fresh profile, both themes and widths",
+      "scorecard": [
+        3
+      ]
+    },
+    {
+      "id": "SM2-033",
+      "area": "Clarity",
+      "change": "Every bout card carries a Who fights strip: the fighter, the HP pool at stake, the kit and the printing.",
+      "metric": "Bout cards that state who fights, with which HP, kit and printing",
+      "baseline": "0 (\"run fighter\" vs chapter fighter unexplained)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
+      "target": "every bout card (6 kinds)",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (Who fights per bout kind)",
+      "scorecard": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": "SM2-034",
+      "area": "Clarity",
+      "change": "Story terms are explained where they appear (Carbon, Torn Page, Witness, Desk Item, checkpoint, Lead and Testimony).",
+      "metric": "Terms explained in place without the glossary",
+      "baseline": "0 of 6",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
+      "target": "6 of 6",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: each term has an in-place definition (tooltip or inline line)",
+      "scorecard": [
+        3
+      ]
+    },
+    {
+      "id": "SM2-035",
+      "area": "Clarity",
+      "change": "Story Mode's HP bars use ink with ember when low; green stays the guard colour.",
+      "metric": "Story Mode HP bars drawn in --pf-health-high (green)",
+      "baseline": "2 (.sm-strip-hp, .field-hp in the run panel)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-mode.css line 373, app/run-kit.css line 12",
+      "target": "0",
+      "milestone": "M1b",
+      "verify": "accidental-green check in tests/theme-tokens.test.mjs extended to Story Mode",
+      "scorecard": [
+        3
+      ]
+    },
+    {
+      "id": "SM2-036",
+      "area": "Clarity",
+      "change": "The fork card shows each road's expected payout and HP risk, and a one-line verdict after you choose.",
+      "metric": "Facts shown per road at a fork",
+      "baseline": "2 (space count and kinds)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3 (fork forecast)",
+      "target": "6 (kinds, cards, Torn Pages, Desk Item chance, expected HP loss, verdict)",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (fork face fields); tests/story-odds.test.mjs (HP-risk band)",
+      "scorecard": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "SM2-037",
+      "area": "Map",
+      "change": "Each act becomes a hand-drawn paper map with a pencilled road.",
+      "metric": "Acts drawn as a paper map",
+      "baseline": "0 of 6 (a sidebar text list plus a row of icons)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "6 acts and the finale",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: each act sheet renders, both themes",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-038",
+      "area": "Map",
+      "change": "The whole act reads as one journey: an act sheet you can fold out, and a leg view where you play.",
+      "metric": "Taps to see the whole act's route",
+      "baseline": "not possible (5 stretches per page, \"Stretch 1 of 5\")",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "1 (Fold out, or the - key)",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-ui.test.mjs (Fold out toggles the sheet); npm run audit:story: act sheet",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-039",
+      "area": "Map",
+      "change": "The hop happens on screen on the phone, because the map and the action share one viewport.",
+      "metric": "Hops visible on the phone",
+      "baseline": "0% (the hop plays off screen)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "100%",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: token in viewport after each move, 390 × 664",
+      "scorecard": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "SM2-040",
+      "area": "Map",
+      "change": "Finished spaces get an ink stamp by outcome, pressed with a seeded rotation and readable on both papers.",
+      "metric": "Kinds of finished-space mark",
+      "baseline": "1 (a small check badge)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "5 stamps (SEEN, FILED, CERTIFIED, PAID IN FULL, SPARED), each ≥ 3:1 non-text contrast on day and night paper",
+      "milestone": "M1b",
+      "verify": "tests/story-stamps.test.mjs (stamp per outcome, stable rotation); npm run audit:story: stamp contrast both themes",
+      "scorecard": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "SM2-041",
+      "area": "Map",
+      "change": "Stamps earn tiers: a gold ring for no damage, a Clause seal, a \"Fought it myself\" edge and a Night Shift corner.",
+      "metric": "Stamp tiers",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "4 tiers",
+      "milestone": "M4",
+      "verify": "tests/story-stamps.test.mjs (tier rules)",
+      "scorecard": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "SM2-042",
+      "area": "Map",
+      "change": "Spaces you jump over get a pencil arc and a \"passed\" tick, distinct from spaces ahead.",
+      "metric": "Hopped spaces drawn differently from spaces ahead",
+      "baseline": "dashed outline only, not read as a hop",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "pencil arc + tick on every hopped space; text ≥ 4.5:1",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: hopped vs ahead, both themes",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-043",
+      "area": "Map",
+      "change": "The road not taken at a fork is cross-hatched in pencil.",
+      "metric": "Untaken fork branches marked",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "every untaken branch",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: after a fork",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-044",
+      "area": "Map",
+      "change": "The map is laid out from the seed: the same drawing every visit, and spaces never crowd.",
+      "metric": "Smallest distance between space centres at phone scale; drawing stable per seed",
+      "baseline": "not guaranteed (icons in wrapping rows)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-board.tsx lane rows",
+      "target": "≥ 56 px, identical for the same seed (200 seeds, all acts)",
+      "milestone": "M1b",
+      "verify": "tests/story-map-layout.test.mjs (property test)",
+      "scorecard": [
+        2
+      ]
+    },
+    {
+      "id": "SM2-045",
+      "area": "Map",
+      "change": "Landmarks from each act's board are drawn as Paper-Fu vignettes on the sheet (kitchen, grocery aisle, front desk and the rest).",
+      "metric": "Landmark vignettes",
+      "baseline": "0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "14 (3 at the owner's art gate in M1b, 11 after)",
+      "milestone": "M4",
+      "verify": "npm run story:check (every landmark has a vignette); npm run audit:story: landmarks both themes",
+      "scorecard": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "SM2-046",
+      "area": "Map",
+      "change": "The camera follows the token but stops following once you pan by hand.",
+      "metric": "Forced scroll-jumps after the player pans",
+      "baseline": "every step scrolls the panel heading into view",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
+      "target": "0 until the next move",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-ui.test.mjs (camera follow released on manual pan)",
+      "scorecard": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "SM2-047",
+      "area": "Pop-up cards",
+      "change": "Every space opens the same pop-up card (the Docket) over the map.",
+      "metric": "Space kinds that open a pop-up",
+      "baseline": "0 (only story scenes open a dialog)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "all 10 faces",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (every v1 Pending kind renders a face)",
+      "scorecard": [
+        4
+      ]
+    },
+    {
+      "id": "SM2-048",
+      "area": "Pop-up cards",
+      "change": "The Docket opens fast and unfolds with tape in a quarter of a second; any tap finishes it.",
+      "metric": "Docket first frame / fully unfolded / close",
+      "baseline": "absent (no pop-up)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-performance.md (\"A space's own panel: none in v1\")",
+      "target": "≤ 80 ms / ≤ 250 ms / ≤ 100 ms",
+      "milestone": "M4",
+      "interim": "M1a-M3 ≤ 100 ms first frame",
+      "verify": "npm run measure:story, row \"Docket first frame / unfolded / close\" (new v2 row)",
+      "scorecard": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "SM2-049",
+      "area": "Pop-up cards",
+      "change": "On a phone a space's card rises as a bottom sheet over the map, with a strip of the map kept on top.",
+      "metric": "Distance from a space to its action on the phone",
+      "baseline": "1,489 px (2.2 screens below the board)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "same viewport",
+      "milestone": "M1a",
+      "verify": "npm run audit:story: space and its action share the viewport, 390 × 664",
+      "scorecard": [
+        2,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "SM2-050",
+      "area": "Pop-up cards",
+      "change": "Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the stamp.",
+      "metric": "Bout cards with concrete prizes",
+      "baseline": "0 (words only: \"drops a Desk Item\")",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "every bout card",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (prize strip)",
+      "scorecard": [
+        4
+      ]
+    },
+    {
+      "id": "SM2-051",
+      "area": "Pop-up cards",
+      "change": "Every bout card offers three ways in, with the pay printed on each button before you choose.",
+      "metric": "Ways into a bout, with pay stated",
+      "baseline": "1 (\"Fight →\"), pay not stated",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "3 (Watch, Fight it myself, Quick-file), pay on each",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (three buttons, pay labels from content/packs.json)",
+      "scorecard": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "SM2-052",
+      "area": "Pop-up cards",
+      "change": "Tapping a space ahead shows a read-only peek of its card, with \"Back to your space\".",
+      "metric": "What a tapped space ahead shows",
+      "baseline": "a one-line note under the board",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
+      "target": "its full card face, read-only",
+      "milestone": "M1b",
+      "verify": "tests/story-docket-ui.test.mjs (peek is read-only)",
+      "scorecard": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "SM2-053",
+      "area": "Pop-up cards",
+      "change": "Event kinds get an animated vignette with a still twin (vending drop, shredder, dinner steam, burn bin, bell, Lost and Found, ledger, Torn Page).",
+      "metric": "Event kinds with an animated vignette",
+      "baseline": "0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "≥ 8, each with a still twin",
+      "milestone": "M4",
+      "verify": "tests/story-motion-twins.test.mjs; npm run audit:story: each vignette with motion and reduced",
+      "scorecard": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "SM2-054",
+      "area": "Auto-battle and take-over",
+      "change": "Every kind of Story bout can be resolved without hand play.",
+      "metric": "Story bout kinds that can auto-battle; matches a page forces you to hand-play",
+      "baseline": "0 of 6; 7-10 a page",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5; docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "6 of 6 (encounter, Carbon, Senior, Testimony, elite, Hearing); 0 forced",
+      "milestone": "M2",
+      "interim": "M1a: encounters, Carbons, Testimonies",
+      "verify": "tests/story-act-sims.test.mjs (every act deals, resolves and files on Quick-file)",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-055",
+      "area": "Auto-battle and take-over",
+      "change": "Watch any bout in Ringside, built on the Corporate Ladder's bout reel, with a status strip.",
+      "metric": "Facts on the watched bout's status strip",
+      "baseline": "absent in Story (the Ladder reel shows HP and the round)",
+      "baselineKind": "absent",
+      "baselineSource": "code: app/bout-reel-dialog.tsx",
+      "target": "6 (round, HP, Belt pips, Momentum, Location, opponent's hand count)",
+      "milestone": "M2",
+      "verify": "npm run audit:story: Ringside status strip, phone and desktop",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-056",
+      "area": "Auto-battle and take-over",
+      "change": "Stop any watched bout at any beat and take over on the real mat with the exact game state.",
+      "metric": "Beats at which you can take over",
+      "baseline": "none",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "every beat; exact state (watched-to-end equals taken-over-and-handed-back)",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (exactness, both printings, Care Package included)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-057",
+      "area": "Auto-battle and take-over",
+      "change": "Hand a bout back to your agent from the mat at any time.",
+      "metric": "Ways back from the mat to auto-play mid-bout",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "Hand back on Story bouts only; Ringside resumes \"Handed back, round N\"",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (handBack); match-events test that only story-mode and story render Hand back",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-058",
+      "area": "Auto-battle and take-over",
+      "change": "Playback speeds go from Normal and 2× to Step, 1×, 2×, 4× and Skip, all free from the first bout.",
+      "metric": "Playback speeds",
+      "baseline": "2 + Skip (Ladder reel); none in Story",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/bout-reel-dialog.tsx line 183",
+      "target": "5 (Step, 1×, 2×, 4×, Skip)",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (speed controls)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-059",
+      "area": "Auto-battle and take-over",
+      "change": "Coach your agent mid-bout: call a plan once a round and it lands on the beat you see.",
+      "metric": "Coaching plans you can call in a Story bout",
+      "baseline": "0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "3 at start, 8 in all (5 unlock over runs)",
+      "milestone": "M3",
+      "interim": "M2: the starting 3",
+      "verify": "tests/story-live-bout.test.mjs (a call at beat k equals a restore of k decisions plus the new policy)",
+      "scorecard": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "SM2-060",
+      "area": "Auto-battle and take-over",
+      "change": "Every bout card shows odds in brass, \"if your agent fights\", with the HP you should expect to lose.",
+      "metric": "Bout cards with an odds slip; time to first band / final",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "every bout card; ≤ 1.0 s / ≤ 3 s",
+      "milestone": "M2",
+      "verify": "tests/story-odds.test.mjs (seeded practice bouts, never the real seed); npm run measure:story, row \"Odds slip\" (new v2 row)",
+      "scorecard": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "SM2-061",
+      "area": "Auto-battle and take-over",
+      "change": "The corner is tuned so watching wins most even fights but not all, keeping hand play worthwhile.",
+      "metric": "Act sheets × printings where the corner wins 60-75% of Even bouts",
+      "baseline": "not measured",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "14 of 14",
+      "milestone": "M2",
+      "verify": "tests/story-act-sims.test.mjs (win-rate band per sheet and printing)",
+      "scorecard": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "SM2-062",
+      "area": "Auto-battle and take-over",
+      "change": "Standing Orders auto-advance the board (passes, roads, read scenes, auto-rest) until something matters.",
+      "metric": "Board steps that advance with no tap; scripted page clear on Standing Orders + Quick-file",
+      "baseline": "0 (every Spin is a tap); not possible",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "every step your orders cover, stopping on 7 data-defined stop kinds; a page in ≤ 3 minutes",
+      "milestone": "M2",
+      "verify": "tests/story-standing-orders.test.mjs (same result as the same choices by hand); measure:story scripted page clear",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-063",
+      "area": "Auto-battle and take-over",
+      "change": "Quick-file every Favoured and Even encounter on a page in one tap from the fork or page card.",
+      "metric": "Taps to resolve all routine encounters on a page",
+      "baseline": "one full hand-played match each",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "1 tap",
+      "milestone": "M2",
+      "verify": "tests/story-standing-orders.test.mjs (batch stops on a loss or the HP line)",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-064",
+      "area": "Auto-battle and take-over",
+      "change": "Taking over pays in proportion to how much of the bout you played; card stamps go only to cards you played.",
+      "metric": "Pay rule for a taken-over bout",
+      "baseline": "absent (no take-over)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "pro rata by share of your seat's decisions; one bout pays once",
+      "milestone": "M2",
+      "verify": "tests/story-economy.test.mjs (pay share from run.live.swaps, matchIdFor dedupe)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-065",
+      "area": "Auto-battle and take-over",
+      "change": "Ringside nudges you to take over at the big moments, without taking focus or timing you out.",
+      "metric": "Take-over nudges; nudges that move focus",
+      "baseline": "0; n/a",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "2 nudges (your agent ≤ 30% HP; opponent ≤ 25%); 0 move focus",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (nudge thresholds, focus unchanged)",
+      "scorecard": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "SM2-066",
+      "area": "Auto-battle and take-over",
+      "change": "\"Pause on big moments\" stops the playback at elite stage changes and the finale's key beats.",
+      "metric": "Bout kinds that pause on big moments by default",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "elites and the Hearing (on), others (off)",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (pause beats)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-067",
+      "area": "Auto-battle and take-over",
+      "change": "The reel shows what the Second Printing and boss bouts actually do: rosters, stages, combos, Momentum, Location, buys and Defences.",
+      "metric": "Beat kinds the reel can show",
+      "baseline": "4 (attack, promotion, finish, break)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/bout-reel.ts ReelBeat",
+      "target": "12",
+      "milestone": "M2",
+      "verify": "tests/replay-reel.test.mjs (each new beat kind from a seeded log)",
+      "scorecard": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "SM2-068",
+      "area": "Auto-battle and take-over",
+      "change": "Witnesses cut in on screen when their assist fires.",
+      "metric": "Witness assists shown in the watched bout",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "every assist (at the bell, or when the loaner is played)",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (cut-in from the instance's origin, never a card ID)",
+      "scorecard": [
+        5,
+        12
+      ]
+    },
+    {
+      "id": "SM2-069",
+      "area": "Auto-battle and take-over",
+      "change": "Moments that matter get a highlight strip and a Bout Receipt saying how the bout was played.",
+      "metric": "Facts on the post-bout receipt",
+      "baseline": "absent in Story (the mat's K.O. comic and payroll only)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-performance.md",
+      "target": "how played (\"Watched · took over R6 · handed back R9\"), HP before and after, the 2 cards that mattered, the calls, the auto share; shown for moments only by default (Always / Moments only / Never)",
+      "milestone": "M2",
+      "verify": "tests/story-highlights.test.mjs (≤ 5 beats, picker is pure)",
+      "scorecard": [
+        1,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "SM2-070",
+      "area": "Auto-battle and take-over",
+      "change": "Bout defaults are remembered per kind: encounters Watch at 2×, Testimonies at 1× with banter, elites at 1× with pauses.",
+      "metric": "Remembered per-kind bout defaults",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "3 per-kind defaults, in the prefs key",
+      "milestone": "M2",
+      "verify": "tests/story-mode-migration.test.mjs (prefs key survives a v1 parse)",
+      "scorecard": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "SM2-071",
+      "area": "Auto-battle and take-over",
+      "change": "The Ladder's auto-battle and the Quarterly Review's coached bout run on one LiveBout, with identical results.",
+      "metric": "Seat-policy copies behind the Ladder and Quarterly Review auto-battles",
+      "baseline": "2 (app/field-test-page.tsx seatPolicy, app/quarterly-coaching.ts inline)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code",
+      "target": "0 (both on LiveBout); Ladder and Quarterly Review snapshots unchanged",
+      "milestone": "M2",
+      "verify": "tests/field-test.test.mjs and tests/quarterly-review.test.mjs snapshots; tests/engine-session.test.mjs (driveSeats off = today)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-072",
+      "area": "Auto-battle and take-over",
+      "change": "A watched or Quick-filed Testimony counts as won: the Living Dojo chapter, the first-completion foil and the confidential records.",
+      "metric": "Story progress filed from an auto-played Testimony",
+      "baseline": "not possible",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
+      "target": "the same as a hand-played win, filed exactly once",
+      "milestone": "M1a",
+      "verify": "tests/story-file-bout.test.mjs (Watched and Quick-filed Testimony file once with foil and records)",
+      "scorecard": [
+        5,
+        12
+      ]
+    },
+    {
+      "id": "SM2-073",
+      "area": "Run depth",
+      "change": "Hall Passes replace the spinner: two face-up passes, each showing the space it lands on.",
+      "metric": "Movement decisions per page; landings previewed before moving",
+      "baseline": "0 (a number roll); 0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "every pass choice with different landings; every pass previews its landing",
+      "milestone": "M1b",
+      "verify": "tests/story-passes.test.mjs (hand identical per seed; previewPass)",
+      "scorecard": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "SM2-074",
+      "area": "Run depth",
+      "change": "When both passes land on the same kind of space, the token moves with no tap.",
+      "metric": "No-choice taps (Spin) before Chapter 1",
+      "baseline": "5",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md (scripted path)",
+      "target": "0",
+      "milestone": "M1b",
+      "verify": "tests/story-passes.test.mjs (no-tap move); measure:story taps",
+      "scorecard": [
+        8
+      ]
+    },
+    {
+      "id": "SM2-075",
+      "area": "Run depth",
+      "change": "Special passes add movement options: Express 4, Detour, Errand 1 and Hold.",
+      "metric": "Special pass kinds",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "4 (in data), Detour never crosses a stop, fork or filed chapter",
+      "milestone": "M1b",
+      "verify": "tests/story-passes.test.mjs (Detour rule); npm run story:check (pace deck reaches every stop)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-076",
+      "area": "Run depth",
+      "change": "Desk Items grow from 6 stat nudges to 24, half of which change how you play, plus 4 Liabilities that trade a cost for a boon.",
+      "metric": "Desk Items (build-defining)",
+      "baseline": "6 (0 build-defining)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7; code: content/story/story-mode.json deskItems",
+      "target": "24 (≥ 12 build-defining, 4 Liabilities)",
+      "milestone": "M3",
+      "verify": "npm run story:check (counts and effect keys)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-077",
+      "area": "Run depth",
+      "change": "Matched sets: two related Desk Items unlock a named bonus.",
+      "metric": "Matched sets",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "≥ 6",
+      "milestone": "M3",
+      "verify": "npm run story:check; tests/story-economy.test.mjs (generic set resolver)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-078",
+      "area": "Run depth",
+      "change": "Receipts, a run money, are earned from wins and \"Leave it\" and spent in three priced shops (Supply Closet, vending, the new Commissary).",
+      "metric": "Shop kinds with Receipt prices in data",
+      "baseline": "0 (shred is free once, vending costs HP)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7",
+      "target": "3",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (Receipts never negative; shop re-entry)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-079",
+      "area": "Run depth",
+      "change": "Corner Kit: one-use boosts played on the Bout card before the bell.",
+      "metric": "Corner Kit items",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "7 (Opening Move, Second Wind, Locker Key, Warm-up, Scouting Report, Sensei in the corner, Film Study)",
+      "milestone": "M2",
+      "verify": "npm run story:check (every Kit effect validates, no card IDs)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-080",
+      "area": "Run depth",
+      "change": "Any Carbon can be upgraded to a Senior on its Bout card for a rare pick and Receipts.",
+      "metric": "Carbons you may choose to make harder",
+      "baseline": "0 (v1's eliteCarbon rule applies without a choice)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: content/story/story-mode.json",
+      "target": "every Carbon (opt-in)",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (Senior toggle)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-081",
+      "area": "Run depth",
+      "change": "Incident choices can plant a Later note on a space ahead, taped on the map.",
+      "metric": "Incidents whose choice pays off later in the run",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "≥ 1 per act",
+      "milestone": "M3",
+      "verify": "npm run story:check (later:<spaceId> targets exist); npm run audit:story: Later note taped",
+      "scorecard": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "SM2-082",
+      "area": "Run depth",
+      "change": "Offers are tagged by archetype, a build meter shows your lean, and the seeded weights lean toward it after two picks.",
+      "metric": "Archetype tags on offers; build meter",
+      "baseline": "0; absent",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "5 tags (Attack, Kata, Guard, Equipment, Focus); meter on the Deck drawer",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (seeded weights lean after two picks)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-083",
+      "area": "Run depth",
+      "change": "Act elites offer a choice of two Desk Items plus a rare card pick.",
+      "metric": "Desk Item choices after an elite",
+      "baseline": "1 (dropped, no choice)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
+      "target": "2 to choose from + a rare pick",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (elite reward)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-084",
+      "area": "Run depth",
+      "change": "A Testimony win adds one card from the testifier's starter deck to your run.",
+      "metric": "Card picks from a Testimony win",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "1 (in the run's printing)",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (Testimony pick)",
+      "scorecard": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "SM2-085",
+      "area": "Run depth",
+      "change": "Event spaces offer real choices: one-button \"Carry on\" cards become story faces, and mystery spaces favour choice incidents.",
+      "metric": "Event spaces dealt that offer a real choice (200 seeds per act)",
+      "baseline": "0 of 2 on the seeded page",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7",
+      "target": "≥ 80%",
+      "milestone": "M3",
+      "verify": "npm run story:check (event-choice share per act)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-086",
+      "area": "Run depth",
+      "change": "Every act gets choice incidents, sourced from docs/story/events.json and approved by the owner.",
+      "metric": "Choice incidents per act",
+      "baseline": "9 in 3 acts (0 in Acts II-IV)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: content/story/story-mode.json incidents",
+      "target": "≥ 4 in every act",
+      "milestone": "M3",
+      "verify": "npm run story:check; canon checker",
+      "scorecard": [
+        7,
+        12
+      ]
+    },
+    {
+      "id": "SM2-087",
+      "area": "Run depth",
+      "change": "An incident never repeats within a run.",
+      "metric": "Incident repeats within one run",
+      "baseline": "allowed",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-mode.ts incident dealing",
+      "target": "0",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (200 seeds per act)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-088",
+      "area": "Run depth",
+      "change": "A cross-run cooldown holds back the incidents you saw in your last 3 runs of that act.",
+      "metric": "Incidents from the last 3 runs of the act dealt again",
+      "baseline": "no memory across runs",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "0 while unseen ones remain",
+      "milestone": "M3",
+      "verify": "tests/story-meta.test.mjs (cooldown)",
+      "scorecard": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "SM2-089",
+      "area": "Run depth",
+      "change": "Clauses: opt-in, named difficulty clauses that seal your filed act.",
+      "metric": "Clauses",
+      "baseline": "0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7",
+      "target": "≥ 6",
+      "milestone": "M3",
+      "verify": "npm run story:check (clause effects validate)",
+      "scorecard": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "SM2-090",
+      "area": "Run depth",
+      "change": "Briefcases: each run start offers three starting kits from those you have unlocked.",
+      "metric": "Briefcases; offered per run",
+      "baseline": "0; 0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "≥ 4; 3",
+      "milestone": "M3",
+      "verify": "tests/story-meta.test.mjs (offer is seeded)",
+      "scorecard": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "SM2-091",
+      "area": "Run depth",
+      "change": "The run seed is shown as a Case Number, and \"Open a case by number\" replays it.",
+      "metric": "Seed shown and replayable",
+      "baseline": "no",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7",
+      "target": "Case Number on the run panel and receipt; replay in its own slot",
+      "milestone": "M3",
+      "verify": "tests/story-meta.test.mjs (same case number deals the same board)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-092",
+      "area": "Meta-progression",
+      "change": "Deeds unlock Desk Items, plans, Briefcases and Clauses in a Filing Cabinet, each with its progress shown; a failed run still advances them.",
+      "metric": "Unlocks that carry between runs",
+      "baseline": "0 (only story items carry)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "≥ 20 Deeds",
+      "milestone": "M3",
+      "verify": "tests/story-meta.test.mjs (failed run advances Deeds)",
+      "scorecard": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "SM2-093",
+      "area": "Meta-progression",
+      "change": "The Night Shift: one seeded page leg a day, the same for everyone, with an archive and no streak to lose.",
+      "metric": "Daily seeded Story challenge",
+      "baseline": "none",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "1 a day; archive never expires; nights played counted, never reset",
+      "milestone": "M4",
+      "verify": "tests/story-night-shift.test.mjs (identical for two clocks on one UTC day; old days playable)",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-094",
+      "area": "Meta-progression",
+      "change": "The Stamp Ledger collects every act sheet with its stamps, tiers, \"Filed in full\" seals and heaviest Clause set.",
+      "metric": "Place where your stamps collect across runs",
+      "baseline": "absent (progress is counters)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "1 Ledger, 6 acts and the finale",
+      "milestone": "M4",
+      "verify": "tests/story-meta.test.mjs (Ledger keeps the heaviest Clause set)",
+      "scorecard": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "SM2-095",
+      "area": "Meta-progression",
+      "change": "The Highlight Binder keeps your best moments as replayable codes.",
+      "metric": "Saved highlight replays",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "up to 10, ≤ 64 KB, replayable in Instant Replay",
+      "milestone": "M2",
+      "verify": "tests/story-highlights.test.mjs (Binder cap)",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-096",
+      "area": "Meta-progression",
+      "change": "Leaving Story Mode ends on \"Next on the docket\", and Home shows the same line.",
+      "metric": "Exits that end on a next-up hook",
+      "baseline": "0%",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "100%",
+      "milestone": "M4",
+      "verify": "npm run audit:story: every exit route shows the hook",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-097",
+      "area": "Meta-progression",
+      "change": "Home's Continue card gains a map thumbnail and the stamp count.",
+      "metric": "Facts on Home's Continue card",
+      "baseline": "1 line (act, page, HP)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "line + map thumbnail + stamps",
+      "milestone": "M1b",
+      "verify": "tests/home-hero.test.mjs (Continue card fields)",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-098",
+      "area": "Meta-progression",
+      "change": "A win lands on the map where you return: the stamp, the HP tick and the reward.",
+      "metric": "Wins that land on the map",
+      "baseline": "0% (\"Chapter · done. Spin to move on\")",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
+      "target": "100%",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: after each bout kind, both themes",
+      "scorecard": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": "SM2-099",
+      "area": "Card inspection",
+      "change": "Offered cards show their full face, one per page, with rules text never clipped.",
+      "metric": "Offers with clipped rules text",
+      "baseline": "all (80 × 120 px thumbnails)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "none",
+      "milestone": "M1a",
+      "verify": "npm run audit:story: offer face text fits at 390 × 664 and 1440 × 900",
+      "scorecard": [
+        6
+      ]
+    },
+    {
+      "id": "SM2-100",
+      "area": "Card inspection",
+      "change": "Taking a card is a separate button; a tap only inspects.",
+      "metric": "Offers taken by one accidental tap",
+      "baseline": "possible (tap = take)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "never",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (tap opens the inspector; Take is a separate button)",
+      "scorecard": [
+        6
+      ]
+    },
+    {
+      "id": "SM2-101",
+      "area": "Card inspection",
+      "change": "The opponent's whole deck is visible before a bout, each card inspectable.",
+      "metric": "Opponent cards visible before a bout",
+      "baseline": "0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "the whole deck, key cards first",
+      "milestone": "M1a",
+      "verify": "tests/story-docket-ui.test.mjs (deck tab lists the setup's deck)",
+      "scorecard": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "SM2-102",
+      "area": "Card inspection",
+      "change": "Picking your Lead shows the fighter's card face, ability, HP and starter deck, each inspectable.",
+      "metric": "Facts shown when picking the run's fighter",
+      "baseline": "2 (portrait and short name)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-fighter-pick.tsx",
+      "target": "5 (face, ability, HP, starter deck, Who fights)",
+      "milestone": "M1a",
+      "verify": "npm run audit:story: Lead pick, both widths",
+      "scorecard": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "SM2-103",
+      "area": "Card inspection",
+      "change": "The Deck drawer shows card faces grouped by type, with counts and \"added this run\" marks.",
+      "metric": "Deck drawer contents",
+      "baseline": "names and counts only",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "faces by type, counts, added-this-run marks, inspector",
+      "milestone": "M3",
+      "verify": "npm run audit:story: Deck drawer, both themes",
+      "scorecard": [
+        6
+      ]
+    },
+    {
+      "id": "SM2-104",
+      "area": "Card inspection",
+      "change": "\"What you could be offered\": browse the pool your next pick is drawn from.",
+      "metric": "Pool preview for the next pick",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "browsable binder filtered by the offer rules, in the run's printing",
+      "milestone": "M3",
+      "verify": "tests/story-economy.test.mjs (binder equals the offer pool)",
+      "scorecard": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "SM2-105",
+      "area": "Card inspection",
+      "change": "Ringside lists your hand, draw pile and discard (sorted, with counts) and each card opens the inspector.",
+      "metric": "Card lists inspectable during a watched bout",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "3 (hand, draw pile in sorted order, discard) + the in-bout Market",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (draw pile never shows seeded order)",
+      "scorecard": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "SM2-106",
+      "area": "Card inspection",
+      "change": "Shop stock, the Testimony pick, loaners and Witness assists open the full face too.",
+      "metric": "Run-layer card surfaces without an inspector (shop, Testimony pick, loaners, assists)",
+      "baseline": "4 of 4",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-space.tsx",
+      "target": "0 of 4",
+      "milestone": "M3",
+      "verify": "npm run audit:story: every card tile opens the CardInspector",
+      "scorecard": [
+        6
+      ]
+    },
+    {
+      "id": "SM2-107",
+      "area": "Story delivery",
+      "change": "The Case So Far explains the universe's major events as you uncover them: the summary when a space is stamped, the truth once the act is filed.",
+      "metric": "Major story events explained in Story Mode",
+      "baseline": "0 of 37",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story/events.json; docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "37, revealed as earned",
+      "milestone": "M3",
+      "verify": "tests/story-case-so-far.test.mjs; npm run story:check (every eventId exists)",
+      "scorecard": [
+        1,
+        12
+      ]
+    },
+    {
+      "id": "SM2-108",
+      "area": "Story delivery",
+      "change": "The cold open leads straight into the map, with the act opener written in the margin.",
+      "metric": "Non-story screens between the cold open and the map",
+      "baseline": "2 (the settings page with radios; the act screen)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "0",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: fresh profile, cold open to map",
+      "scorecard": [
+        12
+      ]
+    },
+    {
+      "id": "SM2-109",
+      "area": "Story delivery",
+      "change": "Story beats sit on the map where they happen: teases and bridges in the margin, Corkboard finds taped where found, the record pinned bottom-left.",
+      "metric": "Story beats placed as places on the map",
+      "baseline": "icons in a row, no places",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "every beat at its space or margin",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: margin notes and taped finds",
+      "scorecard": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "SM2-110",
+      "area": "Story delivery",
+      "change": "A beat you have already read no longer stops you; an unread must-read beat always does.",
+      "metric": "Already-read beats that stop the token; unread must-read beats hopped",
+      "baseline": "every story stop stops the piece; 0",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 8",
+      "target": "0; 0 (200 seeds, all acts, both lengths)",
+      "milestone": "M1b",
+      "verify": "tests/story-passes.test.mjs (property test)",
+      "scorecard": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "SM2-111",
+      "area": "Story delivery",
+      "change": "Act I's first page no longer deals the Torn Page that repeats the cold open word for word.",
+      "metric": "Verbatim repeats of the cold open on Act I page 1",
+      "baseline": "1",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "0 (placement rule in data)",
+      "milestone": "M4",
+      "verify": "npm run story:check (placement rule)",
+      "scorecard": [
+        12
+      ]
+    },
+    {
+      "id": "SM2-112",
+      "area": "Story delivery",
+      "change": "\"TEXT ONLY\" leaves page titles.",
+      "metric": "Page titles carrying \"TEXT ONLY\"",
+      "baseline": "every page title",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "0",
+      "milestone": "M4",
+      "verify": "npm run story:check (title lint)",
+      "scorecard": [
+        12
+      ]
+    },
+    {
+      "id": "SM2-113",
+      "area": "Story delivery",
+      "change": "A chapter's Location comes from its own setting, or is left off.",
+      "metric": "Chapters fought on a Location at odds with their setting",
+      "baseline": "1 known (Gramma's class on the Municipal Budget Hearing Mat)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 12",
+      "target": "0",
+      "milestone": "M4",
+      "verify": "npm run story:check (Location matches setting or is null)",
+      "scorecard": [
+        12
+      ]
+    },
+    {
+      "id": "SM2-114",
+      "area": "Animation and reduced motion",
+      "change": "Every animation in Story Mode has a still twin under reduced motion, enforced by a test.",
+      "metric": "Animations without a reduced-motion branch",
+      "baseline": "not tracked",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 9",
+      "target": "0",
+      "milestone": "M4",
+      "verify": "tests/story-motion-twins.test.mjs (grep test)",
+      "scorecard": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": "SM2-115",
+      "area": "Animation and reduced motion",
+      "change": "The picked card flips into your deck and a Desk Item is pinned, instead of a text line.",
+      "metric": "Rewards with a reveal",
+      "baseline": "0 (\"Added to deck\" line)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 9",
+      "target": "card flip, Desk Item pin, Corkboard pin, record line",
+      "milestone": "M4",
+      "verify": "npm run audit:story: reward reveal, motion and reduced",
+      "scorecard": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": "SM2-116",
+      "area": "Animation and reduced motion",
+      "change": "A paper wipe carries you into and out of a bout; a plain cut under reduced motion.",
+      "metric": "Transitions between map and bout",
+      "baseline": "0 (no transition into battle from the board)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 9",
+      "target": "2 (in and out)",
+      "milestone": "M2",
+      "verify": "npm run audit:story: View Transition in and out, reduced motion cut",
+      "scorecard": [
+        9
+      ]
+    },
+    {
+      "id": "SM2-117",
+      "area": "Animation and reduced motion",
+      "change": "A \"Fast animations\" preference halves every Story duration.",
+      "metric": "Animation speed preferences",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "1 (halves every duration)",
+      "milestone": "M4",
+      "verify": "tests/story-motion-twins.test.mjs (durations scale)",
+      "scorecard": [
+        9
+      ]
+    },
+    {
+      "id": "SM2-118",
+      "area": "Animation and reduced motion",
+      "change": "Paper Foley plays in Story Mode: the stamp thump, pass tear, receipt print and bout bell.",
+      "metric": "Foley cues in Story Mode",
+      "baseline": "0",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: no foley import in app/story-*.ts(x)",
+      "target": "≥ 6, following the site sound setting",
+      "milestone": "M4",
+      "verify": "tests/foley-cues.test.mjs (Story cues registered)",
+      "scorecard": [
+        9
+      ]
+    },
+    {
+      "id": "SM2-119",
+      "area": "Animation and reduced motion",
+      "change": "Haptics mark a stamp and a take-over as a guarded extra, never the only feedback.",
+      "metric": "Haptic cues, each with a visual twin",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "2, guarded, each with a visual and sound twin",
+      "milestone": "M4",
+      "verify": "tests/story-motion-twins.test.mjs (haptic call sites guarded)",
+      "scorecard": [
+        9
+      ]
+    },
+    {
+      "id": "SM2-120",
+      "area": "Animation and reduced motion",
+      "change": "Hall Passes tear off the tray and the act sheet folds and unfolds.",
+      "metric": "Movement and map transitions animated",
+      "baseline": "1 (token hop)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 9",
+      "target": "3 (pass tear, hop, sheet fold), each with a still twin",
+      "milestone": "M4",
+      "verify": "npm run audit:story: pass tear and fold, motion and reduced",
+      "scorecard": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "SM2-121",
+      "area": "Phone and tablet layout",
+      "change": "On the phone the map is one screen and pans inside it; the site thumb bar hides on the map and the Docket.",
+      "metric": "Map screen length at 390 × 664; map area height",
+      "baseline": "2,300 px page (3.5 screens; 4.1-4.4 by the scorecard)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-performance.md; docs/story-mode-v2-scorecard.md, measure 10",
+      "target": "1 screen; map ≥ 440 px tall",
+      "milestone": "M1b",
+      "verify": "npm run measure:story, row \"Page height on the phone\"; npm run audit:story: dvh chrome measured",
+      "scorecard": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "SM2-122",
+      "area": "Phone and tablet layout",
+      "change": "The primary action sits in a pinned bar with the safe-area inset, visible on arrival at every screen.",
+      "metric": "Screens where the primary action is visible on arrival (phone); taps whose target was off screen (first fight / mid-run walk)",
+      "baseline": "fails after forks; 4 / 8",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3; docs/story-mode-v2-performance.md",
+      "target": "every screen; 0 / 0",
+      "milestone": "M1a",
+      "verify": "npm run audit:story: primary action in viewport on arrival, 390 × 664; npm run measure:story, row \"taps on a target that was off screen\"",
+      "scorecard": [
+        3,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "SM2-123",
+      "area": "Phone and tablet layout",
+      "change": "Fixed controls never cover an action (the floating Top button is hidden in Story Mode).",
+      "metric": "Fixed controls covering an action",
+      "baseline": "1 (the Top button over the panel's action row)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 10",
+      "target": "0",
+      "milestone": "M1a",
+      "verify": "npm run audit:story: overlap check of fixed elements vs buttons",
+      "scorecard": [
+        10
+      ]
+    },
+    {
+      "id": "SM2-124",
+      "area": "Phone and tablet layout",
+      "change": "Map labels become readable on a phone.",
+      "metric": "Smallest label on the map",
+      "baseline": "9 px (lane tags; space labels 9.5 px)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 10",
+      "target": "≥ 12 px",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: computed font sizes",
+      "scorecard": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "SM2-125",
+      "area": "Phone and tablet layout",
+      "change": "Phone landscape gets a side sheet so the map and the card share the screen.",
+      "metric": "Phone landscape (664 × 390) layout",
+      "baseline": "none (width breakpoints only)",
+      "baselineKind": "absent",
+      "baselineSource": "code: app/story-mode.css media queries 1180/860/480 px",
+      "target": "side sheet beside the map",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: 664 × 390, both themes",
+      "scorecard": [
+        10
+      ]
+    },
+    {
+      "id": "SM2-126",
+      "area": "Phone and tablet layout",
+      "change": "Tablet portrait gets its own layout: the map above, the card as a 60% bottom sheet.",
+      "metric": "Tablet portrait (820 × 1180) layout",
+      "baseline": "none (desktop or phone layout by width)",
+      "baselineKind": "absent",
+      "baselineSource": "code: app/story-mode.css media queries",
+      "target": "own layout, map and card in one viewport",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: 820 × 1180, both themes",
+      "scorecard": [
+        10
+      ]
+    },
+    {
+      "id": "SM2-127",
+      "area": "Phone and tablet layout",
+      "change": "On tablet landscape and desktop the card docks 420 px wide beside the space with a leader line, leaving the map usable.",
+      "metric": "Map usable while a space's card is open (≥ 1024 px wide)",
+      "baseline": "no (the panel is below the board, under the fold)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
+      "target": "yes (non-modal panel)",
+      "milestone": "M1b",
+      "verify": "tests/story-docket-ui.test.mjs (complementary panel at desktop widths)",
+      "scorecard": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "SM2-128",
+      "area": "Accessibility",
+      "change": "The map is one tab stop with roving focus: arrows move along the road, Enter opens the card, Home and End jump.",
+      "metric": "Tab presses from the map to the current action",
+      "baseline": "7",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 11",
+      "target": "≤ 2",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-ui.test.mjs (roving focus keys)",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-129",
+      "area": "Accessibility",
+      "change": "\"Spaces as a list\" offers the map as an equivalent list for screen readers and 200% zoom.",
+      "metric": "Text-equivalent view of the map",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "1 list view with every space's state",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: list view at 200% zoom",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-130",
+      "area": "Accessibility",
+      "change": "Space labels announce hopped and route-not-taken states.",
+      "metric": "Space states announced",
+      "baseline": "3 (position, kind, ahead/done)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 11",
+      "target": "5 (+ hopped, route not taken)",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-ui.test.mjs (space aria-labels)",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-131",
+      "area": "Accessibility",
+      "change": "Every label meets 4.5:1 contrast on both sheets.",
+      "metric": "Labels below 4.5:1",
+      "baseline": "1 (dark \"Risky\" lane tag, 4.21:1)",
+      "baselineKind": "measured",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 11",
+      "target": "0 in both themes",
+      "milestone": "M1b",
+      "verify": "npm run audit:story: scripted contrast check, light and dark",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-132",
+      "area": "Accessibility",
+      "change": "Space cards keep focus where it belongs: trapped and returned to the space on phones, F6 between panel and map on desktop, and Escape in a nested card inspector closes only the inspector.",
+      "metric": "Space-card focus behaviours tested",
+      "baseline": "absent (no pop-up)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4; docs/story-mode-v2-scorecard.md, measure 11",
+      "target": "3 (trap and return; F6; nested Escape)",
+      "milestone": "M1b",
+      "verify": "tests/story-docket-ui.test.mjs (focus trap, F6, nested Escape)",
+      "scorecard": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "SM2-133",
+      "area": "Accessibility",
+      "change": "Ringside announces each beat politely at 1× and Step, and one summary per round at 2× and 4×.",
+      "metric": "Watched-bout announcements",
+      "baseline": "absent",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "per beat at 1× / Step; per round at 2× / 4×",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (live region cadence)",
+      "scorecard": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "SM2-134",
+      "area": "Accessibility",
+      "change": "Ringside's single-key shortcuts (T, Space) act only inside Ringside and can be switched off.",
+      "metric": "Single-key shortcuts without an off switch (WCAG 2.1.4)",
+      "baseline": "n/a",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "0 (Settings toggle behind the Field Agent menu)",
+      "milestone": "M2",
+      "verify": "tests/story-docket-ui.test.mjs (shortcuts scoped and toggleable)",
+      "scorecard": [
+        11
+      ]
+    },
+    {
+      "id": "SM2-135",
+      "area": "Save carry-over",
+      "change": "A v1 save opens in v2 with the run, peg, pending space, Corkboard, Night Book, record and finale kit intact.",
+      "metric": "v1 save shapes proven to carry over",
+      "baseline": "0 (no migration fixtures)",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "4 (mid-run, M2 and M3 v1 shapes, finale kit)",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-migration.test.mjs",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-136",
+      "area": "Save carry-over",
+      "change": "An old tab open during a deploy can no longer destroy a v2 save.",
+      "metric": "Known old-tab data-loss paths",
+      "baseline": "3 (plan bump, settings wipe, unvalidated fields)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-mode-store.ts parseStorySave / parseRun, counted in docs/story-mode-v2-plan.md §8.2",
+      "target": "0",
+      "milestone": "M1b",
+      "verify": "tests/story-mode-migration.test.mjs (old tab spun in between; shop re-entry)",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-137",
+      "area": "Save carry-over",
+      "change": "Your v1 history shows up as stamps on first v2 load (FILED, SEEN, PAID IN FULL), idempotently, with a \"Filed before the map\" banner.",
+      "metric": "v1 progress shown as stamps",
+      "baseline": "0",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "every chapter won, special event seen, Torn Page and Carbon won",
+      "milestone": "M3",
+      "verify": "tests/story-meta.test.mjs (backfill idempotent)",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-138",
+      "area": "Save carry-over",
+      "change": "A watched bout saves its place on every shown beat, so a reload or crash resumes at the same beat.",
+      "metric": "Where a reload resumes a bout in progress",
+      "baseline": "the mat's own save only; no Story bout state",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-runner.tsx",
+      "target": "the last shown beat (≤ 500 ms write throttle + visibilitychange)",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (reload at every beat)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-139",
+      "area": "Save carry-over",
+      "change": "The Night Shift and \"Open a case\" get their own slot, so they never overwrite your act run.",
+      "metric": "Run slots",
+      "baseline": "1",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-mode-store.ts",
+      "target": "2 (act run + side run), with a confirm before any replace",
+      "milestone": "M3",
+      "verify": "tests/story-mode-migration.test.mjs (side slot leaves the act run)",
+      "scorecard": [
+        1
+      ]
+    },
+    {
+      "id": "SM2-140",
+      "area": "Determinism and fairness",
+      "change": "Chapter bouts are seeded from the run, with an attempt counter: a reload is the same bout, a retry is a new one.",
+      "metric": "Story bout seeds from Math.random",
+      "baseline": "1 (chapters)",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-runner.tsx line 141",
+      "target": "0",
+      "milestone": "M1a",
+      "verify": "tests/story-file-bout.test.mjs (same attempt replays, retry differs)",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-141",
+      "area": "Determinism and fairness",
+      "change": "Reloading never changes an auto bout's result (the result is noted before it is shown).",
+      "metric": "Reloads that change an auto bout's outcome",
+      "baseline": "n/a (no auto bouts)",
+      "baselineKind": "absent",
+      "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
+      "target": "0",
+      "milestone": "M2",
+      "verify": "tests/story-live-bout.test.mjs (reload at any beat)",
+      "scorecard": [
+        5
+      ]
+    },
+    {
+      "id": "SM2-142",
+      "area": "Determinism and fairness",
+      "change": "A finished bout is filed exactly once across tabs and reloads, through one filing path.",
+      "metric": "Duplicate-filing guard",
+      "baseline": "an in-memory WeakSet per tab",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-runner.tsx line 153",
+      "target": "keyed on the finished-bouts note, across tabs and reloads",
+      "milestone": "M1a",
+      "verify": "tests/story-file-bout.test.mjs (two tabs file once)",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-143",
+      "area": "Second Printing",
+      "change": "New runs default to the Second Printing after the cut-over.",
+      "metric": "Default printing of a new run",
+      "baseline": "First Printing unless the player picked the preview",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: app/story-mode.ts runEdition, pinned by tests/story-mode-run.test.mjs line 647",
+      "target": "Second Printing (decision 225, O-12)",
+      "milestone": "M1a",
+      "verify": "tests/story-mode-run.test.mjs (runEdition after the switch)",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-144",
+      "area": "Second Printing",
+      "change": "Testimonies use the run's printing, so one run is one printing.",
+      "metric": "Printing rules a run's bouts follow",
+      "baseline": "2 (chapters follow \"story\", the board follows \"story-mode\")",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: content/edition-policy.json",
+      "target": "1 (the run's)",
+      "milestone": "M1a",
+      "verify": "tests/edition-policy.test.mjs",
+      "scorecard": [
+        12
+      ]
+    },
+    {
+      "id": "SM2-145",
+      "area": "Second Printing",
+      "change": "CI plays every act and the finale on each printing, on Standing Orders and Quick-file.",
+      "metric": "Act sheets simulated end to end per printing",
+      "baseline": "0",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: tests/story-mode-run.test.mjs (printing choice only)",
+      "target": "14 (7 sheets × 2 printings)",
+      "milestone": "M2",
+      "verify": "tests/story-act-sims.test.mjs",
+      "scorecard": []
+    },
+    {
+      "id": "SM2-146",
+      "area": "Second Printing",
+      "change": "Every Corner Kit, Desk Item and Briefcase effect is checked to resolve in both printings' card pools.",
+      "metric": "Run-layer effects checked against both printings",
+      "baseline": "0",
+      "baselineKind": "counted from code",
+      "baselineSource": "code: scripts/check-story-mode.mjs (no printing check)",
+      "target": "all, both marketFor pools",
+      "milestone": "M3",
+      "verify": "npm run story:check",
+      "scorecard": [
+        7
+      ]
+    },
+    {
+      "id": "SM2-147",
+      "area": "Second Printing",
+      "change": "Every card face Story Mode shows (offers, decks, binders, Ringside) renders in the run's printing.",
+      "metric": "Card faces shown in the run's printing on a Second Printing run",
+      "baseline": "n/a (no faces shown)",
+      "baselineKind": "absent",
+      "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
+      "target": "100%",
+      "milestone": "M3",
+      "verify": "npm run audit:story: Second Printing run, every card tile",
+      "scorecard": [
+        6
+      ]
+    }
+  ]
+}

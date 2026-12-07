@@ -44,10 +44,12 @@ and amped up; stop any battle at any point and take over; fully Second Printing.
   unlocks that carry between runs, and "The Case So Far", which explains the universe's big events as you uncover them.
 - **Your saves carry over**, and the story text you have stays as it is.
 
-### What "measurable" means here: 122 changes, each with a before and an after
+### What "measurable" means here: 147 changes, each with a before and an after
 
-Section 5 lists **122 numbered changes**. Each has today's measured value, a target, how we measure it and the build
-that delivers it. The headline ones (phone profile: iPhone 13, CPU slowed 4x, Fast 3G):
+The change ledger, `docs/story-mode-v2-changes.md` (data: `docs/story-mode-v2-changes.json`), lists **147 distinct
+changes** (SM2-001 to SM2-147). Each has today's value (measured, counted from the code, or absent), a target,
+how we check it and the build that delivers it; each build in §10 lists its ledger IDs. The headline ones (phone
+profile: iPhone 13, CPU slowed 4x, Fast 3G):
 
 | | Today (v1) | v2 target |
 |---|---:|---:|
@@ -522,7 +524,14 @@ All of these use existing engine positions and Ladder boons. No new combat rules
 
 ---
 
-## 5. The 122 measurable changes
+## 5. The measurable changes (first cut; the ledger supersedes it)
+
+**The change ledger (`docs/story-mode-v2-changes.md`, 147 rows) supersedes this table.** It folds rows that were two
+views of one change into one (gzip and raw bytes, open and close, taps and seconds on one path, frame rate and dropped
+frames), drops the scorecard rows 65-78 (they are outcomes of the other rows; each ledger row names the scorecard
+measures it moves), and adds the changes this table missed: tablet and phone-landscape layouts, save carry-over, Second
+Printing compatibility, the Corner Kit, Ringside's beats and nudges, meta-progression, story fixes and more. The table
+below stays as the first cut; ledger IDs are what §10 and the acceptance checks use.
 
 Every row is a number we measure today and again after the build. "measure:story" is `npm run measure:story` (phone
 profile, median of 5, `docs/story-mode-v2-performance.md`); "scorecard" is the rubric in
@@ -983,7 +992,9 @@ Every milestone ends with:
   dark, plus phone dark with reduced motion;
 - checks for accidental green (including `--pf-health-high` in Story Mode), theme drift, dead selectors, overlapping
   cascade layers, and regressions in search, navigation, modals, toasts and the live field test (AGENTS.md);
-- the scorecard re-measured and the §5 rows for that milestone recorded;
+- the scorecard re-measured, and every ledger row on the milestone's **Ledger** line measured and recorded
+  (`node scripts/story-mode-v2-ledger.mjs` checks that the ledger and these lines agree). If a "drops first" item
+  slips, its ledger rows move to the next build in `docs/story-mode-v2-changes.json` and on these lines;
 - **IP review:** names, icons and layout checked against the best-known roguelike map games;
 - an owner-decisions row and the new text listed for approval; commits with both trailer lines.
 
@@ -991,6 +1002,8 @@ Every milestone ends with:
 
 **Builds:**
 - the performance split (§6.2 items 1-4) and the bundle budget check;
+- `npm run audit:story` (`scripts/audit-story-mode.mjs`): the scripted browser audit the ledger's "audit" checks use,
+  at 390 × 664, 664 × 390, 820 × 1180 and 1440 × 900, light and dark, plus phone dark with reduced motion;
 - the Docket card frame and every face, over the v1 board, driven by the v1 `Pending` kinds; the pinned action bar;
   the Top button hidden;
 - Watch (the Ladder's bout reel, 1x and 2x, Skip) and Quick-file on `CoachedBout` for encounters, Carbons and
@@ -1008,6 +1021,8 @@ unchanged (test); the map closure excludes the mat (budget check); `story-mode-r
 Quarterly Review unchanged.
 
 **Drops first if it runs long:** the opponent's whole-deck tab (key cards stay), the Lead-pick inspector.
+
+**Ledger (19 changes):** SM2-001, SM2-020, SM2-029, SM2-033, SM2-047, SM2-049 to SM2-051, SM2-072, SM2-099 to SM2-102, SM2-122 to SM2-123, SM2-140, SM2-142 to SM2-144.
 
 **Projected score:** 55.6.
 
@@ -1027,6 +1042,8 @@ behaviour tested; old-tab migration cases pass.
 
 **Drops first:** the act-sheet zoom level (the leg view ships alone), taped Corkboard finds, landscape side sheet
 polish.
+
+**Ledger (41 changes):** SM2-005, SM2-009 to SM2-012, SM2-026, SM2-028, SM2-030 to SM2-032, SM2-034 to SM2-035, SM2-037 to SM2-040, SM2-042 to SM2-044, SM2-046, SM2-052, SM2-073 to SM2-075, SM2-097 to SM2-098, SM2-108 to SM2-110, SM2-121, SM2-124 to SM2-132, SM2-135 to SM2-136.
 
 **Projected score:** 69.8 (passes the owner's bar of 64.6).
 
@@ -1050,6 +1067,8 @@ per-printing act simulations with the 60-75% band.
 
 **Drops first:** Witness cut-ins, the Highlight Binder, Step speed, the five unlockable plans (move to M3).
 
+**Ledger (31 changes):** SM2-013 to SM2-014, SM2-016, SM2-019, SM2-036, SM2-054 to SM2-058, SM2-060 to SM2-071, SM2-079, SM2-095, SM2-105, SM2-116, SM2-133 to SM2-134, SM2-138, SM2-141, SM2-145.
+
 **Projected score:** 80.2.
 
 ### M3: run depth, meta and The Case So Far
@@ -1067,20 +1086,24 @@ fingerprint unchanged.
 **Drops first:** board density tuning, Briefcases (to M4), Desk Items ship as 18 with at least 12 build-defining (still
 2 points on that rubric line), Liabilities.
 
+**Ledger (25 changes):** SM2-059, SM2-076 to SM2-078, SM2-080 to SM2-092, SM2-103 to SM2-104, SM2-106 to SM2-107, SM2-137, SM2-139, SM2-146 to SM2-147.
+
 **Projected score:** 87.4.
 
 ### M4: polish and coming back
 
 **Builds:** the Night Shift (shared, own slot, merged Today row) and archive; the Stamp Ledger with tiers; "Next on the
-docket"; the event vignettes after the owner's gate; act fold and unfold, stamp press, Foley, pass tear-off, receipt
+docket"; the event vignettes and the other 11 landmark vignettes after the owner's gate; act fold and unfold, stamp press, Foley, pass tear-off, receipt
 print, reward flip; the "Fast animations" preference; guarded haptics; still twins; story fixes; the full
 accessibility pass; the performance pass to the M4 budgets; the final measurements.
 
 **Acceptance:** the Night Shift is identical for two clocks on one UTC day and an old day is playable from the archive;
 every animation has a reduced-motion branch (grep test); every label 4.5:1 or better on both sheets (scripted); the
-scorecard total 80 or more with no measure below 6; all 122 rows of §5 measured and recorded.
+scorecard total 80 or more with no measure below 6; all 147 ledger rows measured and recorded.
 
 **Drops first:** Assignment notes (R10), vignettes beyond 8, sound on by default (falls back to the site setting).
+
+**Ledger (31 changes):** SM2-002 to SM2-004, SM2-006 to SM2-008, SM2-015, SM2-017 to SM2-018, SM2-021 to SM2-025, SM2-027, SM2-041, SM2-045, SM2-048, SM2-053, SM2-093 to SM2-094, SM2-096, SM2-111 to SM2-115, SM2-117 to SM2-120.
 
 **Projected score:** 90.9.
 
