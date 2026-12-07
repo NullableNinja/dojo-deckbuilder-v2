@@ -13,8 +13,10 @@ import { careerStore, economy, type Payroll } from "./career";
 import { PayrollReceipt } from "./career-payroll";
 import { readCollection } from "./collection";
 import { fighterShortName } from "./fighter-roster";
-import { matchTable } from "./match-edition";
-import { attemptsLeft, fileDamage, readReview, REVIEW, reviewFor, reviewSetup, spendAttempt, weekKey } from "./quarterly-review";
+import { matchTable, useMatchEdition } from "./match-edition";
+import { editionOf } from "./editions";
+import type { TableOptions } from "./engine-session";
+import { attemptsLeft, fileDamage, readReview, REVIEW, reviewCardName, reviewFor, reviewSetup, spendAttempt, weekKey } from "./quarterly-review";
 import { navigate } from "./routing";
 import "./quarterly-review.css";
 
@@ -26,8 +28,10 @@ const shortName = fighterShortName;
 const cardName = (id: string) => BY_ID.get(id)?.name ?? "a card";
 const MILESTONES = economy.packs.earnRules.weeklyBoss?.milestones ?? [];
 const paidMilestone = (week: string, damage: number) => Boolean(careerStore.get().state?.receipts.some((entry) => entry.matchId === `weekly:${week}:${damage}`));
-// The review is dealt in the printing the edition policy names for it (content/edition-policy.json): the same table for everyone.
-const TABLE = () => matchTable("weekly", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] });
+// The review is dealt in the printing the edition policy names for it (content/edition-policy.json): the same table for
+// everyone. Its Equipment is drawn from the printing the table deals (app/quarterly-review.ts).
+const REVIEW_TABLE: TableOptions = { tempo: true, locations: false, balancedMarket: true, houseRules: [] };
+const TABLE = () => matchTable("weekly", REVIEW_TABLE);
 
 function Milestones({ week, best }: { week: string; best: number }) {
   const top = MILESTONES.at(-1)?.damage ?? 1;
@@ -45,13 +49,14 @@ function Milestones({ week, best }: { week: string; best: number }) {
 
 export function QuarterlyReview() {
   const week = weekKey();
-  const review = reviewFor(week);
+  const edition = useMatchEdition("weekly");
+  const review = reviewFor(week, edition);
   const [record, setRecord] = useState(() => readReview(week));
   const owns = useMemo(() => readCollection("career", careerStore.get()).owns, []);
   const roster = CARDS.filter((card) => card.cardType === "Character" && owns(card.catalogId));
   const [fighterId, setFighterId] = useState(() => record.bestFighter && roster.some((card) => card.catalogId === record.bestFighter) ? record.bestFighter : roster[0]?.catalogId ?? "");
   const left = attemptsLeft(record);
-  const setup = fighterId ? reviewSetup(week, fighterId) : null;
+  const setup = fighterId ? reviewSetup(week, fighterId, edition) : null;
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const start = () => {
@@ -60,7 +65,10 @@ export function QuarterlyReview() {
     setRecord(readReview(week));
     if (!spent) return;
     setReport(null);
-    const bout = new CoachedBout({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], table: TABLE(), difficulty: setup.difficulty, event: setup.event, position: setup.position });
+    // The Equipment comes from the printing this table deals, whatever the page showed a render ago.
+    const table = TABLE();
+    const dealt = reviewSetup(week, setup.fighterId, editionOf({ mode: "quick-duel", table }));
+    const bout = new CoachedBout({ mode: "quick-duel", seed: dealt.seed, fighters: [dealt.fighterId, dealt.opponentId], table, difficulty: dealt.difficulty, event: dealt.event, position: dealt.position });
     const game = bout.session.game as unknown as { players: { hp: number; maxHp: number }[] };
     const opening: Attempt = { bout, fighterId: setup.fighterId, bossId: setup.opponentId, beats: [], start: [game.players[0].hp, game.players[1].hp], maxHp: [game.players[0].maxHp, game.players[1].maxHp], report: null, resultId: `${week}:${Date.now()}` };
     setAttempt(play(opening));
@@ -81,7 +89,7 @@ export function QuarterlyReview() {
       <span className="eyebrow">Weekly boss · {week.replace("-W", ", week ")}</span>
       <h2 id="qr-title">{REVIEW.bossTitle}: {shortName(boss)}</h2>
       <p className="qr-briefing">{review.briefing}</p>
-      <p className="qr-facts">{REVIEW.bossHp} HP · {REVIEW.difficulty} difficulty · carries {BY_ID.get(review.equipment)?.name ?? "something heavy"} · score: the damage you deal before you go down</p>
+      <p className="qr-facts">{REVIEW.bossHp} HP · {REVIEW.difficulty} difficulty · carries {reviewCardName(review.equipment, review.edition) ?? "something heavy"} · score: the damage you deal before you go down</p>
       <Milestones week={week} best={record.best} />
       <dl className="qr-stats">
         <div><dt>Your best this week</dt><dd>{record.best}{record.bestFighter ? <small> with {shortName(record.bestFighter)}</small> : null}</dd></div>

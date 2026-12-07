@@ -55,7 +55,7 @@ test("switch on: each activity follows its written rule", () => {
   const expected = {
     play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
-    kata: "first-printing", "field-test": "first-printing", weekly: "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing",
+    weekly: "second-printing", kata: "first-printing", "field-test": "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing",
   };
   assert.deepEqual([...ACTIVITIES].sort(), Object.keys(expected).sort(), "every activity has an expected printing");
   for (const [activity, edition] of Object.entries(expected)) assert.equal(editionFor(activity, newcomer, ON), edition, activity);
@@ -68,7 +68,7 @@ test("switch on: the First Printing is the player's only after Clearance Level 5
   assert.equal(printingLock("first-printing", newcomer, ON), "clearance");
   assert.equal(printingLock("first-printing", veteranPicksFirst, ON), null);
   assert.equal(printingLock("second-printing", newcomer, ON), null);
-  for (const activity of ["daily", "incident", "orientation", "exam"]) assert.equal(editionFor(activity, veteranPicksFirst, ON), "second-printing", activity);
+  for (const activity of ["daily", "incident", "orientation", "exam", "weekly"]) assert.equal(editionFor(activity, veteranPicksFirst, ON), "second-printing", activity);
   assert.equal(editionFor("kata", newcomer, ON), "first-printing", "Kata Problems are never locked");
   assert.equal(playerEdition({ pick: "nonsense", firstPrintingCleared: true }, ON), "second-printing");
 });

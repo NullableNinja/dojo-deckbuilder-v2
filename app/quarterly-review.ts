@@ -1,16 +1,26 @@
 // The Quarterly Review (content/quarterly-review.json): the weekly boss. Pure bookkeeping plus a small local store.
 // The week (ISO, Monday to Sunday, local time) seeds the Regional Manager, its Equipment and the bout's shuffle, so
-// every attempt that week starts from the same table. Your score is the damage dealt before you go down.
+// every attempt that week starts from the same table. Your score is the damage dealt before you go down. The
+// Equipment is drawn from the review's printing (content `bossEquipment`): the same week can carry a different card
+// in each printing, because the Second Printing reuses catalog IDs for different cards (plan question 6).
 import config from "../content/quarterly-review.json" with { type: "json" };
 import { seedFromText } from "./run-seeds.ts";
 import cardsJson from "./data/cards.json" with { type: "json" };
+import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
+import type { Edition } from "./editions.ts";
 
-type Card = { catalogId: string; name: string; cardType: string; subtype: string; deck: string };
-const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-const FIGHTERS = CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
-const EQUIPMENT = CARDS.filter((card) => (card.deck === "Item Deck" || card.deck === "Technique Deck") && ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype)).map((card) => card.catalogId);
+type Card = { catalogId: string; name: string; cardType: string; subtype: string };
+const FIRST_CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
+const FIGHTERS = FIRST_CARDS.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
+/** The cards each printing deals: the First Printing catalog, or the Second Printing cards that run (the runtime pack). */
+const DEALT: Record<Edition, Card[]> = { "first-printing": FIRST_CARDS, "second-printing": (secondPrintingPack as unknown as { cards: Card[] }).cards };
+/** The Equipment the Regional Manager may carry in a printing, in that printing's catalog order. */
+const EQUIPMENT: Record<Edition, string[]> = Object.fromEntries(Object.entries(DEALT).map(([edition, cards]) => [edition, cards.filter((card) => config.bossEquipment.subtypes.includes(card.subtype)).map((card) => card.catalogId)])) as Record<Edition, string[]>;
+const NAMES: Record<Edition, Map<string, string>> = Object.fromEntries(Object.entries(DEALT).map(([edition, cards]) => [edition, new Map(cards.map((card) => [card.catalogId, card.name]))])) as Record<Edition, Map<string, string>>;
 export const REVIEW = config;
+/** A card's name in a printing (the Equipment's, on the review page), or null when that printing does not deal it. */
+export const reviewCardName = (catalogId: string, edition: Edition) => NAMES[edition].get(catalogId) ?? null;
 
 /** The ISO week of a local date, as "2026-W49". */
 export function weekKey(date = new Date()) {
@@ -25,24 +35,24 @@ export const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(dat
 /** FNV-1a (app/run-seeds.ts): a stable seed from the week. */
 const seedOf = seedFromText;
 
-/** This week's Regional Manager, its Equipment and the bout's seed. */
-export function reviewFor(week: string) {
+/** This week's Regional Manager, its Equipment in the review's printing, and the bout's seed. */
+export function reviewFor(week: string, edition: Edition = "first-printing") {
   const seed = seedOf(`quarterly-review:${week}`);
   const rng = new Rng(seed);
   for (let warm = 0; warm < 3; warm += 1) rng.next();
   const bossId = rng.pick(FIGHTERS)!;
-  const equipment = rng.pick(EQUIPMENT)!;
+  const equipment = rng.pick(EQUIPMENT[edition])!;
   const briefing = rng.pick(config.briefings)!;
-  return { week, bossId, equipment, briefing, seed: (rng.next() * 2 ** 31) >>> 0 || 1 };
+  return { week, edition, bossId, equipment, briefing, seed: (rng.next() * 2 ** 31) >>> 0 || 1 };
 }
 
-/** The Quick Duel for an attempt: your fighter against the Regional Manager, as an engine position. */
-export function reviewSetup(week: string, fighterId: string) {
-  const review = reviewFor(week);
+/** The Quick Duel for an attempt in a printing: your fighter against the Regional Manager, as an engine position. */
+export function reviewSetup(week: string, fighterId: string, edition: Edition = "first-printing") {
+  const review = reviewFor(week, edition);
   // Your own fighter can be this week's Manager: then you face a different one, the same for everyone who does.
   const bossId = review.bossId === fighterId ? FIGHTERS[(FIGHTERS.indexOf(review.bossId) + 1) % FIGHTERS.length] : review.bossId;
   return {
-    fighterId, opponentId: bossId, seed: review.seed, difficulty: config.difficulty,
+    edition, fighterId, opponentId: bossId, seed: review.seed, difficulty: config.difficulty,
     position: { seats: [{}, { maxHp: config.bossHp, hp: config.bossHp, equipment: [review.equipment] }] },
     event: { kind: "weekly", id: week },
   };

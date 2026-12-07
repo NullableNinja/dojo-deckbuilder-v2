@@ -4,6 +4,10 @@
   "bossTitle": "Regional Manager",
   "bossHp": 250,
   "difficulty": "master",
+  "bossEquipment": {
+    "$comment": "The Regional Manager's Equipment: one card drawn by the week's seed from the cards of these subtypes that the review's printing deals (the First Printing catalog, or the Second Printing cards that run), in that printing's catalog order. No hand-picked IDs, so it follows the printing and any redesign.",
+    "subtypes": ["Weapon", "Gear", "Defense Equipment"]
+  },
   "attemptsPerDay": 3,
   "briefings": [
     "The Regional Manager has flown in for the quarter. Nobody has ever finished a review with them. The question is how much of a dent you make.",

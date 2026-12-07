@@ -49,6 +49,8 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="quarterly-review"></a>
 ## 5. The Quarterly Review
 
+**Status (Dec 7): built, staged.** The Regional Manager's Equipment is a content rule, `bossEquipment.subtypes` in `content/quarterly-review.json`: `reviewFor(week, edition)` draws one card of those subtypes from the printing's dealt cards (the First Printing catalog, or the Second Printing cards that run), in catalog order, with the same seeded draw as before. The First Printing draw did not move (a test pins six past weeks). `reviewSetup` carries its printing; the page draws the Equipment from the printing its table deals. A test builds every week of a year on the Second Printing and plays a coached review to a finish there. `weekly` is now rule `"main"`, so it follows the switch. Still open: plan question 6 in `docs/second-printing-bosses-plan.md` (one best score per week across printings, recorded with its printing). When cards are rewritten, nothing here changes: the draw follows the dealt cards.
+
 - **Where:** `content/quarterly-review.json` (the boss's Equipment by First Printing catalog ID), `app/quarterly-review.ts` (`reviewSetup` position), `app/quarterly-review-panel.tsx`.
 - **Depends on:** the rewritten cards (Second Printing Equipment that runs).
 - **Done looks like:** the review's Equipment list names cards of the printing it is dealt in, for example a list per printing. Every week's setup builds a session on that printing in a test. Then `weekly` changes to rule `"main"`. Today's check: the review's Equipment is unknown to the Second Printing (`Position seat 1 equipment: unknown card`).

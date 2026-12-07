@@ -446,6 +446,14 @@ deal the Second Printing. With it off, they deal what they deal today.
   elite and *The Cabinet Walks*) fail with "Boss Profile DDB-BPR-CORE-001 is not dealt in this printing (planned for
   Mini-Boss)" (a clearer message than the old "does not fit", in the shared seat). All of them still build on the
   First Printing.
+- **3d, the Quarterly Review.** `bossEquipment.subtypes` in `content/quarterly-review.json`; `reviewFor(week, edition)`
+  draws from that printing's dealt cards with the same seeded draw. One difference from the plan: the draw is in each
+  printing's **catalog order**, not sorted by catalog ID, because sorting would have moved the First Printing draw (its
+  catalog is not in ID order). A test pins six past weeks' Manager, Equipment and seed. `reviewSetup` carries its
+  printing; the page draws the Equipment from the printing its table deals and names it from that printing. Every week
+  of 2027 builds on the Second Printing with the Manager holding its Equipment, and a coached review plays to a finish
+  there. `weekly` is now rule `"main"` (no `waitsFor`): with the switch off it still deals the First Printing.
+  Question 6 (one best score per week across printings) is not built.
 - **The First Printing did not move.** Boss Blitz digest `74ea50f6f4a1f9fd1e55b017` and Quick Duel fingerprint
   `faa460963bf8e556baf2bbbc` unchanged.
 
