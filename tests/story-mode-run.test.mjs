@@ -330,7 +330,7 @@ test("order and acts: key path 24 and full order 41, side unlocks, act states, r
   assert.equal(sm.sideUnlocked("DDB-CHR-CORE-031", factsFrom(chaptersOf("DDB-CHR-CORE-005"))), true);
   assert.equal(sm.sideUnlocked("DDB-CHR-CORE-023", factsFrom(chaptersOf("DDB-CHR-CORE-001"))), true, "Bento after Parry");
   const save = sm.emptyStorySave();
-  assert.equal(sm.actState("I", save, factsFrom([], { fundamentalsPassed: false })), "locked");
+  assert.equal(sm.actState("I", save, factsFrom([], { fundamentalsPassed: false })), "open", "The Fundamentals is recommended, not required");
   assert.equal(sm.actState("I", save, factsFrom()), "open");
   assert.equal(sm.actState("II", save, factsFrom()), "locked");
   const actOne = factsFrom(chaptersOf("DDB-CHR-CORE-001", "DDB-CHR-CORE-006", "DDB-CHR-CORE-033", "DDB-CHR-CORE-005"));
@@ -497,7 +497,7 @@ test("act guards: no run on a locked or filed act, and a ruling is filed only wh
   const facts = factsFrom();
   const empty = sm.emptyStorySave();
   assert.equal(sm.newStoryRun({ act: "III", fighterId: RUN_FIGHTER, seed: 1 }, empty, facts), null, "Act III is locked on an empty save");
-  assert.equal(sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 1 }, empty, factsFrom([], { fundamentalsPassed: false })), null);
+  assert.notEqual(sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 1 }, empty, factsFrom([], { fundamentalsPassed: false })), null, "Act I starts without The Fundamentals");
   const filedI = { ...empty, story: { ...empty.story, actsFiled: ["I"], rulingsFiled: [1] } };
   assert.equal(sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 1 }, filedI, facts), null, "a filed act is only replayed");
   assert.equal(sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 1, replay: true }, filedI, facts).replay, true);

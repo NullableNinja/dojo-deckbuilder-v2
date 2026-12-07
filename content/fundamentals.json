@@ -92,10 +92,10 @@
       "victory": "Bob: There it is. You stopped fighting my armor and started fighting me.",
       "retry": "Bob: You paid for three attacks and hit the same guard three times. I recommend a refund in technique.",
       "difficulty": "certified",
-      "hp": 26,
+      "hp": 22,
       "stats": {
         "ATK": "2",
-        "DEF": "5",
+        "DEF": "4",
         "Speed": "2"
       }
     },
@@ -126,10 +126,10 @@
       "intro": "Formless (caption): Show me the move you prepared. Now show me what you do when it fails.",
       "victory": "Formless (caption): A technique is a tool, not a promise. You have learned the difference.",
       "retry": "Formless (caption): You repeated the answer. I changed the question. Try again.",
-      "difficulty": "master",
-      "hp": 25,
+      "difficulty": "certified",
+      "hp": 24,
       "stats": {
-        "ATK": "3",
+        "ATK": "2",
         "DEF": "3",
         "Speed": "3"
       }

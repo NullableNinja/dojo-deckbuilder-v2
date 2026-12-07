@@ -77,12 +77,12 @@ export function sideUnlocked(id: string, facts: Pick<Facts, "complete">): boolea
   return !before || facts.complete(before.id);
 }
 
-/** An act's standing: locked until the one before is filed (Act I until the Fundamentals), ruling due once its key pages are filed. */
+/** An act's standing: Act I is open from the start (The Fundamentals is recommended, not required); a later act is locked until the one before is filed; ruling due once its key pages are filed. */
 export function actState(act: ActId, save: Pick<StorySave, "story">, facts: Pick<Facts, "fundamentalsPassed">): "locked" | "open" | "ruling-due" | "filed" {
   const { actsFiled, pagesFiled } = save.story;
   if (actsFiled.includes(act)) return "filed";
   const index = ACTS.findIndex((entry) => entry.id === act);
-  if (index === 0 ? !facts.fundamentalsPassed : !actsFiled.includes(ACTS[index - 1].id)) return "locked";
+  if (index > 0 && !actsFiled.includes(ACTS[index - 1].id)) return "locked";
   const keyPages = CAMPAIGNS.filter((campaign) => campaign.act === act && campaign.path === "key");
   return keyPages.every((campaign) => pagesFiled.includes(campaign.id)) ? "ruling-due" : "open";
 }

@@ -79,11 +79,12 @@ function ContinueAction({ save, facts, coldOpenSeen, readColdOpen }: { save: Sto
   if (run) return <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: run.act } })}>Continue Act {run.act} <span aria-hidden="true">→</span></button>;
   const hearing = hearingStage(save.story);
   if (hearing !== "locked") return <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { view: "hearing" } })}>{hearing === "won" ? "Read the coda" : hearing === "contest" ? "Back to the hearing: the contest" : "Go to the Renewal Hearing"} <span aria-hidden="true">→</span></button>;
-  const open = act && facts.fundamentalsPassed ? act : null;
+  const open = act ?? null;
   const openAct = (style: "primary" | "ghost") => open && <button type="button" className={`button ${style}`} onClick={() => navigate({ page: "campaigns", story: { act: open } })}>{save.story.pagesFiled.length ? `Open Act ${open}` : "Begin Story Mode"}{style === "primary" && <> <span aria-hidden="true">→</span></>}</button>;
   // While the cold open is unread it leads; a player who skips it can still begin (a ghost button).
   if (!coldOpenSeen) return <><button type="button" className="button primary" onClick={readColdOpen}>Read the cold open <span aria-hidden="true">→</span></button>{openAct("ghost")}</>;
-  if (!facts.fundamentalsPassed) return <button type="button" className="button primary" onClick={() => navigate({ page: "fundamentals" })}>Take The Fundamentals <span aria-hidden="true">→</span></button>;
+  // The Fundamentals is recommended before Act I, never required: a newcomer sees both, Act I first.
+  if (!facts.fundamentalsPassed && !save.story.pagesFiled.length) return <>{openAct("primary")}<button type="button" className="button ghost" onClick={() => navigate({ page: "fundamentals" })}>Take The Fundamentals first</button></>;
   return openAct("primary") || null;
 }
 
@@ -129,7 +130,7 @@ function StoryModeHome({ save, facts, play, onDrawer }: { save: StorySave; facts
           <button type="button" className="button ghost" onClick={readColdOpen}>{seen ? "Read it again" : "Read the cold open"}</button>
         </li>
         <li className={facts.fundamentalsPassed ? "is-done" : seen ? "is-next" : ""}>
-          <b>The Fundamentals</b><span>{facts.fundamentalsPassed ? STORY.prologue.lastLine : "Earlier that day: the Recruit's certification. Pass all four examiners to open Act I."}</span>
+          <b>The Fundamentals</b><span>{facts.fundamentalsPassed ? STORY.prologue.lastLine : "Earlier that day: the Recruit's certification. Recommended before Act I: four short exams that teach the game. Optional."}</span>
           {!facts.fundamentalsPassed && <button type="button" className="button ghost" onClick={() => navigate({ page: "fundamentals" })}>Take The Fundamentals</button>}
         </li>
       </ol>

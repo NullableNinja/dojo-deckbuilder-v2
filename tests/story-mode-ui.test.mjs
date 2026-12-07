@@ -214,7 +214,7 @@ test("an act's screen: locked, start, board, report, replay, a one-page side run
   const before = factsFrom(livingWith([]), false);
   const facts = factsFrom(livingWith([]), true);
   const empty = sm.emptyStorySave();
-  assert.equal(actScreen(empty, before, "I").kind, "locked", "Act I waits for The Fundamentals");
+  assert.equal(actScreen(empty, before, "I").kind, "start", "Act I opens without The Fundamentals (recommended, not required)");
   assert.equal(actScreen(empty, facts, "II").kind, "locked");
   const start = actScreen(empty, facts, "I");
   assert.deepEqual(start, { kind: "start", mode: "begin", page: sm.nextPage(empty, facts, "I") });
