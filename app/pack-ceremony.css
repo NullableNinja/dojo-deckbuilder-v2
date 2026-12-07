@@ -83,7 +83,7 @@
 .pack-ceremony-stage.is-sealed { place-items: center; }
 .pack-sealed { display: grid; justify-items: center; gap: 14px; padding: 10px; border: 0; color: var(--pf-ink); background: none; cursor: pointer; font: inherit; }
 .pack-sealed:focus-visible { outline: none; }
-.pack-sealed:focus-visible .pack-foil { outline: 4px solid var(--pf-brass); outline-offset: 6px; }
+.pack-sealed:focus-visible .pack-foil { outline: 4px solid var(--pf-focus); outline-offset: 6px; }
 .pack-foil {
   position: relative; display: grid; place-items: center; align-content: center; gap: 12px; width: min(250px, 58vw); aspect-ratio: 11 / 16; overflow: hidden;
   padding: 40px 18px; border-radius: 10px; color: #fffaf0; text-align: center;

@@ -37,7 +37,7 @@
   .care-package-ask { display: grid; gap: 6px; margin: 4px 0 14px; padding: 10px 12px; color: var(--pf-ink); background: color-mix(in srgb, var(--pf-manila) 22%, var(--pf-surface-raised)); border: 1px dashed var(--pf-manila-deep); border-radius: var(--pf-radius-small); }
   .care-package-ask.is-on { border-style: solid; box-shadow: 3px 3px 0 var(--pf-line-strong); }
   .care-package-ask__switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 56px; padding: 6px 4px; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; font: inherit; }
-  .care-package-ask__switch:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; border-radius: 2px; }
+  .care-package-ask__switch:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; border-radius: 2px; }
   .care-package-ask__text { display: grid; gap: 2px; }
   .care-package-ask__text b { font-size: 15px; }
   .care-package-ask__text small { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }

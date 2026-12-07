@@ -1,7 +1,7 @@
 .card-style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
 .card-style-option { display: grid; gap: 12px; align-content: start; padding: 14px 14px 16px; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line); border-radius: var(--pf-radius); cursor: pointer; font: inherit; text-align: left; }
 .card-style-option.is-on { border-color: var(--pf-action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-action) 22%, transparent); }
-.card-style-option:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+.card-style-option:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .card-style-copy { display: grid; gap: 4px; }
 .card-style-copy b { display: flex; align-items: center; gap: 8px; font-family: var(--pf-display); font-size: 17px; }
 .card-style-copy em { padding: 1px 8px; color: var(--pf-on-blue); background: var(--pf-action); border-radius: 999px; font-family: var(--pf-sans); font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }

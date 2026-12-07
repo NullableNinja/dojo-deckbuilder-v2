@@ -3,7 +3,7 @@
 .kata-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .kata-list button { position: relative; width: 100%; height: 100%; min-height: 170px; display: grid; align-content: start; gap: 6px; padding: 16px 18px; border: 1.5px solid var(--pf-line-strong); border-top: 6px solid var(--pf-blue); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-paper); text-align: left; cursor: pointer; }
 .kata-list button:hover { border-color: var(--pf-action); }
-.kata-list button:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
+.kata-list button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .kata-list button.is-solved { border-top-color: var(--pf-brass); }
 .kata-list-number { color: var(--pf-brass-text); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
 :root[data-theme="dark"] .kata-list-number { color: var(--pf-brass); }
@@ -21,7 +21,7 @@
 .kata-goal-actions { display: flex; gap: 6px; }
 .kata-goal-actions button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 2px solid var(--pf-line-strong); border-radius: 6px; color: var(--pf-ink); background: var(--pf-surface); font: 700 12px/1 var(--pf-label); text-transform: uppercase; cursor: pointer; }
 .kata-goal-actions button[aria-pressed="true"] { border-color: var(--pf-brass); }
-.kata-goal-actions button:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+.kata-goal-actions button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 @media (max-width: 860px) {
   .kata-goal { top: 104px; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 10px; }
   .kata-goal-number { display: none; }

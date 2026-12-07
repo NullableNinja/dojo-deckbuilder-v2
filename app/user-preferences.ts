@@ -32,8 +32,10 @@ export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-p
 export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
 export const THEME_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-theme";
 
-const THEME_COLORS: Record<Theme, string> = {
-  light: "#d7dbe1",
+/* Browser chrome colour per theme: the light header's --pf-surface-raised and the dark --pf-canvas-deep. index.html sets
+   the same values before first paint; tests/theme-tokens.test.mjs keeps all three in step with app/globals.css. */
+export const THEME_COLORS: Record<Theme, string> = {
+  light: "#fffaf0",
   dark: "#181a1e",
 };
 

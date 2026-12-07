@@ -41,10 +41,11 @@
   .daily-strip .is-down { color: var(--pf-on-blue); background: var(--pf-ink-soft); }
   .daily-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 600 12px/1.3 var(--pf-sans); }
   .daily-legend span { display: inline-grid; place-items: center; width: 14px; height: 14px; border: 1.5px solid var(--pf-ink); border-radius: 2px; font-size: 10px; }
-  .daily-legend .is-hit { background: var(--pf-action); }
-  .daily-legend .is-hurt { background: var(--pf-blue); }
+  /* Filled swatches draw their glyph in the fill's own on-colour, so it reads in both themes. */
+  .daily-legend .is-hit { color: var(--pf-on-action); background: var(--pf-action); }
+  .daily-legend .is-hurt { color: var(--pf-on-blue); background: var(--pf-blue); }
   .daily-legend .is-even { background: var(--pf-surface); }
-  .daily-legend .is-ko { background: var(--pf-brass); }
+  .daily-legend .is-ko { color: var(--pf-manila-ink); background: var(--pf-brass); }
 
   .daily-receipt-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
   .daily-receipt-facts div { min-width: 96px; border-left: 4px solid var(--pf-brass); padding: 6px 12px; background: var(--pf-surface); }

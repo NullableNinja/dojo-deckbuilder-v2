@@ -106,7 +106,7 @@
   .qd-hand-fan:hover .qd-hand-slot.is-answer { --qd-lift: calc(var(--qd-raise) + 16px); }
   .qd-hand-fan:hover .qd-hand-slot:hover { z-index: 7; --qd-angle: 0deg; --qd-scale: var(--qd-zoom); --qd-lift: var(--qd-raise); filter: none; }
 }
-.qd-hand-slot:has(.qd-hand-card-face:focus-visible) { z-index: 7; --qd-angle: 0deg; --qd-scale: var(--qd-zoom); --qd-lift: var(--qd-raise); filter: none; }
+.qd-hand-slot:has(:focus-visible) { z-index: 7; --qd-angle: 0deg; --qd-scale: var(--qd-zoom); --qd-lift: var(--qd-raise); filter: none; }
 /* The selected card stands upright and enlarged in front of the fan. */
 .qd-hand .qd-hand-slot.is-selected { z-index: 6; --qd-angle: 0deg; --qd-scale: var(--qd-zoom); --qd-lift: var(--qd-raise); filter: none; }
 .qd-hand-slot.is-selected .qd-hand-card-art { box-shadow: 0 0 0 3px var(--pf-action), 0 0 0 6px var(--stage-ink-deep), 4px 6px 0 6px var(--stage-ink-deep); }
@@ -117,17 +117,18 @@
   position: absolute; top: calc(4px - var(--qd-tab-h)); right: 6px; z-index: 2; height: var(--qd-tab-h); padding: 0 7px;
   border: 2px solid var(--stage-ink-deep); border-bottom: 0; border-radius: 6px 6px 0 0; color: var(--stage-cream); background: var(--stage-ink);
   font-family: var(--pf-label); font-size: 11px; font-weight: 800; letter-spacing: .08em; line-height: 1; text-transform: uppercase; cursor: pointer;
-  visibility: hidden;
+  /* Faded out, not visibility: hidden, so it stays focusable: a hidden tab made Tab from the card face drop focus. */
+  opacity: 0; pointer-events: none;
 }
 /* Hit area grows upward only, so it never steals a press meant for the card face. The tab shows only on a
    zoomed card, where it renders at 1.45-1.75x, so the target is 44px or more. */
 .qd-hand-card-inspect::after { content: ""; position: absolute; inset: -14px -6px 0 -6px; }
 .qd-hand-card-inspect:hover { color: var(--qd-on-action); background: var(--pf-action); }
 .qd-hand-card-inspect:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
-.qd-hand-slot:is(.is-selected, :has(:focus-visible)) .qd-hand-card-inspect { visibility: visible; }
-.qd-hand-slot:is(.is-selected, :has(:focus-visible)) .qd-hand-card-tab { max-width: calc(100% - 74px); }
+.qd-hand-slot:is(.is-selected, :focus-within) .qd-hand-card-inspect { opacity: 1; pointer-events: auto; }
+.qd-hand-slot:is(.is-selected, :focus-within) .qd-hand-card-tab { max-width: calc(100% - 74px); }
 @media (hover: hover) and (pointer: fine) {
-  .qd-hand-slot:hover .qd-hand-card-inspect { visibility: visible; }
+  .qd-hand-slot:hover .qd-hand-card-inspect { opacity: 1; pointer-events: auto; }
   .qd-hand-slot:hover .qd-hand-card-tab { max-width: calc(100% - 74px); }
 }
 

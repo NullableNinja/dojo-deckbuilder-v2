@@ -211,9 +211,9 @@
 .library-printing-note { margin: -8px 0 18px; padding: 10px 14px; color: var(--pf-ink-soft); background: var(--pf-surface); border-left: 4px solid var(--pf-brass); }
 
 .library-printings button small { color: var(--pf-muted); font-size: 12px; font-weight: 700; }
-.library-printings button[aria-current="page"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); }
-.library-printings button[aria-current="page"] small { color: inherit; opacity: .9; }
-.library-printings button:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.library-printings button[aria-pressed="true"] { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); }
+.library-printings button[aria-pressed="true"] small { color: inherit; opacity: .9; }
+.library-printings button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 /* Phones: the Library's tab panel gives its width to the cards (no inner frame). */
 @media (max-width: 600px) {
   .card-library-page .page-tabpanel { padding: 12px 0 0; border: 0; border-top: 2px solid var(--pf-line-strong); border-radius: 0; background: transparent; }

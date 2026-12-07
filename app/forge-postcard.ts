@@ -9,7 +9,7 @@ const WIDTH = 1080, HEIGHT = 1350;
 const CARD = { x: 70, y: 70, width: 940, height: 1170, cut: 44 };
 const ART = { x: 110, y: 230, width: 860, height: 645 };
 const NAME_WIDTH = 720;
-const TOKENS = ["--pf-canvas", "--pf-surface", "--pf-surface-dim", "--pf-ink", "--pf-ink-soft", "--pf-muted", "--pf-brass", "--pf-brass-text", "--pf-brass-soft", "--pf-action", "--pf-action-text", "--pf-line-strong", "--pf-shadow-ink", "--pf-blue", "--pf-display", "--pf-sans", "--pf-mono"] as const;
+const TOKENS = ["--pf-canvas", "--pf-surface", "--pf-surface-dim", "--pf-ink", "--pf-ink-soft", "--pf-muted", "--pf-brass", "--pf-brass-text", "--pf-brass-soft", "--pf-action", "--pf-action-text", "--pf-line-strong", "--pf-shadow-ink-color", "--pf-blue", "--pf-display", "--pf-sans", "--pf-mono"] as const;
 type Palette = Record<(typeof TOKENS)[number], string>;
 
 function palette(): Palette {
@@ -155,7 +155,7 @@ export async function drawPostcard(design: ForgeDesign, { pictureUrl = null, ser
   context.fillStyle = colors["--pf-canvas"];
   context.fillRect(0, 0, WIDTH, HEIGHT);
   // The offset paper shadow, then the sheet.
-  context.fillStyle = colors["--pf-shadow-ink"];
+  context.fillStyle = colors["--pf-shadow-ink-color"];
   cardPath(context, 14, 16);
   context.fill();
   context.fillStyle = colors["--pf-surface"];

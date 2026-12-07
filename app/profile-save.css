@@ -7,7 +7,7 @@
 .save-actions .button, .save-file-pick { min-height: 44px; }
 .save-file-pick { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .save-file-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.save-file-pick:focus-within { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.save-file-pick:focus-within { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .save-card textarea { width: 100%; min-height: 72px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: 12px/1.4 var(--pf-mono); resize: vertical; }
 .save-paste { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
 /* A QR code needs a white quiet zone to scan, in either theme. */
@@ -20,4 +20,4 @@
 .save-confirm { margin-top: 16px; padding: 16px 18px; background: color-mix(in srgb, var(--pf-brass) 14%, var(--pf-surface)); border-left: 5px solid var(--pf-action); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; }
 .save-confirm h3 { margin: 0 0 6px; font-family: var(--pf-display); }
 .save-confirm p { margin: 0 0 12px; line-height: 1.5; }
-.profile-save :is(button, textarea):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.profile-save :is(button, textarea):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }

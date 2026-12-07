@@ -42,7 +42,7 @@
   .qd-choice__text small { display: -webkit-box; overflow: hidden; color: var(--pf-ink-soft); font-size: 10px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 
   .qd-choice__zones button:hover, .qd-choice__options button:hover { border-color: var(--pf-ink); transform: translateY(-2px); box-shadow: 0 4px 0 var(--pf-line-strong); }
-  .qd-choice__zones button:focus-visible, .qd-choice__options button:focus-visible, .qd-choice__secondary button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
+  .qd-choice__zones button:focus-visible, .qd-choice__options button:focus-visible, .qd-choice__secondary button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 
   .qd-choice__secondary { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--pf-line-strong); }
   .qd-choice__secondary button { position: relative; min-height: 44px; padding: 0 34px 0 16px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: transparent; color: var(--pf-ink-soft); font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -67,7 +67,7 @@
 /* The fighter panel's Loadout button (opens app/loadout-panel.tsx). In the mat, so unlayered like the mat's own rules. */
 .playtest-shell--live .fighter-loadout { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 6px; padding: 4px 10px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); color: var(--pf-ink); text-align: left; cursor: pointer; }
 .playtest-shell--live .fighter-loadout:hover { border-color: var(--pf-ink); }
-.playtest-shell--live .fighter-loadout:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
+.playtest-shell--live .fighter-loadout:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .playtest-shell--live .fighter-loadout__label { font-family: var(--pf-display); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 .playtest-shell--live .fighter-loadout__gear { display: flex; gap: 3px; }
 .playtest-shell--live .fighter-loadout__gear i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 3px; background: var(--pf-ink); color: var(--pf-canvas); font-family: var(--pf-mono); font-size: 9px; font-style: normal; font-weight: 900; }

@@ -14,7 +14,7 @@
   .hp-chart-legend .is-them i, .hp-chart-tooltip .is-them i { background: var(--pf-chart-them); }
   .hp-chart-plot { position: relative; }
   .hp-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .hp-chart svg:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 4px; border-radius: 4px; }
+  .hp-chart svg:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 4px; border-radius: 4px; }
   .hp-chart-grid line { stroke: var(--pf-line); stroke-width: 1; }
   .hp-chart-grid text, .hp-chart-x { fill: var(--pf-ink-soft); font: 600 11px/1 var(--pf-mono); }
   .hp-chart-series polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -137,7 +137,7 @@
   .replay-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .replay-transport button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 2px solid var(--pf-line-strong); border-radius: 6px; color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 14px/1 var(--pf-label); cursor: pointer; }
   .replay-transport button.is-play { color: var(--pf-on-action); border-color: var(--pf-stage-edge); background: var(--pf-action); }
-  .replay-transport button:focus-visible, .replay-archive button:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+  .replay-transport button:focus-visible, .replay-archive button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
   .replay-scrub { flex: 1 1 200px; display: flex; }
   .replay-scrub input { width: 100%; min-height: 44px; accent-color: var(--pf-action); }
   .replay-count { min-width: 64px; color: var(--pf-ink-soft); font: 600 12px/1 var(--pf-mono); }
@@ -176,4 +176,4 @@
 .replay-steps[open] > summary { margin-bottom: 12px; }
 .replay-steps > summary small { color: var(--pf-ink-soft); font: 600 11px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
 .replay-steps > summary:hover { border-color: var(--pf-action); }
-.replay-steps > summary:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+.replay-steps > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }

@@ -35,7 +35,7 @@
 .job-fee { color: var(--pf-ink); font-weight: 700; }
 .job-card .button { min-height: 44px; margin-top: auto; }
 .job-card.is-done { opacity: .9; }
-.job-card :is(button):focus-visible, .jobs-fighter select:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 3px; }
+.job-card :is(button):focus-visible, .jobs-fighter select:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .job-dispatch { display: grid; gap: 8px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--pf-line-strong); color: var(--pf-ink-soft); font-size: 13.5px; }
 .job-dispatch p { margin: 0; }
 .job-dispatch summary { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--pf-ink); font-weight: 700; cursor: pointer; }
@@ -54,7 +54,7 @@
 .job-report { display: grid; gap: 4px; color: var(--pf-ink); }
 .job-kits summary { min-height: 44px; display: flex; align-items: center; color: var(--pf-ink); cursor: pointer; }
 .job-kits ul { margin: 0; padding-left: 18px; }
-.job-dispatch :is(summary, input, button):focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
+.job-dispatch :is(summary, input, button):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 @media (max-width: 760px) { .jobs-records { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
   .jobs-board > li .job-card { transform: none; }

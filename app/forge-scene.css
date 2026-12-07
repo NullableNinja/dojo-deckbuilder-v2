@@ -22,7 +22,7 @@
 .forge-edit-body { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; outline: none; }
 .forge-edit-body:active { cursor: grabbing; }
 .forge-edit-layer.is-selected .forge-edit-body { outline: 2px dashed var(--pf-action); outline-offset: 2px; }
-.forge-edit-body:focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
+.forge-edit-body:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 /* A 44 px grip around a 26 px dot, kept inside the stage by its own clamp. */
 .forge-resize { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; cursor: nesw-resize; touch-action: none; }
 .forge-resize i { width: 26px; height: 26px; background: var(--pf-action); border: 3px solid var(--pf-surface-raised); border-radius: 50%; box-shadow: 0 2px 0 var(--pf-action-deep); }

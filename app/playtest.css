@@ -5761,6 +5761,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   animation: pf-menu-tab-hint 2.6s ease-in-out 1.2s 2 both;
 }
 .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab:hover { background: var(--pf-action); }
+:root[data-motion="reduced"] .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab { animation: none; }
 .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
 .site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .gameplay-menu-tab,
 .site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .gameplay-menu-tab { top: 76px; transition: top 180ms cubic-bezier(.2, .8, .2, 1); }
@@ -5969,7 +5970,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   box-shadow: 0 0 0 3px var(--pf-action), 4px 5px 0 var(--pf-stage-edge) !important;
   rotate: -.5deg;
 }
-.playtest-shell.mat-v3 .ascend-belt .belt-ledger-list article small { color: var(--pf-ink-muted, var(--pf-ink)) !important; }
+.playtest-shell.mat-v3 .ascend-belt .belt-ledger-list article small { color: var(--pf-muted) !important; }
 .playtest-shell.mat-v3 .ascend-belt .belt-requirements {
   border: 2px dashed rgba(255, 250, 240, .3) !important;
   color: var(--shop-cream) !important;

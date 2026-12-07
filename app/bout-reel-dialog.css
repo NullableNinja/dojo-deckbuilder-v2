@@ -53,7 +53,7 @@
 .bout-reel__progress i { display: block; height: 100%; background: var(--pf-action); transition: width .3s ease; }
 .bout-reel__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 18px 16px; }
 .bout-reel__controls .button { min-height: 44px; }
-.bout-reel :is(button, .button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 3px; }
+.bout-reel :is(button, .button):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .bout-reel.is-fast .reel-standee { transition-duration: .12s; }
 .bout-reel.is-fast :is(.reel-pop, .reel-fighter.is-struck .reel-standee) { animation-duration: .45s; }
 

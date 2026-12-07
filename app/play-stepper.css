@@ -6,7 +6,7 @@
   .play-step.is-open { border-color: var(--pf-ink); }
   .play-step__head { margin: 0; }
   .play-step__head button { width: 100%; min-height: 64px; display: grid; grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 18px; border: 0; color: var(--pf-ink); background: none; text-align: left; cursor: pointer; }
-  .play-step__head button:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: -3px; }
+  .play-step__head button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
   .play-step__number { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--pf-ink); border-radius: 50%; font: 400 22px/1 var(--pf-display); }
   .play-step.is-open .play-step__number { border-color: var(--pf-action); color: var(--pf-on-blue); background: var(--pf-action); }
   :root[data-theme="dark"] .play-step.is-open .play-step__number { color: var(--pf-canvas-deep); }
@@ -36,7 +36,7 @@
   .play-format-card[data-mode="boss-blitz"] { border-top-color: var(--pf-violet); }
   .play-format-card:hover { transform: translate(-2px, -3px); box-shadow: 4px 5px 0 var(--pf-line-strong); }
   .play-format-card.is-on { border-color: var(--pf-ink); box-shadow: 5px 6px 0 var(--pf-action); }
-  .play-format-card:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
+  .play-format-card:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
   .play-format-card__check { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--pf-line-strong); border-radius: 50%; color: var(--pf-on-blue); font: 900 14px/1 var(--pf-sans); }
   .play-format-card.is-on .play-format-card__check { border-color: var(--pf-action); background: var(--pf-action); }
   :root[data-theme="dark"] .play-format-card.is-on .play-format-card__check { color: var(--pf-canvas-deep); }
@@ -60,7 +60,7 @@
   .play-step-settings__card .button { min-height: 48px; }
 
   /* The ready bar rides along the bottom of the viewport. */
-  .play-ready { position: fixed; left: 50%; bottom: 14px; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: min(1100px, calc(100vw - 32px)); padding: 10px 12px 10px 18px; border: 2px solid var(--pf-ink); border-radius: 8px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 5px 6px 0 var(--pf-shadow-ink, rgba(0, 0, 0, .25)), 0 14px 34px rgba(0, 0, 0, .18); transform: translateX(-50%); }
+  .play-ready { position: fixed; left: 50%; bottom: 14px; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: min(1100px, calc(100vw - 32px)); padding: 10px 12px 10px 18px; border: 2px solid var(--pf-ink); border-radius: 8px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 5px 6px 0 var(--pf-shadow-ink-color), 0 14px 34px rgba(0, 0, 0, .18); transform: translateX(-50%); }
   .play-ready__summary { display: grid; gap: 2px; min-width: 0; margin: 0; }
   .play-ready__summary span { color: var(--pf-ink-soft); font: 700 10px/1 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
   .play-ready__summary b { overflow: hidden; font: 600 15px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }

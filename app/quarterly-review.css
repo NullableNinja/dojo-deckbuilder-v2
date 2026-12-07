@@ -22,7 +22,7 @@
 .qr-fighter select { min-height: 44px; padding: 0 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-brass); border-radius: var(--pf-radius-small); font: 600 15px/1 var(--pf-sans); text-transform: none; letter-spacing: 0; }
 .qr-actions .button { min-height: 44px; }
 .qr-note { display: block; margin-top: 10px; font-size: 12.5px; opacity: .8; }
-.qr-panel :is(button, select):focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 3px; }
+.qr-panel :is(button, select):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .qr-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-brass); background: var(--pf-surface); }
 .qr-verdict p { margin: 4px 0 10px; }
 .qr-verdict .button { min-height: 44px; margin-top: 8px; }
@@ -50,7 +50,7 @@
 .qr-plan span { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; }
 .qr-plan.is-current { border-color: var(--pf-brass); }
 .qr-plan:hover { border-color: var(--pf-action); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pf-line-strong); }
-.qr-plan:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
+.qr-plan:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .qr-calls { color: var(--pf-ink-soft); font-size: 13.5px; }
 @media (max-width: 720px) { .qr-call-plans { grid-template-columns: minmax(0, 1fr); } .qr-plan { padding: 8px 10px; } }
 @media (prefers-reduced-motion: reduce) { .qr-plan:hover { transform: none; } }
