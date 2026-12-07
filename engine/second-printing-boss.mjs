@@ -27,6 +27,7 @@
  */
 import { SecondPrintingGame } from "./second-printing-game.mjs";
 import { BOSS_EVENTS, stageFits, withBossSeat } from "./boss-seat.mjs";
+import { validateEncounter } from "./boss-encounter.mjs";
 import { guardFromProgram, stageFromProgram } from "./boss-procedures.mjs";
 import { BOSS_CONDITIONS } from "./boss-conditions.mjs";
 import { MARK, marksOf, markTotal, placeMark, takeMarks } from "./boss-marks.mjs";
@@ -91,6 +92,38 @@ export function bossReadiness(data, stagePlan = null) {
     ...ladder.stages.filter((stage) => !profiles.some((card) => stageFits(card, stage))).map((stage) => `${stage.title}: no Boss Profile that runs fits this stage`),
     ...(arsenal.length === ladder.arsenal.size ? [] : [`Boss Arsenal cards that run: ${arsenal.length}, the ladder needs exactly ${ladder.arsenal.size}`]),
   ];
+}
+
+/** The ladder stages a fight plans (its stage ids, in ladder order), or the reason it names a stage the ladder lacks. */
+function plannedStages(ladder, stageIds) {
+  if (!Array.isArray(stageIds)) return { stages: ladder.stages };
+  const unknown = stageIds.filter((id) => !ladder.stages.some((stage) => stage.id === id));
+  if (unknown.length) return { reason: `stage ${unknown.join(", ")} is not on the Boss ladder` };
+  return { stages: ladder.stages.filter((stage) => stageIds.includes(stage.id)) };
+}
+
+/** Why one planned Profile cannot be seated on its stage in this data (null when it can). */
+function plannedProfileReason(data, profileId, stage) {
+  const stageName = stage?.title ?? "a stage the fight does not plan";
+  const card = data.byId.get(profileId);
+  if (card?.subtype !== "Boss Profile") return `Boss Profile ${profileId} is not dealt (planned for ${stageName})`;
+  return stage && stageFits(card, stage) ? null : `Boss Profile ${profileId} does not fit ${stageName}`;
+}
+
+/**
+ * Why a Boss fight that content plans by catalog ID (a Story Mode elite, a Case File: `{ name, bossProfiles, stages?,
+ * encounters? }`) cannot be dealt on this data, each reason prefixed with the fight's name (empty when it can). The
+ * checks the Boss seat makes when it starts the fight, read from the data alone, so the edition policy can keep such a
+ * fight on the First Printing instead of failing when a player opens it.
+ */
+export function plannedFightReasons(data, fight) {
+  const ladder = bossLadder(data);
+  if (!ladder) return [`${fight.name}: the rules define no Boss ladder`];
+  const { stages, reason } = plannedStages(ladder, fight.stages);
+  if (reason) return [`${fight.name}: ${reason}`];
+  const profileReasons = (fight.bossProfiles ?? []).map((id, index) => plannedProfileReason(data, id, stages[index])).filter(Boolean);
+  const encounterReasons = (fight.encounters ?? []).filter(Boolean).flatMap((encounter) => validateEncounter(encounter, data.byId).map((error) => `encounter ${encounter.id}: ${error}`));
+  return [...profileReasons, ...encounterReasons].map((why) => `${fight.name}: ${why}`);
 }
 
 /** The triggers an event of the Boss seat answers. */

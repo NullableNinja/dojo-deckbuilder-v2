@@ -311,23 +311,6 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   a test does not keep, so the step 1 tests do not move as more real cards run. Boss cards have no entry in
   `trials.json`: the card trials play Quick Duels, where Boss cards are never dealt. The per-card tests stand in for them
   until a Boss trial harness exists.
-- **3e, the mat.** The Second Printing reuses First Printing catalog IDs for different cards (248 of the 514 that run
-  carry a First Printing name), so the mat looked up the wrong card: a Second Printing fight's receipt showed the First
-  Printing face, and its log and commentary named the First Printing card (Quick Duel had this too). `app/session-card-
-  name.ts` (`sessionCard`, `sessionCardName`) looks a card up in the data the session deals when that is the Second
-  Printing, and exactly as before otherwise. `app/mat-view.ts` (exchange receipt, fight log) and the mat's commentary,
-  broken-item notice and scene reveal use it, so the Boss's revealed Attack shows its Second Printing digital face
-  (*Duplicate-Form Press*, not *Centerline Cataclysm*). The Boss's Profile, the intent strip and the phase card already
-  read the game (the seat's card, the encounter data), and the mat has no separate Boss Guard face. No CSS, no new
-  colours: the faces are the existing Second Printing digital faces, so light and dark, phone and desktop, focus and
-  reduced motion are as Quick Duel has them. `tests/second-printing-boss-mat.test.mjs` plays a Second Printing Boss
-  fight and checks the receipt and log name the dealt cards (it fails on the old lookup), and that a First Printing
-  fight looks cards up as before. Play's Step 3 now says a listed Boss fight deals the First Printing "until all of its
-  cards run on the Second Printing engine" (`secondPrintingWaitsFor`), and the note goes once the mode runs.
-- **3f.** Backlog items 5 and 11 marked built and staged; item 12 lists the after-match pages (Instant Replay reel,
-  Incident Report, K.O. Comic, Sensei's Review) that still name cards from the First Printing and should use the same
-  helper. The printing blurb now says Boss fights follow once their cards run and the Quarterly Review follows the
-  switch.
 - **The First Printing did not move.** Boss Blitz digest `74ea50f6f4a1f9fd1e55b017` and Quick Duel fingerprint
   `faa460963bf8e556baf2bbbc` unchanged.
 - **Still blocked (11), and why.**
@@ -490,6 +473,20 @@ deal the Second Printing. With it off, they deal what they deal today.
   switch.
 - **The First Printing did not move.** Boss Blitz digest `74ea50f6f4a1f9fd1e55b017` and Quick Duel fingerprint
   `faa460963bf8e556baf2bbbc` unchanged.
+- **Review (Dec 7).** No ID or name branching; First Printing digest and fingerprint unchanged; saves replay on the
+  engine's own mode list. Fixed and tested:
+  - *The gate now covers every fight content plans.* `bossReadiness` only asked for a complete shared ladder, but Story
+    Mode (act V's elite) and the Case Files (*The Cabinet Walks*) name *Archive*, which waits on question 1. Once the
+    Arsenal ran in full, the gate would have opened and those two fights would have failed to start for the player.
+    `plannedFightReasons` (`engine/second-printing-boss.mjs`) runs the Boss seat's start checks from data alone (stages
+    on the ladder, each named Profile dealt and fitting its stage, each encounter valid), and the build feeds it every
+    fight Story Mode and the Case Files plan (`scripts/planned-boss-fights.mjs`). `modes.json` and COVERAGE.md now list
+    them: Boss fights wait for the Arsenal **and** for *Archive* (or for the content to stop naming it).
+  - *A different Boss is a data change.* A new test renames every running Profile, writes a new Case File and Story
+    elite naming the new IDs, and checks the gate clears and both fights play to a finish, with no code change.
+  - The duplicated 3e/3f notes that had landed in step 2's section were removed.
+  - Left as is: the Second Printing Quarterly Review draw follows the runtime pack, so a deploy that makes more
+    Equipment run can change that week's Equipment mid-week (switch off, so no player sees it yet).
 
 ---
 

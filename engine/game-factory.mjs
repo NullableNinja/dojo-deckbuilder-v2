@@ -4,7 +4,7 @@ import { ArenaGame, withStatusEffects } from "./arena-rules.mjs";
 import { experimentsUseStatusEffects, normaliseExperimentsOption } from "./experiments.mjs";
 import { customCardsNeedStatuses } from "./custom-cards.mjs";
 import { SecondPrintingGame } from "./second-printing-game.mjs";
-import { bossReadiness, SecondPrintingBossGame } from "./second-printing-boss.mjs";
+import { bossReadiness, plannedFightReasons, SecondPrintingBossGame } from "./second-printing-boss.mjs";
 import { SECOND_PRINTING_ENGINE_MODES } from "./second-printing-modes.mjs";
 
 const StatusGame = withStatusEffects(Game);
@@ -27,11 +27,12 @@ export function createModeGame(data, config = {}) {
 /**
  * The Second Printing engine for each mode it plays (engine/second-printing-modes.mjs): the game class, and what still
  * keeps the mode from being dealt on given Second Printing data (empty when it can be). A Boss fight waits for its whole
- * ladder to run (bossReadiness); Quick Duel waits for nothing.
+ * ladder to run (bossReadiness) and for every fight content plans by catalog ID (`bossFights`: Story Mode elites, Case
+ * Files) to be dealable (plannedFightReasons); Quick Duel waits for nothing.
  */
 const SECOND_PRINTING_ENGINES = Object.freeze({
   "quick-duel": { Game: SecondPrintingGame, readiness: () => [] },
-  "dojo-drama": { Game: SecondPrintingBossGame, readiness: (data) => bossReadiness(data) },
+  "dojo-drama": { Game: SecondPrintingBossGame, readiness: (data, { bossFights = [] }) => [...bossReadiness(data), ...bossFights.flatMap((fight) => plannedFightReasons(data, fight))] },
 });
 if (Object.keys(SECOND_PRINTING_ENGINES).join() !== SECOND_PRINTING_ENGINE_MODES.join()) throw new Error("engine/second-printing-modes.mjs and the Second Printing engines disagree");
 
@@ -50,5 +51,8 @@ export function createSecondPrintingModeGame(data, config = {}) {
   return new Game(data, config);
 }
 
-/** What still keeps each Second Printing mode from being dealt on this data, by mode (an empty list: it can be). */
-export const secondPrintingReadiness = (data) => Object.fromEntries(SECOND_PRINTING_ENGINE_MODES.map((mode) => [mode, secondPrintingEngine(mode).readiness(data)]));
+/**
+ * What still keeps each Second Printing mode from being dealt on this data, by mode (an empty list: it can be).
+ * `content.bossFights` lists the Boss fights content plans by catalog ID (`{ name, bossProfiles, stages?, encounters? }`).
+ */
+export const secondPrintingReadiness = (data, content = {}) => Object.fromEntries(SECOND_PRINTING_ENGINE_MODES.map((mode) => [mode, secondPrintingEngine(mode).readiness(data, content)]));

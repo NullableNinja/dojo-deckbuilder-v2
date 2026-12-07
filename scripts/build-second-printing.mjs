@@ -14,6 +14,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, programReasons } from "../engine/second-printing-game.mjs";
 import { secondPrintingReadiness } from "../engine/game-factory.mjs";
+import { readPlannedBossFights } from "./planned-boss-fights.mjs";
 
 const SOURCE = "redesign/combat-v3/published-models.json";
 const CONTRACT = "redesign/combat-v3/authoring-contract.json";
@@ -182,9 +183,10 @@ const DECK_OF = { Attack: "Technique Deck", Defense: "Technique Deck", Kata: "Te
 write("collectible.json", { schemaVersion: 1, edition: "second-printing", keyPrefix: "SP:", cards: cards.filter((card) => DECK_OF[card.designType] && !card.catalogId.startsWith("DDB-STA-")).map((card) => ({ catalogId: `SP:${card.catalogId}`, sourceCatalogId: card.catalogId, name: card.name, designType: card.designType, deck: DECK_OF[card.designType], edition: "second-printing" })) });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
 // What still keeps each Second Printing mode from being dealt (engine/game-factory.mjs), from the runtime pack the
-// browser deals. The edition policy (app/edition-policy.ts) deals the First Printing in a mode that still waits.
+// browser deals, with every Boss fight content plans by catalog ID (scripts/planned-boss-fights.mjs). The edition policy
+// (app/edition-policy.ts) deals the First Printing in a mode that still waits.
 const runtimeData = createSecondPrintingData(await loadGameData(), { cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), statuses, learnedCombos });
-const readiness = secondPrintingReadiness(runtimeData);
+const readiness = secondPrintingReadiness(runtimeData, { bossFights: readPlannedBossFights() });
 write("modes.json", { schemaVersion: 1, edition: "second-printing", source: sha256, waitsFor: readiness });
 const bossReasons = readiness["dojo-drama"];
 // A readable summary next to the JSON, for people following along.
@@ -204,7 +206,7 @@ writeFileSync(`${OUT}/COVERAGE.md`, [
   "",
   "## Boss fights",
   "",
-  "A Second Printing Boss fight is dealt only once its whole ladder runs: every Stage card, a running Boss Profile for every stage, and the full shared Arsenal (`bossReadiness` in `engine/second-printing-boss.mjs`; docs/second-printing-bosses-plan.md).",
+  "A Second Printing Boss fight is dealt only once its whole ladder runs: every Stage card, a running Boss Profile for every stage, and the full shared Arsenal (`bossReadiness` in `engine/second-printing-boss.mjs`), and every fight Story Mode and the Case Files plan by catalog ID can seat its Profiles and encounters (`plannedFightReasons`, `scripts/planned-boss-fights.mjs`; docs/second-printing-bosses-plan.md).",
   "",
   bossReasons.length ? `Not yet:\n\n${bossReasons.map((reason) => `- ${reason}`).join("\n")}` : "Ready: every piece of the ladder runs.",
   "",

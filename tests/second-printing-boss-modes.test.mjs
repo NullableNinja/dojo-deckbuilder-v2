@@ -9,8 +9,9 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
-import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { bossReadiness, plannedFightReasons, SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
 import { createSecondPrintingModeGame, secondPrintingReadiness } from "../engine/game-factory.mjs";
+import { stageFits } from "../engine/boss-seat.mjs";
 import { SECOND_PRINTING_ENGINE_MODES } from "../engine/second-printing-modes.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 import { withFixtureBoss } from "./fixtures/second-printing-boss-fixture.mjs";
@@ -19,6 +20,7 @@ import { editionOf, playsSecondPrintingPack, withEdition } from "../app/editions
 import { EngineSession, playsSecondPrinting } from "../app/engine-session.ts";
 import { cardsPlayed } from "../app/career-match.ts";
 import { runEdition } from "../app/story-mode.ts";
+import { plannedBossFights, readPlannedBossFights } from "../scripts/planned-boss-fights.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const runtime = read("content/editions/second-printing/runtime.json");
@@ -36,6 +38,8 @@ const runtimeData = createSecondPrintingData(base, runtimePack);
 /** Every real Boss Profile and Arsenal card that runs, with the shared Arsenal filled up by fixture Attacks. */
 const realBoss = runtimeData.cards.filter((card) => card.subtype === "Boss Profile" || LADDER.arsenal.subtypes.includes(card.subtype)).map((card) => card.catalogId);
 const completed = createSecondPrintingData(base, withFixtureBoss(runtimePack, { size: LADDER.arsenal.size, keep: realBoss, attacksOnly: true }).pack);
+/** The Boss fights Story Mode and the Case Files plan by catalog ID (scripts/planned-boss-fights.mjs). */
+const bossFights = readPlannedBossFights();
 
 const OFF = withSwitch(false);
 const ON = withSwitch(true);
@@ -76,7 +80,7 @@ test("the runtime pack carries the Boss pieces that run, and modes.json is the r
   for (const id of runningBoss) assert.ok(dealt.has(id), `${id} runs, so the browser deals it`);
   for (const card of coverage.filter((entry) => BOSS_TYPES.has(entry.type) && entry.status !== "runs")) assert.equal(dealt.has(card.catalogId), false, card.catalogId);
   const modes = read("content/editions/second-printing/modes.json");
-  assert.deepEqual(modes.waitsFor, secondPrintingReadiness(runtimeData), "regenerate with node scripts/build-second-printing.mjs");
+  assert.deepEqual(modes.waitsFor, secondPrintingReadiness(runtimeData, { bossFights }), "regenerate with node scripts/build-second-printing.mjs");
   assert.deepEqual(modes.waitsFor["quick-duel"], []);
   assert.deepEqual(EDITION_POLICY.secondPrintingWaits, modes.waitsFor, "the policy reads the generated readiness");
 });
@@ -100,7 +104,7 @@ test("dojo-drama is listed, but a Boss fight deals the First Printing while its 
   assert.ok(EDITION_POLICY.secondPrintingModes.includes("dojo-drama"));
   assert.equal(EDITION_POLICY.secondPrintingPlayable, false, "the switch stays the owner's");
   const waits = secondPrintingWaitsFor("dojo-drama");
-  assert.deepEqual(waits, secondPrintingReadiness(runtimeData)["dojo-drama"]);
+  assert.deepEqual(waits, secondPrintingReadiness(runtimeData, { bossFights })["dojo-drama"]);
   if (waits.length) {
     assert.equal(secondPrintingRuns("dojo-drama", ON), false);
     for (const activity of ["play", "story-mode", "case"]) assert.equal(editionFor(activity, newcomer, ON, "dojo-drama"), "first-printing", activity);
@@ -194,4 +198,59 @@ test("every Case File ladder and Story elite still builds on the First Printing"
     assert.equal(session.setup.edition, "first-printing", fight.name);
     assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.profiles, fight.name);
   }
+});
+
+// ---- Review: the gate covers every fight content plans, and a different Boss is a data change ---------
+
+test("a complete ladder still waits while a fight Story Mode or a Case File plans names a Profile that is not dealt", () => {
+  assert.deepEqual(bossReadiness(completed), [], "the fixture completes the shared ladder");
+  const waits = secondPrintingReadiness(completed, { bossFights })["dojo-drama"];
+  const blocked = bossFights.filter((fight) => fight.bossProfiles.some((id) => notRunning.has(id)));
+  assert.ok(blocked.length > 0, "today's content names a Profile that does not run");
+  assert.equal(waits.length, blocked.length);
+  for (const fight of blocked) assert.ok(waits.some((reason) => reason.startsWith(`${fight.name}: Boss Profile `) && reason.includes("is not dealt (planned for ")), fight.name);
+  const withoutThem = bossFights.filter((fight) => !blocked.includes(fight));
+  assert.deepEqual(secondPrintingReadiness(completed, { bossFights: withoutThem })["dojo-drama"], [], "nothing else waits");
+  assert.equal(secondPrintingRuns("dojo-drama", { ...ON, secondPrintingWaits: { "dojo-drama": waits } }), false, "the policy keeps those fights on the First Printing");
+});
+
+test("a planned fight is refused, with its name, for an unknown stage, a misfit Profile or an encounter naming a card that is not dealt", () => {
+  const fixtureProfile = completed.cards.find((card) => card.catalogId.startsWith("FIX-BPR-")).catalogId;
+  assert.deepEqual(plannedFightReasons(completed, { name: "Fine", bossProfiles: [fixtureProfile], stages: ["rival"] }), []);
+  assert.deepEqual(plannedFightReasons(completed, { name: "Lost", bossProfiles: [fixtureProfile], stages: ["penthouse"] }), ["Lost: stage penthouse is not on the Boss ladder"]);
+  const [rival] = LADDER.stages;
+  const misfit = { ...completed, byId: new Map([...completed.byId].map(([id, card]) => [id, id === fixtureProfile ? { ...card, rulesText: "Stage Fit: nowhere." } : card])) };
+  assert.deepEqual(plannedFightReasons(misfit, { name: "Misfit", bossProfiles: [fixtureProfile], stages: [rival.id] }), [`Misfit: Boss Profile ${fixtureProfile} does not fit ${rival.title}`]);
+  const encounter = { ...story.acts[0].elites[0].encounter, id: "ghost", arsenal: { universal: ["NOT-A-CARD"] } };
+  const [reason] = plannedFightReasons(completed, { name: "Ghost", bossProfiles: [fixtureProfile], stages: ["rival"], encounters: [encounter] });
+  assert.match(reason, /^Ghost: encounter ghost: .*NOT-A-CARD/);
+});
+
+test("a different Boss in data (renamed Profiles, a new Case File and Story elite naming them) needs no code: the gate clears and the fights play", () => {
+  const realProfiles = new Set(runtime.cards.filter((card) => card.subtype === "Boss Profile").map((card) => card.catalogId));
+  const renamedId = (id) => realProfiles.has(id) ? `${id}-REDESIGN` : id;
+  const renamedPack = {
+    ...runtimePack,
+    cards: runtimePack.cards.map((card) => realProfiles.has(card.catalogId) ? { ...card, catalogId: renamedId(card.catalogId), id: `${card.id}-redesign`, name: `${card.name} (Redesign)` } : card),
+    programs: Object.fromEntries(Object.entries(runtimePack.programs).map(([id, program]) => [renamedId(id), program])),
+  };
+  const keep = realBoss.map(renamedId);
+  const data = createSecondPrintingData(base, withFixtureBoss(renamedPack, { size: LADDER.arsenal.size, keep, attacksOnly: true }).pack);
+  const [rivalProfile, miniProfile, finalProfile] = LADDER.stages.map((stage) => data.cards.find((card) => card.catalogId.endsWith("-REDESIGN") && stageFits(card, stage))?.catalogId);
+  assert.ok(rivalProfile && miniProfile && finalProfile, "a renamed Profile fits every stage");
+  const elite = { ...story.acts[0].elites[0], bossProfileId: miniProfile, stage: LADDER.stages[1].id };
+  const storyCopy = { ...story, acts: [{ ...story.acts[0], id: "R", elites: [elite] }], finale: null };
+  const caseCopy = { cases: [{ ...caseFiles[0], id: "redesigned", bosses: [rivalProfile, miniProfile, finalProfile] }] };
+  const fights = plannedBossFights(storyCopy, caseCopy);
+  assert.deepEqual(fights.map((fight) => fight.name), ["Story Mode act R elite 1", "Case File redesigned"]);
+  assert.deepEqual(secondPrintingReadiness(data, { bossFights: fights })["dojo-drama"], [], "nothing waits");
+  withSessionData(data, () => {
+    for (const fight of fights) {
+      const fields = fight.stages ? { bossProfiles: fight.bossProfiles, bossStages: fight.stages, encounters: fight.encounters } : { bossProfiles: fight.bossProfiles, rosters: [caseCopy.cases[0].team], fighters: [caseCopy.cases[0].team[0]] };
+      const session = playOut(new EngineSession(bossSetup({ seed: 21, ...fields })));
+      assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.bossProfiles, fight.name);
+      assert.ok(session.over, `${fight.name} finishes`);
+      assert.equal(session.game.invariantFailure ?? null, null);
+    }
+  });
 });

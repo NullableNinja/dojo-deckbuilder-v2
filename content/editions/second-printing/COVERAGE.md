@@ -30,11 +30,13 @@ A card **runs** when the engine can execute every piece of its effect program (`
 
 ## Boss fights
 
-A Second Printing Boss fight is dealt only once its whole ladder runs: every Stage card, a running Boss Profile for every stage, and the full shared Arsenal (`bossReadiness` in `engine/second-printing-boss.mjs`; docs/second-printing-bosses-plan.md).
+A Second Printing Boss fight is dealt only once its whole ladder runs: every Stage card, a running Boss Profile for every stage, and the full shared Arsenal (`bossReadiness` in `engine/second-printing-boss.mjs`), and every fight Story Mode and the Case Files plan by catalog ID can seat its Profiles and encounters (`plannedFightReasons`, `scripts/planned-boss-fights.mjs`; docs/second-printing-bosses-plan.md).
 
 Not yet:
 
 - Boss Arsenal cards that run: 22, the ladder needs exactly 32
+- Story Mode act V elite 1: Boss Profile DDB-BPR-CORE-001 is not dealt (planned for Mini-Boss)
+- Case File the-cabinet: Boss Profile DDB-BPR-CORE-001 is not dealt (planned for Final Boss)
 
 ## What to build next
 

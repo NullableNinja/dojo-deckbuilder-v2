@@ -5,7 +5,9 @@
   "waitsFor": {
     "quick-duel": [],
     "dojo-drama": [
-      "Boss Arsenal cards that run: 22, the ladder needs exactly 32"
+      "Boss Arsenal cards that run: 22, the ladder needs exactly 32",
+      "Story Mode act V elite 1: Boss Profile DDB-BPR-CORE-001 is not dealt (planned for Mini-Boss)",
+      "Case File the-cabinet: Boss Profile DDB-BPR-CORE-001 is not dealt (planned for Final Boss)"
     ]
   }
 }
