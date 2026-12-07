@@ -49,7 +49,7 @@ export function opponentAt(run: StoryRun, spaceId: string, facts: Facts): string
 export type EncounterSetup = {
   mode: "quick-duel"; fighterId: string; opponentId: string; seed: number; difficulty: string; edition: Edition; carbon: boolean;
   position: { seats: [ReturnType<typeof seatPosition>, { hp: number; maxHp: number }] };
-  /** The player took the Care Package offered after a restart from the checkpoint (app/story-care-package.ts). */
+  /** The player took the Care Package offered after a restart or on a retry (app/story-care-package.ts). */
   carePackage: boolean;
   /** `carbon`: the mat gives the copied fighter no voice (app/match-events.ts matchBanterMode); its invoice is its only line. */
   event: { kind: "story-mode"; id: string; carbon?: true };
@@ -187,7 +187,7 @@ export function recordStoryBout(
   const assisted = witnessReady(run);
   const witness = assisted && run.witness ? { ...run.witness, used: true } : run.witness;
   const { kit: filed, outcome } = afterBout({ ...run, bouts, witness }, { won: result.won, hpAfter: result.hpAfter }, RULES);
-  // The Care Package offer was for this bout only: a Spare Uniform retry keeps it, anything else spends it.
+  // The Care Package offer is for this bout only: a Spare Uniform retry keeps it (or offers one), anything else spends it.
   const { carePackage: _spent, ...kit } = filed;
   if (outcome === "spare") {
     const notice = { title: "Spare Uniform", text: "Back in, at half HP." };

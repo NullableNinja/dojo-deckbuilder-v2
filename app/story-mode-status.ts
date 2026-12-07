@@ -13,9 +13,9 @@ export const STORY_MODE_FINALE_ACT = "VI";
 /** The scene the hearing waits for (the data's `finale.opensAfter`, Five Exhibits), copied and checked the same way. */
 export const STORY_MODE_FINALE_OPENS_AFTER = "se-five-exhibits";
 /**
- * Story Mode's order in short, for the Campaigns home's board row without the data file: each act's campaigns in full
- * order by catalog number, side testimonies marked `*`. tests/story-mode-ui.test.mjs fails when it drifts from
- * content/story/story-mode.json.
+ * Story Mode's order in short, for pages that place a fighter in Story Mode without the data file (an old
+ * #campaigns/<fighterId> link, the Personnel File's Story tab): each act's campaigns in full order by catalog number,
+ * side testimonies marked `*`. tests/story-mode-ui.test.mjs fails when it drifts from content/story/story-mode.json.
  */
 export const STORY_MODE_ORDER: Record<string, string> = {
   I: "001 023* 006 033 005",
@@ -29,6 +29,28 @@ export const STORY_MODE_ORDER: Record<string, string> = {
 export const storyModeOrder = () => Object.entries(STORY_MODE_ORDER).flatMap(([act, row]) => row.split(" ").map((entry) => ({
   id: `DDB-CHR-CORE-${entry.replace("*", "")}`, act, path: entry.endsWith("*") ? "side" as const : "key" as const,
 })));
+
+/** Where a fighter's page sits in Story Mode: its act and whether it is a key or a side testimony (null: no page). */
+export const storyModeStop = (fighterId: string) => storyModeOrder().find((stop) => stop.id === fighterId) ?? null;
+
+/**
+ * Whether an act can be opened (app/story-mode.ts actState is not "locked"): Act I always, a later act once the act
+ * before it is filed. Kept here, beside the order, so pages can ask without loading Story Mode's data.
+ */
+export function storyActOpen(act: string, actsFiled: readonly string[]): boolean {
+  const acts = Object.keys(STORY_MODE_ORDER);
+  const index = acts.indexOf(act);
+  return index === 0 || (index > 0 && actsFiled.includes(acts[index - 1]));
+}
+
+/**
+ * The act an old #campaigns/<fighterId> link opens: the act holding that fighter's page when it is open. Null (Story
+ * Mode's home) for a locked act or an id with no page, so an old bookmark never lands on a dead page.
+ */
+export function storyActForFighter(fighterId: string, actsFiled: readonly string[]): string | null {
+  const act = storyModeStop(fighterId)?.act;
+  return act && storyActOpen(act, actsFiled) ? act : null;
+}
 
 /**
  * `finale`: "hearing" once the finale's act is filed and the scene it waits for has played (as the hearing screen

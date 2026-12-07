@@ -276,7 +276,7 @@ test("a knockout ends the run with an Outtake; the restart keeps chapters, Corkb
   const fresh = sm.restartFromCheckpoint({ ...sm.emptyStorySave(), run: newRun("I") }, factsFrom(actsBefore("I")), 5);
   assert.equal(sm.currentSpace(fresh).kind, "tease", "no chapter passed: back to the page's start");
   const wonElsewhere = sm.restartFromCheckpoint({ ...sm.emptyStorySave(), run: newRun("I", { facts }) }, facts, 5);
-  assert.equal(sm.currentSpace(wonElsewhere).kind, "tease", "a chapter won on the Campaigns home is not a checkpoint the board never reached");
+  assert.equal(sm.currentSpace(wonElsewhere).kind, "tease", "a chapter won in the retired Campaigns flow is not a checkpoint the board never reached");
 });
 
 test("chapters: a won node resolves the chapter space; the module never files a chapter itself", () => {
@@ -462,7 +462,7 @@ test("Claims Cleared: 2,113 at the start, falling with chapters, at least 1 unti
   assert.equal(sm.claimsCleared({ story: { ...save.story, finale: { ...save.story.finale, bossWon: true } } }, everything, "full"), 0);
 });
 
-test("pages are filed on the board: Act I won on the Campaigns home still deals its four pages, Snack-Fu on Carl's page", () => {
+test("pages are filed on the board: Act I won in the retired Campaigns flow still deals its four pages, Snack-Fu on Carl's page", () => {
   const facts = factsFrom(chaptersOf("DDB-CHR-CORE-001", "DDB-CHR-CORE-006", "DDB-CHR-CORE-033", "DDB-CHR-CORE-005"));
   const save = sm.emptyStorySave();
   assert.equal(sm.actState("I", save, facts), "open");

@@ -18,7 +18,7 @@ import { loadVoice } from "./banter-runtime";
 import { currentPrinting } from "./match-edition";
 import { PageTabs } from "./page-tabs";
 import { usePaperToast } from "./paper-toast-context";
-import { navigate, type StoryView } from "./routing";
+import { navigate, replaceRoute, type StoryView } from "./routing";
 import { keyedRng } from "./run-kit";
 import { newRunSeed } from "./run-seeds";
 import { readUserPreferences } from "./user-preferences";
@@ -37,6 +37,7 @@ import { COLD_OPEN_SCENE, actOpenerScene } from "./story-night-book-list";
 import { actScreen, type StartMode } from "./story-act-screen";
 import { ACTS, actById, campaignById, deskItem, pathCampaigns, shownBoxes, specialEvent, STORY } from "./story-mode-data";
 import { useStorySave } from "./story-mode-store";
+import { storyActForFighter } from "./story-mode-status";
 import { ActMap } from "./story-act-map";
 import { PageBoard, SPACE_LABEL } from "./story-board";
 import { CorkboardDrawer, DeckDrawer, RecordDrawer } from "./story-drawers";
@@ -91,8 +92,8 @@ function ContinueAction({ save, facts, coldOpenSeen, readColdOpen }: { save: Sto
 
 function StoryModeHome({ save, facts, play, onDrawer }: { save: StorySave; facts: Facts; play: (scene: SceneRequest) => void; onDrawer: (drawer: DrawerId) => void }) {
   const commit = useCommit();
-  // #campaigns and #campaigns/story are one page to the app shell, which keeps the scroll within a page: opened from the
-  // Story Mode card (far down the Campaigns home) or from an act's foot, the home would open mid-way, past its Continue card.
+  // Every #campaigns/story address is one page to the app shell, which keeps the scroll within a page: opened from an
+  // act's foot, the home would open mid-way, past its Continue card.
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, []);
   const run = save.run?.status === "active" ? save.run : null;
   const act = currentAct(save);
@@ -418,13 +419,24 @@ const VIEW_INTRO: Record<StoryView, string> = {
   "night-book": "Every scene you have read in Story Mode, copied out by hand: read any of them again. The Outtakes and what the narrator has noted are kept here too.",
 };
 
-export default function StoryModePage({ act, view }: { act?: ActId; view?: StoryView }) {
+/**
+ * An old #campaigns/<fighterId> link (the retired Campaigns home's fighter sheet) opens the act that holds that
+ * fighter's page when it is open, else Story Mode's home; the address is rewritten to match.
+ */
+function useFighterLink(fighter: string | undefined, save: StorySave): ActId | undefined {
+  const act = fighter ? (storyActForFighter(fighter, save.story.actsFiled) as ActId | null) ?? undefined : undefined;
+  useEffect(() => { if (fighter) replaceRoute({ page: "campaigns", story: act ? { act } : {} }); }, [fighter, act]);
+  return act;
+}
+
+export default function StoryModePage({ act: actShown, view, fighter }: { act?: ActId; view?: StoryView; fighter?: string }) {
   const save = useStorySave();
   const { facts } = useStoryFacts();
   const commit = useCommit();
+  const act = useFighterLink(fighter, save) ?? actShown;
   const [scene, setScene] = useState<SceneRequest | null>(null);
   const [drawer, setDrawer] = useState<DrawerId | null>(null);
-  // Keep the story and the run in step with the chapters won (here, on the mat or on the Campaigns home).
+  // Keep the story and the run in step with the chapters won (here, on the mat, or in the retired Campaigns flow).
   useEffect(() => {
     commit((base) => {
       const page = base.run?.status === "active" ? base.run.page : null;
@@ -441,7 +453,7 @@ export default function StoryModePage({ act, view }: { act?: ActId; view?: Story
   return <main className="page-shell shell sm-page-shell" aria-labelledby="sm-title">
     <header className="page-hero sm-hero">
       <div>
-        <span className="eyebrow"><button type="button" className="text-link" onClick={() => navigate({ page: "campaigns" })}>Campaigns</button> · {view ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"} · text only</span>
+        <span className="eyebrow">{view ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"} · text only</span>
         <h1 id="sm-title">{view ? VIEW_TITLE[view] : act ? `Act ${act}: ${actById(act)?.title}` : "Story Mode"}</h1>
         <HeroIntro>{view ? VIEW_INTRO[view] : act ? `${actById(act)?.question} Spin, choose a route at each fork, fight, and pick cards as you go. The run lasts the act; the story is never lost.` : "Every testimony in order, one board per campaign. Spin, take the risky or the safe route, fight Carbons and elites, pick cards and Desk Items. A run lasts one act; every chapter, Corkboard pin and record line you earn is kept for good."}</HeroIntro>
       </div>

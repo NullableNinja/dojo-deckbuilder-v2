@@ -1,15 +1,20 @@
 // The Night Book (#campaigns/story/night-book; docs/story-mode-build-plan.md §5.4): every scene seen in Story Mode,
-// by act, each replayable in the scene player; the campaigns' own chapter scenes, one tap away on their sheets; the
-// Outtakes (every knockout that ended a run, with a count, each replayable); and the flags the narrator has noted, with
-// their callback lines once written and the borrowed-pen tally. Three pages in the shared pager. Presentation only:
-// the contents are read by app/story-night-book-list.ts.
+// by act, each replayable in the scene player; each testimony's own scenes (its opening, the chapters won and its
+// ending with the post-credits, chapters won in the retired Campaigns flow included), replayed in place; the Outtakes
+// (every knockout that ended a run, with a count, each replayable); and the flags the narrator has noted, with their
+// callback lines once written and the borrowed-pen tally. Three pages in the shared pager. Presentation only: the
+// contents are read by app/story-night-book-list.ts.
 import { useState } from "react";
-import { loadDossier } from "./living-dojo-load";
+import type { Dossier } from "./living-dojo";
+import { loadDossier, useDossier } from "./living-dojo-load";
 import { PageTabs } from "./page-tabs";
-import { navigate } from "./routing";
 import { actById, type Box } from "./story-mode-data";
-import { chapterScenePages, nightBookContents, nightBookFlags, nightBookTally, outtakes, type NightBookEntry, type NightBookGroup } from "./story-night-book-list";
+import {
+  nightBookContents, nightBookFlags, nightBookTally, outtakes, testimonyScenes, testimonySceneCount,
+  type NightBookEntry, type NightBookGroup, type TestimonyScenes,
+} from "./story-night-book-list";
 import { type Facts, type StorySave } from "./story-mode";
+import { campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
 import { boxesToScript } from "./story-scenes";
 import { Heading, type SceneRequest } from "./story-space";
 
@@ -27,9 +32,49 @@ async function wordsFor(entry: NightBookEntry): Promise<Box[]> {
   return override ? [{ ...entry.boxes[0], text: override }, ...entry.boxes.slice(1)] : entry.boxes;
 }
 
+type Replay = { id: string; kicker: string; title: string; scripts: StoryScript[] };
+
+/** A testimony's scenes as replays, from its dossier: the opening, each chapter won with its victory, the ending. */
+function replaysOf(dossier: Dossier, entry: TestimonyScenes): Replay[] {
+  const campaign = dossier.campaign!;
+  const opening: Replay[] = entry.opening && campaign.opening
+    ? [{ id: "opening", kicker: "Opening", title: campaign.intertitles.opening ?? campaign.title, scripts: [{ intertitle: campaign.intertitles.opening ?? campaign.title, kicker: `${dossier.name} · ${campaign.title}`, beats: campaign.opening.beats }] }]
+    : [];
+  const chapters = [...campaign.nodes].sort((a, b) => a.order - b.order).filter((node) => entry.chapters.includes(node.id)).map((node): Replay => ({
+    id: node.id, kicker: `Chapter ${node.order} · vs. ${node.opponentName}`, title: campaign.intertitles.nodes?.[node.id] ?? node.title,
+    scripts: [...chapterIntro(dossier, node, false), { beats: node.victory, pose: "victory" }],
+  }));
+  const outro = entry.ending ? campaignOutro(dossier) : [];
+  const ending: Replay[] = outro.length ? [{ id: "ending", kicker: "Ending", title: "Ending & post-credits", scripts: outro }] : [];
+  return [...opening, ...chapters, ...ending];
+}
+
+function TestimonySceneList({ id, entry, play }: { id: string; entry: TestimonyScenes; play: (scene: SceneRequest) => void }) {
+  const dossier = useDossier(entry.campaign.id);
+  if (dossier === undefined) return <p id={id} className="sm-note" role="status">Pulling the file…</p>;
+  if (!dossier?.campaign) return <p id={id} className="sm-note">This testimony's scenes are not on file yet.</p>;
+  const { template, title } = dossier.campaign;
+  return <ol id={id} className="sm-nb-list is-nested">{replaysOf(dossier, entry).map((replay) => <li key={replay.id}>
+    <span><small>{replay.kicker}</small><b>{replay.title}</b></span>
+    <button type="button" className="button ghost" onClick={() => play({ label: `${title}: ${replay.title}`, template, scripts: replay.scripts })} aria-label={`Replay ${replay.title}`}>Replay</button>
+  </li>)}</ol>;
+}
+
+/** One testimony: opens in place to its scenes (its dossier loads only then). */
+function Testimony({ entry, play }: { entry: TestimonyScenes; play: (scene: SceneRequest) => void }) {
+  const [open, setOpen] = useState(false);
+  const listId = `sm-nb-testimony-${entry.campaign.id}`;
+  const count = testimonySceneCount([entry]);
+  return <li className={`sm-nb-testimony${open ? " is-open" : ""}`}>
+    <span><small>Act {entry.campaign.act} · {count} {count === 1 ? "scene" : "scenes"}</small><b>{entry.campaign.title}</b></span>
+    <button type="button" className="button ghost" aria-expanded={open} aria-controls={open ? listId : undefined} onClick={() => setOpen(!open)} aria-label={`${open ? "Hide" : "Show"} the scenes of ${entry.campaign.title}`}>{open ? "Hide" : "Scenes"}</button>
+    {open && <TestimonySceneList id={listId} entry={entry} play={play} />}
+  </li>;
+}
+
 function Scenes({ save, facts, play }: { save: StorySave; facts: Facts; play: (scene: SceneRequest) => void }) {
   const groups = nightBookContents(save.story, facts);
-  const pages = chapterScenePages(save.story);
+  const pages = testimonyScenes(save.story, facts);
   const replay = async (entry: NightBookEntry) => {
     const boxes = await wordsFor(entry);
     play({ label: `The Night Book: ${entry.title}`, scripts: [boxesToScript(boxes, { sceneId: `night-book:${entry.id}`, title: entry.title, kicker: KIND_LABEL[entry.kind] ?? "The Night Book" })] });
@@ -45,11 +90,8 @@ function Scenes({ save, facts, play }: { save: StorySave; facts: Facts; play: (s
     </section>)}
     {pages.length > 0 && <section className="sm-nb-group" aria-labelledby="sm-nb-chapters">
       <h3 id="sm-nb-chapters">The testimonies' own scenes</h3>
-      <p className="sm-note">Each campaign's chapters, ending and post-credits replay from its sheet on the Campaigns home.</p>
-      <ul className="sm-nb-list">{pages.map((campaign) => <li key={campaign.id}>
-        <span><small>Act {campaign.act}</small><b>{campaign.title}</b></span>
-        <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", fighterId: campaign.id })} aria-label={`Watch the scenes of ${campaign.title}`}>Watch the scenes</button>
-      </li>)}</ul>
+      <p className="sm-note">Each testimony's opening, the chapters you have won and, once every chapter is won, its ending and post-credits.</p>
+      <ul className="sm-nb-list">{pages.map((entry) => <Testimony key={entry.campaign.id} entry={entry} play={play} />)}</ul>
     </section>}
   </div>;
 }
@@ -85,7 +127,7 @@ function Flags({ save }: { save: StorySave }) {
 
 export function NightBookView({ save, facts, play }: { save: StorySave; facts: Facts; play: (scene: SceneRequest) => void }) {
   const [tab, setTab] = useState<Tab>("scenes");
-  const scenes = nightBookContents(save.story, facts).reduce((sum, group) => sum + group.entries.length, 0);
+  const scenes = nightBookContents(save.story, facts).reduce((sum, group) => sum + group.entries.length, 0) + testimonySceneCount(testimonyScenes(save.story, facts));
   const count = outtakes(save.story).length;
   const noted = save.story.nightBook.flags.length;
   return <section className="sm-stage paper-stack sm-night-book" aria-labelledby="sm-nb-title">

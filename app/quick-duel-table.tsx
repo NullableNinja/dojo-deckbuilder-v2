@@ -47,8 +47,8 @@ import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
-import { carePackageOf, carePackageOn } from "./care-package";
-import { CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
+import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-package";
+import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -692,13 +692,14 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
   const action = playable && hint ? hint : null;
-  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
   // The fan pose lives on the slot, so the card inside stays free for useCardMotion's draw animation.
   return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
       <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
         <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>
         <span className="qd-hand-card-art"><CardPicture card={card} /></span>
+        <CarePackageMark card={card} />
         {preview && <span className={`qd-hand-card-preview ${previewClass(preview)}`} aria-hidden="true">
           <b><i>{PREVIEW_ICON[preview.tone]}</i>{preview.whose === "opponent" ? "→ " : ""}{preview.headline}</b>
           {/* The numbers behind it read once the card stands up and zooms. */}

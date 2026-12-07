@@ -19,10 +19,11 @@ In flight (Dec 7):
 - Card unlocks round 2: choice cards and Learned Combos.
 
 Backlog:
-- **Retire the Campaigns.** Story Mode replaces them. Remove the stand-alone campaign flow (the Campaigns list and
-  fighter sheets, "Continue your campaign" on Home and Play, the Personnel campaign entry points). `#campaigns` and
-  every old campaign link lead to Story Mode; chapter scenes stay replayable from Story Mode's Night Book. Existing
-  saves keep every chapter won (Story Mode already reads them). The chapter runner stays as Story Mode's machinery.
+- ~~**Retire the Campaigns.**~~ Done (Dec 7, branch retire-campaigns). The Campaigns list, fighter sheets and
+  "Continue your campaign" are gone; `#campaigns` and `#campaigns/<fighterId>` lead to Story Mode (the fighter's act
+  when it is open); Home and Play offer Story Mode; the Personnel File's Story tab shows the fighter's chapters and
+  opens their act; the Night Book replays every testimony scene seen, old-flow chapters included. Saves keep every
+  chapter won and every record it opened. The chapter runner stays as Story Mode's machinery.
 - Story Mode v1 loose ends: the board clipped at the right edge; unwritten draft items (Corkboard, Dummy lines,
   finale lines); Office Incidents for Act I and more for Acts V and VI; Torn Pages for Acts III and IV; confirm key
   object placements against the rewritten scripts; Parry's bridge overlap (owner may reword story-mode.md row 1).

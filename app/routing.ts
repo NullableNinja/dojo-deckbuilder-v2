@@ -36,21 +36,37 @@ const STORY_ACTS: StoryActId[] = ["I", "II", "III", "IV", "V", "VI"];
 export type StoryView = "hearing" | "night-book";
 const STORY_VIEWS: StoryView[] = ["hearing", "night-book"];
 
-function storyRoute(parts: string[]): SiteRoute {
+/**
+ * Where in Story Mode a #campaigns address points. `act` opens an act's map (#campaigns/story/ii); `view` the Renewal
+ * Hearing (#campaigns/story/hearing) or the Night Book (#campaigns/story/night-book). `fighter` is only ever read from
+ * an old #campaigns/<fighterId> link (the retired Campaigns home's fighter sheets): Story Mode opens the act that
+ * holds that fighter's page when it is open, and it is never written back to the address.
+ */
+export type StoryRoute = { act?: StoryActId; view?: StoryView; fighter?: string };
+
+function storyRoute(parts: string[]): StoryRoute {
   const part = nonEmpty(parts[1])?.toLocaleLowerCase();
-  if (STORY_VIEWS.includes(part as StoryView)) return { page: "campaigns", story: { view: part as StoryView } };
+  if (STORY_VIEWS.includes(part as StoryView)) return { view: part as StoryView };
   const act = part?.toLocaleUpperCase();
-  return { page: "campaigns", story: STORY_ACTS.includes(act as StoryActId) ? { act: act as StoryActId } : {} };
+  return STORY_ACTS.includes(act as StoryActId) ? { act: act as StoryActId } : {};
 }
+
+/** Every #campaigns address is Story Mode: #campaigns/story..., and the retired #campaigns and #campaigns/<fighterId>. */
+function campaignsRoute(parts: string[]): StoryRoute {
+  // "story" is checked before the fighter id (no fighter is called "story").
+  if (parts[0]?.toLocaleLowerCase() === "story") return storyRoute(parts);
+  const fighter = nonEmpty(parts[0]);
+  return fighter ? { fighter } : {};
+}
+
+const storyPath = (story: StoryRoute) => story.view ? `/${story.view}` : story.act ? `/${story.act.toLocaleLowerCase()}` : "";
 
 export type SiteRoute =
   | { page: "home" }
   | { page: "playtest" }
   | { page: "quickstart" }
-  /** The campaigns home. `fighterId` opens that fighter's campaign sheet (Home's "Continue your campaign"). `story`
-   * opens Story Mode inside it (#campaigns/story), `story.act` an act's map (#campaigns/story/ii), and `story.view`
-   * the Renewal Hearing (#campaigns/story/hearing) or the Night Book (#campaigns/story/night-book). */
-  | { page: "campaigns"; fighterId?: string; story?: { act?: StoryActId; view?: StoryView } }
+  /** Story Mode, at #campaigns/story (the page id outlives the retired Campaigns home so every old link still lands). */
+  | { page: "campaigns"; story: StoryRoute }
   | { page: "story" }
   | { page: "rules"; chapterId?: string; sectionId?: string }
   /** The Card Library. `edition` picks the printing tab; without it the Library opens on its main printing, and a bare
@@ -198,12 +214,7 @@ export function parseRoute(location: string): SiteRoute {
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
-    case "campaigns": {
-      // #campaigns/story is Story Mode; it is checked before the fighter id (no fighter is called "story").
-      if (parts[0]?.toLocaleLowerCase() === "story") return storyRoute(parts);
-      const fighterId = nonEmpty(parts[0]);
-      return fighterId ? { page: "campaigns", fighterId } : { page: "campaigns" };
-    }
+    case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": { const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
@@ -243,9 +254,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "collection": return "#collection";
     case "cases": return "#cases";
     case "personnel": return "#personnel";
-    case "campaigns": return route.story
-      ? `#campaigns/story${route.story.view ? `/${route.story.view}` : route.story.act ? `/${route.story.act.toLocaleLowerCase()}` : ""}`
-      : `#campaigns${route.fighterId ? `/${encodePart(route.fighterId)}` : ""}`;
+    case "campaigns": return `#campaigns/story${storyPath(route.story)}`;
     case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";
     case "forge": return `#forge${route.code ? `/${encodePart(route.code)}` : ""}`;
@@ -348,7 +357,7 @@ export const topLevelRoute = (page: SitePage): SiteRoute => {
     case "collection": return { page: "collection" };
     case "cases": return { page: "cases" };
     case "personnel": return { page: "personnel" };
-    case "campaigns": return { page: "campaigns" };
+    case "campaigns": return { page: "campaigns", story: {} };
     case "kata": return { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
     case "forge": return { page: "forge" };

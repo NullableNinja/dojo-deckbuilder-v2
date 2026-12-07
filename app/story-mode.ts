@@ -10,8 +10,8 @@
 //   its last checkpoint (the last chapter it passed). Every random choice comes from the run's seed (app/run-seeds.ts).
 //
 // An act moves on by the pages filed on the Story Mode board, not by the campaigns completed elsewhere: a player who
-// finished campaigns on the Campaigns home still plays every page (its forks, elites, special events and picks); a
-// chapter already won resolves as soon as the peg reaches it.
+// finished campaigns in the retired stand-alone Campaigns flow still plays every page (its forks, elites, special
+// events and picks); a chapter already won resolves as soon as the peg reaches it.
 //
 // This module holds acts and pages, movement, offers, incidents, scenes and Witnesses. The board is built in
 // app/story-board-gen.ts and bouts are set up and filed in app/story-bouts.ts; both are re-exported here. Every
@@ -124,7 +124,7 @@ export function placementReached(placement: Placement, facts: Pick<Facts, "won" 
 }
 
 /**
- * Bring the story up to date with the chapters won (here or from the Campaigns home): record lines added, Corkboard
+ * Bring the story up to date with the chapters won (here, or in the retired Campaigns flow): record lines added, Corkboard
  * items pinned at their placement, special events' awards, and the key objects of finished campaigns other than the
  * page on the board (that one is picked up by hand). Idempotent; never removes anything.
  */
@@ -255,7 +255,7 @@ function landingPending(run: StoryRun, story: StoryProgress, facts: Facts): Pend
 
 /**
  * The peg has landed: deal the space (so it stays the same while the facts change) and set what happens next. A
- * chapter already won (here or on the Campaigns home) resolves at once, outside a replay, which offers it again.
+ * chapter already won (here or in the retired Campaigns flow) resolves at once, outside a replay, which offers it again.
  */
 function land(run: StoryRun, story: StoryProgress, facts: Facts): StoryRun {
   const dealt = { ...run, dealt: dealOnLanding(run, story, facts) };

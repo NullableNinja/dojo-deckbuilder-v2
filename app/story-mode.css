@@ -328,6 +328,11 @@
   .sm-nb-list small { color: var(--pf-muted); font: 800 10px/1.3 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .sm-nb-list b { font: italic 15px/1.35 Georgia, serif; overflow-wrap: anywhere; }
   .sm-nb-list .button { flex: none; }
+  /* A testimony opens in place to its own scenes: the list drops under the row, indented on a ruled margin. */
+  .sm-nb-list li.sm-nb-testimony { flex-wrap: wrap; }
+  .sm-nb-testimony > :is(.sm-nb-list, .sm-note) { flex: 1 0 100%; margin: 0 0 6px; }
+  .sm-nb-list.is-nested { padding-left: 12px; border-left: 2px solid var(--pf-line-strong); }
+  .sm-nb-list.is-nested li:last-child { border-bottom: 0; }
   .sm-nb-count { margin: 4px 0 10px; color: var(--pf-ink-soft); }
   .sm-nb-count b { color: var(--pf-ink); font: 400 26px/1 var(--pf-display); }
   .sm-nb-flags { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }

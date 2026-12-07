@@ -1,14 +1,15 @@
-// Character campaigns (LD-03): one story runner for all 41 campaigns. A scene plays one beat at a time (tap, Enter
-// or Space to advance; Back; Skip), with the speaker's portrait or sprite and a caption for narration. A chapter
-// is a normal Quick Duel against the chapter's opponent; the match result records the chapter once and leads into
-// the victory or defeat scene, then the next chapter, the ending and the post-credits beat. Presentation and save
-// progress only: no new rules, effects or difficulty.
+// Story Mode's chapter machinery (first built for the character campaigns, LD-03, now retired as a stand-alone flow):
+// one story runner for all 41 fighters' chapters. A scene plays one beat at a time (tap, Enter or Space to advance;
+// Back; Skip), with the speaker's portrait or sprite and a caption for narration. A chapter is a normal Quick Duel
+// against the chapter's opponent, dealt by the Story Mode board; the match result records the chapter once and leads
+// into the victory or defeat scene, and the ending and post-credits beat after the last one. The board deals the next
+// chapter. Presentation and save progress only: no new rules, effects or difficulty.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
-import { campaignDone, markPostCreditsSeen, nextNode, readLivingSave, recordChapterWin, type Beat, type Campaign, type CampaignNode, type Dossier } from "./living-dojo";
+import { campaignDone, markPostCreditsSeen, readLivingSave, recordChapterWin, type Beat, type Campaign, type CampaignNode, type Dossier } from "./living-dojo";
 import { useDossier } from "./living-dojo-load";
 import { queueLaunch } from "./launch-queue";
 import { matchTable } from "./match-edition";
@@ -89,7 +90,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
   const narration = frame.kind === "beat" && !speaker;
   // On the page body: inside an animated result panel a fixed overlay would be confined to (and on a long phone
   // result, centred far below) that panel, which reads as a blank screen. `data-pager-ignore`: a tap or swipe here
-  // belongs to the scene, never to a pager the scene was opened from (the Campaigns sheet, the Personnel File).
+  // belongs to the scene, never to a pager the scene was opened from (the Night Book's tabs, an act's tabs).
   return createPortal(<div className="story-scene" data-template={template} data-pager-ignore="" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
     {/* A printed page of the story. Its text is written to be read as subtitles when the narrator is voiced. */}
     <div className="story-card" onClick={next}>
@@ -143,7 +144,7 @@ export function launchChapter(fighterId: string, node: CampaignNode) {
 
 /**
  * Plays a chapter's intro and then starts its match. Skipping the story starts the match too; Escape closes the intro
- * without starting it (back to the board or the campaign it was opened from).
+ * without starting it (back to the board or the result it was opened from).
  */
 export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossier: Dossier; node: CampaignNode; withOpening: boolean; onClose?: () => void }) {
   return <StoryScene label={`${dossier.campaign!.title}: ${node.title}`} template={dossier.campaign!.template} scripts={chapterIntro(dossier, node, withOpening)} onDone={() => { onClose?.(); launchChapter(dossier.id, node); }} onCancel={onClose} />;
@@ -151,11 +152,14 @@ export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossi
 
 const filed = new WeakSet<object>();
 
-/** Under the result certificate of a story chapter: record the win once, then the scene, the next chapter or the ending. */
+/**
+ * Under the result certificate of a story chapter: record the win once, then the scene, a retry or the ending. The
+ * Story Mode board deals the next chapter, so the way on is back to it.
+ */
 export function StoryVerdict({ game, eventId, won, held = false }: { game: object; eventId: string; won: boolean; held?: boolean }) {
   const [fighterId, nodeId] = eventId.split("/");
   const dossier = useDossier(fighterId);
-  const [scene, setScene] = useState<"result" | "next" | "outro" | null>(null);
+  const [scene, setScene] = useState<"result" | "retry" | "outro" | null>(null);
   const [save, setSave] = useState(readLivingSave);
   const [foil, setFoil] = useState(false);
   // The scene a win plays by itself waits until nothing is on top of the result (the payroll pop-up).
@@ -175,29 +179,26 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
   }, [dossier, node]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!dossier?.campaign || !node) return null;
   const campaign = dossier.campaign;
-  const upcoming = nextNode(campaign, save, fighterId);
   const complete = campaignDone(save, fighterId);
   const beats = won ? node.victory : node.defeat;
-  // A chapter launched from the Story Mode board leads back to it (the board moves on by itself once the chapter is won).
+  // Back to the act whose board dealt the chapter (it moves on by itself once the chapter is won), else Story Mode's home.
   const storyStatus = storyModeStatus();
-  const boardWaiting = storyStatus.awaitingChapter === nodeId;
+  const boardAct = storyStatus.awaitingChapter === nodeId ? storyStatus.active?.act as StoryActId | undefined : undefined;
   return <section className={`story-verdict${won ? " is-won" : " is-lost"}`} aria-labelledby="story-verdict-title" style={{ "--story-accent": won ? "var(--pf-brass)" : "var(--pf-ink-soft)" } as CSSProperties}>
-    <span className="story-verdict-stamp" aria-hidden="true">{won ? complete ? "CAMPAIGN COMPLETE" : "CHAPTER WON" : "TRY AGAIN"}</span>
+    <span className="story-verdict-stamp" aria-hidden="true">{won ? complete ? "ALL CHAPTERS WON" : "CHAPTER WON" : "TRY AGAIN"}</span>
     <div>
       <span className="eyebrow">{dossier.name} · {campaign.title}</span>
       <h3 id="story-verdict-title">{chapterTitle(campaign, node)}</h3>
-      <p>{won ? complete ? `The campaign is filed. Confidential records in the Personnel File are now open.${foil ? ` A foil ${dossier.name} card is in your collection.` : ""}` : upcoming ? `Next: ${upcoming.title}, against ${upcoming.opponentName}.` : "Chapter filed." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready."}</p>
+      <p>{won ? complete ? `Every chapter is filed. Confidential records in the Personnel File are now open.${foil ? ` A foil ${dossier.name} card is in your collection.` : ""}` : "Chapter filed. The Story Mode board has the next one." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready."}</p>
       <div className="story-verdict-actions">
         <button type="button" className="button ghost" onClick={() => setScene("result")}>{won ? "Play the victory scene" : "Play the scene"}</button>
-        {!won && <button type="button" className="button primary" onClick={() => setScene("next")}>Retry the chapter</button>}
-        {won && upcoming && <button type="button" className="button primary" onClick={() => setScene("next")}>Next chapter <span aria-hidden="true">→</span></button>}
+        {!won && <button type="button" className="button primary" onClick={() => setScene("retry")}>Retry the chapter</button>}
         {won && complete && <button type="button" className="button primary" onClick={() => setScene("outro")}>Ending & post-credits</button>}
-        {boardWaiting && <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: storyStatus.active?.act as StoryActId | undefined } })}>Back to the Story Mode board <span aria-hidden="true">→</span></button>}
-        <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", fighterId })}>All campaigns</button>
+        <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: boardAct ? { act: boardAct } : {} })}>{boardAct ? "Back to the Story Mode board" : "Back to Story Mode"} <span aria-hidden="true">→</span></button>
       </div>
     </div>
     {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[{ beats, pose: won ? "victory" : "defeat" }]} onDone={() => setScene(null)} />}
     {scene === "outro" && <StoryScene label={`${campaign.title}: ending`} template={campaign.template} scripts={[{ beats: node.victory, pose: "victory" }, ...campaignOutro(dossier)]} onDone={() => { if (campaign.postCredits) markPostCreditsSeen(campaign.postCredits.id); setScene(null); }} />}
-    {scene === "next" && <ChapterLauncher dossier={dossier} node={won ? upcoming ?? node : node} withOpening={false} onClose={() => setScene(null)} />}
+    {scene === "retry" && <ChapterLauncher dossier={dossier} node={node} withOpening={false} onClose={() => setScene(null)} />}
   </section>;
 }

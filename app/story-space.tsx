@@ -159,7 +159,7 @@ function EncounterBout({ run, facts, save, commit }: SpaceProps) {
   </div>;
 }
 
-/** The Care Package offered to the first bout after a knockout sent the run back to its checkpoint. */
+/** The Care Package offered to the first bout after a restart from the checkpoint, and to a Spare Uniform retry. */
 function CarePackageOffer({ run, commit }: Pick<SpaceProps, "run" | "commit">) {
   if (!carePackageOffered(run)) return null;
   return <CarePackageAsk accepted={carePackageAccepted(run)} onAccept={() => commit(acceptCarePackage(run))} onDecline={() => commit(declineCarePackage(run))} />;

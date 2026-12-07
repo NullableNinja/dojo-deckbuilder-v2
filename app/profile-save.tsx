@@ -80,7 +80,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   const summary = pending ? describeBundle(pending.bundle) : null;
 
   return <section ref={section} className="settings-section paper-stack profile-save" aria-labelledby="profile-save-title">
-    <div className="settings-section-heading"><div><span className="eyebrow">Your save</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, campaigns, Kata, Corporate Ladder runs and settings. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. Nothing is uploaded anywhere.</p></div></div>
+    <div className="settings-section-heading"><div><span className="eyebrow">Your save</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, Story Mode, Kata, Corporate Ladder runs and settings. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. Nothing is uploaded anywhere.</p></div></div>
 
     <div className="save-grid">
       <article className="save-card">

@@ -1,5 +1,5 @@
-// Story Mode M2 (docs/story-mode-build-plan.md §4): the pieces the board UI stands on. The Campaigns home's short order
-// matches the data; the Living Dojo save becomes Facts; boxes become scenes; a finished bout (Quick Duel or a one-stage
+// Story Mode M2 (docs/story-mode-build-plan.md §4): the pieces the board UI stands on. The short order other pages read
+// (app/story-mode-status.ts) matches the data; the Living Dojo save becomes Facts; boxes become scenes; a finished bout (Quick Duel or a one-stage
 // Boss Blitz) files into the run; an act elite's setup starts a real one-stage Boss Blitz session with the run's HP;
 // and every act plays end to end, by the same calls the board makes, on both paths and both board lengths.
 import test from "node:test";
@@ -24,7 +24,7 @@ const livingWith = (nodes) => {
   return { version: 1, campaigns, seenPostCredits: [] };
 };
 
-test("the Campaigns home's short order is the data's full order, act by act, key and side", () => {
+test("Story Mode's short order is the data's full order, act by act, key and side", () => {
   const short = storyModeOrder();
   const full = [...CAMPAIGNS].sort((a, b) => a.order - b.order).map((campaign) => ({ id: campaign.id, act: campaign.act, path: campaign.path }));
   assert.deepEqual(short, full);

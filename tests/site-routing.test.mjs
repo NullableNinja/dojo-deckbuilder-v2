@@ -35,16 +35,19 @@ test("the Corporate Ladder lives at #ladder, and old #fieldtest links still open
   assert.equal(serializeRoute({ page: "fieldtest" }), "#ladder");
 });
 
-test("the Campaigns home lives at #campaigns, and #campaigns/<fighter> opens that campaign", () => {
-  assert.equal(serializeRoute({ page: "campaigns" }), "#campaigns");
-  assert.deepEqual(parseRoute("#campaigns"), { page: "campaigns" });
-  assert.deepEqual(parseRoute("#campaigns/"), { page: "campaigns" });
-  assert.equal(serializeRoute({ page: "campaigns", fighterId: "DDB-CHR-CORE-001" }), "#campaigns/DDB-CHR-CORE-001");
-  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-001"), { page: "campaigns", fighterId: "DDB-CHR-CORE-001" });
-  assert.deepEqual(topLevelRoute("campaigns"), { page: "campaigns" });
+test("the retired Campaigns home's links land in Story Mode: #campaigns and #campaigns/<fighter>", () => {
+  // Old bookmarks never land on a dead page: the bare home is Story Mode's home, a fighter's sheet carries the fighter
+  // for Story Mode to place (tests/story-mode-ui.test.mjs), and both are written back as #campaigns/story.
+  assert.deepEqual(parseRoute("#campaigns"), { page: "campaigns", story: {} });
+  assert.deepEqual(parseRoute("#campaigns/"), { page: "campaigns", story: {} });
+  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-001"), { page: "campaigns", story: { fighter: "DDB-CHR-CORE-001" } });
+  assert.equal(serializeRoute(parseRoute("#campaigns")), "#campaigns/story");
+  assert.equal(serializeRoute(parseRoute("#campaigns/DDB-CHR-CORE-001")), "#campaigns/story");
+  assert.deepEqual(topLevelRoute("campaigns"), { page: "campaigns", story: {} });
+  assert.equal(serializeRoute(topLevelRoute("campaigns")), "#campaigns/story");
 });
 
-test("Story Mode lives inside Campaigns: #campaigns/story and #campaigns/story/<act>", () => {
+test("Story Mode keeps every #campaigns/story address: home, acts, the hearing and the Night Book", () => {
   assert.equal(serializeRoute({ page: "campaigns", story: {} }), "#campaigns/story");
   assert.deepEqual(parseRoute("#campaigns/story"), { page: "campaigns", story: {} });
   assert.deepEqual(parseRoute("#campaigns/story/"), { page: "campaigns", story: {} });
@@ -58,19 +61,20 @@ test("Story Mode lives inside Campaigns: #campaigns/story and #campaigns/story/<
   assert.deepEqual(parseRoute("#campaigns/story/hearing"), { page: "campaigns", story: { view: "hearing" } });
   assert.equal(serializeRoute({ page: "campaigns", story: { view: "night-book" } }), "#campaigns/story/night-book");
   assert.deepEqual(parseRoute("#campaigns/story/Night-Book"), { page: "campaigns", story: { view: "night-book" } });
-  // A fighter's campaign sheet is unchanged.
-  assert.deepEqual(parseRoute("#campaigns/DDB-CHR-CORE-005"), { page: "campaigns", fighterId: "DDB-CHR-CORE-005" });
-  assert.equal(serializeRoute({ page: "campaigns", fighterId: "DDB-CHR-CORE-005" }), "#campaigns/DDB-CHR-CORE-005");
+  // "story" is read before a fighter id, so no fighter link can shadow Story Mode.
+  assert.deepEqual(parseRoute("#campaigns/Story/ii"), { page: "campaigns", story: { act: "II" } });
 });
 
-test("Campaigns leads the Story hub and follows Play in the Play hub", async () => {
+test("Story Mode leads the Story hub and follows Play in the Play hub; no hub offers the retired Campaigns", async () => {
   const { NAVIGATION_HUBS, SITE_NAVIGATION, hubItems } = await import("../app/site-navigation.ts");
   const hub = (id) => NAVIGATION_HUBS.find((entry) => entry.id === id);
   assert.equal(hub("story").pages[0], "campaigns");
-  assert.match(hub("story").blurb, /campaigns/i);
+  assert.match(hub("story").blurb, /Story Mode/);
+  assert.match(hub("play").blurb, /Story Mode/);
   assert.deepEqual(hub("play").pages.slice(0, 2), ["playtest", "campaigns"]);
   const item = SITE_NAVIGATION.find((entry) => entry.page === "campaigns");
-  assert.ok(item && item.label === "Campaigns" && item.shortLabel && item.description && !item.mobileBottom);
+  assert.ok(item && item.label === "Story Mode" && item.shortLabel === "Story Mode" && item.description && !item.mobileBottom);
+  for (const text of [...NAVIGATION_HUBS.map((entry) => entry.blurb), `${item.label} ${item.description}`]) assert.doesNotMatch(text, /campaigns/i, text);
   for (const entry of NAVIGATION_HUBS) assert.equal(hubItems(entry).length, entry.pages.length, `${entry.id}: every page has a nav item`);
   // Personal Settings stay behind the Field Agent menu: no hub lists them.
   assert.ok(NAVIGATION_HUBS.every((entry) => !entry.pages.includes("settings")));

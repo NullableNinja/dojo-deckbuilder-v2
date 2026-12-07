@@ -58,12 +58,6 @@ export function completeNode(save: LivingSave, fighterId: string, nodeId: string
 
 export const campaignDone = (save: LivingSave, fighterId: string) => Boolean(save.campaigns[fighterId]?.completedAt);
 
-/** The next chapter to play (the first whose prerequisite is won and which is not won itself), or null when done. */
-export function nextNode(campaign: Campaign, save: LivingSave, fighterId: string): CampaignNode | null {
-  const won = new Set(save.campaigns[fighterId]?.nodes ?? []);
-  return [...campaign.nodes].sort((a, b) => a.order - b.order).find((node) => !won.has(node.id) && (!node.requiresNode || won.has(node.requiresNode))) ?? null;
-}
-
 // ---------- Gates ----------
 
 /** `trusted`: the fighter trusts you after Job Board work for them, which opens their confidential record too. */
@@ -92,10 +86,10 @@ export function unlocked(unlock: Unlock | undefined, facts: Facts): boolean {
 export function unlockHint(unlock: Unlock, names: (id: string) => string): string {
   const who = (unlock.fighterIds ?? (unlock.fighterId ? [unlock.fighterId] : [])).map(names);
   switch (unlock.kind) {
-    case "campaign_completed": return `Complete ${who.join(" and ")}'s campaign`;
-    case "fighter_mastered": return `Complete ${who.join(" and ")}'s campaign and earn the Gold Seal`;
-    case "all_campaigns_completed": return `Complete every campaign on this case: ${who.join(", ")}`;
-    case "any_campaign_completed": return `Complete any of these campaigns: ${who.join(", ")}`;
+    case "campaign_completed": return `Win all of ${who.join(" and ")}'s chapters in Story Mode`;
+    case "fighter_mastered": return `Win all of ${who.join(" and ")}'s chapters in Story Mode and earn the Gold Seal`;
+    case "all_campaigns_completed": return `Win every chapter of these fighters in Story Mode: ${who.join(", ")}`;
+    case "any_campaign_completed": return `Win all of any one fighter's chapters in Story Mode: ${who.join(", ")}`;
     default: return "Sealed";
   }
 }

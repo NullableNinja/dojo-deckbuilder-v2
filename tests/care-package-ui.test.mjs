@@ -242,6 +242,47 @@ test("Story Mode: a Spare Uniform retry of the same bout keeps the answer; a dec
   assert.equal(declined.run.bouts.at(-1).carePackage, undefined);
 });
 
+test("Story Mode: a Spare Uniform retry offers it too, default no, even on a run never knocked out (decision 230)", () => {
+  const bout = { ...atBout(newRun(), "elite"), spares: 1 };
+  assert.equal(sm.carePackageOffered(bout), false, "the first try of a fresh run is not offered one");
+  const setup = sm.encounterSetup(bout, facts);
+  const retry = sm.recordStoryBout(bout, sm.emptyStory(), facts, { key: setup.event.id, attempt: 0, won: false, hpAfter: 0 });
+  assert.equal(retry.run.pending.kind, "bout");
+  assert.equal(retry.run.pending.attempt, 1, "the Spare Uniform sends the run back into the same bout");
+  assert.deepEqual(retry.run.carePackage, { spaceId: bout.pending.spaceId, accepted: false }, "offered for that bout");
+  assert.equal(sm.carePackageOffered(retry.run), true);
+  assert.equal(sm.carePackageAccepted(retry.run), false, "default no");
+  assert.equal(sm.encounterSetup(retry.run, facts).carePackage, false);
+  const taken = sm.acceptCarePackage(retry.run);
+  assert.equal(sm.encounterSetup(taken, facts).carePackage, true, "one tap packs it for the retry");
+  const won = sm.recordStoryBout(taken, sm.emptyStory(), facts, { key: sm.encounterSetup(taken, facts).event.id, attempt: 1, won: true, hpAfter: 9 });
+  assert.equal(won.run.bouts.at(-1).carePackage, true, "the retry is filed as a Care Package bout");
+  assert.equal(won.run.carePackage, undefined, "and the offer is spent with it");
+});
+
+test("the five pack cards wear a parcel mark in hand on both mats, and their labels say \"Care Package card\"", async () => {
+  const { CARE_PACKAGE_CARD, carePackageCardWords, isCarePackageCard } = await import("../app/care-package.ts");
+  assert.equal(CARE_PACKAGE_CARD, "Care Package card");
+  assert.equal(isCarePackageCard({ openingPack: true }), true);
+  assert.equal(isCarePackageCard({}), false);
+  assert.equal(carePackageCardWords({ openingPack: true }), ", Care Package card");
+  assert.equal(carePackageCardWords({ catalogId: "x" }), "");
+  // Every pack card the engine deals carries the flag the mark reads.
+  const session = new EngineSession(setupWith({ seed: 11 }));
+  const pack = [...session.game.players[0].deck, ...session.game.players[0].hand].filter(isCarePackageCard);
+  assert.equal(pack.length, 5);
+  const read = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
+  const table = read("quick-duel-table.tsx");
+  assert.match(table, /<CarePackageMark card=\{card\} \/>/, "desktop hand");
+  assert.match(table, /\$\{carePackageCardWords\(card\)\}\. \$\{selected/, "desktop hand label");
+  const phone = read("phone-mat.tsx");
+  assert.equal(phone.match(/<CarePackageMark card=\{(card|selected)\} \/>/g)?.length, 2, "phone fan and the card stood up");
+  assert.equal(phone.match(/carePackageCardWords\(card\)/g)?.length, 2, "phone labels");
+  // A shape, not colour alone: the mark is a drawn parcel, hidden from screen readers (the label speaks instead).
+  const parts = read("care-package-parts.tsx");
+  assert.match(parts, /className="care-package-mark" aria-hidden="true">\s*<svg/);
+});
+
 test("Story Mode: the offer survives a save, and a damaged one is dropped", () => {
   const bout = sm.acceptCarePackage(atBout(restartedRun(), "elite"));
   const save = { ...sm.emptyStorySave(), run: bout };

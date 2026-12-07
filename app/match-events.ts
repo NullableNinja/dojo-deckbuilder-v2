@@ -22,7 +22,8 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   orientation: { label: "Orientation Day", pays: true },
   incident: { label: "Weekly Incident", pays: true, shared: true },
   case: { label: "Case Files", pays: true, shared: true },
-  story: { label: "Campaign chapter", pays: true, banter: "campaign" },
+  /** A fighter's chapter, dealt by the Story Mode board (the stand-alone Campaigns are retired). */
+  story: { label: "Story Mode chapter", pays: true, banter: "campaign", returnTo: { label: "Back to Story Mode", hash: "#campaigns/story" } },
   "field-test": { label: "Corporate Ladder", pays: true },
   /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
   "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story" } },
