@@ -40,3 +40,12 @@ test("a special match is noteable the moment it ends, before any result panel, a
   assert.equal(finishedBoutOf(undefined, session.game, 0), null, "an ordinary match is not noted");
   assert.equal(finishedBoutOf({ kind: "story-mode" }, session.game, 0), null, "an event without an id is not noted");
 });
+
+test("the mat notes a special match's result as it ends, not under the result panel that opens after the K.O. beat", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
+  const mat = read("quick-duel-table.tsx");
+  assert.match(mat, /const bout = finished \? finishedBoutOf\(session\.setup\.event, game, HUMAN\) : null;\s*if \(bout\) noteFinishedBout\(bout\);\s*\}, \[finished\]\)/,
+    "noted in the effect that runs when the match has a winner (the same moment the duel's save is cleared)");
+  assert.doesNotMatch(read("match-verdicts.tsx"), /noteFinishedBout/, "the verdict no longer writes a second, later note");
+});

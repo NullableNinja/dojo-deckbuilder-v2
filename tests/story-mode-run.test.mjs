@@ -683,3 +683,23 @@ test("a won bout whose verdict never ran is filed from the mat's note on the nex
   assert.equal(sm.fileNotedBout(filed.run, filed.story, facts, (k) => notes.get(k) ?? null).run, filed.run, "filed once");
   assert.equal(sm.fileNotedBout(run, sm.emptyStory(), facts, () => null).run, run, "no note, no change");
 });
+
+test("a Carbon bout the mat noted but whose verdict never ran is filed on the board's next visit, so the run moves on", async () => {
+  const { finishedBout, finishedBoutOf, noteFinishedBout } = await import("../app/finished-bouts.ts");
+  const facts = factsFrom([...actsBefore("I"), ...chaptersOf("DDB-CHR-CORE-001")]);
+  const { run, key } = atBout("elite", facts, { hp: 20 });
+  const setup = sm.encounterSetup(run, facts);
+  assert.equal(setup.event.carbon, true, "an elite space is a Senior Carbon bout");
+  const data = new Map();
+  const store = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) };
+  const lookup = (bout) => finishedBout("story-mode", bout, store);
+  assert.equal(sm.fileNotedBout(run, sm.emptyStory(), facts, lookup).run, run, "nothing noted: the board still waits on the bout");
+  // The mat notes the won bout as the match ends; the page then closes before the result panel (and its verdict) opens.
+  noteFinishedBout(finishedBoutOf(setup.event, { winner: 0, players: [{ hp: 12 }, { hp: 0 }] }, 0), store);
+  const filed = sm.fileNotedBout(run, sm.emptyStory(), facts, lookup);
+  assert.equal(filed.run.pending.kind, "offers", "the bout is won and the card pick is dealt");
+  assert.ok(filed.run.bouts.some((bout) => bout.key === key && bout.won));
+  assert.equal(sm.fileNotedBout(filed.run, filed.story, facts, lookup).run, filed.run, "filed once");
+  const lost = sm.recordStoryBout(run, sm.emptyStory(), facts, { key, attempt: run.pending.attempt, won: false, hpAfter: 0 }).run;
+  assert.equal(sm.fileNotedBout(lost, sm.emptyStory(), facts, lookup).run, lost, "an earlier attempt's note never files the retry");
+});
