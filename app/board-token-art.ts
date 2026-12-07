@@ -3,19 +3,25 @@
 // painted on it. A token is a printed object, so its inks are the same in both themes (app/board-token.css).
 // Presentation only.
 
-/** The inks a part is painted in. `fold` is a soft crease shadow, `line` an ink stroke, `wire` a bent steel wire. */
-export type Tone = "paper" | "ink" | "ember" | "brass" | "manila" | "steel" | "fold" | "line" | "wire";
+/**
+ * The inks a part is painted in (each is a `.bt-<tone>` rule in app/board-token.css). `fold` is a soft crease shadow,
+ * `line` an ink stroke, `stitch` a pale running stitch that shows on ink, `wire` a bent steel wire.
+ */
+export const TONES = ["paper", "ink", "ember", "brass", "manila", "steel", "fold", "line", "stitch", "wire"] as const;
+export type Tone = (typeof TONES)[number];
 export type TokenPart = { d: string; tone: Tone };
 /** `wire`: the outline is a stroke this wide (a paper clip), not a filled shape. */
 export type TokenArt = { outline: string; wire?: number; parts: TokenPart[] };
 
-const CRANE_OUTLINE = "M13 27 L5 12 L16 22 L20 4 L24 22 L31 7 L36 10 L32 10 L27 27 Z";
+// Side on, facing right: the tail and the neck rise from a keeled body, the wing stands between them, the head hooks down.
+const CRANE_OUTLINE = "M10 26 L3 12 L15 22 L22 3 L23 22 L32 9 L37 12 L33 12 L30 26 L20 31 Z";
 const crane = (tone: Tone): TokenArt => ({
   outline: CRANE_OUTLINE,
   parts: [
     { d: CRANE_OUTLINE, tone },
-    { d: "M20 4 L20 22 L24 22 Z", tone: "fold" },
-    { d: "M13 27 L20 20 L27 27", tone: "line" },
+    { d: "M22 3 L18 22 L23 22 Z", tone: "fold" },
+    { d: "M10 26 L20 31 L30 26 L20 27 Z", tone: "fold" },
+    { d: "M15 22 L20 27 L23 22", tone: "line" },
   ],
 });
 
@@ -67,7 +73,7 @@ export const BOARD_TOKEN_ART: Record<string, TokenArt> = {
       { d: "M16 22 L10 35 L15 36 L20 24Z M24 22 L30 35 L25 36 L20 24Z", tone: "ink" },
       { d: "M11.3 32 L15.8 33.2 L15 36 L10 35Z M28.7 32 L24.2 33.2 L25 36 L30 35Z", tone: "brass" },
       { d: "M15 10h10v13H15Z", tone: "ink" },
-      { d: "M15 16.5h10", tone: "fold" },
+      { d: "M5 16h9M26 16h9M5 19h9M26 19h9M17.6 24.6 L14.4 31.2M22.4 24.6 L25.6 31.2M17 12h6v9h-6Z", tone: "stitch" },
     ],
   },
   "paper-clip": { outline: CLIP_WIRE, wire: 3, parts: [{ d: CLIP_WIRE, tone: "wire" }] },

@@ -49,14 +49,18 @@ function spotOf(board: HTMLElement, token: HTMLElement) {
   return { x: inner.left - outer.left + board.scrollLeft, y: inner.top - outer.top + board.scrollTop };
 }
 
-const HOP_LIFT = 26;
+/**
+ * How far the arc rises above the higher of its two spaces. The boards scroll sideways, so they clip anything above
+ * their padding: .ladder-path and .sm-path leave at least this much room above the highest token.
+ */
+const HOP_LIFT = 18;
 
 /** An arc from the space it left to the space it landed on, with a small squash on landing. */
 function hopFrom(token: HTMLElement, dx: number, dy: number) {
   const distance = Math.hypot(dx, dy);
   token.animate([
     { transform: `translate(${dx}px, ${dy}px)` },
-    { transform: `translate(${dx / 2}px, ${dy / 2 - HOP_LIFT}px)`, offset: 0.5 },
+    { transform: `translate(${dx / 2}px, ${Math.min(dy, 0) - HOP_LIFT}px)`, offset: 0.5 },
     { transform: "translate(0, 0) scale(1.1, .86)", offset: 0.86 },
     { transform: "none" },
   ], { duration: Math.min(720, 340 + distance * 0.9), easing: "ease-in-out" });

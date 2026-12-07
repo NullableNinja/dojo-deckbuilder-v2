@@ -18,7 +18,8 @@
 .ladder-floor { min-width: 0; padding: 12px 14px 8px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
 .ladder-floor header { display: flex; align-items: baseline; gap: 10px; }
 .ladder-floor header b { font: 400 20px/1.1 var(--pf-display); }
-.ladder-path { position: relative; display: flex; gap: 6px; margin: 0; padding: 34px 6px 6px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; }
+/* The path scrolls sideways, so it clips above its padding: the top leaves the board token room to hop (app/board-token.tsx). */
+.ladder-path { position: relative; display: flex; gap: 6px; margin: 0; padding: 56px 6px 6px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; }
 .ladder-stop { position: relative; display: grid; flex: 1 0 64px; justify-items: center; gap: 4px; padding-bottom: 14px; scroll-snap-align: center; }
 .ladder-stop.is-low { padding-top: 14px; padding-bottom: 0; }
 /* The dashed trail between stops, drawn by each stop toward the next one. */

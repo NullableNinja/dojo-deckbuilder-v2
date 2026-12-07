@@ -1,6 +1,7 @@
 // The Wardrobe and the Diploma wall on the Collection page: equip the card backs, mat frames, board tokens and titles
 // your Clearance Level has paid for, and see the nine Diplomas framed as you reach them. Settings → You shows the
 // board token row beside the avatar picker.
+import { useRef, type KeyboardEvent } from "react";
 import { COSMETICS, DIPLOMAS, SLOT_TITLE, equip, isUnlocked, requirementLabel, useEquipped, worn, type Cosmetic, type Slot } from "./cosmetics";
 import { BoardTokenArt } from "./board-token";
 import { readUserPreferences } from "./user-preferences";
@@ -15,15 +16,34 @@ export function CosmeticSwatch({ slot, item }: { slot: Slot; item: Cosmetic }) {
   return <span className="wardrobe-title" aria-hidden="true">{item.name}</span>;
 }
 
-/** One slot's items as a radio group: equip what is earned; locked items say what pays them. */
+const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+/**
+ * One slot's items as a radio group: equip what is earned; locked items say what pays them. One Tab stop (the item
+ * worn); arrow keys, Home and End move along the earned items and equip as they go, as radio buttons do.
+ */
 export function WardrobeRow({ slot, level }: { slot: Slot; level: number }) {
   const now = worn(useEquipped(), level);
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const earned = COSMETICS[slot].filter((item) => isUnlocked(item, level));
+  const wear = (item: Cosmetic) => { if (equip(slot, item.id, level)) playFoley("stamp", 0.7); };
+  const move = (event: KeyboardEvent) => {
+    const at = earned.findIndex((item) => item.id === now[slot]);
+    const to = event.key === "Home" ? 0 : event.key === "End" ? earned.length - 1 : event.key in ARROW_STEP ? at + ARROW_STEP[event.key] : null;
+    if (to === null || !earned.length) return;
+    event.preventDefault();
+    const item = earned[(to + earned.length) % earned.length];
+    wear(item);
+    buttons.current.get(item.id)?.focus();
+  };
   return <div className="wardrobe-row" data-slot={slot}>
     <h3>{SLOT_TITLE[slot]}</h3>
-    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]}>{COSMETICS[slot].map((item) => {
+    <ul role="radiogroup" aria-label={SLOT_TITLE[slot]} onKeyDown={move}>{COSMETICS[slot].map((item) => {
       const locked = !isUnlocked(item, level);
       const on = now[slot] === item.id;
-      return <li key={item.id}><button type="button" role="radio" aria-checked={on} disabled={locked} className={`wardrobe-item${on ? " is-on" : ""}${locked ? " is-locked" : ""}`} onClick={() => { if (equip(slot, item.id, level)) playFoley("stamp", 0.7); }}>
+      return <li key={item.id} role="none"><button type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} disabled={locked}
+        ref={(node) => { if (node) buttons.current.set(item.id, node); else buttons.current.delete(item.id); }}
+        className={`wardrobe-item${on ? " is-on" : ""}${locked ? " is-locked" : ""}`} onClick={() => wear(item)}>
         <CosmeticSwatch slot={slot} item={item} />
         <b>{item.name}</b>
         <small>{locked ? requirementLabel(item) : on ? "Equipped" : item.blurb ?? "Ready"}</small>

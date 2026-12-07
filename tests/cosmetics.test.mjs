@@ -4,7 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import packs from "../content/packs.json" with { type: "json" };
 import { COSMETICS, cosmeticLabel, findCosmetic, isUnlocked, worn } from "../app/cosmetics.ts";
-import { BOARD_TOKEN_ART } from "../app/board-token-art.ts";
+import { readFileSync } from "node:fs";
+import { BOARD_TOKEN_ART, TONES } from "../app/board-token-art.ts";
 
 const ALL = Object.values(COSMETICS).flat();
 const trackRewards = () => packs.levelTrack.levels.flatMap((level) => (level.rewards ?? []).map((reward) => ({ reward, level: level.level })));
@@ -52,7 +53,7 @@ test("six board tokens are open from the start, and every other one is paid on t
 });
 
 test("every board token has a drawing: an outline and painted parts in known inks", () => {
-  const tones = new Set(["paper", "ink", "ember", "brass", "manila", "steel", "fold", "line", "wire"]);
+  const tones = new Set(TONES);
   for (const item of COSMETICS.boardToken) {
     const art = BOARD_TOKEN_ART[item.id.split(":")[1]];
     assert.ok(art, `${item.id} has art`);
@@ -72,4 +73,9 @@ test("cosmetic rewards are named from the catalog", () => {
   assert.equal(cosmeticLabel("board-token:push-pin"), "Board token: Push Pin");
   assert.equal(cosmeticLabel("card-back:level-15"), "Card back: Red Tape");
   assert.equal(cosmeticLabel("title:certified-field-agent"), "Title: Certified Field Agent");
+});
+
+test("every board token ink has its paint in the token stylesheet", () => {
+  const css = readFileSync(new URL("../app/board-token.css", import.meta.url), "utf8");
+  for (const tone of TONES) assert.match(css, new RegExp(`\\.bt-${tone}\\s*\\{`), `.bt-${tone} is painted`);
 });
