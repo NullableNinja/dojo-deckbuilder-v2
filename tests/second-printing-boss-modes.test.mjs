@@ -1,0 +1,197 @@
+// Boss fights as a Second Printing mode (docs/second-printing-bosses-plan.md, step 3a to 3c): the engine's own list of
+// modes, one factory, the generated readiness the edition policy reads, the session plumbing (rosters, planned Profiles,
+// stages and encounters, SP: card stamps, replays), and every Story Mode act elite, the finale and every Case File
+// built on the Second Printing engine. Today's real Boss Arsenal does not run in full yet, so the fights here are
+// completed by the test fixture's Attacks (tests/fixtures/second-printing-boss-fixture.mjs); every real Profile and
+// Arsenal card that runs is kept.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
+import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { createSecondPrintingModeGame, secondPrintingReadiness } from "../engine/game-factory.mjs";
+import { SECOND_PRINTING_ENGINE_MODES } from "../engine/second-printing-modes.mjs";
+import { baselinePolicy } from "../engine/policies.mjs";
+import { withFixtureBoss } from "./fixtures/second-printing-boss-fixture.mjs";
+import { EDITION_POLICY, editionFor, editionForMode, secondPrintingRuns, secondPrintingWaitsFor, withSwitch } from "../app/edition-policy.ts";
+import { editionOf, playsSecondPrintingPack, withEdition } from "../app/editions.ts";
+import { EngineSession, playsSecondPrinting } from "../app/engine-session.ts";
+import { cardsPlayed } from "../app/career-match.ts";
+import { runEdition } from "../app/story-mode.ts";
+
+const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
+const runtime = read("content/editions/second-printing/runtime.json");
+const statuses = read("content/editions/second-printing/statuses.json");
+const coverage = read("content/editions/second-printing/coverage.json").cards;
+const story = read("content/story/story-mode.json");
+const caseFiles = read("content/case-files.json").cases;
+const base = await loadGameData();
+const LADDER = base.definition.modes.find((mode) => mode.id === "dojo-drama").boss;
+const BOSS_TYPES = new Set(["Boss Profile", "Boss Stage", ...LADDER.arsenal.subtypes]);
+
+/** The pack the browser deals (content/editions/second-printing/runtime.json), as the engine's input. */
+const runtimePack = { cards: runtime.cards, programs: runtime.programs, statuses, learnedCombos: runtime.learnedCombos };
+const runtimeData = createSecondPrintingData(base, runtimePack);
+/** Every real Boss Profile and Arsenal card that runs, with the shared Arsenal filled up by fixture Attacks. */
+const realBoss = runtimeData.cards.filter((card) => card.subtype === "Boss Profile" || LADDER.arsenal.subtypes.includes(card.subtype)).map((card) => card.catalogId);
+const completed = createSecondPrintingData(base, withFixtureBoss(runtimePack, { size: LADDER.arsenal.size, keep: realBoss, attacksOnly: true }).pack);
+
+const OFF = withSwitch(false);
+const ON = withSwitch(true);
+/** The policy once every Boss piece runs: nothing waits. */
+const ready = (policy) => ({ ...policy, secondPrintingWaits: { ...policy.secondPrintingWaits, "dojo-drama": [] } });
+const newcomer = { pick: null, firstPrintingCleared: false };
+const picksSecond = { pick: "second-printing", firstPrintingCleared: false };
+
+const TEAM = ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"];
+const SP_TABLE = withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] }, "second-printing");
+const bossSetup = (fields = {}) => ({ mode: "dojo-drama", seed: 11, fighters: [TEAM[0]], rosters: [TEAM], humanSeats: [], rulesVersion: "test", difficulty: "certified", table: SP_TABLE, ...fields });
+
+/** Run `body` with EngineSession dealing the given Second Printing data, then put the runtime pack back. */
+function withSessionData(data, body) {
+  const original = EngineSession.secondPrintingData;
+  EngineSession.secondPrintingData = () => data;
+  try { return body(); } finally { EngineSession.secondPrintingData = original; }
+}
+function playOut(session) {
+  for (let step = 0; step < 400 && !session.over; step += 1) session.stepBots(200);
+  return session;
+}
+
+// ---- 3a: the engine's modes, one factory, the generated readiness ------------------------------
+
+test("the Second Printing engine plays Quick Duel and Boss fights, one factory builds each, and any other mode is refused", () => {
+  assert.deepEqual([...SECOND_PRINTING_ENGINE_MODES], ["quick-duel", "dojo-drama"]);
+  assert.equal(createSecondPrintingModeGame(completed, { seed: 3 }).constructor, SecondPrintingGame);
+  assert.equal(createSecondPrintingModeGame(completed, { seed: 3, mode: "quick-duel" }).constructor, SecondPrintingGame);
+  assert.ok(createSecondPrintingModeGame(completed, { seed: 3, mode: "dojo-drama", players: 1 }) instanceof SecondPrintingBossGame);
+  for (const mode of ["tag-team", "standard-clash"]) assert.throws(() => createSecondPrintingModeGame(completed, { seed: 3, mode }), /does not play/);
+});
+
+test("the runtime pack carries the Boss pieces that run, and modes.json is the readiness of exactly that pack", () => {
+  const dealt = new Set(runtime.cards.map((card) => card.catalogId));
+  const runningBoss = coverage.filter((card) => BOSS_TYPES.has(card.type) && card.status === "runs").map((card) => card.catalogId);
+  assert.ok(runningBoss.length > 0);
+  for (const id of runningBoss) assert.ok(dealt.has(id), `${id} runs, so the browser deals it`);
+  for (const card of coverage.filter((entry) => BOSS_TYPES.has(entry.type) && entry.status !== "runs")) assert.equal(dealt.has(card.catalogId), false, card.catalogId);
+  const modes = read("content/editions/second-printing/modes.json");
+  assert.deepEqual(modes.waitsFor, secondPrintingReadiness(runtimeData), "regenerate with node scripts/build-second-printing.mjs");
+  assert.deepEqual(modes.waitsFor["quick-duel"], []);
+  assert.deepEqual(EDITION_POLICY.secondPrintingWaits, modes.waitsFor, "the policy reads the generated readiness");
+});
+
+test("Boss pieces in the runtime pack never reach a Quick Duel's Market", () => {
+  const game = createSecondPrintingModeGame(runtimeData, { seed: 5 });
+  const seen = [...game.market, ...game.marketDeck, ...game.players.flatMap((player) => [...player.deck, ...player.hand])];
+  assert.equal(seen.some((card) => BOSS_TYPES.has(card.subtype)), false);
+});
+
+test("a saved setup replays on the engine that played it: the engine's modes decide, not the policy", () => {
+  for (const mode of SECOND_PRINTING_ENGINE_MODES) assert.equal(playsSecondPrintingPack({ mode, table: SP_TABLE }), true, mode);
+  for (const mode of ["tag-team", "standard-clash"]) assert.equal(playsSecondPrintingPack({ mode, table: SP_TABLE }), false, mode);
+  assert.equal(playsSecondPrintingPack({ mode: "dojo-drama", table: withEdition(SP_TABLE, "first-printing") }), false);
+  assert.equal(editionOf({ mode: "dojo-drama", table: SP_TABLE }), "second-printing");
+});
+
+// ---- 3b: the policy and its gate -----------------------------------------------------------
+
+test("dojo-drama is listed, but a Boss fight deals the First Printing while its ladder still waits, and says why", () => {
+  assert.ok(EDITION_POLICY.secondPrintingModes.includes("dojo-drama"));
+  assert.equal(EDITION_POLICY.secondPrintingPlayable, false, "the switch stays the owner's");
+  const waits = secondPrintingWaitsFor("dojo-drama");
+  assert.deepEqual(waits, secondPrintingReadiness(runtimeData)["dojo-drama"]);
+  if (waits.length) {
+    assert.equal(secondPrintingRuns("dojo-drama", ON), false);
+    for (const activity of ["play", "story-mode", "case"]) assert.equal(editionFor(activity, newcomer, ON, "dojo-drama"), "first-printing", activity);
+    assert.equal(runEdition(picksSecond, ON), "first-printing", "a Story Mode run waits too");
+  }
+  assert.equal(editionFor("play", newcomer, ON, "quick-duel"), "second-printing", "Quick Duel never waits on Bosses");
+});
+
+test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the switch (and a preview pick while it is off)", () => {
+  for (const activity of ["play", "story-mode", "case"]) {
+    assert.equal(editionFor(activity, newcomer, ready(ON), "dojo-drama"), "second-printing", `${activity}, switch on`);
+    assert.equal(editionFor(activity, newcomer, ready(OFF), "dojo-drama"), "first-printing", `${activity}, switch off`);
+    assert.equal(editionFor(activity, picksSecond, ready(OFF), "dojo-drama"), "second-printing", `${activity}, preview pick (plan question 5)`);
+  }
+  assert.equal(runEdition(newcomer, ready(ON)), "second-printing");
+  assert.equal(editionForMode("second-printing", "dojo-drama", ready(ON)), "second-printing");
+  assert.equal(editionForMode("second-printing", "tag-team", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
+  const unlisted = { ...ready(ON), secondPrintingModes: ["quick-duel"] };
+  assert.equal(editionFor("case", newcomer, unlisted, "dojo-drama"), "first-printing", "the policy still decides what new matches deal");
+});
+
+// ---- 3a: the session -----------------------------------------------------------------------
+
+test("a Second Printing Boss session seats rosters, plans stages and encounters, plays to a finish and replays exactly", () => withSessionData(completed, () => {
+  const [elite] = story.acts[0].elites;
+  const session = playOut(new EngineSession(bossSetup({ bossProfiles: [elite.bossProfileId], bossStages: [elite.stage], encounters: [elite.encounter] })));
+  assert.ok(playsSecondPrinting(session.setup));
+  assert.equal(session.setup.edition, "second-printing");
+  const game = session.game;
+  assert.ok(game instanceof SecondPrintingBossGame);
+  assert.equal(game.players[0].roster.length, TEAM.length, "the corner of three is seated");
+  assert.deepEqual(game.stages.map((stage) => stage.id), [elite.stage]);
+  assert.equal(game.bossProfiles[0].catalogId, elite.bossProfileId);
+  assert.ok(game.events.some((event) => event.type === "boss-intent"), "the encounter runs");
+  assert.ok(session.over);
+  const replayed = EngineSession.restore(session.save());
+  assert.ok(replayed, "the save replays");
+  assert.equal(JSON.stringify(replayed.game.events), JSON.stringify(game.events));
+}));
+
+test("co-op Second Printing Boss sessions seat every player roster", () => withSessionData(completed, () => {
+  const rosters = [TEAM, ["DDB-CHR-CORE-004", "DDB-CHR-CORE-005", "DDB-CHR-CORE-006"]];
+  const session = playOut(new EngineSession(bossSetup({ fighters: rosters.map((roster) => roster[0]), rosters })));
+  assert.equal(session.game.players.filter((seat) => !seat.isBoss).length, 2);
+  assert.ok(session.over);
+}));
+
+test("a Second Printing Boss session stamps SP: card keys for the cards the player played", () => withSessionData(completed, () => {
+  const session = playOut(new EngineSession(bossSetup({ humanSeats: [] })));
+  const played = cardsPlayed(session, 0);
+  assert.ok(Object.keys(played).length > 0, "the player played cards");
+  for (const key of Object.keys(played)) assert.match(key, /^SP:/);
+}));
+
+test("the First Printing Boss session is unchanged by the Second Printing plumbing", () => {
+  const session = playOut(new EngineSession(bossSetup({ table: withEdition(SP_TABLE, "first-printing"), seed: 4 })));
+  assert.equal(session.setup.edition, "first-printing");
+  assert.equal(session.game instanceof SecondPrintingBossGame, false);
+  assert.ok(session.over);
+});
+
+// ---- 3c: Story Mode and the Case Files on the Second Printing --------------------------------
+
+const notRunning = new Set(coverage.filter((card) => card.type === "Boss Profile" && card.status !== "runs").map((card) => card.catalogId));
+const storyFights = [
+  ...story.acts.flatMap((act) => act.elites.map((elite) => ({ name: `act ${act.id ?? ""} elite ${elite.bossProfileId}`, profiles: [elite.bossProfileId], fields: { bossProfiles: [elite.bossProfileId], bossStages: [elite.stage], encounters: [elite.encounter] } }))),
+  { name: "the finale", profiles: [story.finale.boss.bossProfileId], fields: { bossProfiles: [story.finale.boss.bossProfileId], bossStages: [story.finale.boss.stage], encounters: [story.finale.boss.encounter] } },
+];
+const caseFights = caseFiles.map((file) => ({ name: `Case File ${file.id}`, profiles: file.bosses, fields: { rosters: [file.team], fighters: [file.team[0]], table: withEdition({ ...file.table }, "second-printing"), bossProfiles: file.bosses } }));
+
+for (const fight of [...storyFights, ...caseFights]) {
+  test(`${fight.name} builds on the Second Printing and plays to a finish from a fixed seed (or names the Profile that does not run)`, () => withSessionData(completed, () => {
+    const missing = fight.profiles.filter((id) => notRunning.has(id));
+    const build = () => new EngineSession(bossSetup({ seed: 21, ...fight.fields }));
+    if (missing.length) {
+      assert.throws(build, new RegExp(`Boss Profile ${missing[0]} is not dealt in this printing \\(planned for `), "it waits for the Profile, and says which stage");
+      return;
+    }
+    const session = playOut(build());
+    assert.ok(session.game instanceof SecondPrintingBossGame);
+    assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.profiles);
+    assert.ok(session.over, "the fight finishes");
+    assert.equal(session.game.invariantFailure ?? null, null);
+  }));
+}
+
+test("every Case File ladder and Story elite still builds on the First Printing", () => {
+  for (const fight of [...storyFights, ...caseFights]) {
+    const fields = { ...fight.fields, ...(fight.fields.table ? { table: withEdition(fight.fields.table, "first-printing") } : { table: withEdition(SP_TABLE, "first-printing") }) };
+    const session = new EngineSession(bossSetup({ seed: 21, ...fields }));
+    assert.equal(session.setup.edition, "first-printing", fight.name);
+    assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.profiles, fight.name);
+  }
+});

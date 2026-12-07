@@ -1,7 +1,7 @@
 # Boss fights on the Second Printing: stage 1 plan
 
 Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"); **step 2 part 1 built** (see "Step 2 as
-built"). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
+built"); **step 3 built** (see "Step 3 as built"; Boss fights still deal the First Printing until step 2 is finished). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
 progress for a while as it will require staged changes (example, the bosses will change down the road)." The edition
 switch (`secondPrintingPlayable` in `content/edition-policy.json`) stays **off**. Flipping it is the owner's call.
 
@@ -419,6 +419,35 @@ deal the Second Printing. With it off, they deal what they deal today.
 - `docs/second-printing-backlog.md`: mark items 5 (Quarterly Review) and 11 (Boss Fight) built and staged. Update
   `EDITIONS["second-printing"].blurb` in `app/editions.ts` ("Quick Duel for now").
 - `npm test` and `npm run build` green. Commit 3a to 3c, 3d and 3e separately.
+
+### Step 3 as built (Dec 7)
+
+- **Nothing a player sees changes yet.** `dojo-drama` is listed in `secondPrintingModes`, but the gate holds: the
+  Second Printing Arsenal has 22 running cards and the ladder needs 32, so every Boss fight (Boss Blitz, Story Mode act
+  elites and the finale, the Case Files) still deals the First Printing, for preview players too. The switch is off.
+- **3a, the engine's modes.** `engine/second-printing-modes.mjs` (`SECOND_PRINTING_ENGINE_MODES`: Quick Duel and
+  dojo-drama, no imports) is what a saved setup replays on (`playsSecondPrintingPack`). `engine/game-factory.mjs` gains
+  `createSecondPrintingModeGame` (a table of mode to game class, no `if` on the mode) and `secondPrintingReadiness`
+  (what each mode still waits for: nothing for Quick Duel, `bossReadiness` for Boss fights).
+- **3a, the gate.** The build writes `content/editions/second-printing/modes.json`, the readiness of the runtime pack
+  the browser deals. The policy reads it as `secondPrintingWaits`; `secondPrintingRuns(mode)` needs the policy to list
+  the mode, the engine to play it and nothing waiting. A test checks the file against the live readiness, so it cannot
+  drift. Generated rather than computed in the browser, so the policy module stays pure and small.
+- **3a, the runtime pack** now carries every Boss piece that runs (Boss cards are dealt only to Boss pools; a test
+  checks none reaches a Quick Duel's Market). Coverage does not change: 514 run, 80 blocked, Boss cards 34 of 45.
+- **3a, the session.** `EngineSession` builds both printings from one seat config (rosters or fighters, planned
+  Profiles, stages and encounters), so a Second Printing Boss session seats a corner of three, co-op rosters and a
+  Story encounter, replays exactly and stamps `SP:` card keys (`app/career-match.ts` needed no change: it follows
+  `playsSecondPrinting`). Quick Duel sessions play exactly as before. `EngineSession.secondPrintingData` lets a Node test
+  deal other Second Printing data (the fixture-completed Arsenal).
+- **3c.** `tests/second-printing-boss-modes.test.mjs` builds every Story Mode act elite, the finale and all four Case
+  File ladders on the Second Printing engine (today's running Boss cards, the Arsenal filled by fixture Attacks) and
+  plays each to a finish from a fixed seed. The two that name *Archive* (Profile 001, blocked on question 1: act V's
+  elite and *The Cabinet Walks*) fail with "Boss Profile DDB-BPR-CORE-001 is not dealt in this printing (planned for
+  Mini-Boss)" (a clearer message than the old "does not fit", in the shared seat). All of them still build on the
+  First Printing.
+- **The First Printing did not move.** Boss Blitz digest `74ea50f6f4a1f9fd1e55b017` and Quick Duel fingerprint
+  `faa460963bf8e556baf2bbbc` unchanged.
 
 ---
 

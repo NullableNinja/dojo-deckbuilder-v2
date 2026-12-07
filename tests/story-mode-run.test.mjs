@@ -642,8 +642,9 @@ test("corners and opponents never reach for someone the player has not met", () 
 test("one printing per run: runEdition asks the policy in the dojo-drama mode", () => {
   const second = { pick: "second-printing", firstPrintingCleared: false };
   assert.equal(sm.runEdition(second), "first-printing", "the switch is off");
-  assert.equal(sm.runEdition(second, withSwitch(true)), "first-printing", "Boss Blitz does not run the Second Printing yet");
-  const bossReady = { ...withSwitch(true), secondPrintingModes: [...EDITION_POLICY.secondPrintingModes, "dojo-drama"] };
+  const waiting = { ...withSwitch(true), secondPrintingWaits: { "dojo-drama": ["a Boss piece that does not run"] } };
+  assert.equal(sm.runEdition(second, waiting), "first-printing", "Boss Blitz waits for its whole ladder to run");
+  const bossReady = { ...withSwitch(true), secondPrintingWaits: { ...EDITION_POLICY.secondPrintingWaits, "dojo-drama": [] } };
   assert.equal(sm.runEdition(second, bossReady), "second-printing");
   const run = sm.newStoryRun({ act: "I", fighterId: RUN_FIGHTER, seed: 1, printing: second, policy: bossReady }, sm.emptyStorySave(), factsFrom());
   assert.equal(run.edition, "second-printing");

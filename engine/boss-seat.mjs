@@ -91,7 +91,11 @@ export function withBossSeat(Base, printing) {
       const random = this.randomProfiles(profiles);
       if (Array.isArray(requested) && requested.length) {
         const chosen = requested.map((entry) => typeof entry === "string" ? this.data.byId.get(entry) : entry);
-        chosen.forEach((card, index) => { if (!card || !this.stages[index] || !this.stageFits(card, this.stages[index])) throw new Error(`Boss Profile ${card?.catalogId ?? requested[index]} does not fit ${this.stages[index]?.title ?? `planned stage ${index + 1}`}`); });
+        chosen.forEach((card, index) => {
+          const stage = this.stages[index]?.title ?? `planned stage ${index + 1}`;
+          if (!card) throw new Error(`Boss Profile ${requested[index]} is not dealt in this printing (planned for ${stage})`);
+          if (!this.stages[index] || !this.stageFits(card, this.stages[index])) throw new Error(`Boss Profile ${card.catalogId} does not fit ${stage}`);
+        });
         return chosen;
       }
       // The random ladder covers every stage; a plan keeps the Profiles drawn for its stages.

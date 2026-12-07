@@ -1,15 +1,16 @@
 // Editions (docs/second-printing-plan.md): one engine, two printings of the game.
 // - First Printing: the canonical 597 cards and rules, with none of the v1.7 test modules (no status effects, no
 //   durability, no v1.7 cards or retunes).
-// - Second Printing: the redesigned combat-v3 cards on their own engine (engine/second-printing-game.mjs), which runs
-//   Quick Duel today. A mode it cannot run yet plays the First Printing; the edition policy decides that
-//   (app/edition-policy.ts). The v1.7 "module preview" (First Printing cards with every v1.7 module on) is retired
+// - Second Printing: the redesigned combat-v3 cards on their own engine (engine/second-printing-game.mjs), which plays
+//   the modes in engine/second-printing-modes.mjs (Quick Duel, and Boss fights once their whole ladder runs). A mode it
+//   cannot deal yet plays the First Printing; the edition policy decides that (app/edition-policy.ts). The v1.7 "module preview" (First Printing cards with every v1.7 module on) is retired
 //   (owner decision, Dec 6); older saves played on it still replay, because their table carries its modules.
 // An edition is a data and rules switch recorded in the session setup, so saves, replays, postcards and shared
 // events always rebuild the same game. Which printing a new match deals is decided by the edition policy
 // (app/edition-policy.ts, content/edition-policy.json), never here. The player's pick lives on this device.
 import { useSyncExternalStore } from "react";
 import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
+import { secondPrintingEngineRuns } from "../engine/second-printing-modes.mjs";
 
 export type Edition = "first-printing" | "second-printing";
 export const EDITION_IDS: Edition[] = ["first-printing", "second-printing"];
@@ -40,8 +41,12 @@ export function withEdition<T extends Table>(table: T, edition: Edition): T {
 
 type SetupLike = { edition?: unknown; mode?: string; variant?: unknown; table?: { experiments?: { modules?: string[] }; printing?: unknown } | null };
 
-/** Whether a setup is played by the Second Printing engine: its pack at a mode that engine runs (Quick Duel today). */
-export const playsSecondPrintingPack = (setup: SetupLike) => setup.table?.printing === SECOND_PRINTING_PACK && (setup.mode ?? "quick-duel") === "quick-duel" && !setup.variant;
+/**
+ * Whether a setup is played by the Second Printing engine: its pack at a mode that engine can play
+ * (engine/second-printing-modes.mjs). The engine's own list, not the edition policy: a saved session keeps replaying on
+ * the engine it was played on even if the policy later stops dealing its mode.
+ */
+export const playsSecondPrintingPack = (setup: SetupLike) => setup.table?.printing === SECOND_PRINTING_PACK && secondPrintingEngineRuns(setup.mode ?? "quick-duel") && !setup.variant;
 
 /**
  * The edition a setup was played in. A stamped label wins (older module-preview saves keep theirs). Unlabelled: the

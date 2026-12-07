@@ -5,13 +5,15 @@
 //   effects.json   each card's effect program by catalog ID, exactly as authored
 //   coverage.json  per card: runs, or what blocks it; per type totals; the custom resolvers grouped by shape
 //   manifest.json  source hash, counts, vocabulary
+//   runtime.json   the cards the browser deals (every card that runs, Boss pieces included) and their programs
+//   modes.json     what still keeps each Second Printing engine mode from being dealt (the edition policy reads it)
 // It fails on anything the authoring contract does not allow (unknown trigger, action, target or status) and on
 // duplicate IDs, so a bad batch never reaches the game.  Run: node scripts/build-second-printing.mjs [--check]
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, programReasons } from "../engine/second-printing-game.mjs";
-import { bossReadiness } from "../engine/second-printing-boss.mjs";
+import { secondPrintingReadiness } from "../engine/game-factory.mjs";
 
 const SOURCE = "redesign/combat-v3/published-models.json";
 const CONTRACT = "redesign/combat-v3/authoring-contract.json";
@@ -159,14 +161,15 @@ const sha256 = createHash("sha256").update(sourceText).digest("hex");
 const summary = `Second Printing: ${cards.length} cards, ${Object.keys(effects).length} programs. Runs ${totals.runs}, blocked ${totals.blocked}, unprogrammed ${totals.unprogrammed}, fighters locked ${totals.locked}. ${resolverCards.size} custom resolvers in ${Object.keys(shapes).length} shapes. Source ${sha256.slice(0, 12)}.`;
 if (checkOnly) { console.log(summary); process.exit(0); }
 mkdirSync(OUT, { recursive: true });
-const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify(value, null, name === "coverage.json" || name === "manifest.json" ? 2 : 0)}\n`);
+const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify(value, null, ["coverage.json", "manifest.json", "modes.json"].includes(name) ? 2 : 0)}\n`);
 write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
 write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
 write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, unlockOrder, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
-// The runtime pack the browser plays with: only Market cards, Locations and Learned Combos whose whole program runs
-// (small, imported by the mat), and how Combos are learned and paid for (learned-combos.json, authored by hand). A
+// The runtime pack the browser plays with: only Market cards, Locations, Learned Combos and Boss pieces whose whole
+// program runs (small, imported by the mat), and how Combos are learned and paid for (learned-combos.json, authored by
+// hand). Boss pieces are dealt only to a Boss fight's pools (engine/second-printing-boss.mjs), never to the Market. A
 // Combo's long authoring policy (combo.comboMode) stays out of the pack: no rule reads it.
-const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo"]);
+const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo", "Boss Profile", "Boss Stage", "Boss Attack", "Boss Defense", "Boss Technique"]);
 const running = perCard.filter((card) => card.status === "runs" && DEALT_TYPES.has(card.type)).map((card) => card.catalogId);
 const runtimeCard = (card) => card.combo ? { ...card, combo: Object.fromEntries(Object.entries(card.combo).filter(([key]) => key !== "comboMode")) } : card;
 const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf8"));
@@ -178,8 +181,12 @@ write("statuses.json", statuses);
 const DECK_OF = { Attack: "Technique Deck", Defense: "Technique Deck", Kata: "Technique Deck", Consumable: "Item Deck", Weapon: "Item Deck", Armor: "Item Deck", Gear: "Item Deck", "Reaction Item": "Item Deck", "Learned Combo": "Combo Deck", Location: "Location Deck" };
 write("collectible.json", { schemaVersion: 1, edition: "second-printing", keyPrefix: "SP:", cards: cards.filter((card) => DECK_OF[card.designType] && !card.catalogId.startsWith("DDB-STA-")).map((card) => ({ catalogId: `SP:${card.catalogId}`, sourceCatalogId: card.catalogId, name: card.name, designType: card.designType, deck: DECK_OF[card.designType], edition: "second-printing" })) });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
-// What still keeps a Second Printing Boss fight from being dealt (engine/second-printing-boss.mjs), from the pack as built.
-const bossReasons = bossReadiness(createSecondPrintingData(await loadGameData(), { cards, programs: effects, statuses, learnedCombos }));
+// What still keeps each Second Printing mode from being dealt (engine/game-factory.mjs), from the runtime pack the
+// browser deals. The edition policy (app/edition-policy.ts) deals the First Printing in a mode that still waits.
+const runtimeData = createSecondPrintingData(await loadGameData(), { cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), statuses, learnedCombos });
+const readiness = secondPrintingReadiness(runtimeData);
+write("modes.json", { schemaVersion: 1, edition: "second-printing", source: sha256, waitsFor: readiness });
+const bossReasons = readiness["dojo-drama"];
 // A readable summary next to the JSON, for people following along.
 const table = (rows, head) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${row.join(" | ")} |`)].join("\n");
 writeFileSync(`${OUT}/COVERAGE.md`, [

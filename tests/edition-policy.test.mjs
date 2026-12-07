@@ -22,7 +22,7 @@ test("the switch is off today, and it is the only switch: the policy names the m
   assert.equal(EDITION_POLICY.secondPrintingPlayable, false);
   assert.equal(EDITION_POLICY.mainEdition, "second-printing");
   assert.equal(EDITION_POLICY.libraryEdition, "second-printing");
-  assert.deepEqual(EDITION_POLICY.secondPrintingModes, ["quick-duel"]);
+  assert.deepEqual(EDITION_POLICY.secondPrintingModes, ["quick-duel", "dojo-drama"]);
   for (const activity of ACTIVITIES) assert.ok(["player", "main", "first-printing"].includes(EDITION_POLICY.activities[activity].rule), activity);
 });
 
@@ -73,12 +73,14 @@ test("switch on: the First Printing is the player's only after Clearance Level 5
   assert.equal(playerEdition({ pick: "nonsense", firstPrintingCleared: true }, ON), "second-printing");
 });
 
-test("a mode the Second Printing engine does not run deals the First Printing (the module preview is retired)", () => {
-  for (const mode of ["tag-team", "standard-clash", "dojo-drama"]) {
+test("a mode the Second Printing engine does not run, or that still waits, deals the First Printing (the module preview is retired)", () => {
+  for (const mode of ["tag-team", "standard-clash"]) {
     assert.equal(editionFor("play", newcomer, ON, mode), "first-printing", mode);
     assert.equal(editionForMode("second-printing", mode, ON), "first-printing", mode);
   }
-  assert.equal(editionFor("case", newcomer, ON, "dojo-drama"), "first-printing", "Case Files are Boss Fights");
+  const waiting = { ...ON, secondPrintingWaits: { "dojo-drama": ["a Boss piece that does not run"] } };
+  assert.equal(editionFor("case", newcomer, waiting, "dojo-drama"), "first-printing", "Case Files are Boss Fights, and wait for the ladder");
+  assert.equal(editionFor("case", newcomer, { ...ON, secondPrintingWaits: { "dojo-drama": [] } }, "dojo-drama"), "second-printing");
   assert.equal(editionFor("play", newcomer, ON, "quick-duel"), "second-printing");
   assert.equal(editionForMode("first-printing", "quick-duel", ON), "first-printing");
 });

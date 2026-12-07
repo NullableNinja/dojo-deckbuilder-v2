@@ -1,10 +1,10 @@
 // A browser session around the canonical engine: who sits where, which seats are human, and
 // the full list of decisions taken. Setup + decisions is the whole game, so the same record
 // drives save/resume, rematches and (later) peer-to-peer play. Framework-free on purpose.
-import { createModeGame } from "../engine/game-factory.mjs";
+import { createModeGame, createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { clashData, type EngineCard } from "./clash-engine.ts";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
-import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
+import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import secondPrintingStatuses from "../content/editions/second-printing/statuses.json" with { type: "json" };
 import { applyPosition } from "../engine/positions.mjs";
@@ -106,7 +106,7 @@ function characterFor(catalogId: string, extra: EngineCard[] = []) {
   return card;
 }
 
-/** Quick Duel at a Second Printing table: the redesigned cards that run, on their own engine (app/editions.ts). */
+/** A Second Printing table in a mode its engine plays: the redesigned cards that run, on their own engine (app/editions.ts). */
 export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingPack(setup);
 
 /**
@@ -159,6 +159,42 @@ function secondPrintingData() {
   return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos });
 }
 
+/** Who sits at the table, as both engines read it: each seat's roster, or one fighter per seat. */
+function seatsConfig(setup: SessionSetup) {
+  const seats = setup.rosters?.length ?? setup.fighters.length;
+  return {
+    seed: setup.seed,
+    mode: setup.mode,
+    players: seats,
+    ...(setup.rosters ? { rosters: setup.rosters } : { characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)) }),
+    strategies: Array.from({ length: seats }, () => "balanced"),
+  };
+}
+
+/** A Boss fight's planned Profiles, stages and encounters, when the setup names them. */
+const bossConfig = (setup: SessionSetup) => ({
+  ...(setup.bossProfiles ? { bossProfiles: setup.bossProfiles } : {}),
+  ...(setup.bossStages ? { stagePlan: setup.bossStages } : {}),
+  ...(setup.encounters ? { encounters: setup.encounters } : {}),
+});
+
+/** The First Printing game for a setup (any mode, the Test Arena's variant included). */
+function firstPrintingGame(setup: SessionSetup) {
+  return createModeGame(clashData(), {
+    ...seatsConfig(setup),
+    // The printing is the session's switch, not an engine table option.
+    ...(setup.table ? { table: (({ printing: _printing, ...table }) => table)(setup.table) } : {}),
+    ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
+    ...bossConfig(setup),
+  });
+}
+
+/** The Second Printing game for a setup, in any mode its engine plays (engine/second-printing-modes.mjs). */
+function secondPrintingGame(setup: SessionSetup) {
+  const { experiments: _modules, printing: _printing, ...table } = setup.table ?? {};
+  return createSecondPrintingModeGame(EngineSession.secondPrintingData(), { ...seatsConfig(setup), table, ...bossConfig(setup) });
+}
+
 export function newSeed() {
   return Math.floor(Math.random() * 2 ** 31) || 1;
 }
@@ -176,6 +212,8 @@ export class EngineSession {
   static cardPoolSource: () => string[] | null = () => tableCardPool();
   /** Whether a new table is a career table (the player keeps records and is not in Open Dojo). */
   static careerSource: () => boolean = () => collectionActive();
+  /** The Second Printing game data (the runtime pack). Node tests may hand in other Second Printing data. */
+  static secondPrintingData: () => unknown = secondPrintingData;
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
     // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
@@ -186,27 +224,7 @@ export class EngineSession {
     const assisted = withAllowedAssists(withCardPool(revised, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
     this.setup = { ...assisted, edition: editionOf(setup), tableRevision, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
-    const seats = setup.rosters?.length ?? setup.fighters.length;
-    if (playsSecondPrinting(this.setup)) {
-      const { experiments: _modules, printing: _printing, ...table } = this.setup.table ?? {};
-      this.game = new SecondPrintingGame(secondPrintingData(), { seed: setup.seed, players: 2, characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)), strategies: ["balanced", "balanced"], table }) as unknown as EngineGame;
-      if (setup.position) applyPosition(this.game, setup.position);
-      this.game.advanceAutomaticEvents();
-      return;
-    }
-    this.game = createModeGame(clashData(), {
-      seed: setup.seed,
-      mode: setup.mode,
-      players: seats,
-      ...(setup.rosters ? { rosters: setup.rosters } : { characters: setup.fighters.map((id) => characterFor(id, setup.characterCards)) }),
-      strategies: Array.from({ length: seats }, () => "balanced"),
-      // The printing is the session's switch, not an engine table option.
-      ...(this.setup.table ? { table: (({ printing: _printing, ...table }) => table)(this.setup.table) } : {}),
-      ...(setup.variant === "arena" ? { variant: "arena", arenaEffects } : {}),
-      ...(setup.bossProfiles ? { bossProfiles: setup.bossProfiles } : {}),
-      ...(setup.bossStages ? { stagePlan: setup.bossStages } : {}),
-      ...(setup.encounters ? { encounters: setup.encounters } : {}),
-    }) as unknown as EngineGame;
+    this.game = (playsSecondPrinting(this.setup) ? secondPrintingGame(this.setup) : firstPrintingGame(this.setup)) as unknown as EngineGame;
     if (setup.position) applyPosition(this.game, setup.position);
     this.game.advanceAutomaticEvents();
   }
