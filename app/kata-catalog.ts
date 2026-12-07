@@ -50,14 +50,16 @@ const SECOND_SET = setOf(SECOND_FILE, SECOND_FILE.edition);
 
 /** Every set, First Printing first. Both are always open: a set is never locked behind the other or behind the policy switch. */
 export const KATA_SETS: KataSet[] = [FIRST_SET, SECOND_SET];
-/** The First Printing problems (the Bulletin's featured problem and older callers read these). */
+/** The First Printing problems (older callers read these). */
 export const KATA_PROBLEMS = FIRST_SET.problems;
+/** Every set's problems in one list, First Printing first (the Bulletin's featured problem draws from it). */
+export const KATA_POOL: KataProblem[] = KATA_SETS.flatMap((set) => set.problems);
 
 /** The set of a printing. Every printing has one. */
 export const kataSet = (edition: Edition): KataSet => KATA_SETS.find((set) => set.edition === edition) ?? FIRST_SET;
 
 /** A problem by id, in any set, or null for an id no set files (a problem since retired). */
-export const kataProblemById = (id: string): KataProblem | null => KATA_SETS.flatMap((set) => set.problems).find((problem) => problem.id === id) ?? null;
+export const kataProblemById = (id: string): KataProblem | null => KATA_POOL.find((problem) => problem.id === id) ?? null;
 
 export const formNumeral = (number: number) => ["I", "II", "III", "IV", "V", "VI"][number - 1] ?? String(number);
 

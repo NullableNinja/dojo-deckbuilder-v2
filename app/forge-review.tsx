@@ -57,7 +57,7 @@ export function ForgePerformanceReview({ entry, ledger, onClose }: { entry: Bind
       </> : <p className="forge-hint">{editions ? "No match since you last changed its rules. The older record is under All editions." : "No real match yet. Star it into your Forge Five and it joins the Market in your own matches; the record starts with its first one."}</p>}
       <h3 className="forge-group-title">Pride stamps</h3>
       <StampSheet field={allEditions(ledger, entry.uid)} />
-      <p className="forge-hint">Counted from your own matches on this device: Quick Duel and the other Play formats, career matches, campaign chapters and the Corporate Ladder. Changing a card's rules starts a new record; renaming it or redrawing its art does not.</p>
+      <p className="forge-hint">Counted from your own matches on this device: Quick Duel and the other Play formats, career matches, Story Mode chapters and the Corporate Ladder. Changing a card's rules starts a new record; renaming it or redrawing its art does not.</p>
     </div>
   </DetailModal>;
 }

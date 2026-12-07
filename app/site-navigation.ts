@@ -32,9 +32,9 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
   },
   {
     page: "campaigns",
-    label: "Campaigns",
-    shortLabel: "Campaigns",
-    description: "Every fighter's three-chapter story, and where you left off.",
+    label: "Story Mode",
+    shortLabel: "Story Mode",
+    description: "Every testimony in order: one board, six acts, every fighter's chapters.",
     mobileBottom: false,
     order: 15,
   },
@@ -198,9 +198,9 @@ export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mo
 export type NavigationHub = { id: string; label: string; blurb: string; pages: Exclude<SitePage, "search">[] };
 export const NAVIGATION_HUBS: NavigationHub[] = [
   { id: "today", label: "Today", blurb: "Fresh every day and every week: the same bout, contracts and boss for everyone.", pages: ["daily", "jobs", "review"] },
-  { id: "play", label: "Play", blurb: "Every way to fight: modes, the Corporate Ladder, campaigns and friends.", pages: ["playtest", "campaigns", "fieldtest", "cases", "duel"] },
+  { id: "play", label: "Play", blurb: "Every way to fight: modes, Story Mode, the Corporate Ladder and friends.", pages: ["playtest", "campaigns", "fieldtest", "cases", "duel"] },
   { id: "train", label: "Train", blurb: "Learn the mat, pass the examiners, sharpen it with puzzles.", pages: ["fundamentals", "quickstart", "kata"] },
-  { id: "story", label: "Story", blurb: "The campaigns, the world, and the people in it.", pages: ["campaigns", "story", "personnel"] },
+  { id: "story", label: "Story", blurb: "Story Mode, the world, and the people in it.", pages: ["campaigns", "story", "personnel"] },
   { id: "collection", label: "Collection", blurb: "Your cards, every card, and the workshop.", pages: ["collection", "cards", "forge"] },
   { id: "rules", label: "Rules", blurb: "The rulebook, rulings and every term.", pages: ["rules", "rulings", "glossary"] },
 ];

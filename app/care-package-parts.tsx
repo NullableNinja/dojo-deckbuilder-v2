@@ -1,11 +1,12 @@
-// The Care Package's pieces on screen (app/care-package.ts): the parcel stamp a match wears, the result note, the
-// skippable reveal that opens the pack with the pack-opening ceremony, and Story Mode's one-tap offer.
+// The Care Package's pieces on screen (app/care-package.ts): the parcel stamp a match wears, the parcel mark a pack
+// card wears in hand, the result note, the skippable reveal that opens the pack with the pack-opening ceremony, and
+// Story Mode's one-tap offer.
 // Presentation only; colours come from the Paper-Fu tokens in both themes.
 import type { EngineCard } from "./clash-engine";
 import type { EngineGame } from "./engine-session";
 import type { CardEntry } from "./search";
 import type { UnlockSource } from "./collection";
-import { CARE_PACKAGE_USED, carePackageOf } from "./care-package";
+import { CARE_PACKAGE_USED, carePackageOf, isCarePackageCard } from "./care-package";
 import { CardPicture } from "./mat-parts";
 import { PackCeremony } from "./pack-ceremony";
 import "./care-package.css";
@@ -15,6 +16,17 @@ const STAMP_HINT = "Assist: Care Package. Five Common cards were shuffled into y
 /** The manila parcel stamp a Care Package match wears by its round counter and in its summary. */
 export function CarePackageStamp({ size = "md" }: { size?: "sm" | "md" }) {
   return <span className="care-package-stamp" data-size={size} role="note" aria-label={STAMP_HINT} title={STAMP_HINT}>Care Package</span>;
+}
+
+/**
+ * The parcel mark a Care Package card wears in its corner, in hand on either mat: a little tied box on manila, so it
+ * reads by shape, not colour alone. Decoration only: the card's own label says "Care Package card" (carePackageCardWords).
+ */
+export function CarePackageMark({ card }: { card: object }) {
+  if (!isCarePackageCard(card)) return null;
+  return <span className="care-package-mark" aria-hidden="true">
+    <svg viewBox="0 0 20 20" focusable="false"><path d="M3.5 8h13v9h-13zM2.5 5h15v3h-15zM10 5v12M10 5C8 2 5 2.5 6.5 5M10 5c2-3 5-2.5 3.5 0" /></svg>
+  </span>;
 }
 
 /** The result's line: the match used an assist, so it paid as usual but its win is never a clean one. */
@@ -61,8 +73,8 @@ export function CarePackageReveal({ game, seat, still, onDone }: { game: EngineG
 }
 
 /**
- * Story Mode's offer after a knockout sent the run back to its checkpoint: one tap to take a Care Package for this
- * bout (no by default), one more to change your mind.
+ * Story Mode's offer after a knockout sent the run back to its checkpoint, or on a Spare Uniform retry: one tap to
+ * take a Care Package for this bout (no by default), one more to change your mind.
  */
 export function CarePackageAsk({ accepted, onAccept, onDecline }: { accepted: boolean; onAccept: () => void; onDecline: () => void }) {
   return <div className={`care-package-ask${accepted ? " is-on" : ""}`}>

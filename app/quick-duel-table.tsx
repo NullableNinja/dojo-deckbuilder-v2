@@ -47,8 +47,8 @@ import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
-import { carePackageOf, carePackageOn } from "./care-package";
-import { CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
+import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-package";
+import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -672,7 +672,7 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   };
   const middle = (cards.length - 1) / 2;
   return <section className={`qd-hand${raised ? " is-raised" : ""}${idle ? " is-idle" : ""}${answering ? ` is-answering is-answering--${answering}` : ""}${selectedId ? " has-selection" : ""}`} aria-label="Your hand">
-    <div className="qd-hand-fan-zone" onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)} onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}>
+    <div className="qd-hand-fan-zone" data-pager-ignore="" onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)} onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}>
       <ol className="qd-hand-fan" id="qd-hand-fan" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${heading}`} onKeyDown={moveFocus}>
         {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
           onPress={() => onPress(card)} onInspect={() => onInspect(card)} />)}
@@ -692,13 +692,14 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
   const action = playable && hint ? hint : null;
-  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
   // The fan pose lives on the slot, so the card inside stays free for useCardMotion's draw animation.
   return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
       <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
         <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>
         <span className="qd-hand-card-art"><CardPicture card={card} /></span>
+        <CarePackageMark card={card} />
         {preview && <span className={`qd-hand-card-preview ${previewClass(preview)}`} aria-hidden="true">
           <b><i>{PREVIEW_ICON[preview.tone]}</i>{preview.whose === "opponent" ? "→ " : ""}{preview.headline}</b>
           {/* The numbers behind it read once the card stands up and zooms. */}

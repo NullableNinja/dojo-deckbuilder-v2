@@ -1,12 +1,13 @@
 // The Night Book's contents (docs/story-mode-build-plan.md §5.4), read from the story's save: every scene seen in Story
 // Mode (the cold open, act openers, teases, bridges, special events, Thursday Dinners, Torn Pages, key objects, the
 // act ends, the Interim Rulings filed, the hearing's claims, the victory, the coda and the post-credits), grouped by
-// act and replayable as boxes; the Outtakes (every knockout that ended a run, replayable); and the flags with their
+// act and replayable as boxes; each testimony's own scenes from its dossier (opening, chapters won, ending), for
+// every chapter won on the board or in the retired Campaigns flow; the Outtakes (every knockout that ended a run, replayable); and the flags with their
 // callback lines and tallies. A seen id this module cannot read (an older save's scene with no record of what it
 // showed) is left out rather than guessed. Pure and framework-free.
 import {
-  ACTS, STORY, actById, campaignById, corkItem, shownBoxes, specialEvent, storyCard,
-  type ActId, type Box, type CondFacts,
+  ACTS, CAMPAIGNS, STORY, actById, campaignById, corkItem, shownBoxes, specialEvent, storyCard,
+  type ActId, type Box, type CondFacts, type StoryCampaign,
 } from "./story-mode-data.ts";
 import {
   FINALE, FINALE_SCENES, claimBox, codaDinner, codaPanels, contestBox, finaleRecordLine, finaleRuling, postCreditsBoxes, victoryBoxes,
@@ -51,7 +52,7 @@ function boardEntry(id: string, cond: CondFacts): NightBookEntry | null {
       const exchange = ref?.startsWith("dinner-") ? STORY.thursdayDinner[Number(ref.slice("dinner-".length))] : undefined;
       return exchange ? { ...base, title: `${SPACE_TITLE.dinner} · ${campaign.title}`, boxes: shownBoxes(exchange.lines, cond) } : null;
     }
-    default: return null; // the opening, ending and post-credits are the campaign's own scenes: its sheet replays them
+    default: return null; // the opening, ending and post-credits are the campaign's own scenes: see testimonyScenes
   }
 }
 
@@ -111,8 +112,33 @@ export function nightBookContents(story: StoryProgress, facts: Pick<Facts, "won"
   return NIGHT_BOOK_GROUPS.map((group) => ({ group, entries: all.filter((entry) => entry.group === group) })).filter((group) => group.entries.length);
 }
 
-/** The pages whose campaigns the player finished on the board: their own chapter scenes replay from the campaign sheet. */
-export const chapterScenePages = (story: Pick<StoryProgress, "pagesFiled">) => story.pagesFiled.map((id) => campaignById(id)).filter((campaign) => campaign !== null);
+/**
+ * A testimony's own scenes (the dossier's) that the Night Book replays: its opening, each chapter won (the chapter's
+ * scene and its victory) and its ending with the post-credits. `chapters` are node ids, in the campaign's order.
+ */
+export type TestimonyScenes = { campaign: StoryCampaign; opening: boolean; chapters: string[]; ending: boolean };
+
+/** Whether the board showed a page's opening space (app/story-mode.ts marks it "<page>:opening" as it plays). */
+const openingSeenOnBoard = (story: Pick<StoryProgress, "nightBook">, campaignId: string) =>
+  story.nightBook.seenScenes.includes(`${campaignId}:opening`);
+
+/**
+ * Every testimony with a scene to replay, in story order: a page whose opening the board showed or which it filed, or
+ * a chapter won anywhere (the retired stand-alone Campaigns included), so no chapter scene a player has seen goes
+ * missing. The opening plays before the first chapter, so a chapter won (or the page filed) means it was seen; the
+ * ending and post-credits play once every chapter is won.
+ */
+export function testimonyScenes(story: Pick<StoryProgress, "pagesFiled" | "nightBook">, facts: Pick<Facts, "won" | "complete">): TestimonyScenes[] {
+  return [...CAMPAIGNS].sort((a, b) => a.order - b.order).map((campaign) => {
+    const chapters = campaign.chapters.map((chapter) => chapter.nodeId).filter((node) => facts.won(node));
+    const opening = chapters.length > 0 || story.pagesFiled.includes(campaign.id) || openingSeenOnBoard(story, campaign.id);
+    return { campaign, opening, chapters, ending: facts.complete(campaign.id) };
+  }).filter((entry) => entry.opening || entry.ending);
+}
+
+/** How many scenes the testimonies hold for the Night Book's count: an opening, each chapter won, an ending. */
+export const testimonySceneCount = (list: TestimonyScenes[]) =>
+  list.reduce((sum, entry) => sum + Number(entry.opening) + entry.chapters.length + Number(entry.ending), 0);
 
 // ---------- Outtakes ----------
 

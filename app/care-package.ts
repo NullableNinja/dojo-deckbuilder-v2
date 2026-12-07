@@ -41,6 +41,15 @@ export const carePackageOn = (definition: unknown) => Boolean((definition as { o
 /** A win counts as clean or flawless (a stamp, a clean Kata solve) only when no Care Package was opened. */
 export const countsAsClean = (setup: { table?: TableLike }) => !carePackageUsed(setup);
 
+/** What a screen reader hears for a card that came out of the pack, wherever the card's own label is read. */
+export const CARE_PACKAGE_CARD = "Care Package card";
+
+/** Whether a card instance came out of the Care Package (the engine marks those `openingPack`). */
+export const isCarePackageCard = (card: object) => Boolean((card as { openingPack?: boolean }).openingPack);
+
+/** The words a card's label adds when it came out of the pack: ", Care Package card", or nothing. */
+export const carePackageCardWords = (card: object) => isCarePackageCard(card) ? `, ${CARE_PACKAGE_CARD}` : "";
+
 type PackRecord = { seat: number; cards: { slot: string; catalogId: string; rarity: string }[] };
 type GameLike = { setup?: { openingPacks?: PackRecord[] } };
 

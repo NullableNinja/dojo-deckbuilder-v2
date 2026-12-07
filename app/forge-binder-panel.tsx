@@ -28,7 +28,7 @@ export function ForgeFiveSlots({ binder, slots, onMove, onUnstar }: FiveSlotsPro
   const next = nextSlotLine(slots);
   return <section className="forge-five" aria-labelledby="forge-five-title">
     <h3 id="forge-five-title"><span aria-hidden="true">★ </span>Your Forge Five <small>{slotsLine(five.length, slots)}{next ? ` · ${next}` : ""}</small></h3>
-    <p className="forge-hint">Starred cards join the Market in your own matches: Quick Duel, career matches, campaign chapters and the Corporate Ladder (not Story Mode runs yet). Either side may buy them at the Forge's price, and those matches pay as usual. More slots open as your Clearance Level rises.</p>
+    <p className="forge-hint">Starred cards join the Market in your own matches: Quick Duel, career matches, Story Mode chapters and the Corporate Ladder (not Story Mode runs yet). Either side may buy them at the Forge's price, and those matches pay as usual. More slots open as your Clearance Level rises.</p>
     <ol className="forge-five-slots">
       {slots.levels.map((level, index) => {
         const entry = five[index];

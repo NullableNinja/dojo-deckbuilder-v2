@@ -195,7 +195,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 /* The card you picked stands up over the fan. */
 .phone-mat .pm-stand { position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: min(44vw, 176px); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .phone-mat .pm-stand:active { transition: none; }
-.phone-mat .pm-stand-card { width: 100%; padding: 0; background: var(--pf-surface-raised); border: 3px solid var(--pf-surface-raised); border-radius: 10px; box-shadow: 0 0 0 1.5px var(--pf-ink), 6px 8px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35); touch-action: none; cursor: grab; }
+.phone-mat .pm-stand-card { position: relative; width: 100%; padding: 0; background: var(--pf-surface-raised); border: 3px solid var(--pf-surface-raised); border-radius: 10px; box-shadow: 0 0 0 1.5px var(--pf-ink), 6px 8px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35); touch-action: none; cursor: grab; }
 .phone-mat .pm-stand.is-playable .pm-stand-card { box-shadow: 0 0 0 2.5px var(--pf-action), 6px 8px 0 var(--pf-action-deep), 0 18px 40px rgba(0, 0, 0, .35); }
 .phone-mat .pm-stand.is-ready .pm-stand-card { box-shadow: 0 0 0 4px var(--pf-brass), 6px 8px 0 var(--pf-action-deep), 0 0 34px var(--pf-brass); }
 .phone-mat .pm-stand-card img, .phone-mat .pm-stand-card .native-card-art { display: block; width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 7px; pointer-events: none; }

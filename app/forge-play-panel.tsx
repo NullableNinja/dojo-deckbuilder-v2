@@ -32,7 +32,7 @@ function FiveSlot({ five, onToggleFive }: Pick<PlayPanelProps, "five" | "onToggl
   const label = !five.saved ? "Save this card to star it" : five.inFive ? "★ In your Forge Five" : "☆ Add to my Forge Five";
   return <fieldset className="forge-five-slot-panel">
     <legend>Forge Five <small>{slotsLine(five.filled, five.slots)}</small></legend>
-    <p className="forge-hint">Starred cards join the Market in your own matches: Quick Duel, career matches, campaign chapters and the Corporate Ladder (not Story Mode runs yet). Either side may buy them at the Forge's price, and those matches pay as usual. Shared tables (the Daily Bout, Case Files, friend duels, Kata Problems) never deal them.</p>
+    <p className="forge-hint">Starred cards join the Market in your own matches: Quick Duel, career matches, Story Mode chapters and the Corporate Ladder (not Story Mode runs yet). Either side may buy them at the Forge's price, and those matches pay as usual. Shared tables (the Daily Bout, Case Files, friend duels, Kata Problems) never deal them.</p>
     <button type="button" className={`button forge-wide forge-star-wide${five.inFive ? " is-on" : ""}`} aria-pressed={five.saved ? five.inFive : undefined} aria-disabled={!five.saved || undefined} onClick={onToggleFive}>{label}</button>
     <p className="forge-hint">{next ? `${next}: more slots open as your Clearance Level rises.` : "Every Forge Five slot is open."}{five.on ? "" : " Your Forge Five are switched off on the Play setup."}</p>
     <button type="button" className="button ghost forge-wide" onClick={() => navigate({ page: "playtest" })}>Fight with them: open Play <span aria-hidden="true">→</span></button>

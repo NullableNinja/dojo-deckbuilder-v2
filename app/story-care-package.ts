@@ -1,7 +1,7 @@
-// Story Mode's Care Package offer (owner decision 222). When a knockout sends the player back to the page's last
-// checkpoint, the next bout offers a Care Package (app/care-package.ts): one tap to accept, no by default, and the
-// answer holds for that bout only (its Spare Uniform retries included). Pure; app/story-mode.ts makes the offer on a
-// restart, app/story-bouts.ts reads it when it sets up and files a bout.
+// Story Mode's Care Package offer (owner decisions 222 and 230). When a knockout sends the player back to the page's
+// last checkpoint, the next bout offers a Care Package (app/care-package.ts); so does a Spare Uniform retry of a lost
+// bout. One tap to accept, no by default, and the answer holds for that bout only (its retries included). Pure;
+// app/story-mode.ts makes the offer on a restart, app/story-bouts.ts on a retry and when it sets up and files a bout.
 import type { CarePackageOffer, StoryRun } from "./story-mode-types.ts";
 
 /** The offer a restart from the checkpoint makes: for whichever bout comes next, not yet accepted. */
@@ -33,7 +33,9 @@ export function declineCarePackage(run: StoryRun): StoryRun {
 }
 
 /**
- * The offer a Spare Uniform retry of the same bout keeps (accepted or not): it was for that bout. Any other filed
- * result spends it, so the next bout plays without one.
+ * The offer a Spare Uniform retry of the bout waiting now carries: the answer already given for that bout (accepted or
+ * not), else a fresh offer for it, not yet accepted. Any other filed result spends the offer, so the next bout plays
+ * without one.
  */
-export const carePackageForRetry = (run: StoryRun): CarePackageOffer | undefined => carePackageOffered(run) ? run.carePackage : undefined;
+export const carePackageForRetry = (run: StoryRun): CarePackageOffer | undefined =>
+  carePackageOffered(run) ? run.carePackage : pendingBout(run) ? { spaceId: pendingBout(run), accepted: false } : undefined;

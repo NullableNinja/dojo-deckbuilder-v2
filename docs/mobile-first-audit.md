@@ -172,16 +172,23 @@ Rules for interstitials:
 |---|---|
 | Post-game | Result → Incident Report → Sensei's Review (built; see decision 200) |
 | Personnel File | One page per section (built; see decision 200) |
-| Campaign stops, Case Files, Ladder floors, Fundamentals exams, Kata Forms | One page per stop, with its start button pinned |
-| Quick Start | A 9-step stepper |
+| Case Files | One page per case (built: tabs say Open, Closed or Sealed) |
+| Campaign stops, Ladder floors, Fundamentals exams, Kata Forms | One page per stop, with its start button pinned (Fundamentals built) |
+| Quick Start | A stepper (built) |
 | Settings, Collection, Card Library | Swipe added (built) |
-| Card inspector | Swipe between cards |
+| Card inspector | One page per section of the card: Rules, Breakdown, Field data, More (built); ← → and Previous/Next still move between cards |
+| The Backstory (#story) | One chapter per page; the contents card is the chapter tabs (built) |
 
 **Component spec**, implemented as `app/page-tabs.tsx` `PageTabs`, `usePager` and `PagerSteps`, with
 `app/pager-swipe.ts`:
 - **Structure:** tablist plus tabpanel, with ‹ › 44 px buttons and a page counter.
 - **Swipe:** `touch-action: pan-y`. A page turns on a swipe over 50 px, or a quick flick, when the movement is mostly
   sideways (1.5×). Edge gestures (24 px) and `[data-pager-ignore]` areas are left alone.
+- **Trackpad (desktop):** a two-finger sideways swipe turns one page: wheel events gather into one gesture until they
+  go quiet (220 ms), turn once past 80 px, never when mostly vertical, never over inputs, `[data-pager-ignore]` or
+  anything that scrolls sideways. Mouse drags never turn pages.
+- **Counter:** the ‹ n of N › buttons show at every width from 5 pages: beside the tabs on wide screens, a row of
+  their own on narrow ones.
 - **Focus and announcements:** focus moves to the new page, and "Page 2 of 5, Record" is announced politely.
 - **Motion:** a transform-only slide under 220 ms, with none under reduced motion.
 - **Themes:** tokens only.

@@ -19,10 +19,11 @@ In flight (Dec 7):
 - Card unlocks round 2: choice cards and Learned Combos.
 
 Backlog:
-- **Retire the Campaigns.** Story Mode replaces them. Remove the stand-alone campaign flow (the Campaigns list and
-  fighter sheets, "Continue your campaign" on Home and Play, the Personnel campaign entry points). `#campaigns` and
-  every old campaign link lead to Story Mode; chapter scenes stay replayable from Story Mode's Night Book. Existing
-  saves keep every chapter won (Story Mode already reads them). The chapter runner stays as Story Mode's machinery.
+- ~~**Retire the Campaigns.**~~ Done (Dec 7, branch retire-campaigns). The Campaigns list, fighter sheets and
+  "Continue your campaign" are gone; `#campaigns` and `#campaigns/<fighterId>` lead to Story Mode (the fighter's act
+  when it is open); Home and Play offer Story Mode; the Personnel File's Story tab shows the fighter's chapters and
+  opens their act; the Night Book replays every testimony scene seen, old-flow chapters included. Saves keep every
+  chapter won and every record it opened. The chapter runner stays as Story Mode's machinery.
 - Story Mode v1 loose ends: the board clipped at the right edge; unwritten draft items (Corkboard, Dummy lines,
   finale lines); Office Incidents for Act I and more for Acts V and VI; Torn Pages for Acts III and IV; confirm key
   object placements against the rewritten scripts; Parry's bridge overlap (owner may reword story-mode.md row 1).
@@ -31,6 +32,20 @@ Backlog:
 - Tablet portrait mat; mobile cramped pages; the site consistency audit.
 - The Department Bulletin's featured Kata problem draws from both printings.
 - Durability follow-ups: name ("Durability" or "Wear and Tear"), price cap (strict 7/8 today), Gear rider pricing.
+
+- **Your avatar and token on the roguelike boards (owner, Dec 7):** "the player should be able to choose an avatar and a
+  token that can be used for the roguelike." The profile avatar already exists (Settings → You); add a chosen board
+  token (the piece that hops along Story Mode's board and the Corporate Ladder's path map), a few to start and more as
+  cosmetics on the Clearance Level track, with the avatar shown on the run panel. Presentation only.
+- **Fighter progression, design proposal first (owner, Dec 7):** "there's no progression for them. They start fresh
+  every round. Shouldn't there be something for completing the campaign? Maybe the characters get a new permanent
+  ability after completing the campaign, or maybe they increase their stats a little bit." Proposal to write for the
+  owner: finishing a fighter's three Story Mode chapters earns that fighter a Field Commendation, a permanent, small,
+  priced upgrade chosen from two or three options (a signature card added to their starting deck, +1 max HP, or a
+  second registered ability), shown on the Personnel File and the fighter's card. It applies in the player's own
+  matches (like the Forge Five), never in shared tables, so the Daily Bout, Kata Problems and duels with friends stay
+  even. It shares its rules and pricing with the Forge's card enhancement idea (parked below), so fighters and cards
+  level up the same way. Build after the owner picks the shape.
 
 ## Phase 2: every Second Printing card works, in every mode
 
@@ -61,4 +76,29 @@ Goal: "at least 100% better in every possible way", the penultimate way to play.
 - Auto-battle, building on the Corporate Ladder's auto-battle code and going further.
 - Stop any battle at any point and take over by hand.
 - Fully Second Printing.
+- **The paper map (owner, Dec 7):** "a paper map where it stamps the levels that you complete and you hop over the ones
+  that you go past. It would have a pop-up window that shows you the battle that you can then drill into and go into
+  the battle and take over. Other events would also be in that same pop-up style window, hopefully fully animated."
+  So: one hand-drawn paper map per act; your piece hops space to space; finished spaces get an ink stamp, skipped ones
+  stay unstamped; every space opens the same pop-up card (a battle preview with the fighters, the opponent's deck
+  and what you could win, then "Watch" or "Take over"; events, shops and story beats in the same frame), animated,
+  with a reduced-motion version.
 A design phase (with measurable before/after targets, as with the Card Forge scorecard) comes first.
+
+## Parked ideas (owner, not yet scheduled)
+
+### The Forge as a workshop for enhancing cards (Dec 7)
+Owner: "Maybe the forge should be used for more than just making cards… enhancing cards. Maybe we should add the ability
+to level up or further refine other cards from the game permanently. This would of course have to be a rare resource,
+maybe something that you only get a couple of from the campaign or from just leveling up in general. This could be
+another monetization thing for when we turn it into a mobile game, but it's also a way that we could allow users to take
+some of their favorite cards and make them even better."
+Notes for the design pass (Claude):
+- A rare material (working name "Refinement Stamp") earned from Story Mode milestones and Clearance Levels, like Forge
+  slots; a refinement is a small, priced step on one card the player owns (for example +1 to a stat, a rider, a Quality
+  step), using the same pricing rules as the card writing guidelines so a refined card stays honest about its cost.
+- Refined cards follow the Forge Five's fairness rule: they count in the player's own matches, never in shared tables
+  (Daily Bout, Weekly Incident, Quarterly Review, Case Files, Kata Problems, friend and online duels).
+- Monetization: if it is ever sold, sell time or cosmetics (the look of a refined card), not power that reaches other
+  players; power stays earned in play. Decide before any store exists.
+- Fits after the Second Printing cut-over (Phase 3), alongside or after Story Mode v2, which can award the material.

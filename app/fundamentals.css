@@ -7,8 +7,8 @@
 
 /* ---------- The folder: manila index tabs over the folder's back ---------- */
 .exam-file { --file-edge: color-mix(in srgb, var(--pf-manila-ink) 40%, transparent); scroll-margin-top: 92px; }
-/* The ‹ n of 5 › counter (touch, narrow windows) sits above the tabs, so the tabs stay attached to the folder. */
-.exam-file .page-tabs-bar { display: flex; flex-direction: column; }
+/* The ‹ n of 5 › counter sits above the tabs (at the right on wide screens), so the tabs stay attached to the folder. */
+.exam-file .page-tabs-bar { display: flex; flex-direction: column; align-items: stretch; }
 .exam-file .page-tabs-pager { order: -1; }
 .exam-file .page-tabs { gap: 4px; margin-bottom: -2px; padding: 0 8px; }
 .exam-file .page-tabs button { color: var(--pf-manila-ink); background: color-mix(in srgb, var(--pf-manila-deep) 40%, var(--pf-manila)); border: 1.5px solid var(--file-edge); border-bottom: 0; border-radius: 6px 14px 0 0; }

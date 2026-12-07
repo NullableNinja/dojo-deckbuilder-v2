@@ -1,7 +1,7 @@
 // Personnel Files (#personnel): a manila folder for every fighter, now with the Living Dojo behind it (LD-05).
 // Each file has tabs: the public profile and biography, the match record and seals, relationships with overheard
-// exchanges, the fighter's three-chapter campaign (the shared app/campaign-panel.tsx; every campaign also has its
-// own home at #campaigns), classified records (sealed until the campaign, then the Gold Seal), and the cases and
+// exchanges, the fighter's chapters in Story Mode (app/personnel-story.tsx: read-only, they are played on the Story Mode
+// board), classified records (sealed until every chapter is won, then the Gold Seal), and the cases and
 // cards that mention them. Under the cabinet sits the Investigation Archive. Dossiers load
 // when a file is opened; locked text is never put on the page, so it cannot be found by search or hover.
 import { PagerSteps, usePager } from "./page-tabs";
@@ -20,7 +20,7 @@ import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
-import { CampaignPanel } from "./campaign-panel";
+import { StoryPanel, storyPlace } from "./personnel-story";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
 
@@ -44,16 +44,22 @@ const factsFor = (save: LivingSave, personnel: Personnel, jobs: JobProgress = re
   mastered: (id) => Boolean(sealsFor(personnel.fighters[id]).find((seal) => seal.id === "gold")?.earned),
 });
 
+/** The file's Story button: where the fighter's chapters are played now (their act in Story Mode). */
+function storyButtonLabel(fighterId: string, done: boolean) {
+  const place = storyPlace(fighterId);
+  return `${place ? `Story Mode: Act ${place.act}` : "Story Mode"}${done ? " ✓" : ""}`;
+}
+
 function SealRow({ record }: { record: FighterRecord | undefined }) {
   return <ul className="personnel-seals" aria-label="Mastery seals">{sealsFor(record).map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`} title={`${seal.name}: ${seal.need}`}><span aria-hidden="true">{seal.earned ? "★" : ""}</span><span className="sr-only">{seal.name} {seal.earned ? "earned" : `${Math.round(seal.progress * 100)}%`}</span></li>)}</ul>;
 }
 
 // ---------- Tabs ----------
 
-type TabId = "profile" | "record" | "relationships" | "campaign" | "classified" | "cases";
+type TabId = "profile" | "record" | "relationships" | "story" | "classified" | "cases";
 const TABS: { id: TabId; label: string }[] = [
   { id: "profile", label: "Profile" }, { id: "record", label: "Record" }, { id: "relationships", label: "Relationships" },
-  { id: "campaign", label: "Campaign" }, { id: "classified", label: "Classified" }, { id: "cases", label: "Cases & lore" },
+  { id: "story", label: "Story" }, { id: "classified", label: "Classified" }, { id: "cases", label: "Cases & lore" },
 ];
 
 const TAB_LABELS = TABS.map((entry) => entry.label);
@@ -165,7 +171,7 @@ function CasesPanel({ dossier, facts, onOpenCase }: { dossier: Dossier; facts: F
   return <div className="personnel-panel-grid">
     <div>
       <h3>Case files</h3>
-      {archive === undefined ? <p className="personnel-empty">Pulling the files…</p> : files.length ? <ul className="personnel-case-links">{files.map((file) => { const access = caseAccess(file, facts); return <li key={file.id}><button type="button" onClick={() => onOpenCase(file.id)}><b>{file.title}</b><small>{access === "open" ? "Report open" : access === "teaser" ? "Partly declassified" : `Sealed · ${file.fighters.length} campaigns`}</small></button></li>; })}</ul> : <p className="personnel-empty">No case mentions this fighter.</p>}
+      {archive === undefined ? <p className="personnel-empty">Pulling the files…</p> : files.length ? <ul className="personnel-case-links">{files.map((file) => { const access = caseAccess(file, facts); return <li key={file.id}><button type="button" onClick={() => onOpenCase(file.id)}><b>{file.title}</b><small>{access === "open" ? "Report open" : access === "teaser" ? "Partly declassified" : `Sealed · ${file.fighters.length} fighters`}</small></button></li>; })}</ul> : <p className="personnel-empty">No case mentions this fighter.</p>}
     </div>
     <div>
       <h3>In the Card Library</h3>
@@ -187,14 +193,14 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
   const entry = livingEntry(fighter.catalogId);
   const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
   const openRecords = dossier ? dossier.profile.classified.filter((item) => recordOpen(item, fighter.catalogId, facts)).length : 0;
-  const badges: Partial<Record<TabId, string>> = { campaign: campaignDone(save, fighter.catalogId) ? "✓" : `${won}/${entry?.nodes ?? 3}`, classified: dossier ? `${openRecords}/${dossier.profile.classified.length}` : undefined, relationships: entry ? String(entry.relationships) : undefined };
+  const badges: Partial<Record<TabId, string>> = { story: campaignDone(save, fighter.catalogId) ? "✓" : `${won}/${entry?.nodes ?? 3}`, classified: dossier ? `${openRecords}/${dossier.profile.classified.length}` : undefined, relationships: entry ? String(entry.relationships) : undefined };
   let panel: ReactNode = null;
   if (dossier === undefined) panel = <p className="personnel-empty" role="status">Pulling the file from the cabinet…</p>;
   else if (dossier === null) panel = tab === "record" ? <RecordPanel fighter={fighter} record={record} /> : <p className="personnel-empty">This part of the file has not been filed yet.</p>;
   else panel = tab === "profile" ? <ProfilePanel fighter={fighter} dossier={dossier} onOpen={onOpen} />
     : tab === "record" ? <RecordPanel fighter={fighter} record={record} />
     : tab === "relationships" ? <RelationshipsPanel dossier={dossier} onOpen={onOpen} />
-    : tab === "campaign" ? <><CampaignPanel dossier={dossier} save={save} /><p className="personnel-campaign-more"><button type="button" className="text-link" onClick={() => navigate({ page: "campaigns" })}>All campaigns <span aria-hidden="true">→</span></button></p></>
+    : tab === "story" ? <StoryPanel dossier={dossier} save={save} />
     : tab === "classified" ? <ClassifiedPanel dossier={dossier} facts={facts} />
     : <CasesPanel dossier={dossier} facts={facts} onOpenCase={onOpenCase} />;
   const stats: [string, string][] = [
@@ -202,7 +208,7 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
     ["Wins", record?.matches ? `${record.wins} · ${Math.round((record.wins / record.matches) * 100)}%` : "0"],
     ["Biggest hit", record?.biggest ? String(record.biggest) : "—"],
     ["Seals", `${seals.filter((seal) => seal.earned).length}/${seals.length}`],
-    ...(dossier?.campaign ? [["Campaign", campaignDone(save, fighter.catalogId) ? "Complete" : `${won}/${entry?.nodes ?? 3}`] as [string, string]] : []),
+    ...(dossier?.campaign ? [["Chapters", campaignDone(save, fighter.catalogId) ? "Complete" : `${won}/${entry?.nodes ?? 3}`] as [string, string]] : []),
   ];
   // An open manila folder: the inside of the front cover on the left (the clipped photo, the seals, what you can do),
   // the record sheet lying on the back cover on the right, with index dividers for its sections.
@@ -220,7 +226,7 @@ function FileDetail({ fighter, record, save, facts, onClose, onOpen, onOpenCase,
         <p className="pf-file-number"><span>File no.</span> {fighter.catalogId}</p>
         <div className="pf-open-actions">
           <button type="button" className="button primary" onClick={() => fightAs(fighter)}>Fight as {fighter.name.split(",")[0]} <span aria-hidden="true">→</span></button>
-          {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("campaign")}>{campaignDone(save, fighter.catalogId) ? "Campaign complete ✓" : won ? `Continue the campaign (${won}/3)` : "Start the campaign"}</button>}
+          {dossier?.campaign && <button type="button" className="button ghost" onClick={() => setTab("story")}>{storyButtonLabel(fighter.catalogId, campaignDone(save, fighter.catalogId))}</button>}
           <button type="button" className="button ghost" onClick={() => navigate({ page: "cards", cardId: fighter.catalogId })}>See the card</button>
         </div>
       </aside>
@@ -329,7 +335,7 @@ function CaseRecord({ file, access, focused }: { file: CaseFile; access: "sealed
   useEffect(() => { if (focused) { ref.current?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); ref.current?.focus({ preventScroll: true }); } }, [focused]);
   return <article ref={ref} id={`case-${file.id}`} className={`archive-case is-${access}${focused ? " is-focused" : ""}`} tabIndex={-1} aria-labelledby={`case-${file.id}-title`}>
     <header><span className="archive-case-stamp">{access === "open" ? "Declassified" : access === "teaser" ? "Partial" : "Sealed"}</span><h3 id={`case-${file.id}-title`}>{file.title}</h3><small>{file.fighters.map(nameOf).join(" · ")}</small></header>
-    {access === "sealed" && <p className="personnel-redacted"><b>Complete any of these fighters' campaigns to see what this case is about.</b></p>}
+    {access === "sealed" && <p className="personnel-redacted"><b>Win all of any one of these fighters' chapters in Story Mode to see what this case is about.</b></p>}
     {access !== "sealed" && <>
       <p>{file.teaser}</p>
       {file.evidence && <p className="archive-evidence"><b>Evidence on file:</b> {file.evidence}</p>}
@@ -350,7 +356,7 @@ function InvestigationArchive({ facts, focus }: { facts: Facts; focus: string | 
   if (!archive) return null;
   const counts = archive.caseFiles.reduce((sum, file) => { sum[caseAccess(file, facts)] += 1; return sum; }, { sealed: 0, teaser: 0, open: 0 });
   return <section className="archive" aria-labelledby="archive-title">
-    <header><span className="eyebrow">Incidents the Department would rather not discuss</span><h2 id="archive-title">Investigation Archive</h2><p>Each case touches several fighters. Finishing one of their campaigns declassifies part of the file; finishing all of them opens the report. {counts.open} open · {counts.teaser} partial · {counts.sealed} sealed.</p></header>
+    <header><span className="eyebrow">Incidents the Department would rather not discuss</span><h2 id="archive-title">Investigation Archive</h2><p>Each case touches several fighters. Winning all of one fighter's chapters in Story Mode declassifies part of the file; all of theirs opens the report. {counts.open} open · {counts.teaser} partial · {counts.sealed} sealed.</p></header>
     <div className="archive-cases">{archive.caseFiles.map((file) => <CaseRecord key={file.id} file={file} access={caseAccess(file, facts)} focused={focus === file.id} />)}</div>
     {archive.supportingCast.length > 0 && <details className="archive-cast"><summary>Off-screen personnel <small>never on the mat</small></summary><ul>{archive.supportingCast.map((person) => <li key={person.id}><b>{person.name}</b> <span>{person.role}</span> <em>“{person.sample}”</em></li>)}</ul></details>}
   </section>;
@@ -378,7 +384,7 @@ export default function PersonnelPage() {
     setOpen(id);
   };
   return <main className="page-shell shell personnel-page" aria-labelledby="personnel-title">
-    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and a three-fight campaign of their own. Play them to build their record and earn Bronze, Silver and Gold seals; finish their campaign to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} campaigns · {played.length} on file · {sealsEarned} seals</span></div></header>
+    <header className="page-hero"><div><span className="eyebrow">Human resources · strictly confidential</span><h1 id="personnel-title">Personnel Files</h1><HeroIntro>Every fighter has a file: who they are, who they argue with, and three chapters of their own in Story Mode. Play them to build their record and earn Bronze, Silver and Gold seals; win all of their chapters to open the classified pages.</HeroIntro></div><div className="page-hero-tally"><b>{campaigns}</b><span>of {FIGHTERS.length} stories filed · {played.length} on file · {sealsEarned} seals</span></div></header>
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { setOpen(null); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
@@ -388,12 +394,12 @@ export default function PersonnelPage() {
       const done = campaignDone(save, fighter.catalogId);
       // A hanging folder: the back panel with its tab (tabs staggered left, middle, right like a real drawer), the
       // record sheet with the clipped photo peeking out, and the front panel with its typed label.
-      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} style={{ "--tab-slot": index % 3 } as CSSProperties} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Campaign ${done ? "complete" : `${won} of 3`}.`}>
+      return <li key={fighter.catalogId}><button type="button" className={`personnel-folder${record?.matches ? "" : " is-empty"}${open === fighter.catalogId ? " is-lifted" : ""}`} style={{ "--tab-slot": index % 3 } as CSSProperties} onClick={(event) => openFile(fighter.catalogId, event.currentTarget)} aria-haspopup="dialog" aria-label={`${fighter.name}: ${record?.matches ? `${record.wins} wins in ${record.matches} matches` : "no record on file"}. Chapters ${done ? "all won" : `${won} of 3 won`}.`}>
         <span className="personnel-folder-back" aria-hidden="true"><span className="personnel-folder-tab">{fighter.name.split(",")[0]}</span></span>
         <span className="personnel-folder-sheet" aria-hidden="true"><i className="pf-clip" /><img src={fighterIllustrationUrl(fighter)} alt="" loading="lazy" decoding="async" /></span>
         <span className="personnel-folder-front" aria-hidden="true">
           <span className="personnel-folder-label">File {fighter.catalogId.slice(-3)}<span className="personnel-folder-record"> · {record?.matches ? `${record.wins}–${record.matches - record.wins}` : "no record"}</span></span>
-          <span className="personnel-folder-foot"><SealRow record={record} /><span className={`personnel-folder-campaign${done ? " is-done" : ""}`}>{done ? "Campaign ✓" : won ? `Campaign ${won}/3` : "Campaign"}</span></span>
+          <span className="personnel-folder-foot"><SealRow record={record} /><span className={`personnel-folder-chapters${done ? " is-done" : ""}`}>{done ? "Chapters ✓" : `Chapters ${won}/3`}</span></span>
         </span>
       </button></li>;
     })}</ol>

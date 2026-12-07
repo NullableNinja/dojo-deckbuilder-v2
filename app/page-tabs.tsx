@@ -1,12 +1,13 @@
 // Page tabs: index-divider tabs over one panel, for pages that would otherwise stack many sections in one long scroll
-// (Settings, Collection, the Card Library, the Personnel File, the match result). It is also a pager, the app's
-// left/right movement between sections: swipe the panel sideways (app/pager-swipe.ts decides), or use the ‹ › buttons
-// beside the "2 of 5" counter. Arrow keys, Home and End move between tabs. A turn by swipe or button moves focus to
-// the new panel and is announced politely; reduced motion turns pages without the slide. Inactive pages are never
-// rendered, so the screen reader and the Tab key only meet the current one. The chosen tab can be remembered. A page
-// can also turn itself (`advance`: The Fundamentals moving on to the next exam after a pass).
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { swipeDirection, turnPage } from "./pager-swipe";
+// (Settings, Collection, the Card Library, the Personnel File, the match result, Case Files, the card inspector). It is
+// also a pager, the app's left/right movement between sections: swipe the panel sideways on a touch screen, swipe two
+// fingers sideways on a trackpad (app/pager-swipe.ts decides both), or use the ‹ › buttons beside the "2 of 5" counter.
+// Arrow keys, Home and End move between tabs. A turn by swipe or button moves focus to the new panel and is announced
+// politely; reduced motion turns pages without the slide. Inactive pages are never rendered, so the screen reader and
+// the Tab key only meet the current one. The chosen tab can be remembered. A page can also turn itself (`advance`: The
+// Fundamentals moving on to the next exam after a pass).
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { keyedTab, NO_WHEEL_GESTURE, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
@@ -24,36 +25,105 @@ export function usePageTab<T extends string>(tabs: PageTab<T>[], storageKey?: st
 
 type Start = { x: number; y: number; at: number; ignored: boolean; pointer: number };
 
+/** Places that own their own drags or text: a swipe or a trackpad gesture that starts there never turns the page. */
+const OWNS_DRAGS = "[data-pager-ignore], input, textarea, select, [contenteditable=true]";
+/** Marks every pager's panel, so a gesture is only ever handled by the innermost pager it starts in. */
+const PANEL_MARK = "data-pager-panel";
+
 /**
- * The pager behaviour on its own, for tab rows that keep their own look (the Personnel File): swipe handlers for the
- * panel, the slide class, the live announcement and `turnTo`. `labels` are the page names, in order.
+ * True when a gesture starting at `target` is not this pager's to take: it starts in a pager nested inside this one,
+ * in a dialog portalled out of the panel (React still bubbles its pointer events here), or somewhere inside the panel
+ * that owns its own drags or text.
+ */
+function belongsElsewhere(target: Element, panel: Element) {
+  if (target.closest(`[${PANEL_MARK}]`) !== panel) return true;
+  const owner = target.closest(OWNS_DRAGS);
+  return Boolean(owner && panel.contains(owner));
+}
+
+/** True when something between `target` and the panel scrolls sideways itself (a tab strip, a table, a carousel). */
+function scrollsSideways(target: Element, panel: Element) {
+  for (let node: Element | null = target; node && node !== panel; node = node.parentElement) {
+    const { overflowX } = getComputedStyle(node);
+    if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth + 1) return true;
+  }
+  return false;
+}
+
+/** The top edge of the nearest box that scrolls `element` vertically (the viewport's, 0, when the page scrolls). */
+function scrollerTop(element: Element) {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight) return Math.max(0, node.getBoundingClientRect().top);
+  }
+  return 0;
+}
+
+/**
+ * Two-finger trackpad swipes over the panel: a ref callback that listens for wheel events on it (not passive, so the
+ * pager can keep a sideways swipe from also being the browser's back/forward gesture) and calls `onTurn` with +1 or -1
+ * once per swipe. The gesture survives the panel being replaced by the next page.
+ */
+function useTrackpadSwipe(onTurn: (direction: -1 | 1) => void, enabled: boolean) {
+  const gesture = useRef(NO_WHEEL_GESTURE);
+  const latest = useRef({ onTurn, enabled });
+  latest.current = { onTurn, enabled };
+  return useCallback((panel: HTMLDivElement) => {
+    const onWheel = (event: WheelEvent) => {
+      if (!latest.current.enabled) return;
+      const target = event.target as Element;
+      const ignored = startsGesture(gesture.current, event.timeStamp) && (event.ctrlKey || belongsElsewhere(target, panel) || scrollsSideways(target, panel));
+      const step = wheelTurn(gesture.current, { deltaX: wheelPixels(event.deltaX, event.deltaMode, window.innerWidth), deltaY: wheelPixels(event.deltaY, event.deltaMode, window.innerHeight), at: event.timeStamp, ignored });
+      gesture.current = step.gesture;
+      if (step.claimed) event.preventDefault();
+      if (step.direction) latest.current.onTurn(step.direction);
+    };
+    panel.addEventListener("wheel", onWheel, { passive: false });
+    return () => panel.removeEventListener("wheel", onWheel);
+  }, []);
+}
+
+/**
+ * The pager behaviour on its own, for tab rows that keep their own look (the Personnel File, the Backstory): touch and
+ * trackpad swipes on the panel, the slide class, the live announcement and `turnTo`. `labels` are the page names, in
+ * order.
  */
 export function usePager({ labels, at, onTurn, enabled = true }: { labels: string[]; at: number; onTurn: (index: number) => void; enabled?: boolean }) {
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const start = useRef<Start | null>(null);
   const [slide, setSlide] = useState<"" | "from-left" | "from-right">("");
   const [announce, setAnnounce] = useState("");
+  const focusOnArrival = useRef(false);
   /** Turns to `index`; `announcement` replaces the plain "Page 2 of 5, Alice" when the page has more to say. */
   const turnTo = (index: number, focusPanel: boolean, announcement?: string) => {
     if (index === at || index < 0 || index >= labels.length) return;
     setSlide(prefersReducedMotion() ? "" : index > at ? "from-right" : "from-left");
+    focusOnArrival.current = focusPanel;
     onTurn(index);
     setAnnounce(announcement ?? `Page ${index + 1} of ${labels.length}, ${labels[index]}`);
-    // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it.
-    if (focusPanel) window.requestAnimationFrame(() => {
-      const panel = panelRef.current;
-      if (!panel) return;
-      const covered = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0; // room taken by sticky headers above it
-      if (panel.getBoundingClientRect().top < covered) panel.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      panel.focus({ preventScroll: true });
-    });
   };
+  // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it,
+  // once the new page is on screen: a turn from a native event (the trackpad's wheel) or from an effect can render
+  // after the next frame, and focusing the outgoing page would drop focus to the document body when it is removed.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!focusOnArrival.current || !panel) return;
+    focusOnArrival.current = false;
+    const covered = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0; // room taken by sticky headers above it
+    if (panel.getBoundingClientRect().top < scrollerTop(panel) + covered) panel.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    panel.focus({ preventScroll: true });
+  }, [at]);
+  const listenForTrackpad = useTrackpadSwipe((direction) => turnTo(turnPage(at, direction, labels.length), true), enabled);
   const panelProps = {
-    ref: panelRef,
+    [PANEL_MARK]: "",
+    ref: useCallback((panel: HTMLDivElement) => {
+      panelRef.current = panel;
+      const stopListening = listenForTrackpad(panel);
+      return () => { stopListening(); if (panelRef.current === panel) panelRef.current = null; };
+    }, [listenForTrackpad]),
     onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
       if (!enabled || event.pointerType === "mouse" || !event.isPrimary) return;
-      const target = event.target as Element;
-      start.current = { x: event.clientX, y: event.clientY, at: event.timeStamp, pointer: event.pointerId, ignored: Boolean(target.closest("[data-pager-ignore], input, textarea, select, [contenteditable=true]")) };
+      start.current = { x: event.clientX, y: event.clientY, at: event.timeStamp, pointer: event.pointerId, ignored: belongsElsewhere(event.target as Element, event.currentTarget) };
     },
     onPointerUp: (event: PointerEvent<HTMLDivElement>) => {
       const begun = start.current;
@@ -69,8 +139,8 @@ export function usePager({ labels, at, onTurn, enabled = true }: { labels: strin
 }
 
 /**
- * The ‹ 2 of 5 › buttons. Shown on touch screens and narrow windows (CSS), and only from `minPages` pages: with fewer,
- * every tab fits on one row and already says where you are, so the row would only cost height (swipe still works).
+ * The ‹ 2 of 5 › buttons, at every width (beside the tabs on wide screens, a row of their own on narrow ones), from
+ * `minPages` pages: with fewer, every tab fits on one row and already says where you are (swipes still work).
  */
 export function PagerSteps({ labels, at, onStep, minPages = 5 }: { labels: string[]; at: number; onStep: (index: number) => void; minPages?: number }) {
   if (labels.length < Math.max(2, minPages)) return null;
@@ -105,7 +175,7 @@ export function PageTabs<T extends string>({ id, label, tabs, value, onChange, c
   // Turns once per request (a new `advance` object), whatever else re-renders.
   useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const next = event.key === "ArrowRight" ? (at + 1) % tabs.length : event.key === "ArrowLeft" ? (at - 1 + tabs.length) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
+    const next = keyedTab(event.key, at, tabs.length);
     if (next < 0) return;
     event.preventDefault();
     turnTo(next, false);

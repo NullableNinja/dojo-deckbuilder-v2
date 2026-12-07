@@ -1,5 +1,5 @@
 // The Forge Five: the player's favourite forged cards, added to the Market in their own matches against the computer
-// (Quick Duel and the other Play formats, career matches, Personnel sparring, campaign chapters and the Corporate Ladder; Story Mode runs sit them out for now).
+// (Quick Duel and the other Play formats, career matches, Personnel sparring, Story Mode chapters and the Corporate Ladder; Story Mode runs sit them out for now).
 // Either side may buy them at the Forge's price, and those matches pay as usual. Shared and competitive tables never
 // get them. Which activities do is data (content/card-forge.json `forgeFive`), and so is how many slots the player has:
 // slot 1 from the start and more as Clearance Level rewards (content/packs.json `forge-slot`). The binder may hold any

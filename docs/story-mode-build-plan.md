@@ -588,6 +588,10 @@ Goal: Acts I-VI playable inside `#campaigns/story`, mobile first, both themes, k
 
 ### 4.2 Routing
 
+> Superseded (Dec 7, owner decision 225): the Campaigns home and its fighter sheets are retired. Every `#campaigns`
+> address is Story Mode now; `#campaigns/<fighterId>` opens the act holding that fighter's page when it is open, and
+> the shell mounts `app/story-mode-page.tsx` directly. The text below is the M2 history.
+
 `app/routing.ts`: `{ page: "campaigns"; fighterId?: string; story?: { act?: Act["id"] } }`. `#campaigns/story` opens
 Story Mode home, `#campaigns/story/ii` an act map. `parseRoute` checks `parts[0] === "story"` before the fighter id;
 `serializeRoute` writes it back. `tests/site-routing.test.mjs`: both directions, and `#campaigns/<fighter>` unchanged.

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { campaignDone, caseAccess, completeNode, emptyLivingSave, nextNode, parseLivingSave, unlocked } from "../app/living-dojo.ts";
+import { campaignDone, caseAccess, completeNode, emptyLivingSave, parseLivingSave, unlocked } from "../app/living-dojo.ts";
 
 const dir = new URL("../app/data/living-dojo/", import.meta.url);
 const index = JSON.parse(readFileSync(new URL("index.json", dir), "utf8"));
@@ -36,16 +36,14 @@ test("chapters are recorded once and the campaign completes on the last one", ()
   let save = emptyLivingSave();
   const campaign = dossier(index.fighters[0].id).campaign;
   const id = index.fighters[0].id;
-  assert.equal(nextNode(campaign, save, id).order, 1);
   save = completeNode(save, id, campaign.nodes[0].id, campaign.nodes, "t1");
   assert.equal(completeNode(save, id, campaign.nodes[0].id, campaign.nodes, "t2"), save, "winning a chapter twice changes nothing");
-  assert.equal(nextNode(campaign, save, id).order, 2);
+  assert.deepEqual(save.campaigns[id].nodes, [campaign.nodes[0].id]);
   save = completeNode(save, id, campaign.nodes[1].id, campaign.nodes, "t2");
   assert.equal(campaignDone(save, id), false);
   save = completeNode(save, id, campaign.nodes[2].id, campaign.nodes, "t3");
   assert.equal(campaignDone(save, id), true);
   assert.equal(save.campaigns[id].completedAt, "t3");
-  assert.equal(nextNode(campaign, save, id), null);
 });
 
 test("a chapter only counts if it belongs to the campaign and its prerequisite is won (ChatGPT audit P07)", () => {
