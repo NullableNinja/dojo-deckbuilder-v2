@@ -22557,10 +22557,39 @@
           "trigger": "activate",
           "action": "draw",
           "target": "self",
-          "amount": 2
+          "amount": 2,
+          "conditions": [
+            {
+              "kind": "equipmentCount",
+              "target": "self",
+              "operator": ">=",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "equipmentCount",
+              "target": "self",
+              "operator": ">=",
+              "value": 2
+            }
+          ],
+          "options": {
+            "operation": "readyChosenEquipment",
+            "owner": "self",
+            "equipped": true,
+            "exhausted": true,
+            "preserveCondition": true,
+            "preserveUseLimits": true
+          }
         }
       ],
-      "effectProgramCoverage": "partial-proposed",
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Equipment-count and ready-target preflight.",
         "After draw, ready the recorded unbroken equipped instance without resetting condition/limits."
@@ -22568,7 +22597,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Made stockholding matter directly; removed the incidental normal-Reversal prerequisite and all implied repair.",
@@ -24481,8 +24510,83 @@
         "Preflight the Defense payment and real Attack together; bottom the Defense as a mandatory payment.",
         "Play the distinct hand Attack with +4 first-strike Power. Remaining Hands/shields obey normal restrictions; no later strike repeats the bonus."
       ],
-      "effectProgram": [],
-      "effectProgramCoverage": "blocked-complex",
+      "effectProgram": [
+        {
+          "trigger": "activate",
+          "action": "bottomDeck",
+          "target": "self",
+          "amount": 1,
+          "conditions": [
+            {
+              "kind": "noEquipment",
+              "target": "self",
+              "value": "Weapon"
+            }
+          ],
+          "options": {
+            "from": "hand",
+            "cardType": "Defense",
+            "controllerChooses": true,
+            "role": "mandatoryCost",
+            "preflight": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "select",
+            "bind": "target",
+            "owner": "opponent",
+            "from": "activeFighters",
+            "min": 1,
+            "max": 1,
+            "filter": {
+              "conscious": true,
+              "legallyTargetable": true
+            },
+            "distinctInstances": true
+          }
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "nativeEffect": "core.choice",
+          "options": {
+            "operation": "playPhysicalAttack",
+            "from": "hand",
+            "owner": "self",
+            "filter": {
+              "actualTag": "Hand"
+            },
+            "min": 1,
+            "max": 1,
+            "mode": "play",
+            "targetBind": "target",
+            "bind": "attack",
+            "mandatoryCostPreflight": true,
+            "provenance": "comboRoot",
+            "program": [
+              {
+                "trigger": "onAttackDeclared",
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 4,
+                "nativeEffect": "combat.modifyAttackPower",
+                "options": {
+                  "strikeOrdinals": [
+                    1
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Atomic distinct-card Defense bottom payment and Hand Attack play.",
         "Weapon-free state validation plus first-strike Power modifier."
@@ -24490,7 +24594,7 @@
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Preserved the defensive opportunity cost and empty-hand identity without a Kata opening requirement.",
@@ -24889,16 +24993,35 @@
           "target": "self",
           "amount": 3,
           "status": "Barrier"
+        },
+        {
+          "trigger": "activate",
+          "action": "choice",
+          "target": "self",
+          "options": {
+            "kind": "registerFiniteEffect",
+            "event": "nextOwnInitiate",
+            "maxTriggers": 1,
+            "expires": "nextOwnInitiate",
+            "maxPending": 1
+          },
+          "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "effectProgramCoverage": "partial-proposed",
+      "effectProgramCoverage": "complete-proposed",
       "complexOperations": [
         "Register exactly one controller-next-Initiate draw-two continuation with pending lock and termination."
       ],
       "runtimeNotes": [
         "PROPOSED DATA ONLY. No authoritative executor, combined-match tests or balance approval is provided. Replace the old registry entry; never attach legacy sequence handling.",
         "Host must enforce acquisition/slot ownership, atomic activation costs, controller budget, pending-effect locks, physical instance IDs and Combo-root Focus/Momentum suppression in comboMode.",
-        "BLOCKED UNTIL IMPLEMENTED: effectProgram is intentionally partial or empty. The numbered resolutionSteps and complexOperations define the entire atomic action. Never execute an easy subset while skipping an unsupported operation.",
+        "The entire printed payoff is described by the proposed program, conditional on the host preflight and common Combo policy. This is not proof the current engine implements these operations.",
         "All onHit riders require actual HP loss against the recorded fighter; repeated strikes do not multiply an action-level rider. Finite listeners must persist and expire by controller phase, including skipped turns/KO/tag handling, not UI state."
       ],
       "designAssessment": "Removed the spend-a-Reversal fiction; preserved optimistic delayed cards behind finite protection.",

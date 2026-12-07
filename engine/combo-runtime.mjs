@@ -233,7 +233,15 @@ export function evaluateCombo(data, combo, player, currentCard, currentZone, eve
   const entry = data.comboRequirements?.cards?.[combo.catalogId];
   if (!entry?.requirements?.length) return { eligible: false, supported: false, reason: "Missing canonical Combo requirement definition." };
   const context = comboContext(data, player, currentCard, currentZone, event);
-  for (const requirement of entry.requirements) {
+  return evaluateRequirements(entry.requirements, context);
+}
+
+/**
+ * Whether a Combo pattern (its canonical requirement list) is complete in a context built by comboContext. One
+ * context serves any number of patterns: the Second Printing's Breakthrough checks every unknown Combo's pattern.
+ */
+export function evaluateRequirements(requirements, context) {
+  for (const requirement of requirements) {
     const satisfied = requirementSatisfied(requirement, context);
     if (satisfied === null) return { eligible: false, supported: false, reason: `Unsupported Combo requirement '${requirement.kind}'.` };
     if (!satisfied) return { eligible: false, supported: true, reason: `Requirement '${requirement.kind}' is not complete.` };

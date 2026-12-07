@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "edition": "second-printing",
   "source": "redesign/combat-v3/published-models.json",
-  "sha256": "25cda14de46d4501a2277421155c3cb94c9d2483f9924cb9466060e69e67beec",
+  "sha256": "1d0af80e23984c0effe98bf212d05e51bb7fa190b6cb30269e028ce2934e7069",
   "counts": {
     "cards": 646,
-    "programs": 593,
+    "programs": 594,
     "customResolvers": 60
   },
   "vocabulary": {

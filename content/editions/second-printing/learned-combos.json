@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "edition": "second-printing",
+  "description": "How Second Printing players learn and use Learned Combos (owner decision 226; docs/combo-redesign-options.md, recommendation A + B). Authored by hand, read by engine/learned-combos.mjs; scripts/build-second-printing.mjs copies it into runtime.json. Momentum is filled by the player's own Hits and Blocks (never Focus); a Combo is used by paying its printed Momentum (MOMENTUM on the card). Each Belt promotion offers a free draft of Combos; performing the First Printing pattern of a Combo you do not know offers it at once (Breakthrough). The amounts were measured with seeded games (docs/second-printing-waves.md).",
+  "momentum": { "cap": 100, "perHit": 25, "perBlock": 25 },
+  "known": { "max": 2 },
+  "draft": { "offers": 3 },
+  "breakthrough": { "offersPerTurn": 1 }
+}

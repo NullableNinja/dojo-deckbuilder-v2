@@ -824,6 +824,14 @@
         "description": "How a balanced opening Market caps the price of its guaranteed cards. Left out (the default): each cap rises from maxCost until minChoices different cards qualify. fixed: each cap stays at maxCost, as at every table set up before table revision 3; saves, replays and postcards from those tables rebuild with it. Not a player setting."
       },
       {
+        "id": "learnedCombos",
+        "type": "choice",
+        "label": "Learned Combo learning (Second Printing)",
+        "default": null,
+        "choices": ["off"],
+        "description": "Whether Second Printing players learn Learned Combos (a free draft at each Belt promotion, Breakthrough discovery) and fill a Momentum meter with their own Hits and Blocks to use them (content/editions/second-printing/learned-combos.json). Left out (the default): they do. off: no Combo is learned and no Momentum is gained, as at every Second Printing table set up before table revision 4; saves, replays and postcards from those tables rebuild with it. The First Printing ignores it. Not a player setting."
+      },
+      {
         "id": "houseRules",
         "type": "house-rule-list",
         "label": "House rules",

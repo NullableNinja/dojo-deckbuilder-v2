@@ -18,8 +18,8 @@ import { FighterSprite, useFighterPose } from "./fighter-sprite";
 import { resolveSprite } from "./fighter-sprites";
 import { useSpriteBounds } from "./sprite-frame";
 import { HitFeedback } from "./hit-feedback";
-import { CardPicture, DockButton, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
-import { seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { CardPicture, DockButton, MomentumMeter, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
+import { comboLimit, knownCombos, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { buyLabel, wearPrice } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
@@ -87,7 +87,7 @@ export type PhoneMatProps = {
   names: { me: string; meKicker?: string; them: string; themKicker?: string };
   crowd: { on: boolean; attacker: number | null; target: (seat: number) => void };
   hand: PhoneHand;
-  dock: { status: string; buttons: MatButton[]; extras: { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[] }; tags: { action: EngineAction; name: string }[]; tag: (action: EngineAction) => void };
+  dock: { status: string; buttons: MatButton[]; extras: { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[] }; tags: { action: EngineAction; name: string }[]; tag: (action: EngineAction) => void };
   arena: { incoming: EngineCard | null; exchange: Exchange | null; latest: string | null; coach: string | null; takeTheHit: PreviewLine | null; thinking: string | null; vfx: Vfx | null; location: MatCard | null };
   open: { inspect: (card: MatCard) => void; loadout: (seat: number) => void; desk: (view: DeskView) => void; log: () => void; exit: () => void; tableLayout: () => void };
   sound: { on: boolean; toggle: () => void };
@@ -163,6 +163,7 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
       <div className="pm-hud-row">
         {([["ATK", stats.atk], ["DEF", stats.def], ["SPD", stats.speed]] as const).map(([stat, value]) => <span className="pm-stat" key={stat} title={stat}><StatGlyph stat={stat} /><b>{value}</b><small className="sr-only">{stat}</small></span>)}
         {seat.equipment.length > 0 && <span className="pm-stat pm-stat--gear" title="Equipment">⚙<b>{seat.equipment.length}</b></span>}
+        <MomentumMeter game={game} seat={seat} compact />
         {statuses.slice(0, 2).map((status) => <span className="pm-status" key={status}>{status}</span>)}
         {statuses.length > 2 && <span className="pm-status">+{statuses.length - 2}</span>}
       </div>
@@ -171,7 +172,7 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
     <div className="pm-hud-side">
       <b className="pm-focus" aria-hidden="true"><StatGlyph stat="FP" /><span>{seat.focus}</span><small>FOCUS</small></b>
       {side === "ai" ? <span className="pm-their-hand" aria-label={`${seat.hand.length} cards in hand`}>{Array.from({ length: Math.min(seat.hand.length, 5) }, (_, index) => <i key={index} className="cosmetic-back" />)}<b>{seat.hand.length}</b></span>
-        : onCombos && <button type="button" className="pm-combos" onClick={onCombos} aria-label={`Combo docket, ${seat.learnedCombos.length} of 2 learned`}>∞ <b>{seat.learnedCombos.length}/2</b></button>}
+        : onCombos && <button type="button" className="pm-combos" onClick={onCombos} aria-label={`Combo docket, ${knownCombos(game, seat).length} of ${comboLimit(game)} learned`}>∞ <b>{knownCombos(game, seat).length}/{comboLimit(game)}</b></button>}
     </div>
   </section>;
 }
@@ -416,7 +417,8 @@ function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps[
   const chips = [...extras.answers, ...extras.exhausts];
   const shown = buttons.filter((button) => button.tone !== "cancel");
   return <footer className="pm-dock" aria-label="Next legal action">
-    {(chips.length > 0 || tags.length > 0 || extras.scene.length > 0) && <div className="pm-chips" role="group" aria-label="Equipment, scene and tags you can use now">
+    {(chips.length > 0 || tags.length > 0 || extras.scene.length > 0 || extras.combos.length > 0) && <div className="pm-chips" role="group" aria-label="Equipment, Combos, scene and tags you can use now">
+      {extras.combos.map((chip) => <button type="button" key={chip.id} className="is-combo" onClick={chip.run} title={chip.title} aria-label={`Use Combo: ${chip.label}. ${chip.kicker}. ${chip.title ?? ""}`}><span>{chip.kicker}</span><b>{chip.label}</b></button>)}
       {chips.map((chip) => <button type="button" key={chip.id} onClick={chip.run} title={chip.title}><span>{chip.kicker}</span><b>{chip.label}</b></button>)}
       {extras.scene.map((chip) => <button type="button" key={chip.id} className="is-scene" onClick={chip.run} title={chip.title} aria-label={`Use the scene: ${chip.label}. ${chip.title ?? ""}`}><span>{chip.kicker}</span><b>{chip.label}</b></button>)}
       {tags.map(({ action, name }) => <button type="button" key={`tag-${action.fighterIndex}`} className="is-tag" onClick={() => tag(action)}><span>Tag in</span><b>{name}</b></button>)}

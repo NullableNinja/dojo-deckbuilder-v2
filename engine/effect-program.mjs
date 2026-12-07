@@ -100,6 +100,8 @@ const CONDITION_FIELDS = {
   tempoSpentThisRound: ["target", "value", "operator"],
   // Wave 5: facts about hands, HP, equipment and what was played or hit, in exactly the shapes the cards print.
   hasEquipment: ["target", "value", "operator"],
+  // "You must have no Weapon equipped."
+  noEquipment: ["target", "value"],
   freeHands: ["target", "value", "operator"],
   currentHPAtMostHalfMax: ["target", "compare"],
   handSizeAtDeclaration: ["value", "operator"],
@@ -203,6 +205,7 @@ function inspectCondition(condition, reasons) {
   if (condition.target !== undefined && !FIGHTER_TARGETS.has(condition.target)) reasons.push(`condition target ${condition.target}`);
   for (const [field, value] of Object.entries(CONDITION_EXACT[condition.kind] ?? {})) if (condition[field] !== undefined && condition[field] !== value) reasons.push(`condition ${condition.kind} ${field} ${condition[field]}`);
   if (condition.kind === "hasEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition hasEquipment ${condition.value}`);
+  if (condition.kind === "noEquipment" && !["Weapon", "Armor", "Gear"].includes(condition.value)) reasons.push(`condition noEquipment ${condition.value}`);
   if (condition.kind === "strikeRole" && !["attacker", "defender"].includes(condition.value)) reasons.push(`condition strikeRole ${condition.value}`);
   if (condition.kind === "locationEvent" && !KNOWN_LOCATION_EVENTS.has(condition.value)) reasons.push(`condition locationEvent ${condition.value}`);
   if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
@@ -294,6 +297,7 @@ export function conditionsPass(run, conditions = []) {
       }
       case "tempoSpentThisRound": return compare(host.tempoSpent(subject), condition);
       case "hasEquipment": return host.equipment(subject).some((card) => isType(card, condition.value));
+      case "noEquipment": return !host.equipment(subject).some((card) => isType(card, condition.value));
       case "freeHands": return compare(host.freeHands(subject), condition);
       case "currentHPAtMostHalfMax": return 2 * host.hp(subject) <= host.maxHp(subject);
       // The hand as the Attack is declared: every card in it but the Attack itself.
@@ -572,7 +576,7 @@ const RESTRICTION_RELEASE = new Set(["ownActualHighAttackPlayedAfterRegistration
 /** Where a selection from hand can send cards. */
 const SELECT_DESTINATIONS = new Set(["Destroyed", "deckTop", "deckBottom", "discard"]);
 /** Finite effects a card can register for later (registerFiniteEffect), by the event that fires them. */
-const FINITE_EVENTS = new Set(["afterNormalHideDraw", "afterOwnAttackResolves"]);
+const FINITE_EVENTS = new Set(["afterNormalHideDraw", "afterOwnAttackResolves", "nextOwnInitiate"]);
 /** The one condition an "after your Attack resolves" effect prints: the previous Attack this Yell, same fighter, other zone. */
 const PREVIOUS_ATTACK_OTHER_ZONE = JSON.stringify([{ kind: "previousAttackSameFighterDifferentZone", scope: "thisYell", includeEarlierPlays: true }]);
 /** Things a play may require to have happened earlier this Yell (requiredPlayConditions). */
@@ -835,9 +839,13 @@ const ACTION_RULES = {
     if (op.options?.kind === "registerFiniteEffect") {
       const options = op.options;
       if (!FINITE_EVENTS.has(options.event)) { reasons.push(`registerFiniteEffect event ${options.event}`); return; }
-      const extra = only(options, ["kind", "event", "maxTriggers", "expires", "conditions"]);
+      const extra = only(options, ["kind", "event", "maxTriggers", "expires", "conditions", "maxPending"]);
       if (extra.length) reasons.push(`registerFiniteEffect option ${extra.join(", ")}`);
-      const timing = options.event === "afterOwnAttackResolves" ? options.expires === "thisHide" && JSON.stringify(options.conditions) === PREVIOUS_ATTACK_OTHER_ZONE : options.expires === "thisHideEnd" && options.conditions === undefined;
+      // "At your next Initiate beginning after this, ...; only 1 such delivery from this card may be pending."
+      const timing = options.event === "afterOwnAttackResolves" ? options.expires === "thisHide" && JSON.stringify(options.conditions) === PREVIOUS_ATTACK_OTHER_ZONE
+        : options.event === "nextOwnInitiate" ? options.expires === "nextOwnInitiate" && options.conditions === undefined && options.maxPending === 1
+        : options.expires === "thisHideEnd" && options.conditions === undefined;
+      if (options.maxPending !== undefined && options.event !== "nextOwnInitiate") reasons.push("registerFiniteEffect maxPending");
       if (options.maxTriggers !== 1 || !timing) reasons.push("registerFiniteEffect timing");
       return;
     }
@@ -925,6 +933,12 @@ const ACTION_RULES = {
     }
     if (op.options?.operation === "topDeckHandAttackAsCost") {
       if (only(op.options, ["operation", "amount"]).length || op.options.amount !== 1) reasons.push("topDeckHandAttackAsCost shape");
+      return;
+    }
+    // "Ready 1 of your exhausted Equipment. Readying does not repair it or reset a use limit."
+    if (op.options?.operation === "readyChosenEquipment") {
+      const expected = { operation: "readyChosenEquipment", owner: "self", equipped: true, exhausted: true, preserveCondition: true, preserveUseLimits: true };
+      if (JSON.stringify(Object.keys(op.options).sort()) !== JSON.stringify(Object.keys(expected).sort()) || Object.entries(expected).some(([key, value]) => op.options[key] !== value)) reasons.push("readyChosenEquipment shape");
       return;
     }
     if (op.options?.operation === "returnSourceToSupply") {
@@ -1204,6 +1218,7 @@ function payable(run, op) {
       if (op.options?.kind === "atomicCost") return op.options.costs.every((cost) => cost.action === "discard") ? op.options.costs.every((cost) => payable(run, { ...cost, options: { ...cost.options, excludeSource: true } })) : run.host.hasTempo(run.actorId);
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
+      if (op.options?.operation === "readyChosenEquipment") return run.host.exhaustedItems(run.actorId).length > 0;
       if (op.options?.operation === "destroyRecordedBlockingDefense") return recordedBlockers(run).length > 0;
       if (op.options?.operation === "revealFromHand") return handOfType(run, op.options.type).length >= op.options.amount;
       return false;
@@ -1232,11 +1247,12 @@ export function comboActivationReady(run, program) {
   return ops.length > 0 && ops.every((op, index) => {
     if (!conditionsPass(run, op.conditions) || !limitOpen(run, op)) return false;
     if (isTargetSelect(op.options)) return targets.length > 0;
-    if (isBlockedAttackSelect(op.options)) return run.host.blockedAttacksThisTurn(run.actorId).length > 0;
+    if (isBlockedAttackSelect(op.options)) return run.host.whollyBlockedAttacksThisTurn(run.actorId).length > 0;
     // The Attack is judged as it will be played: after the Combo's own earlier removal of your Stapled, if it prints one.
     const unstapled = ops.slice(0, index).some((earlier) => earlier.action === "removeStatus" && (earlier.target ?? "self") === "self" && earlier.status === "Stapled");
     if (op.options?.operation === "playPhysicalAttack") return targets.some((target) => run.host.comboAttackCandidates(run, op.options.filter ?? {}, target, { ignoreStapled: unstapled, anyZone: grantsAnyZone(op.options.program) }).length > 0);
-    if (["cost", "mandatoryCost"].includes(op.options?.role) || op.options?.operation === "exhaustChosenEquipmentAsCost") return payable(run, op);
+    // A cost, and anything the Combo must be able to do to finish (ready one of your exhausted items), is checked first.
+    if (["cost", "mandatoryCost"].includes(op.options?.role) || ["exhaustChosenEquipmentAsCost", "readyChosenEquipment"].includes(op.options?.operation)) return payable(run, op);
     if (op.action === "inspect") return run.host.cards(run.actorId, "deck").length > 0;
     return true;
   });
@@ -1492,7 +1508,8 @@ function step(run, task, queue) {
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
       if (isTargetSelect(op.options)) { if (selectTarget(run, task, op) === PENDING) return PENDING; break; }
-      if (isBlockedAttackSelect(op.options)) { if (selectCards(run, task, op, host.blockedAttacksThisTurn(run.actorId)) === PENDING) return PENDING; break; }
+      // "Whose every strike was Blocked": no actual HP loss from it (decision 226), not only a Defense card's Block.
+      if (isBlockedAttackSelect(op.options)) { if (selectCards(run, task, op, host.whollyBlockedAttacksThisTurn(run.actorId)) === PENDING) return PENDING; break; }
       if (op.options?.operation === "moveCards" && op.options.bind !== undefined) { for (const id of run.bindings.cards?.[op.options.bind] ?? []) host.moveCard(run, run.actorId, id, "play", op.options.to); break; }
       if (op.options?.operation === "playPhysicalAttack") { if (playPhysicalAttack(run, task, op) === PENDING) return PENDING; break; }
       if (op.options?.operation === "endAttacks") { host.restrictActions(run, { actions: ["playAttack"], expires: "thisTurnEnd" }); break; }
@@ -1715,6 +1732,17 @@ function step(run, task, queue) {
       }
       if (op.options?.operation === "registerMarketDiscount") { host.registerDiscount(run, { amount: op.options.amount, equipmentAmount: op.options.equipmentAmount, floor: op.options.floor, notStacking: Boolean(op.options.notStacking) }); break; }
       if (op.options?.operation === "registerPurchaseDiscount") { host.registerDiscount(run, { amount: op.options.reduction, floor: op.options.minimumFinalCost, notStacking: false }); break; }
+      if (op.options?.operation === "readyChosenEquipment") {
+        const items = host.exhaustedItems(run.actorId);
+        if (!items.length) return null;
+        const answer = items.length === 1 ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Ready which item?", min: 1, max: 1, cards: items.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked) return null;
+        host.readyItem(run.actorId, picked.instanceId);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") {
         const items = host.readyItems(run.actorId, op.options.type);
         if (!items.length) return null;

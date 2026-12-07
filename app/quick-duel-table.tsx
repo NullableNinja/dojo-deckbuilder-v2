@@ -11,7 +11,7 @@ import { SceneReveal } from "./scene-reveal";
 import { useCardMotion } from "./use-card-motion";
 import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
 import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { choicePrompt, choiceTitle, fightLog, findInstance, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { choicePrompt, choiceTitle, comboLimit, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
@@ -43,7 +43,7 @@ import { EventVerdict } from "./match-verdicts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -420,6 +420,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     <div className="qd-action-pill-buttons">{buttons.map((button) => <DockButton key={button.id} button={button} prefix="qd-pill" />)}</div>
     {extras.answers.length > 0 && <div className="qd-action-pill-extras" aria-label="Equipment you can use now">{extras.answers.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.exhausts.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{extras.exhausts.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
+    {extras.combos.length > 0 && <div className="qd-action-pill-extras" aria-label="Learned Combos you can use now">{extras.combos.map((extra) => <button type="button" className="is-combo" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use Combo: ${extra.label}. ${extra.kicker}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.scene.length > 0 && <div className="qd-action-pill-extras" aria-label="Location action">{extras.scene.map((extra) => <button type="button" className="is-scene" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use the scene: ${extra.label}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
@@ -432,9 +433,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     {phone ? <PhoneMat {...phoneProps} /> : <>
       <header className="playtest-topbar battle-versus-hud">
-        <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
+        <HudFighter game={game} seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
         <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{(wearTable === "on" || assisted) && <div className="versus-wear">{wearTable === "on" && <DurabilityStamp size="sm" />}{assisted && <CarePackageStamp size="sm" />}</div>}</div>
-        <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
+        <HudFighter game={game} seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
         {/* Free-for-All: every opponent as a chip hanging under the score bar, always on screen; tap one to target it. */}
         {crowd && <TargetChips game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
       </header>
@@ -489,7 +490,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
-function HudFighter({ seat, side, title, kicker }: { seat: EngineSeat; side: "player" | "ai"; title: string; kicker?: string }) {
+function HudFighter({ game, seat, side, title, kicker }: { game: EngineGame; seat: EngineSeat; side: "player" | "ai"; title: string; kicker?: string }) {
   const percent = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
   const { trail, healed, hurt } = useHpTrail(percent);
   const portrait = fighterIllustrationUrl(seat.character as MatCard) ?? artistUrl(seat.character as MatCard);
@@ -515,6 +516,7 @@ function HudFighter({ seat, side, title, kicker }: { seat: EngineSeat; side: "pl
     {moods.includes("bleeding") && <span className="hp-drips"><i /><i /><i /></span>}
     {moods.includes("burning") && <span className="hp-sparks"><i /><i /><i /><i /></span>}
     </div>
+    <MomentumMeter game={game} seat={seat} />
   </div>;
 }
 
@@ -760,7 +762,7 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
       <span className="fighter-loadout__gear" aria-hidden="true">{seat.equipment.slice(0, 4).map((item) => <i key={item.instanceId} className={seat.exhaustedEquipment.includes(item.instanceId ?? "") ? "is-exhausted" : ""}>{(item.subtype ?? "E").slice(0, 1)}</i>)}{seat.equipment.length > 4 && <i>+{seat.equipment.length - 4}</i>}</span>
       <small>{seat.equipment.length ? `${seat.equipment.length} equipped` : "Stats"}</small>
     </button>
-    {onOpenCombo && <button type="button" className="fighter-combo-launch" onClick={onOpenCombo} aria-label={`Open Combo docket, ${seat.learnedCombos.length} of 2 learned`}><span>∞ COMBOS</span><b>{seat.learnedCombos.length}/2</b><small>Open docket</small></button>}
+    {onOpenCombo && <button type="button" className="fighter-combo-launch" onClick={onOpenCombo} aria-label={`Open Combo docket, ${knownCombos(game, seat).length} of ${comboLimit(game)} learned`}><span>∞ COMBOS</span><b>{knownCombos(game, seat).length}/{comboLimit(game)}</b><small>Open docket</small></button>}
     {decor?.panel}
   </section>;
 }
@@ -905,12 +907,18 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
   const price = offer ? Number(offer.fpCost ?? 0) : 0;
   const blocker = !offer || learn ? null
     : human.comboAttemptedThisTurn ? "You already took your Combo attempt this turn."
-    : human.learnedCombos.length >= 2 ? "You already know two Combos. That is the limit."
+    : knownCombos(game, human).length >= comboLimit(game) ? `You already know ${comboLimit(game)} Combos. That is the limit.`
     : price > human.focus ? `It costs ${price} Focus and you have ${human.focus}. Earn Focus in a Yell or from the Market and try again next turn.`
     : "You cannot learn it right now.";
   const art = (card: MatCard) => artistUrl(card) ?? cardPlaceholderUrl;
+  // Second Printing: Combos are learned at Belt promotions and by Breakthrough, never bought, and used with Momentum.
+  if (game.comboRules) return <section className="ascend-combo combo-station" aria-label="Learned Combos">
+    <header><div><span className="eyebrow">Learned at each Belt promotion · or by Breakthrough</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos known</h3></div><MomentumMeter game={game} seat={human} /></header>
+    <p className="combo-station-empty">Each Belt promotion offers three Combos: learn one free. Perform the pattern of a Combo nobody knows and it is offered at once. Your own Hits and Blocks fill Momentum; in your Yell, a Combo you know costs its printed Momentum.</p>
+    {knownCombos(game, human).length > 0 && <div className="combo-station-known"><h4>Combos you know</h4><ul>{knownCombos(game, human).map((combo) => <li key={combo.instanceId}><button type="button" onClick={() => onInspect(combo as MatCard)}>{isDigitalCard(combo) ? <span className="combo-station-face"><CardPicture card={combo} /></span> : <img src={art(combo as MatCard)} alt="" decoding="async" />}<span><b>{combo.name}</b><small>{num((combo as MatCard).stats?.Momentum)} Momentum · {combo.rulesText}</small></span></button></li>)}</ul></div>}
+  </section>;
   return <section className="ascend-combo combo-station" aria-label="Combo offer">
-    <header><div><span className="eyebrow">One face-up offer · one attempt per turn</span><h3>{human.learnedCombos.length} of 2 Combos learned</h3></div><span className="combo-limit">{human.comboAttemptedThisTurn ? "Attempt filed" : "Ready"}</span></header>
+    <header><div><span className="eyebrow">One face-up offer · one attempt per turn</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos learned</h3></div><span className="combo-limit">{human.comboAttemptedThisTurn ? "Attempt filed" : "Ready"}</span></header>
     {offer ? <div className="combo-station-offer">
       <button type="button" className="combo-station-card" onClick={() => onInspect(offer)} aria-label={`Inspect ${offer.name}`}>{isDigitalCard(offer) ? <CardPicture card={offer} /> : <img src={art(offer)} alt={`${offer.name}, printed Combo card`} decoding="async" />}<span>Inspect</span></button>
       <div className="combo-station-info">
@@ -928,7 +936,7 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
         </div>
       </div>
     </div> : <p className="combo-station-empty">No Combo is on offer right now. A new one is turned face up at each Ascend.</p>}
-    {human.learnedCombos.length > 0 && <div className="combo-station-known"><h4>Combos you know</h4><ul>{human.learnedCombos.map((combo) => <li key={combo.instanceId}><button type="button" onClick={() => onInspect(combo as MatCard)}><img src={art(combo as MatCard)} alt="" decoding="async" /><span><b>{combo.name}</b><small>{comboRequirementText(combo as MatCard)}</small></span></button></li>)}</ul></div>}
+    {knownCombos(game, human).length > 0 && <div className="combo-station-known"><h4>Combos you know</h4><ul>{knownCombos(game, human).map((combo) => <li key={combo.instanceId}><button type="button" onClick={() => onInspect(combo as MatCard)}><img src={art(combo as MatCard)} alt="" decoding="async" /><span><b>{combo.name}</b><small>{comboRequirementText(combo as MatCard)}</small></span></button></li>)}</ul></div>}
   </section>;
 }
 
@@ -1007,7 +1015,8 @@ function ChoiceDialog({ game, pending, zones, onChoose }: { game: EngineGame; pe
   const secondary = pending.options.filter((option) => SECONDARY_OPTION.test(option.id) || SECONDARY_LABEL.test(option.label));
   const primary = pending.options.filter((option) => !secondary.includes(option));
   const source = typeof pending.sourceCardId === "string" ? findInstance(game, pending.sourceCardId) : null;
-  const tone = pending.kind === "denied-attack" ? "stamp" : pending.kind === "status-reward" || (pending as { characterAbility?: string }).characterAbility ? "brass" : zoneChoice ? "action" : "ink";
+  // A Combo learned at a promotion or by Breakthrough is a certification moment: brass, like a reward.
+  const tone = pending.kind === "denied-attack" ? "stamp" : pending.kind === "status-reward" || pending.kind.startsWith("combo-") || (pending as { characterAbility?: string }).characterAbility ? "brass" : zoneChoice ? "action" : "ink";
   useEffect(() => {
     const sheet = sheetRef.current;
     sheet?.querySelector<HTMLButtonElement>("button")?.focus();
@@ -1095,7 +1104,7 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
       </div>
       {wearOn && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}
       {carePackageOn(game.definition) && <CarePackageNote won={won} />}
-      <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div>{wearOn && <div><dt>{brokenItems(game.events).filter((broke) => broke.player === HUMAN).length}</dt><dd>Items broken</dd></div>}</dl>
+      <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{knownCombos(game, human).length}</dt><dd>Combos known</dd></div>{wearOn && <div><dt>{brokenItems(game.events).filter((broke) => broke.player === HUMAN).length}</dt><dd>Items broken</dd></div>}</dl>
       {!friendly && payroll}
       {addendum}
       <div className="victory-certificate-footer"><div className="victory-signature"><span>Certified by</span><b>Assistant Deputy Sensei, Filing Division</b><small>No one verified this signature.</small></div>{actions}</div>

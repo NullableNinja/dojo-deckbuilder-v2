@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 478,
-    "blocked": 115,
-    "unprogrammed": 12,
+    "runs": 481,
+    "blocked": 113,
+    "unprogrammed": 11,
     "locked": 41
   },
   "byType": {
@@ -58,9 +58,9 @@
     },
     "Learned Combo": {
       "total": 59,
-      "runs": 13,
-      "blocked": 35,
-      "unprogrammed": 11,
+      "runs": 16,
+      "blocked": 33,
+      "unprogrammed": 10,
       "locked": 0
     },
     "Consumable": {
@@ -277,15 +277,15 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "combo program partial-proposed",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "choice operation select from hand,playArea",
       "cardsBlocked": 2
     },
     {
       "piece": "choice operation snapshot",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
       "cardsBlocked": 2
     }
   ],
@@ -306,119 +306,114 @@
       "runnableAfter": 8
     },
     {
-      "piece": "combo program partial-proposed",
-      "finishes": 2,
-      "runnableAfter": 10
-    },
-    {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 11
+      "runnableAfter": 9
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 12
+      "runnableAfter": 10
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 13
+      "runnableAfter": 11
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 12
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 13
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 14
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 15
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 18
+      "runnableAfter": 16
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 19
+      "runnableAfter": 17
     },
     {
       "piece": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
       "finishes": 1,
-      "runnableAfter": 20
+      "runnableAfter": 18
     },
     {
       "piece": "resolver ultimate.v3.routeDiscardAttacks",
       "finishes": 1,
-      "runnableAfter": 21
+      "runnableAfter": 19
     },
     {
       "piece": "resolver ultimate.v3.atomicHandCosts",
       "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 20
     },
     {
       "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 21
     },
     {
       "piece": "resolver ultimate.v3.dualWeaponDefenseRecovery",
       "finishes": 1,
-      "runnableAfter": 24
+      "runnableAfter": 22
     },
     {
       "piece": "resolver ultimate.v3.exhaustWeaponForSerenity",
       "finishes": 1,
-      "runnableAfter": 25
+      "runnableAfter": 23
     },
     {
       "piece": "combo window Reaction immediately after your played Defense Blocks",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 24
     },
     {
       "piece": "resolver ultimate.v3.atomicStatusConversion",
       "finishes": 1,
-      "runnableAfter": 27
+      "runnableAfter": 25
     },
     {
       "piece": "resolver ultimate.v3.inkfireConversion",
       "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 26
     },
     {
       "piece": "resolver ultimate.v3.creaseToScorch",
       "finishes": 1,
-      "runnableAfter": 29
+      "runnableAfter": 27
     },
     {
       "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
       "finishes": 1,
-      "runnableAfter": 30
+      "runnableAfter": 28
     },
     {
       "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
       "finishes": 1,
-      "runnableAfter": 31
+      "runnableAfter": 29
     },
     {
       "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
-      "runnableAfter": 32
+      "runnableAfter": 30
     }
   ],
   "contractExtensions": [
@@ -4969,22 +4964,23 @@
       "catalogId": "DDB-CMB-CORE-005",
       "name": "Block, Stock, and Barrel",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo program partial-proposed"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
         ],
         "actions": [
+          "choice",
           "draw"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "equipmentCount"
+        ],
         "resolvers": []
       }
     },
@@ -5174,14 +5170,26 @@
       "catalogId": "DDB-CMB-CORE-015",
       "name": "Empty Hands, Full Problems",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "bottomDeck",
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "noEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -5216,16 +5224,16 @@
       "catalogId": "DDB-CMB-CORE-017",
       "name": "Guarded Optimism",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "combo program partial-proposed"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
         ],
         "actions": [
-          "applyStatus"
+          "applyStatus",
+          "choice",
+          "draw"
         ],
         "targets": [
           "self"

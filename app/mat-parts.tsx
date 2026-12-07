@@ -7,9 +7,10 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Impact } from "./hit-feedback";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CardFace, type FaceCard } from "./card-face";
+import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { statusLabels, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { momentumMeter, statusLabels, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -210,14 +211,35 @@ export function dockButtons(state: DockState): MatButton[] {
   return buttons;
 }
 
-/** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, or the
- * current Location's action (Second Printing). */
-export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[] } {
+/** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, the
+ * current Location's action, or a known Learned Combo the meter can pay for (Second Printing). */
+export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[] } {
   const answers = (handChoice?.options ?? []).filter((option) => option.id.startsWith("activate:")).map((option) => ({ id: option.id, kicker: "Equipment", label: option.label, title: findCard(option.id.slice("activate:".length))?.rulesText ?? undefined, run: () => choose(option.id) }));
   const exhausts = legal.filter((action) => action.type === "activate-equipment").map((action) => { const item = findCard(action.cardId!); return { id: action.cardId!, kicker: "Exhaust", label: item?.name ?? "Equipment", title: item?.rulesText ?? undefined, run: () => act(action) }; });
   const location = game.currentLocation;
   const scene = location ? legal.filter((action) => action.type === "use-location" && action.cardId === location.instanceId).map((action) => ({ id: action.cardId!, kicker: "Use scene", label: location.name, title: location.rulesText ?? undefined, run: () => act(action) })) : [];
-  return { answers, exhausts, scene };
+  const combos = legal.filter((action) => action.type === "activate-combo").map((action) => {
+    const combo = game.comboCard?.(action.cardId!) ?? findCard(action.cardId!);
+    const cost = num((combo as MatCard | null)?.stats?.Momentum);
+    return { id: action.cardId!, kicker: `Use Combo · ${cost} Momentum`, label: combo?.name ?? "Learned Combo", title: combo?.rulesText ?? undefined, run: () => act(action) };
+  });
+  return { answers, exhausts, scene, combos };
+}
+
+/**
+ * A fighter's Momentum meter (Second Printing Combo learning): filled by their own Hits and Blocks, spent to use a
+ * Learned Combo. Nothing is drawn at a table without one. `compact` is the phone strip's size.
+ */
+export function MomentumMeter({ game, seat, compact = false }: { game: EngineGame; seat: EngineSeat; compact?: boolean }) {
+  const meter = momentumMeter(game, seat);
+  if (!meter) return null;
+  const percent = Math.max(0, Math.min(100, meter.value / Math.max(1, meter.cap) * 100));
+  const label = `${seat.character.name} Momentum: ${meter.value} of ${meter.cap}${meter.ready ? ", a Combo is ready" : ""}`;
+  return <div className={`mat-momentum${compact ? " is-compact" : ""}${meter.ready ? " is-ready" : ""}`} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={meter.cap} aria-valuenow={meter.value} title={`Momentum ${meter.value}/${meter.cap}: your own Hits and Blocks fill it; a Learned Combo spends it.`}>
+    <span className="mat-momentum__label" aria-hidden="true">{meter.ready ? "COMBO READY" : "MOMENTUM"}</span>
+    <i className="mat-momentum__track" aria-hidden="true"><em style={{ width: `${percent}%` }} /></i>
+    <b className="mat-momentum__value" aria-hidden="true">{meter.value}</b>
+  </div>;
 }
 
 /** A dock button; `prefix` names its classes (`qd-pill-primary` on the table, `pm-dock-primary` on the phone). */

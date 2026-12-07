@@ -11,9 +11,10 @@
 //     Armor last the whole match.
 //
 // Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
-// canonical cards and abilities. A Learned Combo whose program runs is an equipped ultimate in its player's one slot
-// (slotLearnedCombo), activated once per controller cycle in that player's Yell; how a Combo reaches the slot (and the
-// Momentum it costs) waits on the owner's Combo redesign decision, so nothing deals one yet. Locations whose programs
+// canonical cards and abilities. A Learned Combo whose program runs is an equipped ultimate a player knows (at most
+// the rules' known.max), learned in a free draft at each Belt promotion or by a Breakthrough (performing the pattern of
+// a Combo nobody knows), and used once per controller cycle in that player's Yell by paying its printed Momentum from a
+// meter filled by the player's own Hits and Blocks (engine/learned-combos.mjs). Locations whose programs
 // run form the Location deck: the current Location hears the scene events its program answers (locationEvent), and
 // its Scene Change rules move the fight on (sceneCount, requestSceneChange; normal Honor and K.O. changes still apply).
 // It never branches on a card's name or ID.
@@ -24,6 +25,8 @@ import { plainProgram } from "./effect-compositions.mjs";
 import { attackFilterAccepts, grantsAnyZone } from "./combo-programs.mjs";
 import { activationUsable, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
+import { comboContext, evaluateRequirements } from "./combo-runtime.mjs";
+import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, strikeMomentum } from "./learned-combos.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
 const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment", "Reaction Item"]);
@@ -46,6 +49,8 @@ function engineCard(card) {
   if (card.subtype === "Defense" && card.stats?.Guard !== undefined) stats.Guard = String(card.stats.Guard);
   if (card.stats?.Hands !== undefined) stats.Hands = String(card.stats.Hands);
   if (card.stats?.Slot !== undefined) stats.Slot = String(card.stats.Slot);
+  // A Learned Combo's printed Momentum cost (its MOMENTUM rail).
+  if (card.subtype === LEARNED_COMBO && card.stats?.Momentum !== undefined) stats.Momentum = String(card.stats.Momentum);
   const zone = String(card.zone ?? "Any").split(/\s*[/,]\s*/).filter(Boolean).join(", ");
   return {
     catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
@@ -74,7 +79,8 @@ function withHandSlotEquipment(definition) {
 
 /**
  * Game data for Second Printing: the canonical rules, fighters and starter deck, plus every Second Printing card whose
- * whole program runs. `pack` is { cards, programs, statuses } from content/editions/second-printing/.
+ * whole program runs. `pack` is { cards, programs, statuses, learnedCombos? } from content/editions/second-printing/
+ * (learnedCombos: how Combos are learned and paid for; without it nothing is drafted or discovered).
  */
 export function createSecondPrintingData(base, pack) {
   const rules = statusRules(pack.statuses);
@@ -100,8 +106,15 @@ export function createSecondPrintingData(base, pack) {
     ...base, edition: "second-printing", definition, cards, byId: new Map(cards.map((card) => [card.catalogId, card])),
     cardEffects: { ...base.cardEffects, cards: Object.fromEntries(effects) }, cardEffectById: effects,
     comboRequirements: { ...base.comboRequirements, cards: {} },
-    secondPrinting: { rules, programs, support },
+    secondPrinting: { rules, programs, support, combos: comboLearning(pack.learnedCombos, base, playable) },
   };
+}
+
+/** The Combo learning rules and the Breakthrough pattern of each Learned Combo that runs. */
+function comboLearning(raw, base, playable) {
+  const rules = comboLearningRules(raw);
+  const comboIds = playable.filter((card) => card.subtype === LEARNED_COMBO).map((card) => card.catalogId);
+  return { rules, patterns: rules?.breakthrough ? breakthroughPatterns(base.comboRequirements, comboIds) : {} };
 }
 
 const opponentSeat = (game, player) => game.opponentOf(player);
@@ -153,7 +166,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [], learned: {}, comboCycleUsed: {}, comboAttacks: {}, sceneAttacks: {}, yellDraws: {}, yellStrikes: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, whollyBlocked: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [], known: {}, momentum: {}, offers: {}, breakthrough: { seen: {}, queue: [], turn: {} }, comboCycleUsed: {}, comboAttacks: {}, sceneAttacks: {}, yellDraws: {}, yellStrikes: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -270,10 +283,13 @@ export class SecondPrintingGame extends Game {
     (this.sp().yellStrikes ??= {})[player.id] = [];
     // The controller-cycle budget for a Learned Combo resets at that player's Initiate.
     (this.sp().comboCycleUsed ??= {})[player.id] = false;
+    this.breakthroughState().turn[player.id] = 0;
+    this.deliverAtInitiate(player);
     this.sp().cleansed = {};
     // A zone stamp lasts "before your next Initiate".
     this.sp().guardStamps = this.sp().guardStamps.filter((stamp) => stamp.player !== player.id);
     this.sp().blockedAttacks[player.id] = [];
+    (this.sp().whollyBlocked ??= {})[player.id] = [];
     // Cards set aside "until your next Initiate" return now; a bonus Focus waits on a play of that card this turn.
     const returning = this.sp().escrow.filter((entry) => entry.player === player.id && entry.release === "nextInitiate");
     this.sp().escrow = this.sp().escrow.filter((entry) => !returning.includes(entry));
@@ -333,6 +349,17 @@ export class SecondPrintingGame extends Game {
     this.sp().finite = (this.sp().finite ?? []).filter((entry) => !due.includes(entry));
     for (const entry of due) {
       const outcome = runOps({ host: this.host(), actorId: player.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx: { player, opponent: opponentSeat(this, player), attackCard: null }, actionKey: this.sp().action, trigger: "afterNormalHideDraw" }, entry.ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
+  }
+
+  /** Effects registered for "your next Initiate beginning after this" are delivered now, once, then end. */
+  deliverAtInitiate(player) {
+    const due = (this.sp().finite ?? []).filter((entry) => entry.player === player.id && entry.event === "nextOwnInitiate");
+    if (!due.length) return;
+    this.sp().finite = this.sp().finite.filter((entry) => !due.includes(entry));
+    for (const entry of due) {
+      const outcome = runOps({ host: this.host(), actorId: player.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx: { player, opponent: opponentSeat(this, player), attackCard: null }, actionKey: this.sp().action, trigger: "nextOwnInitiate" }, entry.ops);
       if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     }
   }
@@ -494,6 +521,9 @@ export class SecondPrintingGame extends Game {
       // "If an Attack Hit this fighter since your last Hide": a strike that cost the defender HP.
       const landed = [...this.events].reverse().find((entry) => entry.type === "attack");
       if (landed && landed.damage > 0) this.sp().hitSinceHide[landed.defender] = true;
+      // "Wholly Blocked" (a Learned Combo's word): the Attack cost its target no actual HP, whatever absorbed it
+      // (a Defense, Barrier, DEF or Armor; decision 226).
+      if (result && result.damage === 0 && !options.reversal) ((this.sp().whollyBlocked ??= {})[attacker.id] ??= []).push(card.instanceId);
       if (landed && landed.damage === 0 && landed.defense) {
         this.sp().blockedSinceHide[landed.attacker] = true;
         if (!options.reversal) (this.sp().blockedAttacks[attacker.id] ??= []).push(card.instanceId);
@@ -514,6 +544,7 @@ export class SecondPrintingGame extends Game {
         for (const effect of this.sp().attack.after.splice(0)) effect();
       }
       this.sceneStrikeResolved(attacker, defender, card, landed, options.reversal);
+      if (result && Number.isFinite(result.damage)) this.strikeMomentum(attacker, defender, result.damage, comboRoot);
       if (comboRoot) this.withholdComboFocus(attacker, focusBefore);
       else if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
         const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
@@ -835,33 +866,177 @@ export class SecondPrintingGame extends Game {
   // Attack and mandatory payment is checked before anything is spent. An Attack a Combo plays is an actual card play
   // through the normal pipeline, its riders change that Attack only, and its attacker gains no Focus from it.
 
-  /** Put a Learned Combo in this player's slot (replacing any). How a Combo is acquired is not decided yet. */
+  /** How Combos are learned and paid for; none at a table that keeps Combo learning off (set up before it existed). */
+  get comboRules() { return this.tableOptions?.learnedCombos === "off" ? null : this.data.secondPrinting.combos?.rules ?? null; }
+
+  /** The Combos a player knows, oldest first. */
+  knownCombos(player) { return this.sp().known?.[player?.id] ?? []; }
+
+  /** A known or offered Learned Combo by instance (the mat shows offers as cards). */
+  comboCard(instanceId) {
+    return Object.values(this.sp().known ?? {}).flat().find((card) => card.instanceId === instanceId)
+      ?? Object.values(this.sp().offers ?? {}).flat().find((card) => card.instanceId === instanceId) ?? null;
+  }
+
+  /** Teach a player a Learned Combo; when they already know the most they may, the oldest is forgotten. */
   slotLearnedCombo(playerId, card) {
     const player = this.players[playerId];
     if (!player || card?.subtype !== LEARNED_COMBO || !this.program(card)) return null;
-    const instance = this.cardInstance(card);
-    (this.sp().learned ??= {})[player.id] = instance;
-    this.emit({ type: "combo-slotted", player: player.id, combo: card.catalogId, name: card.name });
+    const known = this.knownCombos(player);
+    const max = this.comboRules?.known.max ?? 1;
+    return this.teachCombo(player, this.cardInstance(card), { replace: known.length >= max ? known[0] : null, source: "slot" });
+  }
+
+  /** The Combo is known from now on (replacing `replace`, which returns to the supply). Learning is free. */
+  teachCombo(player, instance, { replace = null, source }) {
+    const known = this.knownCombos(player).filter((card) => card !== replace);
+    (this.sp().known ??= {})[player.id] = [...known, instance];
+    if (replace) this.emit({ type: "combo-forgotten", player: player.id, combo: replace.catalogId, name: replace.name });
+    this.emit({ type: "combo-learned", player: player.id, combo: instance.catalogId, name: instance.name, cost: 0, learned: known.length + 1, source });
+    this.emit({ type: "combo-slotted", player: player.id, combo: instance.catalogId, name: instance.name });
     return instance;
   }
-  learnedCombo(player) { return this.sp().learned?.[player?.id] ?? null; }
 
-  /** The slotted Combo's activation, offered in its player's own Yell when its whole program could resolve now. */
+  /** The supply: Learned Combos that run and nobody knows or is being offered (one instance per catalog entry). */
+  comboSupply() {
+    const taken = new Set([...Object.values(this.sp().known ?? {}), ...Object.values(this.sp().offers ?? {})].flat().map((card) => card.catalogId));
+    return this.data.cards.filter((card) => card.subtype === LEARNED_COMBO && this.program(card) && !taken.has(card.catalogId));
+  }
+
+  // ---------- Momentum ----------
+
+  momentum(player) { return this.sp().momentum?.[player?.id] ?? 0; }
+
+  /** Fill (or, with a negative amount, spend) a player's meter, within its cap. Returns the change. */
+  gainMomentum(player, amount, reason = "effect") {
+    const before = this.momentum(player);
+    const after = addMomentum(this.comboRules, before, amount);
+    if (after === before) return 0;
+    (this.sp().momentum ??= {})[player.id] = after;
+    this.emit({ type: "momentum", player: player.id, amount: after - before, total: after, reason });
+    return after - before;
+  }
+
+  /** A resolved Attack fills its attacker's meter on a Hit and its defender's on a Block (never a Combo's Attack). */
+  strikeMomentum(attacker, defender, damage, comboRoot) {
+    const gains = strikeMomentum(this.comboRules, { damage, comboRoot });
+    if (gains.attacker) this.gainMomentum(attacker, gains.attacker, "hit");
+    if (gains.defender && !defender.eliminated) this.gainMomentum(defender, gains.defender, "block");
+  }
+
+  // ---------- Using a Combo ----------
+
+  /** Each known Combo's activation, offered in its player's own Yell when the meter pays its printed Momentum and its
+   * whole program could resolve now; one Combo per controller cycle. */
   comboActions(player) {
-    const combo = this.learnedCombo(player);
-    if (!combo || this.phase !== "Yell" || player.id !== this.activePlayer || this.pendingChoice || this.sp().comboCycleUsed?.[player.id]) return [];
-    return comboActivationReady(this.runFor(player, combo, "activate", { attackCard: null }), this.program(combo)) ? [{ type: "activate-combo", playerId: player.id, cardId: combo.instanceId }] : [];
+    if (this.phase !== "Yell" || player.id !== this.activePlayer || this.pendingChoice || this.sp().comboCycleUsed?.[player.id]) return [];
+    return this.knownCombos(player)
+      .filter((combo) => this.momentum(player) >= comboMomentumCost(combo) && comboActivationReady(this.runFor(player, combo, "activate", { attackCard: null }), this.program(combo)))
+      .map((combo) => ({ type: "activate-combo", playerId: player.id, cardId: combo.instanceId }));
   }
 
   activateLearnedCombo(action) {
     const player = this.players[action.playerId ?? this.activePlayer];
     if (!this.comboActions(player).some((legal) => legal.cardId === action.cardId)) return false;
-    const combo = this.learnedCombo(player);
+    const combo = this.knownCombos(player).find((card) => card.instanceId === action.cardId);
     (this.sp().comboCycleUsed ??= {})[player.id] = true;
+    this.gainMomentum(player, -comboMomentumCost(combo), "combo");
     this.emit({ type: "combo-activated", player: player.id, combo: combo.catalogId, name: combo.name });
+    // Using a Learned Combo is triggering one (the Red Belt exam: "Trigger one learned Combo").
+    player.comboTriggeredThisGame = true;
+    this.checkBeltExam(player);
     const outcome = runTrigger(this.runFor(player, combo, "activate", { attackCard: null }), this.program(combo), "activate");
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     return true;
+  }
+
+  // ---------- Learning a Combo: the Belt draft and Breakthrough ----------
+
+  /** Each Belt promotion offers a free draft of Combos from the supply. */
+  promote(player) {
+    const promoted = super.promote(player);
+    if (promoted && this.comboRules?.draft && this.winner === null) this.offerComboDraft(player, draftOffers(this.comboSupply(), this.comboRules.draft.offers, this.rng), "promotion");
+    return promoted;
+  }
+
+  /** "Learn one of these" (a draft) or "learn this one" (a Breakthrough). Declining is offered when the player already
+   * knows the most Combos they may, and always for a Breakthrough. */
+  offerComboDraft(player, offers, source) {
+    if (!offers.length) return false;
+    const instances = offers.map((card) => this.cardInstance(card));
+    (this.sp().offers ??= {})[player.id] = instances;
+    const full = this.knownCombos(player).length >= this.comboRules.known.max;
+    const decline = full || source === "breakthrough" ? [{ id: "keep", label: full ? "Keep my Combos" : "Not now" }] : [];
+    this.emit({ type: source === "breakthrough" ? "combo-breakthrough" : "combo-draft", player: player.id, offers: instances.map((card) => card.catalogId) });
+    const prompt = source === "breakthrough"
+      ? `Breakthrough! You performed the pattern of ${instances[0].name}. Learn it free?`
+      : `Promotion: learn one Combo free${full ? " (you know the most you may: learning one replaces one you know)" : ""}.`;
+    return this.offerChoice({ kind: "combo-draft", playerId: player.id, source, prompt, options: [...instances.map((card) => ({ id: card.instanceId, cardId: card.instanceId, label: `Learn ${card.name}` })), ...decline] });
+  }
+
+  resolveComboChoice(pending, selected) {
+    const player = this.players[pending.playerId];
+    const offers = this.sp().offers?.[player.id] ?? [];
+    if (pending.kind === "combo-draft") {
+      const chosen = offers.find((card) => card.instanceId === selected);
+      if (!chosen) { delete this.sp().offers[player.id]; this.emit({ type: "combo-declined", player: player.id, combos: offers.map((card) => card.catalogId) }); return true; }
+      if (this.knownCombos(player).length < this.comboRules.known.max) { delete this.sp().offers[player.id]; this.teachCombo(player, chosen, { source: pending.source }); return true; }
+      this.sp().offers[player.id] = [chosen];
+      this.pendingChoice = { kind: "combo-forget", playerId: player.id, source: pending.source, prompt: `Learn ${chosen.name}: which Combo do you forget?`,
+        options: [...this.knownCombos(player).map((card) => ({ id: card.instanceId, cardId: card.instanceId, label: `Forget ${card.name}` })), { id: "keep", label: "Keep my Combos" }] };
+      return true;
+    }
+    const [chosen] = offers;
+    delete this.sp().offers[player.id];
+    const forgotten = this.knownCombos(player).find((card) => card.instanceId === selected);
+    if (!chosen || !forgotten) { this.emit({ type: "combo-declined", player: player.id, combos: chosen ? [chosen.catalogId] : [] }); return true; }
+    this.teachCombo(player, chosen, { replace: forgotten, source: pending.source });
+    return true;
+  }
+
+  /** A computer's answer, deterministic: learn the first offer (the draft is already shuffled by the seeded RNG) and,
+   * when full, forget the Combo known longest. */
+  defaultComboChoice(pending) {
+    return pending.options.find((option) => option.id !== "keep")?.id ?? pending.options[0].id;
+  }
+
+  breakthroughState() { return this.sp().breakthrough ??= { seen: {}, queue: [], turn: {} }; }
+
+  /** Combos are not triggered by patterns in the Second Printing (their requirements are empty), but performing the
+   * pattern of a Combo nobody knows is a Breakthrough: it is noted now and offered once the action is over. */
+  activateCombos(player, trigger, currentCard, zone, event = {}) {
+    const activated = super.activateCombos(player, trigger, currentCard, zone, event);
+    this.noteBreakthroughs(player, currentCard, zone, event);
+    return activated;
+  }
+
+  noteBreakthroughs(player, currentCard, zone, event) {
+    const patterns = this.data.secondPrinting.combos?.patterns ?? {};
+    if (!this.comboRules?.breakthrough || !player || player.eliminated || this.friendlyStrikeInvolves(player)) return;
+    // An Attack a Combo played performs no pattern of its own (Combo policy: it counts for nothing beyond itself).
+    if (currentCard && this.sp().comboAttacks?.[currentCard.instanceId]) return;
+    const state = this.breakthroughState();
+    const seen = new Set([...(state.seen[player.id] ?? []), ...state.queue.filter((entry) => entry.player === player.id).map((entry) => entry.combo)]);
+    const candidates = this.comboSupply().filter((card) => patterns[card.catalogId] && !seen.has(card.catalogId));
+    if (!candidates.length) return;
+    const context = comboContext(this.data, player, currentCard, zone, event);
+    for (const card of candidates) if (evaluateRequirements(patterns[card.catalogId].requirements, context).eligible) state.queue.push({ player: player.id, combo: card.catalogId });
+  }
+
+  /** Once the action is over, the first noted Breakthrough still available is offered (at most offersPerTurn a turn). */
+  settleBreakthroughs() {
+    const state = this.breakthroughState();
+    if (!state.queue.length || this.winner !== null || this.pendingChoice || this.choiceQueue.length || this.combat || this.declaredAttack || this.sp().attack) return;
+    while (state.queue.length) {
+      const { player: id, combo } = state.queue.shift();
+      const player = this.players[id];
+      const card = this.comboSupply().find((entry) => entry.catalogId === combo);
+      if (!player || player.eliminated || !card || (state.turn[id] ?? 0) >= this.comboRules.breakthrough.offersPerTurn) continue;
+      (state.seen[id] ??= []).push(combo);
+      state.turn[id] = (state.turn[id] ?? 0) + 1;
+      this.offerComboDraft(player, [card], "breakthrough");
+      return;
+    }
   }
 
   /** Attacks in hand a Combo may play against this fighter: legal now, accepted by its filter (tags, declared zone). */
@@ -898,7 +1073,7 @@ export class SecondPrintingGame extends Game {
   applyComboRiders(player, card, trigger, context, result) {
     const entry = card && this.sp().comboAttacks?.[card.instanceId];
     if (!entry || entry.player !== player.id || !RIDER_TRIGGERS.has(trigger) || !result) return;
-    const ctx = { player, opponent: context.opponent ?? opponentSeat(this, player), ...context, sourceCard: this.learnedCombo(player), attackCard: card, role: "attacker", ...(trigger === "afterResolve" ? { selectedActionFinished: true } : {}) };
+    const ctx = { player, opponent: context.opponent ?? opponentSeat(this, player), ...context, sourceCard: this.comboCard(entry.sourceId), attackCard: card, role: "attacker", ...(trigger === "afterResolve" ? { selectedActionFinished: true } : {}) };
     const before = { attackPowerModifier: ctx.attackPowerModifier ?? 0, piercing: ctx.piercing ?? 0 };
     const outcome = runTrigger({ host: this.host(), actorId: player.id, sourceId: entry.sourceId, catalogId: entry.catalogId, ctx, actionKey: this.sp().action, bindings: clone(entry.bindings) }, entry.riders, trigger);
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
@@ -1054,11 +1229,12 @@ export class SecondPrintingGame extends Game {
         return true;
       }
     }
-    if (!pending || !["sp-program", "sp-precommit", "sp-stapled", "sp-declare-use"].includes(pending.kind)) return super.resolveChoiceInner(choice);
+    if (!pending || !["sp-program", "sp-precommit", "sp-stapled", "sp-declare-use", "combo-draft", "combo-forget"].includes(pending.kind)) return super.resolveChoiceInner(choice);
     const selected = choice?.optionId ?? choice?.id ?? choice;
     if (!pending.options.some((option) => option.id === selected)) return false;
     this.telemetry.choicesResolved += 1; this.lastPresentedChoice = null;
     this.pendingChoice = null;
+    if (pending.kind === "combo-draft" || pending.kind === "combo-forget") return this.resolveComboChoice(pending, selected);
     const player = this.players[pending.playerId];
     if (pending.kind === "sp-declare-use") {
       // The answer waits for the use to fire with the strike ("Use it" is its first option); then the next item, if any.
@@ -1118,8 +1294,8 @@ export class SecondPrintingGame extends Game {
 
   findInstance(player, instanceId) {
     if (!instanceId) return null;
-    const slotted = this.learnedCombo(player);
-    if (slotted?.instanceId === instanceId) return slotted;
+    const combo = this.knownCombos(player).find((card) => card.instanceId === instanceId);
+    if (combo) return combo;
     return ["hand", "played", "equipment", "deck", "discard", "destroyed"].flatMap((zone) => player[zone] ?? []).find((card) => card.instanceId === instanceId) ?? null;
   }
 
@@ -1127,6 +1303,7 @@ export class SecondPrintingGame extends Game {
     const pending = this.pendingChoice;
     if (pending?.kind === "sp-program" || pending?.kind === "sp-precommit") return { optionId: pending.options[0].id };
     if (pending?.kind === "sp-stapled" || pending?.kind === "sp-declare-use") return { optionId: pending.options[0].id };
+    if (pending?.kind === "combo-draft" || pending?.kind === "combo-forget") return { optionId: this.defaultComboChoice(pending) };
     return super.defaultChoice();
   }
 
@@ -1169,6 +1346,7 @@ export class SecondPrintingGame extends Game {
     const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
     this.settleWear();
     this.settleSceneExit();
+    this.settleBreakthroughs();
     return result;
   }
   applyActionInner(action) {
@@ -1181,6 +1359,7 @@ export class SecondPrintingGame extends Game {
     const result = super.resolveChoice(choice);
     this.settleWear();
     this.settleSceneExit();
+    this.settleBreakthroughs();
     return result;
   }
 
@@ -1537,6 +1716,7 @@ export class SecondPrintingGame extends Game {
       preventExactStrikeDamage: (run, exact) => { if (game.sp().attack) game.sp().attack.preventExact = exact; },
       revealCards: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.findInstance(seat(run.actorId), id)?.catalogId ?? game.lookedCard(seat(run.actorId), id)?.catalogId ?? id), source: run.catalogId }),
       blockedAttacksThisTurn: (id) => (seat(id)?.played ?? []).filter((card) => (game.sp().blockedAttacks[id] ?? []).includes(card.instanceId)),
+      whollyBlockedAttacksThisTurn: (id) => (seat(id)?.played ?? []).filter((card) => (game.sp().whollyBlocked?.[id] ?? []).includes(card.instanceId)),
       returnPlayedToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.played.find((entry) => entry.instanceId === instanceId); if (card && !player.equipment.includes(card)) { player.played.splice(player.played.indexOf(card), 1); player.hand.push(card); } } },
       blockingDefenses: (id) => game.sp().blockingDefenses[id] ?? [],
       registerDiscount: (run, discount) => {
@@ -1545,6 +1725,13 @@ export class SecondPrintingGame extends Game {
       },
       handAtDeclaration: (id) => game.sp().declaredHand[id] ?? null,
       cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
+      /** Exhausted, unbroken equipped items. */
+      exhaustedItems: (id) => (seat(id)?.equipment ?? []).filter((card) => game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card)),
+      /** Ready an exhausted item: its condition and its use limits stay as they are. */
+      readyItem: (id, instanceId) => {
+        const card = seat(id)?.equipment.find((entry) => entry.instanceId === instanceId);
+        if (card) game.setEquipmentReady(seat(id), card, true);
+      },
       /** Ready, unbroken equipped items of a type (any type when none is named). */
       readyItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => !game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card) && (!type || card.subtype === type || card.designType === type)),
       /** Exhaust a chosen item as a cost; a "qualifying use" wears it like any use. */
@@ -1573,7 +1760,11 @@ export class SecondPrintingGame extends Game {
         return false;
       },
       restrictActions: (run, options) => { game.sp().restrictions.push({ player: run.actorId, actions: [...options.actions], expires: options.expires, release: options.releaseEvent ?? null, source: run.catalogId, round: game.round }); },
-      registerFiniteEffect: (run, options, ops) => { game.sp().finite.push({ player: run.actorId, event: options.event, expires: options.expires, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId }); },
+      registerFiniteEffect: (run, options, ops) => {
+        // "Only 1 such delivery from this card may be pending": one per controller and catalog entry.
+        if (options.maxPending && game.sp().finite.filter((entry) => entry.player === run.actorId && entry.catalogId === run.catalogId && entry.event === options.event).length >= options.maxPending) return;
+        game.sp().finite.push({ player: run.actorId, event: options.event, expires: options.expires, ops: structuredClone(ops), sourceId: run.sourceId, catalogId: run.catalogId });
+      },
       moveFromHand: (id, ids, destination) => {
         const player = seat(id);
         for (const instanceId of ids) {
@@ -1602,7 +1793,8 @@ export class SecondPrintingGame extends Game {
     state.edition = "second-printing";
     for (const player of state.players) {
       player.speed = this.currentSpeed(this.players[player.id]);
-      player.learnedCombo = this.learnedCombo(this.players[player.id])?.catalogId ?? null;
+      player.knownCombos = this.knownCombos(this.players[player.id]).map((card) => card.catalogId);
+      player.momentum = this.momentum(this.players[player.id]);
       player.statuses = [...(player.statuses ?? []), ...statusesOf(this.sp().ledger, player.id).map((token) => ({ id: `status:${token.name}`, action: token.name, amount: token.stacks, ...(token.zone ? { zone: token.zone } : {}) }))];
     }
     return state;

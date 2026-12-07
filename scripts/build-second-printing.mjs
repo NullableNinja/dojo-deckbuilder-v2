@@ -160,11 +160,14 @@ const write = (name, value) => writeFileSync(`${OUT}/${name}`, `${JSON.stringify
 write("cards.json", { schemaVersion: 1, edition: "second-printing", cards });
 write("effects.json", { schemaVersion: 1, edition: "second-printing", programs: effects });
 write("coverage.json", { schemaVersion: 1, totals, byType, nextMostWanted, unlockOrder, contractExtensions: Object.entries(extensions).map(([target, ids]) => ({ kind: "target", name: target, cards: [...new Set(ids)] })), resolverShapes: shapes, cards: perCard });
-// The runtime pack the browser plays with: only Market cards and Locations whose whole program runs (small, imported
-// by the mat).
-const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location"]);
+// The runtime pack the browser plays with: only Market cards, Locations and Learned Combos whose whole program runs
+// (small, imported by the mat), and how Combos are learned and paid for (learned-combos.json, authored by hand). A
+// Combo's long authoring policy (combo.comboMode) stays out of the pack: no rule reads it.
+const DEALT_TYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo"]);
 const running = perCard.filter((card) => card.status === "runs" && DEALT_TYPES.has(card.type)).map((card) => card.catalogId);
-write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)), programs: Object.fromEntries(running.map((id) => [id, effects[id]])) });
+const runtimeCard = (card) => card.combo ? { ...card, combo: Object.fromEntries(Object.entries(card.combo).filter(([key]) => key !== "comboMode")) } : card;
+const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf8"));
+write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos });
 write("statuses.json", { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] });
 // What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card
 // a player can own, under its own collection key ("SP:" + catalog ID), small enough for the main bundle.

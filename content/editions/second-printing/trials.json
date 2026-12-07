@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "pass": 467,
-  "not wired": 127
+  "pass": 470,
+  "not wired": 124
  },
  "cards": [
   {
@@ -1448,9 +1448,13 @@
    "catalogId": "DDB-CMB-CORE-005",
    "name": "Block, Stock, and Barrel",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo program partial-proposed",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 2 of 3 matches",
+   "plays": [
+    0,
+    2,
+    3
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-006",
@@ -1544,9 +1548,14 @@
    "catalogId": "DDB-CMB-CORE-015",
    "name": "Empty Hands, Full Problems",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 4 matches",
+   "plays": [
+    0,
+    0,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-016",
@@ -1564,9 +1573,13 @@
    "catalogId": "DDB-CMB-CORE-017",
    "name": "Guarded Optimism",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "combo program partial-proposed",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    5,
+    3,
+    7
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-018",
@@ -1772,7 +1785,7 @@
    "plays": [
     0,
     0,
-    2
+    1
    ]
   },
   {

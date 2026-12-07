@@ -154,6 +154,30 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   a Combo whose Attack "may use any legal zone" (Bird Law, Questionable Geometry) counts that permission when it checks
   a Stapled zone, so it is offered (and finds its Attack) when only the permission reaches the staple.
   Every dealt card passes its trial.
+  Learned Combos you can earn (2026-12-07, owner decision 226: `docs/combo-redesign-options.md` A + B). The amounts are
+  data, `content/editions/second-printing/learned-combos.json` (read by `engine/learned-combos.mjs`, copied into the
+  browser's `runtime.json`): **Momentum** cap 100, +25 to the attacker for each Hit (the defender lost HP) and +25 to
+  the defender for each Block (no actual HP loss, whatever absorbed it); an Attack a Combo played gives neither fighter
+  any, and Focus never fills it. A Combo is used in its player's own Yell by paying its printed Momentum (100 on every
+  card), once per controller cycle, and using one counts as "Trigger one learned Combo" (the Red Belt exam). **Belt
+  draft:** each promotion offers 3 Combos from the supply (Combos that run and nobody knows or is being offered; one
+  instance per card, as the Combo policy prints), drawn with the game's seeded RNG; learning is free, at most 2 are
+  known, and when full the player may keep theirs or forget one of their choice (it returns to the supply).
+  **Breakthrough:** performing the pattern of a Combo nobody knows offers it once the action is over (at most 1 offer a
+  turn, each Combo once a player a game; "Not now" declines). The pattern is the Combo's structured requirement in
+  `content/combo-requirements.json` (its First Printing pattern, "Low Attack → Low Attack"); the four Paperwork Combos
+  have none, so they are only drafted. Computer opponents learn the first offer (forgetting the Combo known longest) and
+  use a Combo whenever one is offered. Measured with 80 seeded Master-vs-Master games per setting (6.2 rounds without
+  Combos): 25/25 gives 3.1 Combo uses a game (about 1.5 a player), 4.9 drafts and 4.4 Breakthroughs, 5.6 rounds; 20/20
+  gives 2.6 uses, 34/34 gives 3.7 and 50/50 gives 4.7. Table option `learnedCombos: "off"` (table revision 4) keeps
+  older Second Printing saves without any of it. The mat draws a Momentum meter on each fighter strip (table and phone),
+  a "Use Combo · 100 Momentum" action beside the Equipment and scene actions, and the draft, Breakthrough and "which do
+  you forget" questions in the decision sheet with the Combos as cards. Programs completed or written from printed text
+  (`combo-overrides.mjs`, synced into `published-models.json`): Block, Stock, and Barrel (`readyChosenEquipment`: ready
+  1 of your exhausted items, condition and use limits kept), Guarded Optimism (a draw-2 delivered at your next Initiate,
+  at most 1 pending: `registerFiniteEffect` event `nextOwnInitiate`), Empty Hands, Full Problems (`noEquipment` Weapon,
+  bottom a Defense as its payment, a Hand Attack at +4). "Wholly Blocked" (Return Receipt's select) now means no actual
+  HP loss from that Attack, not only a Defense card's Block (decision 226). 481 cards run.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
@@ -201,12 +225,13 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: 7 of 56 run (Locations wave 1). The rest wait on scene events the game does not report yet (most
-  often `attack`, `afterAttack`, `strikeResult`, `block`, `defense`: strike-time effects that mark an Attack or change
-  its first strike) and on their own one-card resolvers. `markEventAttack` and `eventAttackMarked` belong with those
-  strike events, in a later wave.
-- **Learned Combos**: 13 of 59 run (Learned Combos wave 2), but none reaches a slot in a real match until the combo
-  redesign (Tommy and ChatGPT) decides acquisition and Momentum. 11 have no program yet. The rest wait on their
-  windows (a Reaction, a Reversal, Ascend), on choices from the hand, discard or Equipment, on replaying an Attack from
+- **Locations**: 20 of 56 run (Locations rounds 1 and 2, with the strike-time scene events). The rest wait on their
+  own one-card resolvers and payment shapes (COVERAGE.md lists them).
+- **Learned Combos**: 16 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
+  Momentum. 10 have no program yet: Per My Last Elbow (replays an Attack), Blitzed Expectations (bounded multi-strike),
+  Blunt Force Seminar (ignore one named Armor), Breathe In, Violence Out and Hands, Feet, Repeat (a "next Attack this
+  Yell gains Flow" with Combo provenance), Head, Shoulders, Knees & Regret (a defender's choice mid-strike), and the
+  Reaction/Reversal-window Combos Appeal Denied, Catch and Release Program, Catch These Hands, Clock In, Block Out.
+  The 33 blocked ones wait on their windows (a Reaction, a Reversal, Ascend), on choices from the hand, discard or Equipment, on replaying an Attack from
   the play area, on repeated strikes and on their own `ultimate.v3.*` resolvers.
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

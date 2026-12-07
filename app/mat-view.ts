@@ -250,6 +250,9 @@ const CHOICE_TITLE: Record<string, string> = {
 };
 
 export function choiceTitle(pending: EnginePending) {
+  // Learned Combos (Second Printing): a Belt promotion's draft, a Breakthrough, and the Combo forgotten to make room.
+  if (pending.kind === "combo-draft") return (pending as { source?: string }).source === "breakthrough" ? "Breakthrough!" : "Promotion: learn a Combo";
+  if (pending.kind === "combo-forget") return "Make room for the new Combo";
   return CHOICE_TITLE[pending.kind] ?? "Your decision";
 }
 
@@ -267,7 +270,25 @@ export function choicePrompt(game: EngineGame, pending: EnginePending, human: nu
   return source ? `${source} asks you to choose.` : "Choose one option.";
 }
 
+/** The Combos a fighter knows: a Second Printing player's known Learned Combos, else the First Printing's learned ones. */
+export function knownCombos(game: EngineGame, seat: EngineSeat): EngineCard[] {
+  return game.knownCombos?.(seat) ?? seat.learnedCombos;
+}
+
+/** How many Combos a fighter may know at once (the Second Printing's rules, else the First Printing's two). */
+export const comboLimit = (game: EngineGame) => game.comboRules?.known.max ?? 2;
+
+/** A fighter's Momentum meter (Second Printing Combo learning), or null at a table without one. */
+export function momentumMeter(game: EngineGame, seat: EngineSeat): { value: number; cap: number; ready: boolean } | null {
+  if (!game.comboRules || !game.momentum) return null;
+  const value = game.momentum(seat);
+  const costs = knownCombos(game, seat).map((card) => Number((card as { stats?: Record<string, string> }).stats?.Momentum ?? 0));
+  return { value, cap: game.comboRules.momentum.cap, ready: costs.length > 0 && costs.some((cost) => value >= cost) };
+}
+
 export function findInstance(game: EngineGame, instanceId: string): EngineCard | null {
+  const combo = game.comboCard?.(instanceId);
+  if (combo) return combo;
   for (const seat of game.players) {
     for (const zone of [seat.hand, seat.played, seat.equipment, seat.deck, seat.discard, seat.destroyed ?? []]) {
       const card = zone.find((entry) => entry.instanceId === instanceId);

@@ -38,6 +38,10 @@ export type EngineGame = {
   defaultAction(legal: EngineAction[]): EngineAction; defaultChoice(): { optionId: string };
   legalTargets(player: EngineSeat): EngineSeat[]; purchaseCost(player: EngineSeat, card: EngineCard): number;
   canPromote(player: EngineSeat): boolean; statusValue(player: EngineSeat, action: string): number;
+  /** Second Printing Learned Combos (engine/learned-combos.mjs): the Combos a player knows, their Momentum meter, a
+   * known or offered Combo by instance, and the learning rules (null at a table without Combo learning). */
+  knownCombos?(player: EngineSeat): EngineCard[]; momentum?(player: EngineSeat): number; comboCard?(instanceId: string): EngineCard | null;
+  comboRules?: { momentum: { cap: number }; known: { max: number } } | null;
 };
 
 export type SessionMode = "quick-duel" | "standard-clash" | "tag-team" | "dojo-drama";
@@ -84,7 +88,8 @@ export type SessionSetup = {
  * bench) or placed in the Market (the Forge Five, app/forge-five.ts). */
 /** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
 /** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; printing?: "combat-v3" };
+/** `learnedCombos`: "off" keeps an older Second Printing table without Combo learning or Momentum (set only by currentSetup). */
+export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -109,9 +114,11 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
  * Second Printing table made before it always wore its Weapons and Armor. 2 (Dec 2026): Second Printing Locations
  * follow the table's Locations switch; a Second Printing table made before it never had a Location. 3 (Dec 2026): a
  * balanced opening Market widens each guarantee's price cap until enough different cards qualify (engine/
- * market-guarantees.mjs); a balanced table of either printing made before it kept the caps fixed.
+ * market-guarantees.mjs); a balanced table of either printing made before it kept the caps fixed. 4 (Dec 2026): Second
+ * Printing players learn Learned Combos at Belt promotions and by Breakthrough, and fill Momentum with Hits and Blocks
+ * (engine/learned-combos.mjs); a Second Printing table made before it had none of that.
  */
-export const TABLE_REVISION = 3;
+export const TABLE_REVISION = 4;
 
 type TableUpgrade = { revision: number; applies: (setup: SessionSetup) => boolean; upgrade: (table: TableOptions) => TableOptions };
 
@@ -120,11 +127,13 @@ const TABLE_UPGRADES: TableUpgrade[] = [
   { revision: 1, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, houseRules: [...new Set([...(table.houseRules ?? []), DURABILITY])] }) },
   { revision: 2, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, locations: false }) },
   { revision: 3, applies: (setup) => setup.table?.balancedMarket === true, upgrade: (table) => ({ ...table, balancedMarketCaps: "fixed" }) },
+  { revision: 4, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, learnedCombos: "off" }) },
 ];
 
 /**
  * A saved setup brought up to the current table revision, so it rebuilds the game it was played in: an older Second
- * Printing setup plays with Durability and without Locations, and an older balanced Market keeps its fixed price caps.
+ * Printing setup plays with Durability, without Locations and without Combo learning, and an older balanced Market
+ * keeps its fixed price caps.
  * A setup already at the current revision is returned as it is.
  */
 export function currentSetup(setup: SessionSetup): SessionSetup {
@@ -147,7 +156,7 @@ function withCardPool(setup: SessionSetup, source: () => string[] | null): Sessi
 let spData: unknown = null;
 /** The Second Printing game data, built once from the runtime pack. */
 function secondPrintingData() {
-  return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses });
+  return spData ??= createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos });
 }
 
 export function newSeed() {

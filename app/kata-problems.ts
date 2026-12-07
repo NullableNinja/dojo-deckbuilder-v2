@@ -11,9 +11,14 @@ export { KATA_PROBLEMS, KATA_SETS, formOpen, kataProblemById, kataSet, nextOpenP
 
 export const KATA_TABLE = { tempo: false, locations: false, balancedMarket: true, houseRules: [] as string[], cardPool: null };
 
-/** A problem is dealt in the printing its position names, stamped on the setup so saves and replays rebuild it. */
+/**
+ * A problem is dealt in the printing its position names, stamped on the setup so saves and replays rebuild it. A
+ * puzzle is a fixed position: in the Second Printing it is played without Combo learning (no Belt draft, Breakthrough
+ * offer or Momentum), so the solved lines stay exactly the ones the solver filed.
+ */
 export function problemSetup(problem: KataProblem): SessionSetup {
-  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: withEdition(KATA_TABLE, problem.edition), difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
+  const table = withEdition(KATA_TABLE, problem.edition);
+  return { mode: "quick-duel", seed: problem.seed, fighters: problem.fighters, humanSeats: [0], rulesVersion: "kata", table: problem.edition === "second-printing" ? { ...table, learnedCombos: "off" } : table, difficulty: "certified", position: problem.position, event: { kind: "kata", id: problem.id } };
 }
 
 /** The table at the start of your Yell (Initiate has nothing to do in a puzzle, so it is passed for you). */

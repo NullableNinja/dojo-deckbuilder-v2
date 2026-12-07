@@ -8,7 +8,7 @@
 import { normaliseExperimentsOption } from "./experiments.mjs";
 import { normaliseCustomCardPlacement, normaliseCustomCardsOption } from "./custom-cards.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "houseRules", "cardPool", "experiments", "customCards", "customCardPlacement"]);
+export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "learnedCombos", "houseRules", "cardPool", "experiments", "customCards", "customCardPlacement"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -102,6 +102,9 @@ export function resolveTableOptions(definition, requested = {}, edition = DEFAUL
   // Balanced Market price caps are recorded only at a table that keeps the older fixed caps (engine/market-guarantees.mjs).
   const balancedMarketCaps = resolveChoice(declared, "balancedMarketCaps", requested?.balancedMarketCaps);
   if (balancedMarketCaps) options.balancedMarketCaps = balancedMarketCaps;
+  // Combo learning (Second Printing) is recorded only at a table that keeps it off (set up before table revision 4).
+  const learnedCombos = resolveChoice(declared, "learnedCombos", requested?.learnedCombos);
+  if (learnedCombos) options.learnedCombos = learnedCombos;
   // The full catalog is recorded by leaving the pool out, so setups, results and fingerprints of
   // tables without a pool stay exactly as they were before pools existed.
   const cardPool = resolveCardPool(requested?.cardPool);

@@ -14,6 +14,7 @@ const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/seco
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
 const base = await loadGameData();
 const data = createSecondPrintingData(base, pack);
+const learningData = createSecondPrintingData(base, { ...pack, learnedCombos: read("learned-combos.json") });
 const fighters = base.cards.filter((card) => card.cardType === "Character");
 const packCard = (catalogId) => pack.cards.find((card) => card.catalogId === catalogId);
 
@@ -29,6 +30,8 @@ const attackTagged = (tag) => data.cards.find((card) => card.edition === "second
 function newGame(seed = 7) {
   const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]] });
   for (const player of game.players) player.deck.push(...player.hand.splice(0));
+  // Every Combo costs its printed Momentum; these tests pay for several uses up front (this data has no meter cap).
+  for (const player of game.players) game.gainMomentum(player, 1000, "test");
   return game;
 }
 function toYell(game) {
@@ -61,8 +64,8 @@ test("Learned Combos: the ones whose choices, window and whole program the engin
   assert.ok([...game.market, ...game.marketDeck].every((card) => card.subtype !== "Learned Combo"), "no Combo in the Market");
   // Wing It answers a Block, not the Yell: its window keeps it blocked.
   assert.deepEqual(inspectCardProgram(packCard("DDB-CMB-CORE-053"), pack.programs["DDB-CMB-CORE-053"]), ["combo window Reaction immediately after your played Defense Blocks"]);
-  // The authors marked these programs partial: part of the printed payoff is missing, so they never run.
-  for (const id of ["DDB-CMB-CORE-005", "DDB-CMB-CORE-017"]) assert.ok(inspectCardProgram(packCard(id), pack.programs[id]).includes("combo program partial-proposed"), id);
+  // Completed from their printed text this wave (they were partial: part of the printed payoff was missing).
+  for (const id of ["DDB-CMB-CORE-005", "DDB-CMB-CORE-017", "DDB-CMB-CORE-015"]) assert.deepEqual(inspectCardProgram(packCard(id), pack.programs[id]), [], id);
 });
 
 test("Learned Combos: Permit and Roundhouse pulls your staple, plays a Kick at +2 and Denies the target on a Hit; once per cycle, no Focus", () => {
@@ -87,7 +90,8 @@ test("Learned Combos: Permit and Roundhouse pulls your staple, plays a Kick at +
   assert.ok(game.events.some((entry) => entry.type === "combo-activated" && entry.combo === PERMIT_AND_ROUNDHOUSE));
   handOf(game, me.id, [BODY_KICK]);
   assert.equal(comboAction(game, me.id), undefined, "one activation per controller cycle");
-  assert.equal(game.learnedCombo(me), combo, "retained after use");
+  assert.ok(game.knownCombos(me).includes(combo), "retained after use");
+  assert.equal(game.momentum(me), 900, "it cost its printed 100 Momentum");
   // The budget resets at that player's next Initiate.
   game.startTurn(me);
   game.phase = "Yell";
@@ -170,9 +174,10 @@ test("Learned Combos: Curriculum Vitae takes up to 3 of the top 6 with different
 
 test("Learned Combos: computer opponents use a slotted Combo, and seeded matches with one finish legally", () => {
   for (const seed of [4, 12]) {
-    const game = new SecondPrintingGame(data, { seed, characters: [fighters[seed % fighters.length], fighters[(seed + 3) % fighters.length]] });
-    game.slotLearnedCombo(0, data.byId.get(PERMIT_AND_ROUNDHOUSE));
-    game.slotLearnedCombo(1, data.byId.get(LOWERED_EXPECTATIONS));
+    // With the Combo learning rules, the meter fills from each player's own Hits and Blocks.
+    const game = new SecondPrintingGame(learningData, { seed, characters: [fighters[seed % fighters.length], fighters[(seed + 3) % fighters.length]] });
+    game.slotLearnedCombo(0, learningData.byId.get(PERMIT_AND_ROUNDHOUSE));
+    game.slotLearnedCombo(1, learningData.byId.get(LOWERED_EXPECTATIONS));
     game.run({ policy: difficultyPolicy("master") });
     assert.notEqual(game.winner, null, `seed ${seed} finishes`);
     assert.ok(game.events.some((event) => event.type === "combo-activated"), `seed ${seed}: a Combo was used`);
@@ -304,4 +309,89 @@ test("Learned Combos: Return Receipt tops a wholly Blocked Attack from this Yell
   assert.ok(me.hand.includes(jab), "the Jab went on top and was drawn back");
   assert.equal(me.hand.length, handBefore + 2);
   assert.equal(game.statusStacks(me, "Barrier"), 2);
+});
+
+// ---------- Completed or programmed from their printed text in the Combo learning wave ----------
+
+const THUMBTACK_DISPENSER = "DDB-WPN-CORE-003", CARBON_COPY_CLIP = "DDB-GEA-CORE-001", TRIPLICATE_PARRY = "DDB-DEF-CORE-001", BACKFIST = "DDB-ATK-CORE-006";
+/** Put cards straight onto a fighter as equipped (in play), optionally exhausted. */
+function equipped(game, seat, ids, { exhausted = [] } = {}) {
+  const player = game.players[seat];
+  const items = ids.map((id) => game.cardInstance(data.byId.get(id)));
+  player.equipment.push(...items); player.played.push(...items);
+  for (const item of items) if (exhausted.includes(item.catalogId)) player.exhaustedEquipment.push(item.instanceId);
+  return items;
+}
+
+test("Learned Combos: Block, Stock, and Barrel needs 2 Equipment and an exhausted one; it draws 2 and readies that item", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.slotLearnedCombo(me.id, data.byId.get("DDB-CMB-CORE-005"));
+  me.deck.push(...[JAB, JAB, JAB].map((id) => game.cardInstance(data.byId.get(id))));
+  const [weapon] = equipped(game, me.id, [THUMBTACK_DISPENSER], { exhausted: [THUMBTACK_DISPENSER] });
+  assert.equal(comboAction(game, me.id), undefined, "one Equipment is not enough");
+  equipped(game, me.id, [CARBON_COPY_CLIP]);
+  me.hand = [];
+  assert.ok(game.applyAction(comboAction(game, me.id)));
+  settle(game);
+  assert.equal(me.hand.length, 2, "draws 2");
+  assert.equal(game.equipmentIsExhausted(me, weapon), false, "the exhausted Weapon is ready again");
+  assert.deepEqual(game.checkInvariants(), []);
+  // With nothing exhausted it could not finish, so it is not offered.
+  game.startTurn(me); game.phase = "Yell";
+  assert.equal(comboAction(game, me.id), undefined);
+});
+
+test("Learned Combos: Guarded Optimism gains 3 Barrier now and draws 2 at your next Initiate, once", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.slotLearnedCombo(me.id, data.byId.get("DDB-CMB-CORE-017"));
+  me.deck.push(...Array.from({ length: 6 }, () => game.cardInstance(data.byId.get(JAB))));
+  assert.ok(game.applyAction(comboAction(game, me.id)));
+  settle(game);
+  assert.equal(game.statusStacks(me, "Barrier"), 3);
+  const handBefore = me.hand.length;
+  game.deliverAtInitiate(me);
+  assert.equal(me.hand.length, handBefore + 2, "the delivery: 2 cards at the next Initiate");
+  game.deliverAtInitiate(me);
+  assert.equal(me.hand.length, handBefore + 2, "delivered once, then it ends");
+});
+
+test("Learned Combos: Empty Hands, Full Problems bottoms a Defense, then plays a Hand Attack at +4; never with a Weapon equipped", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.slotLearnedCombo(me.id, data.byId.get("DDB-CMB-CORE-015"));
+  const [defense, backfist] = handOf(game, me.id, [TRIPLICATE_PARRY, BACKFIST]);
+  me.focus = 10;
+  const [weapon] = equipped(game, me.id, [THUMBTACK_DISPENSER]);
+  assert.equal(comboAction(game, me.id), undefined, "with a Weapon equipped it is not offered");
+  me.equipment = me.equipment.filter((card) => card !== weapon); me.played = me.played.filter((card) => card !== weapon);
+  handOf(game, me.id, [BACKFIST]);
+  assert.equal(comboAction(game, me.id), undefined, "no Defense to bottom: the mandatory payment cannot be made");
+  me.hand = [defense, backfist];
+  assert.ok(game.applyAction(comboAction(game, me.id)));
+  settle(game);
+  assert.equal(me.deck[0], defense, "the Defense went to the bottom of the deck");
+  const event = lastAttack(game);
+  assert.equal(event.card, backfist.catalogId);
+  assert.equal(part(event, "Effect"), 4, "+4 on its first strike");
+});
+
+
+test("Learned Combos: \"wholly Blocked\" is zero actual HP loss, so an Attack Barrier absorbed with no Defense card counts (decision 226)", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.slotLearnedCombo(me.id, data.byId.get("DDB-CMB-CORE-039"));
+  const [jab] = handOf(game, me.id, [JAB]);
+  game.giveStatus(them, "Barrier", 3);
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  settle(game);
+  const event = lastAttack(game);
+  assert.equal(event.defense, null, "no Defense card was played");
+  assert.equal(event.damage, 0, "Barrier absorbed it all");
+  me.deck.push(game.cardInstance(data.byId.get(CENTER_GUARD)));
+  assert.ok(comboAction(game, me.id), "the Barrier-absorbed Jab is wholly Blocked");
+  assert.ok(game.applyAction(comboAction(game, me.id)));
+  settle(game);
+  assert.ok(me.hand.includes(jab), "the Jab went on top and was drawn back");
 });

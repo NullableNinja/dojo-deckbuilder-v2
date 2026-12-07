@@ -73,6 +73,9 @@ const ON_HIT = (conditions, ...then) => ({ trigger: 'onHit', action: 'conditiona
 const FIRST_HIT = [{ kind: 'attackHit', value: true }, { kind: 'strikeOrdinal', value: 1 }];
 const ANY_HIT = [{ kind: 'attackHit', value: true }];
 const AFTER = (...then) => ({ trigger: 'afterResolve', action: 'conditional', target: 'source', conditions: [{ kind: 'selectedActionFinished', value: true }], limit: { per: 'action', max: 1 }, then });
+// Conditions the Combos print: "If you have at least 2 unbroken permanent Equipment" and "with no Weapon equipped".
+const TWO_EQUIPMENT = { kind: 'equipmentCount', target: 'self', operator: '>=', value: 2 };
+const NO_WEAPON = { kind: 'noEquipment', target: 'self', value: 'Weapon' };
 const entries = [];
 
 function author(code, spec) {
@@ -186,7 +189,10 @@ author('CORE-005', {
   weakness: 'An empty or already-ready stockroom cannot activate it. Readying never restores hidden condition, reverses a break or grants another once-per-turn use.',
   example: 'With equipped Armor and an exhausted Weapon, draw two and ready the Weapon. A used once/turn Weapon ability stays used and its condition stays unchanged.',
   identity: ['Stockroom Logistics', 'Equipment Readiness'], tags: ['Equipment', 'Ready', 'Draw'],
-  program: [D(2)], programCoverage: 'partial-proposed',
+  program: [
+    A('draw', 'self', 2, { conditions: [TWO_EQUIPMENT] }),
+    A('choice', 'self', undefined, { conditions: [TWO_EQUIPMENT], options: { operation: 'readyChosenEquipment', owner: 'self', equipped: true, exhausted: true, preserveCondition: true, preserveUseLimits: true } }),
+  ], programCoverage: 'complete-proposed',
   operations: ['Equipment-count and ready-target preflight.', 'After draw, ready the recorded unbroken equipped instance without resetting condition/limits.'],
   assessment: 'Made stockholding matter directly; removed the incidental normal-Reversal prerequisite and all implied repair.',
 });
@@ -325,6 +331,11 @@ author('CORE-015', {
   example: 'From five cards, bottom a Defense and play a Punch: three remain. The Punch gets +4 only on its first strike and yields no Focus/Momentum.',
   identity: ['Unarmed Overcommitment', 'Defense-to-Offense Trade'], tags: ['Hand', 'Unarmed', 'Bottom-Deck'],
   operations: ['Atomic distinct-card Defense bottom payment and Hand Attack play.', 'Weapon-free state validation plus first-strike Power modifier.'],
+  programCoverage: 'complete-proposed',
+  program: [
+    A('bottomDeck', 'self', 1, { conditions: [NO_WEAPON], options: { from: 'hand', cardType: 'Defense', controllerChooses: true, role: 'mandatoryCost', preflight: true } }),
+    TARGET(), ATTACK({ actualTag: 'Hand' }, [FIRST_POWER(4)]),
+  ],
   assessment: 'Preserved the defensive opportunity cost and empty-hand identity without a Kata opening requirement.',
 });
 
@@ -353,7 +364,8 @@ author('CORE-017', {
   weakness: 'Barrier is finite and cannot absorb poison/direct damage. The draw is delayed; replacement/tagging cannot queue duplicate deliveries.',
   example: 'At Barrier 1, activation raises it to 3, not 4. Draw two at the next new Initiate; refreshing Rush Order elsewhere does not duplicate this separate fixed delivery.',
   identity: ['Patient Guard', 'Scheduled Hand Growth'], tags: ['Barrier', 'Delayed Draw'],
-  program: [S('Barrier', 3)], programCoverage: 'partial-proposed',
+  program: [S('Barrier', 3), A('choice', 'self', undefined, { options: { kind: 'registerFiniteEffect', event: 'nextOwnInitiate', maxTriggers: 1, expires: 'nextOwnInitiate', maxPending: 1 }, then: [{ action: 'draw', target: 'self', amount: 2 }] })],
+  programCoverage: 'complete-proposed',
   operations: ['Register exactly one controller-next-Initiate draw-two continuation with pending lock and termination.'],
   assessment: 'Removed the spend-a-Reversal fiction; preserved optimistic delayed cards behind finite protection.',
 });
