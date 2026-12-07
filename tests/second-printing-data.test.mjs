@@ -41,7 +41,7 @@ test("coverage adds up, and a card only counts as running when nothing blocks it
 
 test("the runtime pack the mat plays holds exactly the Market cards and Locations that run", () => {
   const runtime = read(`${dir}/runtime.json`);
-  const market = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Location"]);
+  const market = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location"]);
   const runs = coverage.cards.filter((card) => card.status === "runs" && market.has(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual(runtime.cards.map((card) => card.catalogId).sort(), runs);
   for (const id of runs) assert.deepEqual(runtime.programs[id], effects[id]);
