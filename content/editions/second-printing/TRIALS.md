@@ -29,7 +29,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-CORE-017 | Cable-Management Sweep | Attack | 9 · 6 · 15 | — |
 | DDB-ATK-CORE-018 | Emotional Support Headbutt | Attack | 9 · 7 · 16 | — |
 | DDB-ATK-CORE-019 | Upward Mobility Dropkick | Attack | 6 · 6 · 11 | — |
-| DDB-ATK-CORE-020 | Fire-Drill Feint | Attack | 9 · 8 · 16 | — |
+| DDB-ATK-CORE-020 | Fire-Drill Feint | Attack | 8 · 8 · 16 | — |
 | DDB-ATK-CORE-021 | Emergency Exit Elbow | Attack | 7 · 6 · 11 | — |
 | DDB-ATK-CORE-022 | Air-Mail Front Kick | Attack | 8 · 6 · 13 | — |
 | DDB-ATK-CORE-023 | Ceiling-Tile Knee | Attack | 6 · 5 · 9 | — |
@@ -60,7 +60,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-ATK-CORE-048 | Refundable Elbow | Attack | 8 · 6 · 14 | — |
 | DDB-ATK-CORE-049 | Reverse-Charge Punch | Attack | 9 · 6 · 12 | — |
 | DDB-ATK-CORE-050 | Circular Memo Kick | Attack | 9 · 7 · 20 | — |
-| DDB-ATK-CORE-051 | Second Opinion Straight | Attack | 9 · 7 · 12 | — |
+| DDB-ATK-CORE-051 | Second Opinion Straight | Attack | 9 · 7 · 14 | — |
 | DDB-ATK-CORE-052 | Partition Side Kick | Attack | 9 · 6 · 16 | — |
 | DDB-ATK-CORE-053 | Rubber-Band Snap Kick | Attack | 8 · 6 · 14 | — |
 | DDB-ATK-CORE-054 | Pivot-Table Backfist | Attack | 10 · 7 · 19 | — |
@@ -262,7 +262,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-KAT-CORE-011 | Last Customer Meditation | Kata | 9 · 12 · 18 | — |
 | DDB-KAT-CORE-012 | Two-Item Shopping Pilgrimage | Kata | 8 · 19 · 23 | — |
 | DDB-KAT-CORE-013 | Industrial Coupon Origami | Kata | 9 · 17 · 18 | — |
-| DDB-KAT-CORE-014 | Emergency Oxygen Circular | Kata | 15 · 13 · 26 | — |
+| DDB-KAT-CORE-014 | Emergency Oxygen Circular | Kata | 16 · 14 · 30 | — |
 | DDB-KAT-CORE-015 | Upwardly Mobile Swallow | Kata | 16 · 16 · 20 | — |
 | DDB-KAT-CORE-016 | Empty-Hand Expense Account | Kata | 8 · 18 · 23 | — |
 | DDB-KAT-CORE-017 | Read the Exploded Diagram | Kata | 9 · 12 · 18 | — |
@@ -610,7 +610,7 @@ Each card that runs plays 3 seeded full matches with copies stacked in seat 0's 
 | DDB-LOC-CORE-052 | Bulk Records Pallet Bay | Location | — | resolver location.v3.payCosts; resolver location.v3.returnReservedAfterHide |
 | DDB-LOC-PPR-003 | Archive Basement | Location | — | condition actualJunkDestroyed; inspect chooseTop shape; inspect from ownDeckTop; resolver location.v3.optionalCycle |
 
-## Operations that never happened (33 cards)
+## Operations that never happened (35 cards)
 
 Read each: a circumstance that did not come up, an option the bot never chose, or a branch the engine never reaches (a bug).
 
@@ -623,6 +623,7 @@ Read each: a circumstance that did not come up, an option the bot never chose, o
 | DDB-ATK-CORE-028 | Helmet Check | · modifyAttackPower |
 | DDB-ATK-CORE-037 | Mall Ninja Flying Side Kick | · modifyAttackPower |
 | DDB-ATK-CORE-040 | Overtime Open-Palm | · draw, · gainFocus |
+| DDB-ATK-CORE-051 | Second Opinion Straight | · removeStatus Ink Blot |
 | DDB-ATK-CORE-068 | Turnstile Side Kick | · modifyAttackPower |
 | DDB-ATK-CORE-070 | Raised-Exception Elbow | · removeStatus Rush Order |
 | DDB-ATK-PPR-003 | Laminate Ripper | · modifyAttackPower |
@@ -634,6 +635,7 @@ Read each: a circumstance that did not come up, an option the bot never chose, o
 | DDB-DEF-CORE-015 | Pivot-Table Evade | · removeStatus Rush Order, · applyStatus Rush Order |
 | DDB-DEF-CORE-016 | Final-Notice Shell | · modifyGuard |
 | DDB-DEF-CORE-038 | Hands-Up Roll Call | · modifyGuard |
+| DDB-DEF-CORE-047 | Stand-Up Reassessment | · removeStatus Ink Blot |
 | DDB-DEQ-CORE-035 | Reflective Safety Vest | · removeStatus Rush Order |
 | DDB-KAT-CORE-003 | Fortress Evacuation Drill | · draw, · modifyAttackPower |
 | DDB-KAT-CORE-008 | Syncopated Paper Jam | · draw |

@@ -254,7 +254,7 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    9,
+    8,
     8,
     16
    ]
@@ -642,7 +642,10 @@
    "plays": [
     9,
     7,
-    12
+    14
+   ],
+   "unexercised": [
+    "· removeStatus Ink Blot"
    ]
   },
   {
@@ -2696,6 +2699,9 @@
     4,
     10,
     16
+   ],
+   "unexercised": [
+    "· removeStatus Ink Blot"
    ]
   },
   {
@@ -3843,9 +3849,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
-    15,
-    13,
-    26
+    16,
+    14,
+    30
    ]
   },
   {

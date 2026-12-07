@@ -1261,11 +1261,20 @@ export function costedUseOpen(run, op) {
   return conditionsPass(run, op.conditions) && limitOpen(run, op) && optionalUseOpen(run, op) && (op.options?.costs ?? []).every((cost) => payable(run, cost));
 }
 
-/** The options of a labelled choice that can be taken now: their conditions hold and their costs can be paid. */
+/** The options of a labelled choice that can be taken now: their conditions hold, their costs can be paid and, for a
+ * wash-off, the fighter has the status to wash off. */
 export function choiceOptions(run, op) {
   const labelled = labelledOptions(op);
   if (!labelled) return [];
-  return labelled.map((option, index) => ({ index, option })).filter(({ option }) => conditionsPass(run, option.conditions) && (option.costs ?? []).every((cost) => payable(run, cost)));
+  return labelled.map((option, index) => ({ index, option })).filter(({ option }) => conditionsPass(run, option.conditions) && (option.costs ?? []).every((cost) => payable(run, cost)) && !washesOffMissingStatus(run, option));
+}
+
+/** "Remove X from yourself" offered as a choice: only statuses the fighter actually has are offered (owner ruling,
+ * decision 226, for players and bots alike). An option that only removes the actor's own statuses is a wash-off. */
+function washesOffMissingStatus(run, option) {
+  const effects = option.effects ?? [];
+  const washOff = effects.length > 0 && effects.every((effect) => effect.action === "removeStatus" && (effect.target ?? "self") === "self" && typeof effect.status === "string");
+  return washOff && effects.some((effect) => run.host.statusStacks(run.actorId, effect.status) <= 0);
 }
 
 /** Mandatory costs a play needs before it may be played (Kata preflight): every cost in its onPlay costs. */
@@ -1996,7 +2005,8 @@ function sceneChoiceStep(run, op) {
     case "markEventAttack": return host.markEventAttack(run, options.key);
     case "attackSequence": {
       const sequence = host.recordAttackSequence(run, options.key, options.match.length);
-      const complete = sequence.length === options.match.length && sequence.every((zone, index) => zone === options.match[index]);
+      // Only the Attack card that completes the printed sequence (null: past the first `match.length`).
+      const complete = Boolean(sequence) && sequence.length === options.match.length && sequence.every((zone, index) => zone === options.match[index]);
       return complete && host.markEventAttack(run, options.mark);
     }
     case "sceneState": host.setSceneState(run, options.key, options.value); return true;

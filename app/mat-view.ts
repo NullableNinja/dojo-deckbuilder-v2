@@ -206,6 +206,7 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-change": return `Scene Change: ${placeName(event)}.`;
       case "location-used": return `${name(event.player)} ${verb(event.player, "use", "uses")} the scene: ${placeName(event)}.`;
       case "scene-exit-requested": return "The scene is wrapping up: it changes once this action is done.";
+      case "scene-state": return sceneStateLine(placeName(event), event.value);
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
@@ -223,6 +224,13 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       default: return null;
     }
   }
+}
+
+/** A Location's scene value as the log reads it: a marked zone ("Mark Mid") or the zone markers still here. */
+function sceneStateLine(place: string, value: unknown): string | null {
+  if (typeof value === "string") return `${place}: the mark is on ${value}.`;
+  if (!Array.isArray(value)) return null;
+  return value.length ? `${place}: markers still here: ${value.join(", ")}.` : `${place}: the last marker is taken.`;
 }
 
 /** The card an opponent has declared against you while you decide how to respond. */

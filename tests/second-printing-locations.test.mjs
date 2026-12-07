@@ -12,6 +12,7 @@ import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectProgram } from "../engine/effect-program.mjs";
 import { plainProgram } from "../engine/effect-compositions.mjs";
+import { fightLog } from "../app/mat-view.ts";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -203,6 +204,8 @@ test("Concrete Stairwell: the third Attack card against one fighter this Yell ge
   assert.equal(part(lastAttack(game), "Location"), 2, "High, Mid, then Low");
   assert.equal(lastAttack(game).damage, 0);
   assert.ok(sceneIs(game, STAIRWELL), "Blocked: no Scene Change");
+  attack(game, me.id, SHIN_KICK);
+  assert.equal(part(lastAttack(game), "Location"), 0, "a fourth Attack card is past the first three: no bonus");
   nextOwnTurn(game, me);
   game.opponentOf(me).def = 0;
   attack(game, me.id, JAB); attack(game, me.id, SHIN_KICK); attack(game, me.id, BODY_KICK);
@@ -222,6 +225,7 @@ test("Elevator of Poor Decisions: +1 in the marked zone; the mark moves High →
   attack(game, me.id, BODY_KICK);
   assert.equal(part(lastAttack(game), "Location"), 1);
   assert.equal(game.scene().state.elevatorZone, "Low");
+  assert.equal(fightLog(game, me.id).find((line) => line.includes("the mark")), "Elevator of Poor Decisions: the mark is on Low.", "the log names the Location and its marked zone");
   attack(game, me.id, BODY_KICK);
   assert.equal(part(lastAttack(game), "Location"), 0);
   assert.equal(game.scene().state.elevatorZone, "High");
@@ -242,6 +246,7 @@ test("Belt Testing Annex: each zone's marker gives +1 once; the Attack that take
   assert.equal(part(lastAttack(game), "Location"), 1);
   attack(game, me.id, JAB);
   assert.equal(part(lastAttack(game), "Location"), 0, "the High marker is gone");
+  assert.ok(fightLog(game, me.id).includes("Belt Testing Annex, Room 4: markers still here: Mid, Low."));
   attack(game, me.id, BODY_KICK);
   const kick = give(game, me.id, SHIN_KICK);
   assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: kick.instanceId }));
@@ -393,6 +398,18 @@ test("Wash-off ruling: Break Room Sink offers only the statuses the fighter has"
   assert.deepEqual(both.at(-1).options.map((option) => option.label), ["Remove Wet Floor", "Remove Ink Blot"]);
   assert.equal(game.statusStacks(me, "Ink Blot"), 0);
   assert.equal(game.statusStacks(me, "Wet Floor"), 1);
+});
+
+test("Wash-off ruling holds for every printed wash-off choice: Stand-Up Reassessment offers only the status its defender has", () => {
+  const STAND_UP = "DDB-DEF-CORE-047"; // "On Block: choose one: remove 2 Ink Blot from yourself; or remove 2 Scorch from yourself."
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  them.def = 20;
+  game.giveStatus(them, "Scorch", 2);
+  const asked = attack(game, me.id, SHIN_KICK, { defense: give(game, them.id, STAND_UP).instanceId });
+  assert.equal(lastAttack(game).damage, 0, "Blocked");
+  assert.ok(!asked.some((pending) => (pending.options ?? []).some((option) => /Ink Blot/.test(option.label))), "Ink Blot is never offered");
+  assert.equal(game.statusStacks(them, "Scorch"), 0, "the only wash-off on offer was taken");
 });
 
 test("seeded matches with every Location that runs finish legally, and the strike-time scene events happen", async () => {

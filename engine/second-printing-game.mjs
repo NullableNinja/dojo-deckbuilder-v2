@@ -710,7 +710,7 @@ export class SecondPrintingGame extends Game {
     const ctx = this.sceneContext(player, location, event, context);
     const outcome = runTrigger({ ...this.runFor(player, location, "passive", ctx), bindings }, program, "passive");
     // The scene did something for this event (an effect, a count, a question): the log and the card trials read it.
-    if (outcome.performed) this.emit({ type: "scene-effect", location: location.catalogId, name: location.name, event, player: player.id });
+    if (outcome.performed) this.emitSceneEvent("scene-effect", { event, player: player.id });
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     return ctx;
   }
@@ -765,6 +765,11 @@ export class SecondPrintingGame extends Game {
     // "Earlier this Yell": the attacker's own Attack cards this turn, with their target and whether they were Blocked.
     if (!reversal && attacker.id === this.activePlayer && this.phase === "Yell") (this.sp().yellStrikes[attacker.id] ??= []).push({ cardId: card.instanceId, targetId: defender.id, blocked: damage === 0 });
     this.locationEvent("afterAttack", attacker, { ...strike, role: "attacker", opponent: defender }, target);
+  }
+
+  /** An event of the current scene, named by the Location itself (its catalog ID is shared with a First Printing one). */
+  emitSceneEvent(type, fields) {
+    this.emit({ type, location: this.currentLocation?.catalogId ?? null, name: this.currentLocation?.name ?? null, ...fields });
   }
 
   /** "Their fighter has +1 Speed while this Location is current": the scene's Speed for this player's fighter. */
@@ -1347,7 +1352,7 @@ export class SecondPrintingGame extends Game {
         if (!game.isCurrentScene(run)) return;
         const scene = game.scene();
         scene.counts[key] = (scene.counts[key] ?? 0) + amount;
-        game.emit({ type: "scene-count", location: run.catalogId, key, count: scene.counts[key], threshold });
+        game.emitSceneEvent("scene-count", { key, count: scene.counts[key], threshold });
         if (scene.counts[key] >= threshold) game.requestSceneChange();
       },
       requestSceneChange: (run) => { if (game.isCurrentScene(run)) game.requestSceneChange(); },
@@ -1356,17 +1361,17 @@ export class SecondPrintingGame extends Game {
         const record = game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId);
         if (!record || !game.isCurrentScene(run)) return false;
         if (!record.marks.includes(key)) record.marks.push(key);
-        game.emit({ type: "scene-mark", location: run.catalogId, key, player: run.actorId });
+        game.emitSceneEvent("scene-mark", { key, player: run.actorId });
         return true;
       },
       eventAttackMarked: (run, key) => Boolean(game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId)?.marks.includes(key)),
       sceneState: (key) => game.scene().state?.[key] ?? null,
-      setSceneState: (run, key, value) => { if (game.isCurrentScene(run)) { (game.scene().state ??= {})[key] = clone(value); game.emit({ type: "scene-state", location: run.catalogId, key, value: clone(value) }); } },
+      setSceneState: (run, key, value) => { if (game.isCurrentScene(run)) { (game.scene().state ??= {})[key] = clone(value); game.emitSceneEvent("scene-state", { key, value: clone(value) }); } },
       advanceSceneCycle: (run, key, cycle) => {
         if (!game.isCurrentScene(run)) return;
         const state = game.scene().state ??= {};
         state[key] = cycle[(cycle.indexOf(state[key]) + 1) % cycle.length];
-        game.emit({ type: "scene-state", location: run.catalogId, key, value: state[key] });
+        game.emitSceneEvent("scene-state", { key, value: state[key] });
       },
       /** Take the declared zone's marker, if it is still here; the last one taken changes the scene. */
       claimZoneMarker: (run, key) => {
@@ -1374,17 +1379,18 @@ export class SecondPrintingGame extends Game {
         const markers = Array.isArray(state[key]) ? state[key] : [];
         if (!game.isCurrentScene(run) || !markers.includes(run.ctx.zone)) return false;
         state[key] = markers.filter((zone) => zone !== run.ctx.zone);
-        game.emit({ type: "scene-state", location: run.catalogId, key, value: [...state[key]] });
+        game.emitSceneEvent("scene-state", { key, value: [...state[key]] });
         if (!state[key].length) game.requestSceneChange();
         return true;
       },
-      /** The declared zones of this player's first Attack cards against the event's target this turn and scene entry
-       * (at most `max`), with this one recorded. */
+      /** The declared zones of this player's first Attack cards against the event's target this turn and scene entry,
+       * up to and including this one; null once `max` are recorded (a later Attack card is not part of the sequence). */
       recordAttackSequence: (run, key, max) => {
         const sequences = game.scene().sequences ??= {};
         const id = `${key}|${run.actorId}|${run.bindings?.fighters?.target ?? ""}|${game.round}:${game.turns}`;
         const zones = sequences[id] ??= [];
-        if (zones.length < max && run.ctx.zone) zones.push(run.ctx.zone);
+        if (zones.length >= max || !run.ctx.zone) return null;
+        zones.push(run.ctx.zone);
         return [...zones];
       },
       sceneSpeed: (run, amount) => { if (game.isCurrentScene(run)) { const speed = game.scene().speed ??= {}; speed[run.actorId] = (speed[run.actorId] ?? 0) + amount; } },
