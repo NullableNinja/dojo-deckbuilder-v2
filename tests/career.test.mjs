@@ -384,6 +384,36 @@ test("forged cards in the Market (the Forge Five) pay like any match; forged car
   assert.equal(matchReceipt(bench).table, "open-dojo", "the Forge's test bench still pays nothing");
 });
 
+test("a Care Package match with the Forge Five in its Market pays, notes the assist, and stamps neither loaned nor forged cards", async () => {
+  const { EngineSession } = await import("../app/engine-session.ts");
+  const { cardsPlayed, matchReceipt } = await import("../app/career-match.ts");
+  const { CARE_PACKAGE, loanedInstanceIds } = await import("../app/care-package.ts");
+  const fighters = cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
+  const pool = economy.resolveMatchPool([economy.manifest(fresh())]);
+  const spec = { catalogId: "FORGE-CARE0001", name: "Stapler Parry", kind: "Defense", zone: "Mid", power: 3, effects: [{ id: "counter", amount: 2 }] };
+  const session = new EngineSession({ mode: "quick-duel", seed: 45, fighters: [fighters[0], fighters[1]], humanSeats: [0], rulesVersion: "test", difficulty: "certified", table: { cardPool: pool, houseRules: [CARE_PACKAGE], customCards: [spec], customCardPlacement: "market" } });
+  assert.deepEqual(session.setup.table.houseRules, [CARE_PACKAGE], "the assist stays on a vs-bots table");
+  assert.equal(session.setup.table.customCardPlacement, "market");
+  const loaned = [...loanedInstanceIds(session.game.players[0])];
+  assert.equal(loaned.length > 0, true, "the player opened a Care Package");
+  assert.ok(session.game.setup.openingPacks.every((pack) => pack.cards.every((card) => !card.catalogId.startsWith("FORGE-"))), "the pack never deals a forged card");
+  assert.ok(session.game.market.some((card) => card.custom), "the forged card opens in the Market");
+  const printed = session.game.market.find((card) => !card.custom);
+  // A loaned card, a forged card and a printed one played: only the printed one earns a card stamp.
+  const play = (cardId) => ({ kind: "action", action: { type: "play-card", playerId: 0, cardId } });
+  const played = cardsPlayed({ setup: session.setup, game: session.game, decisions: [play(loaned[0]), play(`${spec.catalogId}#1`), play(printed.instanceId)] }, 0);
+  assert.deepEqual(played, { [printed.catalogId]: 1 }, "only the printed card counts");
+  for (let step = 0; step < 20000 && !session.over; step += 1) {
+    if (!session.humanToAct()) { session.stepBots(200); continue; }
+    if (session.game.pendingChoice) session.choose(session.game.defaultChoice().optionId);
+    else session.act(session.game.defaultAction(session.legalFor(0)));
+  }
+  const receipt = matchReceipt(session);
+  assert.equal(receipt.table, "vs-bots", "the Forge Five match pays");
+  assert.equal(receipt.assist, CARE_PACKAGE, "the receipt notes the Care Package");
+  assert.ok(Object.keys(receipt.played).every((key) => !key.includes("FORGE")), "no forged card stamps");
+});
+
 // ---- Card of the Day -----------------------------------------------------------------------
 
 test("claiming a card files it without spending a ticket, once", () => {
