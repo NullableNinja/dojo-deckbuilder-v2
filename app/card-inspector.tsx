@@ -135,12 +135,16 @@ function useInspectorDialog(onClose: () => void, paging: InspectorPaging = {}) {
       }
       if (event.key !== "Tab") return;
       const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])") ?? [])
-        .filter((element) => element.getAttribute("aria-hidden") !== "true");
+        .filter((element) => element.getAttribute("aria-hidden") !== "true" && element.tabIndex >= 0); // not the unchosen section tabs
       if (!controls.length) { event.preventDefault(); dialogRef.current?.focus(); return; }
       const first = controls[0];
       const last = controls[controls.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      // Wrap when no control lies further on in the direction of travel. Focus can rest on something outside the Tab
+      // order (the section page after a turn), so "is it the first or the last control" is not enough.
+      const active = document.activeElement;
+      const follows = (from: Node, to: Node) => Boolean(from.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const wraps = !active || !dialogRef.current?.contains(active) || (event.shiftKey ? !follows(first, active) : !follows(active, last));
+      if (wraps) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {

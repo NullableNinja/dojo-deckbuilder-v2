@@ -97,3 +97,8 @@ test("wheel deltas in lines or pages become pixels", () => {
   assert.equal(wheelPixels(3, 1, 800), 3 * WHEEL.lineHeight);
   assert.equal(wheelPixels(1, 2, 800), 800);
 });
+
+test("a hard flick turns one page however big its events are, and a diagonal gesture is not a page turn", () => {
+  assert.deepEqual(swipe([[400, 0], [300, 0], [250, 0], ...stream(30, 40)]).turns, [1], "one flick, one page");
+  assert.deepEqual(swipe(stream(20, 15, 15)).turns, [], "45 degrees is not sideways enough");
+});

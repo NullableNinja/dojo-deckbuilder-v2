@@ -543,6 +543,8 @@ body:has(.universal-card-inspector-backdrop) {
 .card-inspector-pages .page-tabs button { min-height: 44px; padding: 8px 12px; }
 .card-inspector-pages .page-tabs button b { font-size: 17px; }
 .card-inspector-pages .page-tabpanel { gap: 0; padding: 22px 0 0; border: 0; border-top: 2px solid var(--pf-line-strong); border-radius: 0; background: transparent; scroll-margin-top: 60px; }
+/* The page has no side padding, so its focus ring (after a swipe or ‹ ›) stands off the text, inside the column's gutter. */
+.card-inspector-pages .page-tabpanel:focus-visible { outline-offset: 8px; }
 .card-inspector-pages .card-inspector-effects { margin-bottom: 18px; border-top: 0; padding-top: 0; }
 .card-inspector-pages .field-data, .card-inspector-pages .page-tabpanel > .related-filings:first-child { margin-top: 0; }
 .card-inspector-pages .page-tabpanel > .related-filings:first-child { border-top: 0; padding-top: 0; }

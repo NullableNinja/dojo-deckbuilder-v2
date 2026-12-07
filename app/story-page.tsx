@@ -39,7 +39,7 @@ function StoryContents({ at, onChoose }: { at: number; onChoose: (index: number,
     onChoose(next, true);
     document.getElementById(tabId(CHAPTERS[next]))?.focus();
   };
-  return <nav className="story-contents paper-stack" aria-label="Chapters">
+  return <div className="story-contents paper-stack">
     <i className="fastener tape-strip story-tape" aria-hidden="true" />
     <div className="story-contents-head">
       <span className="eyebrow">The case file · {CHAPTERS.length} chapters</span>
@@ -48,7 +48,7 @@ function StoryContents({ at, onChoose }: { at: number; onChoose: (index: number,
     <div className="story-contents-tabs" role="tablist" aria-label="Chapters">{CHAPTERS.map((chapter, index) => <button key={chapter.id} type="button" role="tab" id={tabId(chapter)} aria-selected={index === at} aria-controls={PANEL_ID} tabIndex={index === at ? 0 : -1} className={index === at ? "is-on" : ""} onClick={() => onChoose(index, false)} onKeyDown={move}>
       <span aria-hidden="true">{chapterNumber(index)}</span>{chapter.title}
     </button>)}</div>
-  </nav>;
+  </div>;
 }
 
 function StoryChapter({ chapter, index }: { chapter: StorySection; index: number }) {

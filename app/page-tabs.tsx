@@ -27,6 +27,19 @@ type Start = { x: number; y: number; at: number; ignored: boolean; pointer: numb
 
 /** Places that own their own drags or text: a swipe or a trackpad gesture that starts there never turns the page. */
 const OWNS_DRAGS = "[data-pager-ignore], input, textarea, select, [contenteditable=true]";
+/** Marks every pager's panel, so a gesture is only ever handled by the innermost pager it starts in. */
+const PANEL_MARK = "data-pager-panel";
+
+/**
+ * True when a gesture starting at `target` is not this pager's to take: it starts in a pager nested inside this one,
+ * in a dialog portalled out of the panel (React still bubbles its pointer events here), or somewhere inside the panel
+ * that owns its own drags or text.
+ */
+function belongsElsewhere(target: Element, panel: Element) {
+  if (target.closest(`[${PANEL_MARK}]`) !== panel) return true;
+  const owner = target.closest(OWNS_DRAGS);
+  return Boolean(owner && panel.contains(owner));
+}
 
 /** True when something between `target` and the panel scrolls sideways itself (a tab strip, a table, a carousel). */
 function scrollsSideways(target: Element, panel: Element) {
@@ -59,7 +72,7 @@ function useTrackpadSwipe(onTurn: (direction: -1 | 1) => void, enabled: boolean)
     const onWheel = (event: WheelEvent) => {
       if (!latest.current.enabled) return;
       const target = event.target as Element;
-      const ignored = startsGesture(gesture.current, event.timeStamp) && (event.ctrlKey || Boolean(target.closest(OWNS_DRAGS)) || scrollsSideways(target, panel));
+      const ignored = startsGesture(gesture.current, event.timeStamp) && (event.ctrlKey || belongsElsewhere(target, panel) || scrollsSideways(target, panel));
       const step = wheelTurn(gesture.current, { deltaX: wheelPixels(event.deltaX, event.deltaMode, window.innerWidth), deltaY: wheelPixels(event.deltaY, event.deltaMode, window.innerHeight), at: event.timeStamp, ignored });
       gesture.current = step.gesture;
       if (step.claimed) event.preventDefault();
@@ -80,23 +93,29 @@ export function usePager({ labels, at, onTurn, enabled = true }: { labels: strin
   const start = useRef<Start | null>(null);
   const [slide, setSlide] = useState<"" | "from-left" | "from-right">("");
   const [announce, setAnnounce] = useState("");
+  const focusOnArrival = useRef(false);
   /** Turns to `index`; `announcement` replaces the plain "Page 2 of 5, Alice" when the page has more to say. */
   const turnTo = (index: number, focusPanel: boolean, announcement?: string) => {
     if (index === at || index < 0 || index >= labels.length) return;
     setSlide(prefersReducedMotion() ? "" : index > at ? "from-right" : "from-left");
+    focusOnArrival.current = focusPanel;
     onTurn(index);
     setAnnounce(announcement ?? `Page ${index + 1} of ${labels.length}, ${labels[index]}`);
-    // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it.
-    if (focusPanel) window.requestAnimationFrame(() => {
-      const panel = panelRef.current;
-      if (!panel) return;
-      const covered = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0; // room taken by sticky headers above it
-      if (panel.getBoundingClientRect().top < scrollerTop(panel) + covered) panel.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      panel.focus({ preventScroll: true });
-    });
   };
+  // A turn by swipe or button starts the new page at its top (when the reader had scrolled past it) and focuses it,
+  // once the new page is on screen: a turn from a native event (the trackpad's wheel) or from an effect can render
+  // after the next frame, and focusing the outgoing page would drop focus to the document body when it is removed.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!focusOnArrival.current || !panel) return;
+    focusOnArrival.current = false;
+    const covered = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0; // room taken by sticky headers above it
+    if (panel.getBoundingClientRect().top < scrollerTop(panel) + covered) panel.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    panel.focus({ preventScroll: true });
+  }, [at]);
   const listenForTrackpad = useTrackpadSwipe((direction) => turnTo(turnPage(at, direction, labels.length), true), enabled);
   const panelProps = {
+    [PANEL_MARK]: "",
     ref: useCallback((panel: HTMLDivElement) => {
       panelRef.current = panel;
       const stopListening = listenForTrackpad(panel);
@@ -104,8 +123,7 @@ export function usePager({ labels, at, onTurn, enabled = true }: { labels: strin
     }, [listenForTrackpad]),
     onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
       if (!enabled || event.pointerType === "mouse" || !event.isPrimary) return;
-      const target = event.target as Element;
-      start.current = { x: event.clientX, y: event.clientY, at: event.timeStamp, pointer: event.pointerId, ignored: Boolean(target.closest(OWNS_DRAGS)) };
+      start.current = { x: event.clientX, y: event.clientY, at: event.timeStamp, pointer: event.pointerId, ignored: belongsElsewhere(event.target as Element, event.currentTarget) };
     },
     onPointerUp: (event: PointerEvent<HTMLDivElement>) => {
       const begun = start.current;
