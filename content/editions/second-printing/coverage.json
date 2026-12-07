@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 568,
-    "blocked": 29,
-    "unprogrammed": 8,
+    "runs": 581,
+    "blocked": 24,
+    "unprogrammed": 0,
     "locked": 41
   },
   "byType": {
@@ -58,9 +58,9 @@
     },
     "Learned Combo": {
       "total": 59,
-      "runs": 44,
-      "blocked": 7,
-      "unprogrammed": 8,
+      "runs": 57,
+      "blocked": 2,
+      "unprogrammed": 0,
       "locked": 0
     },
     "Consumable": {
@@ -133,7 +133,7 @@
       "cardsBlocked": 5
     },
     {
-      "piece": "choice operation select from equipped",
+      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
       "cardsBlocked": 2
     },
     {
@@ -157,35 +157,7 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "choice operation select from playArea",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack shape",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack target undefined",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack without a chosen target",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "moveCards shape",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider activate choice",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "choice operation select from hand",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider onAttackDeclared grantFlow",
+      "piece": "playPhysicalAttack filter printedStrikeCountAtLeast",
       "cardsBlocked": 1
     },
     {
@@ -193,27 +165,7 @@
       "cardsBlocked": 1
     },
     {
-      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-      "cardsBlocked": 1
-    },
-    {
       "piece": "playPhysicalAttack rider onAttackDeclared repeatStrike",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "choice operation discardChosenArmorOnFirstHit",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider onAttackDeclared choice",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "choice operation procurementSwap",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
       "cardsBlocked": 1
     },
     {
@@ -287,44 +239,74 @@
     {
       "piece": "condition boundCoverageCount",
       "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.limitMatchingArmorContributors",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition priorAttackExistsAgainstSameFighterThisYell",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.chooseAttackZone",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition actualCardsDrawn",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition cardType",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent coreFlowDraw",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent focusGeneration",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.replacePrintedFocusForFlow",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition comboDeckHasAvailableTopCard",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition normalComboAttemptUsedThisTurn",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "inspect from sharedComboDeckTop",
+      "cardsBlocked": 1
     }
   ],
   "unlockOrder": [
     {
-      "piece": "choice operation procurementSwap",
+      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
       "finishes": 1,
       "runnableAfter": 1
     },
     {
-      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
+      "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
       "runnableAfter": 2
     },
     {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-      "finishes": 1,
-      "runnableAfter": 3
-    },
-    {
-      "piece": "resolver location.v3.replaceDefenseDiscard",
-      "finishes": 1,
-      "runnableAfter": 4
-    },
-    {
       "piece": "resolver location.v3.costedPurchaseDiscount",
       "finishes": 1,
-      "runnableAfter": 5
+      "runnableAfter": 3
     }
   ],
-  "contractExtensions": [
-    {
-      "kind": "target",
-      "name": "recordedOriginalTarget",
-      "cards": [
-        "DDB-CMB-CORE-021"
-      ]
-    }
-  ],
+  "contractExtensions": [],
   "resolverShapes": {
     "other": [
       {
@@ -4632,12 +4614,22 @@
       "catalogId": "DDB-CMB-CORE-001",
       "name": "Per My Last Elbow",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "recordedOriginalTarget",
+          "self",
+          "source"
+        ],
         "statuses": [],
         "conditions": [],
         "resolvers": []
@@ -4647,14 +4639,31 @@
       "catalogId": "DDB-CMB-CORE-002",
       "name": "Appeal Denied",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
-        "statuses": [],
-        "conditions": [],
+        "triggers": [
+          "activate",
+          "onBlock",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "opponent",
+          "self",
+          "source"
+        ],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "attackBlocked"
+        ],
         "resolvers": []
       }
     },
@@ -4694,12 +4703,24 @@
       "catalogId": "DDB-CMB-CORE-004",
       "name": "Blitzed Expectations",
       "type": "Learned Combo",
-      "status": "unprogrammed",
-      "blockers": [],
+      "status": "blocked",
+      "blockers": [
+        "playPhysicalAttack filter printedStrikeCountAtLeast",
+        "playPhysicalAttack rider onAttackDeclared modifyAttackPower"
+      ],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
         "conditions": [],
         "resolvers": []
@@ -4733,14 +4754,25 @@
       "catalogId": "DDB-CMB-CORE-006",
       "name": "Blunt Force Seminar",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "hasEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -4825,14 +4857,28 @@
       "catalogId": "DDB-CMB-CORE-010",
       "name": "Catch and Release Program",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onBlock",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "attackBlocked",
+          "attackTag"
+        ],
         "resolvers": []
       }
     },
@@ -4840,14 +4886,25 @@
       "catalogId": "DDB-CMB-CORE-011",
       "name": "Catch These Hands",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "noEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -4855,14 +4912,30 @@
       "catalogId": "DDB-CMB-CORE-012",
       "name": "Clock In, Block Out",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
-        "statuses": [],
-        "conditions": [],
+        "triggers": [
+          "activate",
+          "afterResolve",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
+        "statuses": [
+          "Rush Order"
+        ],
+        "conditions": [
+          "selectedActionFinished"
+        ],
         "resolvers": []
       }
     },
@@ -5028,14 +5101,30 @@
       "catalogId": "DDB-CMB-CORE-019",
       "name": "Head, Shoulders, Knees & Regret",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared",
+          "onHit"
+        ],
+        "actions": [
+          "choice",
+          "chooseZone",
+          "conditional",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "opponent",
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "attackHit",
+          "strikeOrdinal"
+        ],
         "resolvers": []
       }
     },
@@ -5071,13 +5160,8 @@
       "catalogId": "DDB-CMB-CORE-021",
       "name": "I Meant To Do That",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from playArea",
-        "playPhysicalAttack shape",
-        "playPhysicalAttack target undefined",
-        "playPhysicalAttack without a chosen target"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5261,12 +5345,8 @@
       "catalogId": "DDB-CMB-CORE-028",
       "name": "No, YOU Come Here",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from equipped",
-        "moveCards shape",
-        "playPhysicalAttack rider activate choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5286,11 +5366,8 @@
       "catalogId": "DDB-CMB-CORE-029",
       "name": "Not Today, Gravity",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from hand",
-        "playPhysicalAttack rider onAttackDeclared grantFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5450,12 +5527,8 @@
       "catalogId": "DDB-CMB-CORE-035",
       "name": "Pointy End Forward",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation discardChosenArmorOnFirstHit",
-        "choice operation select from equipped",
-        "playPhysicalAttack rider onAttackDeclared choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5484,10 +5557,8 @@
       "catalogId": "DDB-CMB-CORE-036",
       "name": "Purchase Order of Pain",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation procurementSwap"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5842,10 +5913,8 @@
       "catalogId": "DDB-CMB-CORE-050",
       "name": "Three-Piece, No Biscuit",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.revealHandsPowerReplacementKick"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"

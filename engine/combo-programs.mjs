@@ -15,6 +15,19 @@
 //                       legal zone, an on-Hit and an after-resolve effect); in a Reversal window, that Attack is the
 //                       normal Reversal against the attacker the Block recorded
 //   endAttacks          "you cannot play more Attacks this Yell"
+//   (card unlocks wave 4)
+//   select              also one card a named fighter has equipped (the target's Armor protecting Mid, the attacker's
+//                       Weapon or Gear), and an Attack you played earlier this Yell still in your play area
+//   moveCards           that named card back to its owner's hand
+//   playPhysicalAttack  mode "replay": the selected card again, from the play area, at recordedOriginalTarget (the
+//                       fighter its Attack targeted when declared) in its recorded zone or any other legal zone; riders
+//                       that ignore a named Armor's DEF, take away your own Weapon ATK, give Flow, "+N per free Hand",
+//                       "their summed printed Power instead of its own" (always the higher, decision 243), and on a Hit
+//                       discard the named Armor or have the defender discard an Armor covering the strike's zone
+//   commitDefense       in a strike's Defense window: one legal Defense from hand as that strike's Defense, with +N
+//                       Guard, an on-Block and an after-strike effect (spending your legal unused Tempo, where printed)
+//   procurementSwap     discard an equipped Weapon, equip one bought this Ascend from your discard pile
+//   revealAndReserve    the cards a select bound stay in hand, revealed and unusable until the Attack is over
 // and the plain actions it takes on what it chose (boundOperationReasons): bottom-deck, discard or destroy the bound
 // cards, exhaust the bound Equipment, draw "N + a count", gain a count of a status, wash off the chosen status.
 // A Combo runs only in a window the engine offers (its own Yell or Ascend, right after its Defense Blocks, or the
@@ -46,6 +59,9 @@ const COMBO_WINDOWS = Object.freeze({
   "Own Ascend, between completely resolved purchases": { kind: "ownAscend" },
   "Own Ascend before purchase": { kind: "ownAscend" },
   "Declaration of your already-legal unused normal Reversal, before its Reaction Window": { kind: "reversal" },
+  // defenseCommit: offered beside the Defense cards when a strike asks its player for a Defense; the Combo commits one
+  // legal Defense from hand for that strike (its riders change that Defense only).
+  "Incoming strike Reaction Window, immediately before committing one legal Defense": { kind: "defenseCommit" },
   "Normal Reversal window after your played Defense Blocks Low": { kind: "reversal", blockZone: "Low" },
 });
 /** A Learned Combo's window, or null when it prints one the engine does not offer. */
@@ -100,7 +116,9 @@ export const isTargetSelect = (options) => typeof options?.bind === "string" && 
   && same({ ...options, bind: undefined, filter: { ...options.filter, withStatuses: undefined, canTakeStatus: undefined } }, { ...TARGET_SELECT, bind: undefined });
 /** "Choose an Attack you played earlier this Yell, still in your play area, whose every strike was Blocked". */
 const BLOCKED_ATTACK_SELECT = { operation: "select", owner: "self", from: "playArea", min: 1, max: 1, filter: { actualType: "Attack", playedThisYell: true, completeAction: true, allStrikesBlocked: true, movable: true }, distinctInstances: true };
-export const isBlockedAttackSelect = (options) => typeof options?.bind === "string" && same({ ...options, bind: undefined }, { ...BLOCKED_ATTACK_SELECT, bind: undefined });
+// (Printed with or without "movable": the card is replayed or moved from the play area either way.)
+export const isBlockedAttackSelect = (options) => typeof options?.bind === "string"
+  && [BLOCKED_ATTACK_SELECT, { ...BLOCKED_ATTACK_SELECT, filter: { ...BLOCKED_ATTACK_SELECT.filter, movable: undefined } }].some((shape) => same({ ...options, bind: undefined }, { ...shape, bind: undefined }));
 
 // ---------- Bound selections: your own cards and statuses a Combo chooses, and what it then does with them ----------
 
@@ -110,7 +128,10 @@ const CARD_TYPES = ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor"
 /** Yes/no facts a card select may print, each with the one value it may print. */
 // exactEnablingDefenseOfCurrentNormalReversal: the very Defense whose Block opened this Reversal window.
 // paidOrdinaryMarketPurchaseThisAscend: a card its player bought, paying Focus, from the ordinary Market this Ascend.
-const SELECT_FLAGS = Object.freeze({ movable: true, destroyable: true, permanent: true, ready: true, unbroken: true, ongoing: false, finalUseReserved: false, exactEnablingDefenseOfCurrentNormalReversal: true, paidOrdinaryMarketPurchaseThisAscend: true });
+// playedThisYell: an Attack its player played earlier this Yell (still in the play area). numericPrintedPower: a card
+// printing a number as its Attack Power. distinctFromSelectedAttack: never the Attack the Combo then plays (every pick
+// of a hand card already leaves that Attack possible; see comboActivationReady).
+const SELECT_FLAGS = Object.freeze({ movable: true, destroyable: true, permanent: true, ready: true, unbroken: true, ongoing: false, finalUseReserved: false, exactEnablingDefenseOfCurrentNormalReversal: true, paidOrdinaryMarketPurchaseThisAscend: true, playedThisYell: true, numericPrintedPower: true, distinctFromSelectedAttack: true });
 /** The printed piles of a select or a move ("hand", or "hand" and "playArea" together). */
 export const selectPiles = (from) => [].concat(from ?? []);
 const pilesKnown = (from) => {
@@ -141,6 +162,8 @@ export function cardSelectAccepts(card, filter = {}, facts = {}) {
   if (filter.unbroken && facts.broken) return false;
   if (filter.exactEnablingDefenseOfCurrentNormalReversal && !facts.enablingDefense) return false;
   if (filter.paidOrdinaryMarketPurchaseThisAscend && !facts.boughtThisAscend) return false;
+  if (filter.playedThisYell && !facts.playedThisYell) return false;
+  if (filter.numericPrintedPower && !Number.isFinite(Number(card?.stats?.["Attack Power"]))) return false;
   // "Ongoing Katas are ineligible"; an item whose final use is reserved for an action in progress is not free to choose.
   if (filter.ongoing === false && facts.ongoing) return false;
   if (filter.finalUseReserved === false && facts.reserved) return false;
@@ -151,11 +174,37 @@ export function cardSelectAccepts(card, filter = {}, facts = {}) {
 export const isStatusSelect = (options) => typeof options?.bind === "string" && Array.isArray(options.allowedStatuses) && options.allowedStatuses.length > 0
   && same({ ...options, bind: undefined, allowedStatuses: undefined }, { operation: "select", from: "selfStatuses", min: 1, max: 1, requirePositiveStacks: true });
 
-/** "That many": how many cards a select bound, within the printed minimum and maximum. */
-const COUNT_FORMULA = /^count\(([A-Za-z]\w*)\)$/;
-export const snapshotSource = (options) => COUNT_FORMULA.exec(String(options?.formula ?? ""))?.[1] ?? null;
-export const isSnapshot = (options) => options?.operation === "snapshot" && typeof options.bind === "string" && Boolean(snapshotSource(options))
-  && !only(options, ["operation", "bind", "formula", "min", "max"]).length && isCount(options.min) && isCount(options.max) && options.min <= options.max;
+// ---------- Opposing Equipment: a fighter's equipped card the Combo names ----------
+
+/** The facts a choice of an opposing fighter's equipped card may print, each with the one value it may print:
+ * returnable (it can go back to its owner's hand), selectable (it can be named), protectsZone (an Armor covering it). */
+const OPPOSING_EQUIPMENT_TYPES = ["Weapon", "Armor", "Gear"];
+const opposingEquipmentFilterKnown = ({ actualType, returnable, selectable, protectsZone, ...rest } = {}) => !Object.keys(rest).length
+  && OPPOSING_EQUIPMENT_TYPES.includes(actualType) && [returnable, selectable].every((flag) => flag === undefined || flag === true)
+  && (protectsZone === undefined || (actualType === "Armor" && ZONES.includes(protectsZone)));
+/** A fighter bound earlier by name (the target a select chose, or the attacker a Block recorded), never "self". */
+const isFighterName = (name) => typeof name === "string" && !["self", "opponent"].includes(name);
+/** "Choose 1 of the target's (the attacker's) equipped Armor protecting Mid": one card that fighter has equipped, named by
+ * the Combo's player and bound for what follows. */
+export const isOpposingEquipmentSelect = (options) => options?.operation === "select" && typeof options.bind === "string" && isFighterName(options.owner) && options.from === "equipped"
+  && opposingEquipmentFilterKnown(options.filter) && same({ ...options, bind: undefined, owner: undefined, filter: undefined }, { operation: "select", from: "equipped", min: 1, max: 1, distinctInstances: true });
+/** "Return that card to its owner's hand": the opposing equipped card a select bound (from "<fighter>Equipment"). */
+const OWNER_EQUIPMENT = /^([A-Za-z]\w*)Equipment$/;
+export const equipmentOwnerName = (from) => OWNER_EQUIPMENT.exec(String(from ?? ""))?.[1] ?? null;
+export const isOpposingEquipmentReturn = (options) => options?.operation === "moveCards" && typeof options.bind === "string" && isFighterName(equipmentOwnerName(options.from))
+  && same({ ...options, bind: undefined, from: undefined }, { operation: "moveCards", to: "ownerHand", mandatoryPayment: true, preserveCondition: true });
+
+// ---------- snapshot ----------
+
+/** "That many" (how many cards a select bound), "their summed printed Power" (of the cards a select bound) and "per
+ * free Hand" (the Hands no equipped card occupies, counted as the Combo is used), within a printed minimum and maximum. */
+const SNAPSHOT_FORMULAS = [/^count\(([A-Za-z]\w*)\)$/, /^printedPower\(([A-Za-z]\w*)\)$/];
+const FACT_FORMULAS = ["freeHands(self)"];
+export const snapshotSource = (options) => SNAPSHOT_FORMULAS.map((formula) => formula.exec(String(options?.formula ?? ""))?.[1]).find(Boolean) ?? null;
+/** What a snapshot counts: "count" or "printedPower" of a bound selection, or a fact about its player ("freeHands"). */
+export const snapshotKind = (options) => String(options?.formula ?? "").split("(")[0];
+export const isSnapshot = (options) => options?.operation === "snapshot" && typeof options.bind === "string" && (Boolean(snapshotSource(options)) || FACT_FORMULAS.includes(options.formula))
+  && !only(options, ["operation", "bind", "formula", "min", "max"]).length && Number.isInteger(options.min) && options.min >= 0 && isCount(options.max) && options.min <= options.max;
 
 /** Move the cards a select bound: to Destroyed, your hand, or the top of your deck. */
 const MOVE_DESTINATIONS = ["destroyed", "hand", "deckTop"];
@@ -206,10 +255,20 @@ function namesRead(op) {
   const names = [];
   if (typeof options.bind === "string" && (BOUND_MOVES[op.action] || op.action === "exhaustSource" || (options.operation === "moveCards" && options.bind !== undefined))) names.push(options.bind);
   if (options.operation === "snapshot") names.push(snapshotSource(options));
+  if (options.operation === "revealAndReserve") names.push(options.bind);
   if (op.action === "draw" && options.amountFormula) names.push(formulaParts(options.amountFormula)?.bound);
-  for (const field of ["amountFrom", "statusFrom"]) if (typeof options[field] === "string") names.push(options[field]);
-  if (options.operation === "playPhysicalAttack") for (const rider of options.program ?? []) if (typeof rider.options?.amountFrom === "string") names.push(rider.options.amountFrom);
+  for (const field of ["amountFrom", "statusFrom", "sourceBind", "oldBind", "boughtBind"]) if (typeof options[field] === "string") names.push(options[field]);
+  // What the riders of a played Attack or a committed Defense read (a count, a named Armor, a named Gear).
+  if (["playPhysicalAttack", "commitDefense"].includes(options.operation)) names.push(...riderNamesRead(options.program ?? []));
   return names.filter(Boolean);
+}
+function riderNamesRead(riders) {
+  return riders.flatMap((rider) => {
+    const options = rider.options ?? {};
+    const own = ["amountFrom", "replacePrintedPowerFrom", "armorBind"].map((field) => options[field]).filter((name) => typeof name === "string");
+    if (options.operation === "moveCards" && typeof options.bind === "string") own.push(options.bind);
+    return [...own, ...riderNamesRead([].concat(rider.then ?? []))];
+  });
 }
 /** The names an operation binds for what follows. */
 const namesBound = (op) => {
@@ -247,22 +306,39 @@ const HIT = [{ kind: "attackHit", value: true }];
 const FIRST_STRIKE_HIT = [...HIT, { kind: "strikeOrdinal", value: 1 }];
 const FINISHED = [{ kind: "selectedActionFinished", value: true }];
 
+/** Riders a played Attack prints that act on its own side (target "self"): its own Weapons add no ATK to it ("your
+ * Weapons add no ATK bonus to any of its strikes"), and the strike ignores the Armor DEF of the Armor a select named. */
+const SELF_RIDERS = {
+  suppressOwnWeaponAttackBonus: (op, options) => op.trigger === "activate" && same(options, { operation: "suppressOwnWeaponAttackBonus", allStrikes: true }),
+  ignoreChosenArmor: (op, options) => op.trigger === "onAttackDeclared" && typeof options.armorBind === "string" && same(options, { operation: "ignoreChosenArmor", armorBind: options.armorBind, strikeOrdinal: 1 }),
+};
+export const selfRiderOperation = (op) => op?.action === "choice" && op.target === "self" && SELF_RIDERS[op.options?.operation]?.(op, plainOptions(op)) ? op.options.operation : null;
+const plainOptions = (op) => { const { nativeEffect: _label, ...options } = op.options ?? {}; return options; };
+
 /** A rider on the played Attack, in one of the exact shapes the cards print. */
 function riderReasons(op, inspectOp) {
   const reasons = [];
   const named = `playPhysicalAttack rider ${op.trigger} ${op.action}`;
-  const { nativeEffect: _label, ...options } = op.options ?? {};
+  const options = plainOptions(op);
+  if (selfRiderOperation(op)) return [];
   if (op.target !== "source") return [named];
   if (op.trigger === "onAttackDeclared" && op.action === "modifyAttackPower") {
     const formula = options.amountFormula !== undefined && formulaParts(options.amountFormula);
     const fixed = Number.isInteger(op.amount) && same(options, FIRST_STRIKE);
     const computed = formula && op.amount === undefined && same(only(options, ["amountFormula", "min", "max"]).sort(), ["strikeOrdinals"]) && same(options.strikeOrdinals, [1]) && Number.isInteger(options.min) && Number.isInteger(options.max) && options.min <= options.max;
-    // "+1 per item exhausted this way, maximum +3": a count bound earlier, capped.
-    const counted = op.amount === undefined && typeof options.amountFrom === "string" && isCount(options.max) && same(options, { strikeOrdinals: [1], amountFrom: options.amountFrom, max: options.max });
-    return fixed || computed || counted ? [] : [named];
+    // "+1 per item exhausted this way, maximum +3" (or "+2 per free Hand, maximum +4"): a count bound earlier, capped.
+    const counted = op.amount === undefined && typeof options.amountFrom === "string" && isCount(options.max) && (options.per === undefined || isCount(options.per))
+      && same(options, { strikeOrdinals: [1], amountFrom: options.amountFrom, max: options.max, per: options.per });
+    // "Its first strike may use their summed printed Power, capped at 6, instead of its own": always the higher (decision
+    // 243), so the strike gains the difference when the bound sum (capped) beats the Attack's own printed Power.
+    const replaced = op.amount === undefined && typeof options.replacePrintedPowerFrom === "string" && isCount(options.max)
+      && same(options, { strikeOrdinals: [1], replacePrintedPowerFrom: options.replacePrintedPowerFrom, max: options.max });
+    return fixed || computed || counted || replaced ? [] : [named];
   }
   if (op.trigger === "onAttackDeclared" && op.action === "piercing") return Number.isInteger(op.amount) && op.amount > 0 && same(options, { ...FIRST_STRIKE, matchingArmorOnly: true }) ? [] : [named];
   if (op.trigger === "onAttackDeclared" && op.action === "chooseZone") return same(options, ANY_ZONE) ? [] : [named];
+  // "The Attack gains Flow" (the normal first-Flow draw limit applies; a Reversal never draws from Flow, decision 243).
+  if (op.trigger === "onAttackDeclared" && op.action === "grantFlow") return op.amount === undefined && same(options, { normalFirstFlowPerTurnDrawLimit: true }) ? [] : [named];
   if (op.action === "conditional" && same(op.limit, ACTION_LIMIT) && !Object.keys(options).length && !op.else) {
     const shaped = (op.trigger === "onHit" && conditionsAre(op, HIT, FIRST_STRIKE_HIT)) || (op.trigger === "afterResolve" && conditionsAre(op, FINISHED));
     if (!shaped) return [named];
@@ -272,7 +348,25 @@ function riderReasons(op, inspectOp) {
   return [named];
 }
 
+/** "Replay it against the same fighter": the selected card, from the play area, at the fighter its recorded Attack
+ * targeted when declared, in its recorded zone (or, where printed, in any other legal zone). */
+const RECORDED_TARGET = "recordedOriginalTarget";
+const RECORDED_ZONE = "recordedOriginalZone";
+const REPLAY_FIELDS = ["operation", "sourceBind", "mode", "target", "zone", "zoneMustDifferFrom", "provenance", "mandatoryCostPreflight", "program"];
+export const isReplay = (options) => options?.operation === "playPhysicalAttack" && options.mode === "replay";
+function replayReasons(options, inspectOp) {
+  const reasons = [];
+  const zoned = (options.zone === RECORDED_ZONE) !== (options.zoneMustDifferFrom === RECORDED_ZONE);
+  if (only(options, REPLAY_FIELDS).length || typeof options.sourceBind !== "string" || options.target !== RECORDED_TARGET || !zoned || options.provenance !== "comboRoot" || options.mandatoryCostPreflight !== true) reasons.push("playPhysicalAttack replay shape");
+  // Another zone: the replay's riders must let it choose one.
+  if (options.zoneMustDifferFrom === RECORDED_ZONE && !grantsAnyZone(options.program)) reasons.push("playPhysicalAttack replay zone");
+  if (!Array.isArray(options.program)) reasons.push("playPhysicalAttack program");
+  for (const rider of options.program ?? []) reasons.push(...riderReasons(rider, inspectOp));
+  return reasons;
+}
+
 function playAttackReasons(options, inspectOp) {
+  if (isReplay(options)) return replayReasons(options, inspectOp);
   const reasons = [];
   const reversal = isReversalPlay(options);
   if (only(options, PLAY_ATTACK_FIELDS).length || Object.entries(PLAY_ATTACK).some(([key, value]) => options[key] !== (key === "mode" && reversal ? "normalReversal" : value))) reasons.push("playPhysicalAttack shape");
@@ -287,6 +381,49 @@ function playAttackReasons(options, inspectOp) {
   for (const rider of options.program ?? []) reasons.push(...riderReasons(rider, inspectOp));
   return reasons;
 }
+
+// ---------- commitDefense ----------
+
+/** "Commit a legal Defense (with +N Guard for this strike)": one Defense from hand covering the incoming strike, played
+ * as this strike's Defense (spending your legal unused Tempo on it, where printed); riders change that Defense only. */
+const COMMIT_DEFENSE = { operation: "commitDefense", from: "hand", owner: "self", filter: {}, min: 1, max: 1, bind: "defense", mandatoryCostPreflight: true, provenance: "comboRoot" };
+export const isDefenseCommit = (options) => options?.operation === "commitDefense";
+const BLOCKED = [{ kind: "attackBlocked", value: true }];
+function defenseRiderReasons(op, inspectOp) {
+  const named = [`commitDefense rider ${op.trigger} ${op.action}`];
+  const options = plainOptions(op);
+  if (op.target !== "source") return named;
+  if (op.trigger === "onDefenseDeclared" && op.action === "modifyGuard") return isCount(op.amount) && same(options, { duration: "thisStrike" }) ? [] : named;
+  if (op.action === "conditional" && same(op.limit, ACTION_LIMIT) && !Object.keys(options).length && !op.else
+    && ((op.trigger === "onBlock" && conditionsAre(op, BLOCKED)) || (op.trigger === "afterResolve" && conditionsAre(op, FINISHED)))) {
+    const reasons = [];
+    for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons);
+    return reasons;
+  }
+  return named;
+}
+function commitDefenseReasons(options, inspectOp) {
+  const reasons = [];
+  if (!same({ ...options, program: undefined, spendTempo: undefined }, COMMIT_DEFENSE) || ![undefined, true].includes(options.spendTempo)) reasons.push("commitDefense shape");
+  if (!Array.isArray(options.program)) reasons.push("commitDefense program");
+  for (const rider of options.program ?? []) reasons.push(...defenseRiderReasons(rider, inspectOp));
+  return reasons;
+}
+
+// ---------- Equipment the Combo names and what happens to it ----------
+
+/** "Discard that same Armor if still equipped" (on the first Hit, against the fighter the select named it on). */
+const isChosenArmorDiscard = (options) => typeof options.armorBind === "string" && same(options, { operation: "discardChosenArmorOnFirstHit", armorBind: options.armorBind, originalTargetOnly: true });
+/** "The defender discards 1 of their equipped Armor covering that zone, of their choice": the struck fighter's
+ * controller chooses among the Armor covering the strike's zone (none: nothing happens). */
+const DEFENDER_DISCARDS_ARMOR = { operation: "defenderDiscardsEquipped", filter: { actualType: "Armor", coversStrikeZone: true }, amount: 1, chooser: "defender" };
+export const isDefenderEquipmentDiscard = (options) => same(options, DEFENDER_DISCARDS_ARMOR);
+/** "Discard 1 Weapon equipped to your fighter, then Equip the bought Weapon from discard, obeying all costs and slots. It
+ * enters ready and grants no printed Equip Focus." */
+const PROCUREMENT_SWAP = { operation: "procurementSwap", purchaseScope: "thisAscendOrdinaryMarket", obeyAllSlotsAndCosts: true, mandatoryPayment: true, suppressPrintedEquipFocus: true, preserveCondition: true };
+export const isProcurementSwap = (options) => typeof options?.oldBind === "string" && typeof options.boughtBind === "string" && same({ ...options, oldBind: undefined, boughtBind: undefined }, PROCUREMENT_SWAP);
+/** "Reveal and reserve them": the cards a select bound stay in hand, revealed, and cannot be used until the action ends. */
+export const isRevealReserve = (options) => typeof options?.bind === "string" && same(options, { operation: "revealAndReserve", bind: options.bind, release: "afterAttack" });
 
 /** Does this filter accept the Attack (its actual tags), and may it be declared in the zone the filter names? */
 export function attackFilterAccepts(card, filter = {}, legalZones = []) {
@@ -306,12 +443,18 @@ const END_ATTACKS = { operation: "endAttacks", expires: "thisYellEnd", subject: 
  */
 export function comboChoiceReasons(op, inspectOp) {
   const options = op.options ?? {};
-  if (options.operation === "select") return isTargetSelect(options) || isBlockedAttackSelect(options) || isCardSelect(options) || isStatusSelect(options) ? [] : [`choice operation select from ${options.from}`];
+  if (selfRiderOperation(op)) return [];
+  if (options.operation === "select") return isTargetSelect(options) || isBlockedAttackSelect(options) || isCardSelect(options) || isStatusSelect(options) || isOpposingEquipmentSelect(options) ? [] : [`choice operation select from ${options.from}`];
   if (options.operation === "snapshot") return isSnapshot(options) ? [] : ["choice operation snapshot"];
   // A move of cards bound earlier (a Location's own moves have no binding and are read by the interpreter).
-  if (options.operation === "moveCards" && options.bind !== undefined) return isBoundMove(options) ? [] : ["moveCards shape"];
+  if (options.operation === "moveCards" && options.bind !== undefined) return isBoundMove(options) || isOpposingEquipmentReturn(options) ? [] : ["moveCards shape"];
   if (options.operation === "playPhysicalAttack") return playAttackReasons(options, inspectOp);
+  if (options.operation === "commitDefense") return commitDefenseReasons(options, inspectOp);
   if (options.operation === "endAttacks") return same(options, END_ATTACKS) ? [] : ["endAttacks shape"];
+  if (options.operation === "discardChosenArmorOnFirstHit") return isChosenArmorDiscard(plainOptions(op)) ? [] : ["choice operation discardChosenArmorOnFirstHit"];
+  if (options.operation === "defenderDiscardsEquipped") return op.target === "opponent" && isDefenderEquipmentDiscard(plainOptions(op)) ? [] : ["choice operation defenderDiscardsEquipped"];
+  if (options.operation === "procurementSwap") return isProcurementSwap(plainOptions(op)) ? [] : ["choice operation procurementSwap"];
+  if (options.operation === "revealAndReserve") return isRevealReserve(plainOptions(op)) ? [] : ["choice operation revealAndReserve"];
   return null;
 }
 
@@ -321,22 +464,28 @@ export function comboChoiceReasons(op, inspectOp) {
  */
 export function comboProgramReasons(program, activationWindow = OWN_YELL_WINDOW) {
   const reasons = [];
-  // Outside its player's Yell a Combo plays no Attack of its own; in a Reversal window its Attack is that Reversal.
+  // Outside its player's Yell a Combo plays no Attack of its own; in a Reversal window its Attack is that Reversal; in a
+  // strike's Defense window it commits that strike's Defense, and nowhere else.
   const kind = comboWindow(activationWindow)?.kind;
   const plays = program.filter((op) => op.options?.operation === "playPhysicalAttack");
-  if ((kind === "afterBlock" || kind === "ownAscend") && plays.length) reasons.push(`combo window ${kind} with an Attack`);
+  const commits = program.filter((op) => isDefenseCommit(op.options));
+  if ((kind === "afterBlock" || kind === "ownAscend" || kind === "defenseCommit") && plays.length) reasons.push(`combo window ${kind} with an Attack`);
   if (kind === "reversal" && (plays.length !== 1 || !isReversalPlay(plays[0].options))) reasons.push("combo window reversal without its Reversal");
   if (kind !== "reversal" && plays.some((op) => isReversalPlay(op.options))) reasons.push("playPhysicalAttack reversal outside a Reversal window");
+  if (kind === "defenseCommit" && commits.length !== 1) reasons.push("combo window defenseCommit without its Defense");
+  if (kind !== "defenseCommit" && commits.length) reasons.push("commitDefense outside a Defense window");
   // What an operation does with chosen cards, counts or statuses, an earlier choice of the same program chose.
   program.forEach((op, index) => {
     const bound = new Set(program.slice(0, index).flatMap(namesBound));
     for (const name of namesRead(op)) if (!bound.has(name)) reasons.push(`${op.options?.operation ?? op.action} without a selection`);
   });
   program.forEach((op, index) => {
-    if (op.options?.operation !== "playPhysicalAttack") return;
-    if (index !== program.length - 1) reasons.push("playPhysicalAttack before other effects");
-    // A Reversal's target is the recorded attacker; any other Attack's was chosen earlier in the program.
-    if (!isReversalPlay(op.options) && !program.slice(0, index).some((earlier) => earlier.options?.operation === "select" && earlier.options.bind === op.options.targetBind)) reasons.push("playPhysicalAttack without a chosen target");
+    const finishing = op.options?.operation === "playPhysicalAttack" || isDefenseCommit(op.options);
+    if (!finishing) return;
+    if (index !== program.length - 1) reasons.push(`${op.options.operation} before other effects`);
+    // A Reversal's target is the recorded attacker, a replay's the fighter its recorded Attack targeted, a Defense's the
+    // attacker; any other Attack's was chosen earlier in the program.
+    if (op.options.operation === "playPhysicalAttack" && !isReversalPlay(op.options) && !isReplay(op.options) && !program.slice(0, index).some((earlier) => earlier.options?.operation === "select" && earlier.options.bind === op.options.targetBind)) reasons.push("playPhysicalAttack without a chosen target");
   });
   return reasons;
 }

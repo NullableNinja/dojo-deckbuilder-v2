@@ -15,7 +15,7 @@
 export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
-import { ACTUAL_FILTER_FIELDS, actualFilterReasons, boundOperationReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isCardSelect, isReversalPlay, isSnapshot, isStatusSelect, isTargetSelect, learnedComboReasons, matchesActualFilter, snapshotSource } from "./combo-programs.mjs";
+import { ACTUAL_FILTER_FIELDS, actualFilterReasons, boundOperationReasons, comboChoiceReasons, comboProgramReasons, equipmentOwnerName, formulaParts, grantsAnyZone, isBlockedAttackSelect, isCardSelect, isDefenseCommit, isOpposingEquipmentReturn, isOpposingEquipmentSelect, isReplay, isReversalPlay, isSnapshot, isStatusSelect, isTargetSelect, learnedComboReasons, matchesActualFilter, selfRiderOperation, snapshotKind, snapshotSource } from "./combo-programs.mjs";
 import { BOSS_PROCEDURES, hostCardMoveReasons } from "./boss-procedures.mjs";
 import { BOSS_CONDITION_FIELDS, bossConditionReasons, isBossCondition } from "./boss-conditions.mjs";
 import { fillsSlot, slotSelector, STRIKE_PROCEDURES } from "./strike-procedures.mjs";
@@ -1463,14 +1463,21 @@ export function comboActivationReady(run, program) {
   let targets = run.host.targetableOpponents(run.actorId);
   return ops.length > 0 && ops.every((op, index) => {
     if (!conditionsPass(run, op.conditions) || !limitOpen(run, op)) return false;
-    if (isTargetSelect(op.options)) { targets = targetCandidates(run, op.options); return targets.length > 0; }
+    const later = ops.slice(index + 1);
+    // The fighter chosen must leave every later choice about that fighter possible (an Armor of theirs to name).
+    if (isTargetSelect(op.options)) { targets = targetCandidates(run, op.options, later); return targets.length > 0; }
+    if (isOpposingEquipmentSelect(op.options)) return fighterChoices(run, op.options.owner, targets).some((id) => run.host.opposingEquipment(run, id, op.options.filter).length > 0);
     // Costs paid together (a discard of each printed type), and a return the Combo must make to finish.
     if (op.options?.kind === "atomicCost" || (op.options?.operation === "returnDiscardToHand" && !op.options.optional)) return payable(run, op);
-    if (isBlockedAttackSelect(op.options)) return run.host.whollyBlockedAttacksThisTurn(run.actorId).length > 0;
-    if (isCardSelect(op.options)) return selectionsPossible(run, ops.slice(index).filter((later) => isCardSelect(later.options)));
+    // A card the Combo replays must be one it can replay now.
+    if (isBlockedAttackSelect(op.options)) return replayableAmong(run, run.host.whollyBlockedAttacksThisTurn(run.actorId), op.options.bind, later).length > 0;
+    // Every card select of the Combo is judged together, by the first (with what the rest of the program needs).
+    if (isCardSelect(op.options)) return ops.slice(0, index).some((earlier) => isCardSelect(earlier.options)) || selectionsPossible(run, ops.slice(index).filter((later) => isCardSelect(later.options)), boundIds(run), later);
     if (isStatusSelect(op.options)) return op.options.allowedStatuses.some((status) => run.host.statusStacks(run.actorId, status) > 0);
+    if (isSnapshot(op.options) && !snapshotSource(op.options)) return snapshotFact(run, op.options) >= op.options.min;
     // The Attack is judged as it will be played: after the Combo's own earlier removal of your Stapled, if it prints one.
     const unstapled = ops.slice(0, index).some((earlier) => earlier.action === "removeStatus" && (earlier.target ?? "self") === "self" && earlier.status === "Stapled");
+    if (isReplay(op.options)) return true; // judged with the select that chose the card (replayableAmong)
     if (op.options?.operation === "playPhysicalAttack" && isReversalPlay(op.options)) {
       // The Reversal this Combo makes: after a Defense of the printed tag, against the attacker it Blocked.
       const tag = op.options.requiresEnablingDefenseTag;
@@ -1479,11 +1486,29 @@ export function comboActivationReady(run, program) {
       return attacker !== undefined && run.host.comboAttackCandidates(run, op.options.filter ?? {}, attacker, { reversal: true }).length > 0;
     }
     if (op.options?.operation === "playPhysicalAttack") return targets.some((target) => run.host.comboAttackCandidates(run, op.options.filter ?? {}, target, { ignoreStapled: unstapled, anyZone: grantsAnyZone(op.options.program) }).length > 0);
+    // The Defense this Combo commits: a legal one for the strike that asks for it (and Tempo it may spend, where printed).
+    if (isDefenseCommit(op.options)) return run.host.comboDefenseCandidates(run, op.options).length > 0;
+    if (op.options?.operation === "procurementSwap") return true; // judged with the selects that chose both Weapons
     // A cost, and anything the Combo must be able to do to finish (ready one of your exhausted items), is checked first.
     if (["cost", "mandatoryCost"].includes(op.options?.role) || ["exhaustChosenEquipmentAsCost", "readyChosenEquipment"].includes(op.options?.operation)) return payable(run, op);
     if (op.action === "inspect") return run.host.cards(run.actorId, "deck").length > 0;
     return true;
   });
+}
+
+/** The fighters a choice about a named fighter may concern: the recorded attacker, or the targets still possible. */
+const fighterChoices = (run, name, targets) => run.bindings?.fighters?.[name] !== undefined ? [run.bindings.fighters[name]] : name === "target" ? targets : [];
+
+/** What a snapshot of a fact counts now ("per free Hand"). */
+function snapshotFact(run, options) {
+  if (options.formula === "freeHands(self)") return run.host.freeHands(run.actorId);
+  return 0;
+}
+
+/** Cards a select may bind for a later replay of that card: only those the replay could legally play now. */
+function replayableAmong(run, cards, bind, later) {
+  const replay = later.find((op) => isReplay(op.options) && op.options.sourceBind === bind);
+  return replay ? cards.filter((card) => run.host.replayZones(run, card.instanceId, replay.options).length > 0) : cards;
 }
 
 /**
@@ -1584,7 +1609,8 @@ function drain(run, queue) {
     if (outcome === PENDING) {
       // The strike's facts (zone, damage, role) travel with a waiting choice, so its effects still know the strike; so do
       // a scene event's (which event, how many Junk), so a Location's later effects still answer the same event.
-      const strike = Object.fromEntries(["zone", "damage", "role", "blocked", "locationEvent", "junkCount"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
+      // (A Learned Combo answering a strike's Defense window keeps that window: the Defense it commits answers it.)
+      const strike = Object.fromEntries(["zone", "damage", "role", "blocked", "locationEvent", "junkCount", "defenseWindow"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
       // Which Attack it answers (a change to that strike still lands once the choice is answered).
       if (run.ctx?.attackCard?.instanceId) strike.attackCardId = run.ctx.attackCard.instanceId;
       // The cards of the event it answers (the resolved Attack, the Defense that Blocked), by instance.
@@ -1653,15 +1679,18 @@ function cardResolverStep(run, task, op) {
 
 /** The fighters a target select may choose: conscious, legally targetable opponents with every status it prints, able to
  * take the status it names (Laminate's reapplication lock included). */
-function targetCandidates(run, options) {
+function targetCandidates(run, options, later = []) {
   const { withStatuses = [], canTakeStatus } = options?.filter ?? {};
+  // A later choice of one of this fighter's equipped cards ("1 of the target's Armor protecting Mid") must be possible.
+  const theirs = later.filter((op) => isOpposingEquipmentSelect(op.options) && op.options.owner === options.bind);
   return run.host.targetableOpponents(run.actorId).filter((id) => withStatuses.every((name) => run.host.statusStacks(id, name) > 0)
-    && (!canTakeStatus || (run.host.statusApplicable(id, canTakeStatus) && run.host.canGainStatus(id, canTakeStatus))));
+    && (!canTakeStatus || (run.host.statusApplicable(id, canTakeStatus) && run.host.canGainStatus(id, canTakeStatus)))
+    && theirs.every((op) => run.host.opposingEquipment(run, id, op.options.filter).length > 0));
 }
 
 /** "Choose a conscious, legally targetable opposing active fighter": bound by name for what follows. */
-function selectTarget(run, task, op) {
-  const candidates = targetCandidates(run, op.options);
+function selectTarget(run, task, op, queue = []) {
+  const candidates = targetCandidates(run, op.options, queue.filter((next) => next.t === "op").map((next) => next.op));
   if (!candidates.length) return null;
   const picked = candidates.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose the fighter", options: candidates.map((id, index) => ({ index, label: run.host.fighterName(id) })) });
   if (picked === PENDING) return PENDING;
@@ -1696,23 +1725,40 @@ const boundCount = (run, name) => run.bindings.counts?.[name] ?? run.bindings.re
 const boundIds = (run) => new Set(Object.values(run.bindings.cards ?? {}).flat());
 /**
  * Whether these card selects can all be made together, each taking its printed minimum of distinct cards not already
- * taken (a card tagged both Hand and Kick fills one of "1 Hand Attack and 1 different Kick", never both).
+ * taken (a card tagged both Hand and Kick fills one of "1 Hand Attack and 1 different Kick", never both), leaving what
+ * the rest of the program (`later`) needs: an Attack to play from what stays in hand, a card it can replay, a swap it
+ * can legally make.
  */
-function selectionsPossible(run, selects, taken = boundIds(run)) {
-  if (!selects.length) return true;
+function selectionsPossible(run, selects, taken = boundIds(run), later = [], chosen = { ...(run.bindings.cards ?? {}) }) {
+  if (!selects.length) return laterStillPossible(run, later, taken, chosen);
   const [first, ...rest] = selects;
-  const pool = run.host.selectableCards(run, first.options).filter((card) => !taken.has(card.instanceId));
-  if (first.options.min > 1) return pool.length >= first.options.min && selectionsPossible(run, rest, new Set([...taken, ...pool.slice(0, first.options.min).map((card) => card.instanceId)]));
-  return pool.some((card) => selectionsPossible(run, rest, new Set([...taken, card.instanceId])));
+  const pool = replayableAmong(run, run.host.selectableCards(run, first.options).filter((card) => !taken.has(card.instanceId)), first.options.bind, later);
+  const pick = (cards) => selectionsPossible(run, rest, new Set([...taken, ...cards.map((card) => card.instanceId)]), later, { ...chosen, [first.options.bind]: cards.map((card) => card.instanceId) });
+  if (first.options.min > 1) return pool.length >= first.options.min && pick(pool.slice(0, first.options.min));
+  return pool.some((card) => pick([card]));
+}
+/** What the operations after a Combo's choices still need once those cards are taken. */
+function laterStillPossible(run, later, taken, chosen) {
+  return later.every((op) => {
+    const options = op.options ?? {};
+    if (options.operation === "procurementSwap") return Boolean(chosen[options.oldBind]?.[0] && chosen[options.boughtBind]?.[0]) && run.host.procurementLegal(run, chosen[options.oldBind][0], chosen[options.boughtBind][0]);
+    if (options.operation !== "playPhysicalAttack" || isReplay(options) || options.from !== "hand") return true;
+    const reversal = isReversalPlay(options);
+    const bound = run.bindings.fighters?.[options.targetBind];
+    const fighters = bound !== undefined ? [bound] : run.host.targetableOpponents(run.actorId);
+    return fighters.some((target) => run.host.comboAttackCandidates(run, options.filter ?? {}, target, { anyZone: grantsAnyZone(options.program), reversal, excluding: [...taken] }).length > 0);
+  });
 }
 
 /** "Choose 1 (to 3) of your own cards": the player picks within the printed minimum and maximum, among the cards that
- * leave every later choice of the same Combo still possible. */
+ * leave every later choice of the same Combo, and what it then does with them, still possible. */
 function selectOwnCards(run, task, op, queue) {
   const { min, max } = op.options;
-  const later = queue.filter((next) => next.t === "op" && isCardSelect(next.op.options)).map((next) => next.op);
+  const laterOps = queue.filter((next) => next.t === "op").map((next) => next.op);
+  const later = laterOps.filter((next) => isCardSelect(next.options));
   const taken = boundIds(run);
-  const candidates = run.host.selectableCards(run, op.options).filter((card) => !taken.has(card.instanceId) && selectionsPossible(run, later, new Set([...taken, card.instanceId])));
+  const candidates = replayableAmong(run, run.host.selectableCards(run, op.options), op.options.bind, laterOps)
+    .filter((card) => !taken.has(card.instanceId) && selectionsPossible(run, later, new Set([...taken, card.instanceId]), laterOps, { ...(run.bindings.cards ?? {}), [op.options.bind]: [card.instanceId] }));
   if (candidates.length < min) return null;
   const most = Math.min(max, candidates.length);
   const answer = candidates.length === min ? candidates.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: min === most ? `Choose ${min}` : `Choose ${min} to ${most}`, min, max: most, cards: candidates.map((card) => card.instanceId), prefer: "max" });
@@ -1732,10 +1778,37 @@ function selectOwnStatus(run, task, op) {
   return null;
 }
 
-/** "That many": how many cards a select bound, within the printed minimum and maximum. */
+/** "That many" (cards a select bound), "their summed printed Power" or "per free Hand", within the printed minimum and
+ * maximum. */
 function snapshotCount(run, options) {
-  const count = boundCards(run, snapshotSource(options)).length;
-  run.bindings.counts = { ...(run.bindings.counts ?? {}), [options.bind]: Math.min(options.max, Math.max(options.min, count)) };
+  const bound = () => boundCards(run, snapshotSource(options)).map((id) => run.host.findCard(run.actorId, id)).filter(Boolean);
+  const value = { count: () => bound().length, printedPower: () => bound().reduce((total, card) => total + (Number(card.stats?.["Attack Power"]) || 0), 0) }[snapshotKind(options)]?.() ?? snapshotFact(run, options);
+  run.bindings.counts = { ...(run.bindings.counts ?? {}), [options.bind]: Math.min(options.max, Math.max(options.min, value)) };
+}
+
+/** "Choose 1 of the target's equipped Armor protecting Mid": one card that named fighter has equipped, chosen by the
+ * Combo's player and bound for what follows. */
+function selectOpposingEquipment(run, task, op) {
+  const owner = run.bindings.fighters?.[op.options.owner];
+  const candidates = owner === undefined ? [] : run.host.opposingEquipment(run, owner, op.options.filter);
+  if (!candidates.length) return null;
+  const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Choose 1 of ${run.host.fighterName(owner)}'s equipped cards`, min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const picked = candidates.find((card) => [].concat(answer).includes(card.instanceId)) ?? candidates[0];
+  run.bindings.cards = { ...(run.bindings.cards ?? {}), [op.options.bind]: [picked.instanceId] };
+  return null;
+}
+
+/** "Discard 1 of your equipped Armor covering that zone, of your choice" (the struck fighter, as themselves). */
+function discardOwnEquipped(run, task, op) {
+  const candidates = run.host.ownEquipmentCovering(run.actorId, op.options.filter, run.ctx.zone);
+  const count = Math.min(op.options.amount, candidates.length);
+  if (!count) return null;
+  const answer = candidates.length === count ? candidates.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Discard ${count} of your equipped cards`, min: count, max: count, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, count);
+  run.host.discardOpposingEquipment(run, run.actorId, picked.length ? picked : candidates.slice(0, count).map((card) => card.instanceId));
+  return null;
 }
 
 /** What a Combo does with what it chose (engine/combo-programs.mjs, boundOperationReasons). */
@@ -1766,7 +1839,27 @@ function playPhysicalAttack(run, task, op) {
   const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: reversal ? "Reverse with which Attack?" : "Play which Attack?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
   if (answer === PENDING) return PENDING;
   const card = candidates.find((entry) => [].concat(answer).includes(entry.instanceId)) ?? candidates[0];
-  run.host.playComboAttack(run, card.instanceId, { targetId: target, zone: options.declaredZone ?? null, riders: options.program ?? [], bindings: { removedCounts: run.bindings.removedCounts ?? {}, counts: run.bindings.counts ?? {}, fighters: run.bindings.fighters }, reversal });
+  run.host.playComboAttack(run, card.instanceId, { targetId: target, zone: options.declaredZone ?? null, riders: options.program ?? [], bindings: { removedCounts: run.bindings.removedCounts ?? {}, counts: run.bindings.counts ?? {}, fighters: run.bindings.fighters, cards: run.bindings.cards }, reversal });
+  return null;
+}
+
+/** Replay the card a select bound, from the play area, at the fighter its recorded Attack targeted when declared, in its
+ * recorded zone (or, where printed, another legal zone the player chooses as it is declared). */
+function replayAttack(run, task, op) {
+  const [cardId] = boundCards(run, op.options.sourceBind);
+  if (!cardId || !run.host.replayZones(run, cardId, op.options).length) return null;
+  run.host.replayComboAttack(run, cardId, { options: op.options, riders: op.options.program ?? [], bindings: { removedCounts: run.bindings.removedCounts ?? {}, counts: run.bindings.counts ?? {}, fighters: run.bindings.fighters, cards: run.bindings.cards } });
+  return null;
+}
+
+/** Commit one legal Defense from hand for the strike asking for it, with the Combo's riders on that Defense. */
+function commitDefense(run, task, op) {
+  const candidates = run.host.comboDefenseCandidates(run, op.options);
+  if (!candidates.length) return null;
+  const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Defend with which card?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const card = candidates.find((entry) => [].concat(answer).includes(entry.instanceId)) ?? candidates[0];
+  run.host.commitComboDefense(run, card.instanceId, { riders: op.options.program ?? [], bindings: { counts: run.bindings.counts ?? {}, fighters: run.bindings.fighters, cards: run.bindings.cards } });
   return null;
 }
 
@@ -1829,14 +1922,28 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
-      if (isTargetSelect(op.options)) { if (selectTarget(run, task, op) === PENDING) return PENDING; break; }
+      if (isTargetSelect(op.options)) { if (selectTarget(run, task, op, queue) === PENDING) return PENDING; break; }
       // "Whose every strike was Blocked": no actual HP loss from it (decision 226), not only a Defense card's Block.
-      if (isBlockedAttackSelect(op.options)) { if (selectCards(run, task, op, host.whollyBlockedAttacksThisTurn(run.actorId)) === PENDING) return PENDING; break; }
+      if (isBlockedAttackSelect(op.options)) { if (selectCards(run, task, op, replayableAmong(run, host.whollyBlockedAttacksThisTurn(run.actorId), op.options.bind, queue.filter((next) => next.t === "op").map((next) => next.op))) === PENDING) return PENDING; break; }
       if (isCardSelect(op.options)) { if (selectOwnCards(run, task, op, queue) === PENDING) return PENDING; break; }
+      if (isOpposingEquipmentSelect(op.options)) { if (selectOpposingEquipment(run, task, op) === PENDING) return PENDING; break; }
       if (isStatusSelect(op.options)) { if (selectOwnStatus(run, task, op) === PENDING) return PENDING; break; }
       if (isSnapshot(op.options)) { snapshotCount(run, op.options); break; }
+      if (isOpposingEquipmentReturn(op.options)) { host.returnOpposingEquipment(run, run.bindings.fighters?.[equipmentOwnerName(op.options.from)], boundCards(run, op.options.bind)); break; }
       if (op.options?.operation === "moveCards" && op.options.bind !== undefined) { host.moveBoundCards(run, boundCards(run, op.options.bind), op.options.to); break; }
+      if (isReplay(op.options)) { if (replayAttack(run, task, op) === PENDING) return PENDING; break; }
       if (op.options?.operation === "playPhysicalAttack") { if (playPhysicalAttack(run, task, op) === PENDING) return PENDING; break; }
+      if (isDefenseCommit(op.options)) { if (commitDefense(run, task, op) === PENDING) return PENDING; break; }
+      // Riders on the Combo's own Attack that act on its side: no Weapon ATK of its own, one named Armor ignored.
+      if (selfRiderOperation(op) === "suppressOwnWeaponAttackBonus") { host.adjustStrike(run, { noOwnWeaponAttack: true }); break; }
+      if (selfRiderOperation(op) === "ignoreChosenArmor") { host.adjustStrike(run, { ignoreArmor: boundCards(run, op.options.armorBind) }); break; }
+      // "If that strike Hits, discard that same Armor if still equipped" (on the fighter that strike hit).
+      if (op.options?.operation === "discardChosenArmorOnFirstHit") { host.discardOpposingEquipment(run, run.bindings.fighters?.target ?? targetId(run, "opponent"), boundCards(run, op.options.armorBind)); break; }
+      // "The defender discards 1 of their equipped Armor covering that zone, of their choice": they choose, as themselves.
+      if (op.options?.operation === "defenderDiscardsEquipped") { host.actAsFighter(run, targetId(run, "opponent"), [{ trigger: op.trigger, action: "choice", target: "self", options: { operation: "discardOwnEquipped", filter: op.options.filter, amount: op.options.amount } }]); break; }
+      if (op.options?.operation === "discardOwnEquipped") { if (discardOwnEquipped(run, task, op) === PENDING) return PENDING; break; }
+      if (op.options?.operation === "procurementSwap") { host.procurementSwap(run, boundCards(run, op.options.oldBind)[0], boundCards(run, op.options.boughtBind)[0]); break; }
+      if (op.options?.operation === "revealAndReserve") { host.reserve(run, boundCards(run, op.options.bind)); break; }
       if (op.options?.operation === "endAttacks") { host.restrictActions(run, { actions: ["playAttack"], expires: "thisTurnEnd" }); break; }
       if (op.options?.kind === "revealHand") {
         const hand = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId);
@@ -2300,7 +2407,14 @@ function step(run, task, queue) {
     case "modifyAttackPower": {
       if (op.options?.amountFormula !== undefined) { host.modifyAttackPower(run, op, formulaAmount(run, op.options), "strike"); break; }
       // "+1 per item exhausted this way, maximum +3": a count a Combo bound before playing the Attack.
-      if (op.options?.amountFrom !== undefined) { const bonus = Math.min(op.options.max, boundCount(run, op.options.amountFrom)); if (bonus > 0) host.modifyAttackPower(run, op, bonus, "strike"); break; }
+      if (op.options?.amountFrom !== undefined) { const bonus = Math.min(op.options.max, boundCount(run, op.options.amountFrom) * (op.options.per ?? 1)); if (bonus > 0) host.modifyAttackPower(run, op, bonus, "strike"); break; }
+      // "May use their summed printed Power (capped) instead of its own": the higher is used, so only a gain is added.
+      if (op.options?.replacePrintedPowerFrom !== undefined) {
+        const own = Number(run.ctx.attackCard?.stats?.["Attack Power"]) || 0;
+        const gain = Math.min(op.options.max, boundCount(run, op.options.replacePrintedPowerFrom)) - own;
+        if (gain > 0) host.modifyAttackPower(run, op, gain, "strike");
+        break;
+      }
       if (op.options?.eventAttack) { host.modifyAttackPower(run, op, amount, "heardAttack"); break; }
       if (op.duration === "nextAttackThisTurnFirstStrike") { host.modifyAttackPower(run, op, amount, "nextAttackThisTurn"); break; }
       // A Reaction's change to the Attack it answers: nothing to change outside that Attack.

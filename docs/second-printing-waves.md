@@ -231,6 +231,32 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   pick it before; `windowAnswers` in `app/mat-view.ts`); a card choice that prints "not Ongoing" or "final use not
   reserved" now honours it (it was accepted and ignored).
 
+  Card unlocks wave 4 (2026-12-07): **Learned Combos 44 -> 57 of 59**. The 8 unprogrammed Combos were programmed from
+  their printed text (`combo-overrides.mjs`, synced into `published-models.json`) and the engine pieces the 7 blocked ones
+  needed were built (`engine/combo-programs.mjs`, runtime in `engine/effect-program.mjs` and `SecondPrintingGame`).
+  **Replays** (Per My Last Elbow, I Meant To Do That): `playPhysicalAttack` mode `replay` plays the selected card again
+  from the play area as an actual card play at `recordedOriginalTarget`, now in the authoring contract and the
+  guidelines: the fighter the recorded Attack targeted when it was declared this turn (recorded at declaration with its
+  zone, `recordedOriginalZone`); a knocked-out or tagged-out fighter is not the same fighter, so no replay is offered.
+  **A strike's Defense window** (Appeal Denied, Catch and Release Program, Clock In, Block Out): "Defend with <Combo>"
+  beside the Defense cards (the mat's existing Learned Combo answer chip); `commitDefense` makes a legal Defense from hand
+  that strike's Defense, with +N Guard, an on-Block effect and an after-strike effect, and "spend your legal unused
+  Tempo" offers it only when Tempo would legally be spent on it. Its Block fills no Momentum (the Combo's own action).
+  **Named Equipment**: a select of one card another fighter has equipped (the target's Armor protecting Mid, the
+  attacker's Weapon or Gear; a target is offered only when it has one), returned to its owner's hand, ignored for its
+  Armor DEF on that strike (no wear), or discarded on the first Hit (Blunt Force Seminar, Pointy End Forward, No, YOU
+  Come Here, Catch and Release Program); Head, Shoulders, Knees & Regret has the defender choose and discard an Armor
+  covering the strike's zone (the choice waits for them). **Reversal riders**: your own Weapons add no ATK, "+2 per free
+  Hand, maximum +4" (counted as the Combo is used), Flow (a Reversal never draws from it, decision 243). **Three-Piece,
+  No Biscuit**: reveal and reserve 2 Hand Attacks, the Kick's first strike uses their summed printed Power (capped at 6)
+  when higher (decision 243). **Purchase Order of Pain**: swap an equipped Weapon for one bought this Ascend, ready, its
+  printed Equip Focus taken back. A hand card a Combo chooses always leaves the Attack it then plays. Under Stapled, a
+  Combo's Attack with a printed zone (and a replay in its recorded zone) meets the staple only in that zone. Computer
+  opponents use a Defense-window Combo whenever offered. The trials stage what these need (the target's Armor, Gear or
+  Weapon, a Parry or Dodge with a Kick or Punch on the opponent's turn, Hand Attacks, a Weapon bought this Ascend).
+  581 cards run; 570 trials pass. Still blocked: Blitzed Expectations (programmed, but no Second Printing Attack prints
+  more than one strike) and One-Two-Oh-No (a repeated strike: owner questions in the wave 4 report).
+
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
@@ -281,13 +307,7 @@ wave 4). Switching to the redesigned starters is a separate decision.
   Market prices and completed Combos). The rest wait on their own one-card resolvers and payment shapes (COVERAGE.md
   lists them); Municipal Budget Hearing Mat needs a payment made as part of a purchase (a purchase that asks a question
   before it completes).
-- **Learned Combos**: 44 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
-  Momentum. 8 have no program yet: Per My Last Elbow (replays an Attack), Blitzed Expectations (bounded multi-strike),
-  Blunt Force Seminar (ignore one named Armor), Head, Shoulders, Knees & Regret (a defender's choice mid-strike), Catch
-  These Hands (a Reversal at +2 per free Hand), and the Defense-commit window Combos Appeal Denied, Catch and Release
-  Program, Clock In, Block Out. 7 are blocked: I Meant To Do That (its target is outside the authoring contract), One-Two-
-  Oh-No (repeat a strike), Pointy End Forward (ignore and discard one chosen Armor), No, YOU Come Here (return the
-  attacker's Weapon; your Weapons add nothing), Not Today, Gravity (Flow on a Reversal: an owner question), Purchase
-  Order of Pain (swap a bought Weapon in outside the Initiate), Three-Piece, No Biscuit (a "may use their Power instead"
-  choice at declaration, which a strike cannot wait for).
+- **Learned Combos**: 57 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
+  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike) and One-Two-Oh-No (repeat a strike:
+  when its Reversal window opens and which of the card's own text repeats need an owner ruling).
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

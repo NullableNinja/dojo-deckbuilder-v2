@@ -419,6 +419,9 @@ function defenseChoice(game, pending, profile) {
   const attackCard = game.cardByInstance(pending.attackerId, pending.cardId);
   const defenses = cardsAmong(defender.hand, pending);
   if (!defenses.length || !attacker || !attackCard) return "pass";
+  // A Learned Combo that commits this Defense (Second Printing): used whenever offered, like every Combo.
+  const combo = pending.options.find((option) => String(option.id).startsWith("combo:"));
+  if (combo && !profile.lookahead) return combo.id;
   if (chance(game, `skip-defense:${pending.cardId}`) < profile.skipDefenseChance) return "pass";
   if (profile.defenseStyle === "biggest") return maxBy(defenses, (card) => guard(card)).instanceId;
   if (profile.lookahead) {

@@ -85,7 +85,24 @@ function normalZoneReversal(op, o) {
     program: [firstStrikePower(o.powerBonus), onFirstHit(onHit)], declaredZone: o.zone, commitNormalAllowance: true });
 }
 
+/** "Reveal and reserve 2 other Hand Attacks in hand. Play 1 Kick from hand; its first strike may use their summed numeric
+ * printed Power, capped at 6, instead of its own. Release the revealed cards after the Attack." The higher Power is always
+ * used (decision 243): the Kick's first strike gains the difference when the capped sum beats its own printed Power. */
+function revealHandsPowerReplacementKick(op, o) {
+  if (!exactly(o, { revealCount: o.revealCount, filter: o.filter, actualHandKick: true, cap: o.cap, reserveThroughAction: true, firstStrikeOnly: true, noRulesCopy: true })) return null;
+  if (!isCount(o.revealCount) || !isCount(o.cap) || !exactly(o.filter, { tag: o.filter?.tag, numericPrintedPower: true }) || typeof o.filter.tag !== "string") return null;
+  const revealed = "revealed", sum = "revealedPower";
+  return [
+    chooseOwnCards(revealed, "hand", { actualType: "Attack", actualTag: o.filter.tag, numericPrintedPower: true, distinctFromSelectedAttack: true }, o.revealCount, o.revealCount),
+    choice({ operation: "revealAndReserve", bind: revealed, release: "afterAttack" }),
+    choice({ operation: "snapshot", bind: sum, formula: `printedPower(${revealed})`, min: 0, max: o.cap }),
+    chooseTarget(),
+    playAttack({ actualTag: "Kick" }, [{ trigger: "onAttackDeclared", action: "modifyAttackPower", target: "source", options: { strikeOrdinals: [1], replacePrintedPowerFrom: sum, max: o.cap } }]),
+  ];
+}
+
 export const COMBO_COMPOSITIONS = {
+  "ultimate.v3.revealHandsPowerReplacementKick": revealHandsPowerReplacementKick,
   // "Your next Market purchase this Ascend costs 3 less Focus, minimum 1. You may put that bought card on top of your deck
   // instead of in discard."
   "ultimate.v3.nextMarketDiscountAndTopdeck": (op, o) => exactly(o, { discount: o.discount, floor: o.floor, oneActualPurchase: true, optionalAcquisitionDestination: "deckTop", expires: "thisHide", excludeComboAcquisition: true }) && isCount(o.discount) && isCount(o.floor)

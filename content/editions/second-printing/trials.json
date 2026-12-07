@@ -6,8 +6,8 @@
   29
  ],
  "tally": {
-  "pass": 557,
-  "not wired": 37
+  "pass": 570,
+  "not wired": 24
  },
  "cards": [
   {
@@ -1714,17 +1714,25 @@
    "catalogId": "DDB-CMB-CORE-001",
    "name": "Per My Last Elbow",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    3,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-002",
    "name": "Appeal Denied",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    3,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-003",
@@ -1743,7 +1751,7 @@
    "name": "Blitzed Expectations",
    "type": "Learned Combo",
    "verdict": "not wired",
-   "reason": "no effect program",
+   "reason": "playPhysicalAttack filter printedStrikeCountAtLeast; playPhysicalAttack rider onAttackDeclared modifyAttackPower",
    "plays": []
   },
   {
@@ -1762,9 +1770,13 @@
    "catalogId": "DDB-CMB-CORE-006",
    "name": "Blunt Force Seminar",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    4
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-007",
@@ -1806,25 +1818,40 @@
    "catalogId": "DDB-CMB-CORE-010",
    "name": "Catch and Release Program",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    1,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-011",
    "name": "Catch These Hands",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    1,
+    1,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-012",
    "name": "Clock In, Block Out",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 6 matches",
+   "plays": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-013",
@@ -1902,9 +1929,13 @@
    "catalogId": "DDB-CMB-CORE-019",
    "name": "Head, Shoulders, Knees & Regret",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "no effect program",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    4,
+    10
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-020",
@@ -1922,9 +1953,13 @@
    "catalogId": "DDB-CMB-CORE-021",
    "name": "I Meant To Do That",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from playArea; playPhysicalAttack shape; playPhysicalAttack target undefined; playPhysicalAttack without a chosen target",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-022",
@@ -2002,17 +2037,25 @@
    "catalogId": "DDB-CMB-CORE-028",
    "name": "No, YOU Come Here",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from equipped; moveCards shape; playPhysicalAttack rider activate choice",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-029",
    "name": "Not Today, Gravity",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation select from hand; playPhysicalAttack rider onAttackDeclared grantFlow",
-   "plays": []
+   "verdict": "pass",
+   "reason": "its conditions came up in 1 of 3 matches",
+   "plays": [
+    0,
+    0,
+    1
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-030",
@@ -2039,11 +2082,11 @@
    "name": "Paperwork and Pain",
    "type": "Learned Combo",
    "verdict": "pass",
-   "reason": "its conditions came up in 2 of 3 matches",
+   "reason": "",
    "plays": [
-    1,
-    1,
-    0
+    4,
+    5,
+    12
    ]
   },
   {
@@ -2105,17 +2148,25 @@
    "catalogId": "DDB-CMB-CORE-035",
    "name": "Pointy End Forward",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation discardChosenArmorOnFirstHit; choice operation select from equipped; playPhysicalAttack rider onAttackDeclared choice",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    1,
+    2
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-036",
    "name": "Purchase Order of Pain",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "choice operation procurementSwap",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    2,
+    6
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-037",
@@ -2285,9 +2336,13 @@
    "catalogId": "DDB-CMB-CORE-050",
    "name": "Three-Piece, No Biscuit",
    "type": "Learned Combo",
-   "verdict": "not wired",
-   "reason": "resolver ultimate.v3.revealHandsPowerReplacementKick",
-   "plays": []
+   "verdict": "pass",
+   "reason": "",
+   "plays": [
+    2,
+    3,
+    5
+   ]
   },
   {
    "catalogId": "DDB-CMB-CORE-051",
@@ -2366,7 +2421,7 @@
    "plays": [
     2,
     3,
-    4
+    5
    ]
   },
   {
@@ -5040,9 +5095,9 @@
    "verdict": "pass",
    "reason": "",
    "plays": [
+    7,
     9,
-    9,
-    11
+    14
    ]
   },
   {
@@ -5197,8 +5252,8 @@
    "reason": "",
    "plays": [
     7,
-    7,
-    7
+    6,
+    8
    ]
   },
   {
