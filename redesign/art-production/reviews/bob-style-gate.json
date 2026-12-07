@@ -1,0 +1,44 @@
+{
+  "updatedAt": "2026-12-07T20:54:11.616977+00:00",
+  "deferBob": true,
+  "reason": "User 2026-12-07: recent Bob style drift; hold candidate approvals until corrected CMB032/034/036 examples independently pass against old approved card scenes. Continue non-Bob reviews.",
+  "primaryBobReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingOnly": "redesign/prototype/art/cast/bob-master-v1.png",
+  "criteria": [
+    "old face/head-to-body scale",
+    "hair silhouette",
+    "adult broad physique",
+    "faceted paper gi folds",
+    "restrained skin/felt rendering",
+    "natural hand scale"
+  ],
+  "authority": "Review policy only; no production approval or global edits.",
+  "primaryReferencesViewedThisTurn": true,
+  "userHeldRecentCandidates": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+      "sha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+      "status": "user-directed Bob style HOLD; parent repairing",
+      "independentComparisonStatus": "Deferred pending corrected version. No visual-pass recommendation."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v2.png",
+      "sha256": "9d4ddf5beb582b52601b2b64a89c9f1e694aab664e5dd9977a83a10887bc7085",
+      "status": "user-directed Bob style HOLD; parent repairing",
+      "independentComparisonStatus": "Deferred pending corrected version. No visual-pass recommendation."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v2.png",
+      "sha256": "19089d94dd598dc9392047c8ac4774512adb0e2bde4194f0e1c0c2c552788d36",
+      "status": "user-directed Bob style HOLD; parent repairing",
+      "independentComparisonStatus": "Deferred pending corrected version. No visual-pass recommendation."
+    }
+  ],
+  "scope": "All new Bob candidate passes suspended. Prior historical visual passes do not override this gate; compare corrected candidates directly to both primary old card scenes."
+}

@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-020",
+  "name": "Fine-Print Fortune Cookie",
+  "category": "Consumable",
+  "file": "ddb-con-core-020__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-020__art-v2.png"
+  ],
+  "prompt": "Use case: background-extraction. Edit this EXACT fortune-cookie illustration. Remove the visible pale gray/white fringe and hazy halo outside the cookie, especially the upper manila folds and left silhouette, and outside the blank long slip/deck. Give every empty-space region REAL transparent alpha with clean paper edges, not a painted checkerboard or solid background. Preserve the EXACT angular cookie, ONE blank exception slip, small paper deck with two slate end cards, layout, relative proportions, tactile grain and all local overlap shadows ON the objects. No added props, no new marks or writing, no changed folds, no restaging. Entire retained composition stays inside the same landscape canvas.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-f5d23c83-a4ae-42a9-b199-a4bf3ca96b2c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: Native light/dark edge details show a clean upper-left cookie silhouette and tips, with no visible diffuse pale fringe/halo beyond the cut-paper edge. Full composites also show clear space around the long slip and deck, without checkerboard residue or ghost cloud. Angular cookie, exactly one long blank ivory slip, and one ivory deck capped by two slate cards retain the established composition and muted tactile paper material. All object boundaries remain fully inside the frame; no extra props or cast.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/correction-v3-results.json#DDB-CON-CORE-020",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

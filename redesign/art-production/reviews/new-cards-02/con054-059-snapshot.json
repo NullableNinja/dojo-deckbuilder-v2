@@ -1,0 +1,366 @@
+{
+  "createdAt": "2026-12-07T20:48:32.234674+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched native-resolution raw RGBA onto opaque #f4f0e6 / #16232d, saved as RGB proofs. Pair is a LANCZOS viewing resize. No raw pixel/alpha repair. Hidden alpha-zero RGB is not haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-con-core-054__art-v2.png",
+      "rawSha256": "eb331ab1c784f6455f5f384c8b6627af108f08b7f6eaf06c2a24ee21ec29f2bc",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 620579,
+        "partialAlphaPixels": 951078,
+        "alphaBBoxes": {
+          "1": [
+            31,
+            0,
+            1400,
+            1086
+          ],
+          "8": [
+            67,
+            62,
+            1378,
+            1054
+          ],
+          "32": [
+            68,
+            63,
+            1377,
+            1054
+          ],
+          "128": [
+            68,
+            63,
+            1377,
+            1053
+          ],
+          "255": [
+            69,
+            65,
+            1375,
+            1052
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-054",
+      "filename": "ddb-con-core-054__art-v2.png",
+      "version": 2,
+      "name": "Sweat Towel",
+      "brief": "An ivory felt sweat towel pulls a loose brass staple out of a folded manila sleeve. Its other corner neatly folds a blank meditation-fan card beneath a small navy deck, from which two clean cards lift forward. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Sweat Towel. Props only. An ivory felt sweat towel pulls a loose brass staple out of a folded manila sleeve. Its other corner neatly folds a blank meditation-fan card beneath a small navy deck, from which two clean cards lift forward. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-055__art-v2.png",
+      "rawSha256": "5cfd6068f3183bb04a0a52e45d8839c54d5ecf9cdc535a0af5dc6137f152c71e",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 833498,
+        "partialAlphaPixels": 738294,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            11,
+            1438,
+            1086
+          ],
+          "8": [
+            202,
+            28,
+            1172,
+            1066
+          ],
+          "32": [
+            202,
+            28,
+            1172,
+            1064
+          ],
+          "128": [
+            203,
+            29,
+            1171,
+            1063
+          ],
+          "255": [
+            208,
+            30,
+            1170,
+            1061
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-055",
+      "filename": "ddb-con-core-055__art-v2.png",
+      "version": 2,
+      "name": "Paper-Seam Sweatband",
+      "brief": "A rust felt sweatband forms a small ring around a blank training pad. Its crisp ivory paper seam catches the pad's shield-fold corner, while one clean card peeks out from the opposite side of the ring. No limb wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Paper-Seam Sweatband. Props only. A rust felt sweatband forms a small ring around a blank training pad. Its crisp ivory paper seam catches the pad's shield-fold corner, while one clean card peeks out from the opposite side of the ring. No limb wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-056__art-v2.png",
+      "rawSha256": "d23fb017ccd48021860c76bd9c3cf626707cee11131b16e9ce83a10932071260",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 642553,
+        "partialAlphaPixels": 929382,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1447,
+            1086
+          ],
+          "8": [
+            31,
+            47,
+            1410,
+            1070
+          ],
+          "32": [
+            35,
+            47,
+            1408,
+            1068
+          ],
+          "128": [
+            35,
+            48,
+            1408,
+            1062
+          ],
+          "255": [
+            40,
+            48,
+            1386,
+            1021
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-056",
+      "filename": "ddb-con-core-056__art-v2.png",
+      "version": 2,
+      "name": "Tiger Balm",
+      "brief": "A squat rust balm tin has three physical folded-paper applicators beside it: one smooths a crease, one blots a blue spill and one lifts a clear sleeve. Only the sleeve applicator carries balm; the other two remain clean and unused. No icons or labels. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Tiger Balm. Props only. A squat rust balm tin has three physical folded-paper applicators beside it: one smooths a crease, one blots a blue spill and one lifts a clear sleeve. Only the sleeve applicator carries balm; the other two remain clean and unused. No icons or labels. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-057__art-v2.png",
+      "rawSha256": "2ea1aad65124bbbd684f90b38c21f78ac50e05577ad63a727e512f55d47deae7",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 551225,
+        "partialAlphaPixels": 1020159,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            20,
+            1448,
+            1086
+          ],
+          "8": [
+            16,
+            52,
+            1438,
+            1080
+          ],
+          "32": [
+            16,
+            52,
+            1431,
+            1073
+          ],
+          "128": [
+            17,
+            53,
+            1426,
+            1066
+          ],
+          "255": [
+            31,
+            55,
+            1424,
+            893
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-057",
+      "filename": "ddb-con-core-057__art-v2.png",
+      "version": 2,
+      "name": "Vitamins",
+      "brief": "Four different geometric paper vitamin tablets sit in a small ivory daily tray. Three nearby blank cards fold as a fist, meditation fan and little supply parcel, while one clean replacement card rests beneath the tray. No markings or text. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Vitamins. Props only. Four different geometric paper vitamin tablets sit in a small ivory daily tray. Three nearby blank cards fold as a fist, meditation fan and little supply parcel, while one clean replacement card rests beneath the tray. No markings or text. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-058__art-v2.png",
+      "rawSha256": "98aa4bec0810d9c3d12274be3566473d8a92af8b5c21833b4de6d2218e7ec9a3",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 738199,
+        "partialAlphaPixels": 833681,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1438,
+            1086
+          ],
+          "8": [
+            66,
+            47,
+            1394,
+            1035
+          ],
+          "32": [
+            66,
+            47,
+            1389,
+            1031
+          ],
+          "128": [
+            66,
+            48,
+            1386,
+            1026
+          ],
+          "255": [
+            72,
+            49,
+            1385,
+            986
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-058",
+      "filename": "ddb-con-core-058__art-v2.png",
+      "version": 2,
+      "name": "Warranty-Approved Ice Pop",
+      "brief": "An absurd ivory ice pop in an opened blank manila warranty wrapper cools one bent navy binder-clip hinge; a tiny paper puddle stays on a felt repair mat. No labels, gauge, digits or human hands. Tactile cut paper, clean silhouettes, heavy soft shadows.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Warranty-Approved Ice Pop. Props only. An absurd ivory ice pop in an opened blank manila warranty wrapper cools one bent navy binder-clip hinge; a tiny paper puddle stays on a felt repair mat. No labels, gauge, digits or human hands. Tactile cut paper, clean silhouettes, heavy soft shadows. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-059__art-v2.png",
+      "rawSha256": "c22e890d58630c4ab0805c835128ff81504c83a58bd0f141b128744e490e8c29",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 783681,
+        "partialAlphaPixels": 788256,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            151,
+            66,
+            1328,
+            1072
+          ],
+          "32": [
+            151,
+            67,
+            1327,
+            1070
+          ],
+          "128": [
+            152,
+            67,
+            1327,
+            1068
+          ],
+          "255": [
+            161,
+            75,
+            1324,
+            828
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-059",
+      "filename": "ddb-con-core-059__art-v2.png",
+      "version": 2,
+      "name": "Water Balloon",
+      "brief": "A pale-blue paper water balloon bursts over one orange burn curl on an opposing ivory pad. One of two burn curls flattens into a puddle while a single clean card rides the splash; the second curl remains above the wet surface. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Water Balloon. Props only. A pale-blue paper water balloon bursts over one orange burn curl on an opposing ivory pad. One of two burn curls flattens into a puddle while a single clean card rides the splash; the second curl remains above the wet surface. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

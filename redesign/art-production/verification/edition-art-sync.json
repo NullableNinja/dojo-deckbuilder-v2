@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "generator": "node scripts/build-second-printing.mjs",
+  "scope": "Derived edition card art references and source hashes only; effects, costs, rules, coverage and collectible roster unchanged.",
+  "changedFiles": [
+    "cards.json",
+    "runtime.json",
+    "manifest.json"
+  ]
+}

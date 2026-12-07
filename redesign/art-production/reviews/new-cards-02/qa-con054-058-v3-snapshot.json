@@ -1,0 +1,128 @@
+{
+  "updatedAt": "2026-12-07T21:07:02.900759+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-con-core-054__art-v3.png",
+      "rawSha256": "6148237cd215038ec947532c7a2292e74cfdf099446199cb989bbfcd6f5782c4",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 656855,
+        "partialAlphaPixels": 915230,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1447,
+            1067
+          ],
+          "8": [
+            66,
+            62,
+            1349,
+            1056
+          ],
+          "32": [
+            68,
+            63,
+            1348,
+            1056
+          ],
+          "128": [
+            68,
+            64,
+            1347,
+            1055
+          ],
+          "255": [
+            69,
+            65,
+            1343,
+            1054
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "filename": "ddb-con-core-054__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "brief": null,
+      "productionPrompt": "Use case: precise-object-edit. Correct target to PROPS ONLY. REMOVE all anthropomorphic features from the ivory sweat towel: no eyes, eyebrows, mouth, sweat-face drops, teal arms/cuffs or glove hands. It is ONE ordinary inanimate folded towel with no character face or limbs. Preserve exact towel material/stripes/folds, brass staple, manila sleeve, navy deck, two lifting blank cards and ivory fan. Use a cloth corner folded around the brass staple instead of a hand; opposite plain towel corner rests across the fan. Preserve prop placement, color and tactile paper/felt rendering. True transparent alpha, generous margins; no text, frame, UI, fog, faces or limbs.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-058__art-v3.png",
+      "rawSha256": "471dde131d06dcb2a05c1fd391919f475a222fda9fea3c93bdc1dd370df190c2",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 745964,
+        "partialAlphaPixels": 825870,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            23,
+            1400,
+            1086
+          ],
+          "8": [
+            65,
+            44,
+            1397,
+            1036
+          ],
+          "32": [
+            65,
+            45,
+            1396,
+            1035
+          ],
+          "128": [
+            66,
+            45,
+            1392,
+            1033
+          ],
+          "255": [
+            76,
+            51,
+            1387,
+            952
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "filename": "ddb-con-core-058__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "brief": null,
+      "productionPrompt": "Use case: precise-object-edit. Make a surgical edit to target: REMOVE the eyes, eyelids, eyebrows and mouths from both ice pop and binder clip, restoring uninterrupted original ivory ice-pop material and navy folded binder-clip surface. They are INANIMATE food/tool props with no faces or anatomy. Preserve exact ice-pop silhouette/grooves/stick, opened blank warranty wrapper, bent binder clip and hinge, blue paper puddle, small repair mat, scale, placement, shadows and color palette. Change nothing else. Genuine transparent background, no text, frame, new characters, hands, haze or checker pattern.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

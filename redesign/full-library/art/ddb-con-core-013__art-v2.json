@@ -1,0 +1,19 @@
+{
+  "catalogId": "DDB-CON-CORE-013",
+  "name": "Electrolyte Popsicle",
+  "category": "Consumable",
+  "file": "ddb-con-core-013__art-v2.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-50acb22c-5a2f-40c9-8c66-18bdadc8db9a.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu ELECTROLYTE POPSICLE, props only. ONE pale slate-teal layered-paper popsicle cools the singed rust-colored corners of TWO curled ivory receipt scraps. Popsicle's ivory wooden-paper stick has one neat physical folded-arrow shape pointing toward ONE small untouched manila practice pad. Warm corners are a tiny rust paper ember detail on the scraps themselves, not flames, smoke, glow aura or a background. Only popsicle/stick, two blank receipts and one pad; no actual person, face, hand, injury, ruler, filing set, bandage tin or sleeve. No writing or numerals. True transparent alpha, clear margins, deep LOCAL overlap shadows only, no floor, display platform or haze. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent review: Props only; no human anatomy. Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested. Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details. Popsicle, stick, two curls and pad have complete edges and clear margins.",
+  "recovery": "Recovered completed built-in output after interrupted orchestration; original generated file preserved",
+  "scope": "Card art only. No mechanics, cost, text or engine changes.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-008-v3_ddb-con-core-013-v2.png",
+  "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-013",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,227 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "Bob consistency pilot CMB032 v3",
+  "updatedAt": "2026-12-07T20:58:17.056432+00:00",
+  "reviewComplete": true,
+  "summary": {
+    "reviewed": 1,
+    "pass": 1,
+    "hold": 0
+  },
+  "rendererMethod": "Pillow alpha_composite of untouched native raw RGBA onto opaque #f4f0e6/#16232d. Saved RGB proofs; pair is a LANCZOS viewing resize. No creative repair. Primary comparison is two approved old card scenes; master is not acceptance evidence.",
+  "inspectionBasis": "Opened v3 actual light/dark composites, direct four-way full-scene comparisons (old002, old007, v2, v3), normalized face/hair details on both themes, and native v2/v3 hand details on both themes. Approval uses old approved CARD SCENES; master was not primary evidence.",
+  "primaryReferences": [
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            26,
+            1387,
+            1073
+          ],
+          "32": [
+            67,
+            26,
+            1385,
+            1071
+          ],
+          "128": [
+            68,
+            27,
+            1384,
+            1070
+          ],
+          "255": [
+            69,
+            29,
+            1383,
+            1049
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            4,
+            1442,
+            1083
+          ],
+          "32": [
+            21,
+            6,
+            1441,
+            1082
+          ],
+          "128": [
+            21,
+            7,
+            1440,
+            1080
+          ],
+          "255": [
+            25,
+            16,
+            1412,
+            1053
+          ]
+        }
+      }
+    }
+  ],
+  "v2Comparison": {
+    "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+    "version": 2,
+    "rawSha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+    "status": "held; not approved"
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+      "filename": "ddb-cmb-core-032__art-v3.png",
+      "version": 3,
+      "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:58:17.056369+00:00",
+      "criteria": {
+        "faceEyes": {
+          "result": "pass",
+          "finding": "Compared directly to old 002 and 007: v3 restores a narrower angular cheek/chin plane from the broad flatter v2 face. Bob nose, restrained half-smile and brow identity remain; visible whites and irises are preserved, not solid oval eyes."
+        },
+        "hair": {
+          "result": "pass",
+          "finding": "Swept layered brown forelock and cut pointed side/back layers now have the old card-scene silhouette and overlap depth; v2 had a rounder piled edge."
+        },
+        "headBodyAdultPhysique": {
+          "result": "pass",
+          "finding": "Full-scene comparison retains broad adult shoulders/chest, substantial forearms and adult head/body relationship. Target crouched stance remains intact; no chibi head or toy-body conversion. Normalized feature crops were not used to measure proportions."
+        },
+        "giFolds": {
+          "result": "pass",
+          "finding": "Rust gi now has sharper layered collar/shoulder/cuff planes, lifted cut edges and deeper local fold shadows comparable to old 002/007; ivory belt and faceted navy trousers remain coherent."
+        },
+        "material": {
+          "result": "pass",
+          "finding": "Warm matte paper skin, tactile rust/navy grain and restrained felt/cut-layer rendering align with the old scenes; no glossy plastic or broadly rounded doll shading."
+        },
+        "hands": {
+          "result": "pass",
+          "finding": "Native v2/v3 hand crops show a less puffed folder grip with separately readable digits, correctly placed thumb and connected wrist. Extended hand has a plausible booklet pinch with thumb on near face and other digits reasonably occluded; natural forearm/hand scale and neutral wrist."
+        },
+        "alphaFramingAndScene": {
+          "result": "pass",
+          "finding": "Both actual light/dark composites have clean isolation and complete framing. Two folders, booklet retrieval, dummy, paper trays and payments retain target placement; no chair/knee-pad/folder-strike props copied from old references."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-pair.png",
+        "full-scenes-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-full-scenes-light.png",
+        "face-details-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-face-details-light.png",
+        "native-hand-details-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/v2-v3-native-hand-details-light.png",
+        "full-scenes-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-full-scenes-dark.png",
+        "face-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-face-details-dark.png",
+        "native-hand-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/v2-v3-native-hand-details-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 683233,
+        "partialAlphaPixels": 887702,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            15,
+            1428,
+            1086
+          ],
+          "8": [
+            25,
+            17,
+            1420,
+            1076
+          ],
+          "32": [
+            25,
+            17,
+            1420,
+            1076
+          ],
+          "128": [
+            26,
+            18,
+            1419,
+            1075
+          ],
+          "255": [
+            33,
+            22,
+            1406,
+            1072
+          ]
+        }
+      }
+    }
+  ],
+  "productionGate": "PASS applies ONLY to CMB032v3 with this exact hash. CMB034v2 and CMB036v2 remain held pending their own corrected-scene rechecks. CMB033v2 includes Bob and is also frozen; no other Bob candidate approval follows from this pilot. Parent controls further repairs/production.",
+  "scope": "Only reviewer02 reports/proofs written. No raw images, sidecars, globals, ledger, card data, mechanics or Git changes.",
+  "blockers": []
+}

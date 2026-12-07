@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-047",
+  "name": "Seaweed Wrap",
+  "category": "Consumable",
+  "file": "ddb-con-core-047__art-v2.png",
+  "artBrief": "A dark teal seaweed-paper strip peels one sharp ivory paper seam away from a manila practice sleeve. Two chunky brass tokens fall from the unrolled strip into a little spending dish; a second crisp seam remains on the sleeve. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only; never write title: Seaweed Wrap. Exact current art brief: A dark teal seaweed-paper strip peels one sharp ivory paper seam away from a manila practice sleeve. Two chunky brass tokens fall from the unrolled strip into a little spending dish; a second crisp seam remains on the sleeve. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. The manila sleeve is an EMPTY cardboard training tube, no arm. Show exactly TWO brass tokens falling into ONE small empty spending dish. The dark teal seaweed-paper strip is visibly pulling ONE crisp ivory seam away; a SECOND sharp seam remains firmly on the sleeve. No token symbols or writing. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No people, human faces, anatomical limbs or disembodied human hands. Any explicitly requested practice-fist prop must be an obviously faceted paper block, never flesh or human digits. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b96eb29f-6eb7-47ff-bd15-d1fc300e9a61.png",
+  "sourceSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+  "rawSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b96eb29f-6eb7-47ff-bd15-d1fc300e9a61.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: One dark teal seaweed-paper strip peels a sharp ivory seam off a clearly hollow manila practice sleeve; a second ivory band remains on the sleeve and exactly two chunky brass tokens descend into the small rust dish. No actual limb appears inside the sleeve. Both composites preserve full sleeve mouth, strip/dish/token boundaries and appropriate matte papercraft depth with clear outer transparency and no ghost cloud, checkerboard, stage or unrelated props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      0,
+      31,
+      1426,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        220,
+        95,
+        1334,
+        1008
+      ],
+      "8": [
+        223,
+        98,
+        1332,
+        1006
+      ],
+      "32": [
+        223,
+        98,
+        1332,
+        1006
+      ],
+      "128": [
+        223,
+        98,
+        1331,
+        1005
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 0,
+      "top": 31,
+      "right": 22,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 223,
+      "top": 98,
+      "right": 116,
+      "bottom": 80
+    },
+    "fullyTransparentPixelFraction": 0.6411211755847909,
+    "alphaOnePixelCount": 7939,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:39:39.890134+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-047-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-047"
+}

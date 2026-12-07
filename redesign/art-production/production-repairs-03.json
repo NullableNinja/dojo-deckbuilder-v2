@@ -1,0 +1,868 @@
+{
+  "batch": "production-repairs-03",
+  "scope": "Nine visual holds only from reviews/batch-02.json",
+  "generator": "Built-in image_gen.imagegen; no paid API",
+  "status": "Nine assigned IDs have saved repair candidates; independent review pending. Earlier Bob candidates remain held.",
+  "reviewStatus": "Pending independent review",
+  "startedAt": "2026-12-07T20:49:52.702Z",
+  "guardrails": [
+    "Art PNG raws and adjacent JSON only, plus this progress file",
+    "No global metadata, normalizer, mechanics, Git, bosses or sprites",
+    "Original raws preserved; new version siblings only"
+  ],
+  "viewedStyleReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "results": [
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+      "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-DEQ-CORE-024-detail.png",
+      "findings": {
+        "anatomy": "HOLD: native detail of exposed releasing hand resolves into three long finger strips with unclear thumb/fourth-finger construction and a sharply downward-flexed wrist. Other grips are connected.",
+        "styleAndCast": "Both characters retain adult master faces, iris-white eyes and folded costumes. Navy/ivory kote material itself matches style.",
+        "alpha": "Actual light/dark background is clean around ruler, pad and falling card; no haze.",
+        "framing": "Intentional waist-up crop; problematic hand is fully exposed rather than hidden by prop."
+      },
+      "repairRequest": "Reference-preserving hand correction only: credible five-digit release, correct thumb side and relaxed aligned wrist. Keep card/tray, both characters, equipment and composition.",
+      "outputFile": "redesign/full-library/art/ddb-deq-core-024__art-v4.png",
+      "existingVersions": [
+        "ddb-deq-core-024__art-v2.json",
+        "ddb-deq-core-024__art-v2.png"
+      ],
+      "referenceFiles": [
+        "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+        "redesign/prototype/art/cast/alice-master-v1.png"
+      ],
+      "prompt": "Use case: precise-object-edit\nAsset type: existing Paper-Fu Kote card art, landscape transparent PNG.\nImage roles: Image 1 is the exact original edit target, primary composition/pose/costume authority. Images 2 and 3 are OLD approved Margin Cutter and confirmed Swivel-Chair scenes, PRIMARY Bob identity/material references. Image 4 is Alice master, SUPPORTING only for natural adult five-digit hand anatomy. Do not import any reference props or poses.\nONLY EDIT: Alice's exposed releasing hand at lower right just above the falling ivory card and rust tray. Replace the three-finger-strip hand with one anatomically clear ADULT FIVE-DIGIT hand, continuous with her original forearm: exactly FOUR separate fingers (index, middle, ring, little) plus a CLEARLY VISIBLE separately opposed THUMB, FIVE fingertips visible total. Make the thumb branch from the correct near side of the palm as a short separate digit with a clear web gap beside the index finger. Four longer fingers gently extend diagonally down-left in the original card-release gesture, with normal lengths and clearly separate tips. Keep the wrist relaxed and aligned with the existing forearm, with a mild bend. The thumb must not be hidden behind the palm, confused with one of the four fingers, merged, or missing. Natural hand scale; no enlarged mitten or claw.\nINVARIANTS: Freeze ALL other pixels/objects as closely as possible. Bob's face, hair, head/body scale, hands, ruler and card MUST remain like image 1 and the old card anchors: angular cheek/jaw, swept hair, broad adult physique, natural hand scale and faceted rust gi folds. Preserve Alice's face, iris-and-white eyes, hair, body, expression, armored other hand/forearm, gi, sash, falling card, rust tray, detached ivory pad, waist-up composition and original intentional lower crop. Do not restyle the characters or other props.\nSTYLE: Exact established layered angular cardstock, Material geometry, restrained fine felt/paper grain, matte paper skin without embossed decorative squiggles, muted ivory/slate-teal/rust/navy; heavy local layer shadows only. Preserve the old target's material rendering. No chibi/oversized heads/toy/plastic/doll anatomy. Dummy is absent; do not add one.\nOUTPUT: Landscape RGBA PNG with TRUE transparent background and empty negative space, no atmospheric haze, stage, background, glow, checker patterns, text/UI/logos/watermarks. Preserve complete existing objects and margins; intentional waist-up bottom crop retained. Surgical hand repair, not a new composition.",
+      "status": "v4 candidate saved after Bob resume; Pending independent review; v3 remains held",
+      "inspectedInputs": [
+        "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+        "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-DEQ-CORE-024-detail.png"
+      ],
+      "generationAttempt": "v4 follows native-detail finding of ambiguous thumb in held v3; old target and OLD002/007 primary, Alice master anatomy supporting.",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-c6330b7a-0f78-4122-8b4d-693740dde7a9.png",
+      "reviewStatus": "Pending independent review",
+      "preservedCandidates": [
+        {
+          "outputFile": "redesign/full-library/art/ddb-deq-core-024__art-v3.png",
+          "sidecarFile": "redesign/full-library/art/ddb-deq-core-024__art-v3.json",
+          "generatedSource": "C:/Users/Thoma/.codex/generated_images/01a25243-2399-7d90-b8a8-4260e44e3a11/exec-3d960717-03a7-454d-a0bc-0a01534bb9f8.png",
+          "status": "Held; thumb remains ambiguous in native detail; predates Bob correction",
+          "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY Alice's exposed releasing hand at lower right, immediately above the falling ivory card and rust tray. Keep the forearm/sleeve position and release gesture. Render a credible adult hand with exactly four individually distinguishable fingers (index, middle, ring, little) plus one correctly opposed thumb, five digits total, gently separated with natural length progression. Relax the sharply downward-flexed wrist so the forearm flows naturally into the palm with only a mild bend. Show the thumb clearly on its anatomically correct side. Do not change her armored other arm, Bob's hands, ruler, blank card, loose navy/ivory pad, falling card or tray. Keep both faces, hair, costumes, waist-up arrangement and existing intentional lower crop.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+          "references": [
+            "redesign/full-library/art/ddb-deq-core-024__art-v2.png"
+          ],
+          "sha256": "2bcc8345508f84ac53350263f01da52ecbd0431c0775130219bc93dd20b34eda",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1448,
+              1086
+            ],
+            "alphaExtrema": [
+              0,
+              255
+            ],
+            "zeroAlphaPixels": 462766,
+            "partialAlphaPixels": 1108485,
+            "opaquePixels": 1277,
+            "alphaBBox": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "visibleAlphaBBoxAt8": [
+              0,
+              0,
+              1448,
+              1086
+            ]
+          }
+        }
+      ],
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "e6b215a4faac502a0a8fb0464595d98222f52094e7cb2186f348645b4946fa65",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 466879,
+        "partialAlphaPixels": 1104664,
+        "opaquePixels": 985,
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "visibleAlphaBBoxAt8": [
+          0,
+          0,
+          1448,
+          1086
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+          "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+        },
+        {
+          "file": "redesign/prototype/art/cast/alice-master-v1.png",
+          "sha256": "cc8baeb21c3acbb5bd309e1b32b4b4bd12323c16f6025f4a687e776ef3c5eaf0"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-deq-core-024__art-v4.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": true,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "selectedFile": "redesign/attacks/art/001-art-v1.png",
+      "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/15-DDB-ATK-CORE-001.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-001-detail.png",
+      "findings": {
+        "anatomy": "Alice stamp grip and guard hand connect naturally, with credible thumb opposition and adult limb proportions.",
+        "styleAndCast": "Alice identity, iris-white eyes and angular gi match approved anchor. Dummy retains punched eyes and bent red strip.",
+        "alpha": "HOLD: native actual dark composite shows broad pale smoky alpha residue above/around three flying ivory sheets, extending through negative space.",
+        "framing": "Complete Alice, stamp, dummy and flying sheets; no object-edge crop."
+      },
+      "repairRequest": "When producer revisits this legacy selection, preserve exact cast, pose and material while removing only visible atmospheric residue outside physical sheets. No current-mechanics approval is implied.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-001__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/001-art-v1.png"
+      ],
+      "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove the broad visible pale smoky residue above/around the THREE flying ivory sheets at upper right and in their negative spaces. Make all empty air fully transparent right to the physical paper boundaries, with only tight edge antialiasing. Preserve the exact three sheets, yellow angular physical cardstock impact star/wedges, Alice's face/hair/eyes, stamp grip, guard hand, stance, stamp, dummy face/stack/torso/clips/stand and all material shadows ON objects. Do not repaint or relocate the subjects. No soft white glow or haze around paper.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+      "status": "Candidate saved; Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/001-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/15-DDB-ATK-CORE-001.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-001-detail.png"
+      ],
+      "generationAttempt": "One completed candidate after first interrupted batch returned no output for this ID",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-d39dc9ec-9733-4454-adf5-fc80c9a3a0b2.png",
+      "reviewStatus": "Pending independent review",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "2e7436da776b4bf45f7379ca7fd37cd337c97c4a112795f533b739920fc87d66",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 819787,
+        "partialAlphaPixels": 751683,
+        "opaquePixels": 1058,
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1076
+        ],
+        "visibleAlphaBBoxAt8": [
+          16,
+          8,
+          1432,
+          1074
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/001-art-v1.png",
+          "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-001__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "selectedFile": "redesign/attacks/art/008-art-v1.png",
+      "sha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/22-DDB-ATK-CORE-008.png",
+      "detailProof": null,
+      "findings": {
+        "anatomy": "Bob card pinch, strike hand and wrists are connected; leg stance is credible.",
+        "styleAndCast": "HOLD: dummy has chevron squeezed eyes and an open jagged mouth instead of master round punched eyes and bent red strip. Bob material/identity remain faithful.",
+        "alpha": "Actual light/dark exterior is clear, with shadows concentrated beneath feet/stand; no broad cloudy backdrop.",
+        "framing": "Full actor, struck paper stack, pouch and dummy."
+      },
+      "repairRequest": "Restore approved dummy facial components without changing body, impact composition or human identity. This legacy file also requires a separate current-design selection review.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-008__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/008-art-v1.png",
+        "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority. Image 2 is a component reference ONLY for the dummy face; do not import its pose, stand or background.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY the paper dummy's facial components at upper right. Replace both squeezed chevron eyes with TWO simple round dark punched-paper eyes, matching image 2. Restore/retain one narrow angular BENT RED CARDSTOCK STRIP mouth matching image 2, a solid strip with a single angular bend, no open interior or teeth. Keep the dummy's head sheet stack, tilted head angle, impact crumple, accordion torso, clips, stand and all other objects. Preserve Bob exactly: same face, hair, expression, backfist, card pinch, card, pouch, stance, costume and grips.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.\nUSER BOB CONSISTENCY LOCK: This is an expressly permitted surgical edit of an OLD existing Bob target, never a new Bob scene. Image 1 (the old target) is PRIMARY pose/composition and Bob-identity authority. The LAST TWO input images are OLD approved Margin Cutter and confirmed Swivel-Chair Side Kick, dominant scene references for Bob's face shape, old hair silhouette, adult broad physique and head-to-body scale, natural hand scale, faceted paper gi folds, restrained skin/felt rendering and depth. Preserve the old target's Bob exactly; do not reinterpret, round, enlarge the head, change physique, polish into plastic, add noisy embossed skin, or import poses/props from the anchors. The standalone Bob master is NOT an input. Change only the specifically requested defect in image 1. Everything else should remain visually identical.",
+      "status": "Candidate saved; retained Bob style HOLD / Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/008-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/22-DDB-ATK-CORE-008.png"
+      ],
+      "generationAttempt": "Completed permitted narrow old-target repair after explicit exception; earlier interrupted batch returned no raw.",
+      "reviewStatus": "Pending independent review",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-9425df6b-6660-4d12-90a1-a874fb6f115e.png",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "028518129ef731dfb3097277fb4111e03a44975d9b07bc5f3c6ab9904930283f",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 669024,
+        "partialAlphaPixels": 901631,
+        "opaquePixels": 1873,
+        "alphaBBox": [
+          45,
+          13,
+          1418,
+          1075
+        ],
+        "visibleAlphaBBoxAt8": [
+          48,
+          15,
+          1395,
+          1072
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/008-art-v1.png",
+          "sha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd"
+        },
+        {
+          "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+          "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-008__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "selectedFile": "redesign/attacks/art/009-art-v1.png",
+      "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/23-DDB-ATK-CORE-009.png",
+      "detailProof": null,
+      "findings": {
+        "anatomy": "Alice has two connected mechanical-punch grips with credible finger wraps and wrist alignment; legs remain adult and continuous.",
+        "styleAndCast": "HOLD: dummy mouth becomes an open triangular red shape, departing from approved bent-strip construction. Alice and paper material retain identity.",
+        "alpha": "Actual light/dark air through punch handle and around flying disks is clean; no atmospheric haze.",
+        "framing": "Complete punch, all disks, Alice and dummy stand."
+      },
+      "repairRequest": "Preserve exact punch/actor composition and restore the approved bent red mouth strip; do not treat the visual change as approval for new mechanics.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-009__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/009-art-v1.png",
+        "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+      ],
+      "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority. Image 2 is a component reference ONLY for the dummy face; do not import its pose, stand or background.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY the paper dummy's mouth at upper right. Replace its open triangular red mouth with ONE narrow solid bent red cardstock strip matching the mouth construction in image 2, with a small angular bend, no open interior, no hollow polygon, no teeth. Preserve the existing TWO round punched-paper eyes, sheet head angle, accordion torso with punched holes, clips, stand, all flying disks and wedges. Keep Alice, both hand grips, mechanical hole-punch prop and full pose exactly as in image 1.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+      "status": "Candidate saved; Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/009-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/23-DDB-ATK-CORE-009.png"
+      ],
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-5666e50b-2900-45aa-b03b-c7f2c323580c.png",
+      "reviewStatus": "Pending independent review",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "49547e65bb07bd0d7dd31fd055d830ebcf56ebd0d9519cf4beeb84f30db80f21",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 826081,
+        "partialAlphaPixels": 745145,
+        "opaquePixels": 1302,
+        "alphaBBox": [
+          0,
+          20,
+          1401,
+          1066
+        ],
+        "visibleAlphaBBoxAt8": [
+          16,
+          26,
+          1396,
+          1059
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/009-art-v1.png",
+          "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b"
+        },
+        {
+          "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+          "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-009__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "selectedFile": "redesign/attacks/art/019-art-v1.png",
+      "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/33-DDB-ATK-CORE-019.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-019-detail.png",
+      "findings": {
+        "anatomy": "Alice two tucked fists, foreshortened legs and separate shoes connect plausibly for airborne double kick.",
+        "styleAndCast": "Alice remains recognizable with adult limbs and iris-white eyes, though grin is broader than master. Dummy retains round eyes/bent strip.",
+        "alpha": "HOLD: native detail shows pale diffuse alpha haze around flying sheets and impact wedges, extending beyond tight material edges.",
+        "framing": "Complete airborne actor, both shoes, ladder and dummy; flying sheets are intact."
+      },
+      "repairRequest": "Preserve exact cast, material, pose and physical paper components while removing visible diffuse alpha residue outside objects. Keep raw master; separate current-design selection review remains required.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-019__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/019-art-v1.png"
+      ],
+      "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove visible diffuse pale haze around ALL flying ivory sheets and physical paper impact wedges, and the empty gaps between them. Empty air must be fully transparent right up to tight antialiased object edges. Preserve every existing physical sheet, wedge and paper motion strip, original airborne Alice with both tucked fists and double kick, both shoes, her face/expression/hair/eyes, belt tails, ladder, dummy face/stack/torso/clips/stand, and original object-on-object depth shadows. No glow or bloom.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+      "status": "Candidate saved; Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/019-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/33-DDB-ATK-CORE-019.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-019-detail.png"
+      ],
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-1e518a68-5744-4fff-85e7-be572c34d170.png",
+      "reviewStatus": "Pending independent review",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "9f0e5884a554174d206647b1dfddb3ff99088210f8e23ecd7530aac98b22a334",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 836174,
+        "partialAlphaPixels": 734862,
+        "opaquePixels": 1492,
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "visibleAlphaBBoxAt8": [
+          65,
+          11,
+          1392,
+          1067
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/019-art-v1.png",
+          "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-019__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+      "sha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/34-DDB-ATK-CORE-020.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-020-detail.png",
+      "findings": {
+        "anatomy": "Bob has connected pointing index and open striking palm with credible thumb placement; adult stance remains natural.",
+        "styleAndCast": "Bob master identity and correct dummy face persist. Alarm and paper arrows use tactile angular layers.",
+        "alpha": "HOLD: actual dark composite retains diffuse pale glow outside pointing hand, extended palm, arrows and dummy edge. Native detail confirms visible alpha residue.",
+        "framing": "Entire actor, alarm, arrows and dummy stand remain inside frame."
+      },
+      "repairRequest": "Preserve exact cast, material, pose and physical paper components while removing visible diffuse alpha residue outside objects. Keep raw master; separate current-design selection review remains required.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-020__art-v3.png",
+      "existingVersions": [
+        "ddb-atk-core-020__art-v2.json",
+        "ddb-atk-core-020__art-v2.png"
+      ],
+      "referenceFiles": [
+        "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove visible diffuse pale glow outside Bob's pointing hand, extended striking palm, curved ivory cardstock arrows, dummy edges and their negative spaces. Empty air must be genuinely transparent right up to tight antialiased physical edges. Preserve exact hands/anatomy, actor pose/face/hair/eyes, alarm bell, physical curved arrows and wedges, bent dummy mouth and round eyes, crumpled torso, clips and stand. Keep heavy localized shadows within layered objects; remove light atmospheric halo outside silhouettes.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.\nUSER BOB CONSISTENCY LOCK: This is an expressly permitted surgical edit of an OLD existing Bob target, never a new Bob scene. Image 1 (the old target) is PRIMARY pose/composition and Bob-identity authority. The LAST TWO input images are OLD approved Margin Cutter and confirmed Swivel-Chair Side Kick, dominant scene references for Bob's face shape, old hair silhouette, adult broad physique and head-to-body scale, natural hand scale, faceted paper gi folds, restrained skin/felt rendering and depth. Preserve the old target's Bob exactly; do not reinterpret, round, enlarge the head, change physique, polish into plastic, add noisy embossed skin, or import poses/props from the anchors. The standalone Bob master is NOT an input. Change only the specifically requested defect in image 1. Everything else should remain visually identical.",
+      "status": "Candidate saved; retained Bob style HOLD / Pending independent review",
+      "inspectedInputs": [
+        "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+        "redesign/art-production/reviews/proofs-batch-02/34-DDB-ATK-CORE-020.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-020-detail.png"
+      ],
+      "generationAttempt": "Completed permitted narrow old-target repair",
+      "reviewStatus": "Pending independent review",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-55ac90eb-b4b4-4972-be2e-63f37d5e5bb2.png",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "6fc005b6bf902f809eae0bdee63046c3e28a3542660410968992d361a884ac91",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 903416,
+        "partialAlphaPixels": 668357,
+        "opaquePixels": 755,
+        "alphaBBox": [
+          35,
+          0,
+          1434,
+          1070
+        ],
+        "visibleAlphaBBoxAt8": [
+          42,
+          3,
+          1366,
+          1064
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+          "sha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-020__art-v3.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+      "sha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/46-DDB-ATK-CORE-033.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-033-detail.png",
+      "findings": {
+        "anatomy": "HOLD: native open release hand shows two extended finger forms plus thumb; remaining digits are neither distinctly curled nor clearly occluded. It reads as a simplified three-digit claw.",
+        "styleAndCast": "Bob adult identity, iris-white eyes and folded gi remain. Correct dummy face and physical desk/pad retain tactile style.",
+        "alpha": "Actual light/dark air around released envelope and hand is clean; no haze.",
+        "framing": "Whole actor, raised knee, desk, envelope/tray and dummy. Problem hand is exposed and needs clearer anatomy."
+      },
+      "repairRequest": "Reference-preserving correction to a credible adult five-digit release with a naturally connected wrist; keep envelope, forearm, desk, character and pose.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-033__art-v3.png",
+      "existingVersions": [
+        "ddb-atk-core-033__art-v2.json",
+        "ddb-atk-core-033__art-v2.png"
+      ],
+      "referenceFiles": [
+        "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY Bob's exposed envelope-release hand above the desk tray at upper center. Replace the three-digit claw silhouette with one credible adult hand: exactly four distinguishable fingers (index, middle, ring, little) plus one correctly opposed thumb, five digits total. Keep the same palm-down relaxed release gesture; visibly separate the four gently curved fingers so none are missing or fused. Maintain a relaxed wrist continuously connected to the original forearm, original sleeve and elbow. Preserve the released ivory envelope, its physical paper motion strips, tray/cards, teal desk, raised knee, pad, dummy and all character identity/pose.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.\nUSER BOB CONSISTENCY LOCK: This is an expressly permitted surgical edit of an OLD existing Bob target, never a new Bob scene. Image 1 (the old target) is PRIMARY pose/composition and Bob-identity authority. The LAST TWO input images are OLD approved Margin Cutter and confirmed Swivel-Chair Side Kick, dominant scene references for Bob's face shape, old hair silhouette, adult broad physique and head-to-body scale, natural hand scale, faceted paper gi folds, restrained skin/felt rendering and depth. Preserve the old target's Bob exactly; do not reinterpret, round, enlarge the head, change physique, polish into plastic, add noisy embossed skin, or import poses/props from the anchors. The standalone Bob master is NOT an input. Change only the specifically requested defect in image 1. Everything else should remain visually identical.",
+      "status": "Candidate saved; retained Bob style HOLD / Pending independent review",
+      "inspectedInputs": [
+        "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+        "redesign/art-production/reviews/proofs-batch-02/46-DDB-ATK-CORE-033.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-033-detail.png"
+      ],
+      "generationAttempt": "Completed permitted narrow old-target repair",
+      "reviewStatus": "Pending independent review",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-fc6b6402-8264-4f8c-8fde-9df5b9a56205.png",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "733216a24a280c83ceafa2debca9ac6df1fb2bf7afcc1ab130386d73a33a0e03",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 691805,
+        "partialAlphaPixels": 878916,
+        "opaquePixels": 1807,
+        "alphaBBox": [
+          0,
+          0,
+          1378,
+          1070
+        ],
+        "visibleAlphaBBoxAt8": [
+          100,
+          9,
+          1356,
+          1064
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+          "sha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-033__art-v3.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": true,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "selectedFile": "redesign/attacks/art/036-art-v1.png",
+      "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/49-DDB-ATK-CORE-036.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-036-detail.png",
+      "findings": {
+        "anatomy": "Alice two top-handle grips connect naturally with fingers wrapped over bar and hidden thumbs plausibly behind; adult lunge joints remain continuous.",
+        "styleAndCast": "Alice master identity, iris-white eyes and correct dummy face persist. Crate, packing paper and rust tool share angular paper material.",
+        "alpha": "HOLD: native checklist detail shows pale diffuse bloom outside loose page edges on actual dark composite, distinct from the dark local contact shadow under paper.",
+        "framing": "Complete actor, crate, tool, loose checklist and dummy; no clipped hands or shoe."
+      },
+      "repairRequest": "Preserve exact checklist, actor, crate, tool and dummy while removing visible pale alpha residue outside physical paper; keep original raw.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-036__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/036-art-v1.png"
+      ],
+      "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove the pale diffuse bloom outside the loose foreground checklist page edges (bottom center), keeping its dark tight contact shadow. Preserve the exact checklist sheet, its existing box sketch/check mark/line marks, Alice's two top-handle grips, full lunge and character identity, rust tool, open delivery crate with existing up-arrow pictogram, packing paper, physical impact wedges and correct dummy. Empty air around paper must be fully transparent with tight edge antialiasing. Do not alter any physical object, pose, face, grip, layout or page markings.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+      "status": "Candidate saved; Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/036-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/49-DDB-ATK-CORE-036.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-036-detail.png"
+      ],
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-ef9d5210-91b7-4847-99c9-c22ea4257dc7.png",
+      "reviewStatus": "Pending independent review",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "0a07cc42a96d7b66d8d0a6835b1177806919dd768ece9e758408d9483b1d69ee",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 714072,
+        "partialAlphaPixels": 857662,
+        "opaquePixels": 794,
+        "alphaBBox": [
+          0,
+          11,
+          1418,
+          1074
+        ],
+        "visibleAlphaBBoxAt8": [
+          7,
+          16,
+          1372,
+          1071
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/036-art-v1.png",
+          "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-036__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "selectedFile": "redesign/attacks/art/037-art-v1.png",
+      "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+      "proof": "redesign/art-production/reviews/proofs-batch-02/50-DDB-ATK-CORE-037.png",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-037-detail.png",
+      "findings": {
+        "anatomy": "Bob two ruler grips and both airborne legs connect naturally; wrists and thumb placement are plausible.",
+        "styleAndCast": "HOLD: dummy has half-lidded semicircle eyes with horizontal lids instead of round punched master eyes. Bob remains recognizable but has a broad open grin.",
+        "alpha": "Actual light/dark background remains largely clear; slight rim softness appears at tag/ruler edges without a broad cloudy field.",
+        "framing": "Full actor, ruler, tied tag and dummy stand. The isolated low soft shadow is bounded rather than a filled floor plane."
+      },
+      "repairRequest": "Restore approved round dummy eyes; preserve bent red strip, actor identity, ruler, tag and flying pose. Current-design selection readiness remains separate.",
+      "outputFile": "redesign/full-library/art/ddb-atk-core-037__art-v2.png",
+      "existingVersions": [],
+      "referenceFiles": [
+        "redesign/attacks/art/037-art-v1.png",
+        "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority. Image 2 is a component reference ONLY for the dummy face; do not import its pose, stand or background.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY the paper dummy's TWO eyes at upper right. Replace both half-lidded semicircular eyes and their horizontal lids with TWO complete simple ROUND dark punched-paper eyes matching image 2, with no lids, brows, white irises or human eyes. Preserve the existing solid bent red mouth strip exactly, sheet head angle, accordion torso, clips, stand and impact wedges. Preserve Bob's face/expression, hair, both ruler grips, red ruler and its existing tick marks, tied blank certificate/tag, belt tails, shoes and flying side-kick pose exactly.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.\nUSER BOB CONSISTENCY LOCK: This is an expressly permitted surgical edit of an OLD existing Bob target, never a new Bob scene. Image 1 (the old target) is PRIMARY pose/composition and Bob-identity authority. The LAST TWO input images are OLD approved Margin Cutter and confirmed Swivel-Chair Side Kick, dominant scene references for Bob's face shape, old hair silhouette, adult broad physique and head-to-body scale, natural hand scale, faceted paper gi folds, restrained skin/felt rendering and depth. Preserve the old target's Bob exactly; do not reinterpret, round, enlarge the head, change physique, polish into plastic, add noisy embossed skin, or import poses/props from the anchors. The standalone Bob master is NOT an input. Change only the specifically requested defect in image 1. Everything else should remain visually identical.\nLatest confirmed Bob direction: preserve OLD002/OLD007 angular cheek and jaw planes, swept hair, broad adult body/head relationship, natural hand scale and faceted rust gi folds. Keep image 1's scene and pose unchanged; ONLY replace the dummy eyes. No inference of approval from the separately passed CMB032v3 pilot.",
+      "status": "Candidate saved; Pending independent review",
+      "inspectedInputs": [
+        "redesign/attacks/art/037-art-v1.png",
+        "redesign/art-production/reviews/proofs-batch-02/50-DDB-ATK-CORE-037.png",
+        "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-037-detail.png"
+      ],
+      "generationAttempt": "Completed after user resumed assigned Bob work; old targets and OLD002/007 dominate",
+      "reviewStatus": "Pending independent review",
+      "generatedSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-ec2b3028-dc88-405d-afaf-9aa6017c1bc1.png",
+      "originalRawUnchanged": true,
+      "generatedRawCopiedLosslessly": true,
+      "outputSha256": "439d77396ce485f1a5a89607b681051e42699153152e31a00a91e4f3d4c7e5f0",
+      "technical": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 815953,
+        "partialAlphaPixels": 754999,
+        "opaquePixels": 1576,
+        "alphaBBox": [
+          0,
+          21,
+          1406,
+          1054
+        ],
+        "visibleAlphaBBoxAt8": [
+          18,
+          47,
+          1404,
+          1045
+        ]
+      },
+      "referenceHashes": [
+        {
+          "file": "redesign/attacks/art/037-art-v1.png",
+          "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f"
+        },
+        {
+          "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+          "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+        }
+      ],
+      "sidecarFile": "redesign/full-library/art/ddb-atk-core-037__art-v2.json",
+      "selected": false,
+      "approved": false,
+      "producerInspection": {
+        "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+        "lightDarkCompositesViewed": true,
+        "originalRawAndReviewProofViewed": true,
+        "nativeHandComparisonViewed": false,
+        "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+      }
+    }
+  ],
+  "styleCorrection": {
+    "receivedAt": "2026-12-07T20:51:50.241Z",
+    "instruction": "HOLD all new Bob scenes; await parent-supplied corrected OLD APPROVED CARD ART anchors. Preserve existing outputs as candidates. Continue non-Bob only.",
+    "heldCatalogIds": [
+      "DDB-DEQ-CORE-024",
+      "DDB-ATK-CORE-008",
+      "DDB-ATK-CORE-020",
+      "DDB-ATK-CORE-033",
+      "DDB-ATK-CORE-037"
+    ],
+    "additionalClarification": {
+      "receivedAt": "2026-12-07T20:53:04.934Z",
+      "primaryReferences": [
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "supportingOnly": "redesign/prototype/art/cast/bob-master-v1.png",
+      "instruction": "No further new Bob scenes until parent's corrected examples independently pass. Repair worker may narrowly edit old Bob targets using old targets as primary; no reinterpretation.",
+      "viewedBothPrimaryReferences": true
+    },
+    "repairExceptionApplied": "Latest user: 'Repair worker can edit old Bob targets narrowly using old targets as primary, no reinterpretation.' Apply only assigned old-target repairs; no new Bob scenes; all outputs held pending independent review.",
+    "resumedAt": "2026-12-07T21:04:09.547Z",
+    "resumeAuthority": "User reports CMB032v3 independently passed old-card comparison; resume assigned Bob using OLD002/007 primary, master supporting only. Pre-correction Bob candidates remain held until individually reviewed/corrected.",
+    "resumeReport": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json"
+  },
+  "completedAt": "2026-12-07T21:07:35.246129+00:00",
+  "counts": {
+    "assignedIds": 9,
+    "idsWithSavedCandidates": 9,
+    "newPngRawsSaved": 10,
+    "preservedHeldEarlierCandidates": 1,
+    "independentlyApprovedByProducer": 0,
+    "selectedByProducer": 0
+  },
+  "outOfScopeChanges": "None by this worker: no mechanics/card wording/cost, global metadata, normalizer, Git, bosses, sprites, parent-owned CMB/RIT or other IDs.",
+  "reviewHandoff": {
+    "reviewAllIndependently": true,
+    "mechanicsAlignmentNotReviewed": true,
+    "preResumeBobCandidatesStillHeld": [
+      "redesign/full-library/art/ddb-deq-core-024__art-v3.png",
+      "redesign/full-library/art/ddb-atk-core-008__art-v2.png",
+      "redesign/full-library/art/ddb-atk-core-020__art-v3.png",
+      "redesign/full-library/art/ddb-atk-core-033__art-v3.png"
+    ],
+    "bobPrimaryReferencePolicy": "Compare each Bob candidate directly to OLD002 and confirmed OLD007. Their pilot pass gives no approval to these candidates. DEQ024 v4 and ATK037 v2 were generated after resume.",
+    "surfaceGrainCaution": "Generated candidates show some paper-grain variation outside the requested regions. Reviewer must judge restraint and original-reference fidelity; producer has made no style acceptance."
+  }
+}

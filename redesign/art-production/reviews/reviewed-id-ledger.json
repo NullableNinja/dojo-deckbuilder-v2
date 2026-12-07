@@ -1,0 +1,1010 @@
+{
+  "updatedAt": "2026-12-07T20:40:31.709691+00:00",
+  "reviewedCatalogIds": [
+    "DDB-DEQ-CORE-030",
+    "DDB-CON-CORE-008",
+    "DDB-CON-CORE-010",
+    "DDB-CON-CORE-011",
+    "DDB-CON-CORE-012",
+    "DDB-CON-CORE-013",
+    "DDB-DEQ-CORE-025",
+    "DDB-DEQ-CORE-026",
+    "DDB-DEQ-CORE-027",
+    "DDB-DEQ-CORE-028",
+    "DDB-DEQ-CORE-029",
+    "DDB-DEQ-CORE-031",
+    "DDB-DEQ-CORE-032",
+    "DDB-DEQ-CORE-033",
+    "DDB-DEQ-CORE-034",
+    "DDB-DEQ-CORE-035",
+    "DDB-DEQ-CORE-036",
+    "DDB-DEQ-CORE-037",
+    "DDB-DEQ-CORE-038",
+    "DDB-DEQ-CORE-039",
+    "DDB-DEQ-CORE-040",
+    "DDB-DEQ-CORE-041",
+    "DDB-DEQ-CORE-042",
+    "DDB-DEQ-CORE-043",
+    "DDB-DEQ-CORE-044",
+    "DDB-DEQ-CORE-045",
+    "DDB-DEQ-CORE-046",
+    "DDB-DEQ-PPR-001",
+    "DDB-DEQ-PPR-002",
+    "DDB-DEQ-PPR-003",
+    "DDB-GEA-CORE-001",
+    "DDB-GEA-CORE-002",
+    "DDB-GEA-CORE-003",
+    "DDB-GEA-CORE-004",
+    "DDB-GEA-CORE-005",
+    "DDB-GEA-CORE-006",
+    "DDB-GEA-CORE-007",
+    "DDB-GEA-CORE-008",
+    "DDB-GEA-CORE-009",
+    "DDB-GEA-CORE-010",
+    "DDB-GEA-CORE-011",
+    "DDB-GEA-CORE-012",
+    "DDB-GEA-CORE-013",
+    "DDB-CON-CORE-002",
+    "DDB-CON-CORE-003",
+    "DDB-CON-CORE-004",
+    "DDB-CON-CORE-005",
+    "DDB-CON-CORE-006",
+    "DDB-CON-CORE-007",
+    "DDB-CON-CORE-009",
+    "DDB-CON-CORE-001",
+    "DDB-DEQ-CORE-001",
+    "DDB-DEQ-CORE-002",
+    "DDB-DEQ-CORE-003",
+    "DDB-DEQ-CORE-007",
+    "DDB-DEQ-CORE-008",
+    "DDB-DEQ-CORE-009",
+    "DDB-DEQ-CORE-010",
+    "DDB-DEQ-CORE-012",
+    "DDB-DEQ-CORE-014",
+    "DDB-DEQ-CORE-017",
+    "DDB-DEQ-CORE-019",
+    "DDB-DEQ-CORE-023",
+    "DDB-DEQ-CORE-024",
+    "DDB-ATK-CORE-001",
+    "DDB-ATK-CORE-002",
+    "DDB-ATK-CORE-003",
+    "DDB-ATK-CORE-004",
+    "DDB-ATK-CORE-005",
+    "DDB-ATK-CORE-006",
+    "DDB-ATK-CORE-007",
+    "DDB-ATK-CORE-008",
+    "DDB-ATK-CORE-009",
+    "DDB-ATK-CORE-010",
+    "DDB-ATK-CORE-011",
+    "DDB-ATK-CORE-012",
+    "DDB-ATK-CORE-013",
+    "DDB-ATK-CORE-014",
+    "DDB-ATK-CORE-015",
+    "DDB-ATK-CORE-016",
+    "DDB-ATK-CORE-017",
+    "DDB-ATK-CORE-018",
+    "DDB-ATK-CORE-019",
+    "DDB-ATK-CORE-020",
+    "DDB-ATK-CORE-021",
+    "DDB-ATK-CORE-022",
+    "DDB-ATK-CORE-023",
+    "DDB-ATK-CORE-025",
+    "DDB-ATK-CORE-026",
+    "DDB-ATK-CORE-027",
+    "DDB-ATK-CORE-028",
+    "DDB-ATK-CORE-029",
+    "DDB-ATK-CORE-030",
+    "DDB-ATK-CORE-031",
+    "DDB-ATK-CORE-032",
+    "DDB-ATK-CORE-033",
+    "DDB-ATK-CORE-034",
+    "DDB-ATK-CORE-035",
+    "DDB-ATK-CORE-036",
+    "DDB-ATK-CORE-037"
+  ],
+  "deduplicationKey": "catalogId + selectedFile + sha256; changed/new selected versions require an explicit recheck, never an inherited pass.",
+  "entries": [
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-030__art-v3.png",
+      "sha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-008__art-v3.png",
+      "sha256": "049dcb8ec20ff6e9de7fe861933ebebe23f8ce6be492330ef5c90d09e0243d31",
+      "batch": "01",
+      "status": "hold",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-010__art-v2.png",
+      "sha256": "814349db8bbd9f14e83f4ee6b759ae9b5c0bbd502d0ea55aa2e6683c472280a9",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-011__art-v2.png",
+      "sha256": "28ead4d63ea6f20af2a450c3470140451775a42fbcb199ee2ad4c8e8aa3463c2",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-012__art-v2.png",
+      "sha256": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-013__art-v2.png",
+      "sha256": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-025__art-v2.png",
+      "sha256": "87e07c0fecee4858ff8e9b30cc44ed73cb3cde9e6057e9af59fa34754571d9be",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-026__art-v2.png",
+      "sha256": "7386d5ed06dae91d9188a1e9fde657c2153cfcc01b7232d55e0046313b0dfa01",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-027__art-v3.png",
+      "sha256": "658f60c7ac4caba44f19dcd3c957e4d1724aa8a17713aa34819445f3587a85f4",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-028__art-v2.png",
+      "sha256": "187f36209fa227a071333ea6706a224fb21dca33e04097013a83f721ab26e432",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-029__art-v2.png",
+      "sha256": "1070371531d5d85f20d3f0f2d16f6771c30f544b87e8567745c417ad958d66ed",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-031",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-031__art-v2.png",
+      "sha256": "538327eaf6437247742d0b3781567f6f8efa1d347e51c26881ca1df7c2cf72df",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-032__art-v2.png",
+      "sha256": "318500ec77c566a29843ccad8587d70fc5373da758901bbe89339abdbd3f14fa",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-033__art-v3.png",
+      "sha256": "ebd8a95752984201429ca02ceb4c26ba971865e5c498760b3f652a3381ddf9e0",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-034__art-v3.png",
+      "sha256": "d784b92741b2608298371a2c6423ec8c547072203ac2db555bd08be3b280264d",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-035__art-v4.png",
+      "sha256": "ba3d5f6919713774b0120b4fb7930fdef29ceb794c33664f6bb35f3461cb2c10",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-036__art-v2.png",
+      "sha256": "4f680eb15389e1709eb64afa06f4575fa4619ec2da7502d4e1be1df228ced098",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-037__art-v2.png",
+      "sha256": "8cf19c697465e97860fdbb10271010dfe98a53e6e28a47550b3cb1fc21cf5cc6",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-038__art-v2.png",
+      "sha256": "6f9b3f214a075c5670bb8079c5258669b2f67f33d35952d6ee2e472f00d3d069",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-039__art-v3.png",
+      "sha256": "29ac08a291afca285055c43d184827549527c7f48390123396a76dd74f899080",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-040__art-v3.png",
+      "sha256": "78aff3c5d0255eee5cbc53349368313fb9842cee27f5f22c66277fdb54fd15c4",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-041__art-v2.png",
+      "sha256": "2771cdcf587a5cad2a2ec135b392ad2f54e65e05e8b4a26be767e67bca7711e3",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-042__art-v2.png",
+      "sha256": "a64e664c55ff2f2c779e927ff4e3082dd08a0e2942a565bc1cedd3e3e0e7981a",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-043__art-v2.png",
+      "sha256": "ef7b9d2b98ceec3453cd199d085ae8ca58337f0916cd982e9fabb1a473c6358f",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-044__art-v2.png",
+      "sha256": "a898ec1d6a0ff484c30907b0cd4a295446b88150dccbb462ba9feaf5f8383e3d",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-045__art-v2.png",
+      "sha256": "fa212af1c96aa82051a05813bea01f3e7f61bcd72b28b0d3ac59a3283559fa59",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-046__art-v2.png",
+      "sha256": "677d791da49b839da727f26bcce7ced03f237ca025853b255a681cfb7bc9e40a",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-001__art-v2.png",
+      "sha256": "31626f6c4c3eccec27330596ca1084dfc0bfa6d3faf5d56f7ccc712244998110",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-002__art-v2.png",
+      "sha256": "d03dd4e1b8f3c4979c1fe5de1a5cdffb7dc1268aac93ec05609a810cace98b32",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-003__art-v2.png",
+      "sha256": "3ca5cca341540d110d1bcc8b90fcf130ff95f1cc18b5e98796e42753c07e3caa",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-001",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-001__art-v3.png",
+      "sha256": "5db2e1f96f3d2cfdd4f14cef0ee9c342c8003d2af49c30d148bd46f11eaf79fe",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-002",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-002__art-v2.png",
+      "sha256": "f38f59e713129749410ab703d06ef5f11b01e228b7d5bdcdbdd8c781c989b2c2",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-003",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-003__art-v2.png",
+      "sha256": "47ec8ccb716322455b12ab0609f8f8ff47d25296bcb5474d0e7d021f0dfc29fe",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-004__art-v2.png",
+      "sha256": "a736976071f890109dc212b77e9688318b965404742d213875e6c3699f5d3995",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-005",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-005__art-v2.png",
+      "sha256": "e09e3d1783919ed062c62ca44591e4511f8b9ae417b6620bc5070864b8510cc7",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-006",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-006__art-v3.png",
+      "sha256": "ea9e9ccb1630d5986fd54886da51c48d8bf130da8f57497af2d8e200f2f829a0",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-007",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-007__art-v2.png",
+      "sha256": "99509aafa72e5350d8dcc89310f977a52771149730dabbbec037d9318c8180a3",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-008",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-008__art-v2.png",
+      "sha256": "7baec3496c93e7db2c90b7daab28eebe5e7caff27b5eaea12ceef600786f0094",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-009",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-009__art-v2.png",
+      "sha256": "d365fafcab7732ddce97f1852b883e7a1a169652cbe1d05c129fcc14175aea8c",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-010",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-010__art-v2.png",
+      "sha256": "4478102789ea94a0fdb74740bfad5a2a87afa3ac43d229f8a3166c7cba0b399c",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-011",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-011__art-v2.png",
+      "sha256": "d0c5d25462fd8d7535dffc62142fadeeb1511ae21a6d8c4d6a2409f39f203bab",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-012",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-012__art-v2.png",
+      "sha256": "61aad81f4fa7e951ee5a6deaeab2bff02947d1fe928d9af61aab468dd8a5e8aa",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-013",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-013__art-v2.png",
+      "sha256": "0f158264afe4eeffe47fd9a3b50dce440f042bf53de6c9d4b8c940a027bd8044",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-002__art-v2.png",
+      "sha256": "f770bf6b049a104bbfed033b2470fa55c60b25ce0af5fdf927bb5e4e58222fcc",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-003__art-v2.png",
+      "sha256": "57da6d2aea885807fc9a2f685de992c388f19e9519c66c7c4b66271f0c80a71b",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-004__art-v3.png",
+      "sha256": "f6f1048a690bb9aa9b0ac1cf50b11df4f0782ebab53d0c09fc18f30161a7f4af",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-005__art-v2.png",
+      "sha256": "32ffe6b0d4cf07779a99c18b0861bde7c180a9fb62ebed38bb0d59f560ba1281",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-006__art-v2.png",
+      "sha256": "f2dafc5f229deed58e7d827d614a00841079deef89882d1a9b0a70bb2b4c1b2d",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-007__art-v2.png",
+      "sha256": "1a286e8dcc7b5dcb7ccc227fc76141235bd4bca838ac005b09f0bc65fd54beef",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-009__art-v2.png",
+      "sha256": "7391f25c405a78805b767d6025476d0e8dafe3049900a4ce0085e658d4e0a957",
+      "batch": "01",
+      "status": "pass",
+      "report": "redesign/art-production/reviews/batch-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-001",
+      "selectedFile": "redesign/consumables/art/emergency-coffee-review-v1.png",
+      "sha256": "ff2da4083cd24e2b27e573d79c3d823877168f0029c484000895bfaae2261401",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-001",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-001__art-v2.png",
+      "sha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-002",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-002__art-v2.png",
+      "sha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-003",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-003__art-v2.png",
+      "sha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-007",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-007__art-v3.png",
+      "sha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-008",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-008__art-v2.png",
+      "sha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-009",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-009__art-v2.png",
+      "sha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-010",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-010__art-v2.png",
+      "sha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-012",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-012__art-v2.png",
+      "sha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-014",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-014__art-v2.png",
+      "sha256": "45b90922454afd0a1a2b7b88690aa5fb84847787d91e78532959563fedac10a5",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-017",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-017__art-v2.png",
+      "sha256": "4c394096a673c521e7f95becd0f63f833aa314bdace85e2871e6c8a50f20f055",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-019",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-019__art-v2.png",
+      "sha256": "db994e118102049c78f7f4bcda71c6b03a40186b414750ff1b160d1660b2d461",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-023",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-023__art-v2.png",
+      "sha256": "817a388a41d53bbd90051ce055986cbc7cadad7f782633d76ab810190fef2680",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+      "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "current-registered-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "selectedFile": "redesign/attacks/art/001-art-v1.png",
+      "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "selectedFile": "redesign/attacks/art/002-art-v1.png",
+      "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "selectedFile": "redesign/attacks/art/003-art-v1.png",
+      "sha256": "b8f41681ad5a9475795e9cc3a788401daec2ced631a561388cf59795c01c4338",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-004__art-v3.png",
+      "sha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "selectedFile": "redesign/attacks/art/005-art-v1.png",
+      "sha256": "1e80b935de064f2b156d901c90c134ed6139e10f4bce1ebe0423fcb82121a511",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "selectedFile": "redesign/attacks/art/006-art-v1.png",
+      "sha256": "c055e9c6ecc83e9a83dcea4a80e1ad167710ac2baf2a5545580872b9f4cf1922",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "selectedFile": "redesign/attacks/art/008-art-v1.png",
+      "sha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "selectedFile": "redesign/attacks/art/009-art-v1.png",
+      "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-010__art-v3.png",
+      "sha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "selectedFile": "redesign/attacks/art/011-art-v1.png",
+      "sha256": "938b82e5657fabc3b125b28e34820087484bf5082ce3aa566e39dc00bc5ffc75",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-012__art-v2.png",
+      "sha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "selectedFile": "redesign/attacks/art/013-art-v1.png",
+      "sha256": "ed9ab24b9570f04e7ec952f25fcec3875d126cabfd7584da613d3e67a74777da",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "selectedFile": "redesign/attacks/art/014-art-v1.png",
+      "sha256": "b8bc65c9ca23cae355d660b5444f999c940e63063f3b5b9d3ec4d08cf32bb308",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "selectedFile": "redesign/attacks/art/015-art-v1.png",
+      "sha256": "ae5ea8b1c5f4a2927c2d9c75f987812091d13a5298d535d3753b965248bc82a9",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "selectedFile": "redesign/attacks/art/016-art-v1.png",
+      "sha256": "f8cc47db743ceeeccc206513c44cc03c6e0fd0cc86fca5e553324330d7030a44",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-017__art-v2.png",
+      "sha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-018__art-v2.png",
+      "sha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "selectedFile": "redesign/attacks/art/019-art-v1.png",
+      "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+      "sha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "selectedFile": "redesign/attacks/art/021-art-v1.png",
+      "sha256": "180267ef41634923e25c9bde81f68c5686fce83e21ed911c539a42f536c61d84",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-022__art-v2.png",
+      "sha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "selectedFile": "redesign/attacks/art/023-art-v1.png",
+      "sha256": "c395ab29137a8ec02c72c4ed838596a01b414924a01c236099ac3d26050fc3d2",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-025__art-v2.png",
+      "sha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "selectedFile": "redesign/attacks/art/026-art-v1.png",
+      "sha256": "a54f123b4fcdacf1d9a3532862877eaf57e467a73abd4879e5721df72687eb7f",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-027__retained-art-v1.png",
+      "sha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "selectedFile": "redesign/attacks/art/028-art-v1.png",
+      "sha256": "5cfd9c3817de4c6e058bac07f4f7c53a19685327f8c39dcb1f9f3fb473dd6b3d",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "selectedFile": "redesign/attacks/art/029-art-v1.png",
+      "sha256": "869b60fc5dddcbaff0ce36e5374d67c2056e778e808cb1e169607b055e0ddaa7",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "selectedFile": "redesign/attacks/art/030-art-v1.png",
+      "sha256": "f34b405c05eaca3e668381c7d4f5d7d07b6a952f537c50630ec448dd6a0cc395",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-031__art-v3.png",
+      "sha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "selectedFile": "redesign/attacks/art/032-art-v1.png",
+      "sha256": "b3add396ca4ff908f920a9ac13a32fed1a042927b115b88b121b96feed763a10",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+      "sha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-current-design-identity-mismatch",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "selectedFile": "redesign/attacks/art/034-art-v1.png",
+      "sha256": "9139a773fc5cb76e1ecef61af950b6b122b3099510a36cacdb488d19d1f09f29",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "selectedFile": "redesign/attacks/art/035-art-v1.png",
+      "sha256": "bb02bac4d3cf4bf488f899cc74eea4666f5e99dcf14003e6d70c38744e2dafab",
+      "batch": "02",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "selectedFile": "redesign/attacks/art/036-art-v1.png",
+      "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "selectedFile": "redesign/attacks/art/037-art-v1.png",
+      "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+      "batch": "02",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "hold-unregistered-legacy-selection",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    }
+  ],
+  "statusMeaning": "All status/pass entries are independent visual findings only, never publication approvals. Batch 02 records current-selection readiness separately. Preserve earlier batch findings without rechecking held hashes.",
+  "bobCandidateGate": "Active per reviews/bob-style-gate.json. Historical visual pass is not current Bob-candidate approval; old card scenes are primary, master supporting only."
+}

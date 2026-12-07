@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-038",
+    "anatomy": "Alice high kick, guard and document pinch have continuous adult joints; occluded grip digits are plausible.",
+    "styleAndCast": "Alice master face, white/iris eyes and angular teal/ivory gi preserved.",
+    "alpha": "Light/dark air inside swing arc and between trays is clean; shadows remain near props/shoe.",
+    "framing": "Whole raised shoe, card, trays and arc."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-039",
+    "anatomy": "Bob overhead paper grip and striking fist connect to aligned wrists; adult low stance is credible.",
+    "styleAndCast": "Bob identity and round-eye/bent-strip dummy remain tactile and muted.",
+    "alpha": "Both composites clear around overhead sheets, coin arc and fist; no cloud.",
+    "framing": "Full actor, card stack, coin trail, bowl and dummy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-040",
+    "anatomy": "Alice extended palm and free fist attach naturally; four long fingers and tucked thumb read at contact.",
+    "styleAndCast": "Adult Alice retained; excited open mouth is pose-specific, with iris-white eyes and angular gi. Dummy face matches master.",
+    "alpha": "Actual light/dark gaps around paper feed and body are clean.",
+    "framing": "Whole actor, dummy, spring feeder and tray."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-041",
+    "anatomy": "Bob closed-eye pose, connected guard and paper-pushing palm remain adult and plausible.",
+    "styleAndCast": "Bob hair/face and angular rust gi retained; dummy has approved round eyes and bent strip.",
+    "alpha": "Pale diffuse fringe visible outside separate lower-right ivory envelope on dark composite; needs native confirmation.",
+    "framing": "Complete actor, shredder strips and envelope.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Visible pale halo around lower-right envelope extends beyond physical paper edges on actual dark composite.",
+        "repair": "Preserve exact scene and remove only visible pale alpha fringe outside envelope; keep raw master."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-042",
+    "anatomy": "Alice two fists and kicking leg connect naturally; lower body intentionally hidden inside physical sign pocket.",
+    "styleAndCast": "Alice adult face/iris eyes and correct dummy retain approved cardstock depth.",
+    "alpha": "Light/dark air around kick, hinge and frame is clear.",
+    "framing": "Complete sandwich-board frame, raised lid, shoe and dummy."
+  }
+]
+

@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-CON-CORE-011",
+  "name": "Dojo Coupon",
+  "category": "Consumable",
+  "file": "ddb-con-core-011__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu DOJO COUPON. ONE small plain ivory coupon has TWO geometric bite-shaped notches cut into its edge. A single heavy rust validation punch holds it flat; ordinary mechanical punch as an office prop, not a human fist. ONE plain blank ivory purchase disk sits in the punch's narrow slate-teal redemption tray. The coupon contains no writing-like marks, fake text, numbers, discount symbols or logos. Only the coupon, punch and tray/disk, no bandages, sleeve, separate tin, filing trays or ruler. Props-only composition, no human character, hand, physical limb or face. All objects fully contained with clear margins on true transparent alpha; local overlap shadows only, no floor, backdrop or haze. Do not copy unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-60543ea2-6e94-4087-87be-4e138619b9b8.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent review: Mechanical punch only; no human fist or accidental face. Rust lever, layered ivory coupon, teal redemption tray and blank disk match muted cardstock geometry; shadows remain at overlaps. Clean light/dark silhouette and tray opening; no cloud, fake background or floor. Both coupon notches, punch and disk remain whole with clear outer margins.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-010-v2_ddb-con-core-011-v2.png",
+  "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-011",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

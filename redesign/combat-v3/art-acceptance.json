@@ -3001,6 +3001,810 @@
       "inspection": "Pass: Featureless paper display head wears teal band and one rolled filter catching jagged scraps. No ears/eyes/limbs; clean transparency on both backgrounds. Actual light/dark browser composites inspected.",
       "method": "Included image_gen; approved cast/material references",
       "provenance": "redesign/full-library/art/ddb-gea-core-014__art-v2.json"
+    },
+    "DDB-GEA-CORE-015": {
+      "artFile": "ddb-gea-core-015__art-v2.png",
+      "modelArtIdentity": "7f7e3b4571aaca75217025dbc05b02fe93df6a09d122d875a27536b4800acb85",
+      "rawSha256": "15dbe499b366a86e88afbea75a59258cd5ee15ab212e929882de11c3afe2f517",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Belt-mounted medal rack and balance scale trade one blank medal for one stopped tempo weight. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-015__art-v2.json"
+    },
+    "DDB-GEA-CORE-016": {
+      "artFile": "ddb-gea-core-016__art-v2.png",
+      "modelArtIdentity": "261a0ce067514679b8402df10787d3144bd39f8fdf4e597fca4fc4f97239d083",
+      "rawSha256": "512559d25f3b14d22ba199436e9df6e45c421d10f1897c2731adf9101bcfbbe7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Hollow padded mitt beads form pairs with one unmatched bead; two brass disks in trough, no real hands. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-016__art-v2.json"
+    },
+    "DDB-GEA-CORE-017": {
+      "artFile": "ddb-gea-core-017__art-v2.png",
+      "modelArtIdentity": "abac15ba8b84e11d9767ee25322e5883b71e54152ac31dc2cc0e5d45e1dba5e5",
+      "rawSha256": "0c78b8fab107d39c906923096dfe7519545bc5f4c072f4c38efbfb30a45617c6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: One belt-mounted bell with rust clapper, two opening folders and empty exam stool; no sound lettering. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-017__art-v2.json"
+    },
+    "DDB-GEA-CORE-018": {
+      "artFile": "ddb-gea-core-018__art-v2.png",
+      "modelArtIdentity": "f940177c3fbfff87e6e51b69ab050c219babf80cbbd4058df86e5e58efae49cb",
+      "rawSha256": "6a678455e54c94e6e820ea2bb4defa422dadb7fac5635f348e56cf220a632c06",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Portable belt box shows single folder through clear panel and single clean sheet at return slot; no wearer. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-018__art-v2.json"
+    },
+    "DDB-GEA-CORE-019": {
+      "artFile": "ddb-gea-core-019__art-v2.png",
+      "modelArtIdentity": "72523c9fbfc6a6c38496e384fbbeb275ef3af7fd8dfd402c15f7788973eacc65",
+      "rawSha256": "40798bfd468c3b88175170f693eca63a58c55f182d36b071dcbad32965df52c3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: One plain punch card with two actual holes/chads above two-recess brass tray; no operator or labels. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-019__art-v2.json"
+    },
+    "DDB-GEA-CORE-020": {
+      "artFile": "ddb-gea-core-020__art-v2.png",
+      "modelArtIdentity": "5303c2e421664178e084612b2451b061adc7e31de1bb69d55b1814c8b2e8b12e",
+      "rawSha256": "b0cca880072b813a73329dcfc08410fd1074add056217ce3b85c0232ad2848e3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Chair-armrest brace has connected spring and empty stand, scooping a flat paper boot cue from tray; no flesh. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-020__art-v2.json"
+    },
+    "DDB-GEA-CORE-021": {
+      "artFile": "ddb-gea-core-021__art-v2.png",
+      "modelArtIdentity": "1c16444e34e67cee016821d75ee716614902fe43eb999316f4478eaeac61eadd",
+      "rawSha256": "6a7e0a24614d241add0877b43d425ac808fea916a17cac353bea48ae77300876",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Blank hinged clapperboard divides two small office sets on functional rolled mats, two script sheets and receiving tray. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-021__art-v2.json"
+    },
+    "DDB-GEA-CORE-022": {
+      "artFile": "ddb-gea-core-022__art-v2.png",
+      "modelArtIdentity": "a816a97ac7d8a028cf79b375883eb8616945a552427af202cd0797de7a703d39",
+      "rawSha256": "4916397f1d18386235f0e0573b5b257049cf0ddf6ecf2b58a28fcdac93e49313",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Three real desk-punch jaws and three distinct-height tabs in empty belt holster; one crumpled sheet enters cup. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-022__art-v2.json"
+    },
+    "DDB-GEA-CORE-023": {
+      "artFile": "ddb-gea-core-023__art-v2.png",
+      "modelArtIdentity": "1ddd86ea47d6febb5173e357b2294a9976ae91db33fce300be142ec14df8cf31",
+      "rawSha256": "15ffe54dece03fd9d3df5ec8c28b156624e9562438d47b0b4ee2fce48c166e61",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Tiny lockbox traps two brass disks and physical folded motion arrow; single key by rust hinge, no writing. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-023__art-v2.json"
+    },
+    "DDB-GEA-CORE-024": {
+      "artFile": "ddb-gea-core-024__art-v2.png",
+      "modelArtIdentity": "db41de98c50c9b7a126233929b0a662598743617a9e3b83803cf5f93f5049acd",
+      "rawSha256": "83a1d2e31f104c1e4208030026acfef5baa0d406f99b9418abdc8e8c7054a205",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Unmarked yellow tape folds into middle filing gap of blank equipment target stand; no human body. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-core-024__art-v2.json"
+    },
+    "DDB-GEA-PPR-001": {
+      "artFile": "ddb-gea-ppr-001__art-v2.png",
+      "modelArtIdentity": "75ae5a568fc60d9faf78a5f3c3f2cc7eb76b7dc2183ff6ff59a44536033a184d",
+      "rawSha256": "c48c2c2a28e77b95321a60a9320c8cb14c336b339ac9d43b791eb5633985cac3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Original round-eyed square paper dummy and narrow bent red mouth preserved, no limbs; giant stapler fastens paper target tab only. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-ppr-001__art-v2.json"
+    },
+    "DDB-GEA-PPR-002": {
+      "artFile": "ddb-gea-ppr-002__art-v2.png",
+      "modelArtIdentity": "d91c81ba2bf47e6e5292d736160108bc02e0d696d2cbe072702da7f0a03687a9",
+      "rawSha256": "54dfdbf3ef5060b91ba57405421630c0cbd291de2138d6cf5b03da4fc34ddcec",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: One binder clip sorts one rectangular sheet beneath stack beside three-sheet fan and two brass disks; tray is functional paper storage. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-gea-ppr-002__art-v2.json"
+    },
+    "DDB-CON-CORE-002": {
+      "artFile": "ddb-con-core-002__art-v2.png",
+      "modelArtIdentity": "72fc55eae73863dcf08c03ed1cf4fe36bc5de2d06f91271531c4ded7959dbe57",
+      "rawSha256": "f770bf6b049a104bbfed033b2470fa55c60b25ce0af5fdf927bb5e4e58222fcc",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Ivory tripod peel, one blue paper puddle and complete desk caster; no attached person or broad backdrop. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-002__art-v2.json"
+    },
+    "DDB-CON-CORE-003": {
+      "artFile": "ddb-con-core-003__art-v2.png",
+      "modelArtIdentity": "8c7b27b3634f41cf5799da75632b1da09acd9bed238b506d791ed651815bdbe8",
+      "rawSha256": "57da6d2aea885807fc9a2f685de992c388f19e9519c66c7c4b66271f0c80a71b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Two bandages bridge slits in a visibly hollow practice sleeve; unused hooked strip in open tin, no real arm. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-003__art-v2.json"
+    },
+    "DDB-CON-CORE-004": {
+      "artFile": "ddb-con-core-004__art-v3.png",
+      "modelArtIdentity": "7665f2a2bc5a39371f407932413838ed6bc341a7a271edd1153aafde26c8229f",
+      "rawSha256": "f6f1048a690bb9aa9b0ac1cf50b11df4f0782ebab53d0c09fc18f30161a7f4af",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Two hollow carbon-envelope gloves and one smudged paper only; inherited filing trays/folder/ruler removed, original mitt construction preserved. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-004__art-v3.json"
+    },
+    "DDB-CON-CORE-005": {
+      "artFile": "ddb-con-core-005__art-v2.png",
+      "modelArtIdentity": "91f26156c4e62d3a1b6fbb23d6e6c2f2b90ce7943105be49278d5f28e8654a8c",
+      "rawSha256": "32ffe6b0d4cf07779a99c18b0861bde7c180a9fb62ebed38bb0d59f560ba1281",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Three raised paper bubble domes, separate flattened used dome and one folded gray payment card; clean translucent material. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-005__art-v2.json"
+    },
+    "DDB-CON-CORE-006": {
+      "artFile": "ddb-con-core-006__art-v2.png",
+      "modelArtIdentity": "bd67919f10e2915fe9022d5dfaa1b15c7ff94545df4e75498a5c985a323457e8",
+      "rawSha256": "f2dafc5f229deed58e7d827d614a00841079deef89882d1a9b0a70bb2b4c1b2d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Single mochi parcel, coffee-bean paper filling, rust envelope and discarded gray wrapper; no face or reference objects. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-006__art-v2.json"
+    },
+    "DDB-CON-CORE-007": {
+      "artFile": "ddb-con-core-007__art-v2.png",
+      "modelArtIdentity": "3dcd1bfda9e43040296bd84bdfd25394e026cbca2d6654adf960b764ebd5b970",
+      "rawSha256": "1a286e8dcc7b5dcb7ccc227fc76141235bd4bca838ac005b09f0bc65fd54beef",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Leaning rust soda bottle, coaster, blank purchase slip and decorative four-bubble paper chain. Bubbles are decorative, with no printed resource values or rules claim. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-007__art-v2.json"
+    },
+    "DDB-CON-CORE-009": {
+      "artFile": "ddb-con-core-009__art-v2.png",
+      "modelArtIdentity": "b894bffb5ba7c9549e012f6fbeef7ebf44988a5e66e353d477166e601a518195",
+      "rawSha256": "7391f25c405a78805b767d6025476d0e8dafe3049900a4ce0085e658d4e0a957",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Small spring party popper stains one approval slip with charcoal chads and folds its corner. No real weapon, person, labels or extraneous scene. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-009__art-v2.json"
+    },
+    "DDB-CON-CORE-010": {
+      "artFile": "ddb-con-core-010__art-v2.png",
+      "modelArtIdentity": "ba05102b28e836b6f2fb4702cab10ed188718fe21ee5048d69897bf7baed6392",
+      "rawSha256": "814349db8bbd9f14e83f4ee6b759ae9b5c0bbd502d0ea55aa2e6683c472280a9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent review: Props only: paper nuts and washers; no unintended hand/face. Folded packet and angular mix, paired paper awning lids, navy tray and brass tool have tactile edges/local overlap shadows. Tool and tray are requested physical props, not a display floor. Open spaces around nuts and under awning reveal both backgrounds cleanly; no haze or broad shadow. Entire packet, awning, tray and tool fit inside canvas; the tool lever reads parked down.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-010__art-v2.json"
+    },
+    "DDB-CON-CORE-011": {
+      "artFile": "ddb-con-core-011__art-v2.png",
+      "modelArtIdentity": "182706bb18d6e2bbf778a8a20a7243cdb3d27507d64bbb33331753ab320c0fa2",
+      "rawSha256": "28ead4d63ea6f20af2a450c3470140451775a42fbcb199ee2ad4c8e8aa3463c2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent review: Mechanical punch only; no human fist or accidental face. Rust lever, layered ivory coupon, teal redemption tray and blank disk match muted cardstock geometry; shadows remain at overlaps. Clean light/dark silhouette and tray opening; no cloud, fake background or floor. Both coupon notches, punch and disk remain whole with clear outer margins.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-011__art-v2.json"
+    },
+    "DDB-CON-CORE-012": {
+      "artFile": "ddb-con-core-012__art-v2.png",
+      "modelArtIdentity": "38912c8506e576d2563e2a65f15c5cd4a7273130c67963deed2086430552586b",
+      "rawSha256": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent review: Displayed rust mitt is equipment, not flesh or a detached human hand; no people. Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly. Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage. Complete crank, support frame, ticket and two envelopes; narrow but intact left margin.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-012__art-v2.json"
+    },
+    "DDB-CON-CORE-013": {
+      "artFile": "ddb-con-core-013__art-v2.png",
+      "modelArtIdentity": "47ef74773423b791bf0e0217c64d844184927b6ae549048aaa5df96e4b5da2ba",
+      "rawSha256": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent review: Props only; no human anatomy. Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested. Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details. Popsicle, stick, two curls and pad have complete edges and clear margins.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-013__art-v2.json"
+    },
+    "DDB-CON-CORE-014": {
+      "artFile": "ddb-con-core-014__art-v2.png",
+      "modelArtIdentity": "616195138eb3537eb7d847cf8e1860fc876fa779996e559f5857692480dba860",
+      "rawSha256": "8928854c2edf09c3293eca7c6938feecd82ef7c3edcf6b9bfeb781d839fcc832",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Folded manila burrito, angular clear sleeve, slate napkin and one escaped rust bean are individually readable; paper grain, layered cut edges and muted palette match the material reference. Both composites show clean outer isolation, complete sleeve corners and napkin, with no visible cloudy backdrop, checkerboard, stage or unrelated reference organizer/ruler/glove.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-014__art-v2.json"
+    },
+    "DDB-CON-CORE-015": {
+      "artFile": "ddb-con-core-015__art-v2.png",
+      "modelArtIdentity": "3c7fa4642941db56fb7763709b291fa118894e8fe7486af0d0d5837f7c84a312",
+      "rawSha256": "8f74f56cf1f5c52f4e70e289532186c82be9c80605edfe3220a624205af5db60",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Two brass tokens bridge the small blue paper puddle between a canopy with one blank ivory card and a rust envelope; tactile folds and local contact shadows match the approved style. Light/dark outer backgrounds remain clear; roof, envelope, tokens and puddle are complete. No vehicle scene, reference filing trays, ruler, glove, writing or cast appears.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-015__art-v2.json"
+    },
+    "DDB-CON-CORE-016": {
+      "artFile": "ddb-con-core-016__art-v2.png",
+      "modelArtIdentity": "06e898300bfdab338286db969551b28ff3b021cc9724bdb8fb58cae5332ab506",
+      "rawSha256": "c98fad5547fbdbf03c112664cd4f3d805f8e36b19775270d107355c877e65ecc",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Layered blue paper ice pack overlaps the cracked ivory guard-folder; compact navy supporting rest and folded gray form match the intended prop grouping. Cut edges, restrained materials and contact depth remain legible in both composites; complete framing and clean isolation. No person, medical logo, digits, detached anatomy or broad display stage.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-016__art-v2.json"
+    },
+    "DDB-CON-CORE-017": {
+      "artFile": "ddb-con-core-017__art-v2.png",
+      "modelArtIdentity": "c07b1d31e8db52bc79d022597e1e1d9192aedc6b8d55c2fa3588cfc05da0a156",
+      "rawSha256": "26f6ee266e5a00cfe7576b0280da02363218c8143130b9081569b2e485041fa0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Native detail shows a raised navy cutter arm attached at the left pivot, a diagonal blade, a rust inset cutting bed and one compact footed tool body. Shoelace wraps the arm/body and ends in a bow with rust aglet beside the gray sheet. The teal notched rim and ivory feet resemble the material reference, but the visible assembly reads as the explicitly requested hinged cutter/tool tray. The rust inset has no filing-folder tab; there is no separate organizer stack, ruler or glove. Resemblance alone is not a hold. Both actual composites show clean isolation, complete lace loops, bow, aglet and sheet; no haze, checkerboard or stage. No human limbs or hands are present.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-017__art-v2.json"
+    },
+    "DDB-CON-CORE-018": {
+      "artFile": "ddb-con-core-018__art-v2.png",
+      "modelArtIdentity": "4373e83281f60f86390542fe6a7884c8a13f0e0ed77d4e7ccf33f64cc451abba",
+      "rawSha256": "587899c3be7aec9828b5f84bebf00750ce58526c05458232128b9f683768bf4f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One rolled teal sachet visibly releases angular charcoal paste onto the requested opposing tray; exactly two ivory cards rise behind it and a folded gray wrapper sits below its rolled end. Crisp cardstock/felt planes and dry grain match the material reference. Both composites retain complete packet/tray edges and clear outer background; the tray is requested, with no inherited ruler, folder or glove.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-018__art-v2.json"
+    },
+    "DDB-CON-CORE-019": {
+      "artFile": "ddb-con-core-019__art-v2.png",
+      "modelArtIdentity": "bbfe6cc02d391ea63eb02e030447d8052afa8c89187082fcb6e4b80ac8cc1d77",
+      "rawSha256": "a8c26550527d7cf06b49a63c42b0b84d1998d5f842adb0ebd4bb5768be201a0f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Swollen rust carton, lifted blank shaker lid, one orange folded scorch curl and single heavy charcoal droplet form the intended isolated grouping. Both composites preserve angular paper material, coherent spout/lid relationship and clear background. Lid and low droplet are fully inside the frame; margins are close vertically but neither is clipped. No unrelated reference props or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-019__art-v2.json"
+    },
+    "DDB-CON-CORE-021": {
+      "artFile": "ddb-con-core-021__art-v2.png",
+      "modelArtIdentity": "4d7ef25f11762d237e6d78fa869e49f9231588bb173175dcd2aec8f60e353dc4",
+      "rawSha256": "99c13e5293ecd76c906a3bbdf8b64d2a12475865ce3e9bdaba41b1ed51ad3506",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Empty rust foam-finger prop points at the low corner of the square paper practice pad; ivory edge seam catches one gray fiber. It is visibly an unworn foam prop, with a hollow cuff and layered paper construction. No human hand/arm is attached, so human wrist/thumb anatomy is not implicated. Both composites have clear isolation, complete cuff and pad corners, and no unrelated material-reference props or text.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-021__art-v2.json"
+    },
+    "DDB-CON-CORE-022": {
+      "artFile": "ddb-con-core-022__art-v2.png",
+      "modelArtIdentity": "4403da15a2e9c9587a5abf4193208bad7ecdd470649d36330fa3be73e798413d",
+      "rawSha256": "a4aa2a57559f1f833aae8c501fcfcc906578154707d3873fc9f0633076ef109b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Two fortune-cookie halves rest on a folded charcoal card; one continuous ivory slip ends in a folded fist and the second in a shield, with a small brass coin below the smaller half. The fist is the explicitly requested paper-slip symbol, not a disconnected human limb. Muted folded cardstock and local shadows match the reference; both composites show complete framing and clear background without unrelated props or writing.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-022__art-v2.json"
+    },
+    "DDB-CON-CORE-023": {
+      "artFile": "ddb-con-core-023__art-v2.png",
+      "modelArtIdentity": "ac7a3269b97e06215cff43bcb22c2bf2fe280576e520523eb79b4edc2dff2529",
+      "rawSha256": "bb36a42e688cde2599ba217cdeba132ea46472ce99fadae0260e47a1a65cf1e6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Exactly three faceted orange fruit slices sit on an ivory paper plate; gray folded napkin tips a teal cup, with a compact shaped juice spill at the plate edge. Dry paper grain, crisp faceted cuts and local overlap shadows match the material reference. Both composites show a complete plate/cup/spill silhouette, clear outer background and no reference organizer, ruler, glove, cast or rendered text.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-023__art-v2.json"
+    },
+    "DDB-CON-CORE-024": {
+      "artFile": "ddb-con-core-024__art-v2.png",
+      "modelArtIdentity": "32c47da48181c5c6175cf2376aed2cfafd765d0e54e547e3341bf9bf94437aca",
+      "rawSha256": "b2c8db5b0b1c718a51a0028ea618d3b26a91346792fc2b899b96feef08dd8a59",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Crisp ivory gi folds into a square in a compact slate laundry basket; a rust belt tucks exactly two blank ivory cards against the gi. One crumpled gray sheet emerges from the old loose ivory sleeve beside it. The sleeve is empty paper, with no actual arm or wearer. Both composites show restrained paper/felt material, complete basket/gi/scrap framing and clean outer isolation. Basket is the requested laundry prop, with no reference organizer, ruler or glove.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-024__art-v2.json"
+    },
+    "DDB-CON-CORE-025": {
+      "artFile": "ddb-con-core-025__art-v2.png",
+      "modelArtIdentity": "3405022066c7d9ae46c1c40ded8e9a31fdd470191458635c0a247075028b760c",
+      "rawSha256": "d52d1ebc5079e545f0e6db8e60027408b2870e44efcebcada65761181bc3d7d3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Low slate-teal bowl contains two ivory folded leaves and a limited green tea detail. Folded ivory stirrer leads toward the small ivory deck; one gray rectangular card is visibly beneath the bottom of that stack and one narrow physical ivory curl arches over it. Card and curl retain their physical paper construction, without graphic arrows, writing or cast. Both composites show full framing, crisp cut edges, local depth and clear outer background; no copied reference filing props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-025__art-v2.json"
+    },
+    "DDB-CON-CORE-027": {
+      "artFile": "ddb-con-core-027__art-v2.png",
+      "modelArtIdentity": "ebb87541edb2d72d4ffa888a26c865d37984b458b294696eb0c17c56dfbc2ba1",
+      "rawSha256": "1bba02fed9d8c94c23187273425c8c614a4b27aed162c8e77bda5dba5077c881",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One faceted pale-blue ice pack straddles black toner staining and a curled rust burn mark on an unmistakably hollow ivory practice sleeve. Exactly two damp ivory scraps peel out below the pack. The navy rest is compact and sized to the sleeve, functioning as the requested practice support. No real arm, hand or wearer appears. Both composites preserve complete sleeve openings, local paper shadows and clean background without haze, checkerboard or unrelated reference props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-027__art-v2.json"
+    },
+    "DDB-CON-CORE-028": {
+      "artFile": "ddb-con-core-028__art-v2.png",
+      "modelArtIdentity": "dcf98a4c4e47b8a10a9365d30413a788781a4d1f0114407bf0b8fd946e9a7771",
+      "rawSha256": "d1d5ff48b33b5228c13a3fb8bc25a020f38dae8077d6ebb7774f42672acbdb63",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One ivory cup contains folded rust paper broth/noodles with exactly two blank ivory practice cards and narrow paper curls; one rust chopstick lies across the otherwise empty slate-teal desk blotter. Single steam curl is a bounded physical paper strip rather than diffuse smoke. The blotter is explicitly requested and holds only the cup/chopstick. Both composites show complete steam tip, cards, cup, mat and chopstick with clear outer isolation and no inherited reference props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-028__art-v2.json"
+    },
+    "DDB-CON-CORE-029": {
+      "artFile": "ddb-con-core-029__art-v2.png",
+      "modelArtIdentity": "9dd87ed7cdd4264fac4fe0c585c10fa753152bc6fdc95d7a7d3222c8c1432a4d",
+      "rawSha256": "c4c308e4a8cf86f4098d19ecd7e3fe58c583837762e163eddfab123dd28adf36",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One faceted amber-paper bottle visibly contains a folded culture disk. One gray rectangular junk form frays into a small charcoal paper stain at the base, while one pristine ivory card leans against the clean side. Amber is confined to the bottle; paper folds/grain and muted slate/rust cap preserve the material language. Both composites show clean isolation, complete cap/card/form framing, and only local base shadows, without broad haze, unrelated trays, writing, hands or cast.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-029__art-v2.json"
+    },
+    "DDB-CON-CORE-008": {
+      "artFile": "ddb-con-core-008__art-v4.png",
+      "modelArtIdentity": "4b8fe2f471a298bbb8cea44fda285dc1ed8de2bceb5f3f46a240ca4565e454a4",
+      "rawSha256": "83a346fc893058638025c19b9c0fb3b1da7f91e91889c408c948eec82e08c46b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Ivory cup with exactly two folded peach wedges and one slate-teal leaf, peeled silver/ivory lid and folded ivory cloth are complete, with restrained angular papercraft material and no unrelated props, text or cast. Actual light and dark composites show clear negative space around the peeled lid, under its lower rim, above the cloth and between the three objects. Native-size crops reveal no visible checkerboard/square patches, whitish grid, fringe cloud or gray background residue in those gaps. Local shading remains on the physical objects. Outer transparency and full framing pass; no background stage or ghost cloud is visible. This decision is based on visible alpha composites, not hidden RGB or metadata.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-008__art-v4.json"
+    },
+    "DDB-CON-CORE-030": {
+      "artFile": "ddb-con-core-030__art-v2.png",
+      "modelArtIdentity": "bf646ee5e72a4dc3467233ac72e5a993fe93313a19198e80227c549db47233ea",
+      "rawSha256": "bb5472c0cd6baecc3690ed7caa03bff1a383c2cc411783cde8fb6d782aa61c7f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Clear folded sleeve contains one blank manila voucher, brass clip and one blank ivory receipt; its loose end visibly bends around the requested small empty teal tray. Angular cut paper, restrained felt and local depth match the approved material reference. Light/dark composites show complete sleeve/tray/receipt framing, genuine clear outer space and no haze, checkerboard, unrelated organizer, writing or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-030__art-v2.json"
+    },
+    "DDB-CON-CORE-031": {
+      "artFile": "ddb-con-core-031__art-v2.png",
+      "modelArtIdentity": "446d0d249518e9ed97b11da8a17bfc8b45fd5bdbe9ee5862fff15c75051b5d12",
+      "rawSha256": "c7843d8918085e44d8886a353244b3c605bce55c16de6284560fbb10fc087b55",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One blank ivory pep-talk card is enclosed by a glossy folded clear sleeve; one navy stamp rests face-down beside it and one clean blank card slides out underneath. Gloss belongs to the explicitly requested laminate while the stamp/cards retain tactile paper planes. Both composites isolate the complete composition without ghost cloud, checkerboard, floor stage or unrelated reference props.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-031__art-v2.json"
+    },
+    "DDB-CON-CORE-032": {
+      "artFile": "ddb-con-core-032__art-v2.png",
+      "modelArtIdentity": "bd28a7755f3f9fc54a57dd2321e75657fb9466cf91708120935c3a6753a0ed66",
+      "rawSha256": "b98c358644e7161123f535292c77db4beba45879cc6057c510bb149c73f021a2",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One depleted teal pouch is propped by two gray folded-paper wrappers, visibly fist-shaped and shield-shaped; exactly two brass drops descend toward the little fare dish beside one rust envelope. Fist is a faceted paper symbol rather than a detached human hand. Both composites show consistent matte grain/cut edges, complete pouch/envelope/dish framing and clear negative space without haze, checkerboard or unrelated reference props.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-032__art-v2.json"
+    },
+    "DDB-CON-CORE-033": {
+      "artFile": "ddb-con-core-033__art-v2.png",
+      "modelArtIdentity": "f997444fe78b0f6522334a98293c599dcab972b355d7d9f1288f00bd12775bd9",
+      "rawSha256": "2c397ddeafffed43f3cd5d5fea814272375dcda330d08c892e2fa23bc3e1c741",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One faceted ivory dumpling with a crimped seam is visibly fastened by one brass staple; it sits against an openly displayed blank folded card with a shield-like low point. Paper layers, subdued teal/ivory/brass and contact shadows match the reference. Both composites preserve full staple/dumpling/card boundaries and clean outer transparency, without backdrop, reference furniture, writing or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-033__art-v2.json"
+    },
+    "DDB-CON-CORE-034": {
+      "artFile": "ddb-con-core-034__art-v2.png",
+      "modelArtIdentity": "d3a3bad9d6fe9f16fd3454b9e11d0a346b756e0c23fb645c08b2874ba65be29c",
+      "rawSha256": "7abb1811779b15138997f00f8174515648cad539d0aacf6eab6b04ea62a799e9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Navy packet contains uniform paper hexagon snacks behind a compact folded teal shell; one brass token sits protected inside and one blank ivory expense slip is pinched by a rust binder clip. All props remain distinct and physically coherent. Both composites show muted tactile material, complete packet/clip/nut boundaries, clear outer transparency and no unrelated organizer/ruler/glove, writing or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-034__art-v2.json"
+    },
+    "DDB-CON-CORE-035": {
+      "artFile": "ddb-con-core-035__art-v2.png",
+      "modelArtIdentity": "51701bdc99efcaba8eff1b008abfe2f81eb253a85296c376cabf63cf43a34649",
+      "rawSha256": "76e674e52cd4f58ff49cfe521b5ab769b4804c15a3ee9bf24cb34f8b76f15725",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Ivory ointment tube visibly extrudes one translucent folded ribbon under the lifting clear laminate; exactly three navy shell tabs lie beside an intact manila folder. The translucent planes belong to the bounded sleeve/ribbon rather than background haze. Both composites show complete folder/sleeve tip/tube/tabs, dry material grain and clear isolation, with no unrelated reference tray/ruler/glove or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-035__art-v2.json"
+    },
+    "DDB-CON-CORE-036": {
+      "artFile": "ddb-con-core-036__art-v2.png",
+      "modelArtIdentity": "9322a0646f8efe6c7f5760add5e82a17e8e1df1ec75513a22aeb9a1604b2d797",
+      "rawSha256": "863e1cc86a6f183f1de3399304020b2679a15c1975f6ba4bcd23bc69d3e712a8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One ivory paper capsule sits beside a deck topped by a padded rust paper-fist card; exactly three teal cushions stack in front. The fist has obviously constructed block digits and no flesh or attached human arm. Cushions preserve angular folded corners and muted paper/felt material. Both composites retain complete capsule/deck/cushion framing and clean isolation, with no ghost cloud, checkerboard, stage or unrelated reference props.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-036__art-v2.json"
+    },
+    "DDB-CON-CORE-037": {
+      "artFile": "ddb-con-core-037__art-v2.png",
+      "modelArtIdentity": "00298820c3827845028f5ae84836eee91e1d388f3df0620eca7b0c246676e78a",
+      "rawSha256": "910b266aec0ca1e8613ef3e620003d288c3e32eda4b7b70fc4fd44ec530e1ee9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One stiff charcoal jerky strip protrudes from one torn manila wrapper, with exactly two heavy black paper droplets attached; one small ivory practice mitten lies separately with a visibly empty cuff. The mitten is the requested constructed serving prop, not a detached human hand. Both composites preserve full wrapper serrations, strip tip, droplets and mitten, with dry paper texture and clear isolation without haze, checkerboard, writing, stage or imported reference props.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-037__art-v2.json"
+    },
+    "DDB-CON-CORE-038": {
+      "artFile": "ddb-con-core-038__art-v2.png",
+      "modelArtIdentity": "b783c3b35ac5cbb5fa51d5a7d136a5cf884be349938a25b4cc8abdcffc41a299",
+      "rawSha256": "91fbb3d2f976b1ce8d3021ee1f2fd7250a3c4fd0cde4737b51e1a76b86501b10",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One open navy noodle carton contains ivory paper noodle loops; exactly two long rust-orange physical steam ribbons curl into the small opposing tray and one shorter ribbon connects the ivory napkin to the outgoing stream. Steam is bounded paper rather than diffuse smoke. Both composites show continuous ribbons, complete carton flaps/napkin/tray edges and clear outer transparency, with tactile angular material and no unrelated reference furniture, writing or cast.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-038__art-v2.json"
+    },
+    "DDB-CON-CORE-040": {
+      "artFile": "ddb-con-core-040__art-v2.png",
+      "modelArtIdentity": "54d4099429c08c79ef29cd39e0bace1b7dc3552d0479558a676a53ff616a0fdd",
+      "rawSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Small navy espresso cup and saucer support one tall sculpted ivory crema spiral; one blank card rides the saucer and another peeks from the rust envelope, with one charcoal paper drop on the napkin. All components retain folded cardstock/felt construction; the spiral is a physical object rather than smoke. Both composites show complete tips, napkin and envelope, clear transparent outer space and no writing, HUD, stage or inherited reference furniture. Narrow teal trim remains subordinate to the blank paper props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-040__art-v2.json"
+    },
+    "DDB-CON-CORE-041": {
+      "artFile": "ddb-con-core-041__art-v2.png",
+      "modelArtIdentity": "a98eb673d8468d56a6ad537c55b1164fe9149cce98abc1796afe2b87ac96e152",
+      "rawSha256": "c944d853afa9956a3a27a13dfb323a8efd4ad2ef779e2f6e7a4c0f5f335d1880",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One ivory tablet spans exactly three flattened dark folded droplets, while two intact descending folded droplets remain above. The shapes are physical papercraft with readable cut facets. Both composites show complete droplet tips and tablet boundaries, restrained navy/teal/rust/ivory material and clear isolation. Local overlap/contact shading does not form a cloudy backdrop; no extra furniture, writing or cast.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-041__art-v2.json"
+    },
+    "DDB-CON-CORE-043": {
+      "artFile": "ddb-con-core-043__art-v2.png",
+      "modelArtIdentity": "f3c4b644d25ae8519343213ba5aabeb9b3a61aa45b4e91b801563918ac4150ee",
+      "rawSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One slate pocket pouch turns its ivory lining outward and spills charcoal paper toner grains over a rust courier envelope flap; one bounded ivory curl forms the protection bubble shape. No wearer, hand or body part is present. Both composites preserve full pouch/envelope/curl framing, crisp facets, tactile shadows and clean transparent outer space, with no ghost cloud, checkerboard, stage or imported reference props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-043__art-v2.json"
+    },
+    "DDB-CON-CORE-044": {
+      "artFile": "ddb-con-core-044__art-v2.png",
+      "modelArtIdentity": "f7665982ddffb999804ddd3bc0bf6ea901c2c9c5e89facf0dff066f69a6d2835",
+      "rawSha256": "a27fe6a335ce9d729e2faf6b6e588b5ecd221c0c97d51746a3225517d9782d9b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One navy pocket thermos releases exactly two thick brass paper curls toward a blank ivory meditation fan; one rust cap lies separately with a smooth blank approval slip emerging. The curls are bounded paper rather than smoke. Both composites show consistent angular paper/felt geometry, complete fan/cap/slip edges and clear negative space; no human cast, writing, backdrop or unrelated filing props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-044__art-v2.json"
+    },
+    "DDB-CON-CORE-045": {
+      "artFile": "ddb-con-core-045__art-v2.png",
+      "modelArtIdentity": "1aa1d7cfb9bcf6a6894f45820b023550ad26286587778c38bc177047b9182eaf",
+      "rawSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One narrow charcoal ribbon visibly loops around a single battered blank folder-shield and into the tiny navy printer, which releases one long blank ivory receipt. Exactly one deliberate edge notch is visible on the shield. Printer/ribbon/receipt relationships remain continuous, with restrained tactile material. Both composites preserve complete receipt curl, ribbon and shield framing and clear isolation; no printed text, glyph controls, unrelated furniture or cast.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-045__art-v2.json"
+    },
+    "DDB-CON-CORE-046": {
+      "artFile": "ddb-con-core-046__art-v2.png",
+      "modelArtIdentity": "c4f8dec829b46178fc3f1c694117bad9a8619d5e869a051b64dc6c4b9008237a",
+      "rawSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One floppy ivory paper/felt chicken lies across a brass stapler, its rust beak pressing the top toward the low edge of the blank navy pad. One loose old staple is visible nearby. The chicken is the requested comic prop with constructed paper eyes/beak and attached folded legs, not a new human actor. Both composites show complete feet, comb, pad and staple, consistent dry material and clear isolation without background haze, stage, writing or unrelated reference props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-046__art-v2.json"
+    },
+    "DDB-CON-CORE-047": {
+      "artFile": "ddb-con-core-047__art-v2.png",
+      "modelArtIdentity": "d04fc7867fbbee9c66a48e5dff228c495dc4fd2eb1f319ab93a41cf217f967ca",
+      "rawSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One dark teal seaweed-paper strip peels a sharp ivory seam off a clearly hollow manila practice sleeve; a second ivory band remains on the sleeve and exactly two chunky brass tokens descend into the small rust dish. No actual limb appears inside the sleeve. Both composites preserve full sleeve mouth, strip/dish/token boundaries and appropriate matte papercraft depth with clear outer transparency and no ghost cloud, checkerboard, stage or unrelated props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-047__art-v2.json"
+    },
+    "DDB-CON-CORE-048": {
+      "artFile": "ddb-con-core-048__art-v2.png",
+      "modelArtIdentity": "c21a81a4bb5efc5ed919d32495320fe82939452c7a480cb0eff58c31b2dabe7e",
+      "rawSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Blank ivory fan sits on a compact navy felt cushion; two brass tokens sit beside it. One crumpled gray sheet is visible in the small bin and one blank folded card lifts from the separate rust discard tray. The bin lid is slightly ajar to reveal the retired sheet, a minor nonblocking staging difference from the closed-bin wording; no extra object is introduced. Both composites show complete fan/cushion/bin/tray framing, muted tactile material and clear isolation without haze, checkerboard or unrelated reference props. No human cast is present.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-048__art-v2.json"
+    },
+    "DDB-CON-CORE-049": {
+      "artFile": "ddb-con-core-049__art-v2.png",
+      "modelArtIdentity": "5df0c942c6abeed4df55ee3bca9284291202163fdb6e48fc4aaf6ebe7b80650a",
+      "rawSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One navy paper capsule splits at its rust seam on a discarded gray sheet. One dense ivory felt cloud overlaps the first of exactly three separate faceted practice-fist props, leaving the other two visible. The cloud is the explicitly requested sharply bounded felt object, not transparency haze; all fists have block-paper digits rather than skin/anatomical limbs. Both composites preserve complete capsule/cloud/fist/sheet framing, matte material and clear outer isolation without an added stage, writing or unrelated props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-049__art-v2.json"
+    },
+    "DDB-CON-CORE-020": {
+      "artFile": "ddb-con-core-020__art-v3.png",
+      "modelArtIdentity": "26ea2297349282eed340c46b0d4395860a2f67fed136adde987c8c187888cf6d",
+      "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Native light/dark edge details show a clean upper-left cookie silhouette and tips, with no visible diffuse pale fringe/halo beyond the cut-paper edge. Full composites also show clear space around the long slip and deck, without checkerboard residue or ghost cloud. Angular cookie, exactly one long blank ivory slip, and one ivory deck capped by two slate cards retain the established composition and muted tactile paper material. All object boundaries remain fully inside the frame; no extra props or cast.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-020__art-v3.json"
+    },
+    "DDB-CON-CORE-026": {
+      "artFile": "ddb-con-core-026__art-v3.png",
+      "modelArtIdentity": "64c91b5ea3503009c9a25826bf5e56729966e56f5dc43ce163963396f4f9fb32",
+      "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: The unrelated left organizer, rust folder, support risers and loose sheets are absent. The retained group contains only the charcoal cup on its small manila tray, one circular dark paper stain, one narrow ivory paper steam ribbon, the ivory/rust fan and one empty navy discard basket. Group is recentered with complete fan/tray edges and consistent angular cardstock/felt material. Both actual composites show clear outer isolation without haze, checkerboard, floor stage or new props. Previous prop-contamination blocker is resolved.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-026__art-v3.json"
+    },
+    "DDB-CON-CORE-042": {
+      "artFile": "ddb-con-core-042__art-v3.png",
+      "modelArtIdentity": "443b3692a97a2acf404c0601e2c2d9f23f14fbe7905b2015a56f1c7438c762c1",
+      "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: The full navy bottle and tan cork are absent. One small standalone navy stopper lies sideways with its end pressing the single crease in the hollow ivory sleeve; cup, single orange paper flame and plum paperweight retain their established material/identity. Both individually opened actual light/dark composites show consistent angular paper/felt rendering, clear isolation and generous complete framing. Sleeve is empty cardboard, not a limb; no unrelated props, checker residue, ghost cloud, stage or writing.",
+      "method": "Built-in included image_gen edit",
+      "provenance": "redesign/full-library/art/ddb-con-core-042__art-v3.json"
+    },
+    "DDB-CON-CORE-050": {
+      "artFile": "ddb-con-core-050__art-v2.png",
+      "modelArtIdentity": "3e9125f4013ef339a9473afdf8d365d7c7c1e6fdc49e9b6db247a5261e6e2a44",
+      "rawSha256": "b0eda0b058a9b833bd79812f3314b92c8eb0712b9ba3b5d69612ffa4db2fea51",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One continuous old wooden-paper cutter handle has a visible crack bridged by four overlapping ivory wrap turns. A gray rectangular form props it above a compact navy repair pad; no duplicate handle or full filing/cutter assembly appears. The repaired item retains dry paper grain, worn edges and physical overlap/contact shadows. Both actual composites show full handle/pad/form boundaries, clean outer transparency and no haze, checkerboard, unrelated reference props or human anatomy.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-050__art-v2.json"
+    },
+    "DDB-CON-CORE-051": {
+      "artFile": "ddb-con-core-051__art-v2.png",
+      "modelArtIdentity": "3855422320f4d4adec489af6f2a8f1bcb375eb155167dda60684be6f9075eb23",
+      "rawSha256": "58031eba2af02fa536f701ea47890a01f4ce022d926a28d3846faf649432219a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Target identity matches the separately opened paper-dummy master: round dark punched-paper eyes, narrow bent red paper-strip mouth, layered square paper head, manila accordion torso with brass clips, one post and small navy square base. One deliberate diagonal crease crosses the middle; no arched eyes, open smile or human limbs. Beside the target, the padded practice-mitt prop, blank shield-shaped paper form and meditation fan sit with the small blank deck. These remain constructed equipment/paper cues with no flesh or detached anatomical arm. Both composites preserve muted tactile material, full framing and clear isolation without ghost cloud, checkerboard or unrelated organizer/ruler.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-051__art-v2.json"
+    },
+    "DDB-CON-CORE-052": {
+      "artFile": "ddb-con-core-052__art-v2.png",
+      "modelArtIdentity": "8d12e2bd65458bbe71670a3969c60693a5011fd58b7c4392469147af0d1ce45c",
+      "rawSha256": "fcbd51d564da4faf53f0f9c4a5e76cdb520d97a58734c316c06962b75b0ee83e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Exactly three folded slate-teal leaves sit in one rust paper pan; one thin orange physical ribbon joins the rust curl above a separate blank manila pad. An ivory padded practice mitt beside the handle has a plainly empty cuff. All curls are bounded paper, and the mitt is hollow equipment rather than a flesh fist or arm. Both actual composites show crisp cut layers, restrained paper/felt material, complete tips/handles/pad/mitt framing and clear outer transparency without haze, stage, text or unrelated props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-052__art-v2.json"
+    },
+    "DDB-CON-CORE-053": {
+      "artFile": "ddb-con-core-053__art-v2.png",
+      "modelArtIdentity": "1d2da0826070b37b72f5840aefd03cd49d64b93e4ce03e23d51ed2546e7c2d09",
+      "rawSha256": "703cdc5f96edae21f5762583fc0c336498a694da9fb44e0bcf25fa6af622da53",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One translucent slate-teal bottle pours one continuous arcing ivory paper stream toward an unmistakably hollow ivory practice mitt; one open empty rust envelope and one blank rectangular card complete the requested grouping. Stream, nozzle and mitt relationship are physically legible; no human hand/arm or extra folder/tray/ruler appears. Both actual composites preserve complete bottle/envelope/card/mitt edges, tactile angular material and clear isolation without cloud, checkerboard, floor stage or writing.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-053__art-v2.json"
+    },
+    "DDB-CON-CORE-055": {
+      "artFile": "ddb-con-core-055__art-v2.png",
+      "modelArtIdentity": "24f2fc883cce31130ed9d481d91058543712d4f600cd697bdce2b8153dbbcbc4",
+      "rawSha256": "5cfd6068f3183bb04a0a52e45d8839c54d5ecf9cdc535a0af5dc6137f152c71e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One rust felt sweatband rings a blank training pad; its ivory seam visibly catches the pad fold and one clean blank card peeks out from the opposite side. No limb wears the band. Both actual composites show restrained tactile paper/felt construction, fully framed ring/pad/card boundaries and clear outer transparency without cloud, checkerboard, stage, writing or significant unintended props/characters.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-055__art-v2.json"
+    },
+    "DDB-CON-CORE-056": {
+      "artFile": "ddb-con-core-056__art-v2.png",
+      "modelArtIdentity": "26b6beab0ba6c2abb88f7b4b55b119d68cba7b65f763ef45c5c2623ff16c2f01",
+      "rawSha256": "d23fb017ccd48021860c76bd9c3cf626707cee11131b16e9ce83a10932071260",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One open squat rust balm tin sits with three distinct folded-paper applicators: one at a crease, one over a blue paper spill and one lifting a bounded clear sleeve. Only the sleeve applicator carries visible balm. All tools have constructed paper handles and no human anatomy. Both actual composites preserve full tool/lid/sheet/spill framing and muted tactile material, with clear outer space and only local prop/contact shadows; no broad ghost backdrop, checkerboard, writing or unrelated reference furniture.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-056__art-v2.json"
+    },
+    "DDB-CON-CORE-057": {
+      "artFile": "ddb-con-core-057__art-v2.png",
+      "modelArtIdentity": "681d24991caf4182f507e2c9f4377865b0f9679fc51d32048d59a5f7a8113021",
+      "rawSha256": "2ea1aad65124bbbd684f90b38c21f78ac50e05577ad63a727e512f55d47deae7",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: Exactly four geometric paper vitamin tablets occupy the four-part ivory tray. Nearby are the explicitly requested folded-paper fist, blank meditation fan and tied supply parcel, with one blank replacement card under the tray. Fist is a flat faceted paper cue with no flesh/attached arm, not a human actor. Both actual composites show clear outer transparency, complete tray/fan/parcel/fist/card framing and consistent muted cardstock/felt texture, without haze, checkerboard, stage or unrelated props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-057__art-v2.json"
+    },
+    "DDB-CON-CORE-059": {
+      "artFile": "ddb-con-core-059__art-v2.png",
+      "modelArtIdentity": "38f060bb7753e7c4a396b64dce3242510c96c7a62e16e92784cb989d2f7ccc08",
+      "rawSha256": "c22e890d58630c4ab0805c835128ff81504c83a58bd0f141b128744e490e8c29",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review: One pale-blue layered-paper balloon bursts into bounded paper splash shapes over one flattened orange burn curl on the ivory practice pad; one blank card rides the splash while a second orange curl remains upright. The pad is the requested physical support, and the splash/drops are constructed paper rather than a cloudy alpha backdrop. Both actual composites retain complete balloon knot, droplets/card/pad/curl boundaries, muted tactile rendering and clear outer isolation, with no extra cast, writing or reference props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-con-core-059__art-v2.json"
     }
   },
   "rejectedStyleExamples": {

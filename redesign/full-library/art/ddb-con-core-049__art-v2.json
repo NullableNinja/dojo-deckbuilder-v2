@@ -1,0 +1,104 @@
+{
+  "catalogId": "DDB-CON-CORE-049",
+  "name": "Smoke Bomb",
+  "category": "Consumable",
+  "file": "ddb-con-core-049__art-v2.png",
+  "artBrief": "A small navy paper smoke capsule has split along a rust seam, releasing one dense ivory felt cloud across the first of three separate folded practice fists. A discarded gray sheet anchors the capsule, leaving the other two fists unobscured. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only; never write title: Smoke Bomb. Exact current art brief: A small navy paper smoke capsule has split along a rust seam, releasing one dense ivory felt cloud across the first of three separate folded practice fists. A discarded gray sheet anchors the capsule, leaving the other two fists unobscured. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. The three separate practice fists are obviously non-anatomical folded-paper fist-shaped training blocks, NOT human hands: no skin, fingernails, wrists or arms. Exactly THREE fist-block props in a row, ONE compact ivory felt smoke tuft obscures ONLY the FIRST one; the second and third remain completely unobscured. The cloud is a single solid material felt prop with crisp silhouette, not atmospheric smoke filling the background. One split navy capsule with rust seam and one discarded gray paper sheet only. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No people, human faces, anatomical limbs or disembodied human hands. Any explicitly requested practice-fist prop must be an obviously faceted paper block, never flesh or human digits. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-6234416b-c363-4967-bdc0-acc350118f99.png",
+  "sourceSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+  "rawSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-6234416b-c363-4967-bdc0-acc350118f99.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: One navy paper capsule splits at its rust seam on a discarded gray sheet. One dense ivory felt cloud overlaps the first of exactly three separate faceted practice-fist props, leaving the other two visible. The cloud is the explicitly requested sharply bounded felt object, not transparency haze; all fists have block-paper digits rather than skin/anatomical limbs. Both composites preserve complete capsule/cloud/fist/sheet framing, matte material and clear outer isolation without an added stage, writing or unrelated props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      25,
+      17,
+      1436,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        44,
+        250,
+        1376,
+        926
+      ],
+      "8": [
+        46,
+        252,
+        1367,
+        924
+      ],
+      "32": [
+        46,
+        252,
+        1367,
+        922
+      ],
+      "128": [
+        47,
+        254,
+        1366,
+        917
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 25,
+      "top": 17,
+      "right": 12,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 46,
+      "top": 252,
+      "right": 81,
+      "bottom": 162
+    },
+    "fullyTransparentPixelFraction": 0.6804877242249423,
+    "alphaOnePixelCount": 12304,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:41:34.682293+00:00",
+  "workerVisualNotes": "Raw subject/material viewing performed; independent review and actual light/dark composites remain pending.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-049-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-049"
+}

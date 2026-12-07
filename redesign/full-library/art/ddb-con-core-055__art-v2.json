@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-CON-CORE-055",
+  "name": "Paper-Seam Sweatband",
+  "category": "Consumable",
+  "artBrief": "A rust felt sweatband forms a small ring around a blank training pad. Its crisp ivory paper seam catches the pad's shield-fold corner, while one clean card peeks out from the opposite side of the ring. No limb wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "file": "ddb-con-core-055__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Paper-Seam Sweatband. Props only. A rust felt sweatband forms a small ring around a blank training pad. Its crisp ivory paper seam catches the pad's shield-fold corner, while one clean card peeks out from the opposite side of the ring. No limb wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-80694bea-e506-49f9-b658-62ad1437dca8.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: One rust felt sweatband rings a blank training pad; its ivory seam visibly catches the pad fold and one clean blank card peeks out from the opposite side. No limb wears the band. Both actual composites show restrained tactile paper/felt construction, fully framed ring/pad/card boundaries and clear outer transparency without cloud, checkerboard, stage, writing or significant unintended props/characters.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con054-059-results.json#DDB-CON-CORE-055",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-GEA-PPR-001",
+  "name": "Industrial Stapler",
+  "category": "Gear",
+  "file": "ddb-gea-ppr-001__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu INDUSTRIAL STAPLER. A massive slate-teal/rust industrial office stapler stands beside the EXACT original square paper training dummy from reference. Dummy has TWO ROUND dark punched-paper eyes, ONE NARROW bent red paper-strip mouth, manila accordion torso, brass binder clips, one post and actual small square base, NO arms/legs. The stapler gently fastens ONE loose ivory High target tab to a plain backing sheet beside the dummy's square paper head; only papers go between stapler jaws, no flesh or injury. Stapler dwarfs a tiny neat stack of ordinary ivory office papers. Preserve original paper dummy identity and proportions, no new arched eyes or broad open smiling mouth. No humans, hands, face on stapler, words, numbers or extra tools. Every prop inside clear margins on true transparent alpha. Deep local overlap shadows only; no dark cloud, room backdrop, ground plane or broad display stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-db9702b9-9592-4c3f-9bdd-a5120f2f945d.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Original round-eyed square paper dummy and narrow bent red mouth preserved, no limbs; giant stapler fastens paper target tab only. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-024-v2_ddb-gea-ppr-001-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

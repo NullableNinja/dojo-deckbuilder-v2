@@ -1,0 +1,168 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "correction-v3",
+  "updatedAt": "2026-12-07T20:48:01.568277+00:00",
+  "reviewComplete": true,
+  "scope": "Art only; separate new report. All writes confined to reviews/new-cards-02/. Previous reports, global metadata/ledgers, raw images, sidecars, card JSON, mechanics and Git untouched.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions; saved RGB proof files are actual alpha composites. Pair is a LANCZOS viewing resize only. No creative pixel repair or raw/alpha mutation. Hidden RGB at alpha zero is not evidence of haze.",
+  "summary": {
+    "reviewed": 2,
+    "pass": 2,
+    "hold": 0,
+    "pending": 0
+  },
+  "references": "Previously opened six approved references documented in selection-snapshot.json; additionally con050-053-dummy-reference.json for the actually opened dummy master.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "file": "redesign/full-library/art/ddb-con-core-020__art-v3.png",
+      "filename": "ddb-con-core-020__art-v3.png",
+      "version": 3,
+      "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.563875+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "Native light/dark edge details show a clean upper-left cookie silhouette and tips, with no visible diffuse pale fringe/halo beyond the cut-paper edge. Full composites also show clear space around the long slip and deck, without checkerboard residue or ghost cloud.",
+        "Angular cookie, exactly one long blank ivory slip, and one ivory deck capped by two slate cards retain the established composition and muted tactile paper material. All object boundaries remain fully inside the frame; no extra props or cast."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-pair.png",
+        "nativeEdgeDetailLight": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-edge-detail-light.png",
+        "nativeEdgeDetailDark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-edge-detail-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 828475,
+        "partialAlphaPixels": 743222,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            31,
+            1448,
+            1086
+          ],
+          "8": [
+            52,
+            76,
+            1386,
+            1015
+          ],
+          "32": [
+            54,
+            77,
+            1386,
+            1014
+          ],
+          "128": [
+            54,
+            77,
+            1385,
+            1014
+          ],
+          "255": [
+            56,
+            86,
+            1384,
+            1005
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      },
+      "supersedesHeldRawVersion": 2
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "file": "redesign/full-library/art/ddb-con-core-026__art-v3.png",
+      "filename": "ddb-con-core-026__art-v3.png",
+      "version": 3,
+      "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.568234+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "The unrelated left organizer, rust folder, support risers and loose sheets are absent. The retained group contains only the charcoal cup on its small manila tray, one circular dark paper stain, one narrow ivory paper steam ribbon, the ivory/rust fan and one empty navy discard basket.",
+        "Group is recentered with complete fan/tray edges and consistent angular cardstock/felt material. Both actual composites show clear outer isolation without haze, checkerboard, floor stage or new props. Previous prop-contamination blocker is resolved."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1189574,
+        "partialAlphaPixels": 382192,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1404,
+            1062
+          ],
+          "8": [
+            433,
+            31,
+            1040,
+            1047
+          ],
+          "32": [
+            433,
+            32,
+            1040,
+            1047
+          ],
+          "128": [
+            434,
+            32,
+            1039,
+            1046
+          ],
+          "255": [
+            435,
+            38,
+            1034,
+            1045
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      },
+      "supersedesHeldRawVersion": 2
+    }
+  ],
+  "blockers": []
+}

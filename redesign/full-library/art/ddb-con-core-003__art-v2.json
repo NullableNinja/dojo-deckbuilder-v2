@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-003",
+  "name": "Bandages",
+  "category": "Consumable",
+  "file": "ddb-con-core-003__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu BANDAGES. TWO short ivory bandage strips bridge two sharp slits in ONE rolled hollow manila practice sleeve made entirely of paper, no real arm inside. A tiny open navy tin sits alongside, holding ONE unused ivory adhesive strip whose end curls into a stubborn paper hook. The sleeve's visibly empty rolled opening makes it an office training prop. Clear simple material layering, harmless stationery first-aid gag, no flesh, blood, human hands, faces, labels or writing. Props only, no person, face, human hand or flesh limb. Genuine transparent alpha, all props within clear margins; local overlap shadows only, no room, floor patch, haze or decorative display platform. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-62698fcb-a369-4a68-822b-a45fb14e3bdb.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Two bandages bridge slits in a visibly hollow practice sleeve; unused hooked strip in open tin, no real arm. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-002-v2_ddb-con-core-003-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

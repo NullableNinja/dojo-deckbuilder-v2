@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-037",
+  "name": "Mystery Dojo Jerky",
+  "category": "Consumable",
+  "file": "ddb-con-core-037__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-56778f5b-863b-4aae-89cf-01d23be9f9a9.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One stiff charcoal jerky strip protrudes from one torn manila wrapper, with exactly two heavy black paper droplets attached; one small ivory practice mitten lies separately with a visibly empty cuff. The mitten is the requested constructed serving prop, not a detached human hand. Both composites preserve full wrapper serrations, strip tip, droplets and mitten, with dry paper texture and clear isolation without haze, checkerboard, writing, stage or imported reference props.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-037, Mystery Dojo Jerky (metadata only, render no name).\nPrimary request: A stiff charcoal jerky strip pokes through a torn manila wrapper with one razor-crisp seam. Two heavy black paper droplets cling to it, and a tiny ivory practice mitten sits beside the packet like an ill-advised serving utensil. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE stiff angular CHARCOAL jerky strip sticks out of exactly ONE torn MANILA paper wrapper. The strip has one razor-crisp folded seam. Exactly TWO heavy BLACK cut-paper droplets CLING physically to the jerky, attached visibly to its surface or edge; not loose floating drops. Beside the packet rests exactly ONE tiny IVORY practice mitten, an EMPTY little padded training mitten used absurdly like a serving utensil. Keep mitten a small prop with a single thumb and closed mitten shape, no hand or arm inside, no fingers emerging. Only jerky, wrapper, two attached droplets and tiny ivory mitten. No tray, folder, ruler, additional reference glove, platform, hardware, brass bars, eyes, face, people, labels, text or background. Tactile cut-paper edges and local shadows, generous transparent margin.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A stiff charcoal jerky strip pokes through a torn manila wrapper with one razor-crisp seam. Two heavy black paper droplets cling to it, and a tiny ivory practice mitten sits beside the packet like an ill-advised serving utensil. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "910B266AEC0CA1E8613EF3E620003D288C3E32EDA4B7B70FC4FD44EC530E1EE9",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-037-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-037",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

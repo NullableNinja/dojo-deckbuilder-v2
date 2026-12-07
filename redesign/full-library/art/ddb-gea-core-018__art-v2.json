@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-018",
+  "name": "Portable Suggestion Box",
+  "category": "Gear",
+  "file": "ddb-gea-core-018__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu PORTABLE SUGGESTION BOX. ONE compact slate-teal suggestion box is buckled to an EMPTY loop of ivory martial-arts belt with a rust hinge. Its clear paper-laminate side panel reveals ONE sealed blank ivory folder inside. Beside a single narrow return slot ONE spring-loaded clean ivory sheet is waiting in a little manila holder, not already ejecting in a paper pile. Distinct from a giant office filing cabinet: comically portable belt-sized office bureaucracy. No labels or marks. Props only, no person, face, human hand or physical body part. Keep every prop fully inside clear transparent margins. Genuine alpha; no cloud, vignette, broad decorative base or background scene. Strong local overlap shadows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6b2f5e40-4163-46f4-8720-802ebb0c19f5.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Portable belt box shows single folder through clear panel and single clean sheet at return slot; no wearer. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-018-v2_ddb-gea-core-019-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,2307 @@
+{
+  "snapshotAt": "2026-12-07T20:30:54.465969+00:00",
+  "batch": "02",
+  "selectionPolicy": "Next fifty unique existing selected raw hashes from remaining queue, stable order with human Alice/Bob scenes prioritized. No new candidates inserted. CON008v3 excluded from recheck.",
+  "sourceQueueCounts": {
+    "discoveredSelectedOrDirectedCandidate": 416,
+    "reviewed": 50,
+    "remaining": 366,
+    "heldForProducerRecheck": 1
+  },
+  "sourceLedgerEntries": 50,
+  "skippedReviewedHashDuplicates": [],
+  "batchSelections": [
+    {
+      "catalogId": "DDB-CON-CORE-001",
+      "name": "Emergency Coffee",
+      "selectedFile": "redesign/consumables/art/emergency-coffee-review-v1.png",
+      "sha256": "ff2da4083cd24e2b27e573d79c3d823877168f0029c484000895bfaae2261401",
+      "selectionSource": "full-library manifest current card",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1429,
+          1086
+        ],
+        "zeroAlphaPixels": 850507,
+        "partialAlphaPixels": 720390
+      },
+      "queueIndexAtStart": 0,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "263e67551158b4f520cc63f0ea96f811b51221b0e138a265a49bfd4984ecb78f",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "emergency-coffee-review-v1.png",
+        "currentArtNeedsRevision": null
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/01-DDB-CON-CORE-001.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-001",
+      "name": "Personnel File Fortress",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-001__art-v2.png",
+      "sha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 416028,
+        "partialAlphaPixels": 1155568
+      },
+      "queueIndexAtStart": 16,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Bob braces a manila file-cabinet chest panel while Alice points at two clearly empty filing slots; two blank forms can be tucked behind the front, with deep soft paper shadows. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4657feeb8dcde7cb347a278f175260e3174063a52596b8591635199acd84f8ae",
+        "registryModelArtIdentity": "4657feeb8dcde7cb347a278f175260e3174063a52596b8591635199acd84f8ae",
+        "currentModelArtFile": "ddb-deq-core-001__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/02-DDB-DEQ-CORE-001.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-002",
+      "name": "Breakroom Apron Plating",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-002__art-v2.png",
+      "sha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1386,
+          1086
+        ],
+        "zeroAlphaPixels": 1047992,
+        "partialAlphaPixels": 523454
+      },
+      "queueIndexAtStart": 17,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob tucks one blue guard form into the rigid pocket of a breakroom apron after a cup of tea; the pocket opens toward a future hand tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3f07e1376074d53840634069d394ade93da6066c2f9ef23ec6a385d61b212828",
+        "registryModelArtIdentity": "3f07e1376074d53840634069d394ade93da6066c2f9ef23ec6a385d61b212828",
+        "currentModelArtFile": "ddb-deq-core-002__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/03-DDB-DEQ-CORE-002.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-003",
+      "name": "Bubble Wrap Gi",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-003__art-v2.png",
+      "sha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1040658,
+        "partialAlphaPixels": 530606
+      },
+      "queueIndexAtStart": 18,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Alice wears a bubble-wrap gi as two pale protective bubbles unfold from one popped pocket while a spare form drops into discard. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "6a037fc5f53b5fd30afcb68e7368fe24e09c4fd1f9e3d0762ba0d6fd4bec890a",
+        "registryModelArtIdentity": "6a037fc5f53b5fd30afcb68e7368fe24e09c4fd1f9e3d0762ba0d6fd4bec890a",
+        "currentModelArtFile": "ddb-deq-core-003__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/04-DDB-DEQ-CORE-003.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-007",
+      "name": "Cardboard Cutout of Yourself",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-007__art-v3.png",
+      "sha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          41,
+          0,
+          1431,
+          1086
+        ],
+        "zeroAlphaPixels": 610163,
+        "partialAlphaPixels": 961093
+      },
+      "queueIndexAtStart": 22,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob leans behind a deliberately flat cardboard silhouette while one blue guard sheet remains visible in his real paper hand; the silhouette takes the practice impact. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e834d28b0ed276e4a90e067a1d0f140a0c610493d9a1ea1f41782f92fedbc350",
+        "registryModelArtIdentity": "e834d28b0ed276e4a90e067a1d0f140a0c610493d9a1ea1f41782f92fedbc350",
+        "currentModelArtFile": "ddb-deq-core-007__art-v3.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/05-DDB-DEQ-CORE-007.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-008",
+      "name": "Chest Protector",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-008__art-v2.png",
+      "sha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 991461,
+        "partialAlphaPixels": 580075
+      },
+      "queueIndexAtStart": 23,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Alice checks one centerline target circle on a padded chest protector as one red attack sheet goes out and two fresh forms enter an inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d05e31bddab38c976520e55908d67d791ebd2672a647371d87602b70f0640de8",
+        "registryModelArtIdentity": "d05e31bddab38c976520e55908d67d791ebd2672a647371d87602b70f0640de8",
+        "currentModelArtFile": "ddb-deq-core-008__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/06-DDB-DEQ-CORE-008.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-009",
+      "name": "Cookie Sheet Bracer",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-009__art-v2.png",
+      "sha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 547084,
+        "partialAlphaPixels": 1024329
+      },
+      "queueIndexAtStart": 24,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Bob catches Alice's oversized practice tool on a cookie-sheet forearm bracer; a second small tool remains clearly outside the tray's reach. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a51469332c05d797aa4226f05943ce22575a321c7c4b4e318a18bd6138b8c398",
+        "registryModelArtIdentity": "a51469332c05d797aa4226f05943ce22575a321c7c4b4e318a18bd6138b8c398",
+        "currentModelArtFile": "ddb-deq-core-009__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/07-DDB-DEQ-CORE-009.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-010",
+      "name": "Dojo Door",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-010__art-v2.png",
+      "sha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 727223,
+        "partialAlphaPixels": 844219
+      },
+      "queueIndexAtStart": 25,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob carries an unmistakable full dojo door using both paper hands, with one open Low letterbox and solid High and Mid panels. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c1ed6467f0518a992f5e0f20699ee94269219cd71d0647480b4e63a46c52b961",
+        "registryModelArtIdentity": "c1ed6467f0518a992f5e0f20699ee94269219cd71d0647480b4e63a46c52b961",
+        "currentModelArtFile": "ddb-deq-core-010__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/08-DDB-DEQ-CORE-010.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-012",
+      "name": "Emergency Exit Sign",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-012__art-v2.png",
+      "sha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 894932,
+        "partialAlphaPixels": 676342
+      },
+      "queueIndexAtStart": 27,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Alice holds a blank green exit-shaped sign in front of an incoming practice glove while her intact chest panel points toward a waiting return tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5bbd67c7b2d90d552cae3ef97e5edfd264202ac1f80d2cfbac74bc447d6fb9cf",
+        "registryModelArtIdentity": "5bbd67c7b2d90d552cae3ef97e5edfd264202ac1f80d2cfbac74bc447d6fb9cf",
+        "currentModelArtFile": "ddb-deq-core-012__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/09-DDB-DEQ-CORE-012.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-014",
+      "name": "Fire-Code Padded Vest",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-014__art-v2.png",
+      "sha256": "45b90922454afd0a1a2b7b88690aa5fb84847787d91e78532959563fedac10a5",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "45b90922454afd0a1a2b7b88690aa5fb84847787d91e78532959563fedac10a5",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1436,
+          1086
+        ],
+        "zeroAlphaPixels": 988757,
+        "partialAlphaPixels": 582958
+      },
+      "queueIndexAtStart": 29,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob pats out two warm rust paper embers on a fire-code padded vest while a spare form feeds a safety tray and two fresh pages wait in order. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "afda527372602b886b0a24223e4d9593c9b622aa662b7ba3525e966806aa7d85",
+        "registryModelArtIdentity": "afda527372602b886b0a24223e4d9593c9b622aa662b7ba3525e966806aa7d85",
+        "currentModelArtFile": "ddb-deq-core-014__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/10-DDB-DEQ-CORE-014.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-017",
+      "name": "Groin Guard",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-017__art-v2.png",
+      "sha256": "4c394096a673c521e7f95becd0f63f833aa314bdace85e2871e6c8a50f20f055",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "4c394096a673c521e7f95becd0f63f833aa314bdace85e2871e6c8a50f20f055",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 909939,
+        "partialAlphaPixels": 661883
+      },
+      "queueIndexAtStart": 32,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob presents an absurd padded sports cup and compresses one blank grievance sheet into a visible crease; modest Low framing, offended dignity.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c9cc399665d527a7b84f56feef51da404231316ea2213b97e128a64fc08aa535",
+        "registryModelArtIdentity": "c9cc399665d527a7b84f56feef51da404231316ea2213b97e128a64fc08aa535",
+        "currentModelArtFile": "ddb-deq-core-017__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/11-DDB-DEQ-CORE-017.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-019",
+      "name": "Inflatable Sumo Suit",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-019__art-v2.png",
+      "sha256": "db994e118102049c78f7f4bcda71c6b03a40186b414750ff1b160d1660b2d461",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "db994e118102049c78f7f4bcda71c6b03a40186b414750ff1b160d1660b2d461",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          71,
+          0,
+          1406,
+          1086
+        ],
+        "zeroAlphaPixels": 720780,
+        "partialAlphaPixels": 850165
+      },
+      "queueIndexAtStart": 34,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob stands in an inflated paper sumo shell with a large teal release valve and one drooping deflated sleeve beside a hand pump.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "78636a4982258e77d636c4efb05691d325d9242a51513ad5079042ebb018d5b6",
+        "registryModelArtIdentity": "78636a4982258e77d636c4efb05691d325d9242a51513ad5079042ebb018d5b6",
+        "currentModelArtFile": "ddb-deq-core-019__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/12-DDB-DEQ-CORE-019.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-023",
+      "name": "Knee Pads",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-023__art-v2.png",
+      "sha256": "817a388a41d53bbd90051ce055986cbc7cadad7f782633d76ab810190fef2680",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "817a388a41d53bbd90051ce055986cbc7cadad7f782633d76ab810190fef2680",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 738553,
+        "partialAlphaPixels": 833014
+      },
+      "queueIndexAtStart": 38,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice lands on a teal knee pad after a Low Kick rebounds from the approved square dummy and rolls the spent form beneath a deck stack.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "eef82e89c88b6aecd6411acd5df7388cf81b9ae00b6f9bb6180dcd74a8662374",
+        "registryModelArtIdentity": "eef82e89c88b6aecd6411acd5df7388cf81b9ae00b6f9bb6180dcd74a8662374",
+        "currentModelArtFile": "ddb-deq-core-023__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/13-DDB-DEQ-CORE-023.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+      "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "selectionSource": "accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 470044,
+        "partialAlphaPixels": 1101013
+      },
+      "queueIndexAtStart": 39,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice's padded kote catches Bob's ruler-bearing wrist above a safe pad while he chooses between releasing the ruler and a separate blank form.",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "reason": "Existing registry file/hash and current design identity match. Independent visual verdict below does not create or renew acceptance.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9a8f7de5e28b150aeb9b3153824e4d1890024f2732f2d214d446d964004c83c7",
+        "registryModelArtIdentity": "9a8f7de5e28b150aeb9b3153824e4d1890024f2732f2d214d446d964004c83c7",
+        "currentModelArtFile": "ddb-deq-core-024__art-v2.png",
+        "currentArtNeedsRevision": false
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "selectedFile": "redesign/attacks/art/001-art-v1.png",
+      "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 676734,
+        "partialAlphaPixels": 894691
+      },
+      "queueIndexAtStart": 40,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice, the illustration-only trainee in an ivory/slate-teal gi and rust sash, crouches into a straight punch with a large brick-red rubber stamp. Its face meets the paper dummy\u2019s upper form-stack head; three blank sheets fly and its paper eyes tilt in alarm. Preserve the cast masters\u2019 faces and material construction. Warm tactile paper, strong soft contact shadows, no playable fighter, aura, text or frame.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "5d2178aa9d46314e9ab77bbc368e84667e7fa121b2ac29790cea6ebf5d63e97c",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "001-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/15-DDB-ATK-CORE-001.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "name": "Margin Cutter",
+      "selectedFile": "redesign/attacks/art/002-art-v1.png",
+      "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719
+      },
+      "queueIndexAtStart": 41,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Bob sweeps low while guiding a rigid manila folder into the seam of one temporary blue shin-armor panel worn by Alice. Keep the folder edge, armor seam and Bob\u2019s low sliding stance distinct; the Armor stays intact and Alice is uninjured. Preserve the human cast masters, warm tactile paper and strong soft shadows; no roster fighter or text.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "6d4675959f6374ada4ffab086f06fb91d10803d66e384e3670d1d2bb9237fe6a",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "002-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/16-DDB-ATK-CORE-002.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "name": "Follow-up Memo",
+      "selectedFile": "redesign/attacks/art/003-art-v1.png",
+      "sha256": "b8f41681ad5a9475795e9cc3a788401daec2ced631a561388cf59795c01c4338",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 441471,
+        "partialAlphaPixels": 1130162
+      },
+      "queueIndexAtStart": 42,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice repeats a compact strike at the same height against a pad held by Bob, with a folded memo attached to the lead forearm. One translucent paper after-pose and a trailing attachment strip show the repeated message. Alice is earnest; Bob looks increasingly unimpressed. Preserve both cast masters, warm paper relief and strong contact shadows; no roster fighter or lettering.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "be71c0e39b6305cc240595c48cee0fb447bdb2ca4050feb318bcff06e890e904",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "003-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/17-DDB-ATK-CORE-003.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "name": "Redundancy Axe Kick",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-004__art-v3.png",
+      "sha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 871678,
+        "partialAlphaPixels": 699409
+      },
+      "queueIndexAtStart": 43,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "The descending axe kick splits a cardboard helmet seam while a spare folded corner beneath the target shows the alternative of creasing its next layer. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "20258af841fcf7b657ee570572d74ab65090963c19ab164c6cfff6951ac77324",
+        "registryModelArtIdentity": "918d6593515932af645e30ece7e6baed55458d075660cc0da40ecc722e9a23b5",
+        "currentModelArtFile": "ddb-atk-core-004__art-v3.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/18-DDB-ATK-CORE-004.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "name": "Out-of-Office Back Kick",
+      "selectedFile": "redesign/attacks/art/005-art-v1.png",
+      "sha256": "1e80b935de064f2b156d901c90c134ed6139e10f4bce1ebe0423fcb82121a511",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 795312,
+        "partialAlphaPixels": 775949
+      },
+      "queueIndexAtStart": 44,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob gives a perfectly committed backward kick to the paper dummy while tucking a sealed out-of-office envelope behind his back. His head faces away from the kick; no spare limbs. A tiny desk calendar lies folded shut.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "d0b570ce626ee448a7163775d377bb66d04e6be333779816395ab06d0e46cc6d",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "005-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/19-DDB-ATK-CORE-005.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "name": "Blind-Copy Backfist",
+      "selectedFile": "redesign/attacks/art/006-art-v1.png",
+      "sha256": "c055e9c6ecc83e9a83dcea4a80e1ad167710ac2baf2a5545580872b9f4cf1922",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 590687,
+        "partialAlphaPixels": 980261
+      },
+      "queueIndexAtStart": 45,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice delivers a backfist over her shoulder to Bob's padded glove while slipping a carbon-copy sheet face down into a small tray with her free hand. Alice looks innocently forward; Bob looks surprised. One clear backfist.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "47edcf6c2ca61e18403f0cbe41a803e4225071baae52ab4e721e29920b257751",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "006-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/20-DDB-ATK-CORE-006.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "name": "Swivel-Chair Side Kick",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          16,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913
+      },
+      "queueIndexAtStart": 46,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "The swivel-chair kick sends a tiny cup spill under the paper dummy while its rolling seat points toward a higher follow-up lane. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "7254a1135f2e067319aacb8b582f69b808e3b58c19beea5b8203080d4f57cc73",
+        "registryModelArtIdentity": "de247ef45853b3df56c91b9a4452e92c85cf764c6affafeeefe22e1e1bbfb8b7",
+        "currentModelArtFile": "ddb-atk-core-007__art-v3.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/21-DDB-ATK-CORE-007.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "selectedFile": "redesign/attacks/art/008-art-v1.png",
+      "sha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          21,
+          7,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 629081,
+        "partialAlphaPixels": 941574
+      },
+      "queueIndexAtStart": 47,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob backfists the paper dummy with a modest stack of blank budget sheets, deliberately pulling one sheet into a small savings envelope with his other hand. The impact is compact rather than explosive; a pleased accounting expression.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "0b55dd878431385e0d4a0988885207c4b23fddf4308660e53469d085d404b0b6",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "008-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/22-DDB-ATK-CORE-008.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "selectedFile": "redesign/attacks/art/009-art-v1.png",
+      "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 769718,
+        "partialAlphaPixels": 801197
+      },
+      "queueIndexAtStart": 48,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice drives a giant three-hole punch squarely into three cardboard armor layers strapped to the paper dummy's torso. Three neat circular paper plugs pop out; the dummy has a scandalized folded mouth. No gore or damaged body.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "15bb4cd2c1501509bc6bef835f66b0f5d922b96da1d6827e97c545618eac0fb7",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "009-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/23-DDB-ATK-CORE-009.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "name": "Notarized Palm",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-010__art-v3.png",
+      "sha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          17,
+          8,
+          1447,
+          1066
+        ],
+        "zeroAlphaPixels": 678745,
+        "partialAlphaPixels": 892365
+      },
+      "queueIndexAtStart": 49,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A notary palm presses one dark ink droplet onto the dummy while a blank blue guard form is held openly in the spare hand. Preserve the existing illustration-only cast (ILL-BOB, ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "6daa53193dd79d1a54886c85cea7254aac8e523b88e8d0af599d81a322bea91a",
+        "registryModelArtIdentity": "7e32d138566da40e68f2638cacb011ecb4309ba2aa335de8258b4b020a3f4731",
+        "currentModelArtFile": "ddb-atk-core-010__art-v3.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/24-DDB-ATK-CORE-010.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "name": "Service-Desk Knee",
+      "selectedFile": "redesign/attacks/art/011-art-v1.png",
+      "sha256": "938b82e5657fabc3b125b28e34820087484bf5082ce3aa566e39dc00bc5ffc75",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 640317,
+        "partialAlphaPixels": 930968
+      },
+      "queueIndexAtStart": 50,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice leans over a tiny reception counter, delivering a controlled padded knee toward Bob's practice pad while pulling an old folded service ticket from an outgoing tray. Bob recognizes the ticket with embarrassed alarm.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "fde839e465bdc0cf26756d4411acc4a1b688f96dff7f399f6dca3c0703f463af",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "011-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/25-DDB-ATK-CORE-011.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "name": "Final Notice Knee",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-012__art-v2.png",
+      "sha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          13,
+          18,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 679398,
+        "partialAlphaPixels": 891440
+      },
+      "queueIndexAtStart": 51,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "The knee folds a blank final notice into a single Mid-height paper staple, with a prior pinned form visible on the alternative side. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "f7cc1099cec8c9bae1e1741eba7dea00f60711501b628cb652e24f1144702ecb",
+        "registryModelArtIdentity": "acb0e9f4a0c80f0350240b676dbc0b8f9be032cc8bbfe280a952e81dd9f853d4",
+        "currentModelArtFile": "ddb-atk-core-012__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/26-DDB-ATK-CORE-012.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "name": "Doorstop Front Kick",
+      "selectedFile": "redesign/attacks/art/013-art-v1.png",
+      "sha256": "ed9ab24b9570f04e7ec952f25fcec3875d126cabfd7584da613d3e67a74777da",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 819482,
+        "partialAlphaPixels": 751652
+      },
+      "queueIndexAtStart": 52,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice braces one foot against a small wedge-shaped office doorstop while delivering a low front kick into the paper dummy; her free hand retrieves an intact protective folder from beside the wedge. Stable braced stance, no floating body.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "27b9726be109c108f05305c9278857c1c74729521bf5a2e984da17b594df505e",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "013-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/27-DDB-ATK-CORE-013.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "name": "Reply-All Side Kick",
+      "selectedFile": "redesign/attacks/art/014-art-v1.png",
+      "sha256": "b8bc65c9ca23cae355d660b5444f999c940e63063f3b5b9d3ec4d08cf32bb308",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 670045,
+        "partialAlphaPixels": 900841
+      },
+      "queueIndexAtStart": 53,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob delivers a low side kick to one large paper dummy while a fan of tiny blank reply envelopes gently bumps two smaller distant paper dummies. The main impact dominates; each dummy has its normal post and no limbs.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "a13d5590d3060a5ff4c721c763bff163f864c0fc57d99c549e40eb931664c3f0",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "014-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/28-DDB-ATK-CORE-014.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "name": "Discount Dim Mak",
+      "selectedFile": "redesign/attacks/art/015-art-v1.png",
+      "sha256": "ae5ea8b1c5f4a2927c2d9c75f987812091d13a5298d535d3753b965248bc82a9",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 604152,
+        "partialAlphaPixels": 966691
+      },
+      "queueIndexAtStart": 54,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice solemnly touches three fingers to three tiny round inventory stickers on Bob's padded torso. A fourth unused sticker hangs from a ridiculously short budget strip. Bob looks skeptical rather than injured. Precisely three raised fingers.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "ad04a79111fbc6dd39c8c2bd66cce5fa04449556e7294657886b31adaa7d334c",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "015-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/29-DDB-ATK-CORE-015.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "name": "Two-Factor Punch",
+      "selectedFile": "redesign/attacks/art/016-art-v1.png",
+      "sha256": "f8cc47db743ceeeccc206513c44cc03c6e0fd0cc86fca5e553324330d7030a44",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1435,
+          1086
+        ],
+        "zeroAlphaPixels": 626302,
+        "partialAlphaPixels": 945116
+      },
+      "queueIndexAtStart": 55,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob makes a straight padded punch toward the paper dummy while Alice holds two clearly different authorization props beside him: a blank punch ticket and a protective folder. Two brass check-shaped paper tabs, no lettering or digits.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "73b1494b2a3f9fe35577a21506e4714af2d6312add603b58fed9a3d169a40a13",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "016-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/30-DDB-ATK-CORE-016.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "name": "Cable-Management Sweep",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-017__art-v2.png",
+      "sha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 814272,
+        "partialAlphaPixels": 757050
+      },
+      "queueIndexAtStart": 56,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A cable-management sweep loops one loose desk cord around the dummy's Low lane and tips a ready gadget sideways without breaking it. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "30f92bcd4128ba94ef140e89ffec876f1515da87202b3d314b7a8b59740e5493",
+        "registryModelArtIdentity": "3a30c11fb73bd6fd4afaf09e8442c57b19eb525f67b553e26e41fbca2462e639",
+        "currentModelArtFile": "ddb-atk-core-017__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/31-DDB-ATK-CORE-017.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "name": "Emotional Support Headbutt",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-018__art-v2.png",
+      "sha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1426,
+          1070
+        ],
+        "zeroAlphaPixels": 668833,
+        "partialAlphaPixels": 902516
+      },
+      "queueIndexAtStart": 57,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "The supporting headbutt meets a soft paper cushion while a single translucent protective fold settles around the trainee afterward. Preserve the existing illustration-only cast (ILL-BOB, ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "65b36cd6e445554d7155f8e7cca580e86aef15a0e12503aa5f3801b16b71fbb6",
+        "registryModelArtIdentity": "2030139db874a2bfa10de9e7894f7752b236dd7b9405b4190b08c07677cd7abb",
+        "currentModelArtFile": "ddb-atk-core-018__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/32-DDB-ATK-CORE-018.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "selectedFile": "redesign/attacks/art/019-art-v1.png",
+      "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 482063,
+        "partialAlphaPixels": 1089828
+      },
+      "queueIndexAtStart": 58,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice launches a two-foot dropkick from a small wheeled step ladder toward the paper dummy's torso; loose blank promotion forms flutter upward. The ladder is visibly low and safe, her ambitious expression absurdly determined.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "df2e67270742d2ddf2bb8e5148a7d9949563d7cb02e6a590f7e1d1589ccea6ca",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "019-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/33-DDB-ATK-CORE-019.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+      "sha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1410,
+          1086
+        ],
+        "zeroAlphaPixels": 822245,
+        "partialAlphaPixels": 749603
+      },
+      "queueIndexAtStart": 59,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A fire-drill feint sends one small rust ember onto a paper form as the glove changes from a High route to a Low arrow made of bent paper. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "5ca1d5ac74872d44c48f7ded006b763a7acf9c491514d68dcd9e374cc18fff1d",
+        "registryModelArtIdentity": "6b8846536a0181cc2b55254bbd729caac6728bc262f5ab87ba6bf4f3b22c8298",
+        "currentModelArtFile": "ddb-atk-core-020__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/34-DDB-ATK-CORE-020.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "name": "Emergency Exit Elbow",
+      "selectedFile": "redesign/attacks/art/021-art-v1.png",
+      "sha256": "180267ef41634923e25c9bde81f68c5686fce83e21ed911c539a42f536c61d84",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          29,
+          10,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 794572,
+        "partialAlphaPixels": 776617
+      },
+      "queueIndexAtStart": 60,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice delivers a sharp padded elbow to the paper dummy beside a freestanding green emergency-arrow sign and a tiny hinged paper door. The arrow is a simple geometric shape with no word; no room or environmental background.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "b545dfeda6170e3460bac55f8d4640b328812fb8f3c6ddf73fd4989af092f2b4",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "021-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/35-DDB-ATK-CORE-021.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "name": "Air-Mail Front Kick",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-022__art-v2.png",
+      "sha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          14,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 884884,
+        "partialAlphaPixels": 686633
+      },
+      "queueIndexAtStart": 61,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "The Air-Mail kick launches one sealed blank envelope toward a future desk tray while a single folded speed ribbon trails the ankle. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "0861a8e2a2737584adedd57b4c1466bfe30d5aea04fa1a2c0a2d14a9049e7107",
+        "registryModelArtIdentity": "4f2c42440510706b345f5b2a3644a2672075ea1d2e6440308dacb823340a8b10",
+        "currentModelArtFile": "ddb-atk-core-022__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/36-DDB-ATK-CORE-022.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "name": "Ceiling-Tile Knee",
+      "selectedFile": "redesign/attacks/art/023-art-v1.png",
+      "sha256": "c395ab29137a8ec02c72c4ed838596a01b414924a01c236099ac3d26050fc3d2",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          17,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 752175,
+        "partialAlphaPixels": 818662
+      },
+      "queueIndexAtStart": 62,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob drives a flying padded knee upward into the paper dummy's upper stack, popping a single freestanding acoustic ceiling tile into two neat paper pieces. His knee is the clear impact; no realistic injury or full ceiling scene.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "e550381e7072f93a84babdf04a5e4358ad0e7990c9ff610042e837ee87f211ca",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "023-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/37-DDB-ATK-CORE-023.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "name": "First Draft Jab",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-025__art-v2.png",
+      "sha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1422,
+          1086
+        ],
+        "zeroAlphaPixels": 770518,
+        "partialAlphaPixels": 800952
+      },
+      "queueIndexAtStart": 64,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A first-draft jab flicks one ink droplet from a rough blank form while a fresh sheet replaces a rejected sheet in a bottom tray. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "65a31d426239707be8b6c5459d202b2ed6abb37e96977044611910cfbbbf8dc7",
+        "registryModelArtIdentity": "d1882f58230bad8bdeb5a859484a9c4326ff887b4668c757ecc7ee5bcfc87620",
+        "currentModelArtFile": "ddb-atk-core-025__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/38-DDB-ATK-CORE-025.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "name": "Folder-Tab Ridgehand",
+      "selectedFile": "redesign/attacks/art/026-art-v1.png",
+      "sha256": "a54f123b4fcdacf1d9a3532862877eaf57e467a73abd4879e5721df72687eb7f",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 744224,
+        "partialAlphaPixels": 826783
+      },
+      "queueIndexAtStart": 65,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob makes a flat ridgehand strike that clips a bright paper index tab onto one side of the paper dummy's torso binder armor. The tab clearly marks a single panel rather than tearing the whole armor off.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "72c648415adf76ff89171c47d2637914050013057a0314149075baad77d321c2",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "026-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/39-DDB-ATK-CORE-026.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "name": "Stapler Hammerfist",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-027__retained-art-v1.png",
+      "sha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 736289,
+        "partialAlphaPixels": 835133
+      },
+      "queueIndexAtStart": 66,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A downward stapler hammerfist pins one blank form at the dummy torso, with a single staple and a clear Mid lane. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "68fd8ebe483dec6cb60888f152b7460a472cc883007db7e10614bcf2cffa08ab",
+        "registryModelArtIdentity": "fc64acbb7c8d03195fdec606e426d74846571b0025b245f2c7d998f71341d0be",
+        "currentModelArtFile": "ddb-atk-core-027__retained-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/40-DDB-ATK-CORE-027.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "name": "Helmet Check",
+      "selectedFile": "redesign/attacks/art/028-art-v1.png",
+      "sha256": "5cfd9c3817de4c6e058bac07f4f7c53a19685327f8c39dcb1f9f3fb473dd6b3d",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 677584,
+        "partialAlphaPixels": 893047
+      },
+      "queueIndexAtStart": 67,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Bob politely taps a comically oversized paper safety helmet on Alice's head with a padded inspection knuckle. Alice reluctantly presents a protective blank folder as clearance. The helmet sits above her unchanged puff rather than replacing it.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "6dfcb89f71642a662994662fa7459bce7f4bf875438ca4427fb1a54b1aeab197",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "028-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/41-DDB-ATK-CORE-028.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "name": "Binder-Ring Hook Kick",
+      "selectedFile": "redesign/attacks/art/029-art-v1.png",
+      "sha256": "869b60fc5dddcbaff0ce36e5374d67c2056e778e808cb1e169607b055e0ddaa7",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1435,
+          1086
+        ],
+        "zeroAlphaPixels": 679213,
+        "partialAlphaPixels": 891262
+      },
+      "queueIndexAtStart": 68,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "currentArtBrief": "Alice hooks a clearly visible low kick through the handle ring of an oversized binder-clip accessory worn by Bob over a practice pad, lifting the accessory free. Bob's gi and sash remain in place; playful unfastening, no injury.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "6a415308db5e331bf0297505794bbc68f8941adc81840e656872f2d254c6308a",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "029-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/42-DDB-ATK-CORE-029.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "name": "Callback Hook",
+      "selectedFile": "redesign/attacks/art/030-art-v1.png",
+      "sha256": "f34b405c05eaca3e668381c7d4f5d7d07b6a952f537c50630ec448dd6a0cc395",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1422,
+          1086
+        ],
+        "zeroAlphaPixels": 568435,
+        "partialAlphaPixels": 1003021
+      },
+      "queueIndexAtStart": 69,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob throws a curved hook punch around an old corded office telephone toward the paper dummy. His free hand picks a rejected blank memo from an outgoing tray; the telephone cord forms a single readable callback curve.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "e9186e3b80e20baf31461bdb6bfab4418f90e4c7a1476fd6d1e1d62ad4b940db",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "030-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/43-DDB-ATK-CORE-030.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "name": "Desk-Clearing Elbow",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-031__art-v3.png",
+      "sha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1436,
+          1073
+        ],
+        "zeroAlphaPixels": 797699,
+        "partialAlphaPixels": 772926
+      },
+      "queueIndexAtStart": 70,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "The clearing elbow sweeps a whole small stack of blank forms off the desk and leaves one visible crease in the paper dummy. Preserve the existing illustration-only cast (ILL-ALICE, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "daec75cbd317ec93c03fea6ac5287d50e785855aa833ce8fd92f4052cf432033",
+        "registryModelArtIdentity": "7290ce6c60297fd9125f6ef650f7177b3003de74e050052743e11e63314078d3",
+        "currentModelArtFile": "ddb-atk-core-031__art-v3.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/44-DDB-ATK-CORE-031.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "name": "In-Tray Crescent",
+      "selectedFile": "redesign/attacks/art/032-art-v1.png",
+      "sha256": "b3add396ca4ff908f920a9ac13a32fed1a042927b115b88b121b96feed763a10",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 935852,
+        "partialAlphaPixels": 635349
+      },
+      "queueIndexAtStart": 71,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "currentArtBrief": "Alice makes a high inside crescent kick around one freestanding incoming document tray. Her free hand selects one folded drill sheet from three blank packets; the other two stay neatly in the tray. One leg follows a clear inward arc.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "af7d0718d094a55e7812ee5ea948cead9520d510667f9dfaf805f1849b405828",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "032-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/45-DDB-ATK-CORE-032.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+      "sha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          45,
+          6,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 654090,
+        "partialAlphaPixels": 916571
+      },
+      "queueIndexAtStart": 72,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "A low under-desk knee folds a spare practice Kata sheet against a small warm desk vent, leaving one browned corner on the dummy. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "selectionReadiness": {
+        "status": "hold-current-design-identity-mismatch",
+        "reason": "Queued raw matches old registry file/hash, but registry modelArtIdentity does not match current published model. Visual/style pass cannot approve this selection for current mechanics.",
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "4fdaa40bbf394c7d9cc604d283158877db60d9796f9c63099e4e171fb1b982a2",
+        "registryModelArtIdentity": "74c49f56c7bd1a9f86c1c7e9a60b290ad8d08cd059e3ab88b76154d180b51615",
+        "currentModelArtFile": "ddb-atk-core-033__art-v2.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/46-DDB-ATK-CORE-033.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "name": "Letter-Opener Chop",
+      "selectedFile": "redesign/attacks/art/034-art-v1.png",
+      "sha256": "9139a773fc5cb76e1ecef61af950b6b122b3099510a36cacdb488d19d1f09f29",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 630101,
+        "partialAlphaPixels": 941146
+      },
+      "queueIndexAtStart": 73,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice makes a precise knifehand chop with a harmless oversized paper letter opener tucked along her palm, splitting two protective sealed envelopes in front of the paper dummy. The opener touches only envelopes; no sharp injury.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "2cbfa5ac62327716dee7e7b4c2cf12c5d8f59640f0d1e26239da557f748ad76b",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "034-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/47-DDB-ATK-CORE-034.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "name": "Expense-Report Body Shot",
+      "selectedFile": "redesign/attacks/art/035-art-v1.png",
+      "sha256": "bb02bac4d3cf4bf488f899cc74eea4666f5e99dcf14003e6d70c38744e2dafab",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 727475,
+        "partialAlphaPixels": 843780
+      },
+      "queueIndexAtStart": 74,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob lands a padded body-shot into the paper dummy's binder torso while collecting two tiny blank expense receipts attached to its clip and helmet props. One visible punch, two visible receipts, smug accounting concentration.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "a53ac43635b4496077a5f4232512a95c60e5c06888a53d5905969dd54962f986",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "035-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/48-DDB-ATK-CORE-035.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "selectedFile": "redesign/attacks/art/036-art-v1.png",
+      "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 671079,
+        "partialAlphaPixels": 900268
+      },
+      "queueIndexAtStart": 75,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Alice lunges forward using a boxed red office-tool handle as a padded prop against the paper dummy. An open delivery crate and one discarded packing slip make the freight gag clear; the prop is being unloaded, not worn or equipped.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "ba83d7f0c18f7a950bf47b5bfbc65b393764f2b52a3b090d9e7df9ec37ce4a10",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "036-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/49-DDB-ATK-CORE-036.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "selectedFile": "redesign/attacks/art/037-art-v1.png",
+      "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 552400,
+        "partialAlphaPixels": 1019331
+      },
+      "queueIndexAtStart": 76,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "currentArtBrief": "Bob performs an overconfident flying side kick while clutching a ridiculous foam office ruler like a mall-kiosk training weapon. One dangling unlettered certificate curls behind him; the paper dummy looks unimpressed. Exactly Bob and the dummy.",
+      "selectionReadiness": {
+        "status": "hold-unregistered-legacy-selection",
+        "reason": "Queued existing raw has no matching current registry acceptance. It is reviewed for visual quality only; legacy/v1 art is not accepted for current mechanics by this report.",
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "8799dd23cf48b53873f34692bd82f1a778e8f058f7b47d20043831e470d892c4",
+        "registryModelArtIdentity": null,
+        "currentModelArtFile": "037-art-v1.png",
+        "currentArtNeedsRevision": true
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-02/50-DDB-ATK-CORE-037.png"
+    }
+  ]
+}

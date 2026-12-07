@@ -1,0 +1,466 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "con054-059",
+  "updatedAt": "2026-12-07T20:49:59.437548+00:00",
+  "reviewComplete": true,
+  "scope": "Art only; separate later-queue report. All writes confined to reviews/new-cards-02/. Prior reports, global metadata/ledgers, raw images, sidecars, card JSON, mechanics and Git untouched.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched native-resolution raw RGBA onto opaque #f4f0e6 / #16232d, saved as RGB proofs. Pair is a LANCZOS viewing resize. No raw pixel/alpha repair. Hidden alpha-zero RGB is not haze.",
+  "summary": {
+    "reviewed": 6,
+    "pass": 4,
+    "hold": 2,
+    "pending": 0
+  },
+  "references": "Same approved material/cast references actually opened for the prior batches; see selection-snapshot.json and con050-053-dummy-reference.json. No old-library re-audit.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "file": "redesign/full-library/art/ddb-con-core-054__art-v2.png",
+      "filename": "ddb-con-core-054__art-v2.png",
+      "version": 2,
+      "rawSha256": "eb331ab1c784f6455f5f384c8b6627af108f08b7f6eaf06c2a24ee21ec29f2bc",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.402171+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "Towel, staple/sleeve, blank fan, deck and two lifting cards retain tactile ivory/slate/navy/brass material, and both actual composites have complete framing and clean isolation.",
+        "The towel has become a new anthropomorphic character: large eyes/brows/mouth, sweat-face details, two cuffed teal arms and glove hands performing the actions. These substantial invented anatomical/character additions change the props-only illustration, rather than being a minor variation in prop staging.",
+        "Hold for removal of the new face, arms and glove hands while preserving the towel folds/corners doing the staple and fan/card actions. No genuine transparency or impossible-wrist claim is being made; the blocker is the unrequested character and appendages."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "hold-new-anthropomorphic-character",
+        "humanIdentityAndAnatomy": "hold-unrequested-arms-and-glove-hands; no impossible-anatomy finding"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-054-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 620579,
+        "partialAlphaPixels": 951078,
+        "alphaBBoxes": {
+          "1": [
+            31,
+            0,
+            1400,
+            1086
+          ],
+          "8": [
+            67,
+            62,
+            1378,
+            1054
+          ],
+          "32": [
+            68,
+            63,
+            1377,
+            1054
+          ],
+          "128": [
+            68,
+            63,
+            1377,
+            1053
+          ],
+          "255": [
+            69,
+            65,
+            1375,
+            1052
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "name": "Paper-Seam Sweatband",
+      "file": "redesign/full-library/art/ddb-con-core-055__art-v2.png",
+      "filename": "ddb-con-core-055__art-v2.png",
+      "version": 2,
+      "rawSha256": "5cfd6068f3183bb04a0a52e45d8839c54d5ecf9cdc535a0af5dc6137f152c71e",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.406157+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "One rust felt sweatband rings a blank training pad; its ivory seam visibly catches the pad fold and one clean blank card peeks out from the opposite side. No limb wears the band.",
+        "Both actual composites show restrained tactile paper/felt construction, fully framed ring/pad/card boundaries and clear outer transparency without cloud, checkerboard, stage, writing or significant unintended props/characters."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 833498,
+        "partialAlphaPixels": 738294,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            11,
+            1438,
+            1086
+          ],
+          "8": [
+            202,
+            28,
+            1172,
+            1066
+          ],
+          "32": [
+            202,
+            28,
+            1172,
+            1064
+          ],
+          "128": [
+            203,
+            29,
+            1171,
+            1063
+          ],
+          "255": [
+            208,
+            30,
+            1170,
+            1061
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "name": "Tiger Balm",
+      "file": "redesign/full-library/art/ddb-con-core-056__art-v2.png",
+      "filename": "ddb-con-core-056__art-v2.png",
+      "version": 2,
+      "rawSha256": "d23fb017ccd48021860c76bd9c3cf626707cee11131b16e9ce83a10932071260",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.415050+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "One open squat rust balm tin sits with three distinct folded-paper applicators: one at a crease, one over a blue paper spill and one lifting a bounded clear sleeve. Only the sleeve applicator carries visible balm.",
+        "All tools have constructed paper handles and no human anatomy. Both actual composites preserve full tool/lid/sheet/spill framing and muted tactile material, with clear outer space and only local prop/contact shadows; no broad ghost backdrop, checkerboard, writing or unrelated reference furniture."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 642553,
+        "partialAlphaPixels": 929382,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1447,
+            1086
+          ],
+          "8": [
+            31,
+            47,
+            1410,
+            1070
+          ],
+          "32": [
+            35,
+            47,
+            1408,
+            1068
+          ],
+          "128": [
+            35,
+            48,
+            1408,
+            1062
+          ],
+          "255": [
+            40,
+            48,
+            1386,
+            1021
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "name": "Vitamins",
+      "file": "redesign/full-library/art/ddb-con-core-057__art-v2.png",
+      "filename": "ddb-con-core-057__art-v2.png",
+      "version": 2,
+      "rawSha256": "2ea1aad65124bbbd684f90b38c21f78ac50e05577ad63a727e512f55d47deae7",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.423123+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "Exactly four geometric paper vitamin tablets occupy the four-part ivory tray. Nearby are the explicitly requested folded-paper fist, blank meditation fan and tied supply parcel, with one blank replacement card under the tray.",
+        "Fist is a flat faceted paper cue with no flesh/attached arm, not a human actor. Both actual composites show clear outer transparency, complete tray/fan/parcel/fist/card framing and consistent muted cardstock/felt texture, without haze, checkerboard, stage or unrelated props."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 551225,
+        "partialAlphaPixels": 1020159,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            20,
+            1448,
+            1086
+          ],
+          "8": [
+            16,
+            52,
+            1438,
+            1080
+          ],
+          "32": [
+            16,
+            52,
+            1431,
+            1073
+          ],
+          "128": [
+            17,
+            53,
+            1426,
+            1066
+          ],
+          "255": [
+            31,
+            55,
+            1424,
+            893
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "file": "redesign/full-library/art/ddb-con-core-058__art-v2.png",
+      "filename": "ddb-con-core-058__art-v2.png",
+      "version": 2,
+      "rawSha256": "98aa4bec0810d9c3d12274be3566473d8a92af8b5c21833b4de6d2218e7ec9a3",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.428972+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "Ice pop, opened manila wrapper, bent binder-clip hinge, tiny paper puddle and compact repair mat are all legible and completely framed. Both actual composites show clear isolation and otherwise consistent paper/felt material.",
+        "Two unrequested cartoon faces have been added: a large eye/brow/smile face on the ice pop and closed arched eyes with an open smiling mouth on the binder clip. This turns the two tool/food props into a new character pair and introduces a substantial facial-style/cast change.",
+        "Hold for removal of those added facial features while preserving the actual ice pop, bent clip, wrapper, puddle, mat, placement and material shading. No text, anatomy or transparency failure is otherwise observed."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "hold-new-cartoon-face-pair",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-058-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 738199,
+        "partialAlphaPixels": 833681,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1438,
+            1086
+          ],
+          "8": [
+            66,
+            47,
+            1394,
+            1035
+          ],
+          "32": [
+            66,
+            47,
+            1389,
+            1031
+          ],
+          "128": [
+            66,
+            48,
+            1386,
+            1026
+          ],
+          "255": [
+            72,
+            49,
+            1385,
+            986
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "name": "Water Balloon",
+      "file": "redesign/full-library/art/ddb-con-core-059__art-v2.png",
+      "filename": "ddb-con-core-059__art-v2.png",
+      "version": 2,
+      "rawSha256": "c22e890d58630c4ab0805c835128ff81504c83a58bd0f141b128744e490e8c29",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.437507+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "One pale-blue layered-paper balloon bursts into bounded paper splash shapes over one flattened orange burn curl on the ivory practice pad; one blank card rides the splash while a second orange curl remains upright.",
+        "The pad is the requested physical support, and the splash/drops are constructed paper rather than a cloudy alpha backdrop. Both actual composites retain complete balloon knot, droplets/card/pad/curl boundaries, muted tactile rendering and clear outer isolation, with no extra cast, writing or reference props."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 783681,
+        "partialAlphaPixels": 788256,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            151,
+            66,
+            1328,
+            1072
+          ],
+          "32": [
+            151,
+            67,
+            1327,
+            1070
+          ],
+          "128": [
+            152,
+            67,
+            1327,
+            1068
+          ],
+          "255": [
+            161,
+            75,
+            1324,
+            828
+          ]
+        }
+      }
+    }
+  ],
+  "pending": [],
+  "blockers": [
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "version": 2,
+      "rawSha256": "eb331ab1c784f6455f5f384c8b6627af108f08b7f6eaf06c2a24ee21ec29f2bc",
+      "reason": "The towel has become a new anthropomorphic character: large eyes/brows/mouth, sweat-face details, two cuffed teal arms and glove hands performing the actions. These substantial invented anatomical/character additions change the props-only illustration, rather than being a minor variation in prop staging."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "version": 2,
+      "rawSha256": "98aa4bec0810d9c3d12274be3566473d8a92af8b5c21833b4de6d2218e7ec9a3",
+      "reason": "Two unrequested cartoon faces have been added: a large eye/brow/smile face on the ice pop and closed arched eyes with an open smiling mouth on the binder clip. This turns the two tool/food props into a new character pair and introduces a substantial facial-style/cast change."
+    }
+  ]
+}

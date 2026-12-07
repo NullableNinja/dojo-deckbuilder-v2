@@ -1,0 +1,153 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "qa-cmb037-050-v2",
+  "updatedAt": "2026-12-07T21:09:24.781888+00:00",
+  "reviewComplete": false,
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "summary": {
+    "reviewed": 1,
+    "pass": 1,
+    "hold": 0,
+    "pending": 9
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-040",
+      "name": "Rope-a-Dope-a-Dojo",
+      "file": "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+      "filename": "ddb-cmb-core-040__art-v2.png",
+      "version": 2,
+      "rawSha256": "5755f75d20b00e765625d462b6e0298d3e8c839496df7d74de2401d541b733d9",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:09:24.764882+00:00",
+      "findings": [
+        "Direct old002/old007 full-scene and normalized feature comparisons preserve Bob angular cheek/chin, swept cut-paper brown hair, white/iris eyes and restrained expression. Broad adult chest/shoulders and normal head/body relationship remain; no rounded toy/chibi conversion.",
+        "Rust gi has sharply layered collar/shoulder/cuff planes, substantial local overlap depth, ivory belt and faceted navy trousers; warm matte paper skin and felt grain align with the old scenes.",
+        "Native light/dark hand details show a connected relaxed folder-feed wrist with plausible fingers/thumb occlusion behind the folder; padded punch glove joins naturally to the extended forearm with a credible glove-thumb form and adult scale. Exactly two arms and two crossed/leaning legs remain coherent.",
+        "Soft physical ring ropes, one used folder, tiny corner shredder and dummy match the intended scene. Both actual composites are clear, fully framed and free of ghost cloud/checkerboard/unrelated reference props. This is a pass for this exact new scene, not blanket Bob approval."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-pair.png",
+        "full-scenes-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-light.png",
+        "face-details-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-light.png",
+        "native-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-light.png",
+        "full-scenes-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-dark.png",
+        "face-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-dark.png",
+        "native-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 571876,
+        "partialAlphaPixels": 998206,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1448,
+            1086
+          ],
+          "8": [
+            10,
+            18,
+            1437,
+            1071
+          ],
+          "32": [
+            10,
+            19,
+            1436,
+            1070
+          ],
+          "128": [
+            10,
+            19,
+            1436,
+            1070
+          ],
+          "255": [
+            15,
+            21,
+            1432,
+            1069
+          ]
+        }
+      },
+      "inspectionBasis": "Opened target light/dark pair, direct old002/old007/target full-scene comparison on both themes, both normalized face/hair details and both native hand details. Old approved card scenes are primary; no approval from master or metadata."
+    }
+  ],
+  "pending": [
+    {
+      "catalogId": "DDB-CMB-CORE-037",
+      "file": "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-038",
+      "file": "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-039",
+      "file": "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-041",
+      "file": "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-044",
+      "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-046",
+      "file": "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-047",
+      "file": "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-048",
+      "file": "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-050",
+      "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+      "version": 2,
+      "status": "awaiting-individual-visual-review"
+    }
+  ],
+  "blockers": [],
+  "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
+}

@@ -1,0 +1,53 @@
+{
+  "file": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+  "rawSha256": "fd3412bb516cb06f2cfb69d1e304b6aa25c21d63edc804cadcf1777852c538f7",
+  "proofs": {
+    "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/reference-anonymous-form-master-light.png",
+    "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/reference-anonymous-form-master-dark.png",
+    "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/reference-anonymous-form-master-pair.png"
+  },
+  "technical": {
+    "size": [
+      1086,
+      1448
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 1077079,
+    "partialAlphaPixels": 494396,
+    "alphaBBoxes": {
+      "1": [
+        0,
+        0,
+        1074,
+        1438
+      ],
+      "8": [
+        66,
+        5,
+        962,
+        1425
+      ],
+      "32": [
+        66,
+        6,
+        962,
+        1424
+      ],
+      "128": [
+        67,
+        7,
+        961,
+        1423
+      ],
+      "255": [
+        68,
+        48,
+        960,
+        1416
+      ]
+    }
+  }
+}

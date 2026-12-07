@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-016",
+  "name": "Emergency Ice Pack",
+  "category": "Consumable",
+  "file": "ddb-con-core-016__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3c9848b4-d8c6-4471-a9a7-461bbf7d06f3.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Layered blue paper ice pack overlaps the cracked ivory guard-folder; compact navy supporting rest and folded gray form match the intended prop grouping. Cut edges, restrained materials and contact depth remain legible in both composites; complete framing and clean isolation. No person, medical logo, digits, detached anatomy or broad display stage.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-016, Emergency Ice Pack (metadata only, no rendered name).\nPrimary request: A small translucent blue layered-paper ice pack presses against one cracked ivory guard-folder on a navy felt rest, with a spare folded gray form beside it. No medical logo, digits, HUD or person. Quiet tactile papercraft, clear silhouettes, strong soft shadows.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nShow ONLY one small translucent slate-blue ice pack pressed against exactly one cracked ivory guard-folder, resting on a small close-fitting navy felt rest, and one spare folded gray paper form beside it. The ice pack is geometric layered vellum paper, not plastic or literal ice cubes. The crack is clean and legible. The felt rest is only a small immediate support for the folder and pack, never a broad platform, floor or decorative base. No ruler, gloves, inherited filing trays, symbols or medical marks.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A small translucent blue layered-paper ice pack presses against one cracked ivory guard-folder on a navy felt rest, with a spare folded gray form beside it. No medical logo, digits, HUD or person. Quiet tactile papercraft, clear silhouettes, strong soft shadows.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "C98FAD5547FBDBF03C112664CD4F3D805F8E36B19775270D107355C877E65ECC",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-016-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-016",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

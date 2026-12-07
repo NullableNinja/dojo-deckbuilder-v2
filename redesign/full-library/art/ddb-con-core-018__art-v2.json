@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-018",
+  "name": "Leaking Energy Gel",
+  "category": "Consumable",
+  "file": "ddb-con-core-018__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9aab5179-a125-4503-857e-6a19a313cc9c.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One rolled teal sachet visibly releases angular charcoal paste onto the requested opposing tray; exactly two ivory cards rise behind it and a folded gray wrapper sits below its rolled end. Crisp cardstock/felt planes and dry grain match the material reference. Both composites retain complete packet/tray edges and clear outer background; the tray is requested, with no inherited ruler, folder or glove.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-018, Leaking Energy Gel (metadata only, no rendered name).\nPrimary request: A squeezed teal energy-gel sachet leaks thick charcoal folded-paper paste across a blank opposing tray. Two clean ivory cards spring from beneath the compressed packet while one gray wrapper is trapped under its rolled end. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE squeezed teal energy-gel sachet, its sealed end tightly rolled. Thick charcoal angular folded-paper paste leaks from the torn tip across ONE plain shallow opposing tray. Exactly TWO clean ivory rectangular cards spring from beneath the compressed sachet; exactly ONE gray wrapper is trapped beneath the rolled end. The small tray is bare and singular, without folder-shaped tabs, tiered organizers, feet, additional trays, rulers, hardware or gloves. Paste consists of solid folded charcoal paper shapes, not smoke, haze, tendrils or black background. No extra objects.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A squeezed teal energy-gel sachet leaks thick charcoal folded-paper paste across a blank opposing tray. Two clean ivory cards spring from beneath the compressed packet while one gray wrapper is trapped under its rolled end. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "587899C3BE7AEC9828B5F84BEBF00750CE58526C05458232128B9F683768BF4F",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-018-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-018",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-046",
+  "name": "Rubber Chicken",
+  "category": "Consumable",
+  "file": "ddb-con-core-046__art-v2.png",
+  "artBrief": "A floppy ivory rubber chicken made from felt and folded paper lies across a brass stapler. Its rust beak presses the stapler toward the low edge of a blank navy training pad; an old staple sits loose nearby. No person or body part holds it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only; never write title: Rubber Chicken. Exact current art brief: A floppy ivory rubber chicken made from felt and folded paper lies across a brass stapler. Its rust beak presses the stapler toward the low edge of a blank navy training pad; an old staple sits loose nearby. No person or body part holds it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. The rubber chicken is a floppy manufactured toy prop with a rust beak, not a person or realistic animal. Its beak visibly pushes a single brass stapler toward the low edge of one compact blank navy practice pad. One loose OLD staple lies nearby. The pad is a small prop, no stage. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No people, human faces, anatomical limbs or disembodied human hands. Any explicitly requested practice-fist prop must be an obviously faceted paper block, never flesh or human digits. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-a02b7eec-60d9-4231-8546-2e2fc54de01b.png",
+  "sourceSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+  "rawSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-a02b7eec-60d9-4231-8546-2e2fc54de01b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: One floppy ivory paper/felt chicken lies across a brass stapler, its rust beak pressing the top toward the low edge of the blank navy pad. One loose old staple is visible nearby. The chicken is the requested comic prop with constructed paper eyes/beak and attached folded legs, not a new human actor. Both composites show complete feet, comb, pad and staple, consistent dry material and clear isolation without background haze, stage, writing or unrelated reference props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      30,
+      23,
+      1438,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        32,
+        124,
+        1392,
+        1026
+      ],
+      "8": [
+        35,
+        126,
+        1387,
+        1023
+      ],
+      "32": [
+        38,
+        126,
+        1383,
+        1021
+      ],
+      "128": [
+        38,
+        127,
+        1382,
+        1018
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 30,
+      "top": 23,
+      "right": 10,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 35,
+      "top": 126,
+      "right": 61,
+      "bottom": 63
+    },
+    "fullyTransparentPixelFraction": 0.6228550461422626,
+    "alphaOnePixelCount": 12681,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:37:10.791456+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-046-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-046"
+}

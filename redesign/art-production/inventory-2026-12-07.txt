@@ -1,0 +1,51 @@
+PAPER-FU COMPLETION INVENTORY — 2026-12-07
+Workspace: C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7
+Branch: paper-fu-artwork-2026-12-05; baseline: a059eaeb1a88b0d70267bdef51d3348557556269
+
+646 IDs: 411 selected raw (370 nonfighters + 41 retained fighters); 411 normalized.
+58 accepted this run; frozen 293 queue leaves 235 = 190 active cards + 45 deferred Bosses.
+Active remainder by category: Consumable 61, Learned Combo 58, Location 56, Reaction Item 15.
+Existing generated card raws awaiting acceptance/inspection: 21. New raw generation still needed: 169.
+Unassigned generation: 169; reserved worker IDs: 10.
+production-worker-01 owns CON014-023. Do not duplicate. Its locally present raws still require positive QA/acceptance.
+Reserved IDs still lacking local raw: none
+Parent inspection candidates: DDB-CON-CORE-008, DDB-CON-CORE-010, DDB-CON-CORE-011, DDB-CON-CORE-012, DDB-CON-CORE-013, DDB-CON-CORE-014, DDB-CON-CORE-015, DDB-CON-CORE-016, DDB-CON-CORE-017, DDB-CON-CORE-018, DDB-CON-CORE-019, DDB-CON-CORE-020, DDB-CON-CORE-021, DDB-CON-CORE-022, DDB-CON-CORE-023, DDB-CON-CORE-024, DDB-CON-CORE-025, DDB-CON-CORE-026, DDB-CON-CORE-027, DDB-CON-CORE-028, DDB-CON-CORE-029
+
+NEXT UNASSIGNED IDS AND EXACT QUEUE:
+Consumable: 40; next DDB-CON-CORE-030
+DDB-CON-CORE-030, DDB-CON-CORE-031, DDB-CON-CORE-032, DDB-CON-CORE-033, DDB-CON-CORE-034, DDB-CON-CORE-035, DDB-CON-CORE-036, DDB-CON-CORE-037, DDB-CON-CORE-038, DDB-CON-CORE-039, DDB-CON-CORE-040, DDB-CON-CORE-041, DDB-CON-CORE-042, DDB-CON-CORE-043, DDB-CON-CORE-044, DDB-CON-CORE-045, DDB-CON-CORE-046, DDB-CON-CORE-047, DDB-CON-CORE-048, DDB-CON-CORE-049, DDB-CON-CORE-050, DDB-CON-CORE-051, DDB-CON-CORE-052, DDB-CON-CORE-053, DDB-CON-CORE-054, DDB-CON-CORE-055, DDB-CON-CORE-056, DDB-CON-CORE-057, DDB-CON-CORE-058, DDB-CON-CORE-059, DDB-CON-CORE-060, DDB-CON-CORE-061, DDB-CON-CORE-062, DDB-CON-PPR-002, DDB-CON-PPR-004, DDB-CON-PPR-005, DDB-CON-PPR-006, DDB-CON-PPR-007, DDB-CON-PPR-008, DDB-CON-PPR-009
+Reaction Item: 15; next DDB-RIT-CORE-001
+DDB-RIT-CORE-001, DDB-RIT-CORE-002, DDB-RIT-CORE-003, DDB-RIT-CORE-004, DDB-RIT-CORE-005, DDB-RIT-CORE-006, DDB-RIT-CORE-007, DDB-RIT-CORE-008, DDB-RIT-CORE-009, DDB-RIT-CORE-010, DDB-RIT-CORE-011, DDB-RIT-CORE-012, DDB-RIT-PPR-001, DDB-RIT-PPR-002, DDB-RIT-PPR-003
+Learned Combo: 58; next DDB-CMB-CORE-002
+DDB-CMB-CORE-002, DDB-CMB-CORE-003, DDB-CMB-CORE-004, DDB-CMB-CORE-005, DDB-CMB-CORE-006, DDB-CMB-CORE-007, DDB-CMB-CORE-008, DDB-CMB-CORE-009, DDB-CMB-CORE-010, DDB-CMB-CORE-011, DDB-CMB-CORE-012, DDB-CMB-CORE-013, DDB-CMB-CORE-014, DDB-CMB-CORE-015, DDB-CMB-CORE-016, DDB-CMB-CORE-017, DDB-CMB-CORE-018, DDB-CMB-CORE-019, DDB-CMB-CORE-020, DDB-CMB-CORE-021, DDB-CMB-CORE-022, DDB-CMB-CORE-023, DDB-CMB-CORE-024, DDB-CMB-CORE-025, DDB-CMB-CORE-026, DDB-CMB-CORE-027, DDB-CMB-CORE-028, DDB-CMB-CORE-029, DDB-CMB-CORE-030, DDB-CMB-CORE-031, DDB-CMB-CORE-032, DDB-CMB-CORE-033, DDB-CMB-CORE-034, DDB-CMB-CORE-035, DDB-CMB-CORE-036, DDB-CMB-CORE-037, DDB-CMB-CORE-038, DDB-CMB-CORE-039, DDB-CMB-CORE-040, DDB-CMB-CORE-041, DDB-CMB-CORE-042, DDB-CMB-CORE-043, DDB-CMB-CORE-044, DDB-CMB-CORE-045, DDB-CMB-CORE-046, DDB-CMB-CORE-047, DDB-CMB-CORE-048, DDB-CMB-CORE-049, DDB-CMB-CORE-050, DDB-CMB-CORE-051, DDB-CMB-CORE-052, DDB-CMB-CORE-053, DDB-CMB-CORE-054, DDB-CMB-CORE-055, DDB-CMB-PPR-001, DDB-CMB-PPR-002, DDB-CMB-PPR-003, DDB-CMB-PPR-004
+Location: 56; next DDB-LOC-CORE-001
+DDB-LOC-CORE-001, DDB-LOC-CORE-002, DDB-LOC-CORE-003, DDB-LOC-CORE-004, DDB-LOC-CORE-005, DDB-LOC-CORE-006, DDB-LOC-CORE-007, DDB-LOC-CORE-008, DDB-LOC-CORE-009, DDB-LOC-CORE-010, DDB-LOC-CORE-011, DDB-LOC-CORE-012, DDB-LOC-CORE-013, DDB-LOC-CORE-014, DDB-LOC-CORE-015, DDB-LOC-CORE-016, DDB-LOC-CORE-017, DDB-LOC-CORE-018, DDB-LOC-CORE-019, DDB-LOC-CORE-020, DDB-LOC-CORE-021, DDB-LOC-CORE-022, DDB-LOC-CORE-023, DDB-LOC-CORE-024, DDB-LOC-CORE-025, DDB-LOC-CORE-026, DDB-LOC-CORE-027, DDB-LOC-CORE-028, DDB-LOC-CORE-029, DDB-LOC-CORE-030, DDB-LOC-CORE-031, DDB-LOC-CORE-032, DDB-LOC-CORE-033, DDB-LOC-CORE-034, DDB-LOC-CORE-035, DDB-LOC-CORE-036, DDB-LOC-CORE-037, DDB-LOC-CORE-038, DDB-LOC-CORE-039, DDB-LOC-CORE-040, DDB-LOC-CORE-041, DDB-LOC-CORE-042, DDB-LOC-CORE-043, DDB-LOC-CORE-044, DDB-LOC-CORE-045, DDB-LOC-CORE-046, DDB-LOC-CORE-047, DDB-LOC-CORE-048, DDB-LOC-CORE-049, DDB-LOC-CORE-050, DDB-LOC-CORE-051, DDB-LOC-CORE-052, DDB-LOC-CORE-053, DDB-LOC-PPR-001, DDB-LOC-PPR-002, DDB-LOC-PPR-003
+
+NORMALIZATION: 0 selected accepted IDs await export. Already caught up; do not regenerate.
+Normalizer snapshot jobs: 411; current selected jobs: 411; input hash matches: True.
+Normalization advanced from 392 to 411 during this inventory through parent work.
+
+STALE FLAGS: 50 selected Attacks differ only in rules across the shared-effects rewrite.
+All 15 mismatched registry identities match pre-rewrite models. All 270 accepted raw hashes match preserved masters and selected files.
+Preserve approved selections. Do not generate because rules/hash changed. Parent may reconcile art-only metadata.
+Legacy library pending: 343; actual unaccepted: 235. Production checks still report 58 accepted / 235 remaining.
+
+INITIALLY UNLINKED DEFAULT OUTPUTS — parent recovery state at final snapshot:
+DDB-CON-CORE-008: recovered_by_parent_pending_inspection
+Default: C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-e3bfaf9e-d47b-43f3-8664-f37076bf8cb1.png
+Local: redesign/full-library/art/ddb-con-core-008__art-v3.png
+DDB-CON-CORE-013: recovered_by_parent_pending_inspection
+Default: C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-50acb22c-5a2f-40c9-8c66-18bdadc8db9a.png
+Local: redesign/full-library/art/ddb-con-core-013__art-v2.png
+Do not recover again where local raw/sidecar exists; no new visual approval was granted by this inventory.
+Local raw PNGs without sidecars: 0. Preserve 49 historical unselected masters; they do not reopen selected IDs.
+
+CAST: 63 unfinished scenes require explicit cast references: 12 Reaction Items + 51 Learned Combos.
+Use redesign/prototype/art/cast/{alice,bob,paper-dummy,anonymous-form}-master-v1.png; JSON maps exact IDs.
+CON051 dummy requires reference despite empty cast. CMB-PPR003 generic-cast phrase specifies no actors: keep described props-only scene.
+CMB041 empty hand-shaped stand and CON052 paper fist are props. All 56 Locations currently have no actors.
+Bosses deferred: BPR001-010, BST001-003, BAT001-020, BDF001-006, BTQ001-006. Retain all 41 fighter portraits; new sprites deferred.
+
+Read-only integrity passed: 411 selected source paths, 270 acceptance/raw/selected hashes, 411 normalized source/output hashes, 58 proofs, frozen queue complement.
+Only inventory-2026-12-07.json and this .txt written. No generation/recovery/export/publishing/global writes/Git changes/merge.
+Exact IDs, evidence paths, hashes and cast mappings: inventory-2026-12-07.json.

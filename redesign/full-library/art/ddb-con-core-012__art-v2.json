@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-CON-CORE-012",
+  "name": "Dojo Raffle Ticket",
+  "category": "Consumable",
+  "file": "ddb-con-core-012__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu DOJO RAFFLE TICKET. A perforated rust raffle ticket dangles from a TINY ivory/navy tabletop prize drum. Its open cutaway shows THREE simple flat paper prize silhouettes: one folded padded practice MITT, one plain shield and one meditation fan. Mitt must be a flat paper equipment silhouette, not flesh or a disembodied hand/arm. TWO little blank ivory prize envelopes peek from one opened compartment. No printed raffle numbers, lettering, face or people, no reference bandages, sleeve, ruler or filing set. Props-only composition, no human character, hand, physical limb or face. All objects fully contained with clear margins on true transparent alpha; local overlap shadows only, no floor, backdrop or haze. Do not copy unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e88a622b-a6d5-49e8-af58-6bc50e0cee93.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent review: Displayed rust mitt is equipment, not flesh or a detached human hand; no people. Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly. Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage. Complete crank, support frame, ticket and two envelopes; narrow but intact left margin.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-012-v2.png",
+  "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-012",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

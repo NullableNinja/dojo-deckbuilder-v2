@@ -1,0 +1,189 @@
+{
+  "updatedAt": "2026-12-07T21:07:02.916606+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+      "rawSha256": "3078756fb67fe4fee980d28f86e1a5c994d7e3f241a02857b569905613637600",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 760168,
+        "partialAlphaPixels": 810242,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            11,
+            1428,
+            1086
+          ],
+          "8": [
+            51,
+            13,
+            1411,
+            1078
+          ],
+          "32": [
+            53,
+            14,
+            1410,
+            1077
+          ],
+          "128": [
+            53,
+            14,
+            1409,
+            1077
+          ],
+          "255": [
+            55,
+            16,
+            1408,
+            1075
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation \u2014 Bob consistency repair",
+      "filename": "ddb-cmb-core-033__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "brief": null,
+      "productionPrompt": "Use case: identity-preserve. Repair image 1's BOB to match the EXACT SAME BOB and papercraft rendering in old approved card images 2 and 3. Image 1 is the edit target: preserve its action, framing, prop arrangement, dummy and transparent isolation. Images 2 and 3 are the DOMINANT identity/style references, NOT new scene props. Restore the old adult face shape, angular cheek/jaw planes, nose, eye/brow construction, swept layered brown hair silhouette, broad adult physique and original head-to-body and hand-to-forearm scale. Preserve the warm paper skin, substantial folded rust gi with ivory belt and dark navy folded trousers, charcoal shoes, tactile cut layers and local heavy overlap shadows EXACTLY as old references. Avoid newer flattened broad face, puffed mitten hands, enlarged head, rounded toy body or simplified sticker-like facial planes. Keep every exposed human hand naturally connected with correct thumbs and plausible five-digit grip; do not invent limbs. Keep target props and their exact functions, no copying chair, knee pad, folder-strike or arrows from references. No text, frame, UI, floor, haze or painted checkerboard. Genuine transparent alpha, all target objects complete with clear margins. Output a landscape 4:3 independent illustration. This is a correction to the existing target only. Preserve Alice completely. Bob can keep a restrained adult wince appropriate to the elbow reaction; restore his old angular face/normal iris-white eye scale rather than a giant circular cartoon eye or simplified childlike grimace. Keep his original raised palms, plausible fingers/wrist connections, stance and clothes; no new actors or props.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+      "rawSha256": "1010af4f6a3143cedf2c31fe231ab3400f26811e9b51197360821adc602bfea6",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 689528,
+        "partialAlphaPixels": 881906,
+        "alphaBBoxes": {
+          "1": [
+            57,
+            0,
+            1400,
+            1086
+          ],
+          "8": [
+            71,
+            4,
+            1369,
+            1082
+          ],
+          "32": [
+            73,
+            6,
+            1369,
+            1082
+          ],
+          "128": [
+            73,
+            7,
+            1369,
+            1081
+          ],
+          "255": [
+            80,
+            14,
+            1368,
+            1072
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-034",
+      "name": "Bob old-art consistency repair 034",
+      "filename": "ddb-cmb-core-034__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "brief": null,
+      "productionPrompt": "Use case: identity-preserve. Repair image 1's BOB to match the EXACT SAME BOB and papercraft rendering in old approved card images 2 and 3. Image 1 is the edit target: preserve its action, framing, prop arrangement, dummy and transparent isolation. Images 2 and 3 are the DOMINANT identity/style references, NOT new scene props. Restore the old adult face shape, angular cheek/jaw planes, nose, eye/brow construction, swept layered brown hair silhouette, broad adult physique and original head-to-body and hand-to-forearm scale. Preserve the warm paper skin, substantial folded rust gi with ivory belt and dark navy folded trousers, charcoal shoes, tactile cut layers and local heavy overlap shadows EXACTLY as old references. Avoid newer flattened broad face, puffed mitten hands, enlarged head, rounded toy body or simplified sticker-like facial planes. Keep every exposed human hand naturally connected with correct thumbs and plausible five-digit grip; do not invent limbs. Keep target props and their exact functions, no copying chair, knee pad, folder-strike or arrows from references. No text, frame, UI, floor, haze or painted checkerboard. Genuine transparent alpha, all target objects complete with clear margins. Output a landscape 4:3 independent illustration. This is a correction to the existing target only.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+      "rawSha256": "2b74c38c7e5768b9505ba56082c5bcb349794cd855604830a855d764c7779221",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 751372,
+        "partialAlphaPixels": 819169,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1429,
+            1086
+          ],
+          "8": [
+            34,
+            26,
+            1399,
+            1077
+          ],
+          "32": [
+            34,
+            26,
+            1399,
+            1076
+          ],
+          "128": [
+            35,
+            27,
+            1399,
+            1076
+          ],
+          "255": [
+            36,
+            28,
+            1397,
+            1075
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-036",
+      "name": "Bob old-art consistency repair 036",
+      "filename": "ddb-cmb-core-036__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "brief": null,
+      "productionPrompt": "Use case: identity-preserve. Repair image 1's BOB to match the EXACT SAME BOB and papercraft rendering in old approved card images 2 and 3. Image 1 is the edit target: preserve its action, framing, prop arrangement, dummy and transparent isolation. Images 2 and 3 are the DOMINANT identity/style references, NOT new scene props. Restore the old adult face shape, angular cheek/jaw planes, nose, eye/brow construction, swept layered brown hair silhouette, broad adult physique and original head-to-body and hand-to-forearm scale. Preserve the warm paper skin, substantial folded rust gi with ivory belt and dark navy folded trousers, charcoal shoes, tactile cut layers and local heavy overlap shadows EXACTLY as old references. Avoid newer flattened broad face, puffed mitten hands, enlarged head, rounded toy body or simplified sticker-like facial planes. Keep every exposed human hand naturally connected with correct thumbs and plausible five-digit grip; do not invent limbs. Keep target props and their exact functions, no copying chair, knee pad, folder-strike or arrows from references. No text, frame, UI, floor, haze or painted checkerboard. Genuine transparent alpha, all target objects complete with clear margins. Output a landscape 4:3 independent illustration. This is a correction to the existing target only.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

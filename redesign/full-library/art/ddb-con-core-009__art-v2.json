@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-009",
+  "name": "Toner Confetti Cannon",
+  "category": "Consumable",
+  "file": "ddb-con-core-009__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu TONER CONFETTI CANNON. ONE small navy desktop party confetti popper with a visible rust coil spring fires a few charcoal paper chads toward ONE plain blank ivory approval slip, staining it with dark toner and folding one corner shut. A few loose ivory confetti pieces make the apparatus look cheerfully unhelpful. This is a harmless little paper party popper, not a realistic weapon. Only popper/spring, one approval slip and confetti; NO reference bandages, tin, sleeve, humans, hands, faces, wording, numbers or UI. Genuine transparent alpha and clear margins, local overlap shadows only; no floor/backdrop/haze. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-27f8dbf7-a97d-4233-9374-04193c8a6ef3.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Small spring party popper stains one approval slip with charcoal chads and folds its corner. No real weapon, person, labels or extraneous scene. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-009-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

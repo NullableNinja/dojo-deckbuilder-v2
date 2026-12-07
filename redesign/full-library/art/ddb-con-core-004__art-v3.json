@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-004",
+  "name": "Carbon-Knuckle Boxing Gloves",
+  "category": "Consumable",
+  "file": "ddb-con-core-004__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT illustration. Remove the entire unrelated filing-tray assembly, rust folder and translucent ruler with ticks in the upper left. Leave only the EXACT two hollow ivory/rust carbon-envelope boxing mitts and the single loose ivory paper swatch bearing their charcoal transfer smudge. Do not add replacements for the removed props. Preserve mitts' placement, folded knuckles, hollow openings, seams, scale, material rendering and the one smudged paper. Genuine transparent alpha where the trays/ruler were and everywhere outside these retained objects, no new background/floor/haze. Same canvas; no redesign of the gloves.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-17a46382-4a77-4b65-b9ab-7883052f6d56.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Two hollow carbon-envelope gloves and one smudged paper only; inherited filing trays/folder/ruler removed, original mitt construction preserved. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-004-v3_ddb-con-core-008-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

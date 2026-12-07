@@ -1,0 +1,49 @@
+{
+  "method": "Crop/resize/layout of actual saved light/dark alpha composites only; raw art untouched. Head details normalized for features, not measurements. Full scenes retain native 4:3 framing.",
+  "items": [
+    {
+      "label": "OLD 002 v1 approved card scene",
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "headDetailCrop": [
+        800,
+        360,
+        1110,
+        670
+      ]
+    },
+    {
+      "label": "OLD 007 v3 approved card scene",
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "headDetailCrop": [
+        170,
+        0,
+        510,
+        300
+      ]
+    },
+    {
+      "label": "CMB032 v2 held target",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+      "rawSha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+      "headDetailCrop": [
+        180,
+        0,
+        600,
+        340
+      ]
+    },
+    {
+      "label": "CMB032 v3 pilot correction",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+      "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+      "headDetailCrop": [
+        180,
+        0,
+        600,
+        340
+      ]
+    }
+  ]
+}

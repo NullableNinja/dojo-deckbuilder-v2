@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-CON-CORE-010",
+  "name": "Department-Issue Trail Mix",
+  "category": "Consumable",
+  "file": "ddb-con-core-010__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu DEPARTMENT-ISSUE TRAIL MIX. ONE open manila snack packet pours several angular folded-paper nuts and tiny ivory folded washers into a small navy tool tray. Within the tray one modest brass office tool has its simple lever visibly PARKED DOWN, not raised or operating. TWO nested ivory snack-shell lids above the tray make a miniature protective awning. Only this snack packet, paper mix, one tray/tool and the two nested lids; no ruler, filing folders, practice sleeve or bandage tin. Wholesome snack doubles as office maintenance supplies. No text, labels or numerals. Props-only composition, no human character, hand, physical limb or face. All objects fully contained with clear margins on true transparent alpha; local overlap shadows only, no floor, backdrop or haze. Do not copy unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ce2e0cd3-6a38-40b3-8666-8defa50d6b89.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent review: Props only: paper nuts and washers; no unintended hand/face. Folded packet and angular mix, paired paper awning lids, navy tray and brass tool have tactile edges/local overlap shadows. Tool and tray are requested physical props, not a display floor. Open spaces around nuts and under awning reveal both backgrounds cleanly; no haze or broad shadow. Entire packet, awning, tray and tool fit inside canvas; the tool lever reads parked down.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-010-v2_ddb-con-core-011-v2.png",
+  "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-010",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

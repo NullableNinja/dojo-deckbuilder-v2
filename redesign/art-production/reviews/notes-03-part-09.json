@@ -1,0 +1,52 @@
+[
+  {
+    "catalogId": "DDB-STA-CORE-011",
+    "anatomy": "Alice scroll grip and palm-up coin hand attach naturally; plausible thumb/finger lengths and adult stance.",
+    "styleAndCast": "Alice face/iris eyes, angular gi and correct dummy face retained.",
+    "alpha": "Actual light/dark air around scroll curl and palm is clean.",
+    "framing": "Whole actor, coin, scroll and dummy stand."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-001",
+    "anatomy": "Props only; no human anatomy or accidental face.",
+    "styleAndCast": "Toner is cut-paper cloud shapes with marks on target, but broad teal rectangular felt stage conflicts with transparent-cutout style lock.",
+    "alpha": "Actual light/dark exterior is transparent, yet a large opaque teal floor/display mat remains beneath all props.",
+    "framing": "Complete cannon and target, but composition rests on unapproved broad stage.",
+    "issues": [
+      {
+        "type": "style",
+        "finding": "Large rectangular teal felt display floor spans almost full composition, contrary to no broad decorative stage requirement.",
+        "repair": "If this exact hash remains selected, preserve cannon/target/cloud props and remove only broad felt display stage using included generator; do not repair a superseded version."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-CON-PPR-003",
+    "anatomy": "Prop-only form pad, stamp and tray; no human anatomy.",
+    "styleAndCast": "Ivory/manila/navy objects are tactile, but broad teal felt base introduces rejected display-stage treatment.",
+    "alpha": "Actual composites reveal genuine transparency outside objects/base; the opaque teal floor itself remains visible.",
+    "framing": "Complete props but on a broad unapproved stage.",
+    "issues": [
+      {
+        "type": "style",
+        "finding": "Broad rounded teal rectangular felt platform under form pad, stamp and tray reads as a decorative floor.",
+        "repair": "If still-current selected hash, preserve paperwork/stamp/tray and remove broad stage; leave superseded raw preserved."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-014",
+    "anatomy": "Empty anonymous paper display head is intentionally faceless; no human anatomy defect.",
+    "styleAndCast": "Headband, folded sound baffle and blank head match muted angular paper geometry.",
+    "alpha": "Both backgrounds clean through baffle folds and around small functional head stand.",
+    "framing": "Whole headband, baffle, paper sound marks and small stand."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-015",
+    "anatomy": "Prop-only medals and balance; no human anatomy.",
+    "styleAndCast": "Muted ivory/rust medals, teal belt and brass scale retain cut-cardstock depth.",
+    "alpha": "Actual light/dark air through scale and rack gaps is clean.",
+    "framing": "Complete rack, four medals, scale trays and miniature metronome."
+  }
+]
+

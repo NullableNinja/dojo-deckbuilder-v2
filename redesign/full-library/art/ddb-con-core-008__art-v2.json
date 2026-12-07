@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-CON-CORE-008",
+  "name": "Complimentary Fruit Cup",
+  "category": "Consumable",
+  "file": "ddb-con-core-008__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "prompt": "Paper-Fu COMPLIMENTARY FRUIT CUP. ONE tiny ivory paper fruit cup contains TWO geometric warm-peach folded paper wedges and ONE slate-teal folded leaf. Its peeled silver/ivory foil lid doubles as a tiny immaculate drip tray beside it, along with ONE neatly folded used cleaning cloth. Quiet office refreshment joke, inviting simple tactile shapes. No writing, branded label, face, actor, hands, bandages, navy tin, practice sleeve, office trays or unrelated reference objects. True transparent alpha, clear margins, local material-overlap shadows only; no background/floor/halo. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ffa7d649-abf2-4444-9107-e47acdc13a0b.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Actual dark composite shows broad white/gray haze; replaced for independent review.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

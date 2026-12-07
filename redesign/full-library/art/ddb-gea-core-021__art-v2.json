@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-021",
+  "name": "Scene-Change Clapperboard",
+  "category": "Gear",
+  "file": "ddb-gea-core-021__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu SCENE-CHANGE CLAPPERBOARD. ONE blank ivory/slate-teal paper clapperboard with a small rust hinge snaps between TWO miniature pop-up paper office sets: one little filing shelf on a partially rolled teal felt floor mat, one little ivory desk on the newly exposed second ivory mat. Mats are tiny functional scene props contained within the still life, not a broad decorative platform. Exactly TWO loose blank script sheets drop toward a small tray while one sheet corner curls underneath. No clapperboard stripes, written scene numbers, labels, UI, actors or surrounding room. Props only, no character, face, human hand, flesh limb or operator. Clear transparent margins around every object and all inner openings. Genuine alpha, no background room, cloud haze or decorative display slab. Deep local overlap shadows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0288f081-053c-4e06-abe4-77fc7f341898.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Blank hinged clapperboard divides two small office sets on functional rolled mats, two script sheets and receiving tray. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-021-v2_ddb-gea-core-022-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

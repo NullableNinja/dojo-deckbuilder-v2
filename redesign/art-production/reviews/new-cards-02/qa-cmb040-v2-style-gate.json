@@ -1,0 +1,195 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "result": "pass",
+  "candidate": {
+    "catalogId": "DDB-CMB-CORE-040",
+    "name": "Rope-a-Dope-a-Dojo",
+    "file": "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+    "filename": "ddb-cmb-core-040__art-v2.png",
+    "version": 2,
+    "rawSha256": "5755f75d20b00e765625d462b6e0298d3e8c839496df7d74de2401d541b733d9",
+    "result": "pass",
+    "visuallyInspected": true,
+    "inspectedAt": "2026-12-07T21:09:24.764882+00:00",
+    "findings": [
+      "Direct old002/old007 full-scene and normalized feature comparisons preserve Bob angular cheek/chin, swept cut-paper brown hair, white/iris eyes and restrained expression. Broad adult chest/shoulders and normal head/body relationship remain; no rounded toy/chibi conversion.",
+      "Rust gi has sharply layered collar/shoulder/cuff planes, substantial local overlap depth, ivory belt and faceted navy trousers; warm matte paper skin and felt grain align with the old scenes.",
+      "Native light/dark hand details show a connected relaxed folder-feed wrist with plausible fingers/thumb occlusion behind the folder; padded punch glove joins naturally to the extended forearm with a credible glove-thumb form and adult scale. Exactly two arms and two crossed/leaning legs remain coherent.",
+      "Soft physical ring ropes, one used folder, tiny corner shredder and dummy match the intended scene. Both actual composites are clear, fully framed and free of ghost cloud/checkerboard/unrelated reference props. This is a pass for this exact new scene, not blanket Bob approval."
+    ],
+    "checks": {
+      "materialAndCast": "pass",
+      "anatomy": "pass or not applicable as described",
+      "transparentIsolation": "pass",
+      "fullFraming": "pass",
+      "significantUnintendedProps": "pass"
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-light.png",
+      "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-dark.png",
+      "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-pair.png",
+      "full-scenes-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-light.png",
+      "face-details-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-light.png",
+      "native-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-light.png",
+      "full-scenes-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-dark.png",
+      "face-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-dark.png",
+      "native-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-dark.png"
+    },
+    "technicalEvidence": {
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPixels": 571876,
+      "partialAlphaPixels": 998206,
+      "alphaBBoxes": {
+        "1": [
+          0,
+          16,
+          1448,
+          1086
+        ],
+        "8": [
+          10,
+          18,
+          1437,
+          1071
+        ],
+        "32": [
+          10,
+          19,
+          1436,
+          1070
+        ],
+        "128": [
+          10,
+          19,
+          1436,
+          1070
+        ],
+        "255": [
+          15,
+          21,
+          1432,
+          1069
+        ]
+      }
+    },
+    "inspectionBasis": "Opened target light/dark pair, direct old002/old007/target full-scene comparison on both themes, both normalized face/hair details and both native hand details. Old approved card scenes are primary; no approval from master or metadata."
+  },
+  "primaryReferences": [
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            26,
+            1387,
+            1073
+          ],
+          "32": [
+            67,
+            26,
+            1385,
+            1071
+          ],
+          "128": [
+            68,
+            27,
+            1384,
+            1070
+          ],
+          "255": [
+            69,
+            29,
+            1383,
+            1049
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            4,
+            1442,
+            1083
+          ],
+          "32": [
+            21,
+            6,
+            1441,
+            1082
+          ],
+          "128": [
+            21,
+            7,
+            1440,
+            1080
+          ],
+          "255": [
+            25,
+            16,
+            1412,
+            1053
+          ]
+        }
+      }
+    }
+  ],
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "masterRole": "Not primary approval evidence; actual old002 and old007 scenes directly compared.",
+  "scope": "This exact CMB040 raw only; every other Bob scene still requires its own independent visual review."
+}

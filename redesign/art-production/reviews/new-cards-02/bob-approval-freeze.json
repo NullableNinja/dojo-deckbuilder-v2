@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-12-07T20:51:53.524255+00:00",
+  "userInstruction": "Hold Bob candidate approvals pending parent correction using earlier approved CARD SCENE Bob, not just master. Continue non-Bob reviews. No globals.",
+  "scope": "All recent/future Bob candidate approvals remain on hold until parent supplies corrections grounded in approved card scenes. Earlier approved card scenes are comparison references; no historical/global acceptance record changed.",
+  "candidates": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "name": "Paperwork and Pain",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+      "filename": "ddb-cmb-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v2.png",
+      "filename": "ddb-cmb-core-033__art-v2.png",
+      "version": 2,
+      "rawSha256": "4b1e0bdc69b41ac3bc0fc37b6adbc39e7112cbccafaf2ffac7e3f64f6189ca60",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "name": "Pocket Snack Tactics",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v2.png",
+      "filename": "ddb-cmb-core-034__art-v2.png",
+      "version": 2,
+      "rawSha256": "9d4ddf5beb582b52601b2b64a89c9f1e694aab664e5dd9977a83a10887bc7085",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "name": "Purchase Order of Pain",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v2.png",
+      "filename": "ddb-cmb-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "19089d94dd598dc9392047c8ac4774512adb0e2bde4194f0e1c0c2c552788d36",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "name": "Caution: Wet Floor",
+      "file": "redesign/full-library/art/ddb-rit-core-001__art-v2.png",
+      "filename": "ddb-rit-core-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "c9986dc05434a6311a1907709243e03c357f6339a6e9b1f4bcfa655066816957",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison"
+    }
+  ],
+  "pilotException": {
+    "catalogId": "DDB-CMB-CORE-032",
+    "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+    "version": 3,
+    "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+    "result": "pass",
+    "report": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
+    "scope": "This exact corrected pilot only; no other candidate accepted."
+  },
+  "updatedAt": "2026-12-07T20:58:17.062363+00:00"
+}

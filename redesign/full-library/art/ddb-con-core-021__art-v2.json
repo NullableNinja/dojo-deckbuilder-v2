@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-021",
+  "name": "Paper-Edge Foam Finger",
+  "category": "Consumable",
+  "file": "ddb-con-core-021__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-08b4b1c5-654d-4c70-9ae8-67c230eb8b62.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Empty rust foam-finger prop points at the low corner of the square paper practice pad; ivory edge seam catches one gray fiber. It is visibly an unworn foam prop, with a hollow cuff and layered paper construction. No human hand/arm is attached, so human wrist/thumb anatomy is not implicated. Both composites have clear isolation, complete cuff and pad corners, and no unrelated material-reference props or text.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-021, Paper-Edge Foam Finger (metadata only, no rendered name).\nPrimary request: A large rust foam finger built from layered paper points decisively at the low corner of a square practice pad. Its ivory outer seam is visibly crisp enough to snag one loose gray fiber; no hand or arm wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nOne oversized rust sports foam finger is built from thick angular layers of cardstock with a restrained felt surface and a sharply cut ivory outer seam. It points diagonally downward at the LOW corner of exactly ONE compact square slate-teal practice pad. The sharp ivory edge snags exactly ONE loose gray fiber at that corner. The foam finger is an EMPTY COSTUME PROP: its open wrist cavity is visible and no human hand or arm wears it. Its silhouette has ONE extended pointing index, three folded finger shapes and one anatomically plausible thumb on the same side, no extra fingers. No face, lettering, number-one mark, digits, eyes, human skin or human body. No filing trays, rulers, folder, hardware, other glove or floor; only foam finger, square pad, tiny fiber. Generous clear transparent margin on all sides.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A large rust foam finger built from layered paper points decisively at the low corner of a square practice pad. Its ivory outer seam is visibly crisp enough to snag one loose gray fiber; no hand or arm wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "99C13E5293ECD76C906A3BBDF8B64D2A12475865CE3E9BDABA41B1ED51AD3506",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-021-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-021",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

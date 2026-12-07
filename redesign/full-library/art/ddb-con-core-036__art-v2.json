@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-036",
+  "name": "Muscle Relaxant",
+  "category": "Consumable",
+  "file": "ddb-con-core-036__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-39c36792-0426-40a1-ad8a-7ca213967470.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One ivory paper capsule sits beside a deck topped by a padded rust paper-fist card; exactly three teal cushions stack in front. The fist has obviously constructed block digits and no flesh or attached human arm. Cushions preserve angular folded corners and muted paper/felt material. Both composites retain complete capsule/deck/cushion framing and clean isolation, with no ghost cloud, checkerboard, stage or unrelated reference props.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-036, Muscle Relaxant (metadata only, render no name).\nPrimary request: An ivory pill-shaped paper capsule rests beside a padded fist card carefully tucked onto the top of a deck. Three relaxed teal cushions stack in front, their soft folded corners contrasting with the deferred fist. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE ivory pill-shaped capsule made from folded paper lies beside ONE compact card deck. On the very TOP of the deck is exactly ONE padded fist card, a rectangular ivory/slate card bearing a tactile raised folded-paper fist shape, tucked carefully onto the stack. In front of the deck stand exactly THREE relaxed TEAL cushions stacked one upon the next, soft folded corners made from cardstock with a touch of felt, not shiny toys or plush pillows. The fist is a paper motif on its card, not a human limb or disembodied real hand. Only pill capsule, deck with fist card on top, and three cushions. No pharmacy label, text, symbols, trays, folders, ruler, reference glove, coins, hardware, brass strips or people. Strong local shadows and generous transparent margin.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "An ivory pill-shaped paper capsule rests beside a padded fist card carefully tucked onto the top of a deck. Three relaxed teal cushions stack in front, their soft folded corners contrasting with the deferred fist. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "863E1CC86A6F183F1DE3399304020B2679A15C1975F6BA4BCD23BC69D3E712A8",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-036-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-036",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-022",
+  "name": "Fortune Cookie",
+  "category": "Consumable",
+  "file": "ddb-con-core-022__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3bb3665a-5b4a-4bc1-8098-0bbc487f21cb.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Two fortune-cookie halves rest on a folded charcoal card; one continuous ivory slip ends in a folded fist and the second in a shield, with a small brass coin below the smaller half. The fist is the explicitly requested paper-slip symbol, not a disconnected human limb. Muted folded cardstock and local shadows match the reference; both composites show complete framing and clear background without unrelated props or writing.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-022, Fortune Cookie (metadata only, no rendered name).\nPrimary request: A split ivory fortune cookie balances on a folded charcoal deck card. One blank slip curls into a little fist and the other into a shield, while a tiny brass coin waits beneath the mismatched half. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE ivory fortune cookie split into TWO mismatched angular halves, balanced on ONE folded charcoal rectangular deck card. From the split emerge exactly TWO blank ivory paper slips: the first is folded and curled into a small abstract FIST-shaped paper silhouette, the second into a small SHIELD-shaped folded-paper silhouette. These are visibly integral curled ends of blank paper strips, symbolic papercraft objects with no skin or human arm, not separate human hands or armor. ONE tiny plain brass coin is partly visible beneath the smaller cookie half. Keep the fist curl simple and legible with a folded thumb across folded knuckle planes and no extra appendages. No writing, tray, folder, ruler, gloves, machinery, fasteners, brass strips or extra cards. Clear alpha and local shadows only, generous unclipped margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A split ivory fortune cookie balances on a folded charcoal deck card. One blank slip curls into a little fist and the other into a shield, while a tiny brass coin waits beneath the mismatched half. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "A4AA2A57559F1F833AAE8C501FCFCC906578154707D3873FC9F0633076EF109B",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-022-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-022",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

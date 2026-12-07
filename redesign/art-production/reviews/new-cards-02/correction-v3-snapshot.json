@@ -1,0 +1,124 @@
+{
+  "createdAt": "2026-12-07T20:45:55.059415+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions; saved RGB proof files are actual alpha composites. Pair is a LANCZOS viewing resize only. No creative pixel repair or raw/alpha mutation. Hidden RGB at alpha zero is not evidence of haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-con-core-020__art-v3.png",
+      "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 828475,
+        "partialAlphaPixels": 743222,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            31,
+            1448,
+            1086
+          ],
+          "8": [
+            52,
+            76,
+            1386,
+            1015
+          ],
+          "32": [
+            54,
+            77,
+            1386,
+            1014
+          ],
+          "128": [
+            54,
+            77,
+            1385,
+            1014
+          ],
+          "255": [
+            56,
+            86,
+            1384,
+            1005
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-020",
+      "version": 3,
+      "filename": "ddb-con-core-020__art-v3.png",
+      "name": "Fine-Print Fortune Cookie",
+      "productionPrompt": "Use case: background-extraction. Edit this EXACT fortune-cookie illustration. Remove the visible pale gray/white fringe and hazy halo outside the cookie, especially the upper manila folds and left silhouette, and outside the blank long slip/deck. Give every empty-space region REAL transparent alpha with clean paper edges, not a painted checkerboard or solid background. Preserve the EXACT angular cookie, ONE blank exception slip, small paper deck with two slate end cards, layout, relative proportions, tactile grain and all local overlap shadows ON the objects. No added props, no new marks or writing, no changed folds, no restaging. Entire retained composition stays inside the same landscape canvas.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-026__art-v3.png",
+      "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1189574,
+        "partialAlphaPixels": 382192,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1404,
+            1062
+          ],
+          "8": [
+            433,
+            31,
+            1040,
+            1047
+          ],
+          "32": [
+            433,
+            32,
+            1040,
+            1047
+          ],
+          "128": [
+            434,
+            32,
+            1039,
+            1046
+          ],
+          "255": [
+            435,
+            38,
+            1034,
+            1045
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-026",
+      "version": 3,
+      "filename": "ddb-con-core-026__art-v3.png",
+      "name": "Herbal Carbon Tea",
+      "productionPrompt": "Use case: precise-object-edit. Edit this EXACT Herbal Carbon Tea illustration. REMOVE the entire large inherited organizer on the LEFT: both stacked filing trays, big rust folder, ivory support legs and all loose stacked sheets. They are unrelated reference contamination. Retain ONLY the exact charcoal tea cup on its small manila stain tray at right, ONE circular dark paper stain beneath cup, one physical narrow ivory steam ribbon, the ivory/rust meditation fan, and the SINGLE EMPTY navy discard basket just behind cup. Preserve these retained objects' exact style, shape, texture, colors, material shading and relative relationship. Recenter this smaller retained cup/fan/basket/tray group within the same landscape canvas so the tea is the focal point, without adding or redesigning props. No extra forms, organizer, folder, paper pile, human or lettering. True transparent alpha everywhere outside actual props, no backdrop, haze, floor or stage.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

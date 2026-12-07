@@ -1,0 +1,479 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "updatedAt": "2026-12-07T21:04:28.418996+00:00",
+  "reviewComplete": true,
+  "batch": "Supplied non-Bob integration queue",
+  "rendererMethod": "Pillow alpha_composite: untouched raw RGBA over opaque #f4f0e6 and #16232d at native size, saved RGB proofs. Pair is a LANCZOS viewing resize only. No creative repair.",
+  "summary": {
+    "reviewed": 6,
+    "pass": 6,
+    "hold": 0,
+    "newVisualReviews": 3,
+    "priorVisualPassesReusedAfterHashVerification": 3,
+    "excludedBobCandidates": 1
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-031",
+      "name": "Panic Into Purpose",
+      "file": "redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+      "filename": "ddb-cmb-core-031__art-v2.png",
+      "version": 2,
+      "rawSha256": "07a61108b0d5cc441e087e73744bc661ad59bd663c1b63a18400354e2a183da8",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:04:28.418996+00:00",
+      "findings": [
+        "Alice retains her approved adult face, brown skin, curled hair silhouette, white-and-iris eyes and ivory/slate/rust folded gi. Two attached forearms end in credible crumpled-note grips; native light/dark hand details show continuous wrists and plausible partially occluded digits.",
+        "Locked tiny shredder, two worry notes, fresh blank pages, short protective paper wall and dummy are readable, with no brass currency. Actual light/dark composites show complete framing, crisp tactile paper/felt layers and clear isolation without ghost cloud, checkerboard or unrelated reference furniture."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-pair.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 705089,
+        "partialAlphaPixels": 866107,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1434,
+            1086
+          ],
+          "8": [
+            60,
+            9,
+            1343,
+            1080
+          ],
+          "32": [
+            60,
+            9,
+            1342,
+            1080
+          ],
+          "128": [
+            61,
+            10,
+            1342,
+            1079
+          ],
+          "255": [
+            62,
+            15,
+            1341,
+            1070
+          ]
+        }
+      },
+      "checks": {
+        "identityAndMaterial": "pass",
+        "handsAndConnectedLimbs": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "inspectionBasis": "Individually opened actual light/dark composites; both native hand details also opened for each Alice scene. Saved RGBA composites are the renderer evidence, no metadata-only visual approval."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-035",
+      "name": "Pointy End Forward",
+      "file": "redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+      "filename": "ddb-cmb-core-035__art-v2.png",
+      "version": 2,
+      "rawSha256": "ffc7f1fa06cd5d64fcdf5232b9cbe3875e3e9cdac567f18a7c1989e5b8258049",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:04:28.418996+00:00",
+      "findings": [
+        "Alice retains adult scale, identity, white/iris eyes, restrained expression and angular gi/trouser construction. Native hand details show one credible neutral-wrist letter-opener grip and a continuous supporting palm against the paper target; no disconnected or reversed hand.",
+        "One intact folded manila panel falls while adjacent target panels remain; dummy round punched eyes and bent red strip mouth remain intact. Both actual composites have complete prop/actor framing, muted tactile material and clean isolation without haze, checkerboard, writing or injury imagery."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-pair.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 843779,
+        "partialAlphaPixels": 727274,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1438,
+            1086
+          ],
+          "8": [
+            43,
+            13,
+            1340,
+            1073
+          ],
+          "32": [
+            43,
+            13,
+            1339,
+            1072
+          ],
+          "128": [
+            44,
+            14,
+            1339,
+            1072
+          ],
+          "255": [
+            49,
+            15,
+            1338,
+            1070
+          ]
+        }
+      },
+      "checks": {
+        "identityAndMaterial": "pass",
+        "handsAndConnectedLimbs": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "inspectionBasis": "Individually opened actual light/dark composites; both native hand details also opened for each Alice scene. Saved RGBA composites are the renderer evidence, no metadata-only visual approval."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "file": "redesign/full-library/art/ddb-con-core-039__art-v3.png",
+      "filename": "ddb-con-core-039__art-v3.png",
+      "version": 3,
+      "rawSha256": "83e4e979ef6b2ee3855c032fc8bd198314bbfc7bc20a5f1a3e2f3618b76c22ef",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:04:28.418996+00:00",
+      "findings": [
+        "Actual light/dark composites show substantial transparent clearance above the raised lid tip and below the bottle base, resolving the frame-contact hold. Entire grouping is smaller and centered with clear margins on every side.",
+        "Rust shaker, two distinct paper-fist appointment cards, two blank overflow cards and crooked navy/brass clip remain intact and proportionate, with consistent angular paper/felt material. No new actor, unrelated props, haze, checkerboard or display stage."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1095238,
+        "partialAlphaPixels": 476575,
+        "alphaBBoxes": {
+          "1": [
+            27,
+            68,
+            1384,
+            1086
+          ],
+          "8": [
+            255,
+            117,
+            1171,
+            954
+          ],
+          "32": [
+            255,
+            118,
+            1170,
+            947
+          ],
+          "128": [
+            256,
+            118,
+            1170,
+            939
+          ],
+          "255": [
+            257,
+            120,
+            1169,
+            924
+          ]
+        }
+      },
+      "checks": {
+        "identityAndMaterial": "pass",
+        "handsAndConnectedLimbs": "not-applicable: paper-fist props only",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "inspectionBasis": "Individually opened actual light/dark composites; both native hand details also opened for each Alice scene. Saved RGBA composites are the renderer evidence, no metadata-only visual approval.",
+      "supersedesHeldRawVersion": 2
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "file": "redesign/full-library/art/ddb-con-core-020__art-v3.png",
+      "filename": "ddb-con-core-020__art-v3.png",
+      "version": 3,
+      "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.563875+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "Native light/dark edge details show a clean upper-left cookie silhouette and tips, with no visible diffuse pale fringe/halo beyond the cut-paper edge. Full composites also show clear space around the long slip and deck, without checkerboard residue or ghost cloud.",
+        "Angular cookie, exactly one long blank ivory slip, and one ivory deck capped by two slate cards retain the established composition and muted tactile paper material. All object boundaries remain fully inside the frame; no extra props or cast."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-pair.png",
+        "nativeEdgeDetailLight": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-edge-detail-light.png",
+        "nativeEdgeDetailDark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-edge-detail-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 828475,
+        "partialAlphaPixels": 743222,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            31,
+            1448,
+            1086
+          ],
+          "8": [
+            52,
+            76,
+            1386,
+            1015
+          ],
+          "32": [
+            54,
+            77,
+            1386,
+            1014
+          ],
+          "128": [
+            54,
+            77,
+            1385,
+            1014
+          ],
+          "255": [
+            56,
+            86,
+            1384,
+            1005
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      },
+      "supersedesHeldRawVersion": 2,
+      "originReport": "redesign/art-production/reviews/new-cards-02/correction-v3-results.json",
+      "reviewReuse": "Previous actual independent visual pass reused with freshly verified unchanged raw hash; no new metadata-derived approval."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "file": "redesign/full-library/art/ddb-con-core-026__art-v3.png",
+      "filename": "ddb-con-core-026__art-v3.png",
+      "version": 3,
+      "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.568234+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "The unrelated left organizer, rust folder, support risers and loose sheets are absent. The retained group contains only the charcoal cup on its small manila tray, one circular dark paper stain, one narrow ivory paper steam ribbon, the ivory/rust fan and one empty navy discard basket.",
+        "Group is recentered with complete fan/tray edges and consistent angular cardstock/felt material. Both actual composites show clear outer isolation without haze, checkerboard, floor stage or new props. Previous prop-contamination blocker is resolved."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1189574,
+        "partialAlphaPixels": 382192,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1404,
+            1062
+          ],
+          "8": [
+            433,
+            31,
+            1040,
+            1047
+          ],
+          "32": [
+            433,
+            32,
+            1040,
+            1047
+          ],
+          "128": [
+            434,
+            32,
+            1039,
+            1046
+          ],
+          "255": [
+            435,
+            38,
+            1034,
+            1045
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      },
+      "supersedesHeldRawVersion": 2,
+      "originReport": "redesign/art-production/reviews/new-cards-02/correction-v3-results.json",
+      "reviewReuse": "Previous actual independent visual pass reused with freshly verified unchanged raw hash; no new metadata-derived approval."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flamb\u00e9 Plum Wine",
+      "file": "redesign/full-library/art/ddb-con-core-042__art-v3.png",
+      "filename": "ddb-con-core-042__art-v3.png",
+      "version": 3,
+      "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.392490+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "The full navy bottle and tan cork are absent. One small standalone navy stopper lies sideways with its end pressing the single crease in the hollow ivory sleeve; cup, single orange paper flame and plum paperweight retain their established material/identity.",
+        "Both individually opened actual light/dark composites show consistent angular paper/felt rendering, clear isolation and generous complete framing. Sleeve is empty cardboard, not a limb; no unrelated props, checker residue, ghost cloud, stage or writing."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1121522,
+        "partialAlphaPixels": 450385,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1392,
+            1086
+          ],
+          "8": [
+            151,
+            404,
+            1317,
+            957
+          ],
+          "32": [
+            152,
+            404,
+            1317,
+            957
+          ],
+          "128": [
+            152,
+            405,
+            1316,
+            956
+          ],
+          "255": [
+            153,
+            417,
+            1315,
+            953
+          ]
+        }
+      },
+      "supersedesHeldRawVersion": 2,
+      "originReport": "redesign/art-production/reviews/new-cards-02/con042-v3-recheck-results.json",
+      "reviewReuse": "Previous actual independent visual pass reused with freshly verified unchanged raw hash; no new metadata-derived approval."
+    }
+  ],
+  "excludedBobCandidates": [
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v2.png",
+      "version": 2,
+      "rawSha256": "4b1e0bdc69b41ac3bc0fc37b6adbc39e7112cbccafaf2ffac7e3f64f6189ca60",
+      "result": "hold",
+      "reason": "Actual CMB033v2 contains Bob. Under current Bob approval freeze despite being listed in non-Bob queue; not accepted by this report."
+    }
+  ],
+  "scope": "All writes remain in reviewer02 exclusive folder. No global metadata/ledger, raw/sidecar/card/mechanics/Git edits. Earlier result files not rewritten.",
+  "blockers": []
+}

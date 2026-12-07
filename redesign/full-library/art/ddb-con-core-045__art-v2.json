@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-045",
+  "name": "Receipt-Printer Ribbon",
+  "category": "Consumable",
+  "file": "ddb-con-core-045__art-v2.png",
+  "artBrief": "A narrow charcoal printer ribbon loops around one battered blank folder-shield, pulling a long empty ivory receipt from a tiny navy printer. One clearly cut paper notch marks inspection damage, no digits, writing, UI or people. Heavy contact shadows.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only; never write title: Receipt-Printer Ribbon. Exact current art brief: A narrow charcoal printer ribbon loops around one battered blank folder-shield, pulling a long empty ivory receipt from a tiny navy printer. One clearly cut paper notch marks inspection damage, no digits, writing, UI or people. Heavy contact shadows. The tiny printer has no display, buttons with glyphs, labels or printed receipt lines. Exactly one long completely blank ivory receipt is being pulled by one narrow charcoal ribbon looping a single blank folder-shield, which has exactly one clearly cut edge notch. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No people, human faces, anatomical limbs or disembodied human hands. Any explicitly requested practice-fist prop must be an obviously faceted paper block, never flesh or human digits. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-62de13e5-47d1-4f50-bfc6-2539034da97d.png",
+  "sourceSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+  "rawSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-62de13e5-47d1-4f50-bfc6-2539034da97d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: One narrow charcoal ribbon visibly loops around a single battered blank folder-shield and into the tiny navy printer, which releases one long blank ivory receipt. Exactly one deliberate edge notch is visible on the shield. Printer/ribbon/receipt relationships remain continuous, with restrained tactile material. Both composites preserve complete receipt curl, ribbon and shield framing and clear isolation; no printed text, glyph controls, unrelated furniture or cast.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      0,
+      0,
+      1438,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        167,
+        76,
+        1270,
+        1037
+      ],
+      "8": [
+        169,
+        79,
+        1266,
+        1034
+      ],
+      "32": [
+        170,
+        79,
+        1265,
+        1034
+      ],
+      "128": [
+        170,
+        80,
+        1264,
+        1033
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        1
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 0,
+      "top": 0,
+      "right": 10,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 169,
+      "top": 79,
+      "right": 182,
+      "bottom": 52
+    },
+    "fullyTransparentPixelFraction": 0.5739942309453313,
+    "alphaOnePixelCount": 14044,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:37:01.017763+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-045-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-045"
+}

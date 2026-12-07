@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-040",
+  "name": "Overtime Espresso",
+  "category": "Consumable",
+  "file": "ddb-con-core-040__art-v2.png",
+  "artBrief": "A very small navy espresso cup supports an improbably tall ivory crema spiral. One clean card rides the saucer now, another peeks from a rust outgoing envelope, and a single dark paper drop stains the napkin as the price. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Card identity for subject only, do not write it: Overtime Espresso. Exact current art brief: A very small navy espresso cup supports an improbably tall ivory crema spiral. One clean card rides the saucer now, another peeks from a rust outgoing envelope, and a single dark paper drop stains the napkin as the price. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth, matte ivory/slate-teal/rust/navy, modest brass only where specified. Strong LOCAL contact and overlap shadows, crisp layered edges; no global backdrop shadow. Landscape 4:3, requested native 1536x1152, subject centered with at least 7 percent genuinely transparent margins on ALL sides; every object fully contained. Genuine transparent alpha including spaces between objects. No background color, haze, gray cloud, floor, ground plane, display stage or vignette. No words, lettering, digits, UI, card frame, labels, logo or watermark. No actors, human limbs, fingers, faces or body parts. Only props in the brief; do not import the reference's bandages, navy tin, practice sleeve, unrelated trays, rulers or folders. Any explicitly requested pad, sleeve, tray or cushion is a small physical prop, never a broad display base. Preserve the precise object counts and physical relationships in the brief; quietly absurd adult office papercraft comedy.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-67df6eb8-d769-42ea-9259-55080ede81e6.png",
+  "sourceSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+  "rawSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-67df6eb8-d769-42ea-9259-55080ede81e6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: Small navy espresso cup and saucer support one tall sculpted ivory crema spiral; one blank card rides the saucer and another peeks from the rust envelope, with one charcoal paper drop on the napkin. All components retain folded cardstock/felt construction; the spiral is a physical object rather than smoke. Both composites show complete tips, napkin and envelope, clear transparent outer space and no writing, HUD, stage or inherited reference furniture. Narrow teal trim remains subordinate to the blank paper props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      0,
+      18,
+      1420,
+      1086
+    ],
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 0,
+      "top": 18,
+      "right": 28,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaThresholdBounds": {
+      "1": [
+        210,
+        25,
+        1119,
+        1078
+      ],
+      "8": [
+        212,
+        27,
+        1116,
+        1075
+      ],
+      "32": [
+        212,
+        27,
+        1116,
+        1075
+      ],
+      "128": [
+        213,
+        28,
+        1115,
+        1074
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 212,
+      "top": 27,
+      "right": 332,
+      "bottom": 11
+    },
+    "fullyTransparentPixelFraction": 0.6593504217412981,
+    "alphaOnePixelCount": 8298,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:32:24.074590+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-040-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-040"
+}

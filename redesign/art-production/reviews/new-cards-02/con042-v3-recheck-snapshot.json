@@ -1,0 +1,66 @@
+{
+  "createdAt": "2026-12-07T20:48:27.192995+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched native-resolution raw RGBA onto opaque #f4f0e6 / #16232d, saved as RGB proofs. Pair is a LANCZOS viewing resize. No raw pixel/alpha repair. Hidden alpha-zero RGB is not haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-con-core-042__art-v3.png",
+      "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1121522,
+        "partialAlphaPixels": 450385,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1392,
+            1086
+          ],
+          "8": [
+            151,
+            404,
+            1317,
+            957
+          ],
+          "32": [
+            152,
+            404,
+            1317,
+            957
+          ],
+          "128": [
+            152,
+            405,
+            1316,
+            956
+          ],
+          "255": [
+            153,
+            417,
+            1315,
+            953
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-042",
+      "filename": "ddb-con-core-042__art-v3.png",
+      "version": 3,
+      "name": "Flamb\u00e9 Plum Wine",
+      "brief": "A tiny rust plum-wine cup burns with one folded orange paper flame. Across from it, a navy bottle cork presses a single hard crease into an opposing ivory sleeve, while a plum-shaped paperweight steadies the cup. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: precise-object-edit. Edit the supplied Paper-Fu raw master. Preserve the exact rust wine cup, single folded orange paper flame, plum-shaped paperweight, empty ivory cardboard practice sleeve, tactile angular layered cut-cardstock material, local shadows and muted palette. Make ONLY this content correction: DELETE the entire navy wine BOTTLE and its tan cork. Replace that bottle with ONE small standalone NAVY bottle-cork-shaped stopper, placed sideways so its end physically presses a single hard crease into the ivory sleeve. There must be NO bottle, neck, opening, label or tan cork left. Keep the other listed objects, their clear silhouettes and identities; do not introduce people, hands, arms, rulers, trays, extra props or text. The sleeve must remain an empty rolled cardboard prop, never a limb. Keep generous genuinely transparent clear margins on every side and genuine transparent alpha around and between objects. No background, floor, hazy halo or display stage. Maintain landscape4:3 composition and strong LOCAL overlap/contact shadows. This image remains an illustration only with no lettering, numbers, frame or UI.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

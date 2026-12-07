@@ -1,0 +1,69 @@
+{
+  "validatedAt": "2026-12-07T20:49:59.440359+00:00",
+  "cards": [
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "filename": "ddb-con-core-042__art-v3.png",
+      "version": 3,
+      "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "filename": "ddb-con-core-054__art-v2.png",
+      "version": 2,
+      "rawSha256": "eb331ab1c784f6455f5f384c8b6627af108f08b7f6eaf06c2a24ee21ec29f2bc",
+      "result": "hold",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "filename": "ddb-con-core-055__art-v2.png",
+      "version": 2,
+      "rawSha256": "5cfd6068f3183bb04a0a52e45d8839c54d5ecf9cdc535a0af5dc6137f152c71e",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "filename": "ddb-con-core-056__art-v2.png",
+      "version": 2,
+      "rawSha256": "d23fb017ccd48021860c76bd9c3cf626707cee11131b16e9ce83a10932071260",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "filename": "ddb-con-core-057__art-v2.png",
+      "version": 2,
+      "rawSha256": "2ea1aad65124bbbd684f90b38c21f78ac50e05577ad63a727e512f55d47deae7",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "filename": "ddb-con-core-058__art-v2.png",
+      "version": 2,
+      "rawSha256": "98aa4bec0810d9c3d12274be3566473d8a92af8b5c21833b4de6d2218e7ec9a3",
+      "result": "hold",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "filename": "ddb-con-core-059__art-v2.png",
+      "version": 2,
+      "rawSha256": "c22e890d58630c4ab0805c835128ff81504c83a58bd0f141b128744e490e8c29",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    }
+  ],
+  "allSevenRawHashesAndProofPathsVerified": true
+}

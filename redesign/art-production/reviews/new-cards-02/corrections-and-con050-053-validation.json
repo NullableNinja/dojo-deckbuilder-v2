@@ -1,0 +1,60 @@
+{
+  "validatedAt": "2026-12-07T20:48:01.600469+00:00",
+  "cards": [
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "filename": "ddb-con-core-020__art-v3.png",
+      "version": 3,
+      "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "filename": "ddb-con-core-026__art-v3.png",
+      "version": 3,
+      "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "filename": "ddb-con-core-050__art-v2.png",
+      "version": 2,
+      "rawSha256": "b0eda0b058a9b833bd79812f3314b92c8eb0712b9ba3b5d69612ffa4db2fea51",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "filename": "ddb-con-core-051__art-v2.png",
+      "version": 2,
+      "rawSha256": "58031eba2af02fa536f701ea47890a01f4ce022d926a28d3846faf649432219a",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "filename": "ddb-con-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "fcbd51d564da4faf53f0f9c4a5e76cdb520d97a58734c316c06962b75b0ee83e",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "filename": "ddb-con-core-053__art-v2.png",
+      "version": 2,
+      "rawSha256": "703cdc5f96edae21f5762583fc0c336498a694da9fb44e0bcf25fa6af622da53",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    }
+  ],
+  "allSixRawHashesAndProofPathsVerified": true
+}

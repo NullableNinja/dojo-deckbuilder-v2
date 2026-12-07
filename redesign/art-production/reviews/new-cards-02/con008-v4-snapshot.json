@@ -1,0 +1,55 @@
+{
+  "file": "redesign/full-library/art/ddb-con-core-008__art-v4.png",
+  "rawSha256": "83a346fc893058638025c19b9c0fb3b1da7f91e91889c408c948eec82e08c46b",
+  "proofs": {
+    "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-light.png",
+    "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-dark.png",
+    "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-pair.png"
+  },
+  "technical": {
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 1051424,
+    "partialAlphaPixels": 520286,
+    "alphaBBoxes": {
+      "1": [
+        73,
+        31,
+        1368,
+        1066
+      ],
+      "8": [
+        194,
+        126,
+        1261,
+        997
+      ],
+      "32": [
+        195,
+        126,
+        1260,
+        996
+      ],
+      "128": [
+        195,
+        127,
+        1260,
+        996
+      ],
+      "255": [
+        209,
+        129,
+        1239,
+        992
+      ]
+    }
+  },
+  "catalogId": "DDB-CON-CORE-008",
+  "status": "awaiting-visual-review"
+}

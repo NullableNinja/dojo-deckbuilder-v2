@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-017",
+  "name": "Portable Belt-Exam Bell",
+  "category": "Gear",
+  "file": "ddb-gea-core-017__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu PORTABLE BELT-EXAM BELL. One tiny brass-colored PAPER service bell hangs from a neatly looped ivory martial-arts belt, with one small rust clapper. Beside it exactly TWO plain blank congratulatory folders flip gently open, next to a miniature EMPTY slate-teal exam stool. A single short curled ivory paper strip implies the bell's vibration physically lifting the folders, no drawn sound rays. No congratulatory words, blackboard, people, writing, faces or extra bells. Props-only tactile cut-paper illustration, no characters, faces or physical human hands/limbs. True transparent alpha, clear margins, no background haze, floor slab or decorative display stage. Local material overlap shadows only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-93ccd03e-89e0-45b1-ac77-7519b3cfe48c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: One belt-mounted bell with rust clapper, two opening folders and empty exam stool; no sound lettering. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-017-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

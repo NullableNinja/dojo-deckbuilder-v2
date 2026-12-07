@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-035",
+  "name": "Solvent Muscle Ointment",
+  "category": "Consumable",
+  "file": "ddb-con-core-035__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9414d4b4-637c-4bce-96a3-276b99f03d02.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Ivory ointment tube visibly extrudes one translucent folded ribbon under the lifting clear laminate; exactly three navy shell tabs lie beside an intact manila folder. The translucent planes belong to the bounded sleeve/ribbon rather than background haze. Both composites show complete folder/sleeve tip/tube/tabs, dry material grain and clear isolation, with no unrelated reference tray/ruler/glove or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-035, Solvent Muscle Ointment (metadata only, render no name).\nPrimary request: A tiny ivory ointment tube extrudes a translucent paper ribbon beneath a clear laminate sleeve. The sleeve lifts away and three navy shell-like barrier tabs fall flat beside it, exposing an intact manila folder underneath. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE tiny blank ivory ointment tube extrudes ONE continuous translucent folded-vellum paper ribbon directly BENEATH a clear laminate sleeve. The sleeve is visibly peeling UP and AWAY to expose exactly ONE intact manila folder. Exactly THREE small NAVY SHELL-like barrier tabs have fallen FLAT beside the folder; count three distinct tabs, not folded upright shields. Show the material cause and effect through physical overlap: ribbon under lifted clear sheet, manila folder intact below, three collapsed tabs beside. Clear sleeve is transparent with crisp folded edges, not a fog or backdrop. No tray, ruler, glove, hardware, brass bars, coin, people, signs or extra papers. Entire contained group in transparent margins, no broad base or floor.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A tiny ivory ointment tube extrudes a translucent paper ribbon beneath a clear laminate sleeve. The sleeve lifts away and three navy shell-like barrier tabs fall flat beside it, exposing an intact manila folder underneath. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "76E674E52CD4F58FF49CFE521B5AB769B4804C15A3EE9BF24CB34F8B76F15725",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-035-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-035",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

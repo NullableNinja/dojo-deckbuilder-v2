@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-016",
+  "name": "Pocket Abacus of Pain",
+  "category": "Gear",
+  "file": "ddb-gea-core-016__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu POCKET ABACUS OF PAIN. A pocket-sized navy paper abacus with rust horizontal counting cords. Its beads are tiny ivory padded BOXING MITT props threaded in simple pairs; ONE unmatched miniature mitt sits separately at the far end of one row. Exactly TWO plain brass disks wait in a small collection trough underneath. Clearly miniature hollow padded equipment beads, never real severed fists or flesh fingers. No numbers or marked counter, no face. Deep tactile folds and humorous office accounting silhouette. Props-only tactile cut-paper illustration, no characters, faces or physical human hands/limbs. True transparent alpha, clear margins, no background haze, floor slab or decorative display stage. Local material overlap shadows only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6f2ba436-150e-44a1-aff0-3fa3173d1109.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Hollow padded mitt beads form pairs with one unmatched bead; two brass disks in trough, no real hands. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-015-v2_ddb-gea-core-016-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

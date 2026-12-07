@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-033",
+  "name": "Stapled Fortune Dumpling",
+  "category": "Consumable",
+  "file": "ddb-con-core-033__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-fb04608d-a862-4031-990c-0e2787d2874d.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One faceted ivory dumpling with a crimped seam is visibly fastened by one brass staple; it sits against an openly displayed blank folded card with a shield-like low point. Paper layers, subdued teal/ivory/brass and contact shadows match the reference. Both composites preserve full staple/dumpling/card boundaries and clean outer transparency, without backdrop, reference furniture, writing or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-033, Stapled Fortune Dumpling (metadata only, render no name).\nPrimary request: An ivory fortune dumpling has its paper wrapper fastened shut by one comically serious brass staple. A blank shield-fold card is openly displayed beneath it, and the dumpling's crimped seam follows the shield's low edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONLY ONE ivory folded-paper fortune dumpling with its crimped paper wrapper fastened shut by exactly ONE comically serious BRASS STAPLE. It sits on exactly ONE openly displayed blank shield-fold card, an ivory/slate folded-paper card with a distinct shield-shaped fold. Align the dumpling's crimped seam to the shield card's LOW edge. The staple has a credible continuous squared U-shape through the seam, not multiple brass bars, coins or extra fasteners. Dumpling construction is angular layered cardstock, not clay, dough or plush. No tray, folder, ruler, glove, eyes, face, human, plate, additional dumplings, text or symbols. Small compact subject with strong local shadows and plenty of transparent breathing room.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "An ivory fortune dumpling has its paper wrapper fastened shut by one comically serious brass staple. A blank shield-fold card is openly displayed beneath it, and the dumpling's crimped seam follows the shield's low edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "2C397DDEAFFFED43F3CD5D5FEA814272375DCDA330D08C892E2FA23BC3E1C741",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-033-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-033",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

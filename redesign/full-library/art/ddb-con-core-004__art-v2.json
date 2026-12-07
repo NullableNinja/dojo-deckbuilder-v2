@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-CON-CORE-004",
+  "name": "Carbon-Knuckle Boxing Gloves",
+  "category": "Consumable",
+  "file": "ddb-con-core-004__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu CARBON-KNUCKLE BOXING GLOVES. A matching PAIR of ivory boxing mitts made from padded carbon-paper envelopes rests knuckle-forward, both clearly hollow at the wrist openings. Rust piping forms conspicuously sharp folded envelope seams over the padded knuckles. A small dark charcoal transfer smudge marks a loose ivory paper swatch beneath one mitt, as though the glove carbon-copied the punch. Two actual padded equipment gloves with original paper material, no real hands inside, no flesh or physical arms. No words, numbers or faces. Props only, no person, face, human hand or flesh limb. Genuine transparent alpha, all props within clear margins; local overlap shadows only, no room, floor patch, haze or decorative display platform. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-79d7750f-98a4-4377-bc5f-3872fd5169a2.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Inherited unrelated filing trays, folder and marked ruler from material reference; pending v3 removes these and preserves gloves/smudged paper only.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "previousInspection": "Pending actual light/dark inspection"
+}

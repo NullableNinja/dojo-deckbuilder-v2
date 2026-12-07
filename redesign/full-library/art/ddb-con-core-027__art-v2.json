@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-027",
+  "name": "Ice Pack",
+  "category": "Consumable",
+  "file": "ddb-con-core-027__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Paper-Fu ICE PACK. ONE flat pale-blue folded-paper ice pack straddles one black toner stain and one curled rust burn mark on a single visibly HOLLOW ivory paper practice sleeve, not an actual arm. TWO separate damp ivory scraps peel loose beneath the pack. Objects rest on a small navy felt practice pad, exactly sized to the sleeve, a functional prop not a wide display base. Simple cold paper folds and rust/ink damage on the paper only. Props only, no actor, face, human hands or real limbs. Genuine transparent alpha, clear margins, local contact shadows only, no smoke, background cloud, floor patch or decorative felt platform. No words, digits, labels, card border or UI. Do not inherit unrelated reference objects. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-98d8aa4f-ae99-4528-b44c-f07217d665fe.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: One faceted pale-blue ice pack straddles black toner staining and a curled rust burn mark on an unmistakably hollow ivory practice sleeve. Exactly two damp ivory scraps peel out below the pack. The navy rest is compact and sized to the sleeve, functioning as the requested practice support. No real arm, hand or wearer appears. Both composites preserve complete sleeve openings, local paper shadows and clean background without haze, checkerboard or unrelated reference props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-027-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-027",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

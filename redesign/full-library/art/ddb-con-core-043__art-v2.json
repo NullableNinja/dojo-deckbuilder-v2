@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-043",
+  "name": "Toner Pocket Sand",
+  "category": "Consumable",
+  "file": "ddb-con-core-043__art-v2.png",
+  "artBrief": "A small slate pocket pouch spills charcoal toner grains onto a rust courier envelope, jamming its folded flap. One clean ivory bubble of protection curls from the pouch's turned-out lining; no person wears the pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only, do not write title: Toner Pocket Sand. Exact current art brief: A small slate pocket pouch spills charcoal toner grains onto a rust courier envelope, jamming its folded flap. One clean ivory bubble of protection curls from the pouch's turned-out lining; no person wears the pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. The one protection bubble is a compact curled ivory paper shell attached to the pouch lining; it must not become diffuse background smoke or a halo. Charcoal toner grains are physical tiny cut-paper grains, not airborne haze. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No actors, human limbs, fingers, faces or body parts. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-5e87552b-51f2-41fa-8b26-ccff22580996.png",
+  "sourceSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+  "rawSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-5e87552b-51f2-41fa-8b26-ccff22580996.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: One slate pocket pouch turns its ivory lining outward and spills charcoal paper toner grains over a rust courier envelope flap; one bounded ivory curl forms the protection bubble shape. No wearer, hand or body part is present. Both composites preserve full pouch/envelope/curl framing, crisp facets, tactile shadows and clean transparent outer space, with no ghost cloud, checkerboard, stage or imported reference props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      0,
+      19,
+      1428,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        105,
+        137,
+        1315,
+        946
+      ],
+      "8": [
+        107,
+        140,
+        1312,
+        943
+      ],
+      "32": [
+        107,
+        140,
+        1312,
+        943
+      ],
+      "128": [
+        108,
+        141,
+        1311,
+        942
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 0,
+      "top": 19,
+      "right": 20,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 107,
+      "top": 140,
+      "right": 136,
+      "bottom": 143
+    },
+    "fullyTransparentPixelFraction": 0.6151235462897958,
+    "alphaOnePixelCount": 6126,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:35:37.464632+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-043-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-043"
+}

@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-030",
+  "name": "Laminated Lunch Voucher",
+  "category": "Consumable",
+  "file": "ddb-con-core-030__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c200212b-00bf-454b-94ba-cf5cdb56e393.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Clear folded sleeve contains one blank manila voucher, brass clip and one blank ivory receipt; its loose end visibly bends around the requested small empty teal tray. Angular cut paper, restrained felt and local depth match the approved material reference. Light/dark composites show complete sleeve/tray/receipt framing, genuine clear outer space and no haze, checkerboard, unrelated organizer, writing or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-030, Laminated Lunch Voucher (metadata only, render no name).\nPrimary request: A clear-sleeved manila lunch voucher is clipped to one blank purchase receipt. The sleeve's loose end folds around a tiny opposing paper tray, as if the lunch redemption has inconveniently sealed someone else's folder. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nOnly one clear-sleeved plain manila voucher clipped to exactly one blank ivory purchase receipt, plus ONE tiny opposing paper tray. The receipt is narrow and rectangular, entirely blank without lines or numbers. A single continuous loose end of the clear folded vellum sleeve wraps tightly around that small opposing tray, sealing it inconveniently. Make the translucent folded planes and connection legible. A small plain clip attaches voucher to receipt. The tray is singular, compact and purpose-built, with no filing-folder tabs or stacked tiers. No inherited ruler, reference folder, glove, extra trays, coins or decorative hardware. Keep all props comfortably inside transparent margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A clear-sleeved manila lunch voucher is clipped to one blank purchase receipt. The sleeve's loose end folds around a tiny opposing paper tray, as if the lunch redemption has inconveniently sealed someone else's folder. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "BB5472C0CD6BAECC3690ED7CAA03BFF1A383C2CC411783CDE8FB6D782AA61C7F",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-030-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-030",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

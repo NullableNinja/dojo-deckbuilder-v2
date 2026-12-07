@@ -1,0 +1,92 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "con042-v3-recheck",
+  "updatedAt": "2026-12-07T20:49:59.392543+00:00",
+  "reviewComplete": true,
+  "scope": "Art only; separate later-queue report. All writes confined to reviews/new-cards-02/. Prior reports, global metadata/ledgers, raw images, sidecars, card JSON, mechanics and Git untouched.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched native-resolution raw RGBA onto opaque #f4f0e6 / #16232d, saved as RGB proofs. Pair is a LANCZOS viewing resize. No raw pixel/alpha repair. Hidden alpha-zero RGB is not haze.",
+  "summary": {
+    "reviewed": 1,
+    "pass": 1,
+    "hold": 0,
+    "pending": 0
+  },
+  "references": "Same approved material/cast references actually opened for the prior batches; see selection-snapshot.json and con050-053-dummy-reference.json. No old-library re-audit.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flamb\u00e9 Plum Wine",
+      "file": "redesign/full-library/art/ddb-con-core-042__art-v3.png",
+      "filename": "ddb-con-core-042__art-v3.png",
+      "version": 3,
+      "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:49:59.392490+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; compared visible rendering to approved material/cast references. Sidecar supplies intended context only, never approval. Harmless narrative/staging differences are not blockers.",
+      "findings": [
+        "The full navy bottle and tan cork are absent. One small standalone navy stopper lies sideways with its end pressing the single crease in the hollow ivory sleeve; cup, single orange paper flame and plum paperweight retain their established material/identity.",
+        "Both individually opened actual light/dark composites show consistent angular paper/felt rendering, clear isolation and generous complete framing. Sleeve is empty cardboard, not a limb; no unrelated props, checker residue, ghost cloud, stage or writing."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedPropsOrCharacters": "pass",
+        "humanIdentityAndAnatomy": "no human cast or flesh limbs; constructed paper fist where explicitly requested"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1121522,
+        "partialAlphaPixels": 450385,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1392,
+            1086
+          ],
+          "8": [
+            151,
+            404,
+            1317,
+            957
+          ],
+          "32": [
+            152,
+            404,
+            1317,
+            957
+          ],
+          "128": [
+            152,
+            405,
+            1316,
+            956
+          ],
+          "255": [
+            153,
+            417,
+            1315,
+            953
+          ]
+        }
+      },
+      "supersedesHeldRawVersion": 2
+    }
+  ],
+  "pending": [],
+  "blockers": []
+}

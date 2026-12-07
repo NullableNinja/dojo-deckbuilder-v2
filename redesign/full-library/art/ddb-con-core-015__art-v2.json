@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-015",
+  "name": "Emergency Bus Fare",
+  "category": "Consumable",
+  "file": "ddb-con-core-015__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-319c8df0-c11f-4543-9d4e-3e56d4c83b40.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Two brass tokens bridge the small blue paper puddle between a canopy with one blank ivory card and a rust envelope; tactile folds and local contact shadows match the approved style. Light/dark outer backgrounds remain clear; roof, envelope, tokens and puddle are complete. No vehicle scene, reference filing trays, ruler, glove, writing or cast appears.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-015, Emergency Bus Fare (metadata only, no rendered name).\nPrimary request: Two chunky brass bus tokens bridge a tiny blue paper puddle toward a clean rust outgoing envelope. A folded ivory bus-stop canopy shelters exactly one blank card, suggesting a punctual delivery rather than a vehicle scene. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nPrecisely TWO chunky plain brass bus tokens cross a tiny cut-blue-paper puddle toward ONE rust envelope. A tiny folded ivory paper bus-stop canopy with minimal integral supports shelters exactly ONE blank ivory card. Only those props. No bus, person, coins with embossed symbols, inherited office trays, rulers, folders or glove. The tiny canopy is an object, no floor/platform beneath it.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "Two chunky brass bus tokens bridge a tiny blue paper puddle toward a clean rust outgoing envelope. A folded ivory bus-stop canopy shelters exactly one blank card, suggesting a punctual delivery rather than a vehicle scene. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "8F74F56CF1F5C52F4E70E289532186C82BE9C80605EDFE3220A624205AF5DB60",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-015-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-015",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

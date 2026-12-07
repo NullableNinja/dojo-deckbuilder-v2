@@ -53,7 +53,16 @@
     "ddb-deq-core-039__art-v2.png",
     "ddb-deq-core-040__art-v2.png",
     "ddb-gea-core-001__art-v2.png",
-    "ddb-gea-core-006__art-v2.png"
+    "ddb-gea-core-006__art-v2.png",
+    "ddb-con-core-004__art-v2.png",
+    "ddb-con-core-008__art-v2.png",
+    "ddb-con-core-008__art-v3.png",
+    "ddb-con-core-020__art-v2.png",
+    "ddb-con-core-026__art-v2.png",
+    "ddb-cmb-core-032__art-v2.png",
+    "ddb-cmb-core-034__art-v2.png",
+    "ddb-cmb-core-036__art-v2.png",
+    "ddb-cmb-core-033__art-v2.png"
   ],
   "holdReasons": {
     "ddb-atk-ppr-007__art-v2.png": "Gray background haze; corrected v3 is accepted.",
@@ -81,10 +90,32 @@
     "ddb-deq-core-039__art-v2.png": "Outer headgear edges touch/crop the native frame; v3 restores complete curves and clear margins.",
     "ddb-deq-core-040__art-v2.png": "Dummy face drifted to new arched eyes/open mouth; inspected v3 restores round punched eyes and bent red strip.",
     "ddb-gea-core-001__art-v2.png": "Two printed patterns failed to match as carbon copies; v3 restores two matching blank sheets.",
-    "ddb-gea-core-006__art-v2.png": "Unrequested cartoon face on prop-only stopwatch; pending precise v3 removal."
+    "ddb-gea-core-006__art-v2.png": "Unrequested cartoon face on prop-only stopwatch; pending precise v3 removal.",
+    "ddb-con-core-004__art-v2.png": "Inherited unrelated filing trays, folder and marked ruler from material reference; pending v3 removes these and preserves gloves/smudged paper only.",
+    "ddb-con-core-008__art-v2.png": "Actual dark composite shows broad white/gray haze; replaced for independent review.",
+    "ddb-con-core-008__art-v3.png": "Independent reviewer found visible checkerboard residue around/below foil lid; v4 requires fresh independent pass.",
+    "ddb-con-core-020__art-v2.png": "Independent reviewer found visible pale fringe around fortune cookie on dark composite; v3 awaits recheck.",
+    "ddb-con-core-026__art-v2.png": "Independent reviewer found inherited filing organizer, folder and sheets; v3 removes unrelated props and awaits recheck.",
+    "ddb-cmb-core-032__art-v2.png": "Held after user flagged Bob style drift; pending old-card-reference identity and construction correction.",
+    "ddb-cmb-core-034__art-v2.png": "Held after user flagged Bob style drift; pending old-card-reference identity and construction correction.",
+    "ddb-cmb-core-036__art-v2.png": "Held after user flagged Bob style drift; pending old-card-reference identity and construction correction.",
+    "ddb-cmb-core-033__art-v2.png": "Recent mixed Alice/Bob scene held for Bob consistency correction after user feedback."
   },
-  "alphaInspectionPolicy": "For transparent PNGs, inspect actual browser composites on light and dark backgrounds. Generator previews can expose arbitrary RGB color beneath alpha-zero pixels; that invisible data is not visible haze and is not grounds for regeneration. Preserve original alpha.",
+  "alphaInspectionPolicy": "Inspect actual PNG alpha composited on both light and dark backgrounds. Use browser composites or saved independent RGBA composites and record the rendering method. Generator previews may expose arbitrary RGB below alpha-zero; invisible RGB is not haze. Preserve original alpha and use included image_gen for creative repairs.",
   "inspectionCorrections": {
-    "2026-12-03-kata-011-013": "Initial preview haze judgment corrected after alpha pixel checks and light/dark browser composites passed."
+    "2026-12-03-kata-011-013": "Initial preview haze judgment corrected after alpha pixel checks and light/dark browser composites passed.",
+    "2026-12-07-independent-review": "Independent local-file browser validation was blocked; saved actual RGBA light/dark composites were individually inspected instead, with source hashes preserved. This detected real CON008 checker residue and CON020 fringe. No creative programmatic repair."
+  },
+  "bobConsistency": {
+    "instruction": "User correction 2026-12-07: Bob must match the OLD approved card artwork; standalone cast master alone is insufficient.",
+    "primaryReferences": [
+      "redesign/attacks/art/002-art-v1.png",
+      "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+    ],
+    "supportingReference": "redesign/prototype/art/cast/bob-master-v1.png",
+    "workflow": "Use earlier approved Bob card scenes as dominant image references. Preserve face shape, hair silhouette, adult head/body scale, gi folds, material depth and natural hand scale. Hold recent Bob candidates until comparison and correction pass. Preserve existing scene poses and props in targeted repairs.",
+    "correctedPilot": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+    "independentPilotReview": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
+    "productionStatus": "Resume only using old approved scene references as primary; each new Bob image still requires individual review."
   }
 }

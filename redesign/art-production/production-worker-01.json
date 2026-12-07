@@ -1,0 +1,1176 @@
+{
+  "worker": "production-worker-01",
+  "role": "IMAGE PRODUCTION",
+  "scope": "DDB-CON-CORE-014 through DDB-CON-CORE-023",
+  "worktree": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "requestedBranch": "paper-fu-artwork-2026-12-05",
+  "requestedBaseline": "a059eaeb1a88b0d70267bdef51d3348557556269",
+  "observedHead": "44b426b8295222fe086206cd3005b6da4c27733c",
+  "generator": "Included image_gen",
+  "status": "Production complete; pending independent review",
+  "existingCurrentRawCheck": {
+    "result": "No existing assigned-ID raw image or adjacent provenance found under redesign/full-library/art.",
+    "catalogIds": [
+      "DDB-CON-CORE-014",
+      "DDB-CON-CORE-015",
+      "DDB-CON-CORE-016",
+      "DDB-CON-CORE-017",
+      "DDB-CON-CORE-018",
+      "DDB-CON-CORE-019",
+      "DDB-CON-CORE-020",
+      "DDB-CON-CORE-021",
+      "DDB-CON-CORE-022",
+      "DDB-CON-CORE-023"
+    ]
+  },
+  "inspection": "Pending independent review",
+  "cards": [
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "name": "Emergency Burrito",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-014__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-014__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-ad791339-b1d1-4407-9bf6-b9d7566f7305.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-014, Emergency Burrito (the name is metadata only; render no text).\nPrimary request: A thick manila burrito is tightly swaddled in an oversized clear folded-paper sleeve. A single rust bean has escaped onto a slate napkin, but the sleeve pinches the entire meal like an impractical protective cocoon. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nOnly the burrito, its clear folded-paper cocoon sleeve, one slate napkin and exactly one escaped rust bean. The wrapper's transparent folded planes should visibly squeeze the manila meal. No tray, ruler, folder, glove or additional food.",
+      "sha256": "8928854C2EDF09C3293ECA7C6938FEECD82EF7C3EDCF6B9BFEB781D839FCC832"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "name": "Emergency Bus Fare",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-015__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-015__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-319c8df0-c11f-4543-9d4e-3e56d4c83b40.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-015, Emergency Bus Fare (metadata only, no rendered name).\nPrimary request: Two chunky brass bus tokens bridge a tiny blue paper puddle toward a clean rust outgoing envelope. A folded ivory bus-stop canopy shelters exactly one blank card, suggesting a punctual delivery rather than a vehicle scene. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nPrecisely TWO chunky plain brass bus tokens cross a tiny cut-blue-paper puddle toward ONE rust envelope. A tiny folded ivory paper bus-stop canopy with minimal integral supports shelters exactly ONE blank ivory card. Only those props. No bus, person, coins with embossed symbols, inherited office trays, rulers, folders or glove. The tiny canopy is an object, no floor/platform beneath it.",
+      "sha256": "8F74F56CF1F5C52F4E70E289532186C82BE9C80605EDFE3220A624205AF5DB60"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "name": "Emergency Ice Pack",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-016__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-016__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3c9848b4-d8c6-4471-a9a7-461bbf7d06f3.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-016, Emergency Ice Pack (metadata only, no rendered name).\nPrimary request: A small translucent blue layered-paper ice pack presses against one cracked ivory guard-folder on a navy felt rest, with a spare folded gray form beside it. No medical logo, digits, HUD or person. Quiet tactile papercraft, clear silhouettes, strong soft shadows.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nShow ONLY one small translucent slate-blue ice pack pressed against exactly one cracked ivory guard-folder, resting on a small close-fitting navy felt rest, and one spare folded gray paper form beside it. The ice pack is geometric layered vellum paper, not plastic or literal ice cubes. The crack is clean and legible. The felt rest is only a small immediate support for the folder and pack, never a broad platform, floor or decorative base. No ruler, gloves, inherited filing trays, symbols or medical marks.",
+      "sha256": "C98FAD5547FBDBF03C112664CD4F3D805F8E36B19775270D107355C877E65ECC"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "name": "Emergency Shoelace",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-017__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-017__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-a9de9332-0bca-4fc6-9d78-c96744395a34.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-017, Emergency Shoelace (metadata only, no rendered name).\nPrimary request: An absurdly long ivory shoelace firmly lashes a navy paper-cutter handle to its own tool tray. One free rust aglet has tied itself into an unnecessary bow beside a discarded gray sheet. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nThe navy handle must clearly be part of ONE small guillotine paper cutter, hinged naturally to its own simple compact tool tray. An absurdly long continuous ivory shoelace loops repeatedly around that handle and its own tray, fastening them tightly together; it ends in one unnecessary bow with a rust aglet. One discarded blank gray sheet beside it. Only these props. No filing trays, stacked office organizers, rulers, numerical cutting grids, folders, glove, detached spare handle, humans or hands. Cutter geometry is unmarked angular cardstock, all complete within transparent margins.",
+      "sha256": "26F6EE266E5A00CFE7576B0280DA02363218C8143130B9081569B2E485041FA0"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "name": "Leaking Energy Gel",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-018__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-018__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9aab5179-a125-4503-857e-6a19a313cc9c.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-018, Leaking Energy Gel (metadata only, no rendered name).\nPrimary request: A squeezed teal energy-gel sachet leaks thick charcoal folded-paper paste across a blank opposing tray. Two clean ivory cards spring from beneath the compressed packet while one gray wrapper is trapped under its rolled end. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE squeezed teal energy-gel sachet, its sealed end tightly rolled. Thick charcoal angular folded-paper paste leaks from the torn tip across ONE plain shallow opposing tray. Exactly TWO clean ivory rectangular cards spring from beneath the compressed sachet; exactly ONE gray wrapper is trapped beneath the rolled end. The small tray is bare and singular, without folder-shaped tabs, tiered organizers, feet, additional trays, rulers, hardware or gloves. Paste consists of solid folded charcoal paper shapes, not smoke, haze, tendrils or black background. No extra objects.",
+      "sha256": "587899C3BE7AEC9828B5F84BEBF00750CE58526C05458232128B9F683768BF4F"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "name": "Expired Protein Shake",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-019__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-019__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c5f961ff-7387-4099-973a-79f345982288.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-019, Expired Protein Shake (metadata only, no rendered name).\nPrimary request: A swollen rust protein carton props up a blank ivory shaker lid like a tiny eruption. One folded orange scorch curl escapes its spout, while a dark heavy droplet waits ominously beneath the carton. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONLY one swollen rust beverage/protein carton, one blank ivory shaker lid pushed upward over its spout, exactly one angular folded burnt-orange scorch curl escaping the spout, and one heavy charcoal droplet immediately below the carton. All are tactile folded cardstock props. The lid is visibly a small faceted shaker lid, with a plain raised rim; no symbols, brand or nutrition panel. The orange curl is a solid paper curl with crisp edges, never glowing fire, haze or smoke. No platform, tray, folder, ruler, glove, fasteners, brass bars or coins. Keep the whole compact eruption isolated in clear alpha, generous space on every side.",
+      "sha256": "A8C26550527D7CF06B49A63C42B0B84D1998D5F842ADB0EBD4BB5768BE201A0F"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-020__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-020__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-09848b04-009d-4756-83a1-7e91cbbc2eac.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-020, Fine-Print Fortune Cookie (metadata only, no rendered name).\nPrimary request: An angular manila fortune cookie opens to release one long blank ivory exception slip. Two unmarked slate cards sit on top and bottom of a small paper deck. No writing or people; tactile cut cardstock and felt, heavy soft shadows, transparent 4:3 canvas.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nAn angular manila fortune cookie is opening, releasing exactly ONE long entirely blank ivory exception slip. Beside and beneath it is ONE small compact deck of ivory paper cards, with exactly TWO unmarked slate cards: one on the very top of that deck and one at its very bottom. Both slate cards must be physically visible as distinct ends of the same stack. The cookie and long slip are the focal point. No tray, holder, folder, envelope, ruler, glove, hardware, brass strips, coin, people, writing or symbols. Keep all edges comfortably inside a wide transparent canvas.",
+      "sha256": "E9CF425AF4AAC782E0A610ADA6186140E674503C90D0630989D93DBFC7347CBF"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "name": "Paper-Edge Foam Finger",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-021__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-021__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-08b4b1c5-654d-4c70-9ae8-67c230eb8b62.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-021, Paper-Edge Foam Finger (metadata only, no rendered name).\nPrimary request: A large rust foam finger built from layered paper points decisively at the low corner of a square practice pad. Its ivory outer seam is visibly crisp enough to snag one loose gray fiber; no hand or arm wears it. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nOne oversized rust sports foam finger is built from thick angular layers of cardstock with a restrained felt surface and a sharply cut ivory outer seam. It points diagonally downward at the LOW corner of exactly ONE compact square slate-teal practice pad. The sharp ivory edge snags exactly ONE loose gray fiber at that corner. The foam finger is an EMPTY COSTUME PROP: its open wrist cavity is visible and no human hand or arm wears it. Its silhouette has ONE extended pointing index, three folded finger shapes and one anatomically plausible thumb on the same side, no extra fingers. No face, lettering, number-one mark, digits, eyes, human skin or human body. No filing trays, rulers, folder, hardware, other glove or floor; only foam finger, square pad, tiny fiber. Generous clear transparent margin on all sides.",
+      "sha256": "99C13E5293ECD76C906A3BBDF8B64D2A12475865CE3E9BDABA41B1ED51AD3506"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "name": "Fortune Cookie",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-022__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-022__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3bb3665a-5b4a-4bc1-8098-0bbc487f21cb.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-022, Fortune Cookie (metadata only, no rendered name).\nPrimary request: A split ivory fortune cookie balances on a folded charcoal deck card. One blank slip curls into a little fist and the other into a shield, while a tiny brass coin waits beneath the mismatched half. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE ivory fortune cookie split into TWO mismatched angular halves, balanced on ONE folded charcoal rectangular deck card. From the split emerge exactly TWO blank ivory paper slips: the first is folded and curled into a small abstract FIST-shaped paper silhouette, the second into a small SHIELD-shaped folded-paper silhouette. These are visibly integral curled ends of blank paper strips, symbolic papercraft objects with no skin or human arm, not separate human hands or armor. ONE tiny plain brass coin is partly visible beneath the smaller cookie half. Keep the fist curl simple and legible with a folded thumb across folded knuckle planes and no extra appendages. No writing, tray, folder, ruler, gloves, machinery, fasteners, brass strips or extra cards. Clear alpha and local shadows only, generous unclipped margins.",
+      "sha256": "A4AA2A57559F1F833AAE8C501FCFCC906578154707D3873FC9F0633076EF109B"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "name": "Fresh Fruit",
+      "category": "Consumable",
+      "artCastIds": [],
+      "status": "Generated; pending independent review",
+      "file": "redesign/full-library/art/ddb-con-core-023__art-v2.png",
+      "provenance": "redesign/full-library/art/ddb-con-core-023__art-v2.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-a31e84ea-3c11-4657-8f26-347427d076ba.png",
+      "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-023, Fresh Fruit (metadata only, no rendered name).\nPrimary request: Three faceted rust-orange fruit slices sit on an ivory paper plate. A gray discarded napkin deliberately tips a small teal juice cup toward the opposing side, leaving a neatly shaped spill at the plate's edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly THREE faceted rust-orange citrus fruit slices, each built from angular cardstock wedge layers, grouped on ONE plain ivory folded-paper plate. ONE folded gray discarded napkin wedges against and tips ONE small slate-teal juice cup toward the opposite side of the plate. A small neatly shaped juice spill of flat cut-paper forms sits right at the plate edge. Convey the napkin physically causing the cup's tilt through contact, with no character or hand. Only these objects. No extra whole fruit, leaves, garnishes, table, broad placemat, floor, tray, folder, ruler, glove, hardware, brass strips or coins. No photographic food; all tactile angular paper objects. Entire plate, cup and spill comfortably inside clear alpha margins.",
+      "sha256": "BB36A42E688CDE2599BA217CDEBA132EA46472CE99FADAE0260E47A1A65CF1E6"
+    }
+  ],
+  "blockers": [],
+  "gitOperationsPerformed": [],
+  "generatedCount": 10,
+  "reviewConcerns": [
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "concern": "Cutter tool base visually resembles stacked filing trays from the material reference. Independent subject/style review required."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "concern": "Generator preview shows an alpha fringe. Read-only pixel samples in fringe are nonzero alpha 1-14; alpha bounds reach all four image edges. Actual light/dark browser composites remain for independent review; no approval or correction performed."
+    }
+  ],
+  "limitations": [
+    "Included image_gen returned native 1448x1086 (4:3), rather than the prompted 1536x1152. All raw masters preserved without resizing, alpha editing or normalization.",
+    "Independent visual review and actual light/dark browser composite inspection were not performed by this production worker."
+  ],
+  "technicalVerification": [
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1426,
+        1086
+      ],
+      "alphaZeroPixels": 827550,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "alphaZeroPixels": 938920,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "alphaZeroPixels": 812529,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        3,
+        1432,
+        1086
+      ],
+      "alphaZeroPixels": 766900,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "alphaZeroPixels": 605831,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        9,
+        1424,
+        1086
+      ],
+      "alphaZeroPixels": 1201073,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "alphaZeroPixels": 445317,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        25,
+        23,
+        1434,
+        1074
+      ],
+      "alphaZeroPixels": 981275,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1447,
+        1086
+      ],
+      "alphaZeroPixels": 826963,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        23,
+        1412,
+        1056
+      ],
+      "alphaZeroPixels": 817832,
+      "sourceHashVerified": true,
+      "requiredProvenanceVerified": true
+    }
+  ],
+  "writeScope": "Only assigned CON-014 through CON-023 new raw PNGs and adjacent provenance JSON, plus this progress JSON.",
+  "parentRecoveryUntouched": [
+    "CON-008-v3",
+    "CON-013"
+  ],
+  "batch2": {
+    "scope": "DDB-CON-CORE-030 through DDB-CON-CORE-039",
+    "generator": "Included image_gen",
+    "status": "Production complete; pending independent review",
+    "existingCurrentRawCheck": {
+      "result": "No assigned-ID raw PNG or adjacent provenance found under redesign/full-library/art before generation.",
+      "catalogIds": [
+        "DDB-CON-CORE-030",
+        "DDB-CON-CORE-031",
+        "DDB-CON-CORE-032",
+        "DDB-CON-CORE-033",
+        "DDB-CON-CORE-034",
+        "DDB-CON-CORE-035",
+        "DDB-CON-CORE-036",
+        "DDB-CON-CORE-037",
+        "DDB-CON-CORE-038",
+        "DDB-CON-CORE-039"
+      ]
+    },
+    "reference": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "inspection": "Pending independent review",
+    "cards": [
+      {
+        "catalogId": "DDB-CON-CORE-030",
+        "name": "Laminated Lunch Voucher",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A clear-sleeved manila lunch voucher is clipped to one blank purchase receipt. The sleeve's loose end folds around a tiny opposing paper tray, as if the lunch redemption has inconveniently sealed someone else's folder. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-030__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-030__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c200212b-00bf-454b-94ba-cf5cdb56e393.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-030, Laminated Lunch Voucher (metadata only, render no name).\nPrimary request: A clear-sleeved manila lunch voucher is clipped to one blank purchase receipt. The sleeve's loose end folds around a tiny opposing paper tray, as if the lunch redemption has inconveniently sealed someone else's folder. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nOnly one clear-sleeved plain manila voucher clipped to exactly one blank ivory purchase receipt, plus ONE tiny opposing paper tray. The receipt is narrow and rectangular, entirely blank without lines or numbers. A single continuous loose end of the clear folded vellum sleeve wraps tightly around that small opposing tray, sealing it inconveniently. Make the translucent folded planes and connection legible. A small plain clip attaches voucher to receipt. The tray is singular, compact and purpose-built, with no filing-folder tabs or stacked tiers. No inherited ruler, reference folder, glove, extra trays, coins or decorative hardware. Keep all props comfortably inside transparent margins.",
+        "sha256": "BB5472C0CD6BAECC3690ED7CAA03BFF1A383C2CC411783CDE8FB6D782AA61C7F",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed blank manila voucher and ivory receipt joined by a clip; clear sleeve continues around one opposing tray."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-031",
+        "name": "Laminated Pep Talk",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A blank ivory encouragement card is trapped in an excessively glossy clear folded sleeve. A heavy navy rejection stamp rests beside it face-down, and one clean card slides from under the sealed pep talk like an awkward consolation. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-031__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-031__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c688614c-d559-41b6-bca4-e66742e2ae9b.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-031, Laminated Pep Talk (metadata only, render no name).\nPrimary request: A blank ivory encouragement card is trapped in an excessively glossy clear folded sleeve. A heavy navy rejection stamp rests beside it face-down, and one clean card slides from under the sealed pep talk like an awkward consolation. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nShow exactly ONE blank ivory encouragement card enclosed tightly in an excessively glossy CLEAR folded vellum sleeve, with exactly ONE second clean ivory rectangular card sliding partly out from beneath the sealed pep talk. Beside these lies ONE heavy navy rubber rejection stamp, with its stamping face DOWN and hidden; only its navy base and short integral handle are visible. Keep sleeve visibly clear and crisp while preserving dry cardstock texture inside. Only cards, sleeve and stamp, no stamped marks or writing. No tray, folder, ruler, reference glove, coins, brass strips, broad felt mat or background. A compact landscape grouping with uncropped transparent margins.",
+        "sha256": "C7843D8918085E44D8886A353244B3C605BCE55C16DE6284560FBB10FC087B55",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed clear-sleeved blank ivory card, one additional card beneath and face-down navy stamp; no rendered lettering."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-032",
+        "name": "Last-Call Electrolytes",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-032__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-032__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-11ac65b7-2e9e-4ef8-843c-023a69872a68.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-032, Last-Call Electrolytes (metadata only, render no name).\nPrimary request: A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE nearly empty teal electrolyte pouch, visibly crumpled and held open by exactly TWO differently folded GRAY paper wrappers: one ends in an abstract folded fist shape and one in a folded shield shape. These are structural wrapper folds made of paper, not human hands or separate characters. Exactly TWO solid brass drop-shaped paper pieces fall from the pouch into ONE tiny shallow fare dish. ONE blank rust outgoing envelope waits nearby. Show the wrappers physically propping the pouch's opening, the two drops clearly separated above/in the dish, and envelope as distinct props. Nothing else: no coins, brass strips, rulers, filing trays, folders, gloves, labels, marks, humans or decorative background. Strong local paper overlap shadows, generous clear margins.",
+        "sha256": "B98C358644E7161123F535292C77DB4BEBA45879CC6057C510BB149C73F021A2",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed teal container, gray fist/shield wrapper forms, two brass drops, fare dish and rust envelope. Container reads bottle-like; wrappers do not clearly prop its mouth open. Independent subject review requested."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-033",
+        "name": "Stapled Fortune Dumpling",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "An ivory fortune dumpling has its paper wrapper fastened shut by one comically serious brass staple. A blank shield-fold card is openly displayed beneath it, and the dumpling's crimped seam follows the shield's low edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-033__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-033__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-fb04608d-a862-4031-990c-0e2787d2874d.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-033, Stapled Fortune Dumpling (metadata only, render no name).\nPrimary request: An ivory fortune dumpling has its paper wrapper fastened shut by one comically serious brass staple. A blank shield-fold card is openly displayed beneath it, and the dumpling's crimped seam follows the shield's low edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONLY ONE ivory folded-paper fortune dumpling with its crimped paper wrapper fastened shut by exactly ONE comically serious BRASS STAPLE. It sits on exactly ONE openly displayed blank shield-fold card, an ivory/slate folded-paper card with a distinct shield-shaped fold. Align the dumpling's crimped seam to the shield card's LOW edge. The staple has a credible continuous squared U-shape through the seam, not multiple brass bars, coins or extra fasteners. Dumpling construction is angular layered cardstock, not clay, dough or plush. No tray, folder, ruler, glove, eyes, face, human, plate, additional dumplings, text or symbols. Small compact subject with strong local shadows and plenty of transparent breathing room.",
+        "sha256": "2C397DDEAFFFED43F3CD5D5FEA814272375DCDA330D08C892E2FA23BC3E1C741",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed ivory faceted dumpling with one U-shaped brass staple on an open blank shield-fold card."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-034",
+        "name": "Manager-Approved Trail Mix",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A navy snack packet sits behind a small folded-shell barricade. One brass budget token is safely inside while a blank opposing expense slip is pinched shut under a rust binder clip; the nuts are absurdly uniform paper hexagons. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-034__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-034__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7ababc42-b9b4-4e17-b1d1-c9b72b8581cb.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-034, Manager-Approved Trail Mix (metadata only, render no name).\nPrimary request: A navy snack packet sits behind a small folded-shell barricade. One brass budget token is safely inside while a blank opposing expense slip is pinched shut under a rust binder clip; the nuts are absurdly uniform paper hexagons. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nA small navy snack packet sits directly BEHIND a compact folded-shell paper barricade. The shell folds partly enclose exactly ONE plain brass budget token, safely inside. A handful of snack nuts are identical small uniform paper hexagons, made from muted manila cardstock. To the side, exactly ONE blank ivory opposing expense slip is pinched tightly SHUT by ONE rust binder clip. Make the clip physically close the folded slip, not float above it. Only snack packet, compact folded-shell barricade, one token, uniform hexagonal nuts, expense slip and binder clip. No tray, folder, ruler, glove, extra coins, human, signs, brass strips or text. Shell is a small object around its token, not a broad scene platform. Clear transparent space all around.",
+        "sha256": "7ABB1811779B15138997F00F8174515648CAD539D0AACF6EAB6B04EA62A799E9",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed navy hexagon-nut packet behind folded shell holding one brass token; opposing folded slip is held by rust binder clip."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-035",
+        "name": "Solvent Muscle Ointment",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A tiny ivory ointment tube extrudes a translucent paper ribbon beneath a clear laminate sleeve. The sleeve lifts away and three navy shell-like barrier tabs fall flat beside it, exposing an intact manila folder underneath. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-035__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-035__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9414d4b4-637c-4bce-96a3-276b99f03d02.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-035, Solvent Muscle Ointment (metadata only, render no name).\nPrimary request: A tiny ivory ointment tube extrudes a translucent paper ribbon beneath a clear laminate sleeve. The sleeve lifts away and three navy shell-like barrier tabs fall flat beside it, exposing an intact manila folder underneath. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE tiny blank ivory ointment tube extrudes ONE continuous translucent folded-vellum paper ribbon directly BENEATH a clear laminate sleeve. The sleeve is visibly peeling UP and AWAY to expose exactly ONE intact manila folder. Exactly THREE small NAVY SHELL-like barrier tabs have fallen FLAT beside the folder; count three distinct tabs, not folded upright shields. Show the material cause and effect through physical overlap: ribbon under lifted clear sheet, manila folder intact below, three collapsed tabs beside. Clear sleeve is transparent with crisp folded edges, not a fog or backdrop. No tray, ruler, glove, hardware, brass bars, coin, people, signs or extra papers. Entire contained group in transparent margins, no broad base or floor.",
+        "sha256": "76E674E52CD4F58FF49CFE521B5AB769B4804C15A3EE9BF24CB34F8B76F15725",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed ointment tube with translucent ribbon beneath a lifted clear sleeve, intact manila folder and three separate flat navy shell tabs."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-036",
+        "name": "Muscle Relaxant",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "An ivory pill-shaped paper capsule rests beside a padded fist card carefully tucked onto the top of a deck. Three relaxed teal cushions stack in front, their soft folded corners contrasting with the deferred fist. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-036__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-036__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-39c36792-0426-40a1-ad8a-7ca213967470.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-036, Muscle Relaxant (metadata only, render no name).\nPrimary request: An ivory pill-shaped paper capsule rests beside a padded fist card carefully tucked onto the top of a deck. Three relaxed teal cushions stack in front, their soft folded corners contrasting with the deferred fist. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE ivory pill-shaped capsule made from folded paper lies beside ONE compact card deck. On the very TOP of the deck is exactly ONE padded fist card, a rectangular ivory/slate card bearing a tactile raised folded-paper fist shape, tucked carefully onto the stack. In front of the deck stand exactly THREE relaxed TEAL cushions stacked one upon the next, soft folded corners made from cardstock with a touch of felt, not shiny toys or plush pillows. The fist is a paper motif on its card, not a human limb or disembodied real hand. Only pill capsule, deck with fist card on top, and three cushions. No pharmacy label, text, symbols, trays, folders, ruler, reference glove, coins, hardware, brass strips or people. Strong local shadows and generous transparent margin.",
+        "sha256": "863E1CC86A6F183F1DE3399304020B2679A15C1975F6BA4BCD23BC69D3E712A8",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed ivory capsule, padded fist card on deck top and three stacked teal cushions."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-037",
+        "name": "Mystery Dojo Jerky",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A stiff charcoal jerky strip pokes through a torn manila wrapper with one razor-crisp seam. Two heavy black paper droplets cling to it, and a tiny ivory practice mitten sits beside the packet like an ill-advised serving utensil. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-037__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-037__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-56778f5b-863b-4aae-89cf-01d23be9f9a9.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-037, Mystery Dojo Jerky (metadata only, render no name).\nPrimary request: A stiff charcoal jerky strip pokes through a torn manila wrapper with one razor-crisp seam. Two heavy black paper droplets cling to it, and a tiny ivory practice mitten sits beside the packet like an ill-advised serving utensil. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly ONE stiff angular CHARCOAL jerky strip sticks out of exactly ONE torn MANILA paper wrapper. The strip has one razor-crisp folded seam. Exactly TWO heavy BLACK cut-paper droplets CLING physically to the jerky, attached visibly to its surface or edge; not loose floating drops. Beside the packet rests exactly ONE tiny IVORY practice mitten, an EMPTY little padded training mitten used absurdly like a serving utensil. Keep mitten a small prop with a single thumb and closed mitten shape, no hand or arm inside, no fingers emerging. Only jerky, wrapper, two attached droplets and tiny ivory mitten. No tray, folder, ruler, additional reference glove, platform, hardware, brass bars, eyes, face, people, labels, text or background. Tactile cut-paper edges and local shadows, generous transparent margin.",
+        "sha256": "910B266AEC0CA1E8613EF3E620003D288C3E32EDA4B7B70FC4FD44EC530E1EE9",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed charcoal jerky strip in torn manila wrapper, two attached black paper droplets and separate empty ivory practice mitten."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-038",
+        "name": "Night-Shift Noodles",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A dark navy noodle carton has two rust-orange steam ribbons curling toward an opposing tray. One shorter hot ribbon is lifted from a small ivory napkin and folded into the carton's outgoing stream, like a tiny transfer of overtime. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-038__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-038__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-ec49e412-83e9-43c5-9646-1daa39b0730b.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-038, Night-Shift Noodles (metadata only, render no name).\nPrimary request: A dark navy noodle carton has two rust-orange steam ribbons curling toward an opposing tray. One shorter hot ribbon is lifted from a small ivory napkin and folded into the carton's outgoing stream, like a tiny transfer of overtime. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE open dark NAVY folded-paper noodle carton contains a few ivory paper noodle curls. Exactly TWO long RUST-ORANGE steam ribbons, each a solid curling folded-paper strip with crisp edges, curl from the carton toward exactly ONE small plain opposing paper tray. Exactly ONE SHORTER hot rust paper ribbon is visibly lifted off exactly ONE small IVORY napkin and merges physically into the outgoing stream. Make its route from the napkin to the two longer ribbons clear. Steam is solid cut-paper geometry, never smoke, fog, glow or cloudy alpha. The opposing tray is singular, small and shallow, with no stacked tiers or folder tabs. Only carton, its paper noodles, two long ribbons plus one short transfer ribbon, napkin and small tray. No chopsticks, ruler, folder, glove, person, hardware, brass bars, symbols or text. Entire composition enclosed within generous transparent margins.",
+        "sha256": "91FBB3D2F976B1CE8D3021EE1F2FD7250A3C4FD0CDE4737B51E1A76B86501B10",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed navy noodle carton, two long rust paper ribbons toward one opposing tray and one short ribbon connected at the ivory napkin."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-039",
+        "name": "Overbooked Protein Shake",
+        "category": "Consumable",
+        "artCastIds": [],
+        "artBrief": "A rust shaker bottle is wedged between two separate folded-fist appointment cards. Two clean ivory cards overflow its open cap, while a small navy approval clip hangs crookedly from an overfilled side pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-con-core-039__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-con-core-039__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-cf83f0b3-c40f-426c-bf71-d0369c62dd08.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-039, Overbooked Protein Shake (metadata only, render no name).\nPrimary request: A rust shaker bottle is wedged between two separate folded-fist appointment cards. Two clean ivory cards overflow its open cap, while a small navy approval clip hangs crookedly from an overfilled side pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE rust-red angular paper shaker bottle is visibly wedged between exactly TWO separate rectangular folded-fist appointment cards, one on either side. Each appointment card has its own raised gray/slate folded-paper fist motif. Exactly TWO additional CLEAN BLANK IVORY cards spill upward from the shaker's open neck/cap opening, both distinct and countable. ONE small navy approval clip hangs crookedly from a small overfilled integral folded side pocket on the bottle's paper outer sleeve. Make the cramped overbooking legible by physical crowding. The fists are embossed folded-paper motifs on their rectangular cards, not human hands or living characters. Only shaker bottle with its integral side pocket, two fist appointment cards, two blank overflowing cards and one crooked navy clip. No tray, reference folder, ruler, loose glove, hardware, brass bars, coin, stamps, text, symbols, human or background. Strong LOCAL overlaps, all objects intact within generous clear alpha margins.",
+        "sha256": "3CFCD2BFD259DF689CB042F44843A7B41D7851BE3B4A2101F785E722CE456009",
+        "producerInspection": "Final saved raw inspected in actual browser composites on light and dark backgrounds; no source changes. Pending independent review.",
+        "producerObservation": "Observed rust shaker between two distinct folded-fist cards, two blank cards overflowing neck, and crooked navy clip on side pocket. Native top/bottom margins are only about one pixel."
+      }
+    ],
+    "blockers": [],
+    "generatedCount": 10,
+    "technicalVerification": [
+      {
+        "catalogId": "DDB-CON-CORE-030",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 904938,
+        "subjectBoundsAlpha128": [
+          114,
+          104,
+          1358,
+          1014
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-031",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 766016,
+        "subjectBoundsAlpha128": [
+          47,
+          83,
+          1393,
+          1016
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-032",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 857308,
+        "subjectBoundsAlpha128": [
+          96,
+          20,
+          1367,
+          1058
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-033",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 840047,
+        "subjectBoundsAlpha128": [
+          170,
+          164,
+          1281,
+          960
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-034",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 807630,
+        "subjectBoundsAlpha128": [
+          110,
+          39,
+          1355,
+          1057
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-035",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 844615,
+        "subjectBoundsAlpha128": [
+          48,
+          95,
+          1387,
+          1037
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-036",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 786410,
+        "subjectBoundsAlpha128": [
+          138,
+          62,
+          1287,
+          1053
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-037",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1033506,
+        "subjectBoundsAlpha128": [
+          112,
+          103,
+          1325,
+          998
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-038",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 902855,
+        "subjectBoundsAlpha128": [
+          11,
+          104,
+          1377,
+          984
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      },
+      {
+        "catalogId": "DDB-CON-CORE-039",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 746329,
+        "subjectBoundsAlpha128": [
+          104,
+          1,
+          1324,
+          1085
+        ],
+        "sourceHashVerified": true,
+        "requiredProvenanceVerified": true,
+        "rawBrowserCompositesInspected": [
+          "#fff7e6",
+          "#202830"
+        ]
+      }
+    ],
+    "browserInspection": {
+      "method": "Ephemeral isolated headless Edge browser composites of final saved raw PNGs, read from local files through the existing project preview helper; screenshots emitted in memory only.",
+      "backgrounds": [
+        "#fff7e6",
+        "#202830"
+      ],
+      "allTenInspected": true,
+      "newInspectionFilesWritten": false,
+      "rawBytesAndAlphaChanged": false,
+      "observation": "No broad floor or cloudy backdrop visible in these producer browser composites. Independent approval remains pending."
+    },
+    "reviewConcerns": [
+      {
+        "catalogId": "DDB-CON-CORE-032",
+        "concern": "Pouch reads bottle-like and the gray fist/shield wrappers do not clearly prop its mouth open; independent subject review required."
+      },
+      {
+        "catalogId": "DDB-CON-CORE-039",
+        "concern": "Tight native framing: subject alpha>=128 bounds are [104,1,1324,1085] in 1448x1086; approximately one-pixel top and bottom margins. Independent framing review required."
+      }
+    ],
+    "limitations": [
+      "Included image_gen returned native 1448x1086 (4:3) rather than prompted 1536x1152; raw output preserved without normalization or alpha editing."
+    ],
+    "gitOperationsPerformed": [],
+    "writeScope": "Only new assigned CON-030 through CON-039 raw PNGs and adjacent provenance JSON, plus batch2 in production-worker-01.json.",
+    "otherAssignmentsUntouched": [
+      "CON-024 through CON-029",
+      "CON-008 alpha repair",
+      "CON-040 through CON-049"
+    ]
+  },
+  "batch3": {
+    "scope": "DDB-RIT-CORE-001 through 012 and DDB-RIT-PPR-001 through 003",
+    "status": "Generating remaining Bob scenes with old approved card scenes primary",
+    "generator": "Included image_gen",
+    "inspection": "Pending independent review",
+    "referencesInspected": [
+      "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+      "redesign/prototype/art/cast/alice-master-v1.png",
+      "redesign/prototype/art/cast/bob-master-v1.png",
+      "redesign/prototype/art/cast/anonymous-form-master-v1.png"
+    ],
+    "existingCurrentRawCheck": {
+      "result": "No existing RIT raw PNG or sidecar before generation.",
+      "catalogIds": [
+        "DDB-RIT-CORE-001",
+        "DDB-RIT-CORE-002",
+        "DDB-RIT-CORE-003",
+        "DDB-RIT-CORE-004",
+        "DDB-RIT-CORE-005",
+        "DDB-RIT-CORE-006",
+        "DDB-RIT-CORE-007",
+        "DDB-RIT-CORE-008",
+        "DDB-RIT-CORE-009",
+        "DDB-RIT-CORE-010",
+        "DDB-RIT-CORE-011",
+        "DDB-RIT-CORE-012",
+        "DDB-RIT-PPR-001",
+        "DDB-RIT-PPR-002",
+        "DDB-RIT-PPR-003"
+      ]
+    },
+    "catalogNotes": [
+      {
+        "catalogId": "DDB-RIT-CORE-010",
+        "note": "Alice cast ID / Bob sleeve brief mismatch: Alice peels pass beside Bob's sleeve; reference both masters. Source unchanged."
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-011",
+        "note": "Bob cast ID / Alice brief mismatch: Alice places testimony; Bob practices second jab. Source unchanged."
+      }
+    ],
+    "cards": [
+      {
+        "catalogId": "DDB-RIT-CORE-001",
+        "name": "Caution: Wet Floor",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "Alice unfolds a rust caution tent exactly where Bob's padded Low Kick plants beside one tiny teal puddle.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "previousCandidates": [
+          {
+            "file": "redesign/full-library/art/ddb-rit-core-001__art-v2.png",
+            "status": "Held: pre-correction Bob candidate; preserved"
+          }
+        ],
+        "file": "redesign/full-library/art/ddb-rit-core-001__art-v3.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-001__art-v3.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-df433b46-836a-4a31-afae-29827129af40.png",
+        "prompt": "Use case: style-transfer / precise identity-preserving edit.\nAsset: Paper-Fu DDB-RIT-CORE-001 Caution: Wet Floor; no rendered text.\nInput image 1: OLD APPROVED Margin Cutter card scene, PRIMARY Bob style anchor.\nInput image 2: OLD APPROVED confirmed Swivel-Chair card scene, PRIMARY Bob style anchor.\nInput image 3: EDIT TARGET ddb-rit-core-001__art-v2.png. Retain this target's composition, Alice crouching at left, her identity/costume/pose/hands, the blank rust caution tent, one tiny teal puddle, Bob's same planted-low-kick stance and all prop positions.\nMake a narrow Bob consistency correction ONLY: replace his newer broad rounded face with the old scenes' more angular cheek/jaw and restrained brow/nose/half-smile, swept layered hair silhouette with pointed cut-paper edges. Preserve the OLD SCENES' adult broad shoulder/chest/forearm physique and correct head-to-body relationship, natural hand size, neutral wrist alignment, correctly placed thumbs and plausible fingers. Sharpen his rust gi collar/shoulder/cuff planes into faceted layered folded cardstock with deep LOCAL contact shadows; keep his ivory belt and navy trousers. Skin is matte restrained warm paper, never padded plastic or doll-like. Preserve visible iris-and-white eyes. Old 002 and 007 dominate Bob's design, never reinterpret him from a generic master.\nKeep all target props and scene action unchanged. Do not copy the old references' folder strike, knee pad, swivel chair, dummy, wheels, arrow, mug or platform. No new background, floor, cloudy halo, aura, marks, wording, title, UI or frame. Genuine transparent alpha, 4:3, complete uncropped composition. Raw target is preserved; this is a sibling correction awaiting independent review.",
+        "sha256": "84B5E67F70812C59CF915C8241CD85206F438CC0251945B00E46D01C9003EDA2"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-002",
+        "name": "Disposable Elbow Pad",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-FORM"
+        ],
+        "artMode": "object",
+        "artBrief": "An anonymous forearm fastens one three-layer disposable elbow pad as a practice spike perforates only its loose warranty corner.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-002__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-002__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-34d7b64a-89af-4368-939d-861ea8c3fbc0.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-002, Disposable Elbow Pad; card identity is metadata only, render no title.\nExact current art brief: An anonymous forearm fastens one three-layer disposable elbow pad as a practice spike perforates only its loose warranty corner.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash; Bob has swept brown hair, rust gi, ivory belt and navy trousers. Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Object close-up: one naturally connected bent anonymous ivory/gray papercraft forearm/elbow in the master's material, with exactly ONE THREE-LAYER disposable elbow pad. A second connected plain paper hand from its visible cuff fastens the strap, neutral wrist and correct thumb. One blunt paper practice spike pierces ONLY a loose blank warranty corner extending from the pad, never arm or padding. No head, human eyes or full character, no blood or injury. Only connected cropped arm/fastening hand, pad, loose warranty corner and practice spike. No text, ruler, tray or folder.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "DBDC0F66897530B2B98BA18DFE83961DB87C620A8EAD3876DF1334BF466F930D"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-003",
+        "name": "Dojo Folding Mat",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "file": "redesign/full-library/art/ddb-rit-core-003__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-003__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bdcf46d3-dc64-4f75-b29d-04cdfa959838.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-003, Dojo Folding Mat; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.\nScene specifics: Bob crouches beside ONE low folded teal practice mat, not a broad stage. Exactly TWO blank ivory practice forms are tucked into TWO SEPARATE mat folds, both visible; exactly ONE further usable blank form remains outside. Show Bob's connected arms with neutral wrists: one hand inserts the second form, the other steadies the mat, or remains naturally hidden. Preserve master's face and outfit; full figure comfortably in frame. Only Bob, mat and three forms, no extra papers, ruler, trays or folders.\nCast in this new scene: BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "55B805F76749127D364FC8BA46C02C855C1F60DF8A749450273C7FB658C4789E"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-004",
+        "name": "Emergency Coupon Override",
+        "category": "Reaction Item",
+        "artCastIds": [],
+        "artMode": "object",
+        "artBrief": "A blank emergency coupon lifts one newly purchased sheet from a checkout tray onto a separate deck stack through a single small discount notch.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-004__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-004__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-025e7c69-558f-4ee6-97d5-c4b0a3302bcf.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-004, Emergency Coupon Override; card identity is metadata only, render no title.\nExact current art brief: A blank emergency coupon lifts one newly purchased sheet from a checkout tray onto a separate deck stack through a single small discount notch.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only, no body parts or characters. ONE blank emergency coupon with exactly ONE small discount notch bends up as a tiny paper lever, lifting exactly ONE newly purchased ivory sheet from ONE small checkout tray toward ONE SEPARATE compact deck stack. The lifted sheet is shown once, midway between zones; never duplicate it at both ends. Small singular checkout tray, no tiered reference filing system. Only coupon, sheet, tray and deck. No ruler, glove, coins, hardware, text or arrows.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "53B4B55D50F243BB3DF5364C065F0AE19FC596EEA9550B42311C2A61B51AAFF9"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-005",
+        "name": "Instant Noodle Smokescreen",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "Alice sacrifices an unopened snack packet into a steaming noodle cup while an untouched sealed drink waits at the supply edge.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-005__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-005__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c34538ca-759e-447f-a2d1-49f8813d05ae.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-005, Instant Noodle Smokescreen; card identity is metadata only, render no title.\nExact current art brief: Alice sacrifices an unopened snack packet into a steaming noodle cup while an untouched sealed drink waits at the supply edge.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Only Alice, ONE unopened blank snack packet, ONE steaming noodle cup, and ONE untouched sealed teal drink beside the supply edge. Alice's connected hand drops the unopened snack packet toward the cup; neutral wrist and believable pinch/grip. Keep her other hand naturally hidden or resting near her body. Steam is a few solid ivory cut-paper folded ribbons close to the cup, not translucent smoke, haze or background. Sealed drink remains away from the cup, unopened. Preserve Alice master identity, adult proportions and outfit. No extra snacks, people, tray, floor or scenery.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "BEA0383062B6FF5D9829FCAAED4DECD8C877725150D1FD585A3C8D3B383A906D"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-006",
+        "name": "Official Time-Out Card",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-BOB",
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "Bob holds a blank time-out card across only the decorative last ribbon of Alice's linked practice sequence while her padded fist continues.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "file": "redesign/full-library/art/ddb-rit-core-006__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-006__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-849abb57-5a11-4788-83b8-597a754bfdb0.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-006, Official Time-Out Card; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob holds a blank time-out card across only the decorative last ribbon of Alice's linked practice sequence while her padded fist continues.\nScene specifics: Alice makes a continuing padded practice punch with a neutral aligned wrist; her closed grip can stay hidden inside the practice pad. A linked folded-paper ribbon sequence trails behind it. Bob holds ONE entirely blank time-out card against ONLY the final decorative ribbon end, clearly distant from the advancing padded fist; card does not block her fist. Both actors have naturally connected arms, credible stances, correct hands and adult master proportions. No extra ribbons, cards, fighters, aura, words or background.\nCast in this new scene: BOB and ALICE only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "513B168122099240CAB408DE5CD1DDE2C6F43634F3DA5E36DFF2AD952215DD51"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-007",
+        "name": "Parking Validation Stub",
+        "category": "Reaction Item",
+        "artCastIds": [],
+        "artMode": "object",
+        "artBrief": "A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-007__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-007__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-902b7ba0-f4a9-41cd-a0af-53e799c189a4.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-007, Parking Validation Stub; card identity is metadata only, render no title.\nExact current art brief: A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only. ONE perforated blank parking stub lifts exactly ONE blue-gray guard form into a tiny open folded-paper garage positioned above ONE discard chute. Exactly ONE other gray sheet is falling down that chute, still being discarded. Show each form once. Garage is a small roof-and-post paper object, not a vehicle scene or backdrop. No car, person, hand, ruler, reference folder, glove, arrows, words or digits.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "6D4AD8298099DD837F60DF8DEF053675DF389AA97F5AA229343DD2CFDCC41B36"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-008",
+        "name": "Pocket-Sand Receipt",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "Bob flicks tiny blank receipt scraps across a High practice lane while two loose deck sheets wait in a small inspection tray.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "file": "redesign/full-library/art/ddb-rit-core-008__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-008__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-b2c6f8b7-0903-4420-aedc-1de84c483bbb.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-008, Pocket-Sand Receipt; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob flicks tiny blank receipt scraps across a High practice lane while two loose deck sheets wait in a small inspection tray.\nScene specifics: Bob flicks a few tiny BLANK ivory receipt scraps horizontally at head/shoulder height, indicating a High practice lane without UI or text. His visible flicking hand is naturally connected to his forearm, wrist neutral, correct thumb/finger directions; other hand may remain hidden. Exactly TWO loose ivory deck sheets wait in ONE small separate inspection tray beside him, away from the airborne scraps. Preserve Bob identity, outfit and adult proportions. No second person, target with a face, additional papers, rulers or background.\nCast in this new scene: BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "D8E9C57E59D7171042827A8195CA67A0852B2CE4A656355076C9462745AE31FB"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-009",
+        "name": "Pop-Up Safety Seminar",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-FORM"
+        ],
+        "artMode": "object",
+        "artBrief": "A small paper safety lectern pops open beside one blue guard form, then funnels that same form toward a bottom tray.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-009__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-009__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-d0931ef0-4a57-4122-aed5-6056d216c723.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-009, Pop-Up Safety Seminar; card identity is metadata only, render no title.\nExact current art brief: A small paper safety lectern pops open beside one blue guard form, then funnels that same form toward a bottom tray.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Prop-only composition, no full anonymous person or face. ONE small folded-paper safety lectern pops open. Exactly ONE blue guard form slides from beside its open upper panel down an integral folded-paper funnel toward ONE lower tray. Depict that SAME single form once in transit; do not duplicate it above and below. Anonymous Form master is a material reference only. No human, eyes, ruler, glove, extra folders, signs, words or broad stage.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "F52BBA3612151C846007D7E5E421B78B7D1A1F85F0B44C0DD18979D1BBBE2161"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-010",
+        "name": "Temporary Tattoo Pass",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "file": "redesign/full-library/art/ddb-rit-core-010__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-010__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-1620c7df-fa7d-4797-9d8b-e24d97054774.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-010, Temporary Tattoo Pass; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.\nScene specifics: Reconcile the supplied cast/brief without changing either: Alice peels ONE unlettered ivory temporary pass from ONE backing sheet beside Bob's rust sleeve. A restrained folded-paper practice strike has just passed the sleeve and leaves ONE folded crease in it. Bob's sleeve must connect naturally to his arm and torso, not float; Alice's peeling hand connects naturally to her forearm with correct thumb and neutral wrist. Keep both adults' master identities/outfits; no extra pass, sticker lettering, injury, holes, aura or scenery.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "80C4DB01D1BE17475BBEA4F02228A4AA2EFD528EE913174F26C89608A09C9092"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-011",
+        "name": "Witness Statement in Crayon",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "Alice commits one blank crayon testimony card face down before a second paper jab reaches a practice shield.",
+        "status": "Generated; pending independent review",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
+        "file": "redesign/full-library/art/ddb-rit-core-011__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-011__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-d0fe2381-7ac0-4106-9ee4-7b5b846f169a.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-011, Witness Statement in Crayon; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Alice commits one blank crayon testimony card face down before a second paper jab reaches a practice shield.\nScene specifics: Alice commits exactly ONE entirely blank crayon testimony card FACE DOWN beside a small plain crayon before Bob's second padded PAPER JAB reaches ONE practice shield. Bob's connected practice arm has neutral wrist, closed fist/pad with hidden grip permitted; Alice's placing hand has natural thumb/fingers and neutral wrist. Show the intended temporal ordering as one paused physical scene, not multiple ghost arms or duplicate fists. Preserve both masters, adults and restrained expressions. No writing, arrows, numeral two, extra cards, people or floor.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "572FE1874F3CDBF28B6BECB6CDA1589626B4F6155155B8C4A28077B17163756F"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-012",
+        "name": "X-Ray Paper",
+        "category": "Reaction Item",
+        "artCastIds": [],
+        "artMode": "object",
+        "artBrief": "A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-core-012__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-012__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-30d696be-98f5-4f8b-bbfb-04a78004a624.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-012, X-Ray Paper; card identity is metadata only, render no title.\nExact current art brief: A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Object close-up ONLY: ONE translucent unlettered folded-paper scan sheet reveals ONE unmarked ruler-shaped office weapon. Beside it, ONE ordinary OPAQUE ivory papercraft trainee fist stays solid, continuous with its plain ivory/gray forearm and cuff. Correct closed-hand construction: four naturally folded fingers and one properly crossing thumb, neutral wrist, no extra digits or detached hand. No full figure, face, named actor, costume or Bob. The forearm is intentionally cropped as one coherent object vignette. No skeleton, X-ray text, UI, numerical ruler marks, extra glove, people, stage or haze.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "E29D4B45A4B9AB3A8FC1DBBA4B8A533099ABFDAE1BA24611002BCF3622593D81"
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-001",
+        "name": "Burn After Reading",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "artBrief": "One blank burn notice curls at its brown edge behind a successfully held paper shield.",
+        "status": "Pending generation using old approved Bob card scenes primary",
+        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors."
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-002",
+        "name": "Rubber Stamp of Refusal",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-FORM"
+        ],
+        "artMode": "object",
+        "artBrief": "A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-083f1fb3-8a38-46d3-8b9c-5564a111ade7.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-002, Rubber Stamp of Refusal; card identity is metadata only, render no title.\nExact current art brief: A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only, no human or full anonymous character. ONE round navy rubber stamp pins ONE blank rust express envelope flat. ONE solid folded-paper speed ribbon detaches from that same envelope and curls loose beside it. No lettering on stamp or envelope; stamping face can stay hidden downward. Anonymous Form reference supplies blank paper/felt construction only. No separate faceless person, human hand, tray, ruler, folder, glove, extra stamp, coins, symbols or background.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "44F13FCF0487414B31B82FB0CE3B57AE02B29AC58CFA02CC3CDCD39B2B4EC82F"
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-003",
+        "name": "Unfiled Appeal",
+        "category": "Reaction Item",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-1fda66d7-ba52-4d8b-8917-c5f603fbdae3.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-003, Unfiled Appeal; card identity is metadata only, render no title.\nExact current art brief: A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Alice slips exactly ONE blank appeal sheet BENEATH a raised discard stamp; exactly ONE OTHER blank ivory form remains safely OUTSIDE a small discard chute. Clearly separate the appeal and the spared form, two forms total. Alice has natural connected arms/neutral wrists, with one realistic hand guiding the appeal; other hand may stay hidden behind the stamp. Only Alice, two forms, stamp and small chute. Preserve her face/body/costume master. No writing, signs, arrows, extra people, ruler, reference folder, trays or floor.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "A235D72FC9F3ADCD14C5DE8B9AF8EF4D12A85B0A30A6AB05EA9FCC46871FBAD8"
+      }
+    ],
+    "blockers": [],
+    "bobStyleHold": {
+      "authority": "User style correction",
+      "completedBobCandidates": [
+        "redesign/full-library/art/ddb-rit-core-001__art-v2.png"
+      ],
+      "oldCardReferenceActuallyUsed": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+      "castReferencesActuallyUsed": [
+        "redesign/prototype/art/cast/alice-master-v1.png",
+        "redesign/prototype/art/cast/bob-master-v1.png"
+      ],
+      "oldApprovedBobSceneReferenceUsed": null,
+      "interruptedCard": "DDB-RIT-CORE-003",
+      "interruptedOutputFound": false,
+      "heldCatalogIds": [
+        "DDB-RIT-CORE-001",
+        "DDB-RIT-CORE-003",
+        "DDB-RIT-CORE-006",
+        "DDB-RIT-CORE-008",
+        "DDB-RIT-CORE-010",
+        "DDB-RIT-CORE-011",
+        "DDB-RIT-PPR-001"
+      ],
+      "resumeCondition": "Corrected Bob examples independently pass; references being supplied alone does not release hold.",
+      "primaryAnchorsViewed": [
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "bobMasterRole": "Supporting only; old approved card scenes must dominate.",
+      "parentRepairCandidates": [
+        "CMB032v2",
+        "CMB034v2",
+        "CMB036v2"
+      ],
+      "releasedForNewProduction": true,
+      "releaseBasis": "User authorization after independent Pauli bob-pilot-v3-results.json PASS for CMB032v3; all new RIT assets still require individual review.",
+      "preCorrectionCandidatesRemainHeld": true,
+      "releaseReport": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json"
+    },
+    "reviewConcerns": [
+      {
+        "catalogId": "DDB-RIT-CORE-009",
+        "concern": "Generator substituted a full faceless figure for the single blue guard form despite prop-only instructions. Preserve raw candidate; independent review required."
+      }
+    ]
+  }
+}

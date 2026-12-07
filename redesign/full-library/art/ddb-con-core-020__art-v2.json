@@ -1,0 +1,23 @@
+{
+  "catalogId": "DDB-CON-CORE-020",
+  "name": "Fine-Print Fortune Cookie",
+  "category": "Consumable",
+  "file": "ddb-con-core-020__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-09848b04-009d-4756-83a1-7e91cbbc2eac.png",
+  "generator": "Included image_gen",
+  "inspection": "Held: Independent reviewer found visible pale fringe around fortune cookie on dark composite; v3 awaits recheck.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-020, Fine-Print Fortune Cookie (metadata only, no rendered name).\nPrimary request: An angular manila fortune cookie opens to release one long blank ivory exception slip. Two unmarked slate cards sit on top and bottom of a small paper deck. No writing or people; tactile cut cardstock and felt, heavy soft shadows, transparent 4:3 canvas.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nAn angular manila fortune cookie is opening, releasing exactly ONE long entirely blank ivory exception slip. Beside and beneath it is ONE small compact deck of ivory paper cards, with exactly TWO unmarked slate cards: one on the very top of that deck and one at its very bottom. Both slate cards must be physically visible as distinct ends of the same stack. The cookie and long slip are the focal point. No tray, holder, folder, envelope, ruler, glove, hardware, brass strips, coin, people, writing or symbols. Keep all edges comfortably inside a wide transparent canvas.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "An angular manila fortune cookie opens to release one long blank ivory exception slip. Two unmarked slate cards sit on top and bottom of a small paper deck. No writing or people; tactile cut cardstock and felt, heavy soft shadows, transparent 4:3 canvas.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "E9CF425AF4AAC782E0A610ADA6186140E674503C90D0630989D93DBFC7347CBF",
+  "previousInspection": "Pending independent review"
+}

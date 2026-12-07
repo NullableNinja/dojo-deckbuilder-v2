@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-015",
+  "name": "Plastic Medal Rack",
+  "category": "Gear",
+  "file": "ddb-gea-core-015__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu PLASTIC MEDAL RACK. A miniature rack of cheap blank ivory/rust paper-plastic medals strapped to a short teal martial-arts belt. Beside it a tiny simple brass balance scale balances ONE blank medal on one pan against ONE stopped unmarked metronome weight on the other. Recognition is literally weighed against tempo. No plastic toy character rendering, writing, award numerals, human body, faces or extra coins. Keep the rack, scale and two objects compact and readable. Props-only tactile cut-paper illustration, no characters, faces or physical human hands/limbs. True transparent alpha, clear margins, no background haze, floor slab or decorative display stage. Local material overlap shadows only. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d524e731-e8b1-4ff4-b426-259fc96c84f3.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Belt-mounted medal rack and balance scale trade one blank medal for one stopped tempo weight. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-015-v2_ddb-gea-core-016-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

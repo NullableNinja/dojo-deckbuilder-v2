@@ -1,0 +1,242 @@
+{
+  "createdAt": "2026-12-07T20:46:04.220744+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions; saved RGB proof files are actual alpha composites. Pair is a LANCZOS viewing resize only. No creative pixel repair or raw/alpha mutation. Hidden RGB at alpha zero is not evidence of haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-con-core-050__art-v2.png",
+      "rawSha256": "b0eda0b058a9b833bd79812f3314b92c8eb0712b9ba3b5d69612ffa4db2fea51",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 996052,
+        "partialAlphaPixels": 576017,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            21,
+            1438,
+            1086
+          ],
+          "8": [
+            30,
+            102,
+            1256,
+            1015
+          ],
+          "32": [
+            30,
+            103,
+            1256,
+            1014
+          ],
+          "128": [
+            31,
+            104,
+            1255,
+            1013
+          ],
+          "255": [
+            32,
+            124,
+            1252,
+            1003
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-050",
+      "version": 2,
+      "filename": "ddb-con-core-050__art-v2.png",
+      "name": "Spare Wrap",
+      "productionPrompt": "Use case: stylized-concept. Paper-Fu SPARE WRAP, props only. One small coil of ivory practice wrap neatly reinforces the visible crack in ONE wooden-paper paper-cutter handle. Four short overlapping wrap turns bridge that crack; the repaired handle remains one continuous old item, not a pristine duplicate. One discarded gray rectangular practice form props the repair above a small navy felt repair pad. No people, human hands or flesh limbs, no full filing-tray assembly or spare cutter. The repair is the hero. Real transparent alpha and clear margins. Shadows stay local to actual overlapping paper/materials, no fog, floor patch or decorative display slab. No writing, numbers, labels, UI or copied unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-051__art-v2.png",
+      "rawSha256": "58031eba2af02fa536f701ea47890a01f4ce022d926a28d3846faf649432219a",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 872269,
+        "partialAlphaPixels": 699372,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1416,
+            1086
+          ],
+          "8": [
+            107,
+            36,
+            1373,
+            1074
+          ],
+          "32": [
+            107,
+            36,
+            1373,
+            1073
+          ],
+          "128": [
+            108,
+            37,
+            1372,
+            1073
+          ],
+          "255": [
+            112,
+            39,
+            1371,
+            1071
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-051",
+      "version": 2,
+      "filename": "ddb-con-core-051__art-v2.png",
+      "name": "Sparring Dummy",
+      "productionPrompt": "Use case: identity-preserve. Paper-Fu SPARRING DUMMY. Exact original square training target: two ROUND dark punched-paper eyes, one narrow bent red paper-strip mouth, manila accordion torso with brass binder clips, one post and small navy square base, no arms/legs. ONE deliberate practice crease crosses the padded middle. Beside it THREE blank paper technique forms fan: one folded paper practice-mitt form slides forward, a shield-shaped paper form and meditation fan tuck beneath a small deck. These are FLAT PAPER forms/equipment cues, not human limbs. No new arched eyes or open smiling mouth, no extra actor, labels or symbols. Real transparent alpha and clear margins. Shadows stay local to actual overlapping paper/materials, no fog, floor patch or decorative display slab. No writing, numbers, labels, UI or copied unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-052__art-v2.png",
+      "rawSha256": "fcbd51d564da4faf53f0f9c4a5e76cdb520d97a58734c316c06962b75b0ee83e",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 971401,
+        "partialAlphaPixels": 599779,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            49,
+            1378,
+            1086
+          ],
+          "8": [
+            128,
+            65,
+            1371,
+            1053
+          ],
+          "32": [
+            129,
+            65,
+            1371,
+            1053
+          ],
+          "128": [
+            129,
+            66,
+            1370,
+            1052
+          ],
+          "255": [
+            130,
+            67,
+            1369,
+            1051
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-052",
+      "version": 2,
+      "filename": "ddb-con-core-052__art-v2.png",
+      "name": "Sizzling Spinach",
+      "productionPrompt": "Use case: stylized-concept. Paper-Fu SIZZLING SPINACH, props only. THREE folded slate-teal spinach leaves sizzle on ONE tiny rust-red cut-paper cooking pan. ONE thin physical orange paper steam curl from the pan joins one existing rust paper burn curl above a separate manila practice pad. A small ivory folded padded practice MITT lies by the pan handle, clearly hollow equipment made from paper, not a severed flesh fist or arm. Only leaves/pan, curls, one pad and one mitt. No diffuse smoke, fire damage to a person, eyes or face. Real transparent alpha and clear margins. Shadows stay local to actual overlapping paper/materials, no fog, floor patch or decorative display slab. No writing, numbers, labels, UI or copied unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-053__art-v2.png",
+      "rawSha256": "703cdc5f96edae21f5762583fc0c336498a694da9fb44e0bcf25fa6af622da53",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 864021,
+        "partialAlphaPixels": 707567,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            17,
+            1432,
+            1086
+          ],
+          "8": [
+            30,
+            50,
+            1378,
+            1058
+          ],
+          "32": [
+            30,
+            51,
+            1376,
+            1057
+          ],
+          "128": [
+            31,
+            51,
+            1376,
+            1055
+          ],
+          "255": [
+            32,
+            52,
+            1374,
+            998
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-053",
+      "version": 2,
+      "filename": "ddb-con-core-053__art-v2.png",
+      "name": "Sports Drink",
+      "productionPrompt": "Use case: stylized-concept. Paper-Fu SPORTS DRINK, props only. ONE translucent slate-teal sports bottle pours ONE arcing ivory PHYSICAL PAPER stream along an open rust courier envelope toward a small folded ivory padded-practice MITT. The mitt is plainly hollow paper equipment, not a flesh fist or severed limb. ONE blank rectangular card waits at the stream's end; the courier envelope is OPEN and otherwise EMPTY. Only bottle, physical stream, one envelope, mitt and blank card. No faces, humans, hands, writing, logos or extra folders/trays/rulers. True transparent alpha and clear margins, local overlap shadows only, no fog, floor or display slab. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

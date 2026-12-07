@@ -3932,6 +3932,676 @@
       "imageUrl": "/artwork/DDB-GEA-CORE-014.png",
       "cardPng": null,
       "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-015",
+      "name": "Plastic Medal Rack",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-015__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-015.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-015.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-016",
+      "name": "Pocket Abacus of Pain",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-016__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-016.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-016.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-017",
+      "name": "Portable Belt-Exam Bell",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-017__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-017.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-017.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-018",
+      "name": "Portable Suggestion Box",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-018__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-018.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-018.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-019",
+      "name": "Refillable Punch Card",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-019__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-019.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-019.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-020",
+      "name": "Rental Chair Recoil",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-020__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-020.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-020.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-021",
+      "name": "Scene-Change Clapperboard",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-021__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-021.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-021.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-022",
+      "name": "Three-Hole Punch Holster",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-022__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-022.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-022.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-023",
+      "name": "Tiny Lockbox of Momentum",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-023__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-023.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-023.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-024",
+      "name": "Yellow Tape Measure",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-core-024__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-CORE-024.png",
+      "imageUrl": "/artwork/DDB-GEA-CORE-024.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-001",
+      "name": "Industrial Stapler",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-PPR-001.png",
+      "imageUrl": "/artwork/DDB-GEA-PPR-001.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-002",
+      "name": "Binder Clip",
+      "category": "Gear",
+      "source": "redesign/full-library/art/ddb-gea-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-GEA-PPR-002.png",
+      "imageUrl": "/artwork/DDB-GEA-PPR-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "name": "Banana Peel",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-002__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-002.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "name": "Bandages",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-003__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-003.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-003.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "name": "Carbon-Knuckle Boxing Gloves",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-004__art-v3.png",
+      "output": "redesign/artwork/DDB-CON-CORE-004.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-004.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "name": "Bubble Wrap",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-005__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-005.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-005.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "name": "Caffeinated Mochi",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-006__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-006.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-006.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "name": "Carbonated Confidence",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-007__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-007.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-007.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "name": "Toner Confetti Cannon",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-009__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-009.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-009.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "name": "Department-Issue Trail Mix",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-010__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-010.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-010.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "name": "Dojo Coupon",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-011__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-011.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-011.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-012__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-012.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-012.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-013__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-013.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-013.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "name": "Emergency Burrito",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-014__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-014.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-014.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "name": "Emergency Bus Fare",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-015__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-015.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-015.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "name": "Emergency Ice Pack",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-016__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-016.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-016.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "name": "Emergency Shoelace",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-017__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-017.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-017.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "name": "Leaking Energy Gel",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-018__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-018.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-018.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "name": "Expired Protein Shake",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-019__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-019.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-019.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "name": "Paper-Edge Foam Finger",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-021__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-021.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-021.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "name": "Fortune Cookie",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-022__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-022.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-022.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "name": "Fresh Fruit",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-023__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-023.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-023.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "name": "Fresh Martial Arts Gi",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-024__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-024.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-024.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "name": "Green Tea",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-025__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-025.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-025.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "name": "Ice Pack",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-027__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-027.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-027.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "name": "Instant Noodles",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-028__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-028.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-028.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "name": "Kombucha",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-029__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-029.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-029.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-008__art-v4.png",
+      "output": "redesign/artwork/DDB-CON-CORE-008.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-008.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "name": "Laminated Lunch Voucher",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-030__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-030.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-030.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "name": "Laminated Pep Talk",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-031__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-031.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-031.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "name": "Last-Call Electrolytes",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-032__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-032.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-032.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "name": "Stapled Fortune Dumpling",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-033__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-033.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-033.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "name": "Manager-Approved Trail Mix",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-034__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-034.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-034.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "name": "Solvent Muscle Ointment",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-035__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-035.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-035.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "name": "Muscle Relaxant",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-036__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-036.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-036.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "name": "Mystery Dojo Jerky",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-037__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-037.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-037.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "name": "Night-Shift Noodles",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-038__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-038.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-038.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "name": "Overtime Espresso",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-040__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-040.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-040.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "name": "Painkiller",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-041__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-041.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-041.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "name": "Toner Pocket Sand",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-043__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-043.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-043.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "name": "Pocket Thermos of Resolve",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-044__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-044.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-044.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "name": "Receipt-Printer Ribbon",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-045__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-045.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-045.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "name": "Rubber Chicken",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-046__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-046.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-046.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "name": "Seaweed Wrap",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-047__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-047.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-047.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "name": "Sensei's Advice",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-048__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-048.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-048.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "name": "Smoke Bomb",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-049__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-049.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-049.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-020__art-v3.png",
+      "output": "redesign/artwork/DDB-CON-CORE-020.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-020.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-026__art-v3.png",
+      "output": "redesign/artwork/DDB-CON-CORE-026.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-026.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flambé Plum Wine",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-042__art-v3.png",
+      "output": "redesign/artwork/DDB-CON-CORE-042.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-042.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "name": "Spare Wrap",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-050__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-050.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-050.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "name": "Sparring Dummy",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-051__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-051.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-051.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "name": "Sizzling Spinach",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-052__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-052.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-052.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "name": "Sports Drink",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-053__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-053.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-053.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "name": "Paper-Seam Sweatband",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-055__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-055.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-055.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "name": "Tiger Balm",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-056__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-056.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-056.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "name": "Vitamins",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-057__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-057.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-057.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "name": "Water Balloon",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-core-059__art-v2.png",
+      "output": "redesign/artwork/DDB-CON-CORE-059.png",
+      "imageUrl": "/artwork/DDB-CON-CORE-059.png",
+      "cardPng": null,
+      "retained": false
     }
   ]
 }

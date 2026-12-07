@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-024",
+  "name": "Fresh Martial Arts Gi",
+  "category": "Consumable",
+  "file": "ddb-con-core-024__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Paper-Fu FRESH MARTIAL ARTS GI. A crisp ivory gi is folded into one tidy square above a small slate laundry basket. ONE crumpled gray junk sheet is partly pulled from an old loose paper sleeve laid beside the basket; no actual arm or wearer. TWO fresh blank ivory training cards tuck beneath the folded gi's new belt. Obsessively fresh office-dojo laundry, only these physical props, no writing, numbers or UI. Props only: no people, faces, human hands or physical limbs. True transparent alpha with generous clear margins, shadows only at local material overlaps, no floor patch, vignette or smoky backdrop. No unrelated reference trays/rulers/folders. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-22758976-9d9f-48dd-9c63-4f5745cf94cd.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: Crisp ivory gi folds into a square in a compact slate laundry basket; a rust belt tucks exactly two blank ivory cards against the gi. One crumpled gray sheet emerges from the old loose ivory sleeve beside it. The sleeve is empty paper, with no actual arm or wearer. Both composites show restrained paper/felt material, complete basket/gi/scrap framing and clean outer isolation. Basket is the requested laundry prop, with no reference organizer, ruler or glove.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-024-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-024",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

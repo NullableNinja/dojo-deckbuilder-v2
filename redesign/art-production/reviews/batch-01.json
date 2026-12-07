@@ -1,0 +1,1890 @@
+{
+  "batch": "01",
+  "role": "Independent visual review only",
+  "reviewedAt": "2026-12-07T20:26:45.291341+00:00",
+  "workspace": "C:\\Users\\Thoma\\OneDrive\\Web Design\\Dojo Deckbuilder v2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7",
+  "branchProvided": "paper-fu-artwork-2026-12-05",
+  "baselineProvided": "a059eaeb1a88b0d70267bdef51d3348557556269",
+  "snapshotAt": "2026-12-07T20:21:29.319619+00:00",
+  "scope": "Fifty illustration raws. No source pixels, sidecars, production manifests, native card JSON, mechanics, engine, layout or Git state changed.",
+  "method": {
+    "selection": "Production manifest plus accepted registry, with five user-prioritized unaccepted recovered candidates. File names and SHA-256 values bind every decision.",
+    "view": "Every selected image individually opened as an actual Pillow alpha composite on #f4f0e6 and #16232d. Noncreative contain/downsample only; questionable human hands additionally cropped for close inspection.",
+    "alpha": "Arbitrary RGB below alpha zero is invisible and is not a defect. Holds require visible residue in actual alpha composites.",
+    "references": "Bob/Alice/anonymous-form/paper-dummy masters, approved attack 001/002 and ATK007v3, plus accepted WPN004v2/WPN019v2/CON003v2 material references. DEQ030v2 was opened solely as rejected negative reference.",
+    "authority": "Pass means independent visual recommendation only. Reviewer did not register acceptance or edit raw provenance.",
+    "sourceIntegrity": "All 50 reviewed raw SHA-256 values rechecked unchanged before report finalization."
+  },
+  "counts": {
+    "reviewed": 50,
+    "pass": 49,
+    "hold": 1
+  },
+  "flaggedCatalogIds": [
+    "DDB-CON-CORE-008"
+  ],
+  "results": [
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "name": "No Soliciting Sign",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-030__art-v3.png",
+      "sha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 652921,
+        "partialAlphaPixels": 918491
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/01-DDB-DEQ-CORE-030.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains master hair, face, rust gi, adult head/body scale and white/iris eyes. Foreground forearm meets a neutral wrist and closed handle grip: four curled fingers with thumb across top. Upper supporting hand can connect behind sign; hidden wrist is acceptable.",
+        "style": "Angular gi/cardstock folds and local contact shadows match approved Bob and ATK007v3.",
+        "alpha": "Light/dark composites have no visible cloud or floor.",
+        "framing": "Sign, hands and shoes are intact; close full-body framing has complete silhouettes."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-030-detail.png"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-008__art-v3.png",
+      "sha256": "049dcb8ec20ff6e9de7fe861933ebebe23f8ce6be492330ef5c90d09e0243d31",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1428,
+          1062
+        ],
+        "zeroAlphaPixels": 1025266,
+        "partialAlphaPixels": 546783
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/02-DDB-CON-CORE-008.png",
+      "status": "hold",
+      "findings": {
+        "anatomy": "Props only; no anatomical concern.",
+        "style": "Folded peach wedges, teal leaf, faceted cup and ivory cloth fit muted tactile paper material.",
+        "alpha": "Visible alternating square/checker patches occupy the negative space beneath peeled foil and directly below lower lid rim on dark composite; faint pale residue also reads on light. Actual alpha composite retains these artifacts; not hidden alpha-zero RGB.",
+        "framing": "Cup, lid, leaf and cloth are complete. Hold is alpha contamination, not object arrangement."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-CON-CORE-008-detail.png",
+      "repairRequest": "Reference-preserving generated alpha correction only: remove visible checker-pattern residue outside physical foil; preserve exact props/composition. Preserve this raw version."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "name": "Department-Issue Trail Mix",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-010__art-v2.png",
+      "sha256": "814349db8bbd9f14e83f4ee6b759ae9b5c0bbd502d0ea55aa2e6683c472280a9",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 870791,
+        "partialAlphaPixels": 700016
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/03-DDB-CON-CORE-010.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only: paper nuts and washers; no unintended hand/face.",
+        "style": "Folded packet and angular mix, paired paper awning lids, navy tray and brass tool have tactile edges/local overlap shadows. Tool and tray are requested physical props, not a display floor.",
+        "alpha": "Open spaces around nuts and under awning reveal both backgrounds cleanly; no haze or broad shadow.",
+        "framing": "Entire packet, awning, tray and tool fit inside canvas; the tool lever reads parked down."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "name": "Dojo Coupon",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-011__art-v2.png",
+      "sha256": "28ead4d63ea6f20af2a450c3470140451775a42fbcb199ee2ad4c8e8aa3463c2",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          31,
+          31,
+          1440,
+          1066
+        ],
+        "zeroAlphaPixels": 963310,
+        "partialAlphaPixels": 608682
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/04-DDB-CON-CORE-011.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Mechanical punch only; no human fist or accidental face.",
+        "style": "Rust lever, layered ivory coupon, teal redemption tray and blank disk match muted cardstock geometry; shadows remain at overlaps.",
+        "alpha": "Clean light/dark silhouette and tray opening; no cloud, fake background or floor.",
+        "framing": "Both coupon notches, punch and disk remain whole with clear outer margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-012__art-v2.png",
+      "sha256": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1389,
+          1086
+        ],
+        "zeroAlphaPixels": 651739,
+        "partialAlphaPixels": 918744
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/05-DDB-CON-CORE-012.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Displayed rust mitt is equipment, not flesh or a detached human hand; no people.",
+        "style": "Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly.",
+        "alpha": "Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage.",
+        "framing": "Complete crank, support frame, ticket and two envelopes; narrow but intact left margin."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-013__art-v2.png",
+      "sha256": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          24,
+          1406,
+          1062
+        ],
+        "zeroAlphaPixels": 845232,
+        "partialAlphaPixels": 726507
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/06-DDB-CON-CORE-013.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy.",
+        "style": "Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested.",
+        "alpha": "Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details.",
+        "framing": "Popsicle, stick, two curls and pad have complete edges and clear margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "name": "Layers of Hoodies",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-025__art-v2.png",
+      "sha256": "87e07c0fecee4858ff8e9b30cc44ed73cb3cde9e6057e9af59fa34754571d9be",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "87e07c0fecee4858ff8e9b30cc44ed73cb3cde9e6057e9af59fa34754571d9be",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 987057,
+        "partialAlphaPixels": 584578
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/07-DDB-DEQ-CORE-025.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob has two connected arms. Raised palm has four fingers and a correctly sided thumb; other hand credibly grips loose cuff. Adult face, hair and white/iris eyes retain Bob identity.",
+        "style": "Rust folded gi, navy loose cuff, ivory hoodie and restrained frown fit Bob master and ATK007v3 paper depth.",
+        "alpha": "Light/dark backgrounds remain clean between legs, sleeve and body; shadows stay at folds and overlaps.",
+        "framing": "Hair, raised fingertips, loose cuff and both shoes are complete; compact full-body framing."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "name": "Leather Bracers",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-026__art-v2.png",
+      "sha256": "7386d5ed06dae91d9188a1e9fde657c2153cfcc01b7232d55e0046313b0dfa01",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "7386d5ed06dae91d9188a1e9fde657c2153cfcc01b7232d55e0046313b0dfa01",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          16,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 942418,
+        "partialAlphaPixels": 629158
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/08-DDB-DEQ-CORE-026.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Two intentionally anonymous paper forearms cross and end in card-holding hands. Angular finger groups and thumbs form credible opposing grips; no flesh or disconnected wrist.",
+        "style": "Rust bracers, ivory paper hands and gold buckles use layered cut geometry consistent with anonymous-form material.",
+        "alpha": "Clean light/dark gaps around crossed cuffs and floating rust strips; no cloudy field.",
+        "framing": "Card, both cuffs and all bracer edges fit in frame; arm ends are deliberate illustration crops."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "name": "Mom's Tupperware Lid",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-027__art-v3.png",
+      "sha256": "658f60c7ac4caba44f19dcd3c957e4d1724aa8a17713aa34819445f3587a85f4",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "658f60c7ac4caba44f19dcd3c957e4d1724aa8a17713aa34819445f3587a85f4",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 911570,
+        "partialAlphaPixels": 660597
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/09-DDB-DEQ-CORE-027.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains adult master identity and iris-white eyes. Upper hand pinches lid edge; lower palm braces sleeve. Both forearms meet hands naturally; occluded digits remain plausible.",
+        "style": "Angular rust gi and navy trousers retain local paper shadows; teal lid and manila sleeve share established tactile rendering.",
+        "alpha": "Light/dark composites are clear around Bob and separate tray; no haze or false floor.",
+        "framing": "Complete Bob, lid and tray; tray holds three rectangular cards rather than literal hands."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "name": "Mouthguard",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-028__art-v2.png",
+      "sha256": "187f36209fa227a071333ea6706a224fb21dca33e04097013a83f721ab26e432",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "187f36209fa227a071333ea6706a224fb21dca33e04097013a83f721ab26e432",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1356,
+          1086
+        ],
+        "zeroAlphaPixels": 757262,
+        "partialAlphaPixels": 814436
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/10-DDB-DEQ-CORE-028.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Alice retains adult face, skin, hair and iris-white eyes. Zoomed card pinch has thumb/index opposition and three curled fingers. Other wrist connects smoothly to a palm resting on mouthguard; hidden thumb is plausible.",
+        "style": "Layered ivory/slate-teal gi and felt hair match Alice master; restrained smile and deep cuff shadows avoid toy drift.",
+        "alpha": "Light/dark gaps under sleeves and around mouthguard are clean; no halo or broad background.",
+        "framing": "Deliberate waist-up crop; hair, both hands, card, mouthguard and deck are intact."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-028-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "name": "Museum Rope Barrier",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-029__art-v2.png",
+      "sha256": "1070371531d5d85f20d3f0f2d16f6771c30f544b87e8567745c417ad958d66ed",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "1070371531d5d85f20d3f0f2d16f6771c30f544b87e8567745c417ad958d66ed",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1426,
+          1086
+        ],
+        "zeroAlphaPixels": 793309,
+        "partialAlphaPixels": 778160
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/11-DDB-DEQ-CORE-029.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Single intentional anonymous paper presentation forearm ends in a connected angular pinch. No flesh hand or impossible human connection is implied.",
+        "style": "Three ivory/teal entry frames, brass rope posts and paper card use muted cardstock geometry and local recess shadows.",
+        "alpha": "Open tall/small arch apertures visibly reveal both backgrounds. Central teal panel is physical material, not haze.",
+        "framing": "All three entry frames, rope, posts and presentation cuff are complete."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-031",
+      "name": "Padded Gi",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-031__art-v2.png",
+      "sha256": "538327eaf6437247742d0b3781567f6f8efa1d347e51c26881ca1df7c2cf72df",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "538327eaf6437247742d0b3781567f6f8efa1d347e51c26881ca1df7c2cf72df",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          41,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 1195154,
+        "partialAlphaPixels": 376428
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/12-DDB-DEQ-CORE-031.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Anonymous master retains blank oval head, two connected arms/legs and deliberate paper mitten hands; adult-length limbs remain intact.",
+        "style": "Quilted angular ivory pads and slate-teal trim extend approved form rather than introducing a human/doll face.",
+        "alpha": "Clear light/dark silhouette, including inside open cuff and between legs; no backdrop.",
+        "framing": "Complete head, raised mitten, feet and small ink tray within margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "name": "Participation Trophy Shield",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-032__art-v2.png",
+      "sha256": "318500ec77c566a29843ccad8587d70fc5373da758901bbe89339abdbd3f14fa",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "318500ec77c566a29843ccad8587d70fc5373da758901bbe89339abdbd3f14fa",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1364,
+          1086
+        ],
+        "zeroAlphaPixels": 1032885,
+        "partialAlphaPixels": 538539
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/13-DDB-DEQ-CORE-032.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains adult scale and master features. Zoomed palm-up gesture shows foreshortened fingers and thumb attached to one continuous forearm; shield grip has four curled digits, with remaining grip hidden behind shield.",
+        "style": "Folded rust gi, muted navy shield and manila folded sheet retain tactile angular depth and restrained expression.",
+        "alpha": "Clean actual light/dark composites around palm, trophy and legs; no cloud or stage.",
+        "framing": "Trophy, open hand, full shield and shoes are entirely visible."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-032-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "name": "Phone Book Chest Guard",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-033__art-v3.png",
+      "sha256": "ebd8a95752984201429ca02ceb4c26ba971865e5c498760b3f652a3381ddf9e0",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "ebd8a95752984201429ca02ceb4c26ba971865e5c498760b3f652a3381ddf9e0",
+      "technical": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1006,
+          1528
+        ],
+        "zeroAlphaPixels": 919137,
+        "partialAlphaPixels": 653727
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/14-DDB-DEQ-CORE-033.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Alice identity and adult proportions preserved. Close view confirms right-side card pinch has opposed thumb/index and connected aligned wrist. Other hand lifts flap from attached forearm; no stray digit.",
+        "style": "Book cover, worn paper edges, restrained brass fittings and folded gi share approved material; telephone and kick pictograms are object details, not new face construction.",
+        "alpha": "Corrected v3 has no visible black backdrop remnants on actual ivory/dark composites; negative spaces remain clear.",
+        "framing": "Portrait raw is intentionally contained in landscape proof; hair, book, fingertips, card stack and feet are complete."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-033-detail.png",
+      "additionalDetailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-033-pinch.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "name": "Pool Noodle Shield",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-034__art-v3.png",
+      "sha256": "d784b92741b2608298371a2c6423ec8c547072203ac2db555bd08be3b280264d",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "d784b92741b2608298371a2c6423ec8c547072203ac2db555bd08be3b280264d",
+      "technical": {
+        "size": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          2,
+          1189,
+          1312
+        ],
+        "zeroAlphaPixels": 968232,
+        "partialAlphaPixels": 603970
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/15-DDB-DEQ-CORE-034.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Anonymous form has two connected arms and plausible paper handle grip. Free hand remains master-style mitten. Dummy retains round punched eyes and bent rust mouth strip.",
+        "style": "Teal restrained-felt noodle, ivory ribbon, angular form and manila accordion dummy use established paper depth.",
+        "alpha": "Corrected v3 composites have clear air between ribbon, noodle and dummy; no dark cloudy backdrop or false floor.",
+        "framing": "Whole ribbon curve, noodle ends, form feet and functional dummy stand fit canvas."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "name": "Reflective Safety Vest",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-035__art-v4.png",
+      "sha256": "ba3d5f6919713774b0120b4fb7930fdef29ceb794c33664f6bb35f3461cb2c10",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "ba3d5f6919713774b0120b4fb7930fdef29ceb794c33664f6bb35f3461cb2c10",
+      "technical": {
+        "size": [
+          1219,
+          1290
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          22,
+          20,
+          1206,
+          1276
+        ],
+        "zeroAlphaPixels": 726694,
+        "partialAlphaPixels": 843955
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/16-DDB-DEQ-CORE-035.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Alice and Bob retain master skin, hair, adult scale and white/iris eyes. Alice has two connected guard hands; Bob has two credible edge grips around form.",
+        "style": "Teal reflective paper vest, rust/ivory gi layers and single physical plane preserve muted material language.",
+        "alpha": "Corrected v4 shows clean light/dark spaces around both bodies and curled plane trail; no gray background.",
+        "framing": "One paper airplane, both complete actors and form; no duplicate second plane."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "name": "Rush-Hour Shin Guards",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-036__art-v2.png",
+      "sha256": "4f680eb15389e1709eb64afa06f4575fa4619ec2da7502d4e1be1df228ced098",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "4f680eb15389e1709eb64afa06f4575fa4619ec2da7502d4e1be1df228ced098",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          38,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1092015,
+        "partialAlphaPixels": 478788
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/17-DDB-DEQ-CORE-036.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Anonymous lower-body study has two continuous knee/shin/ankle chains. Bent and planted feet read naturally; no human hands are involved.",
+        "style": "Faceted teal/ivory guards, folded legs and rust motion strip retain cut-cardstock construction.",
+        "alpha": "Clean actual light/dark gaps around straps, feet and motion strip; no floor.",
+        "framing": "Intentional upper-thigh crop for equipment close-up; guards, boots and loose fastening tab are whole."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "name": "Sensei's Disapproving Stare",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-037__art-v2.png",
+      "sha256": "8cf19c697465e97860fdbb10271010dfe98a53e6e28a47550b3cb1fc21cf5cc6",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "8cf19c697465e97860fdbb10271010dfe98a53e6e28a47550b3cb1fc21cf5cc6",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1410,
+          1086
+        ],
+        "zeroAlphaPixels": 1011206,
+        "partialAlphaPixels": 560360
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/18-DDB-DEQ-CORE-037.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bowed anonymous form retains blank face and two connected forearms ending in master-style mittens on tray; no new cartoon eyes on form.",
+        "style": "Angular folded figure, physical tray and ink portrait in navy/brass frame fit tactile paper style.",
+        "alpha": "Background under tray and around frame is clear on both themes; local frame/tray shading stays on objects.",
+        "framing": "Whole figure, tray legs, portrait and easel support remain within native canvas."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "name": "Shin Guards",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-038__art-v2.png",
+      "sha256": "6f9b3f214a075c5670bb8079c5258669b2f67f33d35952d6ee2e472f00d3d069",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "6f9b3f214a075c5670bb8079c5258669b2f67f33d35952d6ee2e472f00d3d069",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          25,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 832191,
+        "partialAlphaPixels": 739391
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/19-DDB-DEQ-CORE-038.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; two empty shin guards contain no flesh or disembodied legs.",
+        "style": "Layered ivory plates, teal polygon rims, navy straps and small tray match accepted prop material.",
+        "alpha": "Both backgrounds show clean surrounding air. Small dark shading stays immediately beside guards/tray as local contact shadows, not a broad floor or cloud.",
+        "framing": "Both guards, blue card, tray and folded-corner sheet have complete edges."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "name": "Sparring Headgear",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-039__art-v3.png",
+      "sha256": "29ac08a291afca285055c43d184827549527c7f48390123396a76dd74f899080",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "29ac08a291afca285055c43d184827549527c7f48390123396a76dd74f899080",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1436,
+          1029
+        ],
+        "zeroAlphaPixels": 1176194,
+        "partialAlphaPixels": 395097
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/20-DDB-DEQ-CORE-039.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Two empty headguards; no human head or accidental face inside apertures.",
+        "style": "Rust and slate-teal layered pads with ivory trim remain tactile rather than shiny toy/plastic.",
+        "alpha": "Face apertures and space under connecting strip reveal both backgrounds cleanly; no haze.",
+        "framing": "Corrected v3 preserves complete outer curves, tabs and chin straps with substantial clear margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "name": "Stunt Double",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-040__art-v3.png",
+      "sha256": "78aff3c5d0255eee5cbc53349368313fb9842cee27f5f22c66277fdb54fd15c4",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "78aff3c5d0255eee5cbc53349368313fb9842cee27f5f22c66277fdb54fd15c4",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          5,
+          1432,
+          1073
+        ],
+        "zeroAlphaPixels": 816852,
+        "partialAlphaPixels": 754304
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/21-DDB-DEQ-CORE-040.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Anonymous form has two attached arms, one mitten holding card, and two connected legs. Mechanical spring glove is equipment. Dummy round eyes and bent red strip match master.",
+        "style": "Ivory angular form and manila accordion dummy retain established paper depth and muted palette.",
+        "alpha": "Clear light/dark air through spring and around figures. Dummy and spring supports are functional objects, not a decorative platform.",
+        "framing": "Complete dummy sheets, glove, spring, form feet and disposal sleeve."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "name": "Taekwondo Hogu",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-041__art-v2.png",
+      "sha256": "2771cdcf587a5cad2a2ec135b392ad2f54e65e05e8b4a26be767e67bca7711e3",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "2771cdcf587a5cad2a2ec135b392ad2f54e65e05e8b4a26be767e67bca7711e3",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 775829,
+        "partialAlphaPixels": 795885
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/22-DDB-DEQ-CORE-041.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty hogu only; no implied human limbs requiring anatomy repair.",
+        "style": "Faceted ivory borders, teal paper padding and tied rust straps fit restrained material geometry.",
+        "alpha": "Open strap loops reveal both backgrounds; dark inner edges belong to physical rear lining, not a cloudy backdrop.",
+        "framing": "Complete shoulder loops, side ties and bottom hem; no cut equipment edge."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "name": "Three-Ring Binder Cuirass",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-042__art-v2.png",
+      "sha256": "a64e664c55ff2f2c779e927ff4e3082dd08a0e2942a565bc1cedd3e3e0e7981a",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "a64e664c55ff2f2c779e927ff4e3082dd08a0e2942a565bc1cedd3e3e0e7981a",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          71,
+          17,
+          1410,
+          1073
+        ],
+        "zeroAlphaPixels": 713465,
+        "partialAlphaPixels": 857848
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/23-DDB-DEQ-CORE-042.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty binder cuirass; no flesh, floating hand or accidental face.",
+        "style": "Navy angular covers, three brass rings, rust straps and ivory sheets match tactile cardstock/local overlap shadows.",
+        "alpha": "Clean silhouette and strap-loop openings on actual light/dark composites; no floor.",
+        "framing": "All three rings, strap curves, tabs, protruding sheets and bottom cover corners are intact."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "name": "Traffic Cone Helmet",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-043__art-v2.png",
+      "sha256": "ef7b9d2b98ceec3453cd199d085ae8ca58337f0916cd982e9fabb1a473c6358f",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "ef7b9d2b98ceec3453cd199d085ae8ca58337f0916cd982e9fabb1a473c6358f",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          0,
+          1418,
+          1086
+        ],
+        "zeroAlphaPixels": 1136833,
+        "partialAlphaPixels": 434477
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/24-DDB-DEQ-CORE-043.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob master identity, adult proportions and iris-white eyes persist. Two continuous forearms end in credible inward-facing handle grips; flying spring glove is a mechanical prop.",
+        "style": "Rust cone/gi, folded navy trousers and ivory board preserve angular paper depth and controlled expression.",
+        "alpha": "Light/dark spaces around cone, glove, arrow and legs stay clean; no haze.",
+        "framing": "Full cone tip, glove, curved paper arrow and both shoes fit frame."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "name": "Trash Can Lid",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-044__art-v2.png",
+      "sha256": "a898ec1d6a0ff484c30907b0cd4a295446b88150dccbb462ba9feaf5f8383e3d",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "a898ec1d6a0ff484c30907b0cd4a295446b88150dccbb462ba9feaf5f8383e3d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          27,
+          14,
+          1410,
+          1086
+        ],
+        "zeroAlphaPixels": 1157938,
+        "partialAlphaPixels": 413865
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/25-DDB-DEQ-CORE-044.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Alice retains adult master identity and eyes. Visible hand credibly crumples paper; shield-bearing wrist/hand is mostly hidden behind lid and can remain hidden.",
+        "style": "Gray layered lid ridges and folded ivory/teal gi match muted tactile materials; expression remains restrained.",
+        "alpha": "Clean actual light/dark background around hair, shield and stance; no halo or floor.",
+        "framing": "Full lid, paper wad, hair and both shoes remain intact."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "name": "Two-Way Mirror Bracer",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-045__art-v2.png",
+      "sha256": "fa212af1c96aa82051a05813bea01f3e7f61bcd72b28b0d3ac59a3283559fa59",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "fa212af1c96aa82051a05813bea01f3e7f61bcd72b28b0d3ac59a3283559fa59",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          49,
+          0,
+          1327,
+          1086
+        ],
+        "zeroAlphaPixels": 1183604,
+        "partialAlphaPixels": 388242
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/26-DDB-DEQ-CORE-045.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Alice keeps adult scale and white/iris eyes. Close view shows attached top-edge card pinch and a naturally aligned closed fist emerging from bracer. Hidden pinch thumb is plausible behind card; no reversed thumb or fused extra digit is visible.",
+        "style": "Folded gi, physical glove emblems and silver paper-laminate bracer retain approved paper depth and identity.",
+        "alpha": "Clean light/dark gaps at elbow/cuff and around displayed card; no broad halo.",
+        "framing": "Whole card, bracer, head and shoes; raised wrist is mildly flexed for grip without a dislocated angle."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-045-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "name": "Yoga Mat Cape",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-046__art-v2.png",
+      "sha256": "677d791da49b839da727f26bcce7ced03f237ca025853b255a681cfb7bc9e40a",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "677d791da49b839da727f26bcce7ced03f237ca025853b255a681cfb7bc9e40a",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 997115,
+        "partialAlphaPixels": 574415
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/27-DDB-DEQ-CORE-046.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains adult master identity. Zoom confirms upper card pinch attaches continuously to forearm; lower palm supports tray with visible thumb at near edge and other digits reasonably occluded.",
+        "style": "Rolled teal yoga-mat cape, rust gi and paper trays retain angular tactile materials and localized shadows.",
+        "alpha": "Light/dark air is clean between cape, legs and tray; no haze or floor.",
+        "framing": "Cape roll, rust arrow, transferred rectangular card, both trays and shoes are complete."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-046-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "name": "Bureaucratic Wall",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-001__art-v2.png",
+      "sha256": "31626f6c4c3eccec27330596ca1084dfc0bfa6d3faf5d56f7ccc712244998110",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "31626f6c4c3eccec27330596ca1084dfc0bfa6d3faf5d56f7ccc712244998110",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1339,
+          1086
+        ],
+        "zeroAlphaPixels": 990827,
+        "partialAlphaPixels": 580219
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/28-DDB-DEQ-PPR-001.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Anonymous form preserves blank face and connected limbs. One shield arm is naturally occluded; visible mitten rests on hip with intact wrist.",
+        "style": "Manila clipboard shield, navy border, brass clip and folded ivory form match approved geometry.",
+        "alpha": "Clean actual light/dark air around figure and shield; local slot shadow stays on shield.",
+        "framing": "Entire form, shield clip, small card pocket and projecting paper return are intact."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "name": "Accordion Folder",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-002__art-v2.png",
+      "sha256": "d03dd4e1b8f3c4979c1fe5de1a5cdffb7dc1268aac93ec05609a810cace98b32",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "d03dd4e1b8f3c4979c1fe5de1a5cdffb7dc1268aac93ec05609a810cace98b32",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          56,
+          1432,
+          1068
+        ],
+        "zeroAlphaPixels": 470529,
+        "partialAlphaPixels": 1101003
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/29-DDB-DEQ-PPR-002.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Prop only; no hand-like paper accident or face.",
+        "style": "Accordion ivory dividers, rust tabs, navy strap and teal shell preserve angular cardstock folds and local layer shadows.",
+        "alpha": "Clear actual light/dark silhouette; dark divider interiors are material recesses, not background haze.",
+        "framing": "All divider tabs, crumpled side strip and open front pocket are complete."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "name": "Expense Report Buckler",
+      "selectedFile": "redesign/full-library/art/ddb-deq-ppr-003__art-v2.png",
+      "sha256": "3ca5cca341540d110d1bcc8b90fcf130ff95f1cc18b5e98796e42753c07e3caa",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "3ca5cca341540d110d1bcc8b90fcf130ff95f1cc18b5e98796e42753c07e3caa",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 970425,
+        "partialAlphaPixels": 600906
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/30-DDB-DEQ-PPR-003.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains adult face/eyes and scale. Visible hand pinches inserted card from attached forearm; supporting shield hand is plausibly hidden, with forearm still visible.",
+        "style": "Rust gi and navy/ivory buckler with physical checklist bands remain tactile and muted.",
+        "alpha": "Clean actual light/dark air through hanging curls and around stance; no cloud or floor.",
+        "framing": "Complete buckler, card, two paper curls, head and shoes."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-001",
+      "name": "Carbon Copy Clip",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-001__art-v3.png",
+      "sha256": "5db2e1f96f3d2cfdd4f14cef0ee9c342c8003d2af49c30d148bd46f11eaf79fe",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "5db2e1f96f3d2cfdd4f14cef0ee9c342c8003d2af49c30d148bd46f11eaf79fe",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          41,
+          14,
+          1279,
+          1086
+        ],
+        "zeroAlphaPixels": 905175,
+        "partialAlphaPixels": 666225
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/31-DDB-GEA-CORE-001.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy or accidental face.",
+        "style": "Navy angular binder clip, brass handles, carbon sheet and two matching blank ivory sheets retain tactile paper thickness.",
+        "alpha": "Handle apertures and exterior composite cleanly on both themes; local shadows remain between sheets.",
+        "framing": "Complete handles and all sheet corners; current v3 has matching blanks."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-002",
+      "name": "Belt-Exam Punch Card",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-002__art-v2.png",
+      "sha256": "f38f59e713129749410ab703d06ef5f11b01e228b7d5bdcdbdd8c781c989b2c2",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "f38f59e713129749410ab703d06ef5f11b01e228b7d5bdcdbdd8c781c989b2c2",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 727490,
+        "partialAlphaPixels": 843902
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/32-DDB-GEA-CORE-002.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; punch is mechanical, with no fist or face.",
+        "style": "Rust belt, ivory clipped-corner card and brass punch preserve paper/felt texture and geometric edges.",
+        "alpha": "Open belt center, hanging hole and punch holes show clean light/dark background or physical punch recess; no cloud.",
+        "framing": "Entire belt knot, tag, punch, disk and curled scrap remain inside frame."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-003",
+      "name": "Blue Belt Equipment Trolley",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-003__art-v2.png",
+      "sha256": "47ec8ccb716322455b12ab0609f8f8ff47d25296bcb5474d0e7d021f0dfc29fe",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "47ec8ccb716322455b12ab0609f8f8ff47d25296bcb5474d0e7d021f0dfc29fe",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          29,
+          1,
+          1402,
+          1086
+        ],
+        "zeroAlphaPixels": 794780,
+        "partialAlphaPixels": 775843
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/33-DDB-GEA-CORE-003.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty trolley with equipment; no human anatomy.",
+        "style": "Teal/navy layered trays, brass tool and rust handle are tactile and angular. Blue belt is a deliberate equipment accent, with matte fabric texture.",
+        "alpha": "Open trolley frame reveals both backgrounds; no broad platform, haze or false floor.",
+        "framing": "Handle, belt ends, visible wheels and separate folder stack are complete."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "name": "Caution-Tape Spool",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-004__art-v2.png",
+      "sha256": "a736976071f890109dc212b77e9688318b965404742d213875e6c3699f5d3995",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "a736976071f890109dc212b77e9688318b965404742d213875e6c3699f5d3995",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1305120,
+        "partialAlphaPixels": 266451
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/34-DDB-GEA-CORE-004.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Prop-only empty boot, spool and post; boot contains no limb.",
+        "style": "Ivory/teal boot and navy post use faceted paper edges; yellow paper tape has simple physical curve and restrained shadows.",
+        "alpha": "Clear light/dark air above/below tape and through boot opening; no haze or stage.",
+        "framing": "Complete spool stand, uninterrupted tape, post and boot; margins are adequate."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-005",
+      "name": "Clip-On Tempo Meter",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-005__art-v2.png",
+      "sha256": "e09e3d1783919ed062c62ca44591e4511f8b9ae417b6620bc5070864b8510cc7",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "e09e3d1783919ed062c62ca44591e4511f8b9ae417b6620bc5070864b8510cc7",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 794389,
+        "partialAlphaPixels": 777387
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/35-DDB-GEA-CORE-005.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty belt and mechanical meter; no wearer, hand or face.",
+        "style": "Teal trapezoid housing, rust face, brass pointer and ivory paper belt retain geometric cardstock language.",
+        "alpha": "Clean actual light/dark spaces around belt and outgoing sheet; shadows stay in meter/slot recesses.",
+        "framing": "Full belt knot, pointer and two distinct paper slots/sheets; no clipped side attachment."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-006",
+      "name": "Department-Issue Stopwatch",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-006__art-v3.png",
+      "sha256": "ea9e9ccb1630d5986fd54886da51c48d8bf130da8f57497af2d8e200f2f829a0",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "ea9e9ccb1630d5986fd54886da51c48d8bf130da8f57497af2d8e200f2f829a0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          59,
+          65,
+          1428,
+          1029
+        ],
+        "zeroAlphaPixels": 1005329,
+        "partialAlphaPixels": 564927
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/36-DDB-GEA-CORE-006.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only. Current v3 stopwatch has a plain face and one pointer, without rejected cartoon eyes/mouth. Chair is empty.",
+        "style": "Faceted teal stopwatch, ivory dial and navy miniature chair match muted paper geometry.",
+        "alpha": "Clean actual light/dark air through hanging loop and chair supports; narrow track is an explicit physical prop, not a broad felt display stage.",
+        "framing": "Complete loop, button, chair, wheels and track endpoints."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-007",
+      "name": "Dojo Suggestion Slot",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-007__art-v2.png",
+      "sha256": "99509aafa72e5350d8dcc89310f977a52771149730dabbbec037d9318c8180a3",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "99509aafa72e5350d8dcc89310f977a52771149730dabbbec037d9318c8180a3",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          23,
+          1394,
+          1086
+        ],
+        "zeroAlphaPixels": 726889,
+        "partialAlphaPixels": 843926
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/37-DDB-GEA-CORE-007.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Prop-only box, trays and envelope; no accidental human face.",
+        "style": "Teal/navy angular box and three manila trays use thick paper edges and deep localized recess shadows.",
+        "alpha": "Clean actual light/dark exterior; dark slot/tray interiors are contained physical cavities.",
+        "framing": "Whole crumpled input sheet, three trays and output envelope; no cropped corners."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-008",
+      "name": "Emergency Whistle Lanyard",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-008__art-v2.png",
+      "sha256": "7baec3496c93e7db2c90b7daab28eebe5e7caff27b5eaea12ceef600786f0094",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "7baec3496c93e7db2c90b7daab28eebe5e7caff27b5eaea12ceef600786f0094",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          19,
+          1432,
+          1058
+        ],
+        "zeroAlphaPixels": 1037180,
+        "partialAlphaPixels": 533562
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/38-DDB-GEA-CORE-008.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; whistle has no cartoon face or human hand.",
+        "style": "Rust faceted whistle, ivory folded sound strip and blank paper stack retain tactile cut geometry.",
+        "alpha": "Lanyard loop and gaps between flying sheets composite cleanly on light/dark; no background mist.",
+        "framing": "Entire loop, connected accordion strip, three upper sheets and single lower tray sheet are visible."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-009",
+      "name": "Green Counter-Signature",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-009__art-v2.png",
+      "sha256": "d365fafcab7732ddce97f1852b883e7a1a169652cbe1d05c129fcc14175aea8c",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "d365fafcab7732ddce97f1852b883e7a1a169652cbe1d05c129fcc14175aea8c",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 687915,
+        "partialAlphaPixels": 884245
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/39-DDB-GEA-CORE-009.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty paper guard equipment; no flesh or detached limb.",
+        "style": "Ivory shield/shin-guard layers and navy fastening fit material references. Restrained green strip functions as named guard/safety prop detail.",
+        "alpha": "Clean light/dark silhouette; no cloud, floor or checker residue.",
+        "framing": "Complete shield, plate edges, green strip and circular seal."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-010",
+      "name": "Laminated Floor Plan",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-010__art-v2.png",
+      "sha256": "4478102789ea94a0fdb74740bfad5a2a87afa3ac43d229f8a3166c7cba0b399c",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "4478102789ea94a0fdb74740bfad5a2a87afa3ac43d229f8a3166c7cba0b399c",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 816878,
+        "partialAlphaPixels": 754973
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/40-DDB-GEA-CORE-010.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy.",
+        "style": "Teal laminated sheet has tactile paper substrate and angular folded corners; localized clear laminate highlights are appropriate to this prop.",
+        "alpha": "Actual light/dark backgrounds remain clean around the whole sheet; highlights are on laminate, not atmospheric haze.",
+        "framing": "Complete four corners, lifted flap, rust clip and revealed ivory layers."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-011",
+      "name": "Late-Fee Wrist Counter",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-011__art-v2.png",
+      "sha256": "d0c5d25462fd8d7535dffc62142fadeeb1511ae21a6d8c4d6a2409f39f203bab",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "d0c5d25462fd8d7535dffc62142fadeeb1511ae21a6d8c4d6a2409f39f203bab",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          48,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 848849,
+        "partialAlphaPixels": 723012
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/41-DDB-GEA-CORE-011.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty wrist strap; no missing hand or limb implied. Blank display is mechanical and faceless.",
+        "style": "Rust/ivory faceted counter, navy band, brass tag and paper envelope match muted tactile materials.",
+        "alpha": "Clean actual light/dark spaces through strap and around cord/tag; no broad haze.",
+        "framing": "Full strap, counter corners, attached cord/disk and envelope."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-012",
+      "name": "Market Aisle Map",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-012__art-v2.png",
+      "sha256": "61aad81f4fa7e951ee5a6deaeab2bff02947d1fe928d9af61aab468dd8a5e8aa",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "61aad81f4fa7e951ee5a6deaeab2bff02947d1fe928d9af61aab468dd8a5e8aa",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          10,
+          1426,
+          1072
+        ],
+        "zeroAlphaPixels": 1233934,
+        "partialAlphaPixels": 337757
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/42-DDB-GEA-CORE-012.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Prop-only market model and empty trolley; no anatomy.",
+        "style": "Alternating ivory/teal file stands, rust folders and navy trolley use simple angular paper depth.",
+        "alpha": "Clean light/dark air under file stands and through trolley slats; no continuous decorative floor.",
+        "framing": "Whole diagonal row, lower folded map, end stack and trolley; narrow but intact endpoint margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-013",
+      "name": "Municipal Lanyard of Authority",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-013__art-v2.png",
+      "sha256": "0f158264afe4eeffe47fd9a3b50dce440f042bf53de6c9d4b8c940a027bd8044",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "0f158264afe4eeffe47fd9a3b50dce440f042bf53de6c9d4b8c940a027bd8044",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 781755,
+        "partialAlphaPixels": 789608
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/43-DDB-GEA-CORE-013.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty faceted harness/frame with hanging pouch; no ghost torso, limbs or face.",
+        "style": "Teal folded lanyard, ivory blank badge/frame and rust/brass attachments fit established cardstock geometry.",
+        "alpha": "Lanyard loop and central frame aperture reveal both backgrounds cleanly; local base shading remains adjacent to frame.",
+        "framing": "Complete badge, loop, harness, navy pouch and brass disk."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "name": "Banana Peel",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-002__art-v2.png",
+      "sha256": "f770bf6b049a104bbfed033b2470fa55c60b25ce0af5fdf927bb5e4e58222fcc",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "f770bf6b049a104bbfed033b2470fa55c60b25ce0af5fdf927bb5e4e58222fcc",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          20,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 1048191,
+        "partialAlphaPixels": 523849
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/44-DDB-CON-CORE-002.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Empty caster and folded banana peel; no human anatomy.",
+        "style": "Ivory/yellow peel, rust caster and small teal spill use tactile facets rather than photoreal fruit or plastic.",
+        "alpha": "Actual light/dark exterior remains transparent. Small shadows immediately beneath peel/caster are localized contact shadows, without a broad floor plane.",
+        "framing": "Whole peel tips/stem, caster spindle and small physical spill patch."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "name": "Bandages",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-003__art-v2.png",
+      "sha256": "57da6d2aea885807fc9a2f685de992c388f19e9519c66c7c4b66271f0c80a71b",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "57da6d2aea885807fc9a2f685de992c388f19e9519c66c7c4b66271f0c80a71b",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          28,
+          34,
+          1428,
+          1064
+        ],
+        "zeroAlphaPixels": 705390,
+        "partialAlphaPixels": 865659
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/45-DDB-CON-CORE-003.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Hollow manila practice sleeve, not a flesh forearm; no hands or injury rendered.",
+        "style": "Paper sleeve, two ivory bandages and navy tin with curled strip use subdued tactile geometry.",
+        "alpha": "Clean light/dark exterior and gap between sleeve/tin; hollow opening is physical dark interior.",
+        "framing": "Full sleeve opening, two slits/bandages, tin lid and curled dressing."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "name": "Carbon-Knuckle Boxing Gloves",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-004__art-v3.png",
+      "sha256": "f6f1048a690bb9aa9b0ac1cf50b11df4f0782ebab53d0c09fc18f30161a7f4af",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "f6f1048a690bb9aa9b0ac1cf50b11df4f0782ebab53d0c09fc18f30161a7f4af",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          210,
+          33,
+          1418,
+          1086
+        ],
+        "zeroAlphaPixels": 1158892,
+        "partialAlphaPixels": 412739
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/46-DDB-CON-CORE-004.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Two empty glove props with visible hollow openings; no flesh hands or stray digits.",
+        "style": "Faceted ivory knuckle pads, teal cuffs and thin rust rims match cut-cardstock material; toner smudge stays on paper.",
+        "alpha": "Corrected v3 has clean actual light/dark background without copied filing trays, folder or ruler. Smudge is confined to physical sheet.",
+        "framing": "Both glove silhouettes and single smudged sheet are whole."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "name": "Bubble Wrap",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-005__art-v2.png",
+      "sha256": "32ffe6b0d4cf07779a99c18b0861bde7c180a9fb62ebed38bb0d59f560ba1281",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "32ffe6b0d4cf07779a99c18b0861bde7c180a9fb62ebed38bb0d59f560ba1281",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 849225,
+        "partialAlphaPixels": 722886
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/47-DDB-CON-CORE-005.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Prop-only bubble roll, support and collapsed bubble; no anatomy.",
+        "style": "Faceted ivory bubbles and folded gray paper support retain cut-paper treatment rather than glossy plastic spheres.",
+        "alpha": "Clean actual light/dark exterior and support gap; translucent-looking wrap is physical material, not a cloudy background.",
+        "framing": "Whole roll, three visible inflated bubbles, support and separate flattened disk."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "name": "Caffeinated Mochi",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-006__art-v2.png",
+      "sha256": "f2dafc5f229deed58e7d827d614a00841079deef89882d1a9b0a70bb2b4c1b2d",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "f2dafc5f229deed58e7d827d614a00841079deef89882d1a9b0a70bb2b4c1b2d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1386,
+          1086
+        ],
+        "zeroAlphaPixels": 830294,
+        "partialAlphaPixels": 741362
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/48-DDB-CON-CORE-006.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Food prop only: central brown shape is a coffee bean in split mochi, without a human eye/face.",
+        "style": "Angular rust carton and gray folded wrapper with ivory faceted mochi match tactile restrained palette.",
+        "alpha": "Light/dark background is clear around wrapper; no steam, haze or broad stage.",
+        "framing": "Full carton flap, mochi, bean and serrated wrapper edges."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "name": "Carbonated Confidence",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-007__art-v2.png",
+      "sha256": "1a286e8dcc7b5dcb7ccc227fc76141235bd4bca838ac005b09f0bc65fd54beef",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "1a286e8dcc7b5dcb7ccc227fc76141235bd4bca838ac005b09f0bc65fd54beef",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          17,
+          1434,
+          1071
+        ],
+        "zeroAlphaPixels": 1304280,
+        "partialAlphaPixels": 267520
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/49-DDB-CON-CORE-007.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bottle and paper bubbles only; no face or human anatomy.",
+        "style": "Faceted rust bottle, ivory disks/card and small teal coaster preserve paper geometry and local shadows.",
+        "alpha": "Clear actual light/dark air around rising disks and card; small bottle coaster is a discrete functional prop, not a broad display floor.",
+        "framing": "Entire bottle, stopper rim, rising disks, blank card and coaster fit canvas."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "name": "Toner Confetti Cannon",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-009__art-v2.png",
+      "sha256": "7391f25c405a78805b767d6025476d0e8dafe3049900a4ce0085e658d4e0a957",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Consumable",
+      "acceptedRegistrySha256": "7391f25c405a78805b767d6025476d0e8dafe3049900a4ce0085e658d4e0a957",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1418,
+          1086
+        ],
+        "zeroAlphaPixels": 1061331,
+        "partialAlphaPixels": 510553
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/50-DDB-CON-CORE-009.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Mechanical confetti cannon only; no human hand or accidental face.",
+        "style": "Ivory tube, rust paper spring, teal support and navy case match tactile geometric materials; toner marks remain on target sheet.",
+        "alpha": "Clean actual light/dark gaps around flying disks and burst wedges; no floating smoky toner cloud outside target.",
+        "framing": "Whole open case, spring, tube, target sheet and individual confetti shapes."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    }
+  ],
+  "referencesFile": "redesign/art-production/reviews/references-01.json",
+  "ledgerFile": "redesign/art-production/reviews/reviewed-id-ledger.json",
+  "remainingQueueFile": "redesign/art-production/reviews/remaining-queue.json"
+}

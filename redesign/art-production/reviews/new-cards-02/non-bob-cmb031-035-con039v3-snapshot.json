@@ -1,0 +1,190 @@
+{
+  "createdAt": "2026-12-07T20:58:47.377146+00:00",
+  "rendererMethod": "Pillow alpha_composite: untouched raw RGBA over opaque #f4f0e6 and #16232d at native size, saved RGB proofs. Pair is a LANCZOS viewing resize only. No creative repair.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+      "rawSha256": "07a61108b0d5cc441e087e73744bc661ad59bd663c1b63a18400354e2a183da8",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 705089,
+        "partialAlphaPixels": 866107,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1434,
+            1086
+          ],
+          "8": [
+            60,
+            9,
+            1343,
+            1080
+          ],
+          "32": [
+            60,
+            9,
+            1342,
+            1080
+          ],
+          "128": [
+            61,
+            10,
+            1342,
+            1079
+          ],
+          "255": [
+            62,
+            15,
+            1341,
+            1070
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-031",
+      "name": "Panic Into Purpose",
+      "filename": "ddb-cmb-core-031__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+      "rawSha256": "ffc7f1fa06cd5d64fcdf5232b9cbe3875e3e9cdac567f18a7c1989e5b8258049",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 843779,
+        "partialAlphaPixels": 727274,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1438,
+            1086
+          ],
+          "8": [
+            43,
+            13,
+            1340,
+            1073
+          ],
+          "32": [
+            43,
+            13,
+            1339,
+            1072
+          ],
+          "128": [
+            44,
+            14,
+            1339,
+            1072
+          ],
+          "255": [
+            49,
+            15,
+            1338,
+            1070
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-035",
+      "name": "Pointy End Forward",
+      "filename": "ddb-cmb-core-035__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-039__art-v3.png",
+      "rawSha256": "83e4e979ef6b2ee3855c032fc8bd198314bbfc7bc20a5f1a3e2f3618b76c22ef",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1095238,
+        "partialAlphaPixels": 476575,
+        "alphaBBoxes": {
+          "1": [
+            27,
+            68,
+            1384,
+            1086
+          ],
+          "8": [
+            255,
+            117,
+            1171,
+            954
+          ],
+          "32": [
+            255,
+            118,
+            1170,
+            947
+          ],
+          "128": [
+            256,
+            118,
+            1170,
+            939
+          ],
+          "255": [
+            257,
+            120,
+            1169,
+            924
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "filename": "ddb-con-core-039__art-v3.png",
+      "version": 3,
+      "castIds": null,
+      "status": "awaiting-independent-visual-review"
+    }
+  ],
+  "excludedBobScene": "CMB033v2 visibly includes Bob and remains under Bob approval freeze."
+}

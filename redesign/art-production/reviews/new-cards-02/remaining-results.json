@@ -1,0 +1,767 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "updatedAt": "2026-12-07T20:35:30.455687+00:00",
+  "scope": "Art only; CON014\u2013029 v2. Exclusive writes: redesign/art-production/reviews/new-cards-02/. No assets, sidecars, card data, mechanics, global ledger or Git modified.",
+  "reviewComplete": true,
+  "summary": {
+    "reviewed": 6,
+    "pass": 5,
+    "hold": 1
+  },
+  "method": "Raw RGBA alpha_composite onto opaque light/dark at native resolution; pair is a viewing resize only. Raw pixels and alpha unchanged. No visual decision inferred from metadata.",
+  "referencesInspected": [
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-00-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-00-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-00-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            26,
+            1387,
+            1073
+          ],
+          "32": [
+            67,
+            26,
+            1385,
+            1071
+          ],
+          "128": [
+            68,
+            27,
+            1384,
+            1070
+          ],
+          "255": [
+            69,
+            29,
+            1383,
+            1049
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/001-art-v1.png",
+      "rawSha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-01-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-01-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-01-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 676734,
+        "partialAlphaPixels": 894691,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            0,
+            1448,
+            1072
+          ],
+          "32": [
+            19,
+            0,
+            1433,
+            1071
+          ],
+          "128": [
+            20,
+            12,
+            1431,
+            1069
+          ],
+          "255": [
+            49,
+            16,
+            1317,
+            1053
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-02-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-02-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-02-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            4,
+            1442,
+            1083
+          ],
+          "32": [
+            21,
+            6,
+            1441,
+            1082
+          ],
+          "128": [
+            21,
+            7,
+            1440,
+            1080
+          ],
+          "255": [
+            25,
+            16,
+            1412,
+            1053
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/prototype/art/cast/alice-master-v1.png",
+      "rawSha256": "cc8baeb21c3acbb5bd309e1b32b4b4bd12323c16f6025f4a687e776ef3c5eaf0",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-03-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-03-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-03-pair.png"
+      },
+      "technical": {
+        "size": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "zeroAlphaPixels": 985203,
+        "partialAlphaPixels": 587661,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1008,
+            1536
+          ],
+          "8": [
+            42,
+            11,
+            974,
+            1528
+          ],
+          "32": [
+            43,
+            11,
+            973,
+            1527
+          ],
+          "128": [
+            43,
+            12,
+            973,
+            1526
+          ],
+          "255": null
+        }
+      }
+    },
+    {
+      "file": "redesign/prototype/art/cast/bob-master-v1.png",
+      "rawSha256": "6efeffc842770cd1190e3f5a6297d05bf42906895d6b6deacc11500622d9190e",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-04-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-04-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-04-pair.png"
+      },
+      "technical": {
+        "size": [
+          1145,
+          1374
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 787409,
+        "partialAlphaPixels": 785134,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1131,
+            1374
+          ],
+          "8": [
+            80,
+            5,
+            1044,
+            1374
+          ],
+          "32": [
+            80,
+            7,
+            1043,
+            1374
+          ],
+          "128": [
+            81,
+            8,
+            1043,
+            1374
+          ],
+          "255": [
+            82,
+            18,
+            1040,
+            1357
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+      "rawSha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/reference-05-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/reference-05-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/reference-05-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 607146,
+        "partialAlphaPixels": 964345,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            17,
+            1438,
+            1086
+          ],
+          "8": [
+            16,
+            45,
+            1419,
+            1047
+          ],
+          "32": [
+            17,
+            45,
+            1418,
+            1043
+          ],
+          "128": [
+            17,
+            46,
+            1418,
+            1035
+          ],
+          "255": [
+            18,
+            47,
+            1416,
+            997
+          ]
+        }
+      }
+    }
+  ],
+  "browserValidation": {
+    "status": "unavailable",
+    "reason": "In-app browser unavailable; Edge security policy rejected local file URL protocol. No bypass attempted. Decisions use individually opened native-resolution saved light/dark alpha composites; not browser screenshots."
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "name": "Fresh Martial Arts Gi",
+      "file": "redesign/full-library/art/ddb-con-core-024__art-v2.png",
+      "rawSha256": "b2c8db5b0b1c718a51a0028ea618d3b26a91346792fc2b899b96feef08dd8a59",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-024-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-024-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-024-v2-pair.png"
+      },
+      "findings": [
+        "Crisp ivory gi folds into a square in a compact slate laundry basket; a rust belt tucks exactly two blank ivory cards against the gi. One crumpled gray sheet emerges from the old loose ivory sleeve beside it.",
+        "The sleeve is empty paper, with no actual arm or wearer. Both composites show restrained paper/felt material, complete basket/gi/scrap framing and clean outer isolation. Basket is the requested laundry prop, with no reference organizer, ruler or glove."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 626162,
+        "partialAlphaPixels": 945195,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1430,
+            1086
+          ],
+          "8": [
+            35,
+            40,
+            1414,
+            1068
+          ],
+          "32": [
+            37,
+            40,
+            1412,
+            1067
+          ],
+          "128": [
+            37,
+            41,
+            1412,
+            1067
+          ],
+          "255": [
+            38,
+            42,
+            1411,
+            1065
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "name": "Green Tea",
+      "file": "redesign/full-library/art/ddb-con-core-025__art-v2.png",
+      "rawSha256": "d52d1ebc5079e545f0e6db8e60027408b2870e44efcebcada65761181bc3d7d3",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-025-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-025-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-025-v2-pair.png"
+      },
+      "findings": [
+        "Low slate-teal bowl contains two ivory folded leaves and a limited green tea detail. Folded ivory stirrer leads toward the small ivory deck; one gray rectangular card is visibly beneath the bottom of that stack and one narrow physical ivory curl arches over it.",
+        "Card and curl retain their physical paper construction, without graphic arrows, writing or cast. Both composites show full framing, crisp cut edges, local depth and clear outer background; no copied reference filing props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1094729,
+        "partialAlphaPixels": 477162,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1429,
+            1076
+          ],
+          "8": [
+            37,
+            290,
+            1401,
+            1000
+          ],
+          "32": [
+            39,
+            291,
+            1401,
+            1000
+          ],
+          "128": [
+            40,
+            292,
+            1401,
+            999
+          ],
+          "255": [
+            44,
+            293,
+            1392,
+            992
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "file": "redesign/full-library/art/ddb-con-core-026__art-v2.png",
+      "rawSha256": "1bb3096f6dfb037174eb74fe9308b5c955d32218efb02aee5ccf7f9ecff6488f",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-026-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-026-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-026-v2-pair.png"
+      },
+      "findings": [
+        "Requested charcoal tea cup, local circular paper stain on a small manila tray, single ivory steam ribbon, ivory fan and small navy discard basket are present on the right. Material style and transparent isolation otherwise work in both composites.",
+        "The entire left half retains an unrelated two-tier filing organizer from the material reference: teal upper tray with large tabbed rust folder, ivory risers, and navy lower tray holding two ivory sheets. These are distinct extra props beyond the requested cup tray and small discard basket.",
+        "Hold for removal of that inherited left organizer/folder/sheets while preserving the requested tea, paper stain/ribbon, fan and discard basket. This is a visible prop-selection defect, not an alpha-zero RGB issue."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "hold-inherited-filing-organizer",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 533765,
+        "partialAlphaPixels": 1037537,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1434,
+            1086
+          ],
+          "8": [
+            17,
+            82,
+            1400,
+            1040
+          ],
+          "32": [
+            17,
+            82,
+            1400,
+            1039
+          ],
+          "128": [
+            18,
+            82,
+            1399,
+            1039
+          ],
+          "255": [
+            19,
+            89,
+            1396,
+            1038
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "name": "Ice Pack",
+      "file": "redesign/full-library/art/ddb-con-core-027__art-v2.png",
+      "rawSha256": "1bba02fed9d8c94c23187273425c8c614a4b27aed162c8e77bda5dba5077c881",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-027-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-027-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-027-v2-pair.png"
+      },
+      "findings": [
+        "One faceted pale-blue ice pack straddles black toner staining and a curled rust burn mark on an unmistakably hollow ivory practice sleeve. Exactly two damp ivory scraps peel out below the pack.",
+        "The navy rest is compact and sized to the sleeve, functioning as the requested practice support. No real arm, hand or wearer appears. Both composites preserve complete sleeve openings, local paper shadows and clean background without haze, checkerboard or unrelated reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 853228,
+        "partialAlphaPixels": 718515,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1426,
+            1086
+          ],
+          "8": [
+            52,
+            179,
+            1396,
+            941
+          ],
+          "32": [
+            52,
+            179,
+            1395,
+            940
+          ],
+          "128": [
+            53,
+            180,
+            1394,
+            940
+          ],
+          "255": [
+            54,
+            186,
+            1393,
+            936
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "name": "Instant Noodles",
+      "file": "redesign/full-library/art/ddb-con-core-028__art-v2.png",
+      "rawSha256": "d1d5ff48b33b5228c13a3fb8bc25a020f38dae8077d6ebb7774f42672acbdb63",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-028-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-028-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-028-v2-pair.png"
+      },
+      "findings": [
+        "One ivory cup contains folded rust paper broth/noodles with exactly two blank ivory practice cards and narrow paper curls; one rust chopstick lies across the otherwise empty slate-teal desk blotter.",
+        "Single steam curl is a bounded physical paper strip rather than diffuse smoke. The blotter is explicitly requested and holds only the cup/chopstick. Both composites show complete steam tip, cards, cup, mat and chopstick with clear outer isolation and no inherited reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 673065,
+        "partialAlphaPixels": 897809,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1430,
+            1066
+          ],
+          "8": [
+            25,
+            14,
+            1417,
+            1055
+          ],
+          "32": [
+            25,
+            14,
+            1417,
+            1054
+          ],
+          "128": [
+            25,
+            15,
+            1417,
+            1054
+          ],
+          "255": [
+            27,
+            25,
+            1415,
+            1053
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "name": "Kombucha",
+      "file": "redesign/full-library/art/ddb-con-core-029__art-v2.png",
+      "rawSha256": "c4c308e4a8cf86f4098d19ecd7e3fe58c583837762e163eddfab123dd28adf36",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectionBasis": "Opened this individual actual light/dark alpha-composite proof and compared to the six approved-reference proofs. Native details additionally opened where listed.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-029-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-029-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-029-v2-pair.png"
+      },
+      "findings": [
+        "One faceted amber-paper bottle visibly contains a folded culture disk. One gray rectangular junk form frays into a small charcoal paper stain at the base, while one pristine ivory card leans against the clean side.",
+        "Amber is confined to the bottle; paper folds/grain and muted slate/rust cap preserve the material language. Both composites show clean isolation, complete cap/card/form framing, and only local base shadows, without broad haze, unrelated trays, writing, hands or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only art, no human cast",
+        "connectedLimbsWristThumbFingerAnatomy": "not-applicable: no human limbs; requested foam finger/paper fist treated as props where present"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 816807,
+        "partialAlphaPixels": 755368,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1434,
+            1086
+          ],
+          "8": [
+            63,
+            66,
+            1304,
+            1036
+          ],
+          "32": [
+            67,
+            67,
+            1298,
+            1032
+          ],
+          "128": [
+            69,
+            68,
+            1293,
+            1029
+          ],
+          "255": [
+            70,
+            88,
+            1292,
+            939
+          ]
+        }
+      }
+    }
+  ],
+  "pendingCatalogIds": [],
+  "blockers": [
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "reason": "The entire left half retains an unrelated two-tier filing organizer from the material reference: teal upper tray with large tabbed rust folder, ivory risers, and navy lower tray holding two ivory sheets. These are distinct extra props beyond the requested cup tray and small discard basket."
+    }
+  ],
+  "optionalCON008v4": {
+    "status": "reviewed",
+    "result": "pass",
+    "report": "redesign/art-production/reviews/new-cards-02/con008-v4-recheck.json"
+  },
+  "excluded": "CON030\u2013049 and reviewer01 prior-library scope not reviewed."
+}

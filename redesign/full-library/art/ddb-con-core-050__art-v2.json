@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-050",
+  "name": "Spare Wrap",
+  "category": "Consumable",
+  "file": "ddb-con-core-050__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Paper-Fu SPARE WRAP, props only. One small coil of ivory practice wrap neatly reinforces the visible crack in ONE wooden-paper paper-cutter handle. Four short overlapping wrap turns bridge that crack; the repaired handle remains one continuous old item, not a pristine duplicate. One discarded gray rectangular practice form props the repair above a small navy felt repair pad. No people, human hands or flesh limbs, no full filing-tray assembly or spare cutter. The repair is the hero. Real transparent alpha and clear margins. Shadows stay local to actual overlapping paper/materials, no fog, floor patch or decorative display slab. No writing, numbers, labels, UI or copied unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b5687a03-af05-40ea-872a-2b7ecfeb1f32.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: One continuous old wooden-paper cutter handle has a visible crack bridged by four overlapping ivory wrap turns. A gray rectangular form props it above a compact navy repair pad; no duplicate handle or full filing/cutter assembly appears. The repaired item retains dry paper grain, worn edges and physical overlap/contact shadows. Both actual composites show full handle/pad/form boundaries, clean outer transparency and no haze, checkerboard, unrelated reference props or human anatomy.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con050-053-results.json#DDB-CON-CORE-050",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,634 @@
+{
+  "updatedAt": "2026-12-07T21:07:02.888770+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+      "rawSha256": "5755f75d20b00e765625d462b6e0298d3e8c839496df7d74de2401d541b733d9",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 571876,
+        "partialAlphaPixels": 998206,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1448,
+            1086
+          ],
+          "8": [
+            10,
+            18,
+            1437,
+            1071
+          ],
+          "32": [
+            10,
+            19,
+            1436,
+            1070
+          ],
+          "128": [
+            10,
+            19,
+            1436,
+            1070
+          ],
+          "255": [
+            15,
+            21,
+            1432,
+            1069
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-040",
+      "name": "Rope-a-Dope-a-Dojo",
+      "filename": "ddb-cmb-core-040__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob leans against soft paper ring ropes, feeds his single used guard folder into a tiny corner shredder and launches one padded Punch. Brick-red/navy/ivory, no extra opening attacks or writing.",
+      "productionPrompt": "Use case: illustration-story. New Paper-Fu Rope-a-Dope-a-Dojo. Bob leans against soft paper ring ropes, feeds his single used guard folder into a tiny corner shredder and launches one padded Punch. Brick-red/navy/ivory, no extra opening attacks or writing. Use the EXACT SAME BOB from old approved card scenes images1+2 as DOMINANT identity/style references. Preserve his narrower angular cheek/chin, swept chestnut paper hair, normal iris-white eyes, broad ADULT body/head relationship and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers/charcoalshoes. No rounded toy head, puffed mittenhands or flattened face. Do not copy chair, kneepad, strikefolder or arrows. Exactly ONE human, two arms/hands/legs, natural joints and wrists, plausible five-digit or clearly occluded grips. Show one readable moment with physical props conveying the sequence; never duplicate limbs or use sequential panels. Dummy has no limbs, two round punched eyes and a thin bent red strip mouth. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+      "rawSha256": "abe610cfd36d80b1d4426fcc2b42f4f19cf01cd5ae21e4094d34df68bda181e7",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 886942,
+        "partialAlphaPixels": 684185,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1444,
+            1086
+          ],
+          "8": [
+            80,
+            19,
+            1324,
+            1068
+          ],
+          "32": [
+            81,
+            19,
+            1324,
+            1067
+          ],
+          "128": [
+            81,
+            20,
+            1323,
+            1067
+          ],
+          "255": [
+            82,
+            25,
+            1322,
+            1064
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-037",
+      "name": "Questionable Geometry",
+      "filename": "ddb-cmb-core-037__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "brief": "An anonymous form rotates around an unmarked crooked protractor into one chosen dummy zone, then lifts a single attack-shaped sheet from three pages. Ivory/navy/rust office drafting joke, no text.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Questionable Geometry. An anonymous form rotates around an unmarked crooked protractor into one chosen dummy zone, then lifts a single attack-shaped sheet from three pages. Ivory/navy/rust office drafting joke, no text. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+      "rawSha256": "c66a8661c88e8440c4290c64c89c0b8add832e7970211bcc2c8dddc0969e7f26",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 893495,
+        "partialAlphaPixels": 677546,
+        "alphaBBoxes": {
+          "1": [
+            19,
+            24,
+            1416,
+            1077
+          ],
+          "8": [
+            32,
+            27,
+            1393,
+            1075
+          ],
+          "32": [
+            33,
+            27,
+            1393,
+            1075
+          ],
+          "128": [
+            33,
+            28,
+            1392,
+            1074
+          ],
+          "255": [
+            35,
+            29,
+            1387,
+            1073
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-038",
+      "name": "Permit and Roundhouse",
+      "filename": "ddb-cmb-core-038__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "brief": "Alice unpins one filing staple from her own blank permit and delivers a roundhouse carrying a single rejected-stamp silhouette toward the dummy. No tax ribbon or exam reward; ivory/slate-teal/rust, no text.",
+      "productionPrompt": "Use case: illustration-story. New Paper-Fu Permit and Roundhouse. Alice unpins one filing staple from her own blank permit and delivers a roundhouse carrying a single rejected-stamp silhouette toward the dummy. No tax ribbon or exam reward; ivory/slate-teal/rust, no text. Alice matches the old card scene and cast master exactly: same angular adult face, iris-white eyes, brown skin, dark curly updo, ivory/slate-teal gi and rust sash; do not copy old stamp prop. Exactly ONE human, two arms/hands/legs, natural joints and wrists, plausible five-digit or clearly occluded grips. Show one readable moment with physical props conveying the sequence; never duplicate limbs or use sequential panels. Dummy has no limbs, two round punched eyes and a thin bent red strip mouth. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+      "rawSha256": "48afab1365d67860df45c01cd7a6cb5481a1b3ff26be764811587ef150185593",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 915337,
+        "partialAlphaPixels": 656782,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1386,
+            1054
+          ],
+          "8": [
+            168,
+            36,
+            1380,
+            1027
+          ],
+          "32": [
+            168,
+            38,
+            1380,
+            1027
+          ],
+          "128": [
+            169,
+            39,
+            1379,
+            1026
+          ],
+          "255": [
+            183,
+            40,
+            1378,
+            1017
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-039",
+      "name": "Return Receipt",
+      "filename": "ddb-cmb-core-039__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "A rejected blank attack envelope is restacked on top of a deck, then reappears with one fresh page behind two protective folders. One office mail chute, ivory/navy/rust tactile paper, no currency or lettering.",
+      "productionPrompt": "Use case: stylized-concept. New Paper-Fu RETURN RECEIPT, INANIMATE PROPS ONLY, no faces/limbs/characters. A rejected blank attack envelope is restacked on top of a deck, then reappears with one fresh page behind two protective folders. One office mail chute, ivory/navy/rust tactile paper, no currency or lettering. The reference supplies only layered paper material and palette: no copied rulers, gloves, filing organizer. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+      "rawSha256": "932681cd22471874122f961bb430ad7a29a99cf368e8fea58e6ddbfdd079c3ce",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 560788,
+        "partialAlphaPixels": 1010220,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            47,
+            115,
+            1409,
+            1067
+          ],
+          "32": [
+            47,
+            115,
+            1407,
+            1067
+          ],
+          "128": [
+            48,
+            116,
+            1407,
+            1067
+          ],
+          "255": [
+            49,
+            117,
+            1402,
+            1062
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-041",
+      "name": "Shell Company",
+      "filename": "ddb-cmb-core-041__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "Two miniature shell-company office facades made from blue guard folders sit inside one paper holding-company box. A single folder unfolds toward a hand-shaped empty desk stand while the other slides into a clearly separate discard tray. Ivory paper, navy shutters, rust elastic band and heavy shadows; no logos, lettering or frame.",
+      "productionPrompt": "Use case: stylized-concept. New Paper-Fu Shell Company, INANIMATE PROPS ONLY. Two miniature shell-company office facades made from blue guard folders sit inside one paper holding-company box. A single folder unfolds toward a hand-shaped empty desk stand while the other slides into a clearly separate discard tray. Ivory paper, navy shutters, rust elastic band and heavy shadows; no logos, lettering or frame. No faces, eyes, limbs, animated food or human hands. Reference supplies only layered paper material and palette: do not copy reference rulers, glove, trays or folders unless explicitly described here. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+      "rawSha256": "0ccf06f18c4878ccee27c8c268a47271dc93347a01deebbcf44b8144c2933245",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1447,
+          1087
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 598373,
+        "partialAlphaPixels": 972884,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1433,
+            1087
+          ],
+          "8": [
+            40,
+            19,
+            1423,
+            1069
+          ],
+          "32": [
+            40,
+            19,
+            1423,
+            1069
+          ],
+          "128": [
+            40,
+            20,
+            1423,
+            1068
+          ],
+          "255": [
+            48,
+            33,
+            1409,
+            1067
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-044",
+      "name": "Swan Song",
+      "filename": "ddb-cmb-core-044__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "brief": "Alice makes a modest Mid kick followed by one sweeping High swan-shaped leg arc beside a tiny office pond made from blue paper. A folded paper swan bows on the desk while Alice's spare technique envelopes remain closed in a box. Ivory/slate-teal/rust, intact anatomy and deep soft shadows, no words or frame.",
+      "productionPrompt": "Use case: illustration-story. New Paper-Fu Swan Song. Alice makes a modest Mid kick followed by one sweeping High swan-shaped leg arc beside a tiny office pond made from blue paper. A folded paper swan bows on the desk while Alice's spare technique envelopes remain closed in a box. Ivory/slate-teal/rust, intact anatomy and deep soft shadows, no words or frame. Alice matches the old card scene and cast master exactly: same angular adult face, iris-white eyes, brown skin, dark curly updo, ivory/slate-teal gi and rust sash; do not copy old stamp prop. Exactly ONE human, two arms/hands/legs, natural joints and wrists, plausible five-digit or clearly occluded grips. Show one readable moment with physical props conveying the sequence; never duplicate limbs or use sequential panels. Dummy has no limbs, two round punched eyes and a thin bent red strip mouth. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+      "rawSha256": "e407228f4247a569e175d06f276796699a0f3454903eecb421bcba7945676754",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 616936,
+        "partialAlphaPixels": 954195,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1420,
+            1086
+          ],
+          "8": [
+            54,
+            15,
+            1386,
+            1074
+          ],
+          "32": [
+            56,
+            15,
+            1386,
+            1074
+          ],
+          "128": [
+            57,
+            16,
+            1386,
+            1073
+          ],
+          "255": [
+            58,
+            17,
+            1385,
+            1071
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-046",
+      "name": "The Full Tax Audit",
+      "filename": "ddb-cmb-core-046__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "A tiny tax-audit desk has three tall receipt spindles at High, Mid and Low heights, two holding sharply creased impact receipts. One brass discount disc drops into a cashier tray while a purchased blank booklet slides beneath an existing deck stack. Navy desk, rust clips and ivory paper grain with deep shadows; no prices or words.",
+      "productionPrompt": "Use case: stylized-concept. New Paper-Fu The Full Tax Audit, INANIMATE PROPS ONLY. A tiny tax-audit desk has three tall receipt spindles at High, Mid and Low heights, two holding sharply creased impact receipts. One brass discount disc drops into a cashier tray while a purchased blank booklet slides beneath an existing deck stack. Navy desk, rust clips and ivory paper grain with deep shadows; no prices or words. No faces, eyes, limbs, animated food or human hands. Reference supplies only layered paper material and palette: do not copy reference rulers, glove, trays or folders unless explicitly described here. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+      "rawSha256": "523fe6719264abfbfc1cfe07e901e4ce1031321afffb9e9cb7688f25863bebd6",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 833600,
+        "partialAlphaPixels": 737043,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1070
+          ],
+          "8": [
+            42,
+            84,
+            1431,
+            1051
+          ],
+          "32": [
+            43,
+            84,
+            1418,
+            1047
+          ],
+          "128": [
+            43,
+            85,
+            1413,
+            1043
+          ],
+          "255": [
+            48,
+            90,
+            1412,
+            1037
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-047",
+      "name": "Three Breaths, One Regret",
+      "filename": "ddb-cmb-core-047__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "brief": "Three distinct breathing stations joined by one long ivory ribbon: a faceless form opens a small teal training fan, holds a blocked dummy practice envelope in the middle, then exhales into a red attack page at the last station. A single sealed pending envelope sits under the middle fan. Warm relief shadows, no numbered panels or words.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Three Breaths, One Regret. Three distinct breathing stations joined by one long ivory ribbon: a faceless form opens a small teal training fan, holds a blocked dummy practice envelope in the middle, then exhales into a red attack page at the last station. A single sealed pending envelope sits under the middle fan. Warm relief shadows, no numbered panels or words. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+      "rawSha256": "414a99e74cf113a5ca8a3dda4ac846619385e530118eaf7ddddcd746e0404590",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 695575,
+        "partialAlphaPixels": 875699,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1378,
+            1086
+          ],
+          "8": [
+            187,
+            6,
+            1205,
+            1086
+          ],
+          "32": [
+            188,
+            6,
+            1196,
+            1085
+          ],
+          "128": [
+            188,
+            6,
+            1195,
+            1080
+          ],
+          "255": [
+            193,
+            10,
+            1194,
+            1069
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-048",
+      "name": "Three Forms, No Refunds",
+      "filename": "ddb-cmb-core-048__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "Three blank technique forms descend a miniature High-Mid-Low stepped filing cabinet. The middle form is sealed in an ivory envelope beside the cabinet, while the upper and lower forms visibly curl under a deck stack in two ordered layers. An absurdly emphatic closed refund drawer has no writing. Rust tabs, navy felt and deep soft shadows.",
+      "productionPrompt": "Use case: stylized-concept. New Paper-Fu Three Forms, No Refunds, INANIMATE PROPS ONLY. Three blank technique forms descend a miniature High-Mid-Low stepped filing cabinet. The middle form is sealed in an ivory envelope beside the cabinet, while the upper and lower forms visibly curl under a deck stack in two ordered layers. An absurdly emphatic closed refund drawer has no writing. Rust tabs, navy felt and deep soft shadows. No faces, eyes, limbs, animated food or human hands. Reference supplies only layered paper material and palette: do not copy reference rulers, glove, trays or folders unless explicitly described here. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+      "rawSha256": "60278d8a3cef7c81d4aa9d756d185c26391ccc0c6faa521d5e2a7ad1e79e4bfd",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 829533,
+        "partialAlphaPixels": 741539,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            4,
+            159,
+            1447,
+            977
+          ],
+          "32": [
+            6,
+            165,
+            1446,
+            972
+          ],
+          "128": [
+            6,
+            173,
+            1446,
+            962
+          ],
+          "255": [
+            24,
+            174,
+            1438,
+            956
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-050",
+      "name": "Three-Piece, No Biscuit",
+      "filename": "ddb-cmb-core-050__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "brief": "A faceless paper form presents two heavy folded hand-strike envelopes on a divided office lunch tray; both fold into one broad boot-shaped paper sleeve for a final Kick at the dummy. The small biscuit compartment is conspicuously empty. Separate linked attack poses, ivory/rust/navy relief and soft felt shadows, no menu, text or numerals.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Three-Piece, No Biscuit. A faceless paper form presents two heavy folded hand-strike envelopes on a divided office lunch tray; both fold into one broad boot-shaped paper sleeve for a final Kick at the dummy. The small biscuit compartment is conspicuously empty. Separate linked attack poses, ivory/rust/navy relief and soft felt shadows, no menu, text or numerals. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

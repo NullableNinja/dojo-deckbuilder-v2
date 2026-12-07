@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-022",
+  "name": "Three-Hole Punch Holster",
+  "category": "Gear",
+  "file": "ddb-gea-core-022__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu THREE-HOLE PUNCH HOLSTER. ONE navy/ivory three-hole DESK punch sits absurdly in a fitted rust martial-arts belt holster, EMPTY belt loop and no wearer. THREE plain target-shaped paper tabs align at three distinct heights above its three real punch jaws, with no written zone labels. ONE crumpled ivory sheet is expelled toward a tiny navy waste cup beside the holster. Real visible hinge/lever attachment, clean cardstock and restrained brass hardware, no floating hands or human legs, no writing or target bullseye symbols. Props only, no character, face, human hand, flesh limb or operator. Clear transparent margins around every object and all inner openings. Genuine alpha, no background room, cloud haze or decorative display slab. Deep local overlap shadows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d45ef6c7-69bd-43c2-9d8d-ac24995606b2.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Three real desk-punch jaws and three distinct-height tabs in empty belt holster; one crumpled sheet enters cup. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-021-v2_ddb-gea-core-022-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

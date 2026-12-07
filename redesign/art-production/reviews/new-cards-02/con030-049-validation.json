@@ -1,0 +1,175 @@
+{
+  "validatedAt": "2026-12-07T20:44:02.874140+00:00",
+  "batch": "CON030\u2013049",
+  "summary": {
+    "reviewed": 20,
+    "pass": 18,
+    "hold": 2,
+    "pending": 0
+  },
+  "proofPngCount": 64,
+  "cards": [
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "version": 2,
+      "rawSha256": "bb5472c0cd6baecc3690ed7caa03bff1a383c2cc411783cde8fb6d782aa61c7f",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "version": 2,
+      "rawSha256": "c7843d8918085e44d8886a353244b3c605bce55c16de6284560fbb10fc087b55",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "version": 2,
+      "rawSha256": "b98c358644e7161123f535292c77db4beba45879cc6057c510bb149c73f021a2",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "version": 2,
+      "rawSha256": "2c397ddeafffed43f3cd5d5fea814272375dcda330d08c892e2fa23bc3e1c741",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "version": 2,
+      "rawSha256": "7abb1811779b15138997f00f8174515648cad539d0aacf6eab6b04ea62a799e9",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "version": 2,
+      "rawSha256": "76e674e52cd4f58ff49cfe521b5ab769b4804c15a3ee9bf24cb34f8b76f15725",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "version": 2,
+      "rawSha256": "863e1cc86a6f183f1de3399304020b2679a15c1975f6ba4bcd23bc69d3e712a8",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "version": 2,
+      "rawSha256": "910b266aec0ca1e8613ef3e620003d288c3e32eda4b7b70fc4fd44ec530e1ee9",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "version": 2,
+      "rawSha256": "91fbb3d2f976b1ce8d3021ee1f2fd7250a3c4fd0cde4737b51e1a76b86501b10",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "version": 2,
+      "rawSha256": "3cfcd2bfd259df689cb042f44843a7b41d7851be3b4a2101f785e722ce456009",
+      "result": "hold",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "version": 2,
+      "rawSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "version": 2,
+      "rawSha256": "c944d853afa9956a3a27a13dfb323a8efd4ad2ef779e2f6e7a4c0f5f335d1880",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "version": 2,
+      "rawSha256": "6e7d2075c7c7f3525b08d24af8e4c0cffad133db0b89d30865144fbc46c19fd3",
+      "result": "hold",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "version": 2,
+      "rawSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "version": 2,
+      "rawSha256": "a27fe6a335ce9d729e2faf6b6e588b5ecd221c0c97d51746a3225517d9782d9b",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "version": 2,
+      "rawSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "version": 2,
+      "rawSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "version": 2,
+      "rawSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "version": 2,
+      "rawSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "version": 2,
+      "rawSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+      "result": "pass",
+      "rawStillMatchesProof": true,
+      "proofPathsExist": true
+    }
+  ],
+  "writes": "Only new CON030\u2013049 files and proofs in reviewer02 exclusive folder. Prior 17 report files not rewritten.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions. Saved RGB composites are real alpha renders; pair is a LANCZOS viewing resize. No creative pixel/alpha repair. Alpha-zero hidden RGB is not a haze criterion."
+}

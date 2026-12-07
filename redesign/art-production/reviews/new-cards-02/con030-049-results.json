@@ -1,0 +1,1479 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "CON030\u2013049 new v2 raws",
+  "updatedAt": "2026-12-07T20:44:02.387408+00:00",
+  "reviewComplete": true,
+  "scope": "Art only; new batch report. All writes confined to reviews/new-cards-02/. Prior 17 results, global ledgers, assets/sidecars/card JSON/mechanics and Git untouched.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions. Saved RGB composites are real alpha renders; pair is a LANCZOS viewing resize. No creative pixel/alpha repair. Alpha-zero hidden RGB is not a haze criterion.",
+  "browserValidation": "Not used; actual saved RGBA composites explicitly authorized for this batch.",
+  "references": "Same six approved references actually opened in prior batch; file paths and hashes in selection-snapshot.json references. No old-library re-audit.",
+  "summary": {
+    "reviewed": 20,
+    "pass": 18,
+    "hold": 2,
+    "pending": 0
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "name": "Laminated Lunch Voucher",
+      "file": "redesign/full-library/art/ddb-con-core-030__art-v2.png",
+      "version": 2,
+      "rawSha256": "bb5472c0cd6baecc3690ed7caa03bff1a383c2cc411783cde8fb6d782aa61c7f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.745721+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Clear folded sleeve contains one blank manila voucher, brass clip and one blank ivory receipt; its loose end visibly bends around the requested small empty teal tray.",
+        "Angular cut paper, restrained felt and local depth match the approved material reference. Light/dark composites show complete sleeve/tray/receipt framing, genuine clear outer space and no haze, checkerboard, unrelated organizer, writing or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-030-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-030-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-030-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 904938,
+        "partialAlphaPixels": 666593,
+        "alphaBBoxes": {
+          "1": [
+            34,
+            21,
+            1430,
+            1064
+          ],
+          "8": [
+            113,
+            102,
+            1360,
+            1016
+          ],
+          "32": [
+            113,
+            104,
+            1359,
+            1015
+          ],
+          "128": [
+            114,
+            104,
+            1358,
+            1014
+          ],
+          "255": [
+            115,
+            105,
+            1357,
+            1013
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "name": "Laminated Pep Talk",
+      "file": "redesign/full-library/art/ddb-con-core-031__art-v2.png",
+      "version": 2,
+      "rawSha256": "c7843d8918085e44d8886a353244b3c605bce55c16de6284560fbb10fc087b55",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.749282+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One blank ivory pep-talk card is enclosed by a glossy folded clear sleeve; one navy stamp rests face-down beside it and one clean blank card slides out underneath.",
+        "Gloss belongs to the explicitly requested laminate while the stamp/cards retain tactile paper planes. Both composites isolate the complete composition without ghost cloud, checkerboard, floor stage or unrelated reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 766016,
+        "partialAlphaPixels": 805881,
+        "alphaBBoxes": {
+          "1": [
+            44,
+            64,
+            1402,
+            1021
+          ],
+          "8": [
+            46,
+            82,
+            1395,
+            1018
+          ],
+          "32": [
+            46,
+            83,
+            1394,
+            1017
+          ],
+          "128": [
+            47,
+            83,
+            1393,
+            1016
+          ],
+          "255": [
+            48,
+            88,
+            1392,
+            1005
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "name": "Last-Call Electrolytes",
+      "file": "redesign/full-library/art/ddb-con-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "b98c358644e7161123f535292c77db4beba45879cc6057c510bb149c73f021a2",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.752651+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One depleted teal pouch is propped by two gray folded-paper wrappers, visibly fist-shaped and shield-shaped; exactly two brass drops descend toward the little fare dish beside one rust envelope.",
+        "Fist is a faceted paper symbol rather than a detached human hand. Both composites show consistent matte grain/cut edges, complete pouch/envelope/dish framing and clear negative space without haze, checkerboard or unrelated reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-032-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-032-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-032-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 857308,
+        "partialAlphaPixels": 714719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1432,
+            1086
+          ],
+          "8": [
+            95,
+            19,
+            1368,
+            1063
+          ],
+          "32": [
+            95,
+            19,
+            1367,
+            1062
+          ],
+          "128": [
+            96,
+            20,
+            1367,
+            1058
+          ],
+          "255": [
+            97,
+            22,
+            1365,
+            1017
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "name": "Stapled Fortune Dumpling",
+      "file": "redesign/full-library/art/ddb-con-core-033__art-v2.png",
+      "version": 2,
+      "rawSha256": "2c397ddeafffed43f3cd5d5fea814272375dcda330d08c892e2fa23bc3e1c741",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.755950+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One faceted ivory dumpling with a crimped seam is visibly fastened by one brass staple; it sits against an openly displayed blank folded card with a shield-like low point.",
+        "Paper layers, subdued teal/ivory/brass and contact shadows match the reference. Both composites preserve full staple/dumpling/card boundaries and clean outer transparency, without backdrop, reference furniture, writing or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-033-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-033-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-033-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 840047,
+        "partialAlphaPixels": 731981,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1442,
+            1086
+          ],
+          "8": [
+            168,
+            163,
+            1282,
+            961
+          ],
+          "32": [
+            169,
+            163,
+            1282,
+            961
+          ],
+          "128": [
+            170,
+            164,
+            1281,
+            960
+          ],
+          "255": [
+            189,
+            169,
+            1262,
+            959
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "name": "Manager-Approved Trail Mix",
+      "file": "redesign/full-library/art/ddb-con-core-034__art-v2.png",
+      "version": 2,
+      "rawSha256": "7abb1811779b15138997f00f8174515648cad539d0aacf6eab6b04ea62a799e9",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.760119+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Navy packet contains uniform paper hexagon snacks behind a compact folded teal shell; one brass token sits protected inside and one blank ivory expense slip is pinched by a rust binder clip.",
+        "All props remain distinct and physically coherent. Both composites show muted tactile material, complete packet/clip/nut boundaries, clear outer transparency and no unrelated organizer/ruler/glove, writing or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-034-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-034-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-034-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 807630,
+        "partialAlphaPixels": 764256,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            4,
+            1406,
+            1067
+          ],
+          "8": [
+            109,
+            38,
+            1355,
+            1058
+          ],
+          "32": [
+            109,
+            38,
+            1355,
+            1057
+          ],
+          "128": [
+            110,
+            39,
+            1355,
+            1057
+          ],
+          "255": [
+            111,
+            40,
+            1353,
+            1056
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "name": "Solvent Muscle Ointment",
+      "file": "redesign/full-library/art/ddb-con-core-035__art-v2.png",
+      "version": 2,
+      "rawSha256": "76e674e52cd4f58ff49cfe521b5ab769b4804c15a3ee9bf24cb34f8b76f15725",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.764323+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Ivory ointment tube visibly extrudes one translucent folded ribbon under the lifting clear laminate; exactly three navy shell tabs lie beside an intact manila folder.",
+        "The translucent planes belong to the bounded sleeve/ribbon rather than background haze. Both composites show complete folder/sleeve tip/tube/tabs, dry material grain and clear isolation, with no unrelated reference tray/ruler/glove or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-035-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-035-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-035-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 844615,
+        "partialAlphaPixels": 727643,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1444,
+            1086
+          ],
+          "8": [
+            47,
+            93,
+            1391,
+            1041
+          ],
+          "32": [
+            47,
+            94,
+            1390,
+            1040
+          ],
+          "128": [
+            48,
+            95,
+            1387,
+            1037
+          ],
+          "255": [
+            49,
+            114,
+            1385,
+            952
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "name": "Muscle Relaxant",
+      "file": "redesign/full-library/art/ddb-con-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "863e1cc86a6f183f1de3399304020b2679a15c1975f6ba4bcd23bc69d3e712a8",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.768596+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One ivory paper capsule sits beside a deck topped by a padded rust paper-fist card; exactly three teal cushions stack in front. The fist has obviously constructed block digits and no flesh or attached human arm.",
+        "Cushions preserve angular folded corners and muted paper/felt material. Both composites retain complete capsule/deck/cushion framing and clean isolation, with no ghost cloud, checkerboard, stage or unrelated reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-036-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-036-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-036-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 786410,
+        "partialAlphaPixels": 785783,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            35,
+            1380,
+            1068
+          ],
+          "8": [
+            137,
+            61,
+            1288,
+            1054
+          ],
+          "32": [
+            137,
+            61,
+            1288,
+            1054
+          ],
+          "128": [
+            138,
+            62,
+            1287,
+            1053
+          ],
+          "255": [
+            141,
+            66,
+            1286,
+            981
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "name": "Mystery Dojo Jerky",
+      "file": "redesign/full-library/art/ddb-con-core-037__art-v2.png",
+      "version": 2,
+      "rawSha256": "910b266aec0ca1e8613ef3e620003d288c3e32eda4b7b70fc4fd44ec530e1ee9",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:50.000265+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One stiff charcoal jerky strip protrudes from one torn manila wrapper, with exactly two heavy black paper droplets attached; one small ivory practice mitten lies separately with a visibly empty cuff.",
+        "The mitten is the requested constructed serving prop, not a detached human hand. Both composites preserve full wrapper serrations, strip tip, droplets and mitten, with dry paper texture and clear isolation without haze, checkerboard, writing, stage or imported reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-037-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-037-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-037-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1033506,
+        "partialAlphaPixels": 538618,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            50,
+            1416,
+            1084
+          ],
+          "8": [
+            111,
+            101,
+            1326,
+            999
+          ],
+          "32": [
+            112,
+            102,
+            1325,
+            999
+          ],
+          "128": [
+            112,
+            103,
+            1325,
+            998
+          ],
+          "255": [
+            113,
+            104,
+            1321,
+            993
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "name": "Night-Shift Noodles",
+      "file": "redesign/full-library/art/ddb-con-core-038__art-v2.png",
+      "version": 2,
+      "rawSha256": "91fbb3d2f976b1ce8d3021ee1f2fd7250a3c4fd0cde4737b51e1a76b86501b10",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:50.004054+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One open navy noodle carton contains ivory paper noodle loops; exactly two long rust-orange physical steam ribbons curl into the small opposing tray and one shorter ribbon connects the ivory napkin to the outgoing stream.",
+        "Steam is bounded paper rather than diffuse smoke. Both composites show continuous ribbons, complete carton flaps/napkin/tray edges and clear outer transparency, with tactile angular material and no unrelated reference furniture, writing or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-038-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-038-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-038-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 902855,
+        "partialAlphaPixels": 668718,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1432,
+            1056
+          ],
+          "8": [
+            10,
+            101,
+            1378,
+            985
+          ],
+          "32": [
+            10,
+            103,
+            1378,
+            985
+          ],
+          "128": [
+            11,
+            104,
+            1377,
+            984
+          ],
+          "255": [
+            17,
+            105,
+            1376,
+            983
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "file": "redesign/full-library/art/ddb-con-core-039__art-v2.png",
+      "version": 2,
+      "rawSha256": "3cfcd2bfd259df689cb042f44843a7b41d7851be3b4a2101f785e722ce456009",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:43:40.706347+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Rust shaker is wedged between two distinct blank paper-fist cards; exactly two clean ivory cards overflow the open top and one small navy approval clip hangs crookedly on the overfilled pocket. Tactile paper/felt style and clear isolation otherwise match.",
+        "Actual full light/dark composites and native top/bottom detail show the raised lid apex against the top edge and the bottle base against the bottom edge, with essentially no transparent breathing room. This fails the approved complete-framing/clear-margin requirement even though the main shapes remain recognizable.",
+        "Hold for the same composition recentered with usable transparent margins on all sides; preserve shaker, two appointment-fist cards, two overflow cards and crooked clip. No human anatomy or cloud/checkerboard defect is involved."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "hold-top-and-bottom-frame-contact",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-039-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-039-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-039-v2-pair.png",
+        "nativeFrameDetailLight": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-039-v2-frame-detail-light.png",
+        "nativeFrameDetailDark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-039-v2-frame-detail-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 746329,
+        "partialAlphaPixels": 825484,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1392,
+            1086
+          ],
+          "8": [
+            102,
+            0,
+            1325,
+            1086
+          ],
+          "32": [
+            103,
+            0,
+            1325,
+            1085
+          ],
+          "128": [
+            104,
+            1,
+            1324,
+            1085
+          ],
+          "255": [
+            105,
+            3,
+            1323,
+            1074
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "name": "Overtime Espresso",
+      "file": "redesign/full-library/art/ddb-con-core-040__art-v2.png",
+      "version": 2,
+      "rawSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.771968+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Small navy espresso cup and saucer support one tall sculpted ivory crema spiral; one blank card rides the saucer and another peeks from the rust envelope, with one charcoal paper drop on the napkin.",
+        "All components retain folded cardstock/felt construction; the spiral is a physical object rather than smoke. Both composites show complete tips, napkin and envelope, clear transparent outer space and no writing, HUD, stage or inherited reference furniture. Narrow teal trim remains subordinate to the blank paper props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-040-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-040-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-040-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1036847,
+        "partialAlphaPixels": 535126,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            18,
+            1420,
+            1086
+          ],
+          "8": [
+            212,
+            27,
+            1116,
+            1075
+          ],
+          "32": [
+            212,
+            27,
+            1116,
+            1075
+          ],
+          "128": [
+            213,
+            28,
+            1115,
+            1074
+          ],
+          "255": [
+            215,
+            33,
+            1102,
+            1069
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "name": "Painkiller",
+      "file": "redesign/full-library/art/ddb-con-core-041__art-v2.png",
+      "version": 2,
+      "rawSha256": "c944d853afa9956a3a27a13dfb323a8efd4ad2ef779e2f6e7a4c0f5f335d1880",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.775005+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One ivory tablet spans exactly three flattened dark folded droplets, while two intact descending folded droplets remain above. The shapes are physical papercraft with readable cut facets.",
+        "Both composites show complete droplet tips and tablet boundaries, restrained navy/teal/rust/ivory material and clear isolation. Local overlap/contact shading does not form a cloudy backdrop; no extra furniture, writing or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-041-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-041-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-041-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1068818,
+        "partialAlphaPixels": 503165,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            18,
+            1442,
+            1086
+          ],
+          "8": [
+            142,
+            143,
+            1296,
+            988
+          ],
+          "32": [
+            142,
+            143,
+            1295,
+            982
+          ],
+          "128": [
+            143,
+            144,
+            1295,
+            973
+          ],
+          "255": [
+            144,
+            148,
+            1287,
+            965
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flamb\u00c3\u00a9 Plum Wine",
+      "file": "redesign/full-library/art/ddb-con-core-042__art-v2.png",
+      "version": 2,
+      "rawSha256": "6e7d2075c7c7f3525b08d24af8e4c0cffad133db0b89d30865144fbc46c19fd3",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.777949+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Rust cup, one orange folded flame, plum paperweight and hollow ivory practice sleeve are fully visible with appropriate angular paper/felt rendering and clear alpha isolation in both themes.",
+        "A complete navy bottle with a tan cork is pressing into the sleeve. The brief and production prompt request one navy cork pressing the crease; the generated full bottle is a substantial additional prop and changes the intended silhouette.",
+        "Hold for a reference-preserving correction replacing the complete corked bottle with the single requested navy cork, retaining the cup/flame/plum and empty sleeve. No human limb or transparency defect is implicated."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "hold-full-bottle-instead-of-cork",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-042-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-042-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-042-v2-pair.png",
+        "nativeBottleDetailDark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-042-v2-bottle-detail-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1051665,
+        "partialAlphaPixels": 520508,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            31,
+            1428,
+            1086
+          ],
+          "8": [
+            152,
+            142,
+            1315,
+            954
+          ],
+          "32": [
+            152,
+            142,
+            1314,
+            954
+          ],
+          "128": [
+            153,
+            143,
+            1313,
+            953
+          ],
+          "255": [
+            163,
+            146,
+            1312,
+            952
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "name": "Toner Pocket Sand",
+      "file": "redesign/full-library/art/ddb-con-core-043__art-v2.png",
+      "version": 2,
+      "rawSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.782039+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One slate pocket pouch turns its ivory lining outward and spills charcoal paper toner grains over a rust courier envelope flap; one bounded ivory curl forms the protection bubble shape.",
+        "No wearer, hand or body part is present. Both composites preserve full pouch/envelope/curl framing, crisp facets, tactile shadows and clean transparent outer space, with no ghost cloud, checkerboard, stage or imported reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-043-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-043-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-043-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 967299,
+        "partialAlphaPixels": 604336,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1428,
+            1086
+          ],
+          "8": [
+            107,
+            140,
+            1312,
+            943
+          ],
+          "32": [
+            107,
+            140,
+            1312,
+            943
+          ],
+          "128": [
+            108,
+            141,
+            1311,
+            942
+          ],
+          "255": [
+            109,
+            145,
+            1310,
+            939
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "name": "Pocket Thermos of Resolve",
+      "file": "redesign/full-library/art/ddb-con-core-044__art-v2.png",
+      "version": 2,
+      "rawSha256": "a27fe6a335ce9d729e2faf6b6e588b5ecd221c0c97d51746a3225517d9782d9b",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.785955+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One navy pocket thermos releases exactly two thick brass paper curls toward a blank ivory meditation fan; one rust cap lies separately with a smooth blank approval slip emerging.",
+        "The curls are bounded paper rather than smoke. Both composites show consistent angular paper/felt geometry, complete fan/cap/slip edges and clear negative space; no human cast, writing, backdrop or unrelated filing props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-044-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-044-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-044-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 898638,
+        "partialAlphaPixels": 672644,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            17,
+            1438,
+            1086
+          ],
+          "8": [
+            114,
+            172,
+            1363,
+            989
+          ],
+          "32": [
+            115,
+            173,
+            1361,
+            988
+          ],
+          "128": [
+            115,
+            173,
+            1360,
+            988
+          ],
+          "255": [
+            116,
+            176,
+            1359,
+            986
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "name": "Receipt-Printer Ribbon",
+      "file": "redesign/full-library/art/ddb-con-core-045__art-v2.png",
+      "version": 2,
+      "rawSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.790167+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One narrow charcoal ribbon visibly loops around a single battered blank folder-shield and into the tiny navy printer, which releases one long blank ivory receipt. Exactly one deliberate edge notch is visible on the shield.",
+        "Printer/ribbon/receipt relationships remain continuous, with restrained tactile material. Both composites preserve complete receipt curl, ribbon and shield framing and clear isolation; no printed text, glyph controls, unrelated furniture or cast."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-045-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-045-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-045-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 902622,
+        "partialAlphaPixels": 669559,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1438,
+            1086
+          ],
+          "8": [
+            169,
+            79,
+            1267,
+            1034
+          ],
+          "32": [
+            170,
+            79,
+            1265,
+            1034
+          ],
+          "128": [
+            170,
+            80,
+            1264,
+            1033
+          ],
+          "255": [
+            194,
+            90,
+            1248,
+            1017
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "name": "Rubber Chicken",
+      "file": "redesign/full-library/art/ddb-con-core-046__art-v2.png",
+      "version": 2,
+      "rawSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.793798+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One floppy ivory paper/felt chicken lies across a brass stapler, its rust beak pressing the top toward the low edge of the blank navy pad. One loose old staple is visible nearby.",
+        "The chicken is the requested comic prop with constructed paper eyes/beak and attached folded legs, not a new human actor. Both composites show complete feet, comb, pad and staple, consistent dry material and clear isolation without background haze, stage, writing or unrelated reference props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-046-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-046-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-046-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 979457,
+        "partialAlphaPixels": 592633,
+        "alphaBBoxes": {
+          "1": [
+            30,
+            23,
+            1438,
+            1086
+          ],
+          "8": [
+            35,
+            126,
+            1388,
+            1023
+          ],
+          "32": [
+            38,
+            126,
+            1384,
+            1021
+          ],
+          "128": [
+            38,
+            127,
+            1382,
+            1018
+          ],
+          "255": [
+            39,
+            128,
+            1380,
+            973
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "name": "Seaweed Wrap",
+      "file": "redesign/full-library/art/ddb-con-core-047__art-v2.png",
+      "version": 2,
+      "rawSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.797275+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One dark teal seaweed-paper strip peels a sharp ivory seam off a clearly hollow manila practice sleeve; a second ivory band remains on the sleeve and exactly two chunky brass tokens descend into the small rust dish.",
+        "No actual limb appears inside the sleeve. Both composites preserve full sleeve mouth, strip/dish/token boundaries and appropriate matte papercraft depth with clear outer transparency and no ghost cloud, checkerboard, stage or unrelated props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-047-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-047-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-047-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1008181,
+        "partialAlphaPixels": 563297,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            31,
+            1426,
+            1086
+          ],
+          "8": [
+            223,
+            98,
+            1332,
+            1006
+          ],
+          "32": [
+            223,
+            98,
+            1332,
+            1006
+          ],
+          "128": [
+            223,
+            98,
+            1331,
+            1005
+          ],
+          "255": [
+            225,
+            100,
+            1330,
+            1004
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "name": "Sensei's Advice",
+      "file": "redesign/full-library/art/ddb-con-core-048__art-v2.png",
+      "version": 2,
+      "rawSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:14.801327+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "Blank ivory fan sits on a compact navy felt cushion; two brass tokens sit beside it. One crumpled gray sheet is visible in the small bin and one blank folded card lifts from the separate rust discard tray.",
+        "The bin lid is slightly ajar to reveal the retired sheet, a minor nonblocking staging difference from the closed-bin wording; no extra object is introduced. Both composites show complete fan/cushion/bin/tray framing, muted tactile material and clear isolation without haze, checkerboard or unrelated reference props. No human cast is present."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-048-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-048-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-048-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 798200,
+        "partialAlphaPixels": 773560,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1444,
+            1086
+          ],
+          "8": [
+            63,
+            129,
+            1371,
+            1014
+          ],
+          "32": [
+            63,
+            129,
+            1364,
+            1009
+          ],
+          "128": [
+            64,
+            130,
+            1353,
+            1004
+          ],
+          "255": [
+            65,
+            131,
+            1351,
+            934
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "name": "Smoke Bomb",
+      "file": "redesign/full-library/art/ddb-con-core-049__art-v2.png",
+      "version": 2,
+      "rawSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:42:50.043131+00:00",
+      "inspectionBasis": "Opened this individual actual light/dark composite pair; native detail proofs additionally opened where listed. Compared visible art to approved material/cast references; sidecar prompt only supplies intended prop/cast context, never approval.",
+      "findings": [
+        "One navy paper capsule splits at its rust seam on a discarded gray sheet. One dense ivory felt cloud overlaps the first of exactly three separate faceted practice-fist props, leaving the other two visible.",
+        "The cloud is the explicitly requested sharply bounded felt object, not transparency haze; all fists have block-paper digits rather than skin/anatomical limbs. Both composites preserve complete capsule/cloud/fist/sheet framing, matte material and clear outer isolation without an added stage, writing or unrelated props."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "intendedPropsAndUnrelatedReferences": "pass",
+        "actorIdentityAdultProportionsWhiteAndIrisEyes": "not-applicable: prop-only scene, no human cast",
+        "humanLimbWristThumbFingerAnatomy": "not-applicable: no human limbs; explicitly requested paper fists/chicken treated as constructed props"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-049-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-049-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-049-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1070086,
+        "partialAlphaPixels": 501746,
+        "alphaBBoxes": {
+          "1": [
+            25,
+            17,
+            1436,
+            1086
+          ],
+          "8": [
+            46,
+            252,
+            1367,
+            924
+          ],
+          "32": [
+            46,
+            252,
+            1367,
+            922
+          ],
+          "128": [
+            47,
+            254,
+            1366,
+            917
+          ],
+          "255": [
+            62,
+            261,
+            1365,
+            906
+          ]
+        }
+      }
+    }
+  ],
+  "pending": [],
+  "blockers": [
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "version": 2,
+      "rawSha256": "3cfcd2bfd259df689cb042f44843a7b41d7851be3b4a2101f785e722ce456009",
+      "reason": "Actual full light/dark composites and native top/bottom detail show the raised lid apex against the top edge and the bottle base against the bottom edge, with essentially no transparent breathing room. This fails the approved complete-framing/clear-margin requirement even though the main shapes remain recognizable."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "version": 2,
+      "rawSha256": "6e7d2075c7c7f3525b08d24af8e4c0cffad133db0b89d30865144fbc46c19fd3",
+      "reason": "A complete navy bottle with a tan cork is pressing into the sleeve. The brief and production prompt request one navy cork pressing the crease; the generated full bottle is a substantial additional prop and changes the intended silhouette."
+    }
+  ],
+  "correctionRechecks": "CON020v3 / CON026v3 deferred until explicitly supplied; no version inferred from file existence."
+}

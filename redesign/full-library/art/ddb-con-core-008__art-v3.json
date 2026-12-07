@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-008",
+  "name": "Complimentary Fruit Cup",
+  "category": "Consumable",
+  "file": "ddb-con-core-008__art-v3.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a2231f-6920-7243-aadd-628abe4ade44/exec-e3bfaf9e-d47b-43f3-8664-f37076bf8cb1.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-008__art-v2.png"
+  ],
+  "prompt": "Use case: background-removal. Edit this EXACT fruit-cup illustration. Remove ALL diffuse smoky white/gray background haze and halo around and between the cup, leaf, peeled foil lid and folded cloth. Make the background genuinely transparent everywhere outside the actual physical paper objects, including above the teal leaf and behind the foil lid. Preserve ONLY local contact shadows on the actual materials, no free-floating shadow cloud. Preserve the EXACT cup, two peach wedges, teal leaf, silver/ivory lid, cloth, arrangement, proportions, textures and colors. No new props, no restaging, no flat color or checkerboard substitute. Preserve the same canvas and complete object edges.",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Held: Independent reviewer found visible checkerboard residue around/below foil lid; v4 requires fresh independent pass.",
+  "recovery": "Recovered completed built-in output after interrupted orchestration; original generated file preserved",
+  "scope": "Card art only. No mechanics, cost, text or engine changes.",
+  "previousInspection": "Pending independent visual review"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-010",
+    "file": "ddb-con-core-010__art-v2.png",
+    "rawSha256AtReview": "814349db8bbd9f14e83f4ee6b759ae9b5c0bbd502d0ea55aa2e6683c472280a9",
+    "inspection": "Pass: Independent review: Props only: paper nuts and washers; no unintended hand/face. Folded packet and angular mix, paired paper awning lids, navy tray and brass tool have tactile edges/local overlap shadows. Tool and tray are requested physical props, not a display floor. Open spaces around nuts and under awning reveal both backgrounds cleanly; no haze or broad shadow. Entire packet, awning, tray and tool fit inside canvas; the tool lever reads parked down.",
+    "proof": "redesign/art-production/inspections/ddb-con-core-010-v2_ddb-con-core-011-v2.png",
+    "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-010"
+  },
+  {
+    "catalogId": "DDB-CON-CORE-011",
+    "file": "ddb-con-core-011__art-v2.png",
+    "rawSha256AtReview": "28ead4d63ea6f20af2a450c3470140451775a42fbcb199ee2ad4c8e8aa3463c2",
+    "inspection": "Pass: Independent review: Mechanical punch only; no human fist or accidental face. Rust lever, layered ivory coupon, teal redemption tray and blank disk match muted cardstock geometry; shadows remain at overlaps. Clean light/dark silhouette and tray opening; no cloud, fake background or floor. Both coupon notches, punch and disk remain whole with clear outer margins.",
+    "proof": "redesign/art-production/inspections/ddb-con-core-010-v2_ddb-con-core-011-v2.png",
+    "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-011"
+  },
+  {
+    "catalogId": "DDB-CON-CORE-012",
+    "file": "ddb-con-core-012__art-v2.png",
+    "rawSha256AtReview": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+    "inspection": "Pass: Independent review: Displayed rust mitt is equipment, not flesh or a detached human hand; no people. Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly. Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage. Complete crank, support frame, ticket and two envelopes; narrow but intact left margin.",
+    "proof": "redesign/art-production/inspections/ddb-con-core-012-v2.png",
+    "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-012"
+  },
+  {
+    "catalogId": "DDB-CON-CORE-013",
+    "file": "ddb-con-core-013__art-v2.png",
+    "rawSha256AtReview": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+    "inspection": "Pass: Independent review: Props only; no human anatomy. Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested. Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details. Popsicle, stick, two curls and pad have complete edges and clear margins.",
+    "proof": "redesign/art-production/inspections/ddb-con-core-008-v3_ddb-con-core-013-v2.png",
+    "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-013"
+  }
+]

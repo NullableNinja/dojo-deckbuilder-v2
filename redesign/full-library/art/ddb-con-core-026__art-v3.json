@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-026",
+  "name": "Herbal Carbon Tea",
+  "category": "Consumable",
+  "file": "ddb-con-core-026__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-026__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this EXACT Herbal Carbon Tea illustration. REMOVE the entire large inherited organizer on the LEFT: both stacked filing trays, big rust folder, ivory support legs and all loose stacked sheets. They are unrelated reference contamination. Retain ONLY the exact charcoal tea cup on its small manila stain tray at right, ONE circular dark paper stain beneath cup, one physical narrow ivory steam ribbon, the ivory/rust meditation fan, and the SINGLE EMPTY navy discard basket just behind cup. Preserve these retained objects' exact style, shape, texture, colors, material shading and relative relationship. Recenter this smaller retained cup/fan/basket/tray group within the same landscape canvas so the tea is the focal point, without adding or redesigning props. No extra forms, organizer, folder, paper pile, human or lettering. True transparent alpha everywhere outside actual props, no backdrop, haze, floor or stage.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-47188ca3-0b37-461b-9786-d930e2df2d8b.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: The unrelated left organizer, rust folder, support risers and loose sheets are absent. The retained group contains only the charcoal cup on its small manila tray, one circular dark paper stain, one narrow ivory paper steam ribbon, the ivory/rust fan and one empty navy discard basket. Group is recentered with complete fan/tray edges and consistent angular cardstock/felt material. Both actual composites show clear outer isolation without haze, checkerboard, floor stage or new props. Previous prop-contamination blocker is resolved.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/correction-v3-results.json#DDB-CON-CORE-026",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-PPR-002",
+  "name": "Binder Clip",
+  "category": "Gear",
+  "file": "ddb-gea-ppr-002__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu BINDER CLIP, props only. ONE ordinary oversized navy binder clip with plain brass wire handles pinches ONE fresh blank ivory sheet away from a distinct THREE-sheet fan and lowers that single sheet beneath a small neat paper stack. Exactly TWO plain brass disks are released beside the wire handles. The single moved sheet must stay a real plain rectangle, not a human hand or glove. Simple physical clipping/sorting scene, distinct from Carbon Copy Clip: NO blue carbon layer or matching copy motif, no faces, letters, printed symbols, hands or characters. Every prop inside clear margins on true transparent alpha. Deep local overlap shadows only; no dark cloud, room backdrop, ground plane or broad display stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-6661ded6-a57a-4060-ab56-e8d6a837fb89.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: One binder clip sorts one rectangular sheet beneath stack beside three-sheet fan and two brass disks; tray is functional paper storage. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-ppr-002-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

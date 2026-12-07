@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-005",
+  "name": "Bubble Wrap",
+  "category": "Consumable",
+  "file": "ddb-con-core-005__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu BUBBLE WRAP. ONE short roll of translucent ivory paper bubble wrap carries exactly THREE large raised paper domes. A single plain gray rectangular practice card folds beneath the roll as its absurd required payment. ONE already popped paper dome lies flattened separately beside the roll. The three raised domes and flattened used dome must be physically distinct and easy to count. Warm tactile translucence, no plastic toy gloss, written costs, bubble labels, face, hands or UI. Props only, no character, face, real hand or physical human limb. Genuine transparent background with clear margins; heavy local paper-overlap shadows only, no ground plane, halo, room or display stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-27adeedc-c15f-46b9-92b6-63e030dc1c50.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Three raised paper bubble domes, separate flattened used dome and one folded gray payment card; clean translucent material. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-005-v2_ddb-con-core-006-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

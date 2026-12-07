@@ -1,0 +1,103 @@
+{
+  "catalogId": "DDB-CON-CORE-048",
+  "name": "Sensei's Advice",
+  "category": "Consumable",
+  "file": "ddb-con-core-048__art-v2.png",
+  "artBrief": "A blank ivory instruction fan rests on a navy felt cushion. One crumpled gray habit sheet is retired into a tiny closed bin while a shield-fold card lifts from a separate discard tray; two brass spending tokens sit beside the cushion. No character is depicted. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "references": [
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Material/style reference inspected visually by worker; no reference image was passed to the generator for this brand-new props-only composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: one independent Paper-Fu card illustration, never a card mockup. Create a NEW props-only composition. Subject identity only; never write title: Sensei's Advice. Exact current art brief: A blank ivory instruction fan rests on a navy felt cushion. One crumpled gray habit sheet is retired into a tiny closed bin while a shield-fold card lifts from a separate discard tray; two brass spending tokens sit beside the cushion. No character is depicted. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Exactly one blank ivory instruction fan on ONE compact navy cushion, exactly TWO plain brass tokens next to it, one tiny closed disposal bin containing ONE crumpled gray sheet peeking at its lid, and one separate SMALL discard tray from which ONE shield-fold card lifts. Keep bin and tray distinctly separate. No other folders, furniture, rulers or props. Style: tactile angular layered cut cardstock, restrained felt accents, clear Material geometry merged with Paper Mario-like paper depth; matte muted ivory/slate-teal/rust/navy, brass only when the brief asks for it. Strong LOCAL contact and overlap shadows, crisp layered edges, no global backdrop shadow. Landscape 4:3, requested native 1536x1152, compact centered subject with at least 7 percent genuinely transparent margins on ALL sides. Every object fully inside canvas, generous clear space; no touching or cropped edges. Genuine transparent alpha including gaps between objects. No background color, haze, ambient cloud, floor, ground plane, display stage or vignette. No words, letters, digits, UI, card frame, labels, logo or watermark. No people, human faces, anatomical limbs or disembodied human hands. Any explicitly requested practice-fist prop must be an obviously faceted paper block, never flesh or human digits. Use ONLY the described props, with no imported bandages, tin, rulers or extra office furniture. Any explicitly requested sleeve, tray, pad, cushion or cloud is a small physical paper/felt object, never a background or broad display base. Preserve exact object counts and physical relationships; quietly absurd adult office papercraft comedy. Keep all cards, envelopes and paper slips entirely blank, with no printed ornamental border.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b49fd6ec-ad92-49d9-aee4-5a0528ee80d3.png",
+  "sourceSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+  "rawSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b49fd6ec-ad92-49d9-aee4-5a0528ee80d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review: Blank ivory fan sits on a compact navy felt cushion; two brass tokens sit beside it. One crumpled gray sheet is visible in the small bin and one blank folded card lifts from the separate rust discard tray. The bin lid is slightly ajar to reveal the retired sheet, a minor nonblocking staging difference from the closed-bin wording; no extra object is introduced. Both composites show complete fan/cushion/bin/tray framing, muted tactile material and clear isolation without haze, checkerboard or unrelated reference props. No human cast is present.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
+  "rawTechnicalMetadata": {
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaContentBounds": [
+      0,
+      9,
+      1444,
+      1086
+    ],
+    "alphaThresholdBounds": {
+      "1": [
+        61,
+        127,
+        1377,
+        1017
+      ],
+      "8": [
+        63,
+        129,
+        1371,
+        1013
+      ],
+      "32": [
+        63,
+        129,
+        1363,
+        1009
+      ],
+      "128": [
+        64,
+        130,
+        1353,
+        1004
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "clearMarginsPixels": {
+      "left": 0,
+      "top": 9,
+      "right": 4,
+      "bottom": 0
+    },
+    "pixelsModified": false,
+    "alphaPreservedByExactByteCopy": true,
+    "compositeInspection": "Pending independent review; numeric alpha metadata is not visual approval.",
+    "alphaGt8ContentMarginsPixels": {
+      "left": 63,
+      "top": 129,
+      "right": 77,
+      "bottom": 73
+    },
+    "fullyTransparentPixelFraction": 0.5075903258956279,
+    "alphaOnePixelCount": 23748,
+    "independentReviewNote": "Raw generator alpha preserved byte-for-byte. Very low-alpha edge samples are recorded; judge visible haze on actual light/dark composites. No trimming, thresholding, background removal or alpha editing performed."
+  },
+  "createdAtUtc": "2026-12-07T20:39:56.165280+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-048-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-048"
+}

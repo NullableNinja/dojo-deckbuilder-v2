@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-031",
+  "name": "Laminated Pep Talk",
+  "category": "Consumable",
+  "file": "ddb-con-core-031__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c688614c-d559-41b6-bca4-e66742e2ae9b.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One blank ivory pep-talk card is enclosed by a glossy folded clear sleeve; one navy stamp rests face-down beside it and one clean blank card slides out underneath. Gloss belongs to the explicitly requested laminate while the stamp/cards retain tactile paper planes. Both composites isolate the complete composition without ghost cloud, checkerboard, floor stage or unrelated reference props.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-031, Laminated Pep Talk (metadata only, render no name).\nPrimary request: A blank ivory encouragement card is trapped in an excessively glossy clear folded sleeve. A heavy navy rejection stamp rests beside it face-down, and one clean card slides from under the sealed pep talk like an awkward consolation. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nShow exactly ONE blank ivory encouragement card enclosed tightly in an excessively glossy CLEAR folded vellum sleeve, with exactly ONE second clean ivory rectangular card sliding partly out from beneath the sealed pep talk. Beside these lies ONE heavy navy rubber rejection stamp, with its stamping face DOWN and hidden; only its navy base and short integral handle are visible. Keep sleeve visibly clear and crisp while preserving dry cardstock texture inside. Only cards, sleeve and stamp, no stamped marks or writing. No tray, folder, ruler, reference glove, coins, brass strips, broad felt mat or background. A compact landscape grouping with uncropped transparent margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A blank ivory encouragement card is trapped in an excessively glossy clear folded sleeve. A heavy navy rejection stamp rests beside it face-down, and one clean card slides from under the sealed pep talk like an awkward consolation. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "C7843D8918085E44D8886A353244B3C605BCE55C16DE6284560FBB10FC087B55",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-031",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

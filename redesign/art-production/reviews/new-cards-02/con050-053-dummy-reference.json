@@ -1,0 +1,48 @@
+{
+  "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+  "rawSha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95",
+  "proofs": {
+    "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/reference-paper-dummy-master-light.png",
+    "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/reference-paper-dummy-master-dark.png",
+    "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/reference-paper-dummy-master-pair.png"
+  },
+  "technical": {
+    "size": [
+      1024,
+      1536
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "zeroAlphaPixels": 1029903,
+    "partialAlphaPixels": 542961,
+    "alphaBBoxes": {
+      "1": [
+        0,
+        23,
+        1010,
+        1536
+      ],
+      "8": [
+        192,
+        41,
+        764,
+        1521
+      ],
+      "32": [
+        192,
+        41,
+        763,
+        1521
+      ],
+      "128": [
+        192,
+        42,
+        763,
+        1521
+      ],
+      "255": null
+    }
+  }
+}

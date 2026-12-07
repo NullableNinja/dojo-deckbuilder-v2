@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-043",
+    "anatomy": "Bob uppercut fist has curled fingers/opposed thumb and continuous wrist; guard and legs remain natural.",
+    "styleAndCast": "Adult Bob and correct paper-dummy face retained; clock/receipts use muted paper geometry.",
+    "alpha": "Pale soft rim/haze appears outside floating timecards and uppercut ribbon on actual dark composite.",
+    "framing": "All hands, floating cards, clock and dummy stand are whole.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Actual dark composite shows a diffuse pale halo outside timecards/uppercut paper ribbon near dummy head.",
+        "repair": "Preserve cast, clock, cards and pose; remove only visible alpha residue beyond physical paper."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-044",
+    "anatomy": "Alice raised knee and guard hands connect naturally; Bob folder grip and open palm have plausible digits.",
+    "styleAndCast": "Both adult identities and iris-white eyes remain despite concerned expressions; angular gi retained.",
+    "alpha": "Light/dark air around crescent strips, folder and figures is clear.",
+    "framing": "Complete actors, feet, folder and paper arc."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-045",
+    "anatomy": "Alice kneeling legs, planted spread hand and document pinch connect naturally; Bob straight fist and paper grip have aligned wrists.",
+    "styleAndCast": "Both master identities and angular costumes retain tactile depth.",
+    "alpha": "Actual light/dark exterior around card stack and hands is clear; no diffuse cloud.",
+    "framing": "Whole crouching Alice, Bob, loose paper and stack."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-046",
+    "anatomy": "Alice kick, planted leg, guard palm and card pinch remain continuous and plausible.",
+    "styleAndCast": "Adult Alice and approved dummy eyes/strip preserved; scuffs stay on physical props.",
+    "alpha": "Both backgrounds clear around card, kick and tray; no haze.",
+    "framing": "Complete actor, arrow-marked card, tray and dummy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-047",
+    "anatomy": "Bob roll grip and crumpled-paper grip attach continuously; partly hidden fingers are plausible around props.",
+    "styleAndCast": "Bob adult face/iris eyes and correct dummy face retained; paper roll/folds match material.",
+    "alpha": "Both composites clear around receipt strip, hand and body; no cloud.",
+    "framing": "Complete Bob, roll, crumpled paper and dummy stand."
+  }
+]
+

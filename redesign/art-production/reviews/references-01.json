@@ -1,0 +1,68 @@
+[
+  {
+    "role": "approved reference",
+    "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-00.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/attacks/art/001-art-v1.png",
+    "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-01.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/attacks/art/002-art-v1.png",
+    "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-02.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/prototype/art/cast/alice-master-v1.png",
+    "sha256": "cc8baeb21c3acbb5bd309e1b32b4b4bd12323c16f6025f4a687e776ef3c5eaf0",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-03.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/prototype/art/cast/bob-master-v1.png",
+    "sha256": "6efeffc842770cd1190e3f5a6297d05bf42906895d6b6deacc11500622d9190e",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-04.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "sha256": "fd3412bb516cb06f2cfb69d1e304b6aa25c21d63edc804cadcf1777852c538f7",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-05.png"
+  },
+  {
+    "role": "approved reference",
+    "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-06.png"
+  },
+  {
+    "role": "accepted material reference",
+    "file": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "sha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-07.png"
+  },
+  {
+    "role": "accepted material reference",
+    "file": "redesign/full-library/art/ddb-wpn-core-019__art-v2.png",
+    "sha256": "4aeb66301d422da4e8558c821d9d115a6f280420570c3e636861a21b0998bdc6",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-08.png"
+  },
+  {
+    "role": "accepted material reference",
+    "file": "redesign/full-library/art/ddb-con-core-003__art-v2.png",
+    "sha256": "57da6d2aea885807fc9a2f685de992c388f19e9519c66c7c4b66271f0c80a71b",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-09.png"
+  },
+  {
+    "role": "rejected negative only",
+    "file": "redesign/full-library/art/ddb-deq-core-030__art-v2.png",
+    "sha256": "b64f1b54cf073a343545680c8bb63c5d70105ddc13f3e3ef3ccee6618028e27b",
+    "proof": "redesign/art-production/reviews/proofs-batch-01/reference-10.png"
+  }
+]

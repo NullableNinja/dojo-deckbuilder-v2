@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-017",
+  "name": "Emergency Shoelace",
+  "category": "Consumable",
+  "file": "ddb-con-core-017__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-a9de9332-0bca-4fc6-9d78-c96744395a34.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Native detail shows a raised navy cutter arm attached at the left pivot, a diagonal blade, a rust inset cutting bed and one compact footed tool body. Shoelace wraps the arm/body and ends in a bow with rust aglet beside the gray sheet. The teal notched rim and ivory feet resemble the material reference, but the visible assembly reads as the explicitly requested hinged cutter/tool tray. The rust inset has no filing-folder tab; there is no separate organizer stack, ruler or glove. Resemblance alone is not a hold. Both actual composites show clean isolation, complete lace loops, bow, aglet and sheet; no haze, checkerboard or stage. No human limbs or hands are present.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-017, Emergency Shoelace (metadata only, no rendered name).\nPrimary request: An absurdly long ivory shoelace firmly lashes a navy paper-cutter handle to its own tool tray. One free rust aglet has tied itself into an unnecessary bow beside a discarded gray sheet. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nThe navy handle must clearly be part of ONE small guillotine paper cutter, hinged naturally to its own simple compact tool tray. An absurdly long continuous ivory shoelace loops repeatedly around that handle and its own tray, fastening them tightly together; it ends in one unnecessary bow with a rust aglet. One discarded blank gray sheet beside it. Only these props. No filing trays, stacked office organizers, rulers, numerical cutting grids, folders, glove, detached spare handle, humans or hands. Cutter geometry is unmarked angular cardstock, all complete within transparent margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "An absurdly long ivory shoelace firmly lashes a navy paper-cutter handle to its own tool tray. One free rust aglet has tied itself into an unnecessary bow beside a discarded gray sheet. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "26F6EE266E5A00CFE7576B0280DA02363218C8143130B9081569B2E485041FA0",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-017-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-017",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

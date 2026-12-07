@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-034",
+  "name": "Manager-Approved Trail Mix",
+  "category": "Consumable",
+  "file": "ddb-con-core-034__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7ababc42-b9b4-4e17-b1d1-c9b72b8581cb.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Navy packet contains uniform paper hexagon snacks behind a compact folded teal shell; one brass token sits protected inside and one blank ivory expense slip is pinched by a rust binder clip. All props remain distinct and physically coherent. Both composites show muted tactile material, complete packet/clip/nut boundaries, clear outer transparency and no unrelated organizer/ruler/glove, writing or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-034, Manager-Approved Trail Mix (metadata only, render no name).\nPrimary request: A navy snack packet sits behind a small folded-shell barricade. One brass budget token is safely inside while a blank opposing expense slip is pinched shut under a rust binder clip; the nuts are absurdly uniform paper hexagons. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nA small navy snack packet sits directly BEHIND a compact folded-shell paper barricade. The shell folds partly enclose exactly ONE plain brass budget token, safely inside. A handful of snack nuts are identical small uniform paper hexagons, made from muted manila cardstock. To the side, exactly ONE blank ivory opposing expense slip is pinched tightly SHUT by ONE rust binder clip. Make the clip physically close the folded slip, not float above it. Only snack packet, compact folded-shell barricade, one token, uniform hexagonal nuts, expense slip and binder clip. No tray, folder, ruler, glove, extra coins, human, signs, brass strips or text. Shell is a small object around its token, not a broad scene platform. Clear transparent space all around.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A navy snack packet sits behind a small folded-shell barricade. One brass budget token is safely inside while a blank opposing expense slip is pinched shut under a rust binder clip; the nuts are absurdly uniform paper hexagons. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "7ABB1811779B15138997F00F8174515648CAD539D0AACF6EAB6B04EA62A799E9",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-034-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-034",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

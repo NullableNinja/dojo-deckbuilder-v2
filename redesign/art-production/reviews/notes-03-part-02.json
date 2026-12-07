@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-053",
+    "anatomy": "Alice two closed grips connect through cuffs; wrists and kick/support leg are natural.",
+    "styleAndCast": "Adult Alice, iris-white eyes, faceted teal gi and correct dummy face remain.",
+    "alpha": "Actual composites clear through elastic-loop gaps and around body; local shadows only.",
+    "framing": "Complete hands, elastic bands, both shoes and dummy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-055",
+    "anatomy": "Alice elbow, folded fist and free fist connect naturally; seated leg is credible, far leg can remain hidden by chair.",
+    "styleAndCast": "Alice identity/adult scale, angular gi and approved dummy face retained.",
+    "alpha": "Light/dark air around chair wheels and physical gear tag is clean.",
+    "framing": "Whole chair, visible shoe, hands and dummy stand."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-059",
+    "anatomy": "Alice high leg and planted leg attach continuously; both guard hands have plausible thumbs/digits.",
+    "styleAndCast": "Adult Alice face/hair/iris eyes and correct dummy face preserved; physical order page retains paper depth.",
+    "alpha": "Both composites clear within large paper kick arc; no haze.",
+    "framing": "Full overhead shoe, arc, page and dummy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-061",
+    "anatomy": "Alice straight fist, guard and adult lunge joints are natural.",
+    "styleAndCast": "Alice master identity, angular layered gi and correct dummy face persist.",
+    "alpha": "Visible pale soft fringe around flying ivory paper stacks on dark composite; separate from dark layer shadows.",
+    "framing": "Whole actor, inbox, stacks and dummy.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Actual dark composite retains pale alpha glow outside flying paper-stack edges above Alice arm.",
+        "repair": "Preserve exact cast, inbox, paper stacks and pose; remove visible pale fringe outside physical objects."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-063",
+    "anatomy": "Alice high kick, supporting leg, free fist and flat guard hand remain naturally connected.",
+    "styleAndCast": "Adult Alice and correct dummy face retained; extra dark footprint is an intentional ink mark, not altered eyes.",
+    "alpha": "Light/dark air around hanging medals and footwear is clear.",
+    "framing": "All three medals, rosette, shoes and dummy remain whole."
+  }
+]
+

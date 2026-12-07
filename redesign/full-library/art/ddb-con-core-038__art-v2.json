@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-038",
+  "name": "Night-Shift Noodles",
+  "category": "Consumable",
+  "file": "ddb-con-core-038__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-ec49e412-83e9-43c5-9646-1daa39b0730b.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One open navy noodle carton contains ivory paper noodle loops; exactly two long rust-orange physical steam ribbons curl into the small opposing tray and one shorter ribbon connects the ivory napkin to the outgoing stream. Steam is bounded paper rather than diffuse smoke. Both composites show continuous ribbons, complete carton flaps/napkin/tray edges and clear outer transparency, with tactile angular material and no unrelated reference furniture, writing or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-038, Night-Shift Noodles (metadata only, render no name).\nPrimary request: A dark navy noodle carton has two rust-orange steam ribbons curling toward an opposing tray. One shorter hot ribbon is lifted from a small ivory napkin and folded into the carton's outgoing stream, like a tiny transfer of overtime. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE open dark NAVY folded-paper noodle carton contains a few ivory paper noodle curls. Exactly TWO long RUST-ORANGE steam ribbons, each a solid curling folded-paper strip with crisp edges, curl from the carton toward exactly ONE small plain opposing paper tray. Exactly ONE SHORTER hot rust paper ribbon is visibly lifted off exactly ONE small IVORY napkin and merges physically into the outgoing stream. Make its route from the napkin to the two longer ribbons clear. Steam is solid cut-paper geometry, never smoke, fog, glow or cloudy alpha. The opposing tray is singular, small and shallow, with no stacked tiers or folder tabs. Only carton, its paper noodles, two long ribbons plus one short transfer ribbon, napkin and small tray. No chopsticks, ruler, folder, glove, person, hardware, brass bars, symbols or text. Entire composition enclosed within generous transparent margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A dark navy noodle carton has two rust-orange steam ribbons curling toward an opposing tray. One shorter hot ribbon is lifted from a small ivory napkin and folded into the carton's outgoing stream, like a tiny transfer of overtime. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "91FBB3D2F976B1CE8D3021EE1F2FD7250A3C4FD0CDE4737B51E1A76B86501B10",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-038-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-038",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

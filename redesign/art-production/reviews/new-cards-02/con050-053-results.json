@@ -1,0 +1,310 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "con050-053",
+  "updatedAt": "2026-12-07T20:48:01.597631+00:00",
+  "reviewComplete": true,
+  "scope": "Art only; separate new report. All writes confined to reviews/new-cards-02/. Previous reports, global metadata/ledgers, raw images, sidecars, card JSON, mechanics and Git untouched.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6 and #16232d at native pixel dimensions; saved RGB proof files are actual alpha composites. Pair is a LANCZOS viewing resize only. No creative pixel repair or raw/alpha mutation. Hidden RGB at alpha zero is not evidence of haze.",
+  "summary": {
+    "reviewed": 4,
+    "pass": 4,
+    "hold": 0,
+    "pending": 0
+  },
+  "references": "Previously opened six approved references documented in selection-snapshot.json; additionally con050-053-dummy-reference.json for the actually opened dummy master.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "name": "Spare Wrap",
+      "file": "redesign/full-library/art/ddb-con-core-050__art-v2.png",
+      "filename": "ddb-con-core-050__art-v2.png",
+      "version": 2,
+      "rawSha256": "b0eda0b058a9b833bd79812f3314b92c8eb0712b9ba3b5d69612ffa4db2fea51",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.577294+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "One continuous old wooden-paper cutter handle has a visible crack bridged by four overlapping ivory wrap turns. A gray rectangular form props it above a compact navy repair pad; no duplicate handle or full filing/cutter assembly appears.",
+        "The repaired item retains dry paper grain, worn edges and physical overlap/contact shadows. Both actual composites show full handle/pad/form boundaries, clean outer transparency and no haze, checkerboard, unrelated reference props or human anatomy."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 996052,
+        "partialAlphaPixels": 576017,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            21,
+            1438,
+            1086
+          ],
+          "8": [
+            30,
+            102,
+            1256,
+            1015
+          ],
+          "32": [
+            30,
+            103,
+            1256,
+            1014
+          ],
+          "128": [
+            31,
+            104,
+            1255,
+            1013
+          ],
+          "255": [
+            32,
+            124,
+            1252,
+            1003
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "name": "Sparring Dummy",
+      "file": "redesign/full-library/art/ddb-con-core-051__art-v2.png",
+      "filename": "ddb-con-core-051__art-v2.png",
+      "version": 2,
+      "rawSha256": "58031eba2af02fa536f701ea47890a01f4ce022d926a28d3846faf649432219a",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.583710+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "Target identity matches the separately opened paper-dummy master: round dark punched-paper eyes, narrow bent red paper-strip mouth, layered square paper head, manila accordion torso with brass clips, one post and small navy square base. One deliberate diagonal crease crosses the middle; no arched eyes, open smile or human limbs.",
+        "Beside the target, the padded practice-mitt prop, blank shield-shaped paper form and meditation fan sit with the small blank deck. These remain constructed equipment/paper cues with no flesh or detached anatomical arm. Both composites preserve muted tactile material, full framing and clear isolation without ghost cloud, checkerboard or unrelated organizer/ruler."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 872269,
+        "partialAlphaPixels": 699372,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1416,
+            1086
+          ],
+          "8": [
+            107,
+            36,
+            1373,
+            1074
+          ],
+          "32": [
+            107,
+            36,
+            1373,
+            1073
+          ],
+          "128": [
+            108,
+            37,
+            1372,
+            1073
+          ],
+          "255": [
+            112,
+            39,
+            1371,
+            1071
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "pass: round punched eyes and bent red strip mouth"
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "name": "Sizzling Spinach",
+      "file": "redesign/full-library/art/ddb-con-core-052__art-v2.png",
+      "filename": "ddb-con-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "fcbd51d564da4faf53f0f9c4a5e76cdb520d97a58734c316c06962b75b0ee83e",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.590558+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "Exactly three folded slate-teal leaves sit in one rust paper pan; one thin orange physical ribbon joins the rust curl above a separate blank manila pad. An ivory padded practice mitt beside the handle has a plainly empty cuff.",
+        "All curls are bounded paper, and the mitt is hollow equipment rather than a flesh fist or arm. Both actual composites show crisp cut layers, restrained paper/felt material, complete tips/handles/pad/mitt framing and clear outer transparency without haze, stage, text or unrelated props."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 971401,
+        "partialAlphaPixels": 599779,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            49,
+            1378,
+            1086
+          ],
+          "8": [
+            128,
+            65,
+            1371,
+            1053
+          ],
+          "32": [
+            129,
+            65,
+            1371,
+            1053
+          ],
+          "128": [
+            129,
+            66,
+            1370,
+            1052
+          ],
+          "255": [
+            130,
+            67,
+            1369,
+            1051
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "name": "Sports Drink",
+      "file": "redesign/full-library/art/ddb-con-core-053__art-v2.png",
+      "filename": "ddb-con-core-053__art-v2.png",
+      "version": 2,
+      "rawSha256": "703cdc5f96edae21f5762583fc0c336498a694da9fb44e0bcf25fa6af622da53",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T20:48:01.597584+00:00",
+      "inspectionBasis": "Opened each individual actual light/dark alpha-composite pair. Both native cookie-edge details also opened for CON020v3; paper-dummy master light/dark pair opened for CON051. No approval inferred from sidecar metadata.",
+      "findings": [
+        "One translucent slate-teal bottle pours one continuous arcing ivory paper stream toward an unmistakably hollow ivory practice mitt; one open empty rust envelope and one blank rectangular card complete the requested grouping.",
+        "Stream, nozzle and mitt relationship are physically legible; no human hand/arm or extra folder/tray/ruler appears. Both actual composites preserve complete bottle/envelope/card/mitt edges, tactile angular material and clear isolation without cloud, checkerboard, floor stage or writing."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 864021,
+        "partialAlphaPixels": 707567,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            17,
+            1432,
+            1086
+          ],
+          "8": [
+            30,
+            50,
+            1378,
+            1058
+          ],
+          "32": [
+            30,
+            51,
+            1376,
+            1057
+          ],
+          "128": [
+            31,
+            51,
+            1376,
+            1055
+          ],
+          "255": [
+            32,
+            52,
+            1374,
+            998
+          ]
+        }
+      },
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass",
+        "humanAdultIdentityWhiteAndIrisEyesAnatomy": "not-applicable: no human actor or flesh limbs; hollow paper equipment where present",
+        "paperDummyIdentity": "not-applicable"
+      }
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,18 @@
+{
+  "catalogId": "DDB-CON-CORE-059",
+  "name": "Water Balloon",
+  "category": "Consumable",
+  "artBrief": "A pale-blue paper water balloon bursts over one orange burn curl on an opposing ivory pad. One of two burn curls flattens into a puddle while a single clean card rides the splash; the second curl remains above the wet surface. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "file": "ddb-con-core-059__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Water Balloon. Props only. A pale-blue paper water balloon bursts over one orange burn curl on an opposing ivory pad. One of two burn curls flattens into a puddle while a single clean card rides the splash; the second curl remains above the wet surface. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-2852b578-168d-4d18-a41c-e5e32f6dc38c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: One pale-blue layered-paper balloon bursts into bounded paper splash shapes over one flattened orange burn curl on the ivory practice pad; one blank card rides the splash while a second orange curl remains upright. The pad is the requested physical support, and the splash/drops are constructed paper rather than a cloudy alpha backdrop. Both actual composites retain complete balloon knot, droplets/card/pad/curl boundaries, muted tactile rendering and clear outer isolation, with no extra cast, writing or reference props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con054-059-results.json#DDB-CON-CORE-059",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

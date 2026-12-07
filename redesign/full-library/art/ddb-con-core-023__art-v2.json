@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-023",
+  "name": "Fresh Fruit",
+  "category": "Consumable",
+  "file": "ddb-con-core-023__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-a31e84ea-3c11-4657-8f26-347427d076ba.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Exactly three faceted orange fruit slices sit on an ivory paper plate; gray folded napkin tips a teal cup, with a compact shaped juice spill at the plate edge. Dry paper grain, crisp faceted cuts and local overlap shadows match the material reference. Both composites show a complete plate/cup/spill silhouette, clear outer background and no reference organizer, ruler, glove, cast or rendered text.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-023, Fresh Fruit (metadata only, no rendered name).\nPrimary request: Three faceted rust-orange fruit slices sit on an ivory paper plate. A gray discarded napkin deliberately tips a small teal juice cup toward the opposing side, leaving a neatly shaped spill at the plate's edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nExactly THREE faceted rust-orange citrus fruit slices, each built from angular cardstock wedge layers, grouped on ONE plain ivory folded-paper plate. ONE folded gray discarded napkin wedges against and tips ONE small slate-teal juice cup toward the opposite side of the plate. A small neatly shaped juice spill of flat cut-paper forms sits right at the plate edge. Convey the napkin physically causing the cup's tilt through contact, with no character or hand. Only these objects. No extra whole fruit, leaves, garnishes, table, broad placemat, floor, tray, folder, ruler, glove, hardware, brass strips or coins. No photographic food; all tactile angular paper objects. Entire plate, cup and spill comfortably inside clear alpha margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "Three faceted rust-orange fruit slices sit on an ivory paper plate. A gray discarded napkin deliberately tips a small teal juice cup toward the opposing side, leaving a neatly shaped spill at the plate's edge. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "BB36A42E688CDE2599BA217CDEBA132EA46472CE99FADAE0260E47A1A65CF1E6",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-023-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-023",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

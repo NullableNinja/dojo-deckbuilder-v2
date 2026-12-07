@@ -25,6 +25,18 @@ for(const f of ['content/cards.json','content/rules.json','redesign/exports/card
  assert.equal(current.toString('utf8').replace(/\r\n/g,'\n'),old(f).toString('utf8').replace(/\r\n/g,'\n'),'Protected card/rules JSON changed: '+f);
  preserved[f]={sha256:hash(current),comparison:'Exact text equality after checkout line-ending normalization'};
 }
+// The normal edition generator may update art references and source hashes only.
+const editionDirectory='content/editions/second-printing/';
+const withoutEditionArt=card=>Object.fromEntries(Object.entries(card).filter(([key])=>key!=='art'));
+for(const name of ['cards.json','runtime.json','manifest.json','effects.json','coverage.json','collectible.json']){
+ const f=editionDirectory+name,before=JSON.parse(old(f)),after=read(f);
+ for(const data of [before,after]){
+  if(name==='cards.json'||name==='runtime.json')data.cards=data.cards.map(withoutEditionArt);
+  if(name==='runtime.json')delete data.source;
+  if(name==='manifest.json')delete data.sha256;
+ }
+ assert.deepEqual(after,before,'Non-art edition data changed: '+f);
+}
 const log=read('redesign/art-production/manifest.json'),normalized=read('redesign/artwork/manifest.json'),checks=read('redesign/full-library/artwork-checks.json'),jobs=read('redesign/full-library/artwork-jobs.json');
 assert.ok(checks.pass&&checks.completeForAllJobs&&checks.missingCount===0);
 assert.equal(normalized.inputSha256,hash(fs.readFileSync(path.join(root,'redesign/full-library/artwork-jobs.json'))),'Normalizer has not exported the current job list');
@@ -39,7 +51,13 @@ for(const [id,entry]of Object.entries(log.cards)){
  assert.ok(!item.cropped&&!item.upscaled&&item.sourceUnchanged);
 }
 const review=read('redesign/exports/review-data.json');
-const report={pass:true,scope:'Art-only delivery; manual visual inspection plus official raster export checks.',baseRevision:base,acceptedThisRun:Object.keys(log.cards).length,remainingFromInitialQueue:log.remainingFromInitialQueue.length,normalizedArtworkCount:normalized.availableCount,jobCount:jobs.jobs.length,sharedCanvas:{width:1536,height:1152,mode:'RGBA'},mechanicsUnchanged:true,canonicalAndRuntimeJsonUnchanged:true,preserved,matchingFrontPngsRegenerated:0,allArtworkComplete:log.remainingFromInitialQueue.length===0};
+const independent=read('redesign/art-production/independent-review-current.json');
+assert.equal(independent.sourceManifestSha256,hash(fs.readFileSync(path.join(root,'redesign/artwork/manifest.json'))),'Independent review queue is stale; rerun summarize-independent-review.mjs');
+const report={pass:true,scope:'Art-only delivery; manual visual inspection plus official raster export checks.',baseRevision:base,acceptedThisRun:Object.keys(log.cards).length,remainingFromInitialQueue:log.remainingFromInitialQueue.length,remainingNonBossCardIds:log.remainingNonBossCardIds,activeCardArtworkComplete:log.activeCardArtworkComplete,deferredBossCount:log.deferredBossIds.length,normalizedArtworkCount:normalized.availableCount,jobCount:jobs.jobs.length,sharedCanvas:{width:1536,height:1152,mode:'RGBA'},mechanicsUnchanged:true,canonicalJsonUnchanged:true,derivedEditionMechanicsUnchanged:true,derivedEditionArtReferencesUpdated:true,preserved,matchingFrontPngsRegenerated:0,allArtworkComplete:log.remainingFromInitialQueue.length===0};
+report.independentVisualReview=independent.counts;
+report.selectedVisualHoldIds=independent.selectedVisualHolds.map(row=>row.catalogId);
+report.allCurrentImagesIndependentlyPassed=independent.counts.hold===0&&independent.counts['pending-independent-review']===0;
+report.activeCardArtworkComplete=report.activeCardArtworkComplete&&report.allCurrentImagesIndependentlyPassed;
 fs.writeFileSync(path.join(root,'redesign/art-production/checks.json'),JSON.stringify(report,null,2)+'\n');
 const statusPath='redesign/combat-v3/review-checks.json',status=read(statusPath);
 status.currentIllustrations=review.cards.filter(c=>c.artwork.current).length;

@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-CON-CORE-007",
+  "name": "Carbonated Confidence",
+  "category": "Consumable",
+  "file": "ddb-con-core-007__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu CARBONATED CONFIDENCE. ONE opened rust-red paper soda bottle leans at an unjustifiably cocky angle on a small slate coaster. Exactly THREE chunky ivory carbonation bubbles made from rounded folded paper lift ONE blank ivory rectangular purchase slip above the bottle mouth. One small torn paper corner rests by the bottle base. No writing, beverage logo, numbers, straw, actual person, anthropomorphic face, eyes or extra bottles. The tilt and bubbles convey the confidence, no facial character. Props only, no character, face, real hand or physical human limb. Genuine transparent background with clear margins; heavy local paper-overlap shadows only, no ground plane, halo, room or display stage. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-293c5d4a-2ff3-413b-b3db-34db43fc8a7f.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Leaning rust soda bottle, coaster, blank purchase slip and decorative four-bubble paper chain. Bubbles are decorative, with no printed resource values or rules claim. Actual light/dark browser composites inspected; no unintended anatomy or background haze.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-con-core-007-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

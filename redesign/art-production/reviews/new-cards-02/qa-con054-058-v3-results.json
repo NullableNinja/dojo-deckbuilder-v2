@@ -1,0 +1,162 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "qa-con054-058-v3",
+  "updatedAt": "2026-12-07T21:09:24.797740+00:00",
+  "reviewComplete": true,
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "summary": {
+    "reviewed": 2,
+    "pass": 2,
+    "hold": 0,
+    "pending": 0
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "file": "redesign/full-library/art/ddb-con-core-054__art-v3.png",
+      "filename": "ddb-con-core-054__art-v3.png",
+      "version": 3,
+      "rawSha256": "6148237cd215038ec947532c7a2292e74cfdf099446199cb989bbfcd6f5782c4",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:09:24.771378+00:00",
+      "findings": [
+        "New face, eyebrows, mouth, arms, cuffs and glove hands are removed. The original ivory felt towel remains, with a folded corner lifting the brass staple and another corner supporting the meditation fan beneath the navy deck/two blank cards.",
+        "Muted tactile towel/paper materials, sleeve, staple, fan, deck and two cards remain coherent and completely framed. Both actual light/dark composites show clean isolation with no ghost cloud, checkerboard, new cast or unrelated props. Previous invented-character blocker is resolved."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 656855,
+        "partialAlphaPixels": 915230,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1447,
+            1067
+          ],
+          "8": [
+            66,
+            62,
+            1349,
+            1056
+          ],
+          "32": [
+            68,
+            63,
+            1348,
+            1056
+          ],
+          "128": [
+            68,
+            64,
+            1347,
+            1055
+          ],
+          "255": [
+            69,
+            65,
+            1343,
+            1054
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "file": "redesign/full-library/art/ddb-con-core-058__art-v3.png",
+      "filename": "ddb-con-core-058__art-v3.png",
+      "version": 3,
+      "rawSha256": "471dde131d06dcb2a05c1fd391919f475a222fda9fea3c93bdc1dd370df190c2",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:09:24.776260+00:00",
+      "findings": [
+        "Added eyes/brows/mouths are absent from both the ice pop and binder clip. Ivory ice pop, open manila wrapper, bent clip hinge, small paper puddle and functional felt repair mat retain the prior physical composition.",
+        "Both actual composites preserve complete object boundaries and tactile restrained paper/felt rendering, with clean outer transparency and no ghost cloud/checkerboard, new character or unrelated prop. Previous invented-face blocker is resolved."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 745964,
+        "partialAlphaPixels": 825870,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            23,
+            1400,
+            1086
+          ],
+          "8": [
+            65,
+            44,
+            1397,
+            1036
+          ],
+          "32": [
+            65,
+            45,
+            1396,
+            1035
+          ],
+          "128": [
+            66,
+            45,
+            1392,
+            1033
+          ],
+          "255": [
+            76,
+            51,
+            1387,
+            952
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    }
+  ],
+  "pending": [],
+  "blockers": [],
+  "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
+}

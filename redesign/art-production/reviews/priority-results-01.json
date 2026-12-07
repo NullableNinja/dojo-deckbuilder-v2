@@ -1,0 +1,231 @@
+{
+  "reviewedAt": "2026-12-07T20:22:48.056931+00:00",
+  "authority": "Independent visual findings only; no sidecar or registry approvals.",
+  "results": [
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "name": "No Soliciting Sign",
+      "selectedFile": "redesign/full-library/art/ddb-deq-core-030__art-v3.png",
+      "sha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Defense Equipment",
+      "acceptedRegistrySha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 652921,
+        "partialAlphaPixels": 918491
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/01-DDB-DEQ-CORE-030.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Bob retains master hair, face, rust gi, adult head/body scale and white/iris eyes. Foreground forearm meets a neutral wrist and closed handle grip: four curled fingers with thumb across top. Upper supporting hand can connect behind sign; hidden wrist is acceptable.",
+        "style": "Angular gi/cardstock folds and local contact shadows match approved Bob and ATK007v3.",
+        "alpha": "Light/dark composites have no visible cloud or floor.",
+        "framing": "Sign, hands and shoes are intact; close full-body framing has complete silhouettes."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-DEQ-CORE-030-detail.png"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-008__art-v3.png",
+      "sha256": "049dcb8ec20ff6e9de7fe861933ebebe23f8ce6be492330ef5c90d09e0243d31",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1428,
+          1062
+        ],
+        "zeroAlphaPixels": 1025266,
+        "partialAlphaPixels": 546783
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/02-DDB-CON-CORE-008.png",
+      "status": "hold",
+      "findings": {
+        "anatomy": "Props only; no anatomical concern.",
+        "style": "Folded peach wedges, teal leaf, faceted cup and ivory cloth fit muted tactile paper material.",
+        "alpha": "Visible alternating square/checker patches occupy the negative space beneath peeled foil and directly below lower lid rim on dark composite; faint pale residue also reads on light. Actual alpha composite retains these artifacts; not hidden alpha-zero RGB.",
+        "framing": "Cup, lid, leaf and cloth are complete. Hold is alpha contamination, not object arrangement."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass.",
+      "detailProof": "redesign/art-production/reviews/proofs-batch-01/DDB-CON-CORE-008-detail.png",
+      "repairRequest": "Reference-preserving generated alpha correction only: remove visible checker-pattern residue outside physical foil; preserve exact props/composition. Preserve this raw version."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "name": "Department-Issue Trail Mix",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-010__art-v2.png",
+      "sha256": "814349db8bbd9f14e83f4ee6b759ae9b5c0bbd502d0ea55aa2e6683c472280a9",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 870791,
+        "partialAlphaPixels": 700016
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/03-DDB-CON-CORE-010.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only: paper nuts and washers; no unintended hand/face.",
+        "style": "Folded packet and angular mix, paired paper awning lids, navy tray and brass tool have tactile edges/local overlap shadows. Tool and tray are requested physical props, not a display floor.",
+        "alpha": "Open spaces around nuts and under awning reveal both backgrounds cleanly; no haze or broad shadow.",
+        "framing": "Entire packet, awning, tray and tool fit inside canvas; the tool lever reads parked down."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "name": "Dojo Coupon",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-011__art-v2.png",
+      "sha256": "28ead4d63ea6f20af2a450c3470140451775a42fbcb199ee2ad4c8e8aa3463c2",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          31,
+          31,
+          1440,
+          1066
+        ],
+        "zeroAlphaPixels": 963310,
+        "partialAlphaPixels": 608682
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/04-DDB-CON-CORE-011.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Mechanical punch only; no human fist or accidental face.",
+        "style": "Rust lever, layered ivory coupon, teal redemption tray and blank disk match muted cardstock geometry; shadows remain at overlaps.",
+        "alpha": "Clean light/dark silhouette and tray opening; no cloud, fake background or floor.",
+        "framing": "Both coupon notches, punch and disk remain whole with clear outer margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-012__art-v2.png",
+      "sha256": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1389,
+          1086
+        ],
+        "zeroAlphaPixels": 651739,
+        "partialAlphaPixels": 918744
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/05-DDB-CON-CORE-012.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Displayed rust mitt is equipment, not flesh or a detached human hand; no people.",
+        "style": "Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly.",
+        "alpha": "Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage.",
+        "framing": "Complete crank, support frame, ticket and two envelopes; narrow but intact left margin."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "selectedFile": "redesign/full-library/art/ddb-con-core-013__art-v2.png",
+      "sha256": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+      "selectionSource": "user-prioritized recovered raw candidate; not accepted at request time",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          24,
+          1406,
+          1062
+        ],
+        "zeroAlphaPixels": 845232,
+        "partialAlphaPixels": 726507
+      },
+      "proof": "redesign/art-production/reviews/proofs-batch-01/06-DDB-CON-CORE-013.png",
+      "status": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy.",
+        "style": "Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested.",
+        "alpha": "Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details.",
+        "framing": "Popsicle, stick, two curls and pad have complete edges and clear margins."
+      },
+      "visualInspection": "Individually opened actual source alpha composites on ivory and dark navy. No metadata-derived pass."
+    }
+  ]
+}

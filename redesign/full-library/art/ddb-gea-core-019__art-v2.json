@@ -1,0 +1,16 @@
+{
+  "catalogId": "DDB-GEA-CORE-019",
+  "name": "Refillable Punch Card",
+  "category": "Gear",
+  "file": "ddb-gea-core-019__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Paper-Fu REFILLABLE PUNCH CARD. ONE thick plain ivory loyalty card feeds through a tiny teal/rust hand-operated office hole punch, but no hand or operator is shown. Exactly TWO round physical paper chads drop toward a tiny warm brass tray with two shallow round coin-shaped recesses. A third intact unpunched card corner waits above the punch jaws. Distinct crisp sheets, real circular holes and useful simple lever; no printed loyalty stamps, writing, numbers, faces, banknotes or decorative symbols. Props only, no person, face, human hand or physical body part. Keep every prop fully inside clear transparent margins. Genuine alpha; no cloud, vignette, broad decorative base or background scene. Strong local overlap shadows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ea92ac26-41e3-4120-ad55-00cf20332b25.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: One plain punch card with two actual holes/chads above two-recess brass tray; no operator or labels. No unintended body parts, faces, clipped subjects or background haze in inspected light/dark browser composites.",
+  "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
+  "inspectionProof": "redesign/art-production/inspections/ddb-gea-core-018-v2_ddb-gea-core-019-v2.png",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

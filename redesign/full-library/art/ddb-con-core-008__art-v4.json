@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-008",
+  "name": "Complimentary Fruit Cup",
+  "category": "Consumable",
+  "file": "ddb-con-core-008__art-v4.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-008__art-v3.png"
+  ],
+  "prompt": "Use case: background-extraction. Edit this exact fruit-cup image. Keep the exact ivory cup, TWO folded peach wedges, slate-teal leaf, peeled silver/ivory lid and folded ivory cloth. Remove every CHECKERBOARD/SQUARE patch, whitish grid, smoke, fringe cloud and gray residue in the negative space around and UNDER the foil lid and between these objects. Those square pixels are background artifacts, not part of the foil. Re-segment the three actual objects cleanly with REAL transparent alpha outside their silhouettes, including the gap below the lid and above the cloth. Do not paint a checkerboard or solid background to imitate transparency. Empty-space pixels should be transparent; only preserve the local shading ON the actual paper objects. Preserve exact object edges/materials/placement, no redesigned props, no new tray, no changed colors, no floor or backdrop. Same landscape canvas.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-297600cd-e655-42f9-bb86-0ec55ce2df07.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: Ivory cup with exactly two folded peach wedges and one slate-teal leaf, peeled silver/ivory lid and folded ivory cloth are complete, with restrained angular papercraft material and no unrelated props, text or cast. Actual light and dark composites show clear negative space around the peeled lid, under its lower rim, above the cloth and between the three objects. Native-size crops reveal no visible checkerboard/square patches, whitish grid, fringe cloud or gray background residue in those gaps. Local shading remains on the physical objects. Outer transparency and full framing pass; no background stage or ghost cloud is visible. This decision is based on visible alpha composites, not hidden RGB or metadata.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con008-v4-recheck.json#DDB-CON-CORE-008",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

@@ -1,0 +1,437 @@
+{
+  "assignment": "Learned Combo CMB-CORE002–030",
+  "worker": "combos-04",
+  "generator": "included built-in image_gen; no paid API",
+  "status": "In progress",
+  "reviewStatus": "Pending independent review",
+  "scope": "Only raw PNGs, adjacent provenance JSONs and this progress file. No global metadata, mechanics, card copy, costs, Git or CMB001.",
+  "createdAt": "2026-12-07T20:49:50.276Z",
+  "entries": [
+    {
+      "catalogId": "DDB-CMB-CORE-002",
+      "modelId": "PF-M002",
+      "name": "Appeal Denied",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-002__art-v2.png",
+      "status": "Generated candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-a97cf49e-7145-4867-a7b5-50a2592c08c1.png",
+      "preservedVersions": [
+        "ddb-cmb-core-002__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-003",
+      "modelId": "PF-M003",
+      "name": "Bird Law",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-003__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-baa93f46-516b-4fe5-998d-4675a71ac038.png",
+      "preservedVersions": [
+        "ddb-cmb-core-003__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-004",
+      "modelId": "PF-M004",
+      "name": "Blitzed Expectations",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-004__art-v4.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-75642c1b-7ae4-40ec-9eb0-d1bdd268f562.png",
+      "preservedVersions": [
+        "ddb-cmb-core-004__art-v2.png",
+        "ddb-cmb-core-004__art-v3.png",
+        "ddb-cmb-core-004__art-v4.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-005",
+      "modelId": "PF-M005",
+      "name": "Block, Stock, and Barrel",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-005__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1ec09d31-5898-4435-96e1-6539b4181ca3.png",
+      "preservedVersions": [
+        "ddb-cmb-core-005__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-006",
+      "modelId": "PF-M006",
+      "name": "Blunt Force Seminar",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-006__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-cf2699f2-0914-4524-922f-f88db5194367.png",
+      "preservedVersions": [
+        "ddb-cmb-core-006__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-007",
+      "modelId": "PF-M007",
+      "name": "Body Shop Special",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-007__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-6d9c8d2c-de41-47d6-8cc2-1418c4f4c348.png",
+      "preservedVersions": [
+        "ddb-cmb-core-007__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-008",
+      "modelId": "PF-M008",
+      "name": "Breathe In, Violence Out",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-008__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-3583ed3e-88ab-4df7-a105-90fe67963e09.png",
+      "preservedVersions": [
+        "ddb-cmb-core-008__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-009",
+      "modelId": "PF-M009",
+      "name": "Budget, Breathe, Bonk",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-009__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c7ded55f-4261-487b-9190-d878233e8921.png",
+      "preservedVersions": [
+        "ddb-cmb-core-009__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-010",
+      "modelId": "PF-M010",
+      "name": "Catch and Release Program",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "file": "ddb-cmb-core-010__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-3f9ef97a-53ac-43c0-8c43-27757e7f4b4e.png",
+      "preservedVersions": [
+        "ddb-cmb-core-010__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-011",
+      "modelId": "PF-M011",
+      "name": "Catch These Hands",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-011__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-899de648-afe3-4c42-a0b2-767015e00bee.png",
+      "preservedVersions": [
+        "ddb-cmb-core-011__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-012",
+      "modelId": "PF-M012",
+      "name": "Clock In, Block Out",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-012__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-02ae6462-3a2f-4829-9b21-19242d785816.png",
+      "preservedVersions": [
+        "ddb-cmb-core-012__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-013",
+      "modelId": "PF-M013",
+      "name": "Comment Period Closed",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-013__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-84fe0570-6f11-40fa-8237-fad56b6a5a00.png",
+      "preservedVersions": [
+        "ddb-cmb-core-013__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-014",
+      "modelId": "PF-M014",
+      "name": "Curriculum Vitae",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-014__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1f5e786f-533c-41d2-a403-2ccddb216849.png",
+      "preservedVersions": [
+        "ddb-cmb-core-014__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "modelId": "PF-M015",
+      "name": "Empty Hands, Full Problems",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-015__art-v2.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-b6c5c312-51ff-4538-b8f5-b93d6ce4b02e.png",
+      "preservedVersions": [
+        "ddb-cmb-core-015__art-v2.png"
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-016",
+      "modelId": "PF-M016",
+      "name": "Flexible Schedule",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-016__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-017",
+      "modelId": "PF-M017",
+      "name": "Guarded Optimism",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-017__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-018",
+      "modelId": "PF-M018",
+      "name": "Hands, Feet, Repeat",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-018__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-019",
+      "modelId": "PF-M019",
+      "name": "Head, Shoulders, Knees & Regret",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-019__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review",
+      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-020",
+      "modelId": "PF-M020",
+      "name": "High-Low Budget Cut",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-020__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-021",
+      "modelId": "PF-M021",
+      "name": "I Meant To Do That",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-021__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-022",
+      "modelId": "PF-M022",
+      "name": "Improvised Curriculum",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-022__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review",
+      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-023",
+      "modelId": "PF-M023",
+      "name": "Inner Peace Was a Mistake",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-023__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-024",
+      "modelId": "PF-M024",
+      "name": "Kata-lytic Converter",
+      "artCastIds": [],
+      "file": "ddb-cmb-core-024__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-025",
+      "modelId": "PF-M025",
+      "name": "Low-Hanging Fruit",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-025__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review",
+      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-026",
+      "modelId": "PF-M026",
+      "name": "Lowered Expectations",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-026__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-027",
+      "modelId": "PF-M027",
+      "name": "Maximum Overdojo",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-027__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-028",
+      "modelId": "PF-M028",
+      "name": "No, YOU Come Here",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "file": "ddb-cmb-core-028__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review",
+      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "modelId": "PF-M029",
+      "name": "Not Today, Gravity",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-029__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review",
+      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-030",
+      "modelId": "PF-M030",
+      "name": "One-Two-Oh-No",
+      "artCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "file": "ddb-cmb-core-030__art-v2.png",
+      "status": "Queued",
+      "reviewStatus": "Pending independent review"
+    }
+  ],
+  "bobHold": {
+    "active": false,
+    "generatedOutputs": [],
+    "referenceActuallyUsedForBobGeneration": [],
+    "reason": "No Bob generation calls made. User requests old approved scene anchors from parent before further Bob scenes.",
+    "primaryReferences": [
+      "redesign/attacks/art/002-art-v1.png",
+      "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+    ],
+    "supportingReference": "redesign/prototype/art/cast/bob-master-v1.png",
+    "condition": "Wait until corrected CMB032/CMB034/CMB036v2 examples independently pass and parent authorizes resumption.",
+    "unintendedObserverCandidate": "ddb-cmb-core-004__art-v2.png; Bob and Alice added by generator despite form/dummy-only prompt; held; must not publish.",
+    "resumedAt": "2026-12-07T21:05:15.987656+00:00",
+    "resumeBasis": "User authorized resumption after independent CMB032v3 pass, reviews/new-cards-02/bob-pilot-v3-results.json. Only old002/old007 primary; no approval inherited by new outputs."
+  },
+  "updatedAt": "2026-12-07T21:09:11.431795+00:00",
+  "savedCount": 14,
+  "heldBobCount": 10
+}

@@ -1,0 +1,91 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "updatedAt": "2026-12-07T20:35:27.851505+00:00",
+  "reviewComplete": true,
+  "scope": "Explicitly supplied CON008 v4 only; no prior version rechecked. Art review only. All writes confined to reviews/new-cards-02/.",
+  "summary": {
+    "reviewed": 1,
+    "pass": 1,
+    "hold": 0
+  },
+  "browserValidation": {
+    "status": "unavailable",
+    "reason": "Browser local-file policy rejected the review page earlier; decisions use actual saved native-resolution alpha composites, not browser screenshots."
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "file": "redesign/full-library/art/ddb-con-core-008__art-v4.png",
+      "rawSha256": "83a346fc893058638025c19b9c0fb3b1da7f91e91889c408c948eec82e08c46b",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-pair.png",
+        "nativeGapDetailLight": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-gap-detail-light.png",
+        "nativeGapDetailDark": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-008-v4-gap-detail-dark.png"
+      },
+      "inspectionBasis": "Opened v4 individual actual light/dark alpha-composite pair plus both native-resolution gap detail crops. No old version rechecked. Compared current material rendering to previously inspected approved references.",
+      "findings": [
+        "Ivory cup with exactly two folded peach wedges and one slate-teal leaf, peeled silver/ivory lid and folded ivory cloth are complete, with restrained angular papercraft material and no unrelated props, text or cast.",
+        "Actual light and dark composites show clear negative space around the peeled lid, under its lower rim, above the cloth and between the three objects. Native-size crops reveal no visible checkerboard/square patches, whitish grid, fringe cloud or gray background residue in those gaps.",
+        "Local shading remains on the physical objects. Outer transparency and full framing pass; no background stage or ghost cloud is visible. This decision is based on visible alpha composites, not hidden RGB or metadata."
+      ],
+      "checks": {
+        "materialStyle": "pass",
+        "transparentIsolation": "pass",
+        "checkerResidueInLidClothGap": "pass-none-visible",
+        "fullFraming": "pass",
+        "unrelatedReferenceProps": "pass",
+        "actorAndHumanAnatomy": "not-applicable: prop-only art"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1051424,
+        "partialAlphaPixels": 520286,
+        "alphaBBoxes": {
+          "1": [
+            73,
+            31,
+            1368,
+            1066
+          ],
+          "8": [
+            194,
+            126,
+            1261,
+            997
+          ],
+          "32": [
+            195,
+            126,
+            1260,
+            996
+          ],
+          "128": [
+            195,
+            127,
+            1260,
+            996
+          ],
+          "255": [
+            209,
+            129,
+            1239,
+            992
+          ]
+        }
+      }
+    }
+  ],
+  "blockers": []
+}

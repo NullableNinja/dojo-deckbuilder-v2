@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-032",
+  "name": "Last-Call Electrolytes",
+  "category": "Consumable",
+  "file": "ddb-con-core-032__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-11ac65b7-2e9e-4ef8-843c-023a69872a68.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: One depleted teal pouch is propped by two gray folded-paper wrappers, visibly fist-shaped and shield-shaped; exactly two brass drops descend toward the little fare dish beside one rust envelope. Fist is a faceted paper symbol rather than a detached human hand. Both composites show consistent matte grain/cut edges, complete pouch/envelope/dish framing and clear negative space without haze, checkerboard or unrelated reference props.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-032, Last-Call Electrolytes (metadata only, render no name).\nPrimary request: A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE nearly empty teal electrolyte pouch, visibly crumpled and held open by exactly TWO differently folded GRAY paper wrappers: one ends in an abstract folded fist shape and one in a folded shield shape. These are structural wrapper folds made of paper, not human hands or separate characters. Exactly TWO solid brass drop-shaped paper pieces fall from the pouch into ONE tiny shallow fare dish. ONE blank rust outgoing envelope waits nearby. Show the wrappers physically propping the pouch's opening, the two drops clearly separated above/in the dish, and envelope as distinct props. Nothing else: no coins, brass strips, rulers, filing trays, folders, gloves, labels, marks, humans or decorative background. Strong local paper overlap shadows, generous clear margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A nearly empty teal electrolyte pouch is propped open by two differently folded gray wrappers, one fist-shaped and one shield-shaped. Two brass drops fall into a small fare dish while a rust delivery envelope waits nearby. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "B98C358644E7161123F535292C77DB4BEBA45879CC6057C510BB149C73F021A2",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-032-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-032",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

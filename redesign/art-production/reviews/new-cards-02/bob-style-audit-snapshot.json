@@ -1,0 +1,430 @@
+{
+  "createdAt": "2026-12-07T20:51:59.028857+00:00",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6/#16232d at native size; saved RGB proof is actual alpha rendering. Pair is a LANCZOS viewing resize only. No raw image/alpha repair.",
+  "selection": "Five Bob-cast candidate sidecars updated 2026-12-07, latest active new-scene production; candidate selection is not visual approval. Earlier historical library remains reviewer01 scope.",
+  "primaryReferences": [
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            26,
+            1387,
+            1073
+          ],
+          "32": [
+            67,
+            26,
+            1385,
+            1071
+          ],
+          "128": [
+            68,
+            27,
+            1384,
+            1070
+          ],
+          "255": [
+            69,
+            29,
+            1383,
+            1049
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            4,
+            1442,
+            1083
+          ],
+          "32": [
+            21,
+            6,
+            1441,
+            1082
+          ],
+          "128": [
+            21,
+            7,
+            1440,
+            1080
+          ],
+          "255": [
+            25,
+            16,
+            1412,
+            1053
+          ]
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "name": "Paperwork and Pain",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+      "filename": "ddb-cmb-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 698592,
+        "partialAlphaPixels": 872157,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            24,
+            1428,
+            1074
+          ],
+          "8": [
+            28,
+            27,
+            1417,
+            1072
+          ],
+          "32": [
+            28,
+            27,
+            1417,
+            1072
+          ],
+          "128": [
+            29,
+            27,
+            1416,
+            1071
+          ],
+          "255": [
+            31,
+            28,
+            1408,
+            1070
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v2.png",
+      "filename": "ddb-cmb-core-033__art-v2.png",
+      "version": 2,
+      "rawSha256": "4b1e0bdc69b41ac3bc0fc37b6adbc39e7112cbccafaf2ffac7e3f64f6189ca60",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 769465,
+        "partialAlphaPixels": 801322,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            14,
+            1414,
+            1086
+          ],
+          "8": [
+            51,
+            16,
+            1412,
+            1079
+          ],
+          "32": [
+            53,
+            16,
+            1410,
+            1077
+          ],
+          "128": [
+            54,
+            17,
+            1410,
+            1077
+          ],
+          "255": [
+            56,
+            18,
+            1404,
+            1074
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "name": "Pocket Snack Tactics",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v2.png",
+      "filename": "ddb-cmb-core-034__art-v2.png",
+      "version": 2,
+      "rawSha256": "9d4ddf5beb582b52601b2b64a89c9f1e694aab664e5dd9977a83a10887bc7085",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 694012,
+        "partialAlphaPixels": 875887,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            74,
+            8,
+            1369,
+            1082
+          ],
+          "32": [
+            74,
+            8,
+            1369,
+            1080
+          ],
+          "128": [
+            75,
+            9,
+            1368,
+            1080
+          ],
+          "255": [
+            76,
+            11,
+            1367,
+            1078
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "name": "Purchase Order of Pain",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v2.png",
+      "filename": "ddb-cmb-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "19089d94dd598dc9392047c8ac4774512adb0e2bde4194f0e1c0c2c552788d36",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 745893,
+        "partialAlphaPixels": 824464,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1436,
+            1086
+          ],
+          "8": [
+            37,
+            27,
+            1398,
+            1074
+          ],
+          "32": [
+            39,
+            29,
+            1397,
+            1074
+          ],
+          "128": [
+            40,
+            30,
+            1397,
+            1073
+          ],
+          "255": [
+            41,
+            31,
+            1396,
+            1072
+          ]
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "name": "Caution: Wet Floor",
+      "file": "redesign/full-library/art/ddb-rit-core-001__art-v2.png",
+      "filename": "ddb-rit-core-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "c9986dc05434a6311a1907709243e03c357f6339a6e9b1f4bcfa655066816957",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "approvalStatus": "hold-user-Bob-style-freeze",
+      "visualStatus": "pending-individual-comparison",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 807620,
+        "partialAlphaPixels": 763404,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            41,
+            1448,
+            1086
+          ],
+          "8": [
+            17,
+            49,
+            1444,
+            1043
+          ],
+          "32": [
+            18,
+            50,
+            1442,
+            1042
+          ],
+          "128": [
+            18,
+            50,
+            1441,
+            1042
+          ],
+          "255": [
+            33,
+            51,
+            1433,
+            1040
+          ]
+        }
+      }
+    }
+  ]
+}

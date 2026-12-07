@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-CON-CORE-019",
+  "name": "Expired Protein Shake",
+  "category": "Consumable",
+  "file": "ddb-con-core-019__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c5f961ff-7387-4099-973a-79f345982288.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review: Swollen rust carton, lifted blank shaker lid, one orange folded scorch curl and single heavy charcoal droplet form the intended isolated grouping. Both composites preserve angular paper material, coherent spout/lid relationship and clear background. Lid and low droplet are fully inside the frame; margins are close vertically but neither is clipped. No unrelated reference props or cast.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-019, Expired Protein Shake (metadata only, no rendered name).\nPrimary request: A swollen rust protein carton props up a blank ivory shaker lid like a tiny eruption. One folded orange scorch curl escapes its spout, while a dark heavy droplet waits ominously beneath the carton. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONLY one swollen rust beverage/protein carton, one blank ivory shaker lid pushed upward over its spout, exactly one angular folded burnt-orange scorch curl escaping the spout, and one heavy charcoal droplet immediately below the carton. All are tactile folded cardstock props. The lid is visibly a small faceted shaker lid, with a plain raised rim; no symbols, brand or nutrition panel. The orange curl is a solid paper curl with crisp edges, never glowing fire, haze or smoke. No platform, tray, folder, ruler, glove, fasteners, brass bars or coins. Keep the whole compact eruption isolated in clear alpha, generous space on every side.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A swollen rust protein carton props up a blank ivory shaker lid like a tiny eruption. One folded orange scorch curl escapes its spout, while a dark heavy droplet waits ominously beneath the carton. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "A8C26550527D7CF06B49A63C42B0B84D1998D5F842ADB0EBD4BB5768BE201A0F",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-019-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/results.json#DDB-CON-CORE-019",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

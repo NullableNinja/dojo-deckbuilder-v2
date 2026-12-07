@@ -1,0 +1,36 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "qa-bob033-034-036-v3",
+  "updatedAt": "2026-12-07T21:09:24.799252+00:00",
+  "reviewComplete": false,
+  "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
+  "summary": {
+    "reviewed": 0,
+    "pass": 0,
+    "hold": 0,
+    "pending": 3
+  },
+  "results": [],
+  "pending": [
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+      "version": 3,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+      "version": 3,
+      "status": "awaiting-individual-visual-review"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+      "version": 3,
+      "status": "awaiting-individual-visual-review"
+    }
+  ],
+  "blockers": [],
+  "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
+}

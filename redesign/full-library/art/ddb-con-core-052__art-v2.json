@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-052",
+  "name": "Sizzling Spinach",
+  "category": "Consumable",
+  "file": "ddb-con-core-052__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Paper-Fu SIZZLING SPINACH, props only. THREE folded slate-teal spinach leaves sizzle on ONE tiny rust-red cut-paper cooking pan. ONE thin physical orange paper steam curl from the pan joins one existing rust paper burn curl above a separate manila practice pad. A small ivory folded padded practice MITT lies by the pan handle, clearly hollow equipment made from paper, not a severed flesh fist or arm. Only leaves/pan, curls, one pad and one mitt. No diffuse smoke, fire damage to a person, eyes or face. Real transparent alpha and clear margins. Shadows stay local to actual overlapping paper/materials, no fog, floor patch or decorative display slab. No writing, numbers, labels, UI or copied unrelated reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-fb0c7456-272a-4488-90be-681748790cf1.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: Exactly three folded slate-teal leaves sit in one rust paper pan; one thin orange physical ribbon joins the rust curl above a separate blank manila pad. An ivory padded practice mitt beside the handle has a plainly empty cuff. All curls are bounded paper, and the mitt is hollow equipment rather than a flesh fist or arm. Both actual composites show crisp cut layers, restrained paper/felt material, complete tips/handles/pad/mitt framing and clear outer transparency without haze, stage, text or unrelated props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con050-053-results.json#DDB-CON-CORE-052",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}

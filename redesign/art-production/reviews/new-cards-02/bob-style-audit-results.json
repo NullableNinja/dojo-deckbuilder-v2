@@ -1,0 +1,248 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "updatedAt": "2026-12-07T21:04:28.418996+00:00",
+  "reviewComplete": true,
+  "scope": "Five recent Bob candidate v2 scenes, individually opened on actual light/dark composites and compared to old approved card scenes. Historical library not re-audited. No globals changed.",
+  "rendererMethod": "Pillow Image.alpha_composite: untouched raw RGBA onto opaque #f4f0e6/#16232d at native size; saved RGB proof is actual alpha rendering. Pair is a LANCZOS viewing resize only. No raw image/alpha repair.",
+  "primaryReferences": [
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-ATK007-v3-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            16,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            26,
+            1387,
+            1073
+          ],
+          "32": [
+            67,
+            26,
+            1385,
+            1071
+          ],
+          "128": [
+            68,
+            27,
+            1384,
+            1070
+          ],
+          "255": [
+            69,
+            29,
+            1383,
+            1049
+          ]
+        }
+      }
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/reference-approved-attack002-v1-scene-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            19,
+            4,
+            1442,
+            1083
+          ],
+          "32": [
+            21,
+            6,
+            1441,
+            1082
+          ],
+          "128": [
+            21,
+            7,
+            1440,
+            1080
+          ],
+          "255": [
+            25,
+            16,
+            1412,
+            1053
+          ]
+        }
+      }
+    }
+  ],
+  "masterRole": "Supporting only; not primary approval evidence.",
+  "summary": {
+    "recentV2ScenesCompared": 5,
+    "explicitRepairHolds": 3,
+    "additionalCandidatesFrozenWithoutIndependentHardDriftFinding": 2,
+    "correctedPilotV3Pass": 1
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v2.png",
+      "filename": "ddb-cmb-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "6d30f0dc9917ec3b4b09488c0b16f7b1c9d799ccc04f69515f7139e6945a19d0",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "drift": "observed; corrected pilot v3 separately passes",
+        "faceEyes": "V2 has broader/flatter lower cheek/chin planes than old approved scenes. Eye whites and irises are already present; no solid-oval-eye failure is alleged.",
+        "hair": "Bob remains recognizable; v2 side/back hair reads rounder/piled, with less pointed cut-layer silhouette than old scenes.",
+        "headBody": "Adult broad physique remains. The face reads broader against the target shoulders; no numeric head/body ratio asserted across different crouch/kick poses.",
+        "giMaterial": "Broad sleeve/shoulder bands and rounder skin shading soften the angular cut-paper reading; v3 direct comparison restores sharper lifted folds and restrained paper skin.",
+        "hands": "V2 folder grip has short puffy rounded finger pads; native v2/v3 details show this reduced by v3. Connected anatomy itself is not rejected.",
+        "status": "explicit parent repair hold on v2"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-032-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v2.png",
+      "filename": "ddb-cmb-core-033__art-v2.png",
+      "version": 2,
+      "rawSha256": "4b1e0bdc69b41ac3bc0fc37b6adbc39e7112cbccafaf2ffac7e3f64f6189ca60",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "drift": "no additional decisive style rejection from this inspection; remains frozen",
+        "faceEyes": "Wink and gritted reaction are action-dependent expression variation, not alone grounds for a style hold. Visible eye retains white/iris.",
+        "hair": "Swept layered Bob identity remains readable.",
+        "headBody": "Broad adult recoiling pose retained; no definitive extra headscale defect established here.",
+        "giMaterial": "Angular layered gi/trousers and matte paper material remain visible.",
+        "hands": "Raised/supporting hands are attached; no separate impossible-wrist finding established.",
+        "status": "contains Bob; excluded from non-Bob queue and held under user approval freeze"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-033-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v2.png",
+      "filename": "ddb-cmb-core-034__art-v2.png",
+      "version": 2,
+      "rawSha256": "9d4ddf5beb582b52601b2b64a89c9f1e694aab664e5dd9977a83a10887bc7085",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "drift": "observed; repair still required",
+        "faceEyes": "Broader/flatter lower-face silhouette reads softer than old 002/007; eye whites/irises and restrained Bob expression remain recognizable.",
+        "hair": "Swept brown identity retained, but side layers read more rounded/clumped than the older cut silhouettes.",
+        "headBody": "Broad adult crouch retained. Face and rounded napkin grip look large/heavy against visible shoulders; pose difference alone is not the hold.",
+        "giMaterial": "Large smooth forearm and rounded sleeve masses reduce the angular cheek/cloth-plane reading compared to old scene rendering, although faceted navy trousers remain.",
+        "hands": "Napkin pinch is attached/plausible but has puffy rounded digit volume and heavier hand scale; this is a style/scale concern, not a proven reversed-thumb defect.",
+        "status": "explicit parent repair hold on v2"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-034-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v2.png",
+      "filename": "ddb-cmb-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "19089d94dd598dc9392047c8ac4774512adb0e2bde4194f0e1c0c2c552788d36",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "drift": "observed; repair still required",
+        "faceEyes": "Broad flattened cheek/jaw treatment follows the newer face variant; white/iris eye construction is retained.",
+        "hair": "Brown swept layers retain identity but read as rounder piled bands with less crisp old-scene side/back silhouette.",
+        "headBody": "Adult broad chest and stance remain; no chibi/body-ratio claim based only on pose. Rounded massing contributes to the newer toy-like reading.",
+        "giMaterial": "Large curved collar/shoulder/cuff bands and smooth broad skin areas lose some of the older sharply faceted overlap depth.",
+        "hands": "Baton grip and token hand read rounder/stubbier than old scene natural hand planes; both connect to forearms and no new anatomical impossibility is claimed.",
+        "status": "explicit parent repair hold on v2"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-CMB-CORE-036-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "file": "redesign/full-library/art/ddb-rit-core-001__art-v2.png",
+      "filename": "ddb-rit-core-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "c9986dc05434a6311a1907709243e03c357f6339a6e9b1f4bcfa655066816957",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "drift": "no additional decisive style rejection from this inspection; remains frozen",
+        "faceEyes": "Bob identity and white/iris eyes remain; no solid-eye or open-generic-smile drift found.",
+        "hair": "Swept brown layered silhouette retained.",
+        "headBody": "Broad adult low-step stance is readable; no separate numeric scale failure established.",
+        "giMaterial": "Faceted gi/trousers and restrained matte material remain.",
+        "hands": "Two guard hands connect naturally to arms in the viewed full composites; no separate anatomy hold added.",
+        "status": "Bob candidate approval frozen pending parent consistency workflow"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-style-audit/DDB-RIT-CORE-001-v2-pair.png"
+      }
+    }
+  ],
+  "pilotException": {
+    "catalogId": "DDB-CMB-CORE-032",
+    "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+    "version": 3,
+    "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+    "result": "pass",
+    "report": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json"
+  },
+  "approvalRule": "Only exact independently passed CMB032v3 pilot is accepted. CMB034/036v2 remain held for individual corrections; CMB033v2 and RIT001v2 remain unaccepted under Bob freeze. No other new Bob candidate accepted."
+}

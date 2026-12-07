@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-053",
+  "name": "Sports Drink",
+  "category": "Consumable",
+  "file": "ddb-con-core-053__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Paper-Fu SPORTS DRINK, props only. ONE translucent slate-teal sports bottle pours ONE arcing ivory PHYSICAL PAPER stream along an open rust courier envelope toward a small folded ivory padded-practice MITT. The mitt is plainly hollow paper equipment, not a flesh fist or severed limb. ONE blank rectangular card waits at the stream's end; the courier envelope is OPEN and otherwise EMPTY. Only bottle, physical stream, one envelope, mitt and blank card. No faces, humans, hands, writing, logos or extra folders/trays/rulers. True transparent alpha and clear margins, local overlap shadows only, no fog, floor or display slab. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ca3649e9-8706-4910-b732-e2433da28450.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review: One translucent slate-teal bottle pours one continuous arcing ivory paper stream toward an unmistakably hollow ivory practice mitt; one open empty rust envelope and one blank rectangular card complete the requested grouping. Stream, nozzle and mitt relationship are physically legible; no human hand/arm or extra folder/tray/ruler appears. Both actual composites preserve complete bottle/envelope/card/mitt edges, tactile angular material and clear isolation without cloud, checkerboard, floor stage or writing.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/con050-053-results.json#DDB-CON-CORE-053",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+}
