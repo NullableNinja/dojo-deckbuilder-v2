@@ -201,3 +201,15 @@ test("a layer's tap area is its picture's opaque body, measured for every pose a
   assert.ok(Math.abs((facing.left - 0.5) + (mirrored.right - 0.5)) < 1e-9, "flipping mirrors the body about the layer's centre");
   assert.deepEqual(opaqueBox({ kind: "cast", id: "nobody", pose: null }), WHOLE_CANVAS, "a picture without a measured box is all body");
 });
+
+test("a name typed key by key keeps its spaces on the card; an empty field is an Untitled card, never an empty name", () => {
+  // The Name field shows the keys as typed and hands each one to cleanDesign (app/forge-rules-panel.tsx).
+  let card = cleanDesign({});
+  for (const typed of ["", "P", "Paper", "Paper ", "Paper C", "Paper Cut Combo"]) {
+    card = cleanDesign({ ...card, name: typed });
+    assert.ok(card.name.length > 0, `"${typed}" never leaves the card without a name (the engine refuses one)`);
+  }
+  assert.equal(card.name, "Paper Cut Combo");
+  assert.equal(cleanDesign({ name: "" }).name, "Untitled");
+  assert.equal(cleanDesign({ name: "Paper " }).name, "Paper", "trailing space trimmed on the card while the field keeps it");
+});

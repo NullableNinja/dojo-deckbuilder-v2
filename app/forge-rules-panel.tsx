@@ -18,6 +18,8 @@ type RulesPanelProps = {
   onAmount: (id: string, amount: number) => void;
   /** Offered while the binder is empty: start from a template or a surprise. */
   starters: boolean;
+  /** On phones the templates follow the card, so Name, Mid, the power and the first effects share the first screen. */
+  startersLast: boolean;
   onStart: (design: ForgeDesign, label: string) => void;
   say: (message: string) => void;
 };
@@ -31,9 +33,9 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
 }
 
 /** The templates and Surprise me: a playable card in one tap, then Save. */
-export function ForgeStarters({ onStart }: { onStart: RulesPanelProps["onStart"] }) {
-  return <div className="forge-wide forge-starters" role="group" aria-label="Start from">
-    <span className="forge-group-title">Start from</span>
+export function ForgeStarters({ onStart, title = "Start from" }: { onStart: RulesPanelProps["onStart"]; title?: string }) {
+  return <div className="forge-wide forge-starters" role="group" aria-label={title}>
+    <span className="forge-group-title">{title}</span>
     <div className="forge-chips">
       {TEMPLATES.map((template) => <button type="button" key={template.id} onClick={() => onStart(template.design, template.design.name)}>{template.design.name} <small>{template.design.kind}</small></button>)}
       <button type="button" onClick={() => onStart(surpriseDesign(Date.now()), "a surprise")}><span aria-hidden="true">🎲</span> Surprise me</button>
@@ -41,8 +43,11 @@ export function ForgeStarters({ onStart }: { onStart: RulesPanelProps["onStart"]
   </div>;
 }
 
-export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onAmount, starters, onStart, say }: RulesPanelProps) {
+export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onAmount, starters, startersLast, onStart, say }: RulesPanelProps) {
   const [blocked, setBlocked] = useState<string | null>(null);
+  // The Name field shows what is being typed, spaces and an empty field included; the card gets the cleaned name
+  // (trimmed, "Untitled" when empty), so "Paper Cut Combo" can be typed key by key.
+  const [typing, setTyping] = useState<string | null>(null);
   const range = FORGE_MENU.kinds[design.kind];
   const offered = effectsFor(design.kind);
   const full = design.effects.length >= FORGE_MENU.maxEffects;
@@ -66,12 +71,12 @@ export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onA
     </li>;
   };
   return <form className="forge-form" onSubmit={(event) => event.preventDefault()}>
-    {starters && <ForgeStarters onStart={onStart} />}
+    {starters && !startersLast && <ForgeStarters onStart={onStart} />}
     <fieldset>
       <legend>The card</legend>
       <div className="forge-wide forge-name">
-        <label><span>Name</span><input ref={nameRef} value={design.name} maxLength={40} onChange={(event) => onChange({ name: event.target.value })} /></label>
-        <button type="button" className="button ghost" onClick={() => onChange({ name: randomName(design.kind) })} aria-label="Random name">🎲 Random</button>
+        <label><span>Name</span><input ref={nameRef} value={typing ?? design.name} maxLength={40} placeholder="Untitled" autoComplete="off" onChange={(event) => { setTyping(event.target.value); onChange({ name: event.target.value }); }} onBlur={() => setTyping(null)} /></label>
+        <button type="button" className="button ghost" onClick={() => { setTyping(null); onChange({ name: randomName(design.kind) }); }} aria-label="Random name"><span aria-hidden="true">🎲</span><span className="forge-random-word"> Random</span></button>
       </div>
       <RadioSegment<ForgeKind> label="Type" options={FORGE_KINDS} value={design.kind} onChange={(kind) => onChange({ kind })} />
       {range.zone && <RadioSegment label="Zone" options={FORGE_MENU.zones} value={design.zone} onChange={(zone) => onChange({ zone })} />}
@@ -88,5 +93,6 @@ export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onA
       </div>)}
       <div className="forge-wide forge-price"><RequisitionSlip design={design} /><PricedLike design={design} /></div>
     </fieldset>
+    {starters && startersLast && <ForgeStarters onStart={onStart} title="Or start from" />}
   </form>;
 }

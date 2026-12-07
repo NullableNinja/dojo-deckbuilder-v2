@@ -530,3 +530,22 @@ measure 1 (9 to 8), measure 10 (10 to 8) and measure 11 (10 to 9). Each is expla
 Fixing the two mobile issues (+1.6) and keeping focus on the next card after Remove and on the restored card after
 Undo (+0.8) would take the total to 92.8. Measure 1 stays at 8 while Weaken sits below the dock on the first phone
 screen. Measure 2 is the only large gap left (2.8 of 8), and the plan leaves it for v5.
+
+### Fixed after the re-score (not re-scored)
+
+After merging main into `card-forge-v4`, the findings above were fixed and checked with Playwright on an iPhone 13
+and at 1440×900, light and dark (`/tmp/forge-shots/merge/`). A re-score is still to be taken.
+
+- **Names with spaces.** The Name field shows the keys as typed; the card gets the cleaned name (trimmed, "Untitled"
+  when the field is empty). Typing "Paper Cut Combo" into a cleared field gives "Paper Cut Combo".
+- **Random on phones.** The field keeps its own column (x 83 to 297 on a 390 px screen) and Random is its die alone
+  (x 305 to 349, still named "Random name"); taps at 10% to 95% of the field land on the field. At 320 px: 83 to 227
+  and 235 to 279.
+- **Remove on phones.** No toast: the Undo waits in the removed card's place in the grid, on screen. Desktop keeps
+  its toast (3.4% of the screen), and Undo replaces it with "… is back".
+- **Focus after Remove and Undo.** Remove moves focus to the next card (the previous one for the last, the binder's
+  heading when none is left); Undo moves it to the restored card. If the Undo's time runs out while it has focus,
+  focus goes to the card now in its place.
+- **The first phone screen.** The Forge's dock takes the thumb bar's place at the bottom (as the live mat does), the
+  hero is one row, and on an empty binder the templates follow the card ("Or start from"). Mid ends at 328 px, "4" at
+  395 px and Weaken at 586 px, above the dock's top at 598 px, with no scroll.

@@ -26,7 +26,7 @@ import { emptyHistory, recordEdit, redoEdit, undoEdit, type History } from "./fo
 import { ForgeArtDesk } from "./forge-art-desk";
 import { ForgeRulesPanel } from "./forge-rules-panel";
 import { ForgePlayPanel } from "./forge-play-panel";
-import { ForgeBinderPanel } from "./forge-binder-panel";
+import { ForgeBinderPanel, type BinderFocus } from "./forge-binder-panel";
 import { ForgeProofDock, type DockAction, type DockSlots } from "./forge-proof-dock";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { careerStore } from "./career";
@@ -38,6 +38,7 @@ import { paperScrollBehavior, prefersReducedMotion, usePaperToast, type ToastInp
 import { navigate } from "./routing";
 import "./card-forge.css";
 import { HeroIntro } from "./hero-intro";
+import { useMediaQuery } from "./use-media-query";
 import { drawPostcard } from "./forge-postcard";
 import { ForgeSparring } from "./forge-sparring-panel";
 
@@ -193,8 +194,11 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     say(spoken(input));
     pushToast({ eyebrow: "Card Forge", group: "forge", ...input });
   };
-  /** A save confirmed: on phones the dock already shows it, so only the status region says it there. */
-  const confirmSaved = (input: ForgeToast) => {
+  /**
+   * News the page already shows where it happened (a save on the dock, a removal's Undo in the binder grid): on phones,
+   * where a toast would cover the work, only the status region says it.
+   */
+  const confirmInPlace = (input: ForgeToast) => {
     if (window.matchMedia(DOCK_MEDIA).matches) say(spoken(input));
     else toast(input);
   };
@@ -210,9 +214,11 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   const [history, setHistory] = useState<History<Scene>>(emptyHistory);
   const [selected, setSelected] = useState<number | null>(null);
   const [removal, setRemoval] = useState<Removal | null>(null);
+  const [binderFocus, setBinderFocus] = useState<BinderFocus | null>(null);
   const [swapFor, setSwapFor] = useState<BinderEntry | null>(null);
   const { pictures, remember } = usePictures([design, ...binder.designs.map((entry) => entry.design)]);
   const nameRef = useRef<HTMLInputElement>(null);
+  const phone = useMediaQuery(DOCK_MEDIA);
   const focusName = useRef(false);
   useEffect(() => keepDraft(desk), [desk]);
   useMovePicturesOut();
@@ -295,7 +301,7 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     const saved: ForgeToast = { kind: "stamp", title, message: `${serialLabel(entry.serial)}, saved in your binder on this device.`, duration: 2800 };
     if (pictureResult === "lost") toast({ kind: "warning", title, message: "This browser would not store the picture, so the card was saved without it. Your scene shows instead.", duration: 5200 });
     else if (created) fileWithStamp(entry.serial, saved);
-    else confirmSaved(saved);
+    else confirmInPlace(saved);
   };
 
   /** A design's first filing: the rubber stamp lands on the card (in place of a toast), with one buzz where supported. */
@@ -330,13 +336,19 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   const undo = (removed: Removal) => {
     const restored = restoreDesign(binderNow(), removed, slots.open);
     const slotTaken = removed.fiveIndex >= 0 && !restored.five.includes(removed.entry.uid);
-    if (persist(restored)) { say(`${removed.entry.design.name} is back in your binder.${slotTaken ? " Its Forge Five slot is taken now; star it again to swap it in." : ""}`); setRemoval(null); }
+    if (!persist(restored)) return;
+    // Replaces the removal's toast on desktop (one Forge toast at a time), so its Undo never outlives the removal.
+    confirmInPlace({ kind: "stamp", title: `${removed.entry.design.name} is back`, message: slotTaken ? "Its Forge Five slot is taken now; star it again to swap it in." : "Back in your binder, Forge Five slot and all.", duration: 2400 });
+    setRemoval(null);
+    if (tab === "binder") setBinderFocus({ uid: removed.entry.uid, at: Date.now() });
   };
-  const removeSaved = (entry: BinderEntry) => {
+  /** Remove a design; focus moves to `nextUid` (the card shown after it), and its Undo waits in its place. */
+  const removeSaved = (entry: BinderEntry, nextUid: string | null) => {
     const { binder: next, removal: removed } = removeDesign(binder, entry.uid);
     if (!removed || !persist(next)) return;
     setRemoval(removed);
-    toast({ kind: "note", title: `${entry.design.name} removed`, message: "Undo puts it back, Forge Five slot and all.", duration: UNDO_MS, action: { label: "Undo", onAct: () => undo(removed) } });
+    setBinderFocus({ uid: nextUid, at: Date.now() });
+    confirmInPlace({ kind: "note", title: `${entry.design.name} removed`, message: "Undo puts it back, Forge Five slot and all.", duration: UNDO_MS, action: { label: "Undo", onAct: () => undo(removed) } });
   };
 
   function exportNow() {
@@ -424,14 +436,14 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   const playBinder = () => launchForgeMatch(binder.designs.slice(0, BINDER_MATCH.designs).map((entry) => entry.design), BINDER_MATCH.copies, fighterId);
 
   const panels: Record<ForgeTab, () => ReactNode> = {
-    rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.designs.length === 0} onStart={startFrom} say={say} />,
+    rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.designs.length === 0} startersLast={phone} onStart={startFrom} say={say} />,
     art: () => <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value })} onUpload={upload} selected={selected} onSelect={setSelected}
       undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />,
     play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onStartOver={startOver}
       share={{ onShare: () => void share(), onCopyLink: copyShare, onPostcard: () => void savePostcard() }}
       five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null}
       sparring={<ForgeSparring design={design} />} />,
-    binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} storedBytes={JSON.stringify(binder).length}
+    binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} focus={binderFocus} onFocused={() => setBinderFocus(null)} storedBytes={JSON.stringify(binder).length}
       onOpen={openSaved} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
       onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,
   };
