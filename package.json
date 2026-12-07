@@ -34,7 +34,8 @@
     "balance": "node scripts/balance-report.mjs 2 certified",
     "editions:build": "node scripts/build-second-printing.mjs",
     "cards:trial": "node scripts/card-trials.mjs",
-    "story:check": "node scripts/check-story-mode.mjs"
+    "story:check": "node scripts/check-story-mode.mjs",
+    "measure:story": "node scripts/measure-story-mode.mjs"
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",
