@@ -14,7 +14,7 @@ import {
   type NightBookEntry, type NightBookGroup, type TestimonyScenes,
 } from "./story-night-book-list";
 import { type Facts, type StorySave } from "./story-mode";
-import { campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
+import { campaignOutro, chapterIntro, chapterResultScript, type StoryScript } from "./story-runner";
 import { boxesToScript } from "./story-scenes";
 import { Heading, type SceneRequest } from "./story-space";
 
@@ -42,7 +42,7 @@ function replaysOf(dossier: Dossier, entry: TestimonyScenes): Replay[] {
     : [];
   const chapters = [...campaign.nodes].sort((a, b) => a.order - b.order).filter((node) => entry.chapters.includes(node.id)).map((node): Replay => ({
     id: node.id, kicker: `Chapter ${node.order} · vs. ${node.opponentName}`, title: campaign.intertitles.nodes?.[node.id] ?? node.title,
-    scripts: [...chapterIntro(dossier, node, false), { beats: node.victory, pose: "victory" }],
+    scripts: [...chapterIntro(dossier, node, false), chapterResultScript(node, true)],
   }));
   const outro = entry.ending ? campaignOutro(dossier) : [];
   const ending: Replay[] = outro.length ? [{ id: "ending", kicker: "Ending", title: "Ending & post-credits", scripts: outro }] : [];

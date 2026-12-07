@@ -450,7 +450,7 @@ export default function StoryModePage({ act: actShown, view, fighter }: { act?: 
   return <main className="page-shell shell sm-page-shell" aria-labelledby="sm-title">
     <header className="page-hero sm-hero">
       <div>
-        <span className="eyebrow">{view || act ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"} · text only</span>
+        <span className="eyebrow">{view || act ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"}</span>
         <h1 id="sm-title">{view ? VIEW_TITLE[view] : act ? `Act ${act}: ${actById(act)?.title}` : "Story Mode"}</h1>
         <HeroIntro>{view ? VIEW_INTRO[view] : act ? `${actById(act)?.question} Spin, choose a route at each fork, fight, and pick cards as you go. The run lasts the act; the story is never lost.` : "Every testimony in order, one board per act. Spin, take the risky or the safe route, fight Carbons and elites, pick cards and Desk Items. A run lasts one act; every chapter, Corkboard pin and record line you earn is kept for good."}</HeroIntro>
       </div>

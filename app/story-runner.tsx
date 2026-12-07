@@ -1,6 +1,6 @@
 // Story Mode's chapter machinery (first built for the character campaigns, LD-03, now retired as a stand-alone flow):
 // one story runner for all 41 fighters' chapters. A scene plays one beat at a time (tap, Enter or Space to advance;
-// Back; Skip), with the speaker's portrait or sprite and a caption for narration. A chapter is a normal Quick Duel
+// Back; Skip), with chapter artwork or the speaker's portrait or sprite and a caption for narration. A chapter is a normal Quick Duel
 // against the chapter's opponent, dealt by the Story Mode board; the match result records the chapter once and leads
 // into the victory or defeat scene, and the ending and post-credits beat after the last one. The board deals the next
 // chapter. Presentation and save progress only: no new rules, effects or difficulty.
@@ -23,8 +23,10 @@ type Card = { catalogId: string; name: string; cardType: string };
 const CHARACTERS = new Map((cardsJson as unknown as { cards: Card[] }).cards.filter((card) => card.cardType === "Character").map((card) => [card.catalogId, card]));
 export const fighterName = (id: string | null) => (id && CHARACTERS.get(id)?.name) || "";
 
+const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
+
 /** A scene to show: an intertitle card, then beats. `pose` picks the speaker's sprite pose when they have one. */
-export type StoryScript = { intertitle?: string; kicker?: string; beats: Beat[]; pose?: PoseId };
+export type StoryScript = { intertitle?: string; kicker?: string; beats: Beat[]; pose?: PoseId; chapterId?: string };
 
 const DELIVERY_NOTE: Record<string, string> = {
   silent_gesture_or_written_note: "written note",
@@ -53,6 +55,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
     ...script.beats.map((beat) => ({ kind: "beat" as const, script: index, beat })),
   ]);
   const [at, setFrame] = useState(0);
+  const [failedArtwork, setFailedArtwork] = useState<ReadonlySet<string>>(() => new Set());
   // Which way the page turns: forward on Next, back on Back (the animation only; none with reduced motion).
   const [turn, setTurn] = useState<"forward" | "back">("forward");
   const setAt = (index: number) => { setTurn(index < at ? "back" : "forward"); setFrame(index); };
@@ -79,7 +82,11 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
     else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
     else trapTab(event, dialog.current);
   };
-  const pose = scripts[frame.script]?.pose ?? "ready-stance";
+  const script = scripts[frame.script];
+  const pose = script.pose ?? "ready-stance";
+  const chapterId = script.chapterId;
+  const artwork = chapterId && CHAPTER_ART[`./assets/story/campaigns/${chapterId.slice(0, 3)}/${chapterId}.webp`];
+  const showArtwork = artwork && !failedArtwork.has(artwork);
   const speaker = frame.kind === "beat" ? frame.beat.speakerId : null;
   const note = frame.kind === "beat" ? DELIVERY_NOTE[frame.beat.delivery] ?? "" : "";
   const narration = frame.kind === "beat" && !speaker;
@@ -92,13 +99,15 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
   // belongs to the scene, never to a pager the scene was opened from (the Night Book's tabs, an act's tabs).
   return createPortal(<div className="story-scene" data-template={template} data-pager-ignore="" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={dialog} onKeyDown={onKey} onClick={(event) => { if (event.target === event.currentTarget) next(); }}>
     {/* A printed page of the story. Its text is written to be read as subtitles when the narrator is voiced. */}
-    <div className="story-card" onClick={next}>
+    <div className={showArtwork ? "story-card has-scene-art" : "story-card"} onClick={next}>
+      {showArtwork && <img className="story-scene-art" key={artwork} src={artwork} width={1920} height={1080} alt="" decoding="async"
+        onError={() => setFailedArtwork((failed) => new Set([...failed, artwork]))} />}
       <article className={`story-page${frame.kind === "title" ? " is-title" : narration ? " is-narration" : " is-dialogue"}`} data-turn={turn} key={at}>
         <i className="story-scene-tape" aria-hidden="true" />
         <header className="story-page-head" aria-hidden="true"><span>{label}</span><span>{at + 1} / {frames.length}</span></header>
         {frame.kind === "title" ? <div className="story-intertitle"><span className="eyebrow">{frame.kicker ?? label}</span><h2>{frame.text}</h2><i className="story-intertitle-rule" aria-hidden="true" /></div>
           : <div className={`story-beat story-beat--${frame.beat.kind}${narration ? " is-narration" : ""}`}>
-            {speaker && <SpeakerArt id={speaker} pose={pose} />}
+            {speaker && !showArtwork && <SpeakerArt id={speaker} pose={pose} />}
             <div className="story-beat-copy">
               {speaker ? <b className="story-speaker"><span className="story-speaker-name">{fighterName(speaker) || (frame.kind === "beat" && frame.beat.speakerName) || "Someone"}</span>{note && <small>{note}</small>}</b> : <b className="story-speaker is-narrator">{note || (frame.kind === "beat" && frame.beat.speakerName) || "Narrator"}</b>}
               <p className="story-line">{speaker ? `“${frame.beat.text}”` : frame.beat.text}</p>
@@ -124,8 +133,12 @@ export function chapterIntro(dossier: Dossier, node: CampaignNode, withOpening: 
   const campaign = dossier.campaign!;
   return [
     ...(withOpening && campaign.opening ? [{ intertitle: campaign.intertitles.opening ?? campaign.title, kicker: `${dossier.name} · ${campaign.title}`, beats: campaign.opening.beats }] : []),
-    { intertitle: chapterTitle(campaign, node), kicker: `${campaign.title} · vs. ${node.opponentName}`, beats: node.preMatch, pose: "taunt" as PoseId },
+    { intertitle: chapterTitle(campaign, node), kicker: `${campaign.title} · vs. ${node.opponentName}`, beats: node.preMatch, pose: "taunt", chapterId: node.id },
   ];
+}
+
+export function chapterResultScript(node: CampaignNode, won: boolean): StoryScript {
+  return { beats: won ? node.victory : node.defeat, pose: won ? "victory" : "defeat", chapterId: node.id };
 }
 
 /** The ending and the post-credits beat, after the last chapter. */
@@ -180,7 +193,6 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
   if (!dossier?.campaign || !node) return null;
   const campaign = dossier.campaign;
   const complete = campaignDone(save, fighterId);
-  const beats = won ? node.victory : node.defeat;
   // Back to the act whose board dealt the chapter (it moves on by itself once the chapter is won), else Story Mode's home.
   const storyStatus = storyModeStatus();
   const boardAct = storyStatus.awaitingChapter === nodeId ? storyStatus.active?.act as StoryActId | undefined : undefined;
@@ -197,8 +209,8 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
         <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: boardAct ? { act: boardAct } : {} })}>{boardAct ? "Back to the Story Mode board" : "Back to Story Mode"} <span aria-hidden="true">→</span></button>
       </div>
     </div>
-    {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[{ beats, pose: won ? "victory" : "defeat" }]} onDone={() => setScene(null)} />}
-    {scene === "outro" && <StoryScene label={`${campaign.title}: ending`} template={campaign.template} scripts={[{ beats: node.victory, pose: "victory" }, ...campaignOutro(dossier)]} onDone={() => { if (campaign.postCredits) markPostCreditsSeen(campaign.postCredits.id); setScene(null); }} />}
+    {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[chapterResultScript(node, won)]} onDone={() => setScene(null)} />}
+    {scene === "outro" && <StoryScene label={`${campaign.title}: ending`} template={campaign.template} scripts={[chapterResultScript(node, true), ...campaignOutro(dossier)]} onDone={() => { if (campaign.postCredits) markPostCreditsSeen(campaign.postCredits.id); setScene(null); }} />}
     {scene === "retry" && <ChapterLauncher dossier={dossier} node={node} withOpening={false} onClose={() => setScene(null)} />}
   </section>;
 }
