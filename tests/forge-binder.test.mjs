@@ -118,6 +118,24 @@ test("Remove then Undo puts a design back where it was, Forge Five slot and all"
   assert.equal(removeDesign(binder, "NOPE0000").removal, null);
 });
 
+test("with one slot open, Undo, Import and the Forge Five filter never show or play more stars than the open slots", () => {
+  let binder = binderOf(["A", "B", "C"]);
+  const uid = (name) => binder.designs.find((entry) => entry.design.name === name).uid;
+  binder = toggleFive(binder, uid("A"), 1).binder;
+  const { binder: without, removal } = removeDesign(binder, uid("A"));
+  const refilled = toggleFive(without, uid("B"), 1).binder;
+  const undone = restoreDesign(refilled, removal, 1);
+  assert.ok(undone.designs.some((entry) => entry.uid === uid("A")), "the design comes back");
+  assert.deepEqual(undone.five, [uid("B")], "Undo does not push the card now in the slot out of play");
+  assert.deepEqual(restoreDesign(without, removal, 1).five, [uid("A")], "with the slot free it takes it back");
+  const hidden = { ...binder, five: [uid("A"), uid("B"), uid("C")] };
+  assert.deepEqual(arrangeBinder(hidden, "five", "newest", costOf, 1).map((entry) => entry.uid), [uid("A")], "the filter shows the cards that play");
+  let full = binderOf(["P", "Q", "R"], seeded(11));
+  for (const entry of full.designs) full = toggleFive(full, entry.uid, 5).binder;
+  const imported = importBinder(emptyBinder(), JSON.stringify(exportBinder(full, NOW)), { now: NOW, random: seeded(12), slots: 1 });
+  assert.equal(imported.binder.five.length, 1, "a file's Forge Five fills only the open slots");
+});
+
 test("organising: filter by kind or Forge Five, sort by newest, name or Focus cost", () => {
   let binder = emptyBinder();
   const random = seeded(9);

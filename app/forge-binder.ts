@@ -170,13 +170,16 @@ export function removeDesign(binder: Binder, uid: string): { binder: Binder; rem
   return { binder: { ...binder, designs: binder.designs.filter((entry) => entry.uid !== uid), five: binder.five.filter((other) => other !== uid) }, removal };
 }
 
-/** Undo a removal. A uid already back in the binder is left as it is. */
-export function restoreDesign(binder: Binder, { entry, index, fiveIndex }: Removal): Binder {
+/**
+ * Undo a removal. A uid already back in the binder is left as it is. The design takes its Forge Five slot back only
+ * while one of the `slots` open slots is free: Undo never pushes another starred card out of play.
+ */
+export function restoreDesign(binder: Binder, { entry, index, fiveIndex }: Removal, slots = FIVE_MAX): Binder {
   if (binder.designs.some((other) => other.uid === entry.uid)) return binder;
   const designs = [...binder.designs];
   designs.splice(Math.min(index, designs.length), 0, entry);
-  const five = [...binder.five];
-  if (fiveIndex >= 0 && five.length < FIVE_MAX) five.splice(Math.min(fiveIndex, five.length), 0, entry.uid);
+  const five = activeFive(binder, slots);
+  if (fiveIndex >= 0 && five.length < Math.min(slots, FIVE_MAX)) five.splice(Math.min(fiveIndex, five.length), 0, entry.uid);
   return { ...binder, designs, five };
 }
 
@@ -229,9 +232,12 @@ export type BinderFilter = "all" | ForgeKind | "five";
 export const BINDER_SORTS: { id: BinderSort; label: string }[] = [{ id: "newest", label: "Newest" }, { id: "name", label: "Name" }, { id: "cost", label: "Focus cost" }];
 export const BINDER_FILTERS: { id: BinderFilter; label: string }[] = [{ id: "all", label: "All" }, ...FORGE_KINDS.map((kind) => ({ id: kind, label: kind })), { id: "five", label: "★ Forge Five" }];
 
-/** The binder's designs for one filter and sort. `costOf` is the Forge's price (passed in, so this stays pure). */
-export function arrangeBinder(binder: Binder, filter: BinderFilter, sort: BinderSort, costOf: (design: ForgeDesign) => number): BinderEntry[] {
-  const five = new Set(binder.five);
+/**
+ * The binder's designs for one filter and sort. `costOf` is the Forge's price (passed in, so this stays pure). The
+ * Forge Five filter shows the cards in the `slots` open slots: the ones that play.
+ */
+export function arrangeBinder(binder: Binder, filter: BinderFilter, sort: BinderSort, costOf: (design: ForgeDesign) => number, slots = FIVE_MAX): BinderEntry[] {
+  const five = new Set(activeFive(binder, slots));
   const shown = binder.designs.filter((entry) => filter === "all" || (filter === "five" ? five.has(entry.uid) : entry.design.kind === filter));
   if (sort === "name") return [...shown].sort((left, right) => left.design.name.localeCompare(right.design.name) || right.serial - left.serial);
   if (sort === "cost") return [...shown].sort((left, right) => costOf(left.design) - costOf(right.design) || right.serial - left.serial);
@@ -265,9 +271,10 @@ function unknownToThisForge(raw: Partial<ForgeDesign> | undefined): boolean {
 /**
  * Merge a binder file into the binder. Every design is checked against the menu; a design already in the binder is
  * skipped; a uid already taken gets a new one. Imported designs take the next serials, oldest first. When the binder's
- * Forge Five is empty, the file's Forge Five fills it. Throws a player-facing message when the file is not a binder.
+ * Forge Five is empty, the file's Forge Five fills its `slots` open slots. Throws a player-facing message when the
+ * file is not a binder.
  */
-export function importBinder(binder: Binder, text: string, { now, random }: { now: string; random: () => number }): ImportResult {
+export function importBinder(binder: Binder, text: string, { now, random, slots = FIVE_MAX }: { now: string; random: () => number; slots?: number }): ImportResult {
   if (text.length > MAX_FILE_BYTES) throw new Error("That file is too large to be a Forge binder.");
   let file: Partial<BinderFile>;
   try { file = JSON.parse(text); } catch { throw new Error("That file is not a Forge binder."); }
@@ -292,7 +299,7 @@ export function importBinder(binder: Binder, text: string, { now, random }: { no
     added.unshift({ uid, serial: serial++, createdAt: at(raw.createdAt), updatedAt: at(raw.updatedAt), design, origin: "import" });
   }
   const fileFive = (Array.isArray(file.five) ? file.five : []).map((uid) => renamed.get(String(uid))).filter((uid): uid is string => Boolean(uid));
-  const five = binder.five.length ? binder.five : fileFive.slice(0, FIVE_MAX);
+  const five = binder.five.length ? binder.five : fileFive.slice(0, Math.min(slots, FIVE_MAX));
   return { binder: { ...binder, nextSerial: serial, designs: [...added, ...binder.designs], five }, imported: added.length, duplicates, unknown };
 }
 

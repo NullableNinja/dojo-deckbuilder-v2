@@ -301,7 +301,9 @@ export function CardForgePage({ code }: { code?: string }) {
 
   /** Undo a removal: from the Binder page's strip or the toast's button. */
   const undo = (removed: Removal) => {
-    if (persist(restoreDesign(binderNow(), removed))) { say(`${removed.entry.design.name} is back in your binder.`); setRemoval(null); }
+    const restored = restoreDesign(binderNow(), removed, slots.open);
+    const slotTaken = removed.fiveIndex >= 0 && !restored.five.includes(removed.entry.uid);
+    if (persist(restored)) { say(`${removed.entry.design.name} is back in your binder.${slotTaken ? " Its Forge Five slot is taken now; star it again to swap it in." : ""}`); setRemoval(null); }
   };
   const removeSaved = (entry: BinderEntry) => {
     const { binder: next, removal: removed } = removeDesign(binder, entry.uid);
@@ -318,7 +320,7 @@ export function CardForgePage({ code }: { code?: string }) {
   const importFile = async (file: File) => {
     if (file.size > MAX_FILE_BYTES) { toast({ kind: "warning", title: "Not imported", message: "That file is too large to be a Forge binder.", duration: 4200 }); return; }
     try {
-      const result = importBinder(binderNow(), await file.text(), { now: new Date().toISOString(), random: cryptoRandom });
+      const result = importBinder(binderNow(), await file.text(), { now: new Date().toISOString(), random: cryptoRandom, slots: slots.open });
       if (persist(result.binder)) toast({ kind: "stamp", title: "Binder imported", message: importMessage(result), duration: 5200 });
     } catch (error) { toast({ kind: "warning", title: "Not imported", message: error instanceof Error ? error.message : "That file is not a Forge binder.", duration: 4200 }); }
   };

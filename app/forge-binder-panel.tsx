@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { CardFace } from "./card-face";
 import { DetailModal } from "./detail-modal";
 import { BINDER_MATCH, costOf, faceFor, type ForgeDesign } from "./card-forge";
-import { arrangeBinder, BINDER_FILTERS, BINDER_SORTS, fiveEntries, GRID_CHUNK, serialLabel, type Binder, type BinderEntry, type BinderFilter, type BinderSort, type Removal } from "./forge-binder";
+import { activeFive, arrangeBinder, BINDER_FILTERS, BINDER_SORTS, fiveEntries, GRID_CHUNK, serialLabel, type Binder, type BinderEntry, type BinderFilter, type BinderSort, type Removal } from "./forge-binder";
 import { nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
 import { ForgeStarters } from "./forge-rules-panel";
 
@@ -96,8 +96,9 @@ export function ForgeBinderPanel(props: BinderPanelProps) {
   const [sort, setSort] = useState<BinderSort>("newest");
   const [filter, setFilter] = useState<BinderFilter>("all");
   const [shown, setShown] = useState(GRID_CHUNK);
-  const designs = arrangeBinder(binder, filter, sort, costOf);
-  const starred = new Set(binder.five);
+  const designs = arrangeBinder(binder, filter, sort, costOf, slots.open);
+  // A card is starred when it is in an open slot: the cards that play, as the slots above show them.
+  const starred = new Set(activeFive(binder, slots.open));
   const count = binder.designs.length;
   return <section className="forge-binder" aria-labelledby="forge-binder-title">
     <h2 id="forge-binder-title">My binder <small>{count === 1 ? "1 design" : `${count} designs`}</small></h2>

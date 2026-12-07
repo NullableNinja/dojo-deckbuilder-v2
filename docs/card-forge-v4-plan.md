@@ -278,9 +278,14 @@ The owner asked: "Maybe we only have 1 slot initially and your level opens up ad
   the switch is on Step 3's Table tab.
 - **The Ladder.** A run copies the Forge Five when it starts (`run.forge`); every bout, fought or auto-battled, uses that
   copy; the Kit lists "Forge Five on this run"; the bout story names forged cards from the copy.
-- **Not done in M1:** the Market tile on the mat draws a forged card as a plain printed-card frame (name, rules, cost),
-  not its forged face with the scene; and the phone mat's Market desk was not opened in the walkthrough (the saved
-  table and the engine tests show the card in the opening row). Both belong with the full game-mat phase.
+- **Not done in M1:** the desktop Acquisition Desk draws a forged card as a plain printed-card frame (name, rules,
+  cost), not its forged face with the scene. The phone mat's Market sheet already shows the forged face (checked in the
+  M1 review, light and dark). The desktop tile belongs with the full game-mat phase.
+- **M1 review.** Undo, Import and the binder grid now respect the open slots: Undo after Remove takes the Forge Five slot
+  back only while one is free (it never pushes the card now in that slot out of play, and says so), an imported file's
+  Forge Five fills only the open slots, and the grid's ★ and the "★ Forge Five" filter show only the cards in open
+  slots, the ones that play. Checked in the browser: the Play switch off gives a Quick Duel with no forged cards, on
+  gives one in the Market; the Daily Bout gets none; the slot rewards show on the level track.
 
 ### Scorecard movement in M1
 
