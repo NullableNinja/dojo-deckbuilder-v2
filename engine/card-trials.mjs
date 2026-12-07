@@ -186,6 +186,19 @@ function sceneCombo(game, program) {
   return combos.find((card) => !exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) ?? null;
 }
 
+/**
+ * A Location that reads "a Flow Attack" (Flow at play) needs one, which only a few cards give (a Combo's "your next
+ * Attack this Yell gains Flow"). Its trial stages that the same way: once in each of seat 0's Yells, its next Attack
+ * gains Flow, as if such a card had been played earlier this Yell.
+ */
+const readsFlowAtPlay = (program) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "attackHasFlowAtPlay"));
+function stageFlowAttack(game, staged) {
+  const key = `flow:${game.round}:${game.turns}`;
+  if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
+  staged.add(key);
+  game.players[0].nextAttackFlow = true;
+}
+
 /** The staged Location acted on an event during the last decision (engine event "scene-effect"). */
 const sceneActed = (game, since, card) => game.events.slice(since).some((event) => event.type === "scene-effect" && event.location === card.catalogId);
 
@@ -198,6 +211,7 @@ export function trialMatch(createGame, card, seed) {
   const result = { seed, plays: 0, steps: 0, finished: false, error: null, invariant: null, stuck: null };
   const combo = card.subtype === "Learned Combo" ? card : card.cardType === "Location" ? sceneCombo(game, game.program?.(card)) : null;
   const reads = card.subtype === "Learned Combo" || card.cardType === "Location" ? exhaustedItemReads(game.program?.(card)) : [];
+  const flow = card.cardType === "Location" && readsFlowAtPlay(game.program?.(card));
   const staged = new Set();
   try {
     for (; result.steps < STEP_BUDGET && game.winner === null; result.steps += 1) {
@@ -209,6 +223,7 @@ export function trialMatch(createGame, card, seed) {
       const eventsBefore = game.events.length;
       if (combo) refillMomentum(game, combo);
       if (reads.length) stageExhaustedItem(game, staged, reads);
+      if (flow) stageFlowAttack(game, staged);
       if (card.subtype === "Learned Combo") stageComboNeeds(game, staged, game.program(card), card);
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }

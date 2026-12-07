@@ -209,7 +209,10 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-change": return `Scene Change: ${placeName(event)}.`;
       case "location-used": return `${name(event.player)} ${verb(event.player, "use", "uses")} the scene: ${placeName(event)}.`;
       case "scene-exit-requested": return "The scene is wrapping up: it changes once this action is done.";
-      case "scene-state": return sceneStateLine(placeName(event), event.value);
+      case "scene-state": return sceneStateLine(placeName(event), event.value, event.key);
+      // A choice each player made for the scene, revealed together ("each player secretly chooses a zone").
+      case "scene-choices": return sceneChoicesLine(placeName(event), event.values, name);
+      case "scene-collected": return Array.isArray(event.values) ? `${placeName(event)}: Hits so far in ${event.values.join(", ")}.` : null;
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
@@ -246,12 +249,21 @@ function restrictionLine(source: string, who: string, actions: unknown): string 
   return stopped.length ? `${source}: ${who} cannot ${stopped.join(" or ")}.` : null;
 }
 
+/** Each player's revealed scene choice, in seat order ("you chose Low; Kenji chose High"). */
+function sceneChoicesLine(place: string, values: unknown, name: (seat: unknown) => string): string | null {
+  if (!values || typeof values !== "object") return null;
+  const picks = Object.entries(values as Record<string, unknown>).map(([seat, value]) => `${name(Number(seat))} chose ${String(value)}`);
+  return picks.length ? `${place}: ${picks.join("; ")}.` : null;
+}
+
 /** Revealed cards by name ("Center Guard, Basic Jab"), or an empty hand. */
 function revealedList(names: string[]): string { return names.length ? names.join(", ") : "an empty hand"; }
 
-/** A Location's scene value as the log reads it: a marked zone ("Mark Mid") or the zone markers still here. */
-function sceneStateLine(place: string, value: unknown): string | null {
+/** A Location's scene value as the log reads it: a marked zone ("Mark Mid"), the zone markers still here, or how many of
+ * its counters are left ("the puddle"). */
+function sceneStateLine(place: string, value: unknown, key?: unknown): string | null {
   if (typeof value === "string") return `${place}: the mark is on ${value}.`;
+  if (typeof value === "number") return `${place}: ${value ? `${value} ${String(key ?? "counter")} here` : `the ${String(key ?? "counter")} is used up`}.`;
   if (!Array.isArray(value)) return null;
   return value.length ? `${place}: markers still here: ${value.join(", ")}.` : `${place}: the last marker is taken.`;
 }
@@ -269,7 +281,7 @@ const CHOICE_TITLE: Record<string, string> = {
   "card-movement": "Choose a card", "cycle-discard-draw": "Discard to draw?", "deck-look": "Choose from the revealed cards",
   "discard-or-destroy": "Discard or destroy", "equipment-toggle": "Choose Equipment", "hit-choice": "Choose the hit effect",
   "incoming-attack-choice": "Answer the incoming Attack", "zone-choice": "Choose a zone", structured: "Resolve the printed effect",
-  "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?",
+  "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?", "sp-costed-purchase": "Pay for the purchase",
 };
 
 /** The option prefixes of a window's answers that are not a hand card, with the kicker each is shown under. */

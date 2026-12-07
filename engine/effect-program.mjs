@@ -78,7 +78,18 @@ const EQUIPMENT_TYPES = ["Weapon", "Gear", "Armor"];
 const SCENE_CHOICES = {
   markEventAttack: (op) => !only(op.options, ["kind", "key"]).length && typeof op.options.key === "string",
   attackSequence: (op) => !only(op.options, ["kind", "key", "match", "mark"]).length && typeof op.options.key === "string" && typeof op.options.mark === "string" && Array.isArray(op.options.match) && op.options.match.length > 0 && op.options.match.every(isZoneName),
-  sceneState: (op) => !only(op.options, ["kind", "key", "value"]).length && op.target === "source" && typeof op.options.key === "string" && (isZoneName(op.options.value) || (Array.isArray(op.options.value) && op.options.value.every(isZoneName))),
+  sceneState: (op) => !only(op.options, ["kind", "key", "value"]).length && op.target === "source" && typeof op.options.key === "string" && (isZoneName(op.options.value) || (Array.isArray(op.options.value) && op.options.value.every(isZoneName)) || (Number.isInteger(op.options.value) && op.options.value >= 0)),
+  // Wave 5 of the card unlocks: a scene counter spent as a payment, a zone each player keeps for this scene entry (shown
+  // once everyone has chosen), zones collected toward an exit, a Defense offered back to its deck top, and a Market price paid
+  // partly with a discarded card.
+  spendSceneCounter: (op) => !only(op.options, ["kind", "key", "amount"]).length && op.target === "source" && typeof op.options.key === "string" && Number.isInteger(op.options.amount) && op.options.amount > 0,
+  playerSceneZone: (op) => !only(op.options, ["kind", "key", "zones"]).length && (op.target ?? "self") === "self" && typeof op.options.key === "string" && Array.isArray(op.options.zones) && op.options.zones.length > 1 && op.options.zones.every(isZoneName),
+  collectSceneZone: (op) => !only(op.options, ["kind", "key", "required"]).length && op.target === "source" && typeof op.options.key === "string" && Array.isArray(op.options.required) && op.options.required.length > 0 && op.options.required.every(isZoneName),
+  replaceDefenseDiscard: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self" && Array.isArray(op.then) && op.then.length > 0,
+  afterEventConsumable: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self" && Array.isArray(op.then) && op.then.length > 0,
+  ignoreStrikeArmor: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self",
+  costedPurchaseDiscount: (op) => !only(op.options, ["kind", "amount", "floor", "bind", "discard"]).length && (op.target ?? "self") === "self" && Number.isInteger(op.options.amount) && op.options.amount > 0
+    && Number.isInteger(op.options.floor) && op.options.floor >= 0 && typeof op.options.bind === "string" && typeof op.options.discard?.type === "string" && op.options.discard.amount === 1 && !only(op.options.discard, ["type", "amount"]).length,
   advanceSceneCycle: (op) => !only(op.options, ["kind", "key", "cycle"]).length && op.target === "source" && Array.isArray(op.options.cycle) && op.options.cycle.length > 1 && op.options.cycle.every(isZoneName),
   claimZoneMarker: (op) => !only(op.options, ["kind", "key"]).length && op.target === "source" && typeof op.options.key === "string",
   sceneSpeed: (op) => !only(op.options, ["kind", "amount"]).length && Number.isInteger(op.options.amount) && (op.target ?? "self") === "self",
@@ -182,6 +193,24 @@ const CONDITION_FIELDS = {
   targetZoneHasEquippedArmor: ["value"],
   activeHasArmorCoveringIncomingZone: ["value"],
   attackZoneEqualsSceneState: ["value"],
+  // "A Flow Attack" here: the event's Attack had Flow as it was played (its printed Flow, or Flow given to it before its
+  // declaration); a Location's own Flow does not count (decision 237). "Has" at declaration, "had" once it resolved.
+  attackHasFlowAtPlay: ["value"],
+  attackHadFlowAtPlay: ["value"],
+  // The event strike is the first that actually Hit for its Attack card; the event's target is still conscious; the
+  // event's defender (the block event's actor) has a status as the strike's result is known.
+  firstActualHitOfThisAttack: ["value"],
+  eventTargetStillConscious: ["value"],
+  defenderHasStatusAtResult: ["value"],
+  // The junkDestroyed event destroyed at least one card; the event's Attack is in the zone this player chose for the
+  // scene (a per-player scene value).
+  actualJunkDestroyed: ["value"],
+  attackZoneEqualsBinding: ["value"],
+  // The event's Attack paid a Location to ignore all matching Armor DEF on its strike, and how much DEF that ignored.
+  paidArmorInspection: ["value"],
+  ignoredArmorAtLeast: ["value"],
+  // The event's Consumable use passed its legality check and its costs can be paid (heard before it is committed).
+  consumableLegallyPreflighted: ["value"],
   attackerFasterAtDeclaration: ["value"],
   // Speeds as the event's Attack was declared (recorded then): the actor slower than its target, the defender faster
   // than its attacker, and the two tied.
@@ -253,6 +282,8 @@ const CONDITION_FIELDS = {
  *   afterAttack         the whole Attack has resolved (its attacker's event)
  *   attackResolved      the combat has fully resolved: the Attack, and any Reversal it led to (decision 237: "after a
  *                       combat fully resolves" waits for that Reversal); the original attacker's event
+ *   consumableUseCommit a legal Consumable use is about to be committed in its player's own Yell (the event's card);
+ *                       the use waits for any question this asks, then resolves
  *   consumableResolve   a Consumable use has resolved (the event's card); also printed "consumableResolved"
  *   consumableReturned  a used Consumable has returned to the Supply (the event's card; the player who used it)
  *   purchasePrice       a Market purchase's price is being worked out (scenePurchaseDiscounts reads the discounts),
@@ -262,7 +293,7 @@ const CONDITION_FIELDS = {
  *   equipmentReadied    an exhausted equipped item was readied by an effect (the event's card)
  *   comboComplete       a Learned Combo's whole payoff has resolved (its Attack included); heard once it is over
  */
-export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "purchasePrice", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableResolve", "consumableReturned", "equipmentEquip", "equipmentExhaust", "equipmentReadied", "comboComplete"]);
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "purchasePrice", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableUseCommit", "consumableResolve", "consumableReturned", "equipmentEquip", "equipmentExhaust", "equipmentReadied", "comboComplete"]);
 /** One event printed under two names: "after a Consumable use resolves" (consumableResolve, consumableResolved). */
 const LOCATION_EVENT_NAMES = { consumableResolved: "consumableResolve" };
 const KNOWN_LOCATION_EVENTS = new Set([...LOCATION_EVENTS, ...Object.keys(LOCATION_EVENT_NAMES)]);
@@ -436,6 +467,15 @@ export function conditionsPass(run, conditions = []) {
       case "targetZoneHasEquippedArmor": return compare(host.armorCovers(eventTargetId(run), ctx.zone ?? null), condition);
       case "activeHasArmorCoveringIncomingZone": return compare(host.armorCovers(run.actorId, ctx.zone ?? null), condition);
       case "attackZoneEqualsSceneState": return Boolean(ctx.zone) && ctx.zone === host.sceneState(condition.value);
+      case "attackHasFlowAtPlay": case "attackHadFlowAtPlay": return compare(host.eventAttackFlowAtPlay(run), condition);
+      case "firstActualHitOfThisAttack": return compare(Boolean(ctx.firstActualHit), condition);
+      case "eventTargetStillConscious": return compare(host.hp(eventTargetId(run)) > 0, condition);
+      case "defenderHasStatusAtResult": return ctx.role === "defender" && host.statusStacks(run.actorId, condition.value) > 0;
+      case "actualJunkDestroyed": return compare((Number(ctx.junkCount) || 0) > 0, condition);
+      case "attackZoneEqualsBinding": return Boolean(ctx.zone) && ctx.zone === host.playerSceneValue(run.actorId, condition.value);
+      case "paidArmorInspection": return compare(host.strikeIgnoresAllArmor(run), condition);
+      case "consumableLegallyPreflighted": return compare(Boolean(ctx.consumableLegal), condition);
+      case "ignoredArmorAtLeast": return host.strikeIgnoredArmor(run) >= condition.value;
       case "attackerFasterAtDeclaration": return compare(host.speed(run.actorId) > host.speed(eventTargetId(run)), condition);
       case "actorSlowerThanTargetAtDeclaration": return compare(declaredSpeed(run, run.actorId) < declaredSpeed(run, eventTargetId(run)), condition);
       case "defenderFasterAtDeclaration": return compare(ctx.role === "defender" && declaredSpeed(run, run.actorId) > declaredSpeed(run, eventTargetId(run)), condition);
@@ -805,7 +845,8 @@ const ACTION_RULES = {
     if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`);
   },
   // cap "stageMaxHP": a Boss's Max HP is its stage's, so healing capped at Max HP (as always) is capped there.
-  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "consciousOriginalSourceOnly", "maxHP", "nativeEffect", "revive", "cap"]); if (op.options?.revive === true) reasons.push("heal revive"); if (op.options?.cap !== undefined && op.options.cap !== "stageMaxHP") reasons.push(`heal cap ${op.options.cap}`); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
+  // chooseFrom "ownConsciousActiveOrBench": one conscious fighter the player controls, active or benched, chosen then.
+  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "consciousOriginalSourceOnly", "maxHP", "nativeEffect", "revive", "cap", "chooseFrom"]); if (op.options?.chooseFrom !== undefined && op.options.chooseFrom !== "ownConsciousActiveOrBench") reasons.push(`heal chooseFrom ${op.options.chooseFrom}`); if (op.options?.revive === true) reasons.push("heal revive"); if (op.options?.cap !== undefined && op.options.cap !== "stageMaxHP") reasons.push(`heal cap ${op.options.cap}`); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
     // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
     // mustRemainConscious: as a cost it needs more HP than it takes (as every HP cost here already does).
@@ -847,8 +888,10 @@ const ACTION_RULES = {
     if (!FIGHTER_TARGETS.has(op.target ?? "self") && !sourceThisStrike) reasons.push(`modifyGuard target ${op.target}`);
   },
   piercing: (op, reasons) => {
-    const extra = only(op.options, ["nativeEffect", "strike", "check"]);
+    // scope "eventAttackFirstStrike": a Location's Piercing for the Attack whose declaration it heard (its first strike).
+    const extra = only(op.options, ["nativeEffect", "strike", "check", "scope"]);
     if (extra.length) reasons.push(`piercing option ${extra.join(", ")}`);
+    if (op.options?.scope !== undefined && op.options.scope !== "eventAttackFirstStrike") reasons.push(`piercing scope ${op.options.scope}`);
     if (op.options?.check !== undefined && op.options.check !== FINAL_CHECK) reasons.push(`piercing check ${op.options.check}`);
     if (op.options?.strike && op.options.strike !== "first") reasons.push(`piercing strike ${op.options.strike}`);
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("piercing amount");
@@ -874,7 +917,9 @@ const ACTION_RULES = {
     if (op.options?.chooseExactlyOneIfAvailable !== undefined && (op.options.chooseExactlyOneIfAvailable !== true || op.options.choose?.max !== 1)) reasons.push("inspect chooseExactlyOneIfAvailable shape");
     if (extra.length) reasons.push(`inspect option ${extra.join(", ")}`);
     // "Put 1 back on top and the rest on the bottom": exactly one kept on top, the rest to the bottom, nothing taken.
-    if (op.options?.chooseTop !== undefined && (op.options.chooseTop !== 1 || op.options.choose || remainderOf(op.options.remainder).destination !== "deckBottom")) reasons.push("inspect chooseTop shape");
+    // "Return up to 1 to the top": { min: 0, max: 1 }.
+    const keepOnTop = op.options?.chooseTop === 1 || JSON.stringify(op.options?.chooseTop) === '{"min":0,"max":1}';
+    if (op.options?.chooseTop !== undefined && (!keepOnTop || op.options.choose || remainderOf(op.options.remainder).destination !== "deckBottom")) reasons.push("inspect chooseTop shape");
     const choose = op.options?.choose;
     // distinctInstances: never the same card twice (a pick is always of distinct cards); distinctBy "actualCardType":
     // at most one card of each actual type (a starter counts by its playable function).
@@ -1269,7 +1314,8 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense", "revealFromHand", "moveDiscardCard", "discardChosenEquipmentAsCost"].includes(op.options?.operation);
+  // A hand card set aside as a payment ("set aside 1 Attack from hand"), and a scene counter spent ("spend the puddle").
+  const itemCost = op.action === "choice" && (["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense", "revealFromHand", "moveDiscardCard", "discardChosenEquipmentAsCost", "setHandCardAside"].includes(op.options?.operation) || op.options?.kind === "spendSceneCounter");
   const focusCost = op.action === "gainFocus" && op.amount < 0 && isFocusPayment(op);
   if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource", "applyStatus"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
   // What a Learned Combo does with the cards, counts and statuses it chose (engine/combo-programs.mjs).
@@ -1438,6 +1484,8 @@ function payable(run, op) {
       if (op.options?.operation === "revealFromHand") return handOfType(run, op.options.type).length >= op.options.amount;
       if (op.options?.operation === "moveDiscardCard") return run.host.cards(run.actorId, "discard").some((card) => isType(card, op.options.type));
       if (op.options?.operation === "discardChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
+      if (op.options?.operation === "setHandCardAside") return run.host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && (!op.options.type || isType(card, op.options.type)));
+      if (op.options?.kind === "spendSceneCounter") return run.host.sceneCounter(op.options.key) >= op.options.amount;
       return false;
     default: return false;
   }
@@ -1611,13 +1659,13 @@ function drain(run, queue) {
       // a scene event's (which event, how many Junk), so a Location's later effects still answer the same event.
       // (A Learned Combo answering a strike's Defense window keeps that window: the Defense it commits answers it.)
       const strike = Object.fromEntries(["zone", "damage", "role", "blocked", "locationEvent", "junkCount", "defenseWindow"].filter((key) => run.ctx?.[key] !== undefined).map((key) => [key, run.ctx[key]]));
-      // Which Attack it answers (a change to that strike still lands once the choice is answered).
-      if (run.ctx?.attackCard?.instanceId) strike.attackCardId = run.ctx.attackCard.instanceId;
-      // The cards of the event it answers (the resolved Attack, the Defense that Blocked), by instance.
-      if (run.ctx?.resolvedCard?.instanceId) strike.resolvedCardId = run.ctx.resolvedCard.instanceId;
-      if (run.ctx?.defenseCard?.instanceId) strike.defenseCardId = run.ctx.defenseCard.instanceId;
-      // The card of a scene event (the card just bought), by instance.
-      if (run.ctx?.eventCard?.instanceId) strike.eventCardId = run.ctx.eventCard.instanceId;
+      // Which Attack it answers (a change to that strike still lands once the choice is answered), the cards of the event
+      // it answers (the resolved Attack, the Defense that Blocked) and the card of a scene event (the card just bought),
+      // by instance; a run resumed from an earlier answer already holds them by instance, and a second question keeps them.
+      for (const field of ["attackCard", "resolvedCard", "defenseCard", "eventCard"]) {
+        const id = run.ctx?.[field]?.instanceId ?? run.ctx?.[`${field}Id`];
+        if (id) strike[`${field}Id`] = id;
+      }
       return { done: false, performed: run.performed ?? 0, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
     }
   }
@@ -2324,7 +2372,13 @@ function step(run, task, queue) {
         break;
       }
       if (op.options?.kind === "sceneChange") { host.requestSceneChange(run); break; }
-      if (SCENE_CHOICES[op.options?.kind]) { if (sceneChoiceStep(run, op) && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child }))); break; }
+      if (SCENE_CHOICES[op.options?.kind]) {
+        const done = sceneChoiceStep(run, op, task);
+        if (done === PENDING) return PENDING;
+        if (done === null) return null; // nothing happened: its limit is not spent
+        if (done && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
+        break;
+      }
       if (op.options?.operation === "revealFromHand") {
         const candidates = handOfType(run, op.options.type);
         if (candidates.length < op.options.amount) return null;
@@ -2397,7 +2451,19 @@ function step(run, task, queue) {
     }
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
-    case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false || op.options?.consciousOriginalSourceOnly)) host.heal(run.actorId, amount); break;
+    case "heal": {
+      // "Recover N HP on one conscious active or benched fighter you control": asked only when there is more than one.
+      if (op.options?.chooseFrom === "ownConsciousActiveOrBench") {
+        const fighters = host.ownConsciousFighters(run.actorId);
+        if (!fighters.length) return null;
+        const picked = fighters.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: `Recover ${amount} HP on which fighter?`, options: fighters.map((fighter, index) => ({ index, label: fighter.name })) });
+        if (picked === PENDING) return PENDING;
+        host.healOwnFighter(run.actorId, (fighters[picked] ?? fighters[0]).key, amount);
+        break;
+      }
+      if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false || op.options?.consciousOriginalSourceOnly)) host.heal(run.actorId, amount);
+      break;
+    }
     case "loseHP": {
       if (missesRecordedFighter(run, op) || !wholeAttackOnce(run, op)) return null;
       // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
@@ -2423,7 +2489,7 @@ function step(run, task, queue) {
       break;
     }
     case "modifyGuard": host.modifyGuard(run, op, amount); break;
-    case "piercing": host.piercing(run, amount); break;
+    case "piercing": host.piercing(run, amount, STRIKE_SCOPES[op.options?.scope]); break;
     case "grantFlow": host.grantFlow(run, op.options?.scope); break;
     case "exhaustSource": if (!host.exhaustSource(run)) return null; break;
     case "destroySource": host.destroySource(run); break;
@@ -2484,7 +2550,8 @@ function step(run, task, queue) {
       const seen = task.looked;
       if (options.chooseTop) {
         if (!seen.length) break;
-        const top = seen.length === 1 ? [seen[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Put 1 back on top (the rest go to the bottom)", min: 1, max: 1, cards: seen.map((card) => card.instanceId) });
+        const keep = options.chooseTop === 1 ? { min: 1, max: 1 } : options.chooseTop;
+        const top = seen.length === 1 && keep.min === 1 ? [seen[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: keep.min ? "Put 1 back on top (the rest go to the bottom)" : "You may put 1 back on top (the rest go to the bottom)", min: keep.min, max: keep.max, cards: seen.map((card) => card.instanceId) });
         if (top === PENDING) return PENDING;
         host.settleLook(run.actorId, seen.map((card) => card.instanceId), [], { destination: "splitTopBottom", top: [].concat(top).slice(0, 1) });
         break;
@@ -2581,13 +2648,17 @@ export function scenePurchaseDiscounts(run, program, card) {
     if (!op || !conditionsPass(run, op.conditions) || !limitOpen(run, op)) return [];
     if (op.action === "conditional" && !op.options?.procedure) return reach(op.then);
     if (op.action === "choice" && op.options?.kind === "purchaseDiscount" && (!op.options.type || isType(card, op.options.type))) return [{ amount: op.options.amount, floor: op.options.floor, bind: op.options.bind ?? null }];
+    // A price paid partly with a discarded hand card: offered with the purchase, never taken on its own.
+    // `payers`: the hand cards that could be discarded for it.
+    if (op.action === "choice" && op.options?.kind === "costedPurchaseDiscount") return [{ amount: op.options.amount, floor: op.options.floor, bind: op.options.bind, discard: { ...op.options.discard }, payers: handOfType(run, op.options.discard.type) }];
     return [];
   });
   return reach(program);
 }
 
-/** A scene choice (SCENE_CHOICES); true when its follow-up (`then`) runs. */
-function sceneChoiceStep(run, op) {
+/** A scene choice (SCENE_CHOICES): true when its follow-up (`then`) runs now, false when it does not (or the host runs it
+ * later), null when nothing happened (its limit is not spent), PENDING while it waits for an answer. */
+function sceneChoiceStep(run, op, task) {
   const { host } = run;
   const options = op.options;
   switch (options.kind) {
@@ -2599,6 +2670,21 @@ function sceneChoiceStep(run, op) {
       return complete && host.markEventAttack(run, options.mark);
     }
     case "sceneState": host.setSceneState(run, options.key, options.value); return true;
+    case "spendSceneCounter": return host.spendSceneCounter(run, options.key, options.amount);
+    case "playerSceneZone": {
+      const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Secretly choose a zone (revealed once everyone has chosen)", options: options.zones.map((zone, index) => ({ index, label: zone })) });
+      if (picked === PENDING) return PENDING;
+      host.setPlayerSceneValue(run, options.key, options.zones[picked] ?? options.zones[0]);
+      return true;
+    }
+    case "collectSceneZone": host.collectSceneZone(run, options.key, options.required); return true;
+    case "ignoreStrikeArmor": return host.adjustStrike(run, { ignoreAllArmor: true }) ? true : null;
+    // The follow-up waits for the event's Consumable use to resolve (the host runs it then).
+    case "afterEventConsumable": return host.afterEventConsumable(run, [].concat(op.then)) ? false : null;
+    // The follow-up waits for the actual top-deck (the host runs it then).
+    case "replaceDefenseDiscard": return host.offerDefenseTopdeck(run, [].concat(op.then)) ? false : null;
+    // Heard again by the completed purchase: spent only when that purchase used it (its price was worked out with it).
+    case "costedPurchaseDiscount": return (run.ctx.sceneDiscounts ?? []).includes(options.bind) ? true : null;
     case "advanceSceneCycle": host.advanceSceneCycle(run, options.key, options.cycle); return true;
     case "claimZoneMarker": return host.claimZoneMarker(run, options.key);
     case "sceneSpeed": host.sceneSpeed(run, options.amount); return true;

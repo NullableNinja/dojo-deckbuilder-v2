@@ -714,6 +714,7 @@ export class SecondPrintingGame extends Game {
       // "After the strike resolves" on a Defense a Learned Combo committed.
       if (defenseCard && comboDefense) this.applyComboRiders(defender, defenseCard, "afterResolve", { opponent: attacker, attackCard: card, damage: result.damage, zone: landed?.zone ?? null, blocked: result.damage === 0 }, {});
       this.sceneStrikeResolved(attacker, defender, card, landed, options.reversal);
+      this.offerDefenseTopdecks(defenseCard);
       if (result && Number.isFinite(result.damage)) this.strikeMomentum(attacker, defender, result.damage, comboRoot, comboDefense);
       if (comboRoot) this.withholdComboFocus(attacker, focusBefore);
       else if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
@@ -855,13 +856,62 @@ export class SecondPrintingGame extends Game {
     return returned;
   }
 
+  /**
+   * A Consumable use in its player's own Yell is heard before it is committed (consumableUseCommit, with whether the use
+   * is legal and payable); a question that raises (a Location's "you may discard 1 Attack") is answered first, and the use
+   * resolves once nothing is waiting (resumeDeferredUse).
+   */
+  playCard(player, card, options = {}) {
+    if (card?.subtype === "Consumable" && !options.commitHeard && player.id === this.activePlayer && this.phase === "Yell" && this.sceneHears("consumableUseCommit")) {
+      this.locationEvent("consumableUseCommit", player, { eventCard: card, consumableLegal: this.consumableUseLegal(player, card) });
+      if (this.pendingChoice) { this.sp().deferredUse = { playerId: player.id, cardId: card.instanceId, options }; return true; }
+    }
+    return super.playCard(player, card, options);
+  }
+
+  /** Whether the current Location's program answers this scene event at all. */
+  sceneHears(event) {
+    const program = this.program(this.currentLocation);
+    const hears = (ops) => [].concat(ops ?? []).some((op) => (op?.conditions ?? []).some((condition) => condition.kind === "locationEvent" && condition.value === event) || hears(op?.then));
+    return Boolean(program) && hears(program);
+  }
+
+  /** A legal Consumable play now, its printed costs payable (the play-card action the table offers). */
+  consumableUseLegal(player, card) { return this.getLegalActions(player.id).some((action) => action.type === "play-card" && action.cardId === card.instanceId); }
+
+  /** The Consumable use that waited for a question its commit raised: resolved once nothing is waiting. */
+  resumeDeferredUse() {
+    const deferred = this.sp().deferredUse;
+    if (!deferred || this.pendingChoice) return;
+    delete this.sp().deferredUse;
+    const player = this.players[deferred.playerId];
+    const card = player?.hand.find((entry) => entry.instanceId === deferred.cardId);
+    if (card) super.playCard(player, card, { ...deferred.options, commitHeard: true });
+  }
+
   /** A Consumable use that resolved is a scene event too, and so is an equip (with the Hands it found and left free). */
   resolvePlayedCard(player, card, options = {}) {
     const freeHandsBefore = this.freeHands(player);
     const result = super.resolvePlayedCard(player, card, options);
+    if (card?.subtype === "Consumable") this.runAfterConsumable(player, card, result !== null);
     if (result !== null && card?.subtype === "Consumable") this.locationEvent("consumableResolve", player, { eventCard: card, consumableUsed: true });
     if (result !== null && player.equipment.includes(card)) this.locationEvent("equipmentEquip", player, { eventCard: card, freeHandsBefore, freeHandsAfter: this.freeHands(player) });
     return result;
+  }
+
+  /** What waited for this Consumable use to resolve ("after that Consumable resolves"): run now, as the player that set
+   * it up; a cancelled use gives nothing. */
+  runAfterConsumable(player, card, resolved) {
+    const waiting = (this.sp().afterConsumable ?? []).filter((entry) => entry.cardId === card.instanceId);
+    if (!waiting.length) return;
+    this.sp().afterConsumable = this.sp().afterConsumable.filter((entry) => !waiting.includes(entry));
+    if (!resolved) return;
+    for (const entry of waiting) {
+      const owner = this.players[entry.playerId];
+      const source = { instanceId: entry.sourceId, catalogId: entry.catalogId };
+      const outcome = runOps({ ...this.runFor(owner, source, "passive", this.sceneContext(owner, source, "consumableResolve", { eventCard: card })), catalogId: entry.catalogId }, entry.ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
   }
 
   /** The Hands of this player's active fighter that no equipped card occupies. */
@@ -907,7 +957,10 @@ export class SecondPrintingGame extends Game {
     let { price } = plan;
     const used = [];
     const savings = [];
+    // A price paid partly with a discarded card counts only for the purchase that pays it (costedPurchase).
+    const paying = this.sp().costedPurchase;
     for (const discount of scenePurchaseDiscounts(run, program, card)) {
+      if (discount.discard && !(paying?.cardId === card.instanceId && paying.bind === discount.bind)) continue;
       if (price <= discount.floor) continue;
       const lowered = Math.max(discount.floor, price - discount.amount);
       used.push(discount.bind);
@@ -946,7 +999,70 @@ export class SecondPrintingGame extends Game {
     this.emit({ type: "purchase-surcharge", player: playerId, card: catalogId, amount });
   }
 
+  /**
+   * "Discard 1 Attack from hand as part of a Market purchase to reduce its price by 2, minimum 1": each such price the
+   * current Location offers for this card now, with the hand cards that can pay it. Only a price lower than the
+   * ordinary one is offered.
+   */
+  costedPurchaseOffers(player, card) {
+    const location = this.currentLocation;
+    const program = this.program(location);
+    if (!program || !card || !this.market.includes(card)) return [];
+    const run = this.runFor(player, location, "passive", this.sceneContext(player, location, "purchasePrice", { eventCard: card }));
+    const ordinary = this.purchasePlan(player, card).price;
+    return scenePurchaseDiscounts(run, program, card).filter((discount) => discount.discard).flatMap((discount) => {
+      const payers = discount.payers;
+      if (payers.length < discount.discard.amount) return [];
+      const price = this.withCostedPurchase(card, discount.bind, () => this.purchasePlan(player, card).price);
+      return price < ordinary ? [{ bind: discount.bind, price, payers }] : [];
+    });
+  }
+
+  /** `work` with the purchase of `card` paying the named costed discount. */
+  withCostedPurchase(card, bind, work) {
+    const before = this.sp().costedPurchase;
+    this.sp().costedPurchase = { cardId: card.instanceId, bind };
+    try { return work(); } finally { this.sp().costedPurchase = before; }
+  }
+
+  /** The lowest price this player could pay for the card now (a costed Location discount included). */
+  purchaseCost(player, card) {
+    const ordinary = super.purchaseCost(player, card);
+    return Math.min(ordinary, ...this.costedPurchaseOffers(player, card).map((offer) => offer.price));
+  }
+
+  /** A purchase with a costed Location discount on offer asks how it is paid before it completes: discard a card for the
+   * lower price, or pay the ordinary price (offered only when affordable). Nothing is paid until the answer. */
   buy(player, card) {
+    const offers = this.sp().costedPurchase ? [] : this.costedPurchaseOffers(player, card).filter((offer) => offer.price <= player.focus);
+    if (!offers.length) return this.completePurchase(player, card);
+    const ordinary = this.purchasePlan(player, card).price;
+    const options = [
+      // Each payment names the card it discards (the mat shows that card on its button).
+      ...offers.flatMap((offer) => offer.payers.map((payer) => ({ id: `${offer.bind}|${payer.instanceId}`, cardId: payer.instanceId, label: `Discard ${payer.name}: pay ${offer.price} Focus` }))),
+      ...(ordinary <= player.focus ? [{ id: "ordinary", label: `Pay ${ordinary} Focus` }] : []),
+    ];
+    const asker = this.currentLocation?.name;
+    return this.offerChoice({ kind: "sp-costed-purchase", playerId: player.id, cardId: card.instanceId, prompt: `${asker ? `${asker}: ` : ""}How do you pay for ${card.name}?`, options });
+  }
+
+  /** The answer to a costed purchase: the card is discarded and the Focus paid together, then the card is bought. */
+  resolveCostedPurchase(pending, selected) {
+    const player = this.players[pending.playerId];
+    const card = this.market.find((entry) => entry.instanceId === pending.cardId);
+    if (!card) return true;
+    if (selected === "ordinary") return this.withCostedPurchase(card, null, () => this.completePurchase(player, card)) || true;
+    const [bind, payerId] = String(selected).split("|");
+    const payer = player.hand.find((entry) => entry.instanceId === payerId);
+    if (!payer) return true;
+    return this.withCostedPurchase(card, bind, () => {
+      if (this.purchasePlan(player, card).price > player.focus) return true;
+      this.discardCard(player, payer);
+      return this.completePurchase(player, card) || true;
+    });
+  }
+
+  completePurchase(player, card) {
     const plan = this.purchasePlan(player, card);
     const bought = super.buy(player, card);
     if (bought && plan.spDiscount) this.sp().discounts = this.sp().discounts.filter((entry) => entry !== plan.spDiscount);
@@ -1029,10 +1145,18 @@ export class SecondPrintingGame extends Game {
   /** The Attack is declared: the Location hears it with its target bound. */
   sceneAttackDeclared(attacker, defender, card, zone, reversal) {
     if (!this.currentLocation) return null;
-    const record = { attackerId: attacker.id, targetId: defender.id, zone: zone ?? null, power: 0, flow: false, marks: [], speeds: { [attacker.id]: this.currentSpeed(attacker), [defender.id]: this.currentSpeed(defender) } };
+    const record = { attackerId: attacker.id, targetId: defender.id, zone: zone ?? null, power: 0, piercing: 0, flow: false, flowAtPlay: this.flowAtPlay(attacker, defender, card, zone, reversal), marks: [], speeds: { [attacker.id]: this.currentSpeed(attacker), [defender.id]: this.currentSpeed(defender) } };
     (this.sp().sceneAttacks ??= {})[card.instanceId] = record;
     this.locationEvent("attack", attacker, { attackCard: card, zone, role: "attacker", opponent: defender, isReversal: Boolean(reversal) }, { fighters: { target: defender.id } });
     return record;
+  }
+
+  /** "A Flow Attack": Flow the Attack has as it is played (its printed Flow keyword, or Flow given to the next Attack
+   * before this declaration), never the Location's own. A Reversal never has Flow. */
+  flowAtPlay(attacker, defender, card, zone, reversal) {
+    if (reversal) return false;
+    const granted = attacker.statuses.some((status) => status.action === "grantFlow" && status.duration === "nextAttack" && !status.consumed && this.statusMatches(status, { card, zone, targetId: defender.id }));
+    return Boolean(card.tags?.includes("Flow") || attacker.nextAttackFlow || granted);
   }
 
   /** The strike's Attack Power counts what the Location gave the Attack ("Location" in the breakdown). */
@@ -1044,6 +1168,7 @@ export class SecondPrintingGame extends Game {
     const record = this.sceneAttack(card.instanceId) ?? this.sceneAttackDeclared(player, context.opponent, card, context.zone, context.isReversal);
     if (!record) return result;
     if (record.power) result.attackPowerModifier = (result.attackPowerModifier ?? 0) + record.power;
+    if (record.piercing) result.piercing = (result.piercing ?? 0) + record.piercing;
     if (record.flow) result.flow = true;
     return result;
   }
@@ -1062,14 +1187,40 @@ export class SecondPrintingGame extends Game {
     if (!landed) return;
     const damage = Number(landed.damage) || 0;
     const defenseCard = this.sp().attack?.defenseCard ?? null;
+    // "The first actual Hit by" this Attack card: its record remembers a Hit (a repeated strike can be the first).
+    const record = this.sceneAttack(card.instanceId);
+    const firstActualHit = damage > 0 && !record?.hit;
+    if (record && damage > 0) record.hit = true;
     const strike = { attackCard: card, zone: landed.zone ?? null, damage, blocked: damage === 0, isReversal: Boolean(reversal), defenseCard };
     const target = { fighters: { target: defender.id } };
-    this.locationEvent("strikeResult", attacker, { ...strike, role: "attacker", opponent: defender }, target);
+    this.locationEvent("strikeResult", attacker, { ...strike, firstActualHit, role: "attacker", opponent: defender }, target);
     if (damage === 0) this.locationEvent("block", defender, { ...strike, role: "defender", opponent: attacker }, { fighters: { target: attacker.id } });
     // "Earlier this Yell": the attacker's own Attack cards this turn, with their target and whether they were Blocked.
     if (!reversal && attacker.id === this.activePlayer && this.phase === "Yell") (this.sp().yellStrikes[attacker.id] ??= []).push({ cardId: card.instanceId, targetId: defender.id, blocked: damage === 0 });
     this.locationEvent("afterAttack", attacker, { ...strike, role: "attacker", opponent: defender }, target);
     this.noteCombatEnd(attacker, defender, card, strike, reversal);
+  }
+
+  /**
+   * "May go to their deck top instead of its normal post-combat discard" (a Location heard the Defense played): asked
+   * once the strike is over, while the Defense is where that discard put it (the engine discards a played Defense as it
+   * is played; one that moved since, or stays in play by its own effect, is not asked about). Only an actual top-deck
+   * runs the follow-up (an exit count, if that Location is still current). Unanswered offers end with the Attack.
+   */
+  offerDefenseTopdecks(defenseCard) {
+    const offers = (this.sp().defenseTopdecks ?? []).filter((entry) => entry.defenseId === defenseCard?.instanceId);
+    this.sp().defenseTopdecks = [];
+    for (const offer of offers) {
+      const player = this.players[offer.playerId];
+      if (!(player?.discard.includes(defenseCard) || player?.played.includes(defenseCard)) || player.equipment.includes(defenseCard)) continue;
+      const location = { instanceId: offer.locationId, catalogId: offer.catalogId };
+      const ops = [{ action: "choice", target: "self", options: [
+        { label: `Put ${defenseCard.name} on top of your deck`, effects: [{ action: "choice", target: "self", options: { operation: "moveEventCard", event: "defense", destination: "deckTop" } }, ...offer.ops] },
+        { label: "Leave it in your discard pile", effects: [] },
+      ] }];
+      const outcome = runOps(this.runFor(player, location, "passive", this.sceneContext(player, location, "defense", { defenseCard })), ops);
+      if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    }
   }
 
   /**
@@ -1852,13 +2003,14 @@ export class SecondPrintingGame extends Game {
       this.telemetry.choicesResolved += 1; this.lastPresentedChoice = null;
       return this.resolveDefenseComboChoice(pending, picked);
     }
-    if (!pending || !["sp-program", "sp-precommit", "sp-stapled", "sp-declare-use", "combo-draft", "combo-forget", "combo-window"].includes(pending.kind)) return super.resolveChoiceInner(choice);
+    if (!pending || !["sp-program", "sp-precommit", "sp-stapled", "sp-declare-use", "sp-costed-purchase", "combo-draft", "combo-forget", "combo-window"].includes(pending.kind)) return super.resolveChoiceInner(choice);
     const selected = choice?.optionId ?? choice?.id ?? choice;
     if (!pending.options.some((option) => option.id === selected)) return false;
     this.telemetry.choicesResolved += 1; this.lastPresentedChoice = null;
     this.pendingChoice = null;
     if (pending.kind === "combo-draft" || pending.kind === "combo-forget") return this.resolveComboChoice(pending, selected);
     if (pending.kind === "combo-window") return this.resolveBlockComboChoice(pending, selected);
+    if (pending.kind === "sp-costed-purchase") return this.resolveCostedPurchase(pending, selected);
     const player = this.players[pending.playerId];
     if (pending.kind === "sp-declare-use") {
       // The answer waits for the use to fire with the strike ("Use it" is its first option); then the next item, if any.
@@ -1926,7 +2078,7 @@ export class SecondPrintingGame extends Game {
   defaultChoice() {
     const pending = this.pendingChoice;
     if (pending?.kind === "sp-program" || pending?.kind === "sp-precommit") return { optionId: pending.options[0].id };
-    if (pending?.kind === "sp-stapled" || pending?.kind === "sp-declare-use") return { optionId: pending.options[0].id };
+    if (pending?.kind === "sp-stapled" || pending?.kind === "sp-declare-use" || pending?.kind === "sp-costed-purchase") return { optionId: pending.options[0].id };
     if (pending?.kind === "combo-draft" || pending?.kind === "combo-forget") return { optionId: this.defaultComboChoice(pending) };
     // A computer uses a Combo whenever one is offered (in the Reversal window too).
     if (pending?.kind === "combo-window") return { optionId: pending.options[0].id };
@@ -1986,6 +2138,7 @@ export class SecondPrintingGame extends Game {
   resolveChoice(choice) {
     this.sp().action += 1;
     const result = super.resolveChoice(choice);
+    this.resumeDeferredUse();
     this.settleWear();
     this.settleSceneEvents();
     this.settleSceneExit();
@@ -2027,7 +2180,7 @@ export class SecondPrintingGame extends Game {
         });
       },
       /** Changes to the strike of the Attack in this run's context: Character DEF ignored, a damage cap before Barrier. */
-      adjustStrike: (run, { ignoreCharacterDefense = 0, cap, ignoreWeaponTotal = 0, ignoreWeapon = null, ignoreOngoingGuard = false, noOwnWeaponAttack = false, ignoreArmor = [] }) => {
+      adjustStrike: (run, { ignoreCharacterDefense = 0, cap, ignoreWeaponTotal = 0, ignoreWeapon = null, ignoreOngoingGuard = false, noOwnWeaponAttack = false, ignoreArmor = [], ignoreAllArmor = false }) => {
         const id = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
         if (!id) return false;
         const mods = game.sp().strikeMods[id] ??= {};
@@ -2039,8 +2192,12 @@ export class SecondPrintingGame extends Game {
         if (noOwnWeaponAttack) mods.noOwnWeaponAttack = true;
         // "That strike ignores only that Armor's DEF": the named Armor instances contribute nothing to it.
         if (ignoreArmor.length) mods.ignoreArmor = [...(mods.ignoreArmor ?? []), ...ignoreArmor];
+        // "Ignore all matching Armor DEF for that strike": every Armor covering its zone, counted as the strike is worked out.
+        if (ignoreAllArmor) mods.ignoreAllArmor = true;
         return true;
       },
+      strikeIgnoresAllArmor: (run) => Boolean(game.sp().strikeMods[run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId]?.ignoreAllArmor),
+      strikeIgnoredArmor: (run) => game.sp().strikeMods[run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId]?.ignoredArmorDef ?? 0,
       /** The attacker's equipped Weapons whose Weapon ATK would be positive against this target. */
       positiveWeapons: (attackerId, targetId) => (seat(attackerId)?.equipment ?? []).filter((card) => game.printedWeaponAtk(card) > 0 && !game.weaponSuppressed(card, targetId)),
       /** The Weapons (instance ids) that gave this strike a positive Weapon ATK. */
@@ -2101,8 +2258,12 @@ export class SecondPrintingGame extends Game {
           if (amount) { ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount; game.markUse(player, card); }
         }
         // An Armor the strike ignores ("ignores only its Armor DEF") gives it nothing and so takes no wear from it.
-        const ignored = game.sp().strikeMods[ctx.attackCard.instanceId]?.ignoreArmor?.includes(card.instanceId);
-        if (op.options.handler === "paperfu.armorContribution" && defending && !ignored && (op.options.zones.includes(ctx.zone) || op.options.zones.includes("Any"))) { ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card); }
+        if (op.options.handler !== "paperfu.armorContribution" || !defending || !(op.options.zones.includes(ctx.zone) || op.options.zones.includes("Any"))) return;
+        // "Ignore all matching Armor DEF" counts how much DEF it ignored (read by the exit check).
+        const mods = game.sp().strikeMods[ctx.attackCard.instanceId];
+        if (mods?.ignoreAllArmor) { mods.ignoredArmorDef = (mods.ignoredArmorDef ?? 0) + op.options.amount; return; }
+        if (mods?.ignoreArmor?.includes(card.instanceId)) return;
+        ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card);
       },
       applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),
       removeStatus: (run, id, status, amount) => {
@@ -2119,6 +2280,25 @@ export class SecondPrintingGame extends Game {
         game.gainFocusFor(player, Math.max(0, gained));
       },
       heal: (id, amount) => { const player = seat(id); player.hp = Math.min(player.maxHp, player.hp + amount); },
+      /** The conscious fighters a player controls: the active one, then the bench (by roster place). */
+      ownConsciousFighters: (id) => {
+        const player = seat(id);
+        const active = player && player.hp > 0 ? [{ key: "active", name: player.character?.name ?? "Your fighter" }] : [];
+        return [...active, ...game.consciousBench(player).map(({ fighter, index }) => ({ key: index, name: fighter.character?.name ?? fighter.name ?? `Fighter ${index + 1}` }))];
+      },
+      healOwnFighter: (id, key, amount) => {
+        const player = seat(id);
+        if (key === "active") { player.hp = Math.min(player.maxHp, player.hp + amount); return; }
+        const fighter = player.roster?.[key];
+        if (fighter && fighter.hp > 0) fighter.hp = Math.min(fighter.maxHp ?? fighter.hp, fighter.hp + amount);
+      },
+      /** "After that Consumable resolves, ...": run once the event's Consumable use has resolved (a cancelled one gives nothing). */
+      afterEventConsumable: (run, ops) => {
+        const cardId = run.ctx.eventCard?.instanceId ?? run.ctx.eventCardId;
+        if (!cardId) return false;
+        (game.sp().afterConsumable ??= []).push({ playerId: run.actorId, cardId, sourceId: run.sourceId, catalogId: run.catalogId, ops });
+        return true;
+      },
       // HP lost to an effect can end the match at any moment (a reflected hit after the strike's own K.O. check).
       loseHP: (run, id, amount) => { game.loseHp(seat(id), amount, run.catalogId); game.checkWinner(); },
       isOver: () => game.winner !== null,
@@ -2141,7 +2321,11 @@ export class SecondPrintingGame extends Game {
         if (op.target === "opponent") ctx.opponentGuardModifier = (ctx.opponentGuardModifier ?? 0) + amount;
         else ctx.guardModifier = (ctx.guardModifier ?? 0) + amount;
       },
-      piercing: (run, amount) => { const ctx = strike(run); if (ctx.attackCard) ctx.piercing = (ctx.piercing ?? 0) + amount; else game.addStatus(seat(run.actorId), { action: "piercing", amount, duration: "nextAttack", sourceId: run.sourceId }); },
+      piercing: (run, amount, scope) => {
+        const ctx = strike(run);
+        // A Location's Piercing for the event's Attack: held in that Attack's record until its strike.
+        if (scope === "eventAttack") { const record = game.sceneAttack(ctx.attackCard?.instanceId ?? ctx.attackCardId); if (record && game.isCurrentScene(run)) record.piercing += amount; return; }
+        if (ctx.attackCard) ctx.piercing = (ctx.piercing ?? 0) + amount; else game.addStatus(seat(run.actorId), { action: "piercing", amount, duration: "nextAttack", sourceId: run.sourceId }); },
       grantFlow: (run, scope) => {
         const ctx = strike(run);
         if (scope === "eventAttack") { const record = game.sceneAttack(ctx.attackCard?.instanceId ?? ctx.attackCardId); if (record) record.flow = true; return; }
@@ -2183,8 +2367,44 @@ export class SecondPrintingGame extends Game {
         game.emitSceneEvent("scene-mark", { key, player: run.actorId });
         return true;
       },
+      eventAttackFlowAtPlay: (run) => Boolean(game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId)?.flowAtPlay),
       eventAttackMarked: (run, key) => Boolean(game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId)?.marks.includes(key)),
       sceneState: (key) => game.scene().state?.[key] ?? null,
+      /** A count of the scene's own counters ("the puddle"), and spending them as a payment. */
+      sceneCounter: (key) => { const value = game.scene().state?.[key]; return Number.isInteger(value) ? value : 0; },
+      spendSceneCounter: (run, key, amount) => {
+        const state = game.scene().state ??= {};
+        if (!game.isCurrentScene(run) || !(Number.isInteger(state[key]) && state[key] >= amount)) return null;
+        state[key] -= amount;
+        game.emitSceneEvent("scene-state", { key, value: state[key] });
+        return true;
+      },
+      /** A zone a player chose for this scene entry. The choices stay secret until every player in the scene has made
+       * theirs, then are revealed together (one event). */
+      playerSceneValue: (playerId, key) => game.scene().players?.[key]?.[playerId] ?? null,
+      setPlayerSceneValue: (run, key, value) => {
+        if (!game.isCurrentScene(run)) return;
+        const values = ((game.scene().players ??= {})[key] ??= {});
+        values[run.actorId] = value;
+        if (game.scenePlayers().every((player) => values[player.id] !== undefined)) game.emitSceneEvent("scene-choices", { key, values: { ...values } });
+      },
+      /** The event strike's zone, collected for this scene entry; once every required zone is in, the scene changes. */
+      collectSceneZone: (run, key, required) => {
+        const zone = run.ctx.zone;
+        if (!game.isCurrentScene(run) || !ZONES.includes(zone)) return;
+        const state = game.scene().state ??= {};
+        const collected = Array.isArray(state[key]) ? state[key] : [];
+        if (!collected.includes(zone)) state[key] = [...collected, zone];
+        game.emitSceneEvent("scene-collected", { key, values: [...state[key]], required: [...required] });
+        if (required.every((value) => state[key].includes(value))) game.requestSceneChange();
+      },
+      /** "May go to their deck top instead": the event's Defense is offered back once the enclosing Attack is over. */
+      offerDefenseTopdeck: (run, ops) => {
+        const card = run.ctx.defenseCard;
+        if (!card || !game.isCurrentScene(run)) return false;
+        (game.sp().defenseTopdecks ??= []).push({ playerId: run.actorId, defenseId: card.instanceId, locationId: run.sourceId, catalogId: run.catalogId, ops });
+        return true;
+      },
       setSceneState: (run, key, value) => { if (game.isCurrentScene(run)) { (game.scene().state ??= {})[key] = clone(value); game.emitSceneEvent("scene-state", { key, value: clone(value) }); } },
       advanceSceneCycle: (run, key, cycle) => {
         if (!game.isCurrentScene(run)) return;

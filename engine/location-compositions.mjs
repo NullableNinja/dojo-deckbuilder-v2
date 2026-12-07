@@ -53,6 +53,10 @@ const MOVE_GUARANTEES = { revealIfFromDiscard: true, countsAsDraw: false, counts
 function locationCost(cost) {
   const amount = cost.amount ?? 1;
   if (cost.target === "chosenEquipment") return equipmentExhaustCost(cost);
+  // "Spend the puddle": one of the scene's own counters, if it is still here.
+  if (cost.action === "choice" && cost.target === "source" && cost.options?.resolver === "location.v3.spendSceneCounter" && typeof cost.options.key === "string" && Number.isInteger(cost.options.amount) && cost.options.amount > 0
+    && exactly(cost.options, { key: cost.options.key, amount: cost.options.amount, requireAvailable: true }))
+    return { op: { action: "choice", target: "source", options: { kind: "spendSceneCounter", key: cost.options.key, amount: cost.options.amount } }, words: `spend the ${cost.options.key}` };
   const type = cost.options?.filter?.type;
   const handMove = (action, verb) => {
     if (!(exactly(cost.options, { from: "hand", required: true }) || exactly(cost.options, { from: "hand", filter: { type }, required: true }))) return null;
@@ -76,6 +80,13 @@ function locationCost(cost) {
   if (cost.action === "choice" && cost.options?.resolver === "location.v3.spendFocus" && Number.isInteger(cost.options.amount) && exactly(cost.options, { amount: cost.options.amount, requireExisting: true }))
     return { op: { action: "gainFocus", target: "self", amount: -cost.options.amount, options: { reason: "cost", requireExisting: true } }, words: `pay ${cost.options.amount} Focus` };
   if (cost.action === "choice" && cost.options?.resolver === "location.v3.moveCards") return moveCost(cost.options);
+  // "Set aside 1 Attack from hand" until after this Hide's hand draw (it cannot be played or pay costs meanwhile); the
+  // binding names the card the printed return brings back (returnReservedAfterHide).
+  if (cost.action === "choice" && cost.options?.resolver === "location.v3.reserveHandAttack" && typeof cost.options.binding === "string" && exactly(cost.options, { one: true, binding: cost.options.binding }))
+    return { op: { action: "choice", target: "self", options: { operation: "setHandCardAside", type: "Attack", release: "afterHideDraw" } }, words: "set aside 1 Attack until after your Hide draw", reserves: cost.options.binding };
+  // "Take −2 first-strike Power": a change to the event's Attack, paid as it is declared.
+  if (cost.action === "modifyAttackPower" && Number.isInteger(cost.amount) && cost.amount < 0 && exactly(cost.options, { scope: "eventAttackFirstStrike" }))
+    return { op: { action: "modifyAttackPower", target: "self", amount: cost.amount, options: { scope: "eventAttackFirstStrike" } }, words: `take ${cost.amount} first-strike Power` };
   return null;
 }
 
@@ -98,9 +109,12 @@ const EQUIPMENT_TYPE = { Weapon: "Weapon", Gear: "Gear", Armor: "Armor", "Defens
 function equipmentExhaustCost(cost) {
   const printed = cost.options?.select?.filter?.type;
   const type = EQUIPMENT_TYPE[printed];
-  const shape = { select: { owner: "self", attachedTo: "activeFighter", ready: true, filter: { type: printed } }, required: true, qualifyingItemUse: true, naturalWear: "oncePerItemInstanceAndEnclosingActionAfterResolution" };
-  if (cost.action !== "exhaustSource" || (cost.amount ?? 1) !== 1 || !EXHAUSTIBLE.has(type) || !exactly(cost.options, shape)) return null;
-  return { op: { action: "choice", target: "self", options: { operation: "exhaustChosenEquipmentAsCost", owner: "self", equipped: true, ready: true, unbroken: true, naturalWear: true, type } }, words: `exhaust ${plural(1, type)}` };
+  // "1 ready two-Hand Weapon": a Weapon occupying exactly that many Hands.
+  const hands = type === "Weapon" ? cost.options?.select?.filter?.hands : undefined;
+  const filter = { type: printed, ...(hands !== undefined ? { hands } : {}) };
+  const shape = { select: { owner: "self", attachedTo: "activeFighter", ready: true, filter }, required: true, qualifyingItemUse: true, naturalWear: "oncePerItemInstanceAndEnclosingActionAfterResolution" };
+  if (cost.action !== "exhaustSource" || (cost.amount ?? 1) !== 1 || !EXHAUSTIBLE.has(type) || (hands !== undefined && hands !== 2) || !exactly(cost.options, shape)) return null;
+  return { op: { action: "choice", target: "self", options: { operation: "exhaustChosenEquipmentAsCost", owner: "self", equipped: true, ready: true, unbroken: true, naturalWear: true, type, ...(hands ? { hands } : {}) } }, words: `exhaust ${plural(1, hands ? `two-Hand ${type}` : type)}` };
 }
 
 /** "Legally Equip 1 Gear from hand", printed as the required target of a payment (the card is chosen before paying). */
@@ -126,7 +140,14 @@ function preflightConditions(options, then) {
 // (the scene action), after a purchase and its refill, after a played Defense Blocks (the block event comes after
 // the Defense's own Block effects; the Reversal window opens only once its choice is answered), after a Learned
 // Combo's whole payoff (the comboComplete event waits for it), and after a used Consumable returns to the Supply.
-const PAY_WINDOWS = new Set(["betweenActionsInOwnYell", "afterPurchaseAndRefillBeforeExit", "afterDefenseBlockEffectsBeforeNormalReversalChoice", "afterFullComboPayoff", "afterActualReturnToSupply"]);
+// After a Hit, the attacker's payment is asked once the strike is over (a Hit opens no Reversal window).
+// Before a Consumable use is committed (consumableUseCommit), the use waits for the answer.
+const PAY_WINDOWS = new Set(["betweenActionsInOwnYell", "afterPurchaseAndRefillBeforeExit", "afterDefenseBlockEffectsBeforeNormalReversalChoice", "afterFullComboPayoff", "afterActualReturnToSupply", "afterHitBeforeNormalReversal", "beforeConsumableCommit"]);
+
+/** "Return that exact Attack after this Hide's normal hand draw": what setting it aside (a reserve cost of the same
+ * payment, by its binding) already does; any other return keeps blocking. */
+const isReturnOfReserved = (effect, bindings) => effect?.options?.resolver === "location.v3.returnReservedAfterHide" && bindings.includes(effect.options.binding)
+  && exactly(effect.options, { binding: effect.options.binding, returnIsDraw: false, survivesSceneExit: true }) && !effect.then && !effect.conditions;
 
 /**
  * "A player may pay X to Y": a labelled option whose costs are paid together before its effects. A manual scene action
@@ -143,7 +164,8 @@ function payCosts(op, o) {
   if (costs.some((cost) => !cost) || !conditions) return null;
   const equip = isLegalEquipTarget(o.requiredTarget) ? equipAfterPayment(o.requiredTarget, costs, op.then) : null;
   if (o.requiredTarget && isLegalEquipTarget(o.requiredTarget) && !equip) return null;
-  const effects = equip ? [equip] : [].concat(op.then ?? []);
+  const reserved = costs.map((cost) => cost.reserves).filter(Boolean);
+  const effects = equip ? [equip] : [].concat(op.then ?? []).filter((effect) => !isReturnOfReserved(effect, reserved));
   const benefit = describe(effects);
   const label = `${costs.map((cost) => cost.words).join(" and ")}${benefit ? `: ${benefit}` : ""}`;
   // The equipped card is chosen before the payment, so the payment is part of the equip (it never takes that card).
@@ -171,6 +193,8 @@ const OPPORTUNITY_FILTERS = {
   ownTurn: (value) => value === true ? [{ kind: "ownTurn", value: true }] : null,
   attackZone: (value) => [{ kind: "attackZone", value }],
   attackTag: (value) => [{ kind: "attackTag", value }],
+  zoneEqualsPlayerBinding: (value) => typeof value === "string" ? [{ kind: "attackZoneEqualsBinding", value }] : null,
+  hasFlowAtPlay: (value) => value === true ? [{ kind: "attackHasFlowAtPlay", value: true }] : null,
   actualDrawEarlierThisYell: (value) => value === true ? [{ kind: "actualDrawEarlierThisYell", value: true }] : null,
   targetHasStatusAtDeclaration: (value) => [{ kind: "targetHasStatusAtDeclaration", value }],
   targetZoneHasNoEquippedArmor: (value) => value === true ? [{ kind: "targetZoneHasEquippedArmor", value: false }] : null,
@@ -211,12 +235,14 @@ function describe(effects) {
     if (effect.action === "draw") return `draw ${n}`;
     if (effect.action === "discard") return `discard ${n}`;
     if (effect.action === "heal") return `recover ${n} HP`;
+    if (effect.options?.resolver === "location.v3.afterBoundAction") { const after = describe([].concat(effect.then ?? [])); return after ? `${after} after that Consumable resolves` : null; }
     if (effect.action === "removeStatus") return `remove ${n} ${effect.status}`;
-    if (effect.action === "applyStatus") return `gain ${n} ${effect.status}`;
+    if (effect.action === "applyStatus") return effect.target === "opponent" ? `give the target ${n} ${effect.status}` : `gain ${n} ${effect.status}`;
     if (effect.action === "modifySpeed") return `+${n} Speed while this scene lasts`;
     if (effect.options?.resolver === "location.v3.moveCards") return effect.options.to === "hand" ? `take back ${plural(1, effect.options.filter?.type ?? "card")}` : effect.options.exactInstance ? "put that card on top of your deck" : "top-deck your discard pile's top card";
     if (effect.options?.resolver === "location.v3.chooseSinkCleanse") return `clean off ${effect.options.statuses.join(" or ")}`;
     if (effect.options?.operation === "equipFromHand") return `equip ${plural(1, effect.options.type)}`;
+    if (effect.options?.resolver === "location.v3.ignoreMatchingArmorForStrike") return "ignore all matching Armor DEF on that strike";
     if (effect.options?.resolver === "location.v3.readyEquipment") return `ready ${plural(1, effect.options.filter?.type ? EQUIPMENT_TYPE[effect.options.filter.type] ?? effect.options.filter.type : "item")}`;
     if (effect.action === "gainFocus") return `gain ${n} Focus`;
     if (effect.options?.resolver === "location.v3.registerNextAttack") { const power = [].concat(effect.then ?? [])[0]?.amount ?? 0; return `next Attack ${power >= 0 ? "+" : ""}${power} Power`; }
@@ -323,7 +349,9 @@ function recordAttackSequence(op, o) {
 /** "Mark Mid" / "place one High, one Mid and one Low marker here": a value this scene entry keeps. */
 function setSceneState(op, o) {
   const value = o.value;
-  if (typeof o.key !== "string" || !(ZONE_NAMES.includes(value) || isZoneList(value)) || !exactly(o, { key: o.key, value, ...whileCurrent(o) })) return null;
+  // A zone, a list of zones, or a count of the scene's own counters ("place 1 shared puddle counter here").
+  const counters = Number.isInteger(value) && value >= 0;
+  if (typeof o.key !== "string" || !(ZONE_NAMES.includes(value) || isZoneList(value) || counters) || !exactly(o, { key: o.key, value, ...whileCurrent(o) })) return null;
   return { ...frame(op), action: "choice", target: "source", options: { kind: "sceneState", key: o.key, value } };
 }
 
@@ -348,6 +376,10 @@ function claimZoneMarker(op, o) {
  */
 const SCENE_EFFECT_OPTIONS = {
   modifyAttackPower: (options) => exactly(options, { scope: "eventAttackFirstStrike" }) ? options : null,
+  // "Ignores up to 2 matching Armor DEF for its first strike": Piercing (it only ever ignores the Armor DEF of the
+  // strike's zone) held for the event's Attack, heard at its declaration (before Reactions) with or without that window.
+  piercing: (options) => exactly(options, { component: "matchingArmorDEFOnly", scope: "eventAttackFirstStrike" })
+    || exactly(options, { component: "matchingArmorDEFOnly", scope: "eventAttackFirstStrike", window: "declarationBeforeReactions" }) ? { scope: "eventAttackFirstStrike" } : null,
   grantFlow: (options) => exactly(options, { scope: "eventAttack", obeyExistingFirstFlowDrawPerTurn: true }) ? options : null,
   removeStatus: (options) => options,
   // "Gain 1 (extra) Focus" on the player's own turn, heard after the action that caused it.
@@ -385,8 +417,69 @@ function leaveOrBottomTopCard(op) {
   return { ...frame(op), action: "inspect", target: "self", amount: 1, options: { countsAsDraw: false, remainder: { destination: "splitTopBottom" } } };
 }
 
+/** "Inspect up to 2 deck cards, return up to 1 to the top and bottom the rest" (not a draw, no reshuffle). */
+function keepUpToOneOnTop(op) {
+  if (op.action !== "inspect" || !Number.isInteger(op.amount) || op.amount < 1 || (op.target ?? "self") !== "self"
+    || !exactly(op.options, { from: "ownDeckTop", reshuffle: false, countsAsDraw: false, chooseTop: { min: 0, max: 1 }, remainder: "deckBottom" })) return null;
+  return { ...frame(op), action: "inspect", target: "self", amount: op.amount, options: { countsAsDraw: false, chooseTop: { min: 0, max: 1 }, remainder: "deckBottom" } };
+}
+
 /** Printed Location patterns with no resolver name: (op) => plain operation, or null. */
-export const LOCATION_PATTERNS = [sceneEffect, sceneSpeed, ownTurnBonusFocus, leaveOrBottomTopCard];
+export const LOCATION_PATTERNS = [sceneEffect, sceneSpeed, ownTurnBonusFocus, leaveOrBottomTopCard, keepUpToOneOnTop];
+
+/**
+ * "Each player's first Defense played here each round may go to their deck top instead of its normal post-combat
+ * discard": the event's Defense is offered back to its owner's deck top once the enclosing Attack is over (a Defense
+ * that has moved, or stays in play by its own effect, is not). `onActualReplacement` happens only on an actual top-deck.
+ */
+function replaceDefenseDiscard(op, o) {
+  const shape = { exactInstance: "eventDefenseCard", replacementDestination: "ownerDeckTop", optionalAtDiscard: true, onlyNormalPostCombatDiscard: true, cancelIfSourceMovesOrStaysOngoing: true,
+    expires: "enclosingAttackEnd", onActualReplacement: o.onActualReplacement, ...(o.firstOpportunity !== undefined ? { firstOpportunity: o.firstOpportunity } : {}), ...whileCurrent(o) };
+  if (!Array.isArray(o.onActualReplacement) || op.then || !exactly(o, shape)) return null;
+  return withOpportunity(op, { action: "choice", target: "self", options: { kind: "replaceDefenseDiscard" }, then: o.onActualReplacement });
+}
+
+/**
+ * "A player may discard 1 Attack from hand as part of a Market purchase to reduce its price by 2, minimum 1": a price
+ * the purchase offers with its payment (the card discarded together with the Focus paid). Spent by the completed
+ * purchase that used it; a declined or failed one spends nothing.
+ */
+function costedPurchaseDiscount(op, o) {
+  const shape = { costs: o.costs, amount: o.amount, minimumFinalValue: o.minimumFinalValue, marketOnly: true, optional: true, preflightFinalPriceAndAllCostsTogether: true, atomicPurchase: true,
+    consumeOn: "completedPaidPurchase", bindDiscountToPurchase: o.bindDiscountToPurchase, window: "purchasePreflight", ...whileCurrent(o) };
+  const [cost, ...more] = Array.isArray(o.costs) ? o.costs : [];
+  const paid = cost && locationCost(cost)?.op;
+  if (more.length || paid?.action !== "discard" || typeof paid.options.filter?.type !== "string" || !Number.isInteger(o.amount) || o.amount >= 0
+    || !Number.isInteger(o.minimumFinalValue) || o.minimumFinalValue < 0 || typeof o.bindDiscountToPurchase !== "string" || !exactly(o, shape)) return null;
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "costedPurchaseDiscount", amount: -o.amount, floor: o.minimumFinalValue, bind: o.bindDiscountToPurchase, discard: { type: paid.options.filter.type, amount: paid.amount } } };
+}
+
+/**
+ * "Each player secretly chooses High, Mid or Low; reveal all choices together": each player in turn (as forEachPlayer)
+ * chooses a zone the scene keeps for them under `bindPerPlayer` until it ends; the choices are shown together once the
+ * last is made.
+ */
+function simultaneousZoneChoices(op, o) {
+  const shape = { playersOnly: true, zones: o.zones, bindPerPlayer: o.bindPerPlayer, revealTogether: true, expires: "sceneExit", ...whileCurrent(o) };
+  if (!isZoneList(o.zones) || o.zones.length < 2 || typeof o.bindPerPlayer !== "string" || op.target !== "source" || op.then || !exactly(o, shape)) return null;
+  const key = o.bindPerPlayer;
+  return { ...frame(op), action: "choice", target: "source", options: { kind: "forEachPlayer" }, then: [{ action: "choice", target: "self", options: { kind: "playerSceneZone", key, zones: [...o.zones] } }] };
+}
+
+/** "After actual Hits have occurred in all three zones here": the event strike's zone collected for this scene entry;
+ * once every required value is in, the scene changes. */
+function collectSceneValues(op, o) {
+  if (typeof o.key !== "string" || !isZoneList(o.required) || op.then || !exactly(o, { key: o.key, valueFrom: "eventStrike.zone", required: o.required, onComplete: "requestSceneChange", ...whileCurrent(o) })) return null;
+  return { ...frame(op), action: "choice", target: "source", options: { kind: "collectSceneZone", key: o.key, required: [...o.required] } };
+}
+
+/** "You may draw 1 card, then discard 1 card" (each player's first such event here each round). */
+function optionalCycle(op, o) {
+  const shape = { draw: o.draw, discard: o.discard, ...(o.firstOpportunity !== undefined ? { firstOpportunity: o.firstOpportunity } : {}), ...whileCurrent(o) };
+  if (!Number.isInteger(o.draw) || o.draw < 1 || !Number.isInteger(o.discard) || o.discard < 1 || op.then || !exactly(o, shape)) return null;
+  const cycle = { label: `Draw ${o.draw}, then discard ${o.discard}`, effects: [{ action: "draw", target: "self", amount: o.draw }, { action: "discard", target: "self", amount: o.discard, options: { from: "hand", controllerChooses: true } }] };
+  return withOpportunity(op, { action: "choice", target: "self", options: [cycle, { label: "Not now", effects: [] }] });
+}
 
 export const LOCATION_COMPOSITIONS = {
   "location.v3.payCosts": payCosts,
@@ -401,6 +494,22 @@ export const LOCATION_COMPOSITIONS = {
   "location.v3.setSceneState": setSceneState,
   "location.v3.advanceSceneCycle": advanceSceneCycle,
   "location.v3.claimZoneMarker": claimZoneMarker,
+  "location.v3.replaceDefenseDiscard": replaceDefenseDiscard,
+  "location.v3.costedPurchaseDiscount": costedPurchaseDiscount,
+  "location.v3.simultaneousZoneChoices": simultaneousZoneChoices,
+  "location.v3.collectSceneValues": collectSceneValues,
+  "location.v3.optionalCycle": optionalCycle,
+  // "After that Consumable resolves, ...": `then` waits for the event's Consumable use to resolve (once; a cancelled use
+  // gives nothing), and happens even if the scene has changed by then.
+  "location.v3.afterBoundAction": (op, o) => exactly(o, { actionBinding: "eventConsumableUse", once: true, requireResolved: true, survivesSceneExit: true, expiry: "boundActionEnd" }) && Array.isArray(op.then) && op.then.length > 0
+    && { ...frame(op), action: "choice", target: "self", options: { kind: "afterEventConsumable" }, then: [].concat(op.then) },
+  // "Count it toward the exit if this scene entry is still current" (counted even when the recovery healed nothing).
+  "location.v3.countIfSourceEntryCurrent": (op, o) => typeof o.key === "string" && Number.isInteger(o.threshold) && o.threshold > 0 && exactly(o, { key: o.key, threshold: o.threshold, countEvenIfAlreadyAtMaxHP: true }) && op.target === "source" && !op.then
+    && { ...frame(op), action: "choice", target: "source", options: { kind: "sceneCount", key: o.key, amount: 1, threshold: o.threshold } },
+  // "Ignore all matching Armor DEF for that strike" (its first strike; how much it ignored is kept for the exit check):
+  // every Armor of the struck fighter covering the strike's zone gives that strike nothing.
+  "location.v3.ignoreMatchingArmorForStrike": (op, o) => exactly(o, { firstStrikeOnly: true, bindIgnoredAmount: true }) && !op.then && (op.target ?? "self") === "self"
+    && { ...frame(op), action: "choice", target: "self", options: { kind: "ignoreStrikeArmor" } },
   // "Each player, in turn order": the follow-up runs once per conscious active player (never a Boss), as that player.
   "location.v3.forEachPlayer": (op, o) => exactly(o, { order: "refereeClockwise", rebindSelf: "currentPlayerAndTheirActiveFighter", consciousActiveOnly: true, excludeBoss: true, playerDecision: false, ...whileCurrent(o) })
     && op.target === "source" && { ...frame(op), action: "choice", target: "source", options: { kind: "forEachPlayer" }, then: [].concat(op.then ?? []) },

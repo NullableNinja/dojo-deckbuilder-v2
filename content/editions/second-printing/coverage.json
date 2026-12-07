@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 581,
-    "blocked": 24,
+    "runs": 591,
+    "blocked": 14,
     "unprogrammed": 0,
     "locked": 41
   },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 34,
-      "blocked": 22,
+      "runs": 44,
+      "blocked": 12,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,27 +129,11 @@
   },
   "nextMostWanted": [
     {
-      "piece": "resolver location.v3.payCosts",
-      "cardsBlocked": 5
-    },
-    {
       "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
       "cardsBlocked": 2
     },
     {
       "piece": "condition firstStrikeBlocked",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "inspect from ownDeckTop",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition eventTargetStillConscious",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition firstActualHitOfThisAttack",
       "cardsBlocked": 2
     },
     {
@@ -169,71 +153,11 @@
       "cardsBlocked": 1
     },
     {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition attackHadFlowAtPlay",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition attackHasFlowAtPlay",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition attackZoneEqualsBinding",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "piercing option component, scope, firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.collectSceneValues",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.simultaneousZoneChoices",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition consumableLegallyPreflighted",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent consumableUseCommit",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "heal option chooseFrom",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.afterBoundAction",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.countIfSourceEntryCurrent",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.replaceDefenseDiscard",
-      "cardsBlocked": 1
-    },
-    {
       "piece": "condition legalLearnedComboFinishingAttackAnnounced",
       "cardsBlocked": 1
     },
     {
       "piece": "resolver location.v3.optionalEffects",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.costedPurchaseDiscount",
       "cardsBlocked": 1
     },
     {
@@ -285,27 +209,87 @@
       "cardsBlocked": 1
     },
     {
+      "piece": "inspect from ownDeckTop",
+      "cardsBlocked": 1
+    },
+    {
       "piece": "inspect from sharedComboDeckTop",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "inspect option optional, returnAll",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "inspect option privateToActor, returnAll",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.payCosts",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition eventDefenderIsPlayerControlled",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.offerDefenderPayment",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent tempoSpent",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition tempoSpendWasLegal",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.replaceTempoAttackBonus",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.resolveEffects",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition firstActualBlockByPlayedDefenseCard",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.revealDistinctHighAndLowDefenses",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent beforeKataEffect",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.offerSkipKataForBonusFocus",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition eventCardIsOwnMarkedBet",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.markRevealedHandAttackBet",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.settleExactCardBet",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition locationEvent kataResolved",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "resolver location.v3.prepareNextPlayedDefenseGuard",
       "cardsBlocked": 1
     }
   ],
-  "unlockOrder": [
-    {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-      "finishes": 1,
-      "runnableAfter": 1
-    },
-    {
-      "piece": "resolver location.v3.replaceDefenseDiscard",
-      "finishes": 1,
-      "runnableAfter": 2
-    },
-    {
-      "piece": "resolver location.v3.costedPurchaseDiscount",
-      "finishes": 1,
-      "runnableAfter": 3
-    }
-  ],
+  "unlockOrder": [],
   "contractExtensions": [],
   "resolverShapes": {
     "other": [
@@ -11553,10 +11537,8 @@
       "catalogId": "DDB-LOC-CORE-003",
       "name": "Service Alley Behind Payroll",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11624,12 +11606,8 @@
       "catalogId": "DDB-LOC-CORE-005",
       "name": "Indoor Sandbox Wellness Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition attackHadFlowAtPlay",
-        "condition attackHasFlowAtPlay",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11825,13 +11803,8 @@
       "catalogId": "DDB-LOC-CORE-011",
       "name": "Corporate Conference Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition attackZoneEqualsBinding",
-        "piercing option component, scope, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.collectSceneValues",
-        "resolver location.v3.simultaneousZoneChoices"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12016,15 +11989,8 @@
       "catalogId": "DDB-LOC-CORE-017",
       "name": "Wellness Produce Counter",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition consumableLegallyPreflighted",
-        "condition locationEvent consumableUseCommit",
-        "heal option chooseFrom",
-        "resolver location.v3.afterBoundAction",
-        "resolver location.v3.countIfSourceEntryCurrent",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12250,10 +12216,8 @@
       "catalogId": "DDB-LOC-CORE-024",
       "name": "Uniform Laundry Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.replaceDefenseDiscard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12458,10 +12422,8 @@
       "catalogId": "DDB-LOC-CORE-030",
       "name": "Municipal Budget Hearing Mat",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.costedPurchaseDiscount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12817,14 +12779,8 @@
       "catalogId": "DDB-LOC-CORE-040",
       "name": "Rain-Slick Service Corridor",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition defenderHasStatusAtResult",
-        "condition eventTargetStillConscious",
-        "condition firstActualHitOfThisAttack",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.setSceneState"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12869,8 +12825,6 @@
       "status": "blocked",
       "blockers": [
         "condition eventDefenderIsPlayerControlled",
-        "condition eventTargetStillConscious",
-        "condition firstActualHitOfThisAttack",
         "resolver location.v3.offerDefenderPayment"
       ],
       "needs": {
@@ -13094,13 +13048,8 @@
       "catalogId": "DDB-LOC-CORE-047",
       "name": "Armor Inspection Turntable",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition ignoredArmorAtLeast",
-        "condition paidArmorInspection",
-        "resolver location.v3.ignoreMatchingArmorForStrike",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13272,11 +13221,8 @@
       "catalogId": "DDB-LOC-CORE-052",
       "name": "Bulk Records Pallet Bay",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.payCosts",
-        "resolver location.v3.returnReservedAfterHide"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13416,13 +13362,8 @@
       "catalogId": "DDB-LOC-PPR-003",
       "name": "Archive Basement",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualJunkDestroyed",
-        "inspect chooseTop shape",
-        "inspect from ownDeckTop",
-        "resolver location.v3.optionalCycle"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"

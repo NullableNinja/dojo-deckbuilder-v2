@@ -257,6 +257,37 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   581 cards run; 570 trials pass. Still blocked: Blitzed Expectations (programmed, but no Second Printing Attack prints
   more than one strike) and One-Two-Oh-No (a repeated strike: owner questions in the wave 4 report).
 
+  Card unlocks wave 5 (2026-12-07): **Locations 34 -> 44 of 56** (the first half of the 22 that were blocked, in the
+  COVERAGE.md unlock order). New generic pieces (`engine/location-compositions.mjs`, `engine/effect-program.mjs`,
+  `SecondPrintingGame`): **location-scoped Piercing** ("ignores up to 2 matching Armor DEF for its first strike" is
+  Piercing held in the event Attack's scene record, like a Location's first-strike Power); **Flow at play**
+  (`attackHasFlowAtPlay` / `attackHadFlowAtPlay`: the printed Flow keyword or Flow given to the next Attack before its
+  declaration, never the Location's own, decision 237; a Reversal never has Flow); **scene counters** (`setSceneState`
+  takes a count, `spendSceneCounter` is a payment) and a payment window after a Hit; `firstActualHitOfThisAttack`,
+  `eventTargetStillConscious`, `defenderHasStatusAtResult`, `actualJunkDestroyed`; **inspect 2, keep up to 1 on top**
+  (the rest to the bottom, not a draw) and an optional draw-then-discard; **a played Defense offered back to its deck
+  top** once the strike is over (`replaceDefenseDiscard`: the engine discards a played Defense as it is played, so the
+  offer moves it from the discard pile; a Defense that has moved since, or stays in play, is not offered; only an actual
+  top-deck counts toward the exit); **a secret zone per player** (`playerSceneZone`, asked in seat order from the
+  active player and revealed together once the last player has chosen, with a log line; `attackZoneEqualsBinding`) and
+  **zones collected toward an exit** (`collectSceneZone`); **a Market purchase paid partly with a discarded card**
+  (`costedPurchaseDiscount`: the purchase asks how it is paid before anything moves, "Discard <Attack>: pay N Focus"
+  with the card shown, or "Pay M Focus" when affordable; the Market shows the lowest price; only a purchase that used it
+  spends the once-per-Ascend limit); **a two-Hand Weapon exhausted and an Attack set aside until after this Hide's hand
+  draw** as one payment; **a payment at an Attack's declaration** (the attacker answers before the defender's windows):
+  -2 first-strike Power to ignore all matching Armor DEF on that strike, with the DEF ignored counted for the exit; **a
+  Consumable use heard before it is committed** (`consumableUseCommit`: the use waits for the question and then
+  resolves; "after that Consumable resolves" runs once it has, and a cancelled use gives nothing) and a heal of one
+  conscious fighter you control, active or benched. A choice that waits twice now keeps the event's cards (Attack,
+  Defense, bought or used card) by instance (the second question lost them). Locations that run: Service Alley Behind
+  Payroll, Indoor Sandbox Wellness Room, Wellness Produce Counter, Corporate Conference Room, Uniform Laundry Room,
+  Municipal Budget Hearing Mat, Rain-Slick Service Corridor, Armor Inspection Turntable, Bulk Records Pallet Bay, Archive
+  Basement. The trials give a Location that reads "a Flow Attack" Flow on seat 0's next Attack once in each of its
+  Yells. Policy Reference Library stays blocked: its Ongoing consults "the Combo Deck's top 2 cards" before "the normal
+  Combo attempt", and decision 226 replaced the Combo Deck with the Belt draft (owner question in the wave 5 report).
+  591 cards run; 580 trials pass (none never played). Tests: tests/second-printing-locations-wave5.test.mjs. First
+  Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
+
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
@@ -303,10 +334,9 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: 34 of 56 run (Locations rounds 1 to 3: strike-time scene events, then equips, exhausts, readies,
-  Market prices and completed Combos). The rest wait on their own one-card resolvers and payment shapes (COVERAGE.md
-  lists them); Municipal Budget Hearing Mat needs a payment made as part of a purchase (a purchase that asks a question
-  before it completes).
+- **Locations**: 44 of 56 run (Locations rounds 1 to 3, then card unlocks wave 5). The rest wait on their own one-card
+  resolvers (COVERAGE.md lists them); Policy Reference Library waits on an owner ruling (it prints the retired Combo
+  Deck).
 - **Learned Combos**: 57 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
   Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike) and One-Two-Oh-No (repeat a strike:
   when its Reversal window opens and which of the card's own text repeats need an owner ruling).
