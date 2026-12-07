@@ -281,6 +281,10 @@ test("the five pack cards wear a parcel mark in hand on both mats, and their lab
   // A shape, not colour alone: the mark is a drawn parcel, hidden from screen readers (the label speaks instead).
   const parts = read("care-package-parts.tsx");
   assert.match(parts, /className="care-package-mark" aria-hidden="true">\s*<svg/);
+  // In a fanned hand the next card covers a card's right side: there the mark sits on the left edge, in view.
+  const css = readFileSync(new URL("../app/care-package.css", import.meta.url), "utf8");
+  assert.match(css, /\.qd-hand-card-face > \.care-package-mark \{[^}]*right: auto; left:/, "desktop fan: left edge");
+  assert.match(css, /\.pm-card > \.care-package-mark \{[^}]*right: auto; left:/, "phone fan: left edge, under the index");
 });
 
 test("Story Mode: the offer survives a save, and a damaged one is dropped", () => {

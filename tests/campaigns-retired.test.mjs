@@ -83,6 +83,9 @@ test("the Night Book lists every testimony scene seen, chapters won in the old f
   // A page filed on the board lists its opening even with no chapter won on this save.
   const board = { ...story, pagesFiled: [second.id] };
   assert.deepEqual(testimonyScenes(board, factsFrom(parseLivingSave("{}"), false)).map((entry) => [entry.campaign.id, entry.opening, entry.chapters.length]), [[second.id, true, 0]]);
+  // An opening the board showed is listed before the page is filed or a chapter is won (a knockout mid-page).
+  const midPage = { ...story, nightBook: { ...story.nightBook, seenScenes: [`${third.id}:opening`] } };
+  assert.deepEqual(testimonyScenes(midPage, factsFrom(parseLivingSave("{}"), false)).map((entry) => [entry.campaign.id, entry.opening, entry.chapters.length, entry.ending]), [[third.id, true, 0, false]]);
 });
 
 test("the Night Book replays a testimony's scenes in place: opening, each chapter won with its victory, the ending", () => {

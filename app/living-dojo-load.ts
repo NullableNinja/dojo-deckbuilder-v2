@@ -6,7 +6,7 @@ import index from "./data/living-dojo/index.json";
 import type { CaseFile, Dossier, IndexEntry } from "./living-dojo";
 
 const dossiers = import.meta.glob<{ default: Dossier }>("./data/living-dojo/fighters/*.json");
-export const LIVING_INDEX = (index as { fighters: IndexEntry[] }).fighters;
+const LIVING_INDEX = (index as { fighters: IndexEntry[] }).fighters;
 export const livingEntry = (id: string) => LIVING_INDEX.find((entry) => entry.id === id) ?? null;
 const SUPPORTED = 6;
 

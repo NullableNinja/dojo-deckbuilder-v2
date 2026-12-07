@@ -118,16 +118,20 @@ export function nightBookContents(story: StoryProgress, facts: Pick<Facts, "won"
  */
 export type TestimonyScenes = { campaign: StoryCampaign; opening: boolean; chapters: string[]; ending: boolean };
 
+/** Whether the board showed a page's opening space (app/story-mode.ts marks it "<page>:opening" as it plays). */
+const openingSeenOnBoard = (story: Pick<StoryProgress, "nightBook">, campaignId: string) =>
+  story.nightBook.seenScenes.includes(`${campaignId}:opening`);
+
 /**
- * Every testimony with a scene to replay, in story order: a page filed on the board, or a chapter won anywhere (the
- * retired stand-alone Campaigns included), so no chapter scene a player has seen goes missing. The opening plays
- * before the first chapter, so a chapter won (or the page filed) means it was seen; the ending and post-credits play
- * once every chapter is won.
+ * Every testimony with a scene to replay, in story order: a page whose opening the board showed or which it filed, or
+ * a chapter won anywhere (the retired stand-alone Campaigns included), so no chapter scene a player has seen goes
+ * missing. The opening plays before the first chapter, so a chapter won (or the page filed) means it was seen; the
+ * ending and post-credits play once every chapter is won.
  */
-export function testimonyScenes(story: Pick<StoryProgress, "pagesFiled">, facts: Pick<Facts, "won" | "complete">): TestimonyScenes[] {
+export function testimonyScenes(story: Pick<StoryProgress, "pagesFiled" | "nightBook">, facts: Pick<Facts, "won" | "complete">): TestimonyScenes[] {
   return [...CAMPAIGNS].sort((a, b) => a.order - b.order).map((campaign) => {
     const chapters = campaign.chapters.map((chapter) => chapter.nodeId).filter((node) => facts.won(node));
-    const opening = chapters.length > 0 || story.pagesFiled.includes(campaign.id);
+    const opening = chapters.length > 0 || story.pagesFiled.includes(campaign.id) || openingSeenOnBoard(story, campaign.id);
     return { campaign, opening, chapters, ending: facts.complete(campaign.id) };
   }).filter((entry) => entry.opening || entry.ending);
 }
