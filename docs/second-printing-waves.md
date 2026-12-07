@@ -288,6 +288,33 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   591 cards run; 580 trials pass (none never played). Tests: tests/second-printing-locations-wave5.test.mjs. First
   Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
 
+  Card unlocks wave 6 (2026-12-07): **591 -> 602 run; Learned Combos 58 of 59, Locations 54 of 56.** **One-Two-Oh-No**
+  (decision 244): a bounded repeat, one Attack-card play with two strikes at the same fighter in the same zone
+  (`repeatStrike` rider, `printedStrikeFacts`: every Second Printing Attack prints one strike). Each strike is defended
+  normally; the Punch's On Hit text happens on each strike that Hits; its after-resolve text, and any Reversal window a
+  Block opened, wait for the last strike (the core asks `anotherStrikeFollows`, and a held Block opens its window after
+  strike 2); the repeat is no card play (no Paper Cut, printed Focus, attacker XP, play text or Flow draw); a
+  first-strike benefit never repeats (riders read `strikeOrdinals`); it stops once its fighter is K.O.'d or replaced.
+  **Locations:** After-Hours Disciplinary Pit (first-strike Blocked, an over-equipped surviving player target loses 1 HP
+  with no K.O. credit), Live-Demo Boardroom (a revealed hand Attack marked as a bet on reveal, settled once when that
+  card's combat fully resolves), Heritage Training Office (a scene mark: the fighter's next played Defense +1 Guard, gone
+  at the next Initiate or with the scene), Certification Franchise Office (the first Kata each Yell may skip its effect
+  for +1 bonus Focus; the play waits for the answer; no Second Printing Kata prints a cost apart from its play), Visitor
+  Parking Validation Booth (printed Focus traded for Flow, asked at the declaration; core Flow draws counted, a new
+  `flowDrawn` seam), Skylight Pitch Terrace (a new `attackTempoSpent` seam: Tempo gives +2 to the marked first High
+  Attack; a Blocked first strike costs the attacker 1 HP), Spiral Records Ramp (the first Spin Attack each Yell may use any
+  zone, offered with the zone choice; +1 when it differs from the preceding Attack against that fighter this Yell),
+  Office Cubicle Maze (only the highest-DEF matching Armor contributes to the first Attack's first strike; equals: the
+  first equipped, since a strike cannot wait for the defender's pick), First-Aid Certification Classroom (reveal one
+  High-only and one Low-only Defense for Barrier; distinct played Defenses that Block counted), Compliance Recording
+  Studio ("a learned Combo finishing Attack" is the Attack a Learned Combo plays, as Employee Recreation Cabinet Room
+  reads "completing a learned Combo"; the draw-and-discard is offered once the Attack and the Combo's payoff are over).
+  Mail-Canal Sorting Dock's engine pieces run (the struck player's controller discards or returns a Gear) but it is not
+  dealt: no Second Printing Attack prints Push (a new generic check, `unreachableTagReasons`). Blocked, for the owner:
+  Blitzed Expectations (no Attack prints more than one strike: the one-card copy pass), Policy Reference Library (the
+  retired Combo Deck), Mail-Canal Sorting Dock (no Push Attack). Tests: tests/second-printing-wave6.test.mjs. First
+  Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
+
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
@@ -334,10 +361,9 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: 44 of 56 run (Locations rounds 1 to 3, then card unlocks wave 5). The rest wait on their own one-card
-  resolvers (COVERAGE.md lists them); Policy Reference Library waits on an owner ruling (it prints the retired Combo
-  Deck).
-- **Learned Combos**: 57 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
-  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike) and One-Two-Oh-No (repeat a strike:
-  when its Reversal window opens and which of the card's own text repeats need an owner ruling).
+- **Locations**: 54 of 56 run (Locations rounds 1 to 3, then card unlocks waves 5 and 6). Policy Reference Library waits
+  on an owner ruling (it prints the retired Combo Deck); Mail-Canal Sorting Dock runs in the engine but is not dealt until
+  an Attack of the edition prints Push.
+- **Learned Combos**: 58 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
+  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike; the one-card copy pass, decision 244).
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

@@ -169,7 +169,7 @@ test("inspection is strict: unknown options, handlers, procedures and conditions
   assert.deepEqual(inspectProgram([{ trigger: "onPlay", action: "draw", amount: 1, options: { mystery: true } }]), ["draw option mystery"]);
   assert.deepEqual(inspectProgram([{ trigger: "onPlay", action: "choice", options: { handler: "paperfu.moveSelectedCard" } }]), ["handler paperfu.moveSelectedCard"]);
   assert.deepEqual(inspectProgram([{ trigger: "passive", action: "conditional", options: { procedure: "retainedCoreBossStage" } }]), ["procedure retainedCoreBossStage"]);
-  assert.deepEqual(inspectProgram([{ trigger: "onPlay", action: "draw", amount: 1, conditions: [{ kind: "locationEvent", value: "tempoSpent" }] }]), ["condition locationEvent tempoSpent"], "a scene event the game does not report yet");
+  assert.deepEqual(inspectProgram([{ trigger: "onPlay", action: "draw", amount: 1, conditions: [{ kind: "locationEvent", value: "weatherChanged" }] }]), ["condition locationEvent weatherChanged"], "a scene event the game does not report yet");
   assert.deepEqual(inspectProgram([{ trigger: "onPlay", action: "applyStatus", status: "Stapled", target: "opponent", amount: 1 }]), ["applyStatus Stapled without a printed zone"]);
   assert.deepEqual(inspectProgram([]), ["no effect program"]);
 });

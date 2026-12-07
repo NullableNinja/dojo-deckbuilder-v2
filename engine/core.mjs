@@ -2102,9 +2102,12 @@ export class Game {
     const defenderTempo = Boolean(defenseCard) && !friendly && this.hasTempoAdvantage(defender, attacker);
     if (friendly) attacker.alliedAttacksThisRound = (attacker.alliedAttacksThisRound ?? 0) + 1;
     const previousCombat = this.combat; this.combat = { attackerId: attacker.id, defenderId: defender.id, zoneChangedBy: strike.zoneChangedBy ?? null, marks: [], combos: {}, friendly };
-    remove(attacker.hand, card); attacker.played.push(card); attacker.plays += 1;
+    // A repeated strike (a ruleset's bounded repeat of this Attack) is not another card play: no play count, printed
+    // Focus, Attack count, attacker XP, Flow draw or "card played" event of its own.
+    const cardPlay = !strike.repeated;
+    remove(attacker.hand, card); attacker.played.push(card); if (cardPlay) attacker.plays += 1;
     const firstAttackInZoneThisTurn = !reversal && !attacker.turnStats.zones.has(zone ?? "Mid");
-    if (!reversal) {
+    if (!reversal && cardPlay) {
       attacker.focus += focus(card); this.telemetry.focusGenerated += focus(card);
       attacker.attackCount += 1; attacker.turnStats.attacked = true; attacker.turnStats.zones.add(zone ?? "Mid");
       // Attacks are cards played this turn (rules: Four-Card Mastery counts them).
@@ -2114,7 +2117,7 @@ export class Game {
     if (!declared) defender.turnStats.incomingAttackCount = (defender.turnStats.incomingAttackCount ?? 0) + 1;
     const strikeMatch = { card, zone, targetId: defender.id };
     const grantedFlow = !reversal && this.takeStatuses(attacker, "grantFlow", "nextAttack", strikeMatch).length > 0;
-    const flow = !reversal && Boolean(card.tags?.includes("Flow") || attacker.nextAttackFlow || grantedFlow); if (!reversal) attacker.nextAttackFlow = false; this.track(card, "played", attacker);
+    const flow = !reversal && Boolean(card.tags?.includes("Flow") || attacker.nextAttackFlow || grantedFlow); if (!reversal) attacker.nextAttackFlow = false; if (cardPlay) this.track(card, "played", attacker);
 
     // Attack Power: each modifier source is measured as it resolves, so the event can say where every point came from.
     const attackParts = combatLedger();
@@ -2162,7 +2165,8 @@ export class Game {
     const defenseContext = defenseCard ? this.applyCardEffects(defender, defenseCard, "onDefenseDeclared", defenseBase) : defenseBase;
     if (defenseCard) defender.turnStats.defenseCount = (defender.turnStats.defenseCount ?? 0) + 1;
 
-    const tempo = attackerTempo ? num(this.definition.turn.tempoAttackPower) : 0; if (attackerTempo) attacker.tempo = false;
+    // What hears the spend may change what Tempo gives this strike (an optional seam; the First Printing has none).
+    const tempo = attackerTempo ? num(this.definition.turn.tempoAttackPower) + (this.attackTempoSpent?.(attacker, defender, card, zone) ?? 0) : 0; if (attackerTempo) attacker.tempo = false;
     const tempoGuard = defenderTempo ? num(this.definition.turn.tempoDefenseGuard) : 0; if (defenderTempo) defender.tempo = false;
     const reversalBonus = reversal ? this.consumeReversalBonus(attacker, defender) : 0;
     const standingAttackStatus = this.statusValue(attacker, "modifyAttackPower");
@@ -2214,9 +2218,11 @@ export class Game {
     const damage = this.trainingDamage?.(attacker, defender, card, nativeDamage) ?? nativeDamage;
     defender.hp = Math.max(0, defender.hp - damage); if (damage > 0) { defender.lastDamagedBy = attacker.id; defender.lastTurnWasHit = true; if (!reversal) attacker.turnStats.dealtCombatDamageThisTurn = true; }
     const breakdown = { attackParts: attackParts.list(), blockParts: blockParts.list(), prevented: Math.max(0, Math.min(prevention, attack - block)) + (unreduced - damage), piercing: piercedArmor };
+    // A ruleset may follow this strike with another of the same Attack: its "after it resolves" effects wait for the last.
+    const lastStrike = !this.anotherStrikeFollows?.(attacker, defender, card);
 
     // Rules Ch. 8 step 8 and "How to Earn XP": every legal Attack and every legal Defense card earns XP, Hit or Block.
-    this.awardCombatXp(attacker, this.definition.progression.xpPerLegalAttack, "attack", { attackCard: card, damage });
+    if (cardPlay) this.awardCombatXp(attacker, this.definition.progression.xpPerLegalAttack, "attack", { attackCard: card, damage });
     if (defenseCard) this.awardCombatXp(defender, this.definition.progression.xpPerLegalDefense, "defense", { attackCard: card, defenseCard, damage });
     if (damage > 0) {
       if (!reversal) { attacker.turnStats.hit = true; attacker.turnStats.hitCount = (attacker.turnStats.hitCount ?? 0) + 1; if (damage >= 3 && attacker.turnStats.hitCount === 1 && !attacker.turnStats.impactFocusUsed) { const impactFocus = this.beltRewardAmount(attacker, "impact-focus"); if (impactFocus > 0) { attacker.focus += impactFocus; attacker.turnStats.focusGenerated += impactFocus; attacker.turnStats.impactFocusUsed = true; this.telemetry.focusGenerated += impactFocus; this.emit({ type: "belt-reward", player: attacker.id, reward: "impact-focus", amount: impactFocus }); } } }
@@ -2232,15 +2238,17 @@ export class Game {
     else if (defenseCard) this.resolveBlockTriggers(defender, attacker, { attackCard: card, defenseCard, damage, attack, block, zone, defensePlayed: true, isReversal: reversal });
     if (damage > 0) this.activateCombos(attacker, "onHit", card, zone, { currentAttackHit: true, currentDefense: defenseCard, currentDefenseBlocked: false, isReversal: reversal });
     if (blocked) this.activateCombos(defender, "onBlock", card, zone, { currentAttackHit: false, currentDefense: defenseCard, currentDefenseBlocked: true });
-    this.applyCardEffects(attacker, card, "afterResolve", hitContext);
-    this.applyEquipmentTrigger(attacker, "afterResolve", { ...hitContext, resolvedCard: card, defenseCard, defensePlayed: Boolean(defenseCard) }, { side: "own" });
+    if (lastStrike) {
+      this.applyCardEffects(attacker, card, "afterResolve", hitContext);
+      this.applyEquipmentTrigger(attacker, "afterResolve", { ...hitContext, resolvedCard: card, defenseCard, defensePlayed: Boolean(defenseCard) }, { side: "own" });
+    }
     if (defenseCard) this.finishOneUseCard(defender, defenseCard);
     // A called zone ("before you play an Attack, choose High, Mid, or Low") lasts for one Attack.
     attacker.statuses = attacker.statuses.filter((status) => status.action !== "next-attack-zone");
-    this.markComboCardPlayed(attacker, card, zone, { outsideTurn: reversal });
-    this.activateCombos(attacker, "afterResolve", card, zone, { currentAttackHit: damage > 0, currentDefense: defenseCard, currentDefenseBlocked: blocked, isReversal: reversal });
-    if (!reversal) this.cardPlayedEvent(attacker, card, zone);
-    if (!reversal && (flow || context.flow) && !attacker.turnStats.flowDrawUsed && !this.equipmentRestrictions(attacker).includes("noFlow")) { this.draw(attacker, 1); attacker.turnStats.flowDrawUsed = true; }
+    if (cardPlay) this.markComboCardPlayed(attacker, card, zone, { outsideTurn: reversal });
+    if (lastStrike) this.activateCombos(attacker, "afterResolve", card, zone, { currentAttackHit: damage > 0, currentDefense: defenseCard, currentDefenseBlocked: blocked, isReversal: reversal });
+    if (!reversal && cardPlay) this.cardPlayedEvent(attacker, card, zone);
+    if (!reversal && cardPlay && (flow || context.flow) && !attacker.turnStats.flowDrawUsed && !this.equipmentRestrictions(attacker).includes("noFlow")) { const handBefore = attacker.hand.length; this.draw(attacker, 1); attacker.turnStats.flowDrawUsed = true; this.flowDrawn?.(attacker, attacker.hand.length - handBefore); }
     if (damage > 0) { this.track(card, "damageDealt", attacker, damage); this.track(card, "hits", attacker); }
     if (defenseCard) this.track(defenseCard, damage === 0 ? "blocks" : "damagePrevented", defender, damage === 0 ? 1 : Math.max(0, block - attack + damage));
     this.emit({ type: "attack", attacker: attacker.id, defender: defender.id, card: card.catalogId, defense: defenseCard?.catalogId ?? null, attack, block, damage, defenseFocus: defenseCard && defender.id === this.activePlayer ? focus(defenseCard) : 0, zone: zone ?? card.zone ?? null, reversal, breakdown });
@@ -2844,7 +2852,7 @@ export class Game {
 
   /** The Attack is declared: the defender's Equipment answers it ("when you are targeted"), then the Reaction Window opens. */
   declareAttack(attacker, defender, card, zone, reversal, strike = {}) {
-    defender.turnStats.incomingAttackCount = (defender.turnStats.incomingAttackCount ?? 0) + 1;
+    if (!strike.repeated) defender.turnStats.incomingAttackCount = (defender.turnStats.incomingAttackCount ?? 0) + 1;
     this.declaredAttack = { playerId: attacker.id, cardId: card.instanceId };
     const reactionsSuppressed = this.hasStatus(defender, "restrictReaction");
     if (reactionsSuppressed) this.removeStatus(defender, "restrictReaction");

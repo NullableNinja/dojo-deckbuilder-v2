@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 591,
-    "blocked": 14,
+    "runs": 602,
+    "blocked": 3,
     "unprogrammed": 0,
     "locked": 41
   },
@@ -58,8 +58,8 @@
     },
     "Learned Combo": {
       "total": 59,
-      "runs": 57,
-      "blocked": 2,
+      "runs": 58,
+      "blocked": 1,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 44,
-      "blocked": 12,
+      "runs": 54,
+      "blocked": 2,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,75 +129,11 @@
   },
   "nextMostWanted": [
     {
-      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition firstStrikeBlocked",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "loseHP option koCredit",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "playPhysicalAttack filter printedStrikeCountAtLeast",
       "cardsBlocked": 1
     },
     {
-      "piece": "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider onAttackDeclared repeatStrike",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition legalLearnedComboFinishingAttackAnnounced",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.optionalEffects",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition boundCoverageCount",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.limitMatchingArmorContributors",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition priorAttackExistsAgainstSameFighterThisYell",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.chooseAttackZone",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition actualCardsDrawn",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition cardType",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent coreFlowDraw",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent focusGeneration",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.replacePrintedFocusForFlow",
+      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
       "cardsBlocked": 1
     },
     {
@@ -229,67 +165,17 @@
       "cardsBlocked": 1
     },
     {
-      "piece": "condition eventDefenderIsPlayerControlled",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.offerDefenderPayment",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent tempoSpent",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition tempoSpendWasLegal",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.replaceTempoAttackBonus",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.resolveEffects",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition firstActualBlockByPlayedDefenseCard",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.revealDistinctHighAndLowDefenses",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent beforeKataEffect",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.offerSkipKataForBonusFocus",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition eventCardIsOwnMarkedBet",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.markRevealedHandAttackBet",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.settleExactCardBet",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent kataResolved",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.prepareNextPlayedDefenseGuard",
+      "piece": "no Attack of this edition prints Push",
       "cardsBlocked": 1
     }
   ],
-  "unlockOrder": [],
+  "unlockOrder": [
+    {
+      "piece": "no Attack of this edition prints Push",
+      "finishes": 1,
+      "runnableAfter": 1
+    }
+  ],
   "contractExtensions": [],
   "resolverShapes": {
     "other": [
@@ -5376,12 +5262,8 @@
       "catalogId": "DDB-CMB-CORE-030",
       "name": "One-Two-Oh-No",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
-        "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-        "playPhysicalAttack rider onAttackDeclared repeatStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -12248,12 +12130,8 @@
       "catalogId": "DDB-LOC-CORE-025",
       "name": "Compliance Recording Studio",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstStrikeBlocked",
-        "condition legalLearnedComboFinishingAttackAnnounced",
-        "resolver location.v3.optionalEffects"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12555,11 +12433,8 @@
       "catalogId": "DDB-LOC-CORE-034",
       "name": "Office Cubicle Maze",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition boundCoverageCount",
-        "resolver location.v3.limitMatchingArmorContributors"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12622,12 +12497,8 @@
       "catalogId": "DDB-LOC-CORE-036",
       "name": "Spiral Records Ramp",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
-        "condition priorAttackExistsAgainstSameFighterThisYell",
-        "resolver location.v3.chooseAttackZone"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12661,14 +12532,8 @@
       "catalogId": "DDB-LOC-CORE-037",
       "name": "Visitor Parking Validation Booth",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualCardsDrawn",
-        "condition cardType",
-        "condition locationEvent coreFlowDraw",
-        "condition locationEvent focusGeneration",
-        "resolver location.v3.replacePrintedFocusForFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12824,8 +12689,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition eventDefenderIsPlayerControlled",
-        "resolver location.v3.offerDefenderPayment"
+        "no Attack of this edition prints Push"
       ],
       "needs": {
         "triggers": [
@@ -12865,14 +12729,8 @@
       "catalogId": "DDB-LOC-CORE-042",
       "name": "Skylight Pitch Terrace",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent tempoSpent",
-        "condition tempoSpendWasLegal",
-        "loseHP option koCredit",
-        "resolver location.v3.replaceTempoAttackBonus",
-        "resolver location.v3.resolveEffects"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12908,11 +12766,8 @@
       "catalogId": "DDB-LOC-CORE-043",
       "name": "First-Aid Certification Classroom",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstActualBlockByPlayedDefenseCard",
-        "resolver location.v3.revealDistinctHighAndLowDefenses"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12945,11 +12800,8 @@
       "catalogId": "DDB-LOC-CORE-044",
       "name": "Certification Franchise Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent beforeKataEffect",
-        "resolver location.v3.offerSkipKataForBonusFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13011,12 +12863,8 @@
       "catalogId": "DDB-LOC-CORE-046",
       "name": "Live-Demo Boardroom",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition eventCardIsOwnMarkedBet",
-        "resolver location.v3.markRevealedHandAttackBet",
-        "resolver location.v3.settleExactCardBet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13082,11 +12930,8 @@
       "catalogId": "DDB-LOC-CORE-048",
       "name": "Heritage Training Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent kataResolved",
-        "resolver location.v3.prepareNextPlayedDefenseGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13151,13 +12996,8 @@
       "catalogId": "DDB-LOC-CORE-050",
       "name": "After-Hours Disciplinary Pit",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstStrikeBlocked",
-        "condition targetIsPlayerControlled",
-        "loseHP option koCredit",
-        "resolver location.v3.taxOverequippedBlockedTarget"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"

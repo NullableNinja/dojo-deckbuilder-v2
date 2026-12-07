@@ -286,7 +286,21 @@ const PLAY_ATTACK_FIELDS = ["operation", ...Object.keys(PLAY_ATTACK), "filter", 
 export const isReversalPlay = (options) => options?.mode === "normalReversal";
 const reversalPlayReasons = (options) => options.targetBind === "recordedAttacker" && options.commitNormalAllowance === true
   && (options.requiresEnablingDefenseTag === undefined || typeof options.requiresEnablingDefenseTag === "string") ? [] : ["playPhysicalAttack reversal shape"];
-const ATTACK_FILTER_FIELDS = ["actualTag", "actualTagIncludesAny", "legalDeclaredZone"];
+const ATTACK_FILTER_FIELDS = ["actualTag", "actualTagIncludesAny", "legalDeclaredZone", "printedStrikeCount", "printedRepeat", "nestedAttackPermission"];
+/** "A single-strike Attack whose printed action has no repeat or nested Attack permission": exactly these values. */
+const SINGLE_STRIKE = { printedStrikeCount: 1, printedRepeat: false, nestedAttackPermission: false };
+const STRIKE_FILTER_FIELDS = Object.keys(SINGLE_STRIKE);
+const singleStrikeFilterReasons = (filter) => STRIKE_FILTER_FIELDS.some((field) => filter[field] !== undefined) && !STRIKE_FILTER_FIELDS.every((field) => filter[field] === SINGLE_STRIKE[field])
+  ? [`playPhysicalAttack filter ${STRIKE_FILTER_FIELDS.join(", ")}`] : [];
+/** What an Attack card prints about its own strikes, read from its program: one strike, plus one for each repeat it
+ * prints; whether it prints a repeat; whether it lets its player play another Attack. */
+export function printedStrikeFacts(program = []) {
+  const ops = [];
+  const walk = (node) => { if (Array.isArray(node)) node.forEach(walk); else if (node && typeof node === "object") { if (node.action) ops.push(node); Object.values(node).forEach(walk); } };
+  walk(program);
+  const repeats = ops.filter((op) => op.action === "repeatStrike").reduce((total, op) => total + (Number.isInteger(op.amount) ? op.amount : 1), 0);
+  return { printedStrikeCount: 1 + repeats, printedRepeat: repeats > 0, nestedAttackPermission: ops.some((op) => op.options?.operation === "playPhysicalAttack") };
+}
 const ANY_ZONE = { zones: ZONES, chooseBeforeReactions: true, respectProhibitions: true };
 const ACTION_LIMIT = { per: "action", max: 1 };
 const FIRST_STRIKE = { strikeOrdinals: [1] };
@@ -316,13 +330,18 @@ export const selfRiderOperation = (op) => op?.action === "choice" && op.target =
 const plainOptions = (op) => { const { nativeEffect: _label, ...options } = op.options ?? {}; return options; };
 
 /** A rider on the played Attack, in one of the exact shapes the cards print. */
-function riderReasons(op, inspectOp) {
+function riderReasons(op, inspectOp, strikes = 1) {
   const reasons = [];
   const named = `playPhysicalAttack rider ${op.trigger} ${op.action}`;
   const options = plainOptions(op);
   if (selfRiderOperation(op)) return [];
   if (op.target !== "source") return [named];
+  if (boundedRepeat(op)) return [];
   if (op.trigger === "onAttackDeclared" && op.action === "modifyAttackPower") {
+    // "Only the second strike gets +2 Power": a fixed change to one later strike the Attack actually makes.
+    const laterStrike = strikes > 1 && Number.isInteger(op.amount) && Array.isArray(options.strikeOrdinals) && options.strikeOrdinals.length === 1
+      && Number.isInteger(options.strikeOrdinals[0]) && options.strikeOrdinals[0] > 1 && options.strikeOrdinals[0] <= strikes && same(options, { strikeOrdinals: options.strikeOrdinals });
+    if (laterStrike) return [];
     const formula = options.amountFormula !== undefined && formulaParts(options.amountFormula);
     const fixed = Number.isInteger(op.amount) && same(options, FIRST_STRIKE);
     const computed = formula && op.amount === undefined && same(only(options, ["amountFormula", "min", "max"]).sort(), ["strikeOrdinals"]) && same(options.strikeOrdinals, [1]) && Number.isInteger(options.min) && Number.isInteger(options.max) && options.min <= options.max;
@@ -374,13 +393,30 @@ function playAttackReasons(options, inspectOp) {
   else if (options.targetBind !== "target" || options.commitNormalAllowance !== undefined || options.requiresEnablingDefenseTag !== undefined) reasons.push(`playPhysicalAttack target ${options.targetBind}`);
   const filter = options.filter ?? {};
   if (only(filter, ATTACK_FILTER_FIELDS).length) reasons.push(`playPhysicalAttack filter ${only(filter, ATTACK_FILTER_FIELDS).join(", ")}`);
-  reasons.push(...actualFilterReasons(filter));
+  reasons.push(...actualFilterReasons(filter), ...singleStrikeFilterReasons(filter));
   // "Play a High Attack": the zone it must be legally declared in is the zone it is declared in.
   if ((filter.legalDeclaredZone !== undefined || options.declaredZone !== undefined) && (!ZONES.includes(filter.legalDeclaredZone) || filter.legalDeclaredZone !== options.declaredZone)) reasons.push("playPhysicalAttack declared zone");
   if (!Array.isArray(options.program)) reasons.push("playPhysicalAttack program");
-  for (const rider of options.program ?? []) reasons.push(...riderReasons(rider, inspectOp));
+  const strikes = boundedRepeatOf(options.program ?? []);
+  // A bounded repeat ("repeat its strike exactly once") needs a single-strike Attack, so the cap is exact.
+  if (strikes > 1 && !STRIKE_FILTER_FIELDS.every((field) => filter[field] === SINGLE_STRIKE[field])) reasons.push("playPhysicalAttack repeat of a multi-strike Attack");
+  for (const rider of options.program ?? []) reasons.push(...riderReasons(rider, inspectOp, strikes));
   return reasons;
 }
+
+/**
+ * "Repeat its strike exactly once against the same fighter in the same zone" (one Attack-card play, not two; it copies
+ * no play text and stops once the target is K.O.'d): the rider in exactly that shape. Its strikes are the Attack's total.
+ */
+const BOUNDED_REPEAT = { sameTarget: true, sameZone: true, clonePlay: false, duplicateOnPlayText: false, stopOnKO: true };
+export function boundedRepeat(rider) {
+  const options = plainOptions(rider);
+  const shaped = rider?.trigger === "onAttackDeclared" && rider.action === "repeatStrike" && rider.target === "source" && rider.amount === 1
+    && Number.isInteger(options.totalStrikeCap) && options.totalStrikeCap === 1 + rider.amount && same(options, { ...BOUNDED_REPEAT, totalStrikeCap: options.totalStrikeCap });
+  return shaped ? { strikes: options.totalStrikeCap } : null;
+}
+/** How many strikes the played Attack makes: 1, or the total a bounded repeat rider gives it. */
+const boundedRepeatOf = (riders) => riders.map(boundedRepeat).find(Boolean)?.strikes ?? 1;
 
 // ---------- commitDefense ----------
 
@@ -426,8 +462,9 @@ export const isProcurementSwap = (options) => typeof options?.oldBind === "strin
 export const isRevealReserve = (options) => typeof options?.bind === "string" && same(options, { operation: "revealAndReserve", bind: options.bind, release: "afterAttack" });
 
 /** Does this filter accept the Attack (its actual tags), and may it be declared in the zone the filter names? */
-export function attackFilterAccepts(card, filter = {}, legalZones = []) {
+export function attackFilterAccepts(card, filter = {}, legalZones = [], strikeFacts = printedStrikeFacts()) {
   if (!matchesActualFilter(card, filter)) return false;
+  if (STRIKE_FILTER_FIELDS.some((field) => filter[field] !== undefined && filter[field] !== strikeFacts[field])) return false;
   return filter.legalDeclaredZone === undefined || legalZones.includes(filter.legalDeclaredZone);
 }
 /** The rider that lets the played Attack use any legal zone. */

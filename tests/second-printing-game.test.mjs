@@ -1889,8 +1889,8 @@ test("Locations wave 1: Locations that run form the deck; one is revealed at set
   assert.equal(off.currentLocation, null);
   assert.equal(off.tableOptions.locations, false);
   // A Location effect answering an event the game does not report yet keeps blocking its card.
-  const printed = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [{ kind: "locationEvent", value: "tempoSpent" }] }];
-  assert.deepEqual(inspectProgram(printed), ["condition locationEvent tempoSpent"]);
+  const printed = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [{ kind: "locationEvent", value: "weatherChanged" }] }];
+  assert.deepEqual(inspectProgram(printed), ["condition locationEvent weatherChanged"]);
 });
 
 test("Locations wave 1: Night-Shift Reception Kiosk trades 1 HP for draw 2 then discard 2, once a turn; the second use changes the scene", () => {

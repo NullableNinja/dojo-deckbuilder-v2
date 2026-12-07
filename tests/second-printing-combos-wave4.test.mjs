@@ -24,7 +24,7 @@ const COMBO = {
   noYouComeHere: "DDB-CMB-CORE-028", notTodayGravity: "DDB-CMB-CORE-029", pointyEnd: "DDB-CMB-CORE-035", purchaseOrder: "DDB-CMB-CORE-036",
   threePiece: "DDB-CMB-CORE-050",
 };
-const BLITZED = "DDB-CMB-CORE-004", ONE_TWO = "DDB-CMB-CORE-030";
+const BLITZED = "DDB-CMB-CORE-004";
 const JAB = "DDB-STA-CORE-003", BODY_KICK = "DDB-STA-CORE-002", SHIN_KICK = "DDB-STA-CORE-004", CENTER_GUARD = "DDB-STA-CORE-006";
 const HIGH_KICK = "DDB-ATK-CORE-059", MID_KNEE = "DDB-ATK-CORE-011", MID_PUNCH = "DDB-ATK-CORE-009", HIGH_PUNCH = "DDB-ATK-CORE-006", LOW_KICK = "DDB-ATK-CORE-005";
 const TWO_HAND_WEAPON = "DDB-WPN-CORE-002", ONE_HAND_WEAPON = "DDB-WPN-CORE-004", OTHER_ONE_HAND = "DDB-WPN-CORE-006";
@@ -67,10 +67,10 @@ const use = (game, me) => { const action = comboAction(game, me.id); assert.ok(a
 const playAttack = (game, me, card, zone) => { assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: card.instanceId, ...(zone ? { zone } : {}) })); };
 const comboOption = (game) => game.pendingChoice?.options.find((option) => String(option.id).startsWith("combo:"));
 
-test("wave 4: the Learned Combos this wave unlocks pass inspection; Blitzed Expectations and One-Two-Oh-No stay blocked", () => {
+test("wave 4: the Learned Combos this wave unlocks pass inspection; Blitzed Expectations stays blocked", () => {
   for (const id of Object.values(COMBO)) assert.deepEqual(inspectCardProgram(packCard(id), pack.programs[id]), [], id);
   const coverage = read("coverage.json").cards;
-  for (const id of [BLITZED, ONE_TWO]) assert.equal(coverage.find((card) => card.catalogId === id).status, "blocked", id);
+  assert.equal(coverage.find((card) => card.catalogId === BLITZED).status, "blocked", BLITZED);
   assert.deepEqual(read("coverage.json").contractExtensions, [], "recordedOriginalTarget is in the authoring contract");
 });
 

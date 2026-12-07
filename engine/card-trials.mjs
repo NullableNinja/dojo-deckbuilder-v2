@@ -175,15 +175,20 @@ function stageBlockingDefense(game, staged, tag, attackTag = null) {
 
 /**
  * A Location that answers an event only a few cards cause stages that cause, the same way: a completed Learned Combo
- * (comboComplete) or an Equipment exhaust cost (equipmentExhaust) needs a Learned Combo in seat 0's slot, with its
- * Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one. Null for any other Location.
+ * (comboComplete), an Equipment exhaust cost (equipmentExhaust) or a Learned Combo's own Attack needs a Learned Combo in
+ * seat 0's slot, with its Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one; for a
+ * Combo's Attack, the first that plays one (with what that Attack needs staged, as for a Combo's own trial). Null for
+ * any other Location.
  */
 const answersEvent = (program, event) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "locationEvent" && condition.value === event));
+const readsComboAttack = (program) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "legalLearnedComboFinishingAttackAnnounced"));
+const playsAttack = (program) => programOperations(program).some((op) => op.options?.operation === "playPhysicalAttack" && op.options.mode === "play");
 function sceneCombo(game, program) {
   const exhausts = answersEvent(program, "equipmentExhaust");
-  if (!exhausts && !answersEvent(program, "comboComplete")) return null;
+  const attacks = readsComboAttack(program);
+  if (!exhausts && !attacks && !answersEvent(program, "comboComplete")) return null;
   const combos = game.data.cards.filter((card) => card.subtype === "Learned Combo" && game.program?.(card));
-  return combos.find((card) => !exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) ?? null;
+  return combos.find((card) => (!exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) && (!attacks || playsAttack(game.program(card)))) ?? null;
 }
 
 /**
@@ -225,6 +230,7 @@ export function trialMatch(createGame, card, seed) {
       if (reads.length) stageExhaustedItem(game, staged, reads);
       if (flow) stageFlowAttack(game, staged);
       if (card.subtype === "Learned Combo") stageComboNeeds(game, staged, game.program(card), card);
+      else if (combo && readsComboAttack(game.program?.(card))) stageComboNeeds(game, staged, game.program(combo), combo);
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
       if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;

@@ -15,7 +15,7 @@
 export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
-import { ACTUAL_FILTER_FIELDS, actualFilterReasons, boundOperationReasons, comboChoiceReasons, comboProgramReasons, equipmentOwnerName, formulaParts, grantsAnyZone, isBlockedAttackSelect, isCardSelect, isDefenseCommit, isOpposingEquipmentReturn, isOpposingEquipmentSelect, isReplay, isReversalPlay, isSnapshot, isStatusSelect, isTargetSelect, learnedComboReasons, matchesActualFilter, selfRiderOperation, snapshotKind, snapshotSource } from "./combo-programs.mjs";
+import { ACTUAL_FILTER_FIELDS, actualFilterReasons, boundOperationReasons, comboChoiceReasons, comboProgramReasons, equipmentOwnerName, formulaParts, grantsAnyZone, isBlockedAttackSelect, isCardSelect, isDefenseCommit, isOpposingEquipmentReturn, isOpposingEquipmentSelect, isReplay, isReversalPlay, isSnapshot, isStatusSelect, isTargetSelect, learnedComboReasons, matchesActualFilter, printedSpecificZones, selfRiderOperation, snapshotKind, snapshotSource } from "./combo-programs.mjs";
 import { BOSS_PROCEDURES, hostCardMoveReasons } from "./boss-procedures.mjs";
 import { BOSS_CONDITION_FIELDS, bossConditionReasons, isBossCondition } from "./boss-conditions.mjs";
 import { fillsSlot, slotSelector, STRIKE_PROCEDURES } from "./strike-procedures.mjs";
@@ -93,6 +93,20 @@ const SCENE_CHOICES = {
   advanceSceneCycle: (op) => !only(op.options, ["kind", "key", "cycle"]).length && op.target === "source" && Array.isArray(op.options.cycle) && op.options.cycle.length > 1 && op.options.cycle.every(isZoneName),
   claimZoneMarker: (op) => !only(op.options, ["kind", "key"]).length && op.target === "source" && typeof op.options.key === "string",
   sceneSpeed: (op) => !only(op.options, ["kind", "amount"]).length && Number.isInteger(op.options.amount) && (op.target ?? "self") === "self",
+  // Card unlocks wave 6: what follows waits for the enclosing action (a Combo's whole payoff included); the event Attack
+  // keeps only its highest-DEF matching Armor (the coverage counted under a name); the zones a Location lets the event
+  // Attack use (offered before its declaration); its printed Focus traded for Flow; the struck fighter's controller
+  // answers; Tempo's Power for the event Attack; a Kata's effect skipped; a bet marked and settled; a Defense mark.
+  afterEnclosingAction: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self" && Array.isArray(op.then) && op.then.length > 0,
+  keepHighestArmor: (op) => !only(op.options, ["kind", "coverage"]).length && (op.target ?? "self") === "self" && typeof op.options.coverage === "string",
+  sceneAttackZones: (op) => !only(op.options, ["kind", "zones"]).length && (op.target ?? "self") === "self" && Array.isArray(op.options.zones) && op.options.zones.length > 1 && op.options.zones.every(isZoneName),
+  replaceEventPrintedFocus: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self",
+  asEventTarget: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self" && Array.isArray(op.then) && op.then.length > 0,
+  tempoPowerChange: (op) => !only(op.options, ["kind", "amount"]).length && (op.target ?? "self") === "self" && Number.isInteger(op.options.amount) && op.options.amount > 0,
+  skipEventKata: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self",
+  markHandBet: (op) => !only(op.options, ["kind", "type"]).length && (op.target ?? "self") === "self" && op.options.type === "Attack",
+  settleHandBet: (op) => !only(op.options, ["kind"]).length && (op.target ?? "self") === "self",
+  sceneDefenseMark: (op) => !only(op.options, ["kind", "guard"]).length && (op.target ?? "self") === "self" && Number.isInteger(op.options.guard) && op.options.guard > 0,
   purchaseDiscount: (op) => !only(op.options, ["kind", "amount", "floor", "type", "bind"]).length && Number.isInteger(op.options.amount) && op.options.amount > 0 && Number.isInteger(op.options.floor) && op.options.floor >= 0
     && (op.options.type === undefined || typeof op.options.type === "string") && (op.options.bind === undefined || typeof op.options.bind === "string") && (op.target ?? "self") === "self",
 };
@@ -211,6 +225,24 @@ const CONDITION_FIELDS = {
   ignoredArmorAtLeast: ["value"],
   // The event's Consumable use passed its legality check and its costs can be paid (heard before it is committed).
   consumableLegallyPreflighted: ["value"],
+  // Card unlocks wave 6. The event Attack's first strike (Blocked: no actual HP loss; its actual HP loss), the event
+  // Attack is a Learned Combo's own (its "finishing Attack"), the matching Armor counted under a name at its first
+  // strike, the zone of the player's preceding Attack against that same fighter this Yell, the cards a draw actually
+  // drew, the event card's actual type, a fighter that is not a Boss, a legal Tempo spend, a played Defense Blocking
+  // here for the first time this scene, and the event card being its player's marked bet.
+  firstStrikeBlocked: ["value"],
+  firstStrikeHPLoss: ["value", "operator"],
+  legalLearnedComboFinishingAttackAnnounced: ["value"],
+  boundCoverageCount: ["value", "operator", "binding"],
+  priorAttackExistsAgainstSameFighterThisYell: ["value"],
+  declaredZoneDiffersFromPreviousAgainstSameFighter: ["value"],
+  actualCardsDrawn: ["value", "operator"],
+  cardType: ["value"],
+  eventDefenderIsPlayerControlled: ["value"],
+  targetIsPlayerControlled: ["value"],
+  tempoSpendWasLegal: ["value"],
+  firstActualBlockByPlayedDefenseCard: ["value"],
+  eventCardIsOwnMarkedBet: ["value"],
   attackerFasterAtDeclaration: ["value"],
   // Speeds as the event's Attack was declared (recorded then): the actor slower than its target, the defender faster
   // than its attacker, and the two tied.
@@ -292,8 +324,15 @@ const CONDITION_FIELDS = {
  *   equipmentExhaust    an equipped item was exhausted to pay a cost; heard once the action that paid it is over
  *   equipmentReadied    an exhausted equipped item was readied by an effect (the event's card)
  *   comboComplete       a Learned Combo's whole payoff has resolved (its Attack included); heard once it is over
+ *   focusGeneration     an Attack card play's printed Focus is about to be gained (heard as it is declared, before
+ *                       Reactions; never for a Reversal)
+ *   coreFlowDraw        an Attack's Flow draw happened (the cards it actually drew)
+ *   tempoSpent          an attacker spends Tempo on a strike (what Tempo gives it is worked out then)
+ *   beforeKataEffect    a Kata is played in its player's own Yell, before its effect (the play waits for the answer)
+ *   kataResolved        a Kata has fully resolved; heard once the action is over
  */
-export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "purchasePrice", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableUseCommit", "consumableResolve", "consumableReturned", "equipmentEquip", "equipmentExhaust", "equipmentReadied", "comboComplete"]);
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "purchasePrice", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableUseCommit", "consumableResolve", "consumableReturned", "equipmentEquip", "equipmentExhaust", "equipmentReadied", "comboComplete",
+  "focusGeneration", "coreFlowDraw", "tempoSpent", "beforeKataEffect", "kataResolved"]);
 /** One event printed under two names: "after a Consumable use resolves" (consumableResolve, consumableResolved). */
 const LOCATION_EVENT_NAMES = { consumableResolved: "consumableResolve" };
 const KNOWN_LOCATION_EVENTS = new Set([...LOCATION_EVENTS, ...Object.keys(LOCATION_EVENT_NAMES)]);
@@ -475,6 +514,18 @@ export function conditionsPass(run, conditions = []) {
       case "attackZoneEqualsBinding": return Boolean(ctx.zone) && ctx.zone === host.playerSceneValue(run.actorId, condition.value);
       case "paidArmorInspection": return compare(host.strikeIgnoresAllArmor(run), condition);
       case "consumableLegallyPreflighted": return compare(Boolean(ctx.consumableLegal), condition);
+      case "firstStrikeBlocked": return compare(ctx.damage !== undefined && firstStrikeLoss(ctx) === 0, condition);
+      case "firstStrikeHPLoss": return compare(firstStrikeLoss(ctx), condition);
+      case "legalLearnedComboFinishingAttackAnnounced": return compare(host.eventAttackIsCombo(run), condition);
+      case "boundCoverageCount": return compare(host.strikeArmorCoverage(run, condition.binding), condition);
+      case "priorAttackExistsAgainstSameFighterThisYell": return compare(host.previousZoneAgainstTarget(run) !== null, condition);
+      case "declaredZoneDiffersFromPreviousAgainstSameFighter": { const previous = host.previousZoneAgainstTarget(run); return compare(previous !== null && Boolean(ctx.zone) && ctx.zone !== previous, condition); }
+      case "actualCardsDrawn": return compare(Number(ctx.cardsDrawn) || 0, condition);
+      case "cardType": { const card = ctx.attackCard ?? ctx.eventCard; return compare(Boolean(card) && isType(card, condition.value), { ...condition, value: true }); }
+      case "eventDefenderIsPlayerControlled": case "targetIsPlayerControlled": return compare(!host.isBoss(eventTargetId(run)), condition);
+      case "tempoSpendWasLegal": return compare(Boolean(ctx.tempoLegal), condition);
+      case "firstActualBlockByPlayedDefenseCard": return compare(Boolean(ctx.defenseCard) && !host.blockedHereBefore(ctx.defenseCard.instanceId), condition);
+      case "eventCardIsOwnMarkedBet": return compare(host.isMarkedBet(run, ctx.attackCard?.instanceId ?? ctx.attackCardId), condition);
       case "ignoredArmorAtLeast": return host.strikeIgnoredArmor(run) >= condition.value;
       case "attackerFasterAtDeclaration": return compare(host.speed(run.actorId) > host.speed(eventTargetId(run)), condition);
       case "actorSlowerThanTargetAtDeclaration": return compare(declaredSpeed(run, run.actorId) < declaredSpeed(run, eventTargetId(run)), condition);
@@ -560,6 +611,8 @@ const declaredSpeed = (run, id) => run.host.speedAtDeclaration?.(run, id) ?? run
 
 /** The fighter the event's Attack targets (bound by the game for a scene event), else the opponent. */
 const eventTargetId = (run) => run.bindings?.fighters?.target ?? opponentId(run);
+/** The actual HP loss of the event Attack's first strike (its only strike, for most Attacks). */
+const firstStrikeLoss = (ctx) => Number(ctx.firstStrikeDamage ?? ctx.damage) || 0;
 
 // ---------- Limits ----------
 
@@ -852,7 +905,9 @@ const ACTION_RULES = {
     // mustRemainConscious: as a cost it needs more HP than it takes (as every HP cost here already does).
     if (op.options?.mustRemainConscious !== undefined && (op.options.mustRemainConscious !== true || op.options.reason !== "cost")) reasons.push("loseHP mustRemainConscious");
     // beforeNormalReversal: an Attack's own effect after its strike happens before the Reversal window opens (as always).
-    const extra = only(op.options, ["mustRemainConscious", "damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement", "targetFighter", "oncePerWholeAttack", "beforeNormalReversal"]);
+    // koCredit "none": a K.O. by this loss gives no opposing fighter K.O. credit.
+    const extra = only(op.options, ["mustRemainConscious", "damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement", "targetFighter", "oncePerWholeAttack", "beforeNormalReversal", "koCredit"]);
+    if (op.options?.koCredit !== undefined && op.options.koCredit !== "none") reasons.push(`loseHP koCredit ${op.options.koCredit}`);
     if (op.options?.reason !== undefined && op.options.reason !== "cost") reasons.push(`loseHP reason ${op.options.reason}`);
     if (op.options?.beforeNormalReversal !== undefined && op.options.beforeNormalReversal !== true) reasons.push("loseHP beforeNormalReversal");
     reasons.push(...selectorReasons(op, "loseHP"), ...wholeAttackReasons(op, "loseHP"));
@@ -1161,7 +1216,8 @@ const ACTION_RULES = {
         || (optional !== undefined && optional !== true) || (type !== undefined && !EQUIPMENT_TYPES.includes(type))) reasons.push("readyChosenEquipment shape");
       return;
     }
-    if (op.options?.operation === "returnEquipmentToHand") { if (only(op.options, ["operation", "type"]).length || !EQUIPMENT_TYPES.includes(op.options.type) || (op.target ?? "self") !== "self") reasons.push("returnEquipmentToHand shape"); return; }
+    // mandatory: "return 1 Gear equipped to that fighter, if any" (one must go back when there is one).
+    if (op.options?.operation === "returnEquipmentToHand") { if (only(op.options, ["operation", "type", "mandatory"]).length || (op.options.mandatory !== undefined && op.options.mandatory !== true) || !EQUIPMENT_TYPES.includes(op.options.type) || (op.target ?? "self") !== "self") reasons.push("returnEquipmentToHand shape"); return; }
     if (op.options?.operation === "equipFromHand") { if (only(op.options, ["operation", "type", "discard"]).length || !EQUIPMENT_TYPES.includes(op.options.type) || !Number.isInteger(op.options.discard) || op.options.discard < 0 || (op.target ?? "self") !== "self") reasons.push("equipFromHand shape"); return; }
     if (op.options?.operation === "replaceMarketCard") { if (only(op.options, ["operation"]).length || (op.target ?? "self") !== "self") reasons.push("replaceMarketCard shape"); return; }
     if (op.options?.operation === "moveDiscardCard") { if (only(op.options, ["operation", "type", "to"]).length || typeof op.options.type !== "string" || !["deckBottom", "deckTop"].includes(op.options.to) || (op.target ?? "self") !== "self") reasons.push("moveDiscardCard shape"); return; }
@@ -1178,7 +1234,12 @@ const ACTION_RULES = {
     }
     if (op.options?.kind === "sceneChange") { if (only(op.options, ["kind"]).length || op.target !== "source") reasons.push("sceneChange shape"); return; }
     if (SCENE_CHOICES[op.options?.kind]) { if (!SCENE_CHOICES[op.options.kind](op)) reasons.push(`${op.options.kind} shape`); for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons); return; }
-    if (op.options?.operation === "revealFromHand") { if (only(op.options, ["operation", "type", "amount"]).length || typeof op.options.type !== "string" || !Number.isInteger(op.options.amount) || op.options.amount < 1 || (op.target ?? "self") !== "self") reasons.push("revealFromHand shape"); return; }
+    // onlyZones: one card for each named zone, each printed for exactly that zone ("1 High-only and 1 Low-only Defense").
+    if (op.options?.operation === "revealFromHand") {
+      const zoned = op.options.onlyZones === undefined || (Array.isArray(op.options.onlyZones) && op.options.onlyZones.every(isZoneName) && new Set(op.options.onlyZones).size === op.options.amount);
+      if (only(op.options, ["operation", "type", "amount", "onlyZones"]).length || typeof op.options.type !== "string" || !Number.isInteger(op.options.amount) || op.options.amount < 1 || !zoned || (op.target ?? "self") !== "self") reasons.push("revealFromHand shape");
+      return;
+    }
     if (op.options?.kind === "forEachPlayer") {
       if (only(op.options, ["kind"]).length || op.target !== "source" || !op.then) reasons.push("forEachPlayer shape");
       for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons);
@@ -1449,6 +1510,17 @@ function junkCandidates(run, op) {
 /** Defenses of yours in your discard that Blocked this opponent since your last Hide (recorded by the game). */
 const recordedBlockers = (run) => run.host.cards(run.actorId, "discard").filter((card) => run.host.blockingDefenses(run.actorId).includes(card.instanceId));
 
+/** The hand cards a reveal may show and, for one card per printed zone, the zone each belongs to (a card printed for
+ * more than that one zone belongs to none); `picks` is how many cards it could reveal at most. */
+function revealGroups(run, options) {
+  const all = handOfType(run, options.type);
+  if (!options.onlyZones) return { candidates: all, groups: null, picks: all.length };
+  const zoneOf = (card) => { const zones = printedSpecificZones(card); return zones.length === 1 && options.onlyZones.includes(zones[0]) ? zones[0] : null; };
+  const candidates = all.filter((card) => zoneOf(card));
+  const groups = Object.fromEntries(candidates.map((card) => [card.instanceId, zoneOf(card)]));
+  return { candidates, groups, picks: new Set(Object.values(groups)).size };
+}
+
 /** Cards of a type in hand, other than the card being played. */
 const handOfType = (run, type) => run.host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && isType(card, type));
 
@@ -1481,7 +1553,7 @@ function payable(run, op) {
       if (op.options?.operation === "returnDiscardToHand") return returnCandidates(run, op.options).length >= (op.options.min ?? op.options.amount);
       if (op.options?.operation === "readyChosenEquipment") return run.host.exhaustedItems(run.actorId, op.options.type).length > 0;
       if (op.options?.operation === "destroyRecordedBlockingDefense") return recordedBlockers(run).length > 0;
-      if (op.options?.operation === "revealFromHand") return handOfType(run, op.options.type).length >= op.options.amount;
+      if (op.options?.operation === "revealFromHand") return revealGroups(run, op.options).picks >= op.options.amount;
       if (op.options?.operation === "moveDiscardCard") return run.host.cards(run.actorId, "discard").some((card) => isType(card, op.options.type));
       if (op.options?.operation === "discardChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
       if (op.options?.operation === "setHandCardAside") return run.host.cards(run.actorId, "hand").some((card) => card.instanceId !== run.sourceId && !run.host.isReserved(card.instanceId) && (!op.options.type || isType(card, op.options.type)));
@@ -1924,6 +1996,10 @@ function formulaAmount(run, options) {
 export const executedOps = new Set();
 export const operationKey = (catalogId, op) => `${catalogId}|${JSON.stringify(op)}`;
 
+/** A change printed for some strikes of its Attack ("only the second strike"; a first-strike benefit never repeats)
+ * applies on those strikes only; the strike is the event's (1 for a single-strike Attack). */
+const onPrintedStrike = (run, op) => !Array.isArray(op.options?.strikeOrdinals) || op.options.strikeOrdinals.includes(run.ctx.strike ?? 1);
+
 function step(run, task, queue) {
   if (task.t === "spend") { spendLimit(run, task.op); return null; }
   const op = task.op;
@@ -2240,11 +2316,14 @@ function step(run, task, queue) {
       if (op.options?.operation === "returnEquipmentToHand") {
         const items = host.equipment(run.actorId).filter((card) => isType(card, op.options.type));
         if (!items.length) return null;
-        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Return an equipped ${op.options.type} to your hand?`, min: 0, max: 1, cards: items.map((card) => card.instanceId) });
+        const mandatory = Boolean(op.options.mandatory);
+        const answer = mandatory && items.length === 1 ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: mandatory ? `Return which equipped ${op.options.type} to your hand?` : `Return an equipped ${op.options.type} to your hand?`, min: mandatory ? 1 : 0, max: 1, cards: items.map((card) => card.instanceId) });
         if (answer === PENDING) return PENDING;
         const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
         if (!picked) return null;
         host.returnEquipmentToHand(run, picked.instanceId);
+        // What follows an actual return ("Scene Change: after Gear returns this way").
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
       if (op.options?.operation === "equipFromHand") { if (equipFromHand(run, task, op.options) === PENDING) return PENDING; break; }
@@ -2380,11 +2459,12 @@ function step(run, task, queue) {
         break;
       }
       if (op.options?.operation === "revealFromHand") {
-        const candidates = handOfType(run, op.options.type);
-        if (candidates.length < op.options.amount) return null;
-        const answer = candidates.length === op.options.amount ? candidates.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Reveal ${plural(op.options.amount, op.options.type)} (it stays in your hand)`, min: op.options.amount, max: op.options.amount, cards: candidates.map((card) => card.instanceId) });
+        const { candidates, groups, picks } = revealGroups(run, op.options);
+        if (picks < op.options.amount) return null;
+        const zones = op.options.onlyZones ? ` (${op.options.onlyZones.map((zone) => `${zone}-only`).join(" and ")})` : "";
+        const answer = candidates.length === op.options.amount ? candidates.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Reveal ${plural(op.options.amount, op.options.type)}${zones} (they stay in your hand)`, min: op.options.amount, max: op.options.amount, cards: candidates.map((card) => card.instanceId), ...(groups ? { groups } : {}) });
         if (answer === PENDING) return PENDING;
-        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, op.options.amount);
+        const picked = distinctPicks([].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)), groups).slice(0, op.options.amount);
         if (picked.length < op.options.amount) return null;
         host.revealCards(run, picked);
         break;
@@ -2467,10 +2547,11 @@ function step(run, task, queue) {
     case "loseHP": {
       if (missesRecordedFighter(run, op) || !wholeAttackOnce(run, op)) return null;
       // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
-      for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount); }
+      for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount, { noKoCredit: op.options?.koCredit === "none" }); }
       break;
     }
     case "modifyAttackPower": {
+      if (!onPrintedStrike(run, op)) break;
       if (op.options?.amountFormula !== undefined) { host.modifyAttackPower(run, op, formulaAmount(run, op.options), "strike"); break; }
       // "+1 per item exhausted this way, maximum +3": a count a Combo bound before playing the Attack.
       if (op.options?.amountFrom !== undefined) { const bonus = Math.min(op.options.max, boundCount(run, op.options.amountFrom) * (op.options.per ?? 1)); if (bonus > 0) host.modifyAttackPower(run, op, bonus, "strike"); break; }
@@ -2489,7 +2570,9 @@ function step(run, task, queue) {
       break;
     }
     case "modifyGuard": host.modifyGuard(run, op, amount); break;
-    case "piercing": host.piercing(run, amount, STRIKE_SCOPES[op.options?.scope]); break;
+    case "piercing": if (onPrintedStrike(run, op)) host.piercing(run, amount, STRIKE_SCOPES[op.options?.scope]); break;
+    // "Repeat its strike exactly once": the host reads the rider as the Attack is played (its strikes follow then).
+    case "repeatStrike": break;
     case "grantFlow": host.grantFlow(run, op.options?.scope); break;
     case "exhaustSource": if (!host.exhaustSource(run)) return null; break;
     case "destroySource": host.destroySource(run); break;
@@ -2656,6 +2739,17 @@ export function scenePurchaseDiscounts(run, program, card) {
   return reach(program);
 }
 
+/** The zones the current Location lets this Attack be declared in ("may use High, Mid or Low"), as the program would hear
+ * its declaration now (`run` is that "attack" event): its conditions and the opportunity's limit still open. */
+export function sceneAttackZones(run, program) {
+  const reach = (ops) => [].concat(ops ?? []).flatMap((op) => {
+    if (!op || !conditionsPass(run, op.conditions) || !limitOpen(run, op)) return [];
+    if (op.action === "conditional" && !op.options?.procedure) return reach(op.then);
+    return op.action === "choice" && op.options?.kind === "sceneAttackZones" ? op.options.zones : [];
+  });
+  return [...new Set(reach(program))];
+}
+
 /** A scene choice (SCENE_CHOICES): true when its follow-up (`then`) runs now, false when it does not (or the host runs it
  * later), null when nothing happened (its limit is not spent), PENDING while it waits for an answer. */
 function sceneChoiceStep(run, op, task) {
@@ -2670,6 +2764,26 @@ function sceneChoiceStep(run, op, task) {
       return complete && host.markEventAttack(run, options.mark);
     }
     case "sceneState": host.setSceneState(run, options.key, options.value); return true;
+    // The follow-up waits until the enclosing action is over (the host runs it then).
+    case "afterEnclosingAction": return host.afterEnclosingAction(run, [].concat(op.then)) ? false : null;
+    case "keepHighestArmor": return host.adjustStrike(run, { keepHighestArmor: options.coverage }) ? true : null;
+    // The zones were offered with the Attack's zone choice (sceneAttackZones): its declaration already used them.
+    case "sceneAttackZones": return true;
+    case "replaceEventPrintedFocus": return host.replaceEventPrintedFocus(run) ? true : null;
+    // The struck fighter's controller answers the follow-up (never a Boss).
+    case "asEventTarget": host.actAsFighter(run, eventTargetId(run), [].concat(op.then)); return false;
+    case "tempoPowerChange": run.ctx.tempoPowerChange = (run.ctx.tempoPowerChange ?? 0) + options.amount; return true;
+    case "skipEventKata": return host.skipEventKata(run) ? true : null;
+    case "markHandBet": {
+      const attacks = handOfType(run, options.type);
+      if (!attacks.length) return null;
+      const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Reveal and mark 1 ${options.type} in your hand as a bet?`, min: 0, max: 1, cards: attacks.map((card) => card.instanceId) });
+      if (answer === PENDING) return PENDING;
+      const picked = attacks.find((card) => [].concat(answer).includes(card.instanceId));
+      return picked && host.markHandBet(run, picked.instanceId) ? true : null;
+    }
+    case "settleHandBet": return host.settleHandBet(run, run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId) ? true : null;
+    case "sceneDefenseMark": return host.markNextDefenseGuard(run, options.guard) ? true : null;
     case "spendSceneCounter": return host.spendSceneCounter(run, options.key, options.amount);
     case "playerSceneZone": {
       const picked = ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Secretly choose a zone (revealed once everyone has chosen)", options: options.zones.map((zone, index) => ({ index, label: zone })) });

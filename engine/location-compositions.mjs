@@ -26,6 +26,15 @@
  *   choice { operation: "moveDiscardCard", type, to }                  (a payment) one card of a type from discard to deck
  *   choice { operation: "discardChosenEquipmentAsCost", type, ready }  (a payment) discard one equipped item of a type
  *   choice { operation: "nextAttackRider", power, binding }            the next Attack this Yell takes it, named `binding`
+ *   choice { kind: "afterEnclosingAction" } + then                     `then` waits until the enclosing action is over
+ *   choice { kind: "keepHighestArmor", coverage }                      only the highest-DEF matching Armor counts
+ *   choice { kind: "sceneAttackZones", zones } + then                  zones the event Attack may be declared in
+ *   choice { kind: "replaceEventPrintedFocus" }                        the event Attack makes no printed Focus
+ *   choice { kind: "asEventTarget" } + then                            the struck fighter's controller answers `then`
+ *   choice { kind: "tempoPowerChange", amount }                        Tempo gives the event strike `amount` more
+ *   choice { kind: "skipEventKata" }                                   the event Kata's effect does not happen
+ *   choice { kind: "markHandBet" } / { kind: "settleHandBet" } + then  a revealed hand Attack as a bet; settling it
+ *   choice { kind: "sceneDefenseMark", guard }                         the fighter's next played Defense gains Guard
  *
  * "Each player's first X here each turn" (firstOpportunity) is a limit the first matching event spends, written as a
  * conditional: the event and the opportunity's filter decide whether it is spent; the printed extra requirements
@@ -188,8 +197,14 @@ function equipAfterPayment(target, costs, then) {
 }
 
 /** The printed conditions a first opportunity's filter stands for (each must be printed on the operation too). */
+const OWN_YELL = [{ kind: "ownTurn", value: true }, { kind: "phase", value: "Yell" }];
+/** Scene events that name the card type they are about ("your first Kata here": a Kata event is about a Kata). */
+const EVENTS_OF_TYPE = { beforeKataEffect: "Kata", kataResolved: "Kata" };
 const OPPORTUNITY_FILTERS = {
-  phase: (value) => value === "ownYell" ? [{ kind: "ownTurn", value: true }, { kind: "phase", value: "Yell" }] : null,
+  phase: (value) => value === "ownYell" ? OWN_YELL : null,
+  ownYell: (value) => value === true ? OWN_YELL : null,
+  // "Each player's first Attack (Kata) here": the event's card type, printed as a condition or named by the event itself.
+  cardType: (value, op) => (op.conditions ?? []).some((condition) => condition.kind === "locationEvent" && EVENTS_OF_TYPE[condition.value] === value) ? [] : [{ kind: "cardType", value }],
   ownTurn: (value) => value === true ? [{ kind: "ownTurn", value: true }] : null,
   attackZone: (value) => [{ kind: "attackZone", value }],
   attackTag: (value) => [{ kind: "attackTag", value }],
@@ -217,7 +232,7 @@ function withOpportunity(op, inner) {
   if (!opportunity) return { ...frame(op), ...inner };
   const shape = { scope: opportunity.scope, filter: opportunity.filter, sharedBy: "player+catalogId", consume: "firstMatchingActualEventWhileCurrentBeforeAdditionalEligibilityChecks", survivesTagAndSceneReturn: true };
   if (op.limit || !["turn", "round"].includes(opportunity.scope) || !opportunity.filter || typeof opportunity.filter !== "object" || !exactly(opportunity, shape)) return null;
-  const filters = Object.entries(opportunity.filter).map(([field, value]) => OPPORTUNITY_FILTERS[field]?.(value) ?? null);
+  const filters = Object.entries(opportunity.filter).map(([field, value]) => OPPORTUNITY_FILTERS[field]?.(value, op) ?? null);
   if (filters.some((conditions) => !conditions)) return null;
   const printed = op.conditions ?? [];
   const filterConditions = filters.flat();
@@ -481,7 +496,142 @@ function optionalCycle(op, o) {
   return withOpportunity(op, { action: "choice", target: "self", options: [cycle, { label: "Not now", effects: [] }] });
 }
 
+// ---------- Card unlocks wave 6: the last Locations ----------
+
+/** "After your first Attack here each own turn, if its first strike was Blocked and its surviving target has at least N
+ * permanent items equipped, that target loses 1 HP directly" (never a Boss: the printed conditions say so). */
+function taxOverequippedTarget(op, o) {
+  const shape = { firstStrikeOnly: true, minimumEquippedItems: o.minimumEquippedItems, requireTargetSurvives: true, firstOpportunity: o.firstOpportunity, ...whileCurrent(o) };
+  if (!isCount(o.minimumEquippedItems) || !Array.isArray(op.then) || !op.then.length || !exactly(o, shape)) return null;
+  const overequipped = [{ kind: "targetPermanentEquipmentCount", operator: ">=", value: o.minimumEquippedItems }, { kind: "eventTargetStillConscious", value: true }];
+  return withOpportunity(op, { action: "conditional", conditions: overequipped, then: [].concat(op.then) });
+}
+const isCount = (value) => Number.isInteger(value) && value > 0;
+
+/** "Each player may reveal and mark 1 Attack in hand as a bet" (On Reveal, each player in turn): one Attack instance,
+ * revealed, that this scene entry remembers for its player. */
+function markHandBet(op, o) {
+  if (op.then || !exactly(o, { optional: true, onePhysicalInstance: true })) return null;
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "markHandBet", type: "Attack" } };
+}
+
+/** "When that exact card is played here, draw 2 after it resolves if its first strike dealt at least 3 HP; otherwise lose
+ * 1 HP directly. Each bet pays once": the bet is settled (cleared) before either result resolves. */
+function settleHandBet(op, o) {
+  const shape = { thresholdActualFirstStrikeLoss: o.thresholdActualFirstStrikeLoss, onSuccess: o.onSuccess, onFailure: o.onFailure, consumeBeforeResolution: true, ...whileCurrent(o) };
+  if (!isCount(o.thresholdActualFirstStrikeLoss) || !Array.isArray(o.onSuccess) || !Array.isArray(o.onFailure) || !exactly(o, shape)) return null;
+  const result = { action: "conditional", conditions: [{ kind: "firstStrikeHPLoss", operator: ">=", value: o.thresholdActualFirstStrikeLoss }], then: o.onSuccess, else: o.onFailure };
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "settleHandBet" }, then: [result, ...[].concat(op.then ?? [])] };
+}
+
+/** "After your first Kata here fully resolves, mark your active fighter: its next played Defense gains +N Guard, then
+ * clears the mark" (a new mark replaces an old one; it ends at your next Initiate or when this scene leaves). */
+function nextPlayedDefenseGuard(op, o) {
+  const shape = { guard: o.guard, bindCurrentFighter: true, expires: "nextInitiateOrSceneExit", stacking: "replace", firstOpportunity: o.firstOpportunity, ...whileCurrent(o) };
+  if (!isCount(o.guard) || op.then || !exactly(o, shape)) return null;
+  return withOpportunity(op, { action: "choice", target: "self", options: { kind: "sceneDefenseMark", guard: o.guard } });
+}
+
+/** "When you play your first Kata here during your Yell, you may skip its effect to gain N bonus Focus" (its play, costs
+ * and printed Focus stay as they are); `then` follows a skip. */
+function skipKataForFocus(op, o) {
+  const shape = { bonusFocus: o.bonusFocus, payMandatoryCosts: true, preservePrintedFocus: true, firstOpportunity: o.firstOpportunity, ...whileCurrent(o) };
+  if (!isCount(o.bonusFocus) || !exactly(o, shape)) return null;
+  const skip = { label: `Skip this Kata's effect: gain ${o.bonusFocus} Focus`, effects: [{ action: "choice", target: "self", options: { kind: "skipEventKata" } }, { action: "gainFocus", target: "self", amount: o.bonusFocus }, ...[].concat(op.then ?? [])] };
+  // Resolving the Kata as printed comes first (what a computer player takes).
+  return withOpportunity(op, { action: "choice", target: "self", options: [{ label: "Resolve it", effects: [] }, skip] });
+}
+
+/** "Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow; choose before its
+ * printed Focus gain": asked as the Attack is declared (before Reactions); the follow-up is the Flow. */
+function replacePrintedFocusForFlow(op, o) {
+  const shape = { optional: true, card: "eventAttackCard", replacePrintedFocusGain: 0, keepExplicitBonusFocus: true, zeroDoesNotConsumeDenied: true, firstOpportunity: o.firstOpportunity, window: "beforePrintedFocusGain", ...whileCurrent(o) };
+  if (!Array.isArray(op.then) || !op.then.length || !exactly(o, shape)) return null;
+  const replace = { label: "No printed Focus from this Attack: it gains Flow", effects: [{ action: "choice", target: "self", options: { kind: "replaceEventPrintedFocus" } }, ...op.then] };
+  // Keeping the printed Focus comes first (what a computer player takes).
+  return withOpportunity(op, { action: "choice", target: "self", options: [{ label: "Keep its printed Focus", effects: [] }, replace] });
+}
+
+/** "Tempo gives +2 Attack Power instead of +1 to its first strike" (a normal legal Tempo spend on the marked Attack):
+ * the Attack is marked, and the spend gives the difference. */
+function replaceTempoAttackBonus(op, o) {
+  const shape = { from: o.from, to: o.to, scope: "eventAttackFirstStrike", requireNormalLegalTempoSpend: true, markAttack: o.markAttack, ...whileCurrent(o) };
+  if (!Number.isInteger(o.from) || !Number.isInteger(o.to) || o.to <= o.from || typeof o.markAttack !== "string" || op.then || !exactly(o, shape)) return null;
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "markEventAttack", key: o.markAttack }, then: [{ action: "choice", target: "self", options: { kind: "tempoPowerChange", amount: o.to - o.from } }] };
+}
+
+/** "Do these, in the order listed": the printed follow-ups under the printed trigger and conditions. */
+function resolveListed(op, o) {
+  if (!Array.isArray(op.then) || !op.then.length || !exactly(o, { order: "listed", ...whileCurrent(o) })) return null;
+  return { ...frame(op), action: "conditional", then: [].concat(op.then) };
+}
+
+/** "May use High, Mid or Low (respecting all restrictions)": the event's Attack may be declared in any of these zones,
+ * offered with its zone choice; then the printed follow-up (a bonus when its zone differs from the one before). */
+function chooseAttackZone(op, o) {
+  const shape = { optional: true, zones: o.zones, scope: "eventAttack", respectStapledAndAllProhibitions: true, compareWith: "mostRecentOtherAttackAgainstSameFighterThisYell",
+    snapshotPreviousBeforeRecordingCurrent: true, firstOpportunity: o.firstOpportunity, window: "legalZoneSelectionBeforeDeclarationCommit", ...whileCurrent(o) };
+  if (!isZoneList(o.zones) || !exactly(o, shape)) return null;
+  return withOpportunity(op, { action: "choice", target: "self", options: { kind: "sceneAttackZones", zones: [...o.zones] }, ...followUps(op) });
+}
+
+/** "Only the highest-DEF matching Armor card contributes Armor DEF to its first strike" (the event's Attack, marked;
+ * the matching Armor the struck fighter wears is counted under the printed name for the exit). */
+function keepHighestArmor(op, o) {
+  const shape = { scope: "eventAttackFirstStrike", keep: "highestCurrentDEF", evaluation: "strikeComparisonAfterIndividualArmorIgnores", tieChoice: "defenderIfPlayer", preserveOtherArmorAbilities: true,
+    applyTotalArmorTransformsThenPiercing: true, snapshotEquippedCoverageCount: o.snapshotEquippedCoverageCount, markAttack: o.markAttack, firstOpportunity: o.firstOpportunity, ...whileCurrent(o) };
+  if (typeof o.snapshotEquippedCoverageCount !== "string" || typeof o.markAttack !== "string" || op.then || !exactly(o, shape)) return null;
+  return withOpportunity(op, { action: "choice", target: "self", options: { kind: "markEventAttack", key: o.markAttack }, then: [{ action: "choice", target: "self", options: { kind: "keepHighestArmor", coverage: o.snapshotEquippedCoverageCount } }] });
+}
+
+/** "Reveal 1 High-only Defense and 1 Low-only Defense from hand" (a manual scene action; they stay in hand): the reveal is
+ * the action's price, its follow-up the benefit. */
+function revealZoneDefenses(op, o) {
+  if (!isManualAction(op) || !Array.isArray(op.then) || !exactly(o, { from: "hand", distinctInstances: true, keepInHand: true, window: "betweenActionsInOwnYell", ...whileCurrent(o) })) return null;
+  const reveal = { action: "choice", target: "self", options: { operation: "revealFromHand", type: "Defense", amount: 2, onlyZones: ["High", "Low"] } };
+  const benefit = describe(op.then);
+  return { ...frame(op), action: "choice", target: "self", options: [{ label: `Reveal a High-only and a Low-only Defense${benefit ? `: ${benefit}` : ""}`, costs: [reveal], effects: [].concat(op.then) }] };
+}
+
+/** "The struck fighter's controller may discard 1 hand card; otherwise they return 1 Gear equipped to that fighter to
+ * hand, if any" (never asked of a Boss): their choice; an actual return runs the printed follow-up. */
+function offerDefenderPayment(op, o) {
+  const [cost, ...more] = Array.isArray(o.costs) ? o.costs : [];
+  const [decline, ...rest] = Array.isArray(o.onDecline) ? o.onDecline : [];
+  const shape = { costs: o.costs, optional: true, bossBranch: "noEffect", onDecline: o.onDecline, ...whileCurrent(o) };
+  if (more.length || rest.length || op.then || !exactly(o, shape)) return null;
+  if (cost?.action !== "discard" || cost.target !== "opponent" || !isCount(cost.amount) || !exactly(cost.options, { from: "defenderControllerHand", required: true })) return null;
+  const type = decline?.options?.filter?.type;
+  const gear = { from: "eventDefenderEquipment", to: "ownerHand", filter: { type }, min: 0, max: 1, ...MOVE_GUARANTEES, chooseBy: "defenderController", attachedTo: "exactStruckFighter", resolveLeavePlayInstructions: true };
+  if (decline?.action !== "choice" || decline.target !== "opponent" || decline.options?.resolver !== "location.v3.moveCards" || !EQUIPMENT_TYPE[type] || !exactly(decline.options, gear)) return null;
+  const discard = { label: `Discard ${plural(cost.amount, "card")}`, costs: [{ action: "discard", target: "self", amount: cost.amount, options: { from: "hand", controllerChooses: true } }], effects: [] };
+  const returned = { label: `Return 1 equipped ${EQUIPMENT_TYPE[type]} to hand instead`, effects: [{ action: "choice", target: "self", options: { operation: "returnEquipmentToHand", type: EQUIPMENT_TYPE[type], mandatory: true }, ...followUps(decline) }] };
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "asEventTarget" }, then: [{ action: "choice", target: "self", options: [discard, returned] }] };
+}
+
+/** "Once per turn after a learned Combo's Attack resolves here, if ..., they may draw 2 cards then discard 1": offered
+ * once the Attack and the Combo's whole payoff are over. */
+function optionalEffectsAfterCombo(op, o) {
+  if (!Array.isArray(op.then) || !op.then.length || !exactly(o, { optional: true, window: "afterAttackAndComboResolution", ...whileCurrent(o) })) return null;
+  const effects = [].concat(op.then);
+  const offer = { action: "choice", target: "self", options: [{ label: (describe(effects) || "Do it").replace(/^./, (letter) => letter.toUpperCase()), effects }, { label: "Not now", effects: [] }] };
+  return { ...frame(op), action: "choice", target: "self", options: { kind: "afterEnclosingAction" }, then: [offer] };
+}
+
 export const LOCATION_COMPOSITIONS = {
+  "location.v3.taxOverequippedBlockedTarget": taxOverequippedTarget,
+  "location.v3.markRevealedHandAttackBet": markHandBet,
+  "location.v3.settleExactCardBet": settleHandBet,
+  "location.v3.prepareNextPlayedDefenseGuard": nextPlayedDefenseGuard,
+  "location.v3.offerSkipKataForBonusFocus": skipKataForFocus,
+  "location.v3.replacePrintedFocusForFlow": replacePrintedFocusForFlow,
+  "location.v3.replaceTempoAttackBonus": replaceTempoAttackBonus,
+  "location.v3.resolveEffects": resolveListed,
+  "location.v3.chooseAttackZone": chooseAttackZone,
+  "location.v3.limitMatchingArmorContributors": keepHighestArmor,
+  "location.v3.revealDistinctHighAndLowDefenses": revealZoneDefenses,
+  "location.v3.offerDefenderPayment": offerDefenderPayment,
+  "location.v3.optionalEffects": optionalEffectsAfterCombo,
   "location.v3.payCosts": payCosts,
   "location.v3.moveCards": moveCards,
   "location.v3.countSceneEvents": countSceneEvents,
