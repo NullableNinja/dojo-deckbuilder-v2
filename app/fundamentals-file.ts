@@ -2,7 +2,7 @@
 // certificate. The file opens on the first exam not yet passed; when the player comes back having passed one, it
 // turns from that exhibit to the next. Pure decisions plus the one note it keeps for the visit: which exams were
 // passed when the file was last open, so a new pass can be told apart from an old one.
-import { EXAMINERS, type FundamentalsProgress } from "./fundamentals.ts";
+import { certified, EXAMINERS, examOpen, type FundamentalsProgress } from "./fundamentals.ts";
 
 /** Page ids, in order: the four examiners, then the certificate. */
 export const CERTIFICATE = "certificate";
@@ -18,9 +18,9 @@ const isPassed = (progress: FundamentalsProgress, index: number) => Boolean(prog
 
 /** A page is passed (the exam, or every exam for the certificate), open to take, or sealed until the one before it. */
 export function exhibitState(progress: FundamentalsProgress, index: number): ExhibitState {
-  const passed = index === CERTIFICATE_PAGE ? EXAMINERS.every((_, at) => isPassed(progress, at)) : isPassed(progress, index);
+  const passed = index === CERTIFICATE_PAGE ? certified(progress) : isPassed(progress, index);
   if (passed) return "passed";
-  return index === 0 || isPassed(progress, index - 1) ? "open" : "sealed";
+  return examOpen(progress, index) ? "open" : "sealed";
 }
 
 /** What a sealed page is waiting for: "Sealed until Alice signs off". */

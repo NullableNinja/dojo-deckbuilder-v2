@@ -91,11 +91,13 @@
   .exam-file .page-tabs button small { display: block; font-size: 9px; white-space: nowrap; }
   .exam-file .page-tabpanel { padding: 12px 10px 18px; border-radius: 0 0 8px 8px; }
   .exhibit { grid-template-columns: 1fr; gap: 14px; padding: 16px 14px 18px; border-left-width: 5px; }
-  .exhibit-photo { height: 190px; margin: 8px 6px 0; }
+  /* The photo stays a snapshot, not a screenful: the name and the exam button stay near the top of the sheet. */
+  .exhibit-photo { justify-self: center; width: min(250px, 78%); height: 170px; margin: 8px 0 0; }
   .exhibit-action .button { flex: 1 1 100%; }
   .exhibit-certificate { padding: 24px 14px 18px; }
-  .exhibit-certificate > .exhibit-stamp { top: 14px; right: 12px; font-size: 18px; }
-  .exhibit-certificate.is-passed .exhibit-label { padding-right: 120px; }
+  /* No room beside the label on a phone: the stamp lands on its own line above it, clear of the dog-ear. */
+  .exhibit-certificate > .exhibit-stamp { position: static; justify-self: end; margin: 12px 22px 12px 0; font-size: 18px; }
+  .exhibit-certificate.is-passed .exhibit-label { padding-right: 26px; }
   .certificate-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .certificate-next .button { flex: 1 1 100%; }
 }

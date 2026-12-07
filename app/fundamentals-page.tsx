@@ -32,6 +32,13 @@ const FILE_ID = "fundamentals-file";
 // How long the just-passed exhibit shows its fresh stamp before the file turns to the next page.
 const SHIFT_DELAY_MS = 1100;
 
+const portraitOf = (examiner: Examiner) => fighterIllustrationUrl({ name: examiner.name, catalogId: "" });
+
+/** Fetches every examiner's portrait up front, so a page turn never slides in an empty photo frame. */
+function usePortraitsPreloaded() {
+  useEffect(() => { for (const examiner of EXAMINERS) { const url = portraitOf(examiner); if (url) new Image().src = url; } }, []);
+}
+
 const signedOn = (iso: string | undefined) => {
   const date = new Date(iso ?? "");
   return Number.isNaN(date.getTime()) ? "on file" : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -84,7 +91,7 @@ type ExhibitProps = { examiner: Examiner; index: number; progress: FundamentalsP
 function Exhibit({ examiner, index, progress, fighterId, edition, justPassed }: ExhibitProps) {
   const state = exhibitState(progress, index);
   const attempts = progress.attempts[examiner.id] ?? 0;
-  const portrait = fighterIllustrationUrl({ name: examiner.name, catalogId: "" });
+  const portrait = portraitOf(examiner);
   const titleId = `${examiner.id}-title`;
   const takeExam = () => {
     const setup = examSetup(examiner, fighterId, newSeed());
@@ -94,7 +101,7 @@ function Exhibit({ examiner, index, progress, fighterId, edition, justPassed }: 
   return <article className={`exhibit paper-stack is-${state}${justPassed ? " is-just-passed" : ""}`} aria-labelledby={titleId}>
     <figure className="exhibit-photo" aria-hidden="true">
       <span className="tape-strip exhibit-tape" />
-      {portrait && <img src={portrait} alt="" loading="lazy" decoding="async" />}
+      {portrait && <img src={portrait} alt="" decoding="async" />}
       {state === "passed" && <span className="exhibit-stamp is-certified">Certified</span>}
       {state === "sealed" && <span className="exhibit-stamp is-sealed">Sealed</span>}
     </figure>
@@ -169,6 +176,7 @@ export default function FundamentalsPage() {
   useEffect(() => rememberSeenPassed(progress), [progress]);
   const [page, setPage] = useState(() => FILE_PAGES[shift ? shift.from : openingPage(progress)]);
   const { advance, cancel } = useShiftAfterPass(shift);
+  usePortraitsPreloaded();
   const at = FILE_PAGES.indexOf(page);
   const turn = (next: string) => { cancel(); setPage(next); };
 
