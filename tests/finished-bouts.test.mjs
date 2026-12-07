@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { finishedBout, finishedSeats, noteFinishedBout, readFinishedBouts } from "../app/finished-bouts.ts";
+import { finishedBout, finishedBoutOf, finishedSeats, noteFinishedBout, readFinishedBouts } from "../app/finished-bouts.ts";
+import { EngineSession } from "../app/engine-session.ts";
+import { clashData } from "../app/clash-engine.ts";
 
 const memory = () => { const data = new Map(); return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) }; };
 
@@ -21,4 +23,20 @@ test("the mat's note keeps one result per event, the newest twenty, and survives
 test("finished seats keep only what a verdict reads", () => {
   const seats = finishedSeats([{ hp: 5, isBoss: false, hand: [1, 2], roster: [{ hp: 3, knockedOut: false, deck: [] }], activeIndex: 0 }, { hp: 0, isBoss: true }]);
   assert.deepEqual(seats, [{ hp: 5, activeIndex: 0, roster: [{ hp: 3, knockedOut: false }] }, { hp: 0, isBoss: true }]);
+});
+
+test("a special match is noteable the moment it ends, before any result panel, and an ordinary one never is", () => {
+  const fighters = clashData().cards.filter((card) => card.cardType === "Character").map((card) => card.catalogId);
+  const event = { kind: "story-mode", id: "run-1:page:space:0", carbon: true };
+  const session = new EngineSession({ mode: "quick-duel", seed: 7, fighters: [fighters[0], fighters[5]], humanSeats: [], rulesVersion: "test", event });
+  assert.equal(finishedBoutOf(session.setup.event, session.game, 0), null, "nothing to note while the bout is played");
+  for (let beat = 0; beat < 5000 && !session.over; beat += 1) session.stepBots();
+  assert.ok(session.over);
+  const bout = finishedBoutOf(session.setup.event, session.game, 0);
+  assert.deepEqual(bout, { kind: "story-mode", id: event.id, winner: session.game.winner, human: 0, seats: finishedSeats(session.game.players) });
+  const store = memory();
+  noteFinishedBout(bout, store);
+  assert.equal(finishedBout("story-mode", event.id, store).winner, session.game.winner, "the board can file it on its next visit");
+  assert.equal(finishedBoutOf(undefined, session.game, 0), null, "an ordinary match is not noted");
+  assert.equal(finishedBoutOf({ kind: "story-mode" }, session.game, 0), null, "an event without an id is not noted");
 });

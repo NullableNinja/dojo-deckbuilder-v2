@@ -1,12 +1,11 @@
 // The verdict under a special match's result certificate, by event kind (app/match-events.ts names the kinds).
 // Each entry turns the finished match into its event's own receipt: the Daily Bout's score, a Case File's verdict,
 // a campaign chapter, a Story Mode board bout, a Corporate Ladder bout, the Quarterly Review's damage, a Job Board contract.
-import { Suspense, useEffect, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { matchIdFor } from "./career";
 import { CaseVerdict } from "./case-verdict";
 import { DailyReceipt } from "./daily-bout-ui";
 import { ExamVerdict } from "./exam-verdict";
-import { finishedSeats, noteFinishedBout } from "./finished-bouts";
 import { lazyWithRetry } from "./lazy-with-retry";
 import type { EngineGame, SessionSetup } from "./engine-session";
 import { FieldTestVerdict } from "./field-test-verdict";
@@ -42,8 +41,7 @@ const NEEDS_NO_ID = new Set(["daily", "orientation"]);
 export function EventVerdict({ game, setup, human, decisions, held = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean }) {
   const kind = setup.event?.kind;
   const id = setup.event?.id ?? "";
-  // Noted before any verdict that loads on demand runs, so the result survives a failed load or a closed page.
-  useEffect(() => { if (kind && id) noteFinishedBout({ kind, id, winner: game.winner, human, seats: finishedSeats(game.players) }); }, [kind, id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The mat has already noted this result (app/finished-bouts.ts), so it survives a verdict that fails to load.
   const verdict = kind ? VERDICTS[kind] : undefined;
   if (!verdict || (!setup.event?.id && !NEEDS_NO_ID.has(kind!))) return null;
   return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "", held })}</>;

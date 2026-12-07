@@ -41,3 +41,14 @@ export function finishedSeats(players: readonly FinishedSeat[]): FinishedSeat[] 
     ...(seat.roster ? { roster: seat.roster.map((member) => ({ hp: member.hp, knockedOut: member.knockedOut })) } : {}),
   }));
 }
+
+/**
+ * What the mat notes the moment a special match ends: its event, the winner, the human seat and the seats a verdict
+ * reads. Null for an ordinary match (no event kind and id) or one still being played.
+ */
+export function finishedBoutOf(
+  event: { kind?: string; id?: string } | undefined, game: { winner: number | null; players: readonly FinishedSeat[] }, human: number,
+): FinishedBout | null {
+  if (!event?.kind || !event.id || game.winner === null) return null;
+  return { kind: event.kind, id: event.id, winner: game.winner, human, seats: finishedSeats(game.players) };
+}

@@ -39,6 +39,7 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, useOrientation } from "./orientation-coach";
 import { EventVerdict } from "./match-verdicts";
+import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
 import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, OpponentRing, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
@@ -193,6 +194,13 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const cue = useMatchCue({ matchId: matchIdFor(session.setup), mode: banterMode(session.setup.event), game, paused: facingOff || game.winner !== null || Boolean(session.setup.position) });
   // The finished match as setup + decisions, taken once, for the Incident Report and the replay archive.
   const finished = useMemo(() => game.winner !== null ? session.save() : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A special match's result is noted the moment it ends (app/finished-bouts.ts). The duel's save is cleared at that
+  // same moment, so a reload or a closed tab during the K.O. beat or comic, before the result panel opens, would
+  // otherwise lose a won bout: the player lands on Play and the Story Mode board waits on the same bout.
+  useEffect(() => {
+    const bout = finished ? finishedBoutOf(session.setup.event, game, HUMAN) : null;
+    if (bout) noteFinishedBout(bout);
+  }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
   // Personnel Files: every finished match against the computer is filed under the fighter you played.
   useEffect(() => {
     if (!finished || friendly || session.setup.position || session.setup.humanSeats.length !== 1) return;
