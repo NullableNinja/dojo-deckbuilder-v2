@@ -1,9 +1,10 @@
 // Story Mode's page board (docs/story-mode-build-plan.md §4.3): the campaign's page as a winding paper path of spaces,
-// forks drawn as two lanes (short and risky above, long and safe below), the Recruit's peg where they stand, the
-// spinner and the fork choice. The path is shown a stretch at a time (app/story-board-stretches.ts) and wraps to fit
-// its column, so nothing is cut off and nothing scrolls sideways. Presentation only: it reads the run
-// (app/story-mode.ts) and asks the page to act.
+// forks drawn as two lanes (short and risky above, long and safe below), the player's board token where they stand
+// (app/board-token.tsx), the spinner and the fork choice. The path is shown a stretch at a time
+// (app/story-board-stretches.ts) and wraps to fit its column, so nothing is cut off and nothing scrolls sideways.
+// Presentation only: it reads the run (app/story-mode.ts) and asks the page to act.
 import { useRef, useState, type KeyboardEvent } from "react";
+import { BoardToken, useTokenHop } from "./board-token";
 import { StopIcon } from "./ladder-map";
 import { boardStretches, stretchOf } from "./story-board-stretches";
 import { campaignById, STORY } from "./story-mode-data";
@@ -91,8 +92,8 @@ function StretchPager({ shown, count, pegStretch, onBrowse }: { shown: number; c
   </nav>;
 }
 
-/** The page: the peg's stretch of spaces in walking order, the peg, and a note on any space you pick (arrows move along the stretch). */
-export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg: string; pageStyle: string }) {
+/** The page: the token's stretch of spaces in walking order, the token, and a note on any space you pick (arrows move along the stretch). */
+export function PageBoard({ run, pageStyle }: { run: StoryRun; pageStyle: string }) {
   const boardRef = useRef<HTMLOListElement>(null);
   const [info, setInfo] = useState("");
   const campaign = campaignById(run.page);
@@ -101,6 +102,7 @@ export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg:
     : (["risky", "safe"] as Lane[]).flatMap((lane) => segment.fork[lane].map((space, at) => ({ space, segment: index, lane, index: at, of: segment.fork[lane].length }))));
   const here = placed.find((entry) => stateOf(run, entry) === "here");
   const pegKey = `${run.page}:${run.peg.segment}:${run.peg.lane ?? ""}:${run.peg.index}`;
+  useTokenHop(boardRef, run.page, pegKey);
   // The stretch on show: the peg's, until the player browses; a move of the peg brings its stretch back.
   const stretches = boardStretches(run.board);
   const pegStretch = stretchOf(stretches, run.peg.segment);
@@ -123,7 +125,7 @@ export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg:
     const state = stateOf(run, at);
     const kind = at.space.kind;
     return <li key={at.space.id} className={`sm-space is-${state} is-${kind}`} aria-current={state === "here" ? "step" : undefined}>
-      {state === "here" && <span key={pegKey} className="sm-peg" aria-hidden="true"><img src={pegArt} alt="" /></span>}
+      {state === "here" && <BoardToken className="sm-peg" />}
       <button type="button" className="sm-space-button" tabIndex={at === entry ? 0 : -1}
         onClick={() => setInfo(`${label(at)}, ${STATE_WORDS[state]}. ${SPACE_HINT[kind]}`)}>
         <span className="sm-space-node"><StopIcon kind={kind} />{state === "done" && <span className="sm-space-check" aria-hidden="true">✓</span>}</span>

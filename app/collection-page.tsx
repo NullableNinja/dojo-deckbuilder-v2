@@ -22,7 +22,7 @@ const UNLOCK_PREVIEW = 12;
 const COLLECTION_TABS: PageTab<CollectionTab>[] = [
   { id: "progress", label: "Progress", hint: "Levels and unlocks" },
   { id: "cards", label: "Card series", hint: "What you have collected" },
-  { id: "wardrobe", label: "Wardrobe", hint: "Card backs, titles, Diplomas" },
+  { id: "wardrobe", label: "Wardrobe", hint: "Card backs, tokens, titles, Diplomas" },
 ];
 
 type CatalogCard = { catalogId: string; name: string; image?: string };

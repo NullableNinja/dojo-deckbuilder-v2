@@ -1,5 +1,5 @@
 {
-  "$comment": "Cosmetics earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md.",
+  "$comment": "Cosmetics (card backs, mat frames, board tokens for the roguelike boards, titles) earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md.",
   "version": 1,
   "cardBacks": [
     {
@@ -81,6 +81,68 @@
       "name": "Hanko Frame",
       "clean": 12,
       "blurb": "A red seal stamped in each corner: twelve clean solves, notarised."
+    }
+  ],
+  "boardTokens": [
+    {
+      "id": "board-token:paper-crane",
+      "name": "Paper Crane",
+      "level": 1,
+      "blurb": "Folded from a memo nobody read. Lands lightly."
+    },
+    {
+      "id": "board-token:rubber-stamp",
+      "name": "Rubber Stamp",
+      "level": 1,
+      "blurb": "APPROVED on every space it touches."
+    },
+    {
+      "id": "board-token:stapler",
+      "name": "Stapler",
+      "level": 1,
+      "blurb": "Holds the run together, two sheets at a time."
+    },
+    {
+      "id": "board-token:coffee-mug",
+      "name": "Coffee Mug",
+      "level": 1,
+      "blurb": "Department issue. Never quite empty, never quite hot."
+    },
+    {
+      "id": "board-token:belt-knot",
+      "name": "Belt Knot",
+      "level": 1,
+      "blurb": "Tied once, properly. Black, with brass tips."
+    },
+    {
+      "id": "board-token:paper-clip",
+      "name": "Paper Clip",
+      "level": 1,
+      "blurb": "Bent into shape. Clips onto any space."
+    },
+    {
+      "id": "board-token:push-pin",
+      "name": "Push Pin",
+      "level": 5,
+      "blurb": "Pinned to the board like evidence."
+    },
+    {
+      "id": "board-token:fountain-pen",
+      "name": "Fountain Pen",
+      "level": 11,
+      "blurb": "A brass nib for signing off on each space."
+    },
+    {
+      "id": "board-token:hole-punch",
+      "name": "Hole Punch",
+      "level": 17,
+      "blurb": "Leaves a neat little record wherever it lands."
+    },
+    {
+      "id": "board-token:gilt-crane",
+      "name": "Gilt Crane",
+      "level": 24,
+      "blurb": "The paper crane, folded again in brass leaf."
     }
   ],
   "titles": [

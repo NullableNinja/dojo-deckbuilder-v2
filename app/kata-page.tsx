@@ -5,8 +5,8 @@
 import { useState } from "react";
 import { formNumeral, formOpen, KATA_SETS, kataSet, type KataForm, type KataSet } from "./kata-catalog.ts";
 import { readKataProgress, tallyFor, tallyKata, type KataProgress } from "./kata-progress.ts";
-import { KATA_REWARDS, isUnlocked, requirementLabel } from "./cosmetics";
-import { CosmeticSwatch, SLOT_NAME } from "./wardrobe";
+import { KATA_REWARDS, SLOT_NAME, isUnlocked, requirementLabel } from "./cosmetics";
+import { CosmeticSwatch } from "./wardrobe";
 import { launchKata } from "./kata-launch.ts";
 import { navigate, replaceRoute } from "./routing";
 import { defaultMatchEdition } from "./edition-policy.ts";

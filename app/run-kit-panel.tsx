@@ -1,8 +1,9 @@
 // The run kit panel, shared by the Corporate Ladder (app/field-test-page.tsx) and Story Mode (app/story-run-panel.tsx):
-// the fighter carrying the run, HP, the reroll and the Spare Uniform, then whatever the run has picked up (Focus,
+// the fighter carrying the run and the agent playing it (avatar, name, board token), HP, the reroll and the Spare Uniform, then whatever the run has picked up (Focus,
 // the Locker, cards added and shredded). Each mode adds its own rows (`rows`, after the Spare Uniform) and anything
 // below the list (`children`). Presentation only: it reads the kit (app/run-kit.ts).
 import type { ReactNode } from "react";
+import { AgentBadge } from "./board-token";
 import { cardName, type RunKit } from "./run-kit";
 import "./run-kit.css";
 
@@ -21,6 +22,7 @@ export function RunKitPanel({ kit, fighterName, portrait, rerolls, rerollText, r
       <img src={portrait} alt="" />
       <div><span className="eyebrow">{eyebrow}</span><b>{fighterName}</b></div>
     </div>
+    <AgentBadge />
     <div className="field-hp" aria-label={`${kit.hp} of ${kit.maxHp} HP`}><span>HP</span><b>{kit.hp}</b><small>/ {kit.maxHp}</small><i style={{ width: `${(kit.hp / kit.maxHp) * 100}%` }} aria-hidden="true" /></div>
     <dl className="field-perks">
       <div><dt>Reroll</dt><dd>{rerolls ? `${rerolls} left: ${rerollText}` : "Used this run"}</dd></div>

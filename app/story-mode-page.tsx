@@ -9,7 +9,6 @@
 // Presentation and bookkeeping only: the run and the story are app/story-mode.ts; chapters stay in the Living Dojo
 // save; every bout is a normal match on #play with the run's kit as an engine position.
 import { useEffect, useState } from "react";
-import { AVATAR_IMAGES } from "./avatar-catalog";
 import { DetailModal } from "./detail-modal";
 import { fighterPortrait, fighterShortName } from "./fighter-roster";
 import { HeroIntro } from "./hero-intro";
@@ -21,7 +20,6 @@ import { usePaperToast } from "./paper-toast-context";
 import { navigate, replaceRoute, type StoryView } from "./routing";
 import { keyedRng } from "./run-kit";
 import { newRunSeed } from "./run-seeds";
-import { readUserPreferences } from "./user-preferences";
 import { useStoryFacts } from "./story-facts";
 import {
   FINALE, actEndScenes, actOpener, actState, callWitness, claimsCleared, condFacts, currentAct, currentSpace, finaleRecordLine, finishPage,
@@ -316,7 +314,6 @@ function ActView({ act, save, facts, play, onDrawer }: { act: ActId; save: Story
   const [announce, setAnnounce] = useState("");
   const [calling, setCalling] = useState(false);
   const [abandoning, setAbandoning] = useState(false);
-  const peg = AVATAR_IMAGES[readUserPreferences().avatar];
 
   const commitRun = (next: StoryRun | null, story?: StoryProgress) => commit((base) => ({ ...base, run: next, story: story ?? base.story }));
   const playOpener = (fresh: StoryRun) => {
@@ -369,7 +366,7 @@ function ActView({ act, save, facts, play, onDrawer }: { act: ActId; save: Story
       const run = screen.run;
       const campaign = campaignById(run.page);
       main = <>
-        <PageBoard run={run} peg={peg} pageStyle={campaign?.pageStyle ?? "record"} />
+        <PageBoard run={run} pageStyle={campaign?.pageStyle ?? "record"} />
         {run.pending?.kind === "ruling" ? <RulingScreen act={act} save={save} facts={facts} play={play} />
           : run.pending?.kind === "page-done" ? <PageDoneScreen title={campaign?.title ?? "This page"} onFile={finish} />
           : <SpaceScreen run={run} save={save} facts={facts} dossier={dossier} commit={commitRun} play={play} onSpun={onSpun} lastSpin={lastSpin} onWitnessCall={callFromPanel} />}

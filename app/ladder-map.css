@@ -1,5 +1,5 @@
 /* The Corporate Ladder map (app/ladder-map.tsx). Paper surfaces and ink-blue structure, ember for where you are.
-   Tokens only, so light and dark are both designed; the token's bob is dropped with reduced motion. */
+   Tokens only, so light and dark are both designed. The board token's hop lives in app/board-token.tsx. */
 .ladder-map { grid-area: track; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; }
 
 /* The ladder: floors from the ground (bottom) to the Executive Floor (top), on two ink rails. */
@@ -37,11 +37,9 @@
 .ladder-stop.is-elite .ladder-node { border-style: double; border-width: 4px; }
 .ladder-stop.is-boss .ladder-node { width: 52px; height: 52px; overflow: hidden; border-color: var(--pf-danger); border-width: 3px; }
 .ladder-boss { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scaleX(-1); }
-/* Your fighter stands above the stop you are on. */
-.ladder-token { position: absolute; top: -34px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; background: var(--pf-surface-raised); border: 2px solid var(--pf-action); border-radius: 50%; box-shadow: 0 3px 0 var(--pf-action-deep); animation: ladder-bob 1.6s ease-in-out infinite; }
-.ladder-stop.is-low .ladder-token { top: -20px; }
-.ladder-token img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-@keyframes ladder-bob { 50% { transform: translateY(-4px); } }
+/* Your board token stands above the stop you are on. */
+.ladder-token { position: absolute; top: -36px; z-index: 2; }
+.ladder-stop.is-low .ladder-token { top: -22px; }
 
 @media (max-width: 860px) {
   .ladder-map { grid-template-columns: 1fr; }
@@ -54,5 +52,3 @@
   .ladder-rung-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ladder-stop { flex: 0 0 64px; }
 }
-@media (prefers-reduced-motion: reduce) { .ladder-token { animation: none; } }
-:root[data-motion="reduced"] .ladder-token { animation: none; }

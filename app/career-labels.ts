@@ -1,5 +1,6 @@
 // Plain-language labels for career rewards, shared by the payroll slip, the header panel and the Collection page.
 import { economy, type CareerState, type Reward } from "./career";
+import { cosmeticLabel } from "./cosmetics";
 
 export const titleCase = (key: string) => key.split(/[-:\s]+/).filter(Boolean).map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
 export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -13,9 +14,7 @@ export function rewardLabel(reward: Reward) {
   if (reward.kind === "unlock-edition") return `${reward.name} cleared for play`;
   if (reward.kind === "forge-slot") return reward.slot === 1 ? "Forge Five slot 1: a card you forge joins your matches' Market" : `Forge Five slot ${reward.slot} opens: one more forged card in your Market`;
   if (reward.kind === "starter-kit-choice") return "Another Starter Kit to choose in the Card Library";
-  if (reward.kind === "title") return `Title: ${titleCase((reward.id ?? "").replace(/^title:/, ""))}`;
-  const [slot, name] = (reward.id ?? "").split(":");
-  return `${titleCase(slot ?? "")}: ${titleCase(name ?? "")} (design pending)`;
+  return cosmeticLabel(reward.id ?? "");
 }
 
 /** What a ticket button should say: open packs while series are open, print foils once they are finished. */

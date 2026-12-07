@@ -1,4 +1,4 @@
-// Cosmetics: card backs, mat frames and titles earned on the Clearance Level track or the Kata Problems ladder
+// Cosmetics: card backs, mat frames, board tokens and titles earned on the Clearance Level track or the Kata Problems ladder
 // (content/cosmetics.json), what is equipped on this device, and the attributes that let CSS dress the site.
 // Presentation only.
 import { useSyncExternalStore } from "react";
@@ -9,9 +9,13 @@ import { examsPassed } from "./fundamentals-progress.ts";
 
 /** An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, or different Job Board contracts completed. */
 export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; blurb?: string };
-export type Slot = "cardBack" | "matFrame" | "title";
+export type Slot = "cardBack" | "matFrame" | "boardToken" | "title";
 export type Equipped = Record<Slot, string>;
-export const COSMETICS = { cardBack: catalog.cardBacks as Cosmetic[], matFrame: catalog.matFrames as Cosmetic[], title: catalog.titles as Cosmetic[] };
+/** Every cosmetic by slot, in the Wardrobe's order. A board token is the piece that hops along the roguelike boards. */
+export const COSMETICS: Record<Slot, Cosmetic[]> = { cardBack: catalog.cardBacks, matFrame: catalog.matFrames, boardToken: catalog.boardTokens, title: catalog.titles };
+const SLOTS = Object.keys(COSMETICS) as Slot[];
+export const SLOT_TITLE: Record<Slot, string> = { cardBack: "Card backs", matFrame: "Mat frames", boardToken: "Board tokens", title: "Titles" };
+export const SLOT_NAME: Record<Slot, string> = { cardBack: "Card back", matFrame: "Mat frame", boardToken: "Board token", title: "Title" };
 export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color: string }[];
 
 /** Whether the player has earned an item: their level, and the Kata tally on this device. */
@@ -33,11 +37,26 @@ export function requirementLabel(item: Cosmetic) {
 }
 
 /** Every Kata reward in ladder order (solves first, then clean solves), with the slot each one fills. */
-export const KATA_REWARDS = (Object.keys(COSMETICS) as Slot[])
+export const KATA_REWARDS = SLOTS
   .flatMap((slot) => COSMETICS[slot].filter((item) => item.kata !== undefined || item.clean !== undefined).map((item) => ({ slot, item })))
   .sort((a, b) => (a.item.kata !== undefined ? 0 : 1) - (b.item.kata !== undefined ? 0 : 1) || (a.item.kata ?? a.item.clean ?? 0) - (b.item.kata ?? b.item.clean ?? 0));
 
-const DEFAULTS: Equipped = { cardBack: "card-back:department-issue", matFrame: "mat-frame:none", title: "title:none" };
+const DEFAULTS: Equipped = { cardBack: "card-back:department-issue", matFrame: "mat-frame:none", boardToken: "board-token:paper-crane", title: "title:none" };
+
+/** The slot and catalog entry for a cosmetic id, or null for an id the catalog does not know. */
+export function findCosmetic(id: string): { slot: Slot; item: Cosmetic } | null {
+  for (const slot of SLOTS) {
+    const item = COSMETICS[slot].find((entry) => entry.id === id);
+    if (item) return { slot, item };
+  }
+  return null;
+}
+
+/** A cosmetic or title reward in the level track's words, by its catalog name: "Board token: Push Pin". */
+export function cosmeticLabel(id: string) {
+  const found = findCosmetic(id);
+  return found ? `${SLOT_NAME[found.slot]}: ${found.item.name}` : id;
+}
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-cosmetics-v1";
 const listeners = new Set<() => void>();
@@ -67,7 +86,7 @@ export function useEquipped() {
 /** What is actually worn: anything above the player's level (a reset career, another device's save) falls back. */
 export function worn(choice: Equipped, level: number, tally: KataTally = kataTally()): Equipped {
   const ok = (slot: Slot) => { const item = COSMETICS[slot].find((entry) => entry.id === choice[slot]); return item && isUnlocked(item, level, tally) ? choice[slot] : DEFAULTS[slot]; };
-  return { cardBack: ok("cardBack"), matFrame: ok("matFrame"), title: ok("title") };
+  return Object.fromEntries(SLOTS.map((slot) => [slot, ok(slot)])) as Equipped;
 }
 
 /** Sets data-card-back and data-mat-frame on <html> so stylesheets can dress the pack backs and the mat. */

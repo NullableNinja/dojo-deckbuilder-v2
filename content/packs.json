@@ -512,6 +512,10 @@
           {
             "kind": "forge-slot",
             "slot": 2
+          },
+          {
+            "kind": "cosmetic",
+            "id": "board-token:push-pin"
           }
         ]
       },
@@ -640,6 +644,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-010",
             "name": "Doodle Bopper"
+          },
+          {
+            "kind": "cosmetic",
+            "id": "board-token:fountain-pen"
           }
         ]
       },
@@ -748,6 +756,10 @@
             "kind": "unlock-boss",
             "catalogId": "DDB-BPR-CORE-001",
             "name": "Archive of Practical Fighting Wisdom, Now Upright"
+          },
+          {
+            "kind": "cosmetic",
+            "id": "board-token:hole-punch"
           }
         ]
       },
@@ -851,6 +863,10 @@
           {
             "kind": "booster-ticket",
             "count": 1
+          },
+          {
+            "kind": "cosmetic",
+            "id": "board-token:gilt-crane"
           }
         ]
       },

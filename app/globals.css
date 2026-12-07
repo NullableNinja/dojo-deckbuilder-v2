@@ -97,6 +97,8 @@
     --pf-shadow-paper: 0 5px 0 rgba(32, 46, 64, .12), 0 18px 34px rgba(25, 35, 49, .13);
     /* Fighter art is a paper cut-out: 3px paper edge, 1px ink line (filter #pf-cutout in index.html). Same in both themes. */
     --pf-cutout-paper: #fffaf0; --pf-cutout-ink: #17263a; --pf-cutout: url(#pf-cutout);
+    /* Printed objects (the board tokens): paint for things that exist on paper, the same in both themes. */
+    --pf-object-ember: #bf4630; --pf-object-brass: #c7962e; --pf-object-manila: #dcc48e; --pf-object-steel: #9aa3ae;
     --pf-shadow-lifted: 0 8px 0 rgba(32, 46, 64, .12), 0 26px 54px rgba(25, 35, 49, .2);
     --pf-shadow-ink: 0 10px 0 rgba(5, 15, 28, .2), 0 28px 58px rgba(5, 15, 28, .28);
     --pf-radius: 7px;
@@ -922,6 +924,8 @@
   .settings-avatar-choice strong { overflow: hidden; font-family: var(--pf-display); font-size: 14px; line-height: .9; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   .settings-avatar-choice small { overflow: hidden; color: #d8e0e6; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
   .settings-avatar-choice > b { position: absolute; top: 7px; right: 7px; z-index: 2; display: grid; place-items: center; width: 22px; height: 22px; color: var(--pf-on-action); background: var(--pf-action); }
+  .settings-token-row { display: grid; gap: 4px; margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--pf-line-strong); }
+  .settings-token-row > p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; line-height: 1.45; }
   .accent-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
   .accent-choice { position: relative; min-height: 150px; display: grid; align-content: start; gap: 13px; border: 1px solid var(--pf-line); padding: 15px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
   .accent-choice:hover, .accent-choice:focus-visible { transform: translate(-2px, -3px); border-color: var(--pf-action); box-shadow: 4px 5px 0 var(--pf-action); }

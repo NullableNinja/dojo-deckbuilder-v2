@@ -137,5 +137,5 @@ test("Kata rewards unlock on solves and clean solves, not on level", async () =>
     assert.ok((item.kata ?? item.clean) <= KATA_PROBLEMS.length, `${item.id} is reachable`);
   }
   const choice = { cardBack: "card-back:practice-scroll", matFrame: "mat-frame:hanko", title: "title:problem-solver" };
-  assert.deepEqual(worn(choice, 30, { solved: 6, clean: 0 }), { cardBack: "card-back:practice-scroll", matFrame: "mat-frame:none", title: "title:problem-solver" });
+  assert.deepEqual(worn(choice, 30, { solved: 6, clean: 0 }), { cardBack: "card-back:practice-scroll", matFrame: "mat-frame:none", boardToken: "board-token:paper-crane", title: "title:problem-solver" });
 });

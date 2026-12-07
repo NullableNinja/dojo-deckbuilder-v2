@@ -8,8 +8,8 @@ import { KATA_PROBLEMS, kataProblemById, nextOpenProblem, problemStatus, solvePr
 import { EDITIONS } from "./editions.ts";
 import { readKataProgress, recordAttempt, tallyKata } from "./kata-progress.ts";
 import { countsAsClean } from "./care-package.ts";
-import { KATA_REWARDS, isUnlocked, type Cosmetic, type Slot } from "./cosmetics";
-import { CosmeticSwatch, SLOT_NAME } from "./wardrobe";
+import { KATA_REWARDS, SLOT_NAME, isUnlocked, type Cosmetic, type Slot } from "./cosmetics";
+import { CosmeticSwatch } from "./wardrobe";
 import type { EngineSession } from "./engine-session.ts";
 import { launchKata } from "./kata-launch.ts";
 import { navigate } from "./routing";

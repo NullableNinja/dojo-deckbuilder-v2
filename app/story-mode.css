@@ -1,6 +1,6 @@
 /* Story Mode (#campaigns/story, app/story-mode-page.tsx and its parts). Paper surfaces and ink lines; ember for the one
    action a screen asks for and for where you stand; brass for what is filed and won; Carbons in ink greys. Tokens only,
-   so light and dark are both designed from them; green is never used. Every motion here (the peg's hop, the spinner,
+   so light and dark are both designed from them; green is never used. Every motion here (the spinner,
    the struck record line) drops with reduced motion, by the media query and by the site's own motion setting. */
 @layer components {
   .sm-page-shell { display: grid; gap: 22px; padding-bottom: 88px; color: var(--pf-ink); }
@@ -153,10 +153,8 @@
   .sm-space.is-act-elite .sm-space-node { width: 52px; height: 52px; border-color: var(--pf-danger); }
   .sm-space:is(.is-dinner, .is-dummy) .sm-space-node { border-color: var(--pf-brass); }
   .sm-space-info { min-height: 1.5em; margin: 6px 2px 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.45; }
-  /* The Recruit's peg: their avatar above the space they stand on; it hops when it lands. */
-  .sm-peg { position: absolute; top: -38px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; background: var(--pf-surface-raised); border: 2px solid var(--pf-action); border-radius: 50%; box-shadow: 0 3px 0 var(--pf-action-deep); animation: sm-hop .45s cubic-bezier(.3, 1.6, .5, 1) both; pointer-events: none; }
-  .sm-peg img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  @keyframes sm-hop { 0% { transform: translateY(-14px) scale(.9); opacity: .4; } 60% { transform: translateY(2px); opacity: 1; } 100% { transform: none; } }
+  /* The player's board token stands above the space they are on (app/board-token.tsx draws and hops it). */
+  .sm-peg { position: absolute; top: -40px; z-index: 2; }
 
   /* The stage: what the space under the peg asks for. */
   .sm-stage { display: grid; gap: 4px; padding: 18px 20px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
@@ -392,5 +390,5 @@
   @media (prefers-reduced-motion: reduce) {
     .sm-peg, .sm-spinner-dial.is-turning, .sm-spinner-dial.is-turning b, .sm-struck del, .sm-coda-panel figure { animation: none; }
   }
-  :root[data-motion="reduced"] :is(.sm-peg, .sm-spinner-dial.is-turning, .sm-spinner-dial.is-turning b, .sm-struck del, .sm-coda-panel figure) { animation: none; }
+  :root[data-motion="reduced"] :is(.sm-spinner-dial.is-turning, .sm-spinner-dial.is-turning b, .sm-struck del, .sm-coda-panel figure) { animation: none; }
 }

@@ -1,7 +1,8 @@
 // The Corporate Ladder's map: the building as a ladder of floors you climb (left; a strip on phones) and the floor
-// you are on as a winding paper path of stops, with your fighter's token where you stand and the floor boss waiting
-// at the end. Presentation only: it reads the run and the floor plan (app/field-test.ts).
+// you are on as a winding paper path of stops, with your board token (app/board-token.tsx) where you stand and the
+// floor boss waiting at the end. Presentation only: it reads the run and the floor plan (app/field-test.ts).
 import { useEffect, useRef, type ReactNode } from "react";
+import { BoardToken, useTokenHop } from "./board-token";
 import { facingProps } from "./card-art";
 import { FLOORS, STOPS, opponentFor, type FieldRun, type StopKind } from "./field-test";
 import "./ladder-map.css";
@@ -61,6 +62,7 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
     const current = path?.querySelector<HTMLElement>("[aria-current='step']");
     if (path && current) path.scrollLeft = current.offsetLeft - path.clientWidth / 2 + current.offsetWidth / 2;
   }, [run.stop]);
+  useTokenHop(pathRef, `floor-${floorIndex}`, `${run.status}:${run.stop}`);
   return <section className="ladder-map" aria-label="The Corporate Ladder">
     <ol className="ladder-rungs" aria-label="Floors, from the ground up">
       {FLOORS.map((floor, index) => {
@@ -78,7 +80,7 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
           const state = done(stop.index) ? "done" : here && stop.index === run.stop ? "here" : "ahead";
           const boss = stop.kind === "boss" ? opponentFor({ ...run, stop: stop.index }) : null;
           return <li key={stop.index} className={`ladder-stop is-${state} is-${stop.kind}${step % 2 ? " is-low" : ""}`} aria-current={state === "here" ? "step" : undefined}>
-            {state === "here" && <span className="ladder-token" aria-hidden="true"><img src={portrait(run.fighterId)} alt="" {...facingProps(portrait(run.fighterId))} /></span>}
+            {state === "here" && <BoardToken className="ladder-token" />}
             <span className="ladder-node">
               {boss && state !== "done" ? <img className="ladder-boss" src={portrait(boss)} alt="" {...facingProps(portrait(boss))} /> : <StopIcon kind={stop.kind} />}
               {state === "done" && <span className="ladder-check" aria-hidden="true">✓</span>}
