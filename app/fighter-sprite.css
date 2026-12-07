@@ -8,3 +8,9 @@
   max-width: none !important;
   margin-inline: -15% !important;
 }
+/* Narrow two-up mats (the face-off row at 860px and below): a column is the screen's half, so the spill would run off
+   the screen edge (it started at x=-28 on a 768 tablet). The sprite fits its column there. */
+@media (max-width: 860px) {
+  .playtest-shell.mat-v3 .fighter-panel-art.fighter-card-illustration img.fighter-sprite,
+  .playtest-shell.mat-v3 .fighter-panel.is-enemy .fighter-panel-art.fighter-card-illustration img.fighter-sprite { width: 100% !important; margin-inline: 0 !important; }
+}

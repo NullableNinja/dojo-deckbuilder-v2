@@ -72,7 +72,8 @@ export function SceneReveal({ card, art, previousName, round, opening, targetSel
 
   useEffect(() => {
     restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    window.requestAnimationFrame(() => buttonRef.current?.focus({ preventScroll: true }));
+    // Focus without a page jump, then bring the one control into the overlay's view (short screens scroll the overlay).
+    window.requestAnimationFrame(() => { buttonRef.current?.focus({ preventScroll: true }); buttonRef.current?.scrollIntoView({ block: "nearest" }); });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
       if (event.key === "Tab") {

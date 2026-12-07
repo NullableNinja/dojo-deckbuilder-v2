@@ -204,7 +204,8 @@
   .pf-clip::after { content: ""; position: absolute; inset: 5px 2px 7px; border: 2px solid; border-color: inherit; border-radius: 5px; }
   @media (max-width: 600px) {
     .personnel-cabinet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 10px; padding: 22px 10px 16px; }
-    .personnel-folder-tab { width: 70%; left: calc(var(--tab-slot) * 15%); }
+    /* Long names (Baron von Backflip) take a second line on the tab rather than an ellipsis (three for the longest). */
+    .personnel-folder-tab { width: 70%; left: calc(var(--tab-slot) * 15%); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-height: 1.15; white-space: normal; }
     .personnel-folder-label { font-size: 11px; }
     .personnel-folder-chapters { display: none; }
     .personnel-folder-record { display: none; }

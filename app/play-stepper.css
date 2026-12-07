@@ -66,6 +66,8 @@
   .play-ready__summary b { overflow: hidden; font: 600 15px/1.25 var(--pf-sans); text-overflow: ellipsis; white-space: nowrap; }
   .play-ready__replays { min-height: 44px; }
   .play-ready__go { min-height: 48px; white-space: nowrap; }
+  /* The ready bar owns the bottom edge at every width: the Top button steps aside so it never covers Fight. */
+  body:has(.play-ready) .back-to-top { display: none; }
 
   @media (max-width: 1080px) { .play-modes__formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
@@ -75,8 +77,7 @@
     .play-step-settings { grid-template-columns: 1fr; }
     .play-step-settings__card { position: static; }
     /* Phones: the ready bar spans the screen just above the bottom navigation, with a short label. */
-    /* The right edge stays clear for the floating back-to-top button. */
-    .play-ready { left: 12px; right: 72px; bottom: 84px; width: auto; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 8px 8px 14px; transform: none; }
+    .play-ready { left: 12px; right: 12px; bottom: 84px; width: auto; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 8px 8px 14px; transform: none; }
     .play-ready__replays { display: none; }
     .play-ready__long { display: none; }
     .play-ready__short { display: inline; }

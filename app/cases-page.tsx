@@ -45,7 +45,7 @@ function Briefing({ file, record }: { file: CaseFile; record: CaseRecord }) {
     <ol className="case-ladder">{file.bosses.map((id, index) => { const boss = byId.get(id); return <li key={id}><img src={boss ? fighterIllustrationUrl(boss) ?? artistUrl(boss) : undefined} alt="" /><small>{STAGES[index]}</small><b>{shortName(boss?.name)}</b></li>; })}</ol>
     <p className="case-twist"><b>Twist:</b> {file.twist}</p>
     <fieldset className="case-team"><legend>Your task force</legend>{team.map((id, index) => <label key={index}><span>Fighter {index + 1}</span><select value={id} onChange={(event) => setTeam(team.map((entry, at) => at === index ? event.target.value : entry))}>{FIGHTERS.map((fighter) => <option key={fighter.catalogId} value={fighter.catalogId} disabled={team.includes(fighter.catalogId) && fighter.catalogId !== id}>{fighter.name}</option>)}</select></label>)}</fieldset>
-    <button type="button" className="bout-fight" onClick={() => openCase(file, team)}>{record?.closed ? "Reopen the case" : "Open the case"} <span aria-hidden="true">→</span></button>
+    <button type="button" className="bout-fight pf-pinned-cta" onClick={() => openCase(file, team)}>{record?.closed ? "Reopen the case" : "Open the case"} <span aria-hidden="true">→</span></button>
   </section>;
 }
 

@@ -250,7 +250,7 @@
   .play-switch[aria-checked="true"] .play-switch__track i { background: var(--pf-canvas); transform: translateX(20px); }
 
   .play-segmented { display: flex; flex-wrap: wrap; gap: 0; width: fit-content; max-width: 100%; padding: 3px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
-  .play-segmented button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 3px; background: transparent; color: var(--pf-ink-soft); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .play-segmented button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 3px; background: transparent; color: var(--pf-ink-soft); font-size: 12px; font-weight: 800; cursor: pointer; }
   .play-segmented button[aria-checked="true"] { background: var(--pf-ink); color: var(--pf-canvas); }
   .play-segmented button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 1px; }
   .play-segmented-field .play-field-hint { margin-top: 6px; }

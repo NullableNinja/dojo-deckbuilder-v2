@@ -5126,6 +5126,19 @@ body:has(.playtest-shell--live .match-result) > .playtest-vfx-layer--runtime { d
 .scene-reveal-dismiss:focus-visible { outline: 3px solid #f0dca9; outline-offset: 4px; }
 .scene-reveal-hint { color: rgba(255, 250, 240, .65); font-size: 12px; }
 .scene-reveal.is-leaving { pointer-events: none; }
+/* The rotated card keeps a gutter from the screen edge (it touched x=2 at 768-820 wide). */
+.scene-reveal-stage { padding-inline: 12px; }
+/* Short viewports (phone landscape): the card is capped by height so the copy and its one button fit on screen. */
+@media (max-height: 500px) {
+  .scene-reveal { align-items: center; }
+  .scene-reveal-stage { grid-template-columns: auto minmax(0, 460px); justify-items: start; gap: 24px; }
+  .scene-reveal-card { width: auto; height: min(78dvh, 330px); }
+  .scene-reveal-copy { gap: 8px; }
+  .scene-reveal-copy h2 { font-size: 28px; }
+  .scene-reveal-rule { padding: 10px 12px; }
+  .scene-reveal-rule p { font-size: 14px; }
+  .scene-reveal-flavor, .scene-reveal-hint { display: none; }
+}
 
 /* Where the card lands: the Current Scene slot pulses so the eye follows it. */
 .playtest-shell--live .combat-stage-heading > button[data-scene-landed] { animation: pf-scene-landed 1.4s ease-out both; }
@@ -5496,6 +5509,9 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .fighter-column--player { grid-column: 1 !important; grid-row: 1 !important; order: 0 !important; min-width: 0; }
   .playtest-shell.mat-v3 .fighter-column--enemy { grid-column: 2 !important; grid-row: 1 !important; order: 0 !important; min-width: 0; }
   .playtest-shell.mat-v3 .combat-stage-column { grid-column: 1 / -1 !important; grid-row: 2 !important; order: 0 !important; }
+  /* The fighters' row sizes to their dossiers: the 761-1023 tablet block's fixed 430px column let a 700px dossier
+     spill under the clash stage (audit L1). The sprite stays inside its column (app/fighter-sprite.css). */
+  .playtest-shell.mat-v3 .fighter-column { height: auto !important; }
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card,
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card.is-enemy,
   .playtest-shell.mat-v3 .fighter-column:has(.fighter-combo-rack) .fighter-panel.living-fighter-card {

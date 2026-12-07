@@ -111,7 +111,7 @@ function Exhibit({ examiner, index, progress, fighterId, edition, justPassed }: 
       <p className="exhibit-bio">{examiner.bio}</p>
       <p className="exhibit-lesson"><b>Lesson:</b> {examiner.lesson}</p>
       <blockquote className="exhibit-intro">{examiner.intro}</blockquote>
-      <div className="exhibit-action">
+      <div className="exhibit-action pf-pinned-cta">
         <button type="button" className={`button ${state === "passed" ? "ghost" : "primary"}`} onClick={takeExam} disabled={state === "sealed" || !fighterId}>
           {state === "sealed" ? sealedUntil(index) : state === "passed" ? "Take it again" : "Take the exam"} {state !== "sealed" && <span aria-hidden="true">→</span>}
         </button>
