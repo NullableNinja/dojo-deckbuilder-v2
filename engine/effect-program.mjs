@@ -15,7 +15,7 @@
 export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
-import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
+import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -1169,7 +1169,7 @@ export function comboActivationReady(run, program) {
     if (isBlockedAttackSelect(op.options)) return run.host.blockedAttacksThisTurn(run.actorId).length > 0;
     // The Attack is judged as it will be played: after the Combo's own earlier removal of your Stapled, if it prints one.
     const unstapled = ops.slice(0, index).some((earlier) => earlier.action === "removeStatus" && (earlier.target ?? "self") === "self" && earlier.status === "Stapled");
-    if (op.options?.operation === "playPhysicalAttack") return targets.some((target) => run.host.comboAttackCandidates(run, op.options.filter ?? {}, target, { ignoreStapled: unstapled }).length > 0);
+    if (op.options?.operation === "playPhysicalAttack") return targets.some((target) => run.host.comboAttackCandidates(run, op.options.filter ?? {}, target, { ignoreStapled: unstapled, anyZone: grantsAnyZone(op.options.program) }).length > 0);
     if (["cost", "mandatoryCost"].includes(op.options?.role) || op.options?.operation === "exhaustChosenEquipmentAsCost") return payable(run, op);
     if (op.action === "inspect") return run.host.cards(run.actorId, "deck").length > 0;
     return true;
@@ -1355,7 +1355,7 @@ function playPhysicalAttack(run, task, op) {
   const options = op.options;
   const target = run.bindings.fighters?.[options.targetBind];
   if (target === undefined) return null;
-  const candidates = run.host.comboAttackCandidates(run, options.filter ?? {}, target);
+  const candidates = run.host.comboAttackCandidates(run, options.filter ?? {}, target, { anyZone: grantsAnyZone(options.program) });
   if (!candidates.length) return null;
   const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Play which Attack?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
   if (answer === PENDING) return PENDING;

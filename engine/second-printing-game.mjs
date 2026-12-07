@@ -248,13 +248,14 @@ export class SecondPrintingGame extends Game {
     });
   }
   /** Under Stapled an Attack must use the recorded zone, or another card must be discarded to pull the staple. */
-  stapleAllows(playerId, cardId) {
+  stapleAllows(playerId, cardId, zones = null) {
     const staple = stapledZone(this.sp().ledger, playerId);
     if (!staple) return true;
     const player = this.players[playerId];
     const card = player.hand.find((entry) => entry.instanceId === cardId);
     if (!card) return true;
-    return this.attackZoneOptions(player, card).some((option) => option.zone === staple) || player.hand.some((other) => other !== card);
+    const declarable = zones ?? this.attackZoneOptions(player, card).map((option) => option.zone);
+    return declarable.includes(staple) || player.hand.some((other) => other !== card);
   }
 
   reversalCandidates(player, target) { return this.restricted(player.id, "normalReversal") ? [] : super.reversalCandidates(player, target); }
@@ -753,11 +754,21 @@ export class SecondPrintingGame extends Game {
   }
 
   /** Attacks in hand a Combo may play against this fighter: legal now, accepted by its filter (tags, declared zone). */
-  comboAttackCandidates(playerId, filter, targetId, { ignoreStapled = false } = {}) {
+  comboAttackCandidates(playerId, filter, targetId, { ignoreStapled = false, anyZone = false } = {}) {
     const player = this.players[playerId], defender = this.players[targetId];
     if (!defender || !this.isLegalTarget(player, defender) || this.hasStatus(player, "restrictAttack") || this.restricted(player.id, "playAttack")) return [];
-    return player.hand.filter((card) => attackPower(card) > 0 && !this.sp().reserved?.includes(card.instanceId) && this.canPlayCard(player, card) && (ignoreStapled || this.stapleAllows(player.id, card.instanceId))
-      && attackFilterAccepts(card, filter, this.attackZoneOptions(player, card, { defender }).map((option) => option.zone)));
+    return player.hand.filter((card) => {
+      if (attackPower(card) <= 0 || this.sp().reserved?.includes(card.instanceId) || !this.canPlayCard(player, card)) return false;
+      const zones = this.comboAttackZones(player, card, defender, anyZone);
+      return (ignoreStapled || this.stapleAllows(player.id, card.instanceId, zones)) && attackFilterAccepts(card, filter, zones);
+    });
+  }
+
+  /** The zones a Combo's Attack may be declared in: its own, or every zone when the Combo lets it "use any legal zone"
+   * (so a Stapled zone it could not reach alone is reachable, as it will be once the Attack is played). */
+  comboAttackZones(player, card, defender, anyZone) {
+    const zones = this.attackZoneOptions(player, card, { defender }).map((option) => option.zone);
+    return anyZone ? [...new Set([...zones, ...ZONES])] : zones;
   }
 
   /** The chosen Attack is played now, as an actual card play, with the Combo's riders registered on it. */
@@ -946,7 +957,12 @@ export class SecondPrintingGame extends Game {
     if (pending.kind === "sp-stapled") {
       const card = player.hand.find((entry) => entry.instanceId === pending.cardId);
       if (!card) return true;
-      if (selected === "staple-zone") return this.beginAttack(player.id, card, { ...pending.action, zone: stapledZone(this.sp().ledger, player.id), stapleSettled: true }) || true;
+      // "Use the recorded zone legally and consume it": the staple is spent by this declaration.
+      if (selected === "staple-zone") {
+        const zone = stapledZone(this.sp().ledger, player.id);
+        this.takeStatus(player, "Stapled");
+        return this.beginAttack(player.id, card, { ...pending.action, zone, stapleSettled: true }) || true;
+      }
       const cost = player.hand.find((entry) => entry.instanceId === selected);
       if (cost) { this.discardCard(player, cost); this.takeStatus(player, "Stapled"); }
       return this.beginAttack(player.id, card, { ...pending.action, stapleSettled: true }) || true;

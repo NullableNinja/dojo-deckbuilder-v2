@@ -227,6 +227,22 @@ test("Learned Combos: Bird Law lets a Kick use any zone at +2, then gives Rush O
   assert.equal(game.statusStacks(me, "Rush Order"), 1, "Hit or not");
 });
 
+test("Learned Combos: under Stapled, Bird Law's any-zone Kick may still answer the staple in its recorded zone", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.slotLearnedCombo(me.id, data.byId.get("DDB-CMB-CORE-003"));
+  const [kick] = handOf(game, me.id, [BODY_KICK]);
+  game.giveStatus(me, "Stapled", 1, { zone: "High" });
+  assert.ok(!game.getLegalActions(me.id).some((action) => action.type === "play-attack"), "alone, the Mid Kick cannot answer a High staple");
+  assert.ok(comboAction(game, me.id), "with the Combo's permission it can, so the Combo is offered");
+  assert.ok(game.applyAction(comboAction(game, me.id)));
+  settle(game, { pick: "staple-zone" });
+  const event = lastAttack(game);
+  assert.equal(event.card, kick.catalogId);
+  assert.equal(event.zone, "High");
+  assert.equal(game.statusStacks(me, "Stapled"), 0);
+});
+
 test("Learned Combos: High-Low Budget Cut removes 1 Barrier, then its Low Attack's first strike gains Piercing 3", () => {
   const game = newGame();
   const me = toYell(game); const them = game.opponentOf(me);

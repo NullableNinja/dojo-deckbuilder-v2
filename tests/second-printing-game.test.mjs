@@ -203,6 +203,19 @@ test("Stapled: before the next Attack, use the recorded zone or discard a card t
   assert.ok(me.discard.includes(spare));
 });
 
+test("Stapled: an Attack declared in the recorded zone uses the staple up", () => {
+  const game = newGame();
+  const me = toYell(game);
+  game.giveStatus(me, "Stapled", 1, { zone: "High" });
+  const jab = give(game, me.id, "DDB-STA-CORE-003");
+  give(game, me.id, "DDB-STA-CORE-003");
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: jab.instanceId }));
+  assert.equal(game.pendingChoice.kind, "sp-stapled");
+  settle(game, { pick: "staple-zone" });
+  assert.equal(lastAttack(game).zone, "High");
+  assert.equal(game.statusStacks(me, "Stapled"), 0, "consumed by the declaration");
+});
+
 test("Denied trims the next own-turn printed Focus by 1", () => {
   const game = newGame();
   const me = toYell(game);

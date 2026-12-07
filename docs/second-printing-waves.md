@@ -149,7 +149,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Schedule, High-Low Budget Cut, Low-Hanging Fruit, Lowered Expectations, Personal Space Violation, Questionable
   Geometry, Permit and Roundhouse, Return Receipt: 465 cards. Nothing deals a Combo into a slot in a real match yet (the
   Combo redesign decides how Combos are acquired and what Momentum costs); the trials slot the Combo under test for seat
-  0, and computer opponents use a slotted Combo whenever it is offered.
+  0, and computer opponents use a slotted Combo whenever it is offered. Review fixes: an Attack declared in its
+  Stapled zone now uses the staple up ("use the recorded zone legally and consume it"; it used to stay until Hide), and
+  a Combo whose Attack "may use any legal zone" (Bird Law, Questionable Geometry) counts that permission when it checks
+  a Stapled zone, so it is offered (and finds its Attack) when only the permission reaches the staple.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
