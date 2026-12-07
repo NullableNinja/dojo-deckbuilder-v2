@@ -10,7 +10,7 @@ import { CardFace, type FaceCard } from "./card-face";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { momentumMeter, statusLabels, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { momentumMeter, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -214,7 +214,8 @@ export function dockButtons(state: DockState): MatButton[] {
 /** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, the
  * current Location's action, or a known Learned Combo the meter can pay for (Second Printing). */
 export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[] } {
-  const answers = (handChoice?.options ?? []).filter((option) => option.id.startsWith("activate:")).map((option) => ({ id: option.id, kicker: "Equipment", label: option.label, title: findCard(option.id.slice("activate:".length))?.rulesText ?? undefined, run: () => choose(option.id) }));
+  // An Equipment's activation, or a Learned Combo that makes the Reversal: answers the hand cannot show.
+  const answers = windowAnswers(game, handChoice).map((answer) => ({ ...answer, run: () => choose(answer.id) }));
   const exhausts = legal.filter((action) => action.type === "activate-equipment").map((action) => { const item = findCard(action.cardId!); return { id: action.cardId!, kicker: "Exhaust", label: item?.name ?? "Equipment", title: item?.rulesText ?? undefined, run: () => act(action) }; });
   const location = game.currentLocation;
   const scene = location ? legal.filter((action) => action.type === "use-location" && action.cardId === location.instanceId).map((action) => ({ id: action.cardId!, kicker: "Use scene", label: location.name, title: location.rulesText ?? undefined, run: () => act(action) })) : [];

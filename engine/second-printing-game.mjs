@@ -1468,7 +1468,7 @@ export class SecondPrintingGame extends Game {
   selectFacts(player, card) {
     const equipped = player.equipment.includes(card);
     return { actualType: actualCardType(card), hands: this.handsOccupiedBy(card), permanent: equipped && PERMANENT.has(card.subtype), ready: equipped && !this.equipmentIsExhausted(player, card),
-      broken: this.wear.isBroken(this, card), reserved: (this.sp().reserved ?? []).includes(card.instanceId), boughtThisAscend: (this.sp().ascendPurchases?.[player.id] ?? []).includes(card.instanceId) };
+      broken: this.wear.isBroken(this, card), reserved: (this.sp().reserved ?? []).includes(card.instanceId), ongoing: (card.tags ?? []).includes("Ongoing"), boughtThisAscend: (this.sp().ascendPurchases?.[player.id] ?? []).includes(card.instanceId) };
   }
 
   /** Focus caused by a Combo's Attack is suppressed for its attacker (Combo policy: offensive provenance). */

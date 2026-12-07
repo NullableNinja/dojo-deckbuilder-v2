@@ -226,7 +226,10 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   from their printed text (`redesign/combat-v3/combo-overrides.mjs`, synced into `published-models.json`). Bad Habit runs
   as the core rule that names it (`economy.badHabitFocus`; coverage records `coreRule`). The trials stage what a Combo's
   choices need (the target's statuses, an item to choose, an Attack with the printed tag, a Dodge in hand on the
-  opponent's turn). 568 cards run.
+  opponent's turn). 568 cards run. Review fixes: the mat now shows "Reversal with <Combo>" in the Reversal window, beside
+  the hand, as a Learned Combo answer with its printed text (the hand only offers its own cards, so a player could not
+  pick it before; `windowAnswers` in `app/mat-view.ts`); a card choice that prints "not Ongoing" or "final use not
+  reserved" now honours it (it was accepted and ignored).
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models

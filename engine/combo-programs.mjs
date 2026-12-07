@@ -141,6 +141,9 @@ export function cardSelectAccepts(card, filter = {}, facts = {}) {
   if (filter.unbroken && facts.broken) return false;
   if (filter.exactEnablingDefenseOfCurrentNormalReversal && !facts.enablingDefense) return false;
   if (filter.paidOrdinaryMarketPurchaseThisAscend && !facts.boughtThisAscend) return false;
+  // "Ongoing Katas are ineligible"; an item whose final use is reserved for an action in progress is not free to choose.
+  if (filter.ongoing === false && facts.ongoing) return false;
+  if (filter.finalUseReserved === false && facts.reserved) return false;
   return !(filter.movable || filter.destroyable) || !facts.reserved;
 }
 

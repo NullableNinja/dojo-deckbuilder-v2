@@ -268,6 +268,25 @@ const CHOICE_TITLE: Record<string, string> = {
   "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?",
 };
 
+/** The option prefixes of a window's answers that are not a hand card, with the kicker each is shown under. */
+const WINDOW_ANSWER_KINDS: { prefix: string; kicker: string }[] = [
+  // An Equipment's activation that answers the window.
+  { prefix: "activate:", kicker: "Equipment" },
+  // A Learned Combo that makes this Reversal ("Reversal with <Combo>", Second Printing).
+  { prefix: "combo:", kicker: "Learned Combo" },
+];
+export type WindowAnswer = { id: string; kicker: string; label: string; title?: string };
+
+/** A Defense, Reaction or Reversal window's answers besides the hand cards, each named by the card it uses. */
+export function windowAnswers(game: EngineGame, pending: EnginePending | null): WindowAnswer[] {
+  return (pending?.options ?? []).flatMap((option) => {
+    const kind = WINDOW_ANSWER_KINDS.find((entry) => option.id.startsWith(entry.prefix));
+    if (!kind) return [];
+    const card = findInstance(game, option.id.slice(kind.prefix.length));
+    return [{ id: option.id, kicker: kind.kicker, label: option.label, title: card?.rulesText ?? undefined }];
+  });
+}
+
 export function choiceTitle(pending: EnginePending) {
   // Learned Combos (Second Printing): a Belt promotion's draft, a Breakthrough, and the Combo forgotten to make room.
   if (pending.kind === "combo-draft") return (pending as { source?: string }).source === "breakthrough" ? "Breakthrough!" : "Promotion: learn a Combo";

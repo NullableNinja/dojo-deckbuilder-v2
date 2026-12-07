@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectCardProgram } from "../engine/effect-program.mjs";
+import { windowAnswers } from "../app/mat-view.ts";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -339,6 +340,11 @@ test("wave 3: Inner Peace Was a Mistake destroys a Kata from hand or play, recov
   game.slotLearnedCombo(me.id, data.byId.get(COMBO.innerPeace));
   handOf(game, me, [JAB]);
   assert.equal(comboAction(game, me.id), undefined, "no Kata to destroy");
+  // "Ongoing Katas are ineligible" (no printed Kata is Ongoing yet; the filter is still honoured).
+  const ongoing = { ...instance(game, BREATHING_DRILL), tags: [...(data.byId.get(BREATHING_DRILL).tags ?? []), "Ongoing"] };
+  me.played.push(ongoing);
+  assert.equal(comboAction(game, me.id), undefined, "an Ongoing Kata in play is not a Kata it may destroy");
+  me.played = me.played.filter((card) => card !== ongoing);
   const [kata] = handOf(game, me, [BREATHING_DRILL]);
   me.hp = me.maxHp - 6;
   use(game, me);
@@ -469,6 +475,11 @@ test("wave 3: Rope-a-Dope-a-Dojo makes the Reversal: it destroys the Defense tha
   assert.equal(window.kind, "reversal");
   const option = window.options.find((entry) => entry.id.startsWith("combo:"));
   assert.ok(option, "offered beside the plain Reversal");
+  // The mat shows it beside the hand (the hand only offers its own cards): named, with the Combo's printed text.
+  const [answer] = windowAnswers(game, window);
+  assert.deepEqual({ id: answer.id, kicker: answer.kicker, label: answer.label }, { id: option.id, kicker: "Learned Combo", label: option.label });
+  assert.match(answer.label, /^Reversal with Rope-a-Dope-a-Dojo · 100 Momentum$/);
+  assert.equal(answer.title, data.byId.get(ROPE_A_DOPE).rulesText);
   const guard = defender.discard.find((card) => card.catalogId === HIGH_GUARD);
   const momentum = game.momentum(defender);
   assert.ok(game.resolveChoice({ optionId: option.id }));
