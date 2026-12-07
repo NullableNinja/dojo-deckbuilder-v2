@@ -1,9 +1,11 @@
 // Story Mode's page board (docs/story-mode-build-plan.md §4.3): the campaign's page as a winding paper path of spaces,
 // forks drawn as two lanes (short and risky above, long and safe below), the Recruit's peg where they stand, the
-// spinner and the fork choice. Presentation only: it reads the run (app/story-mode.ts) and asks the page to act.
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+// spinner and the fork choice. The path is shown a stretch at a time (app/story-board-stretches.ts) and wraps to fit
+// its column, so nothing is cut off and nothing scrolls sideways. Presentation only: it reads the run
+// (app/story-mode.ts) and asks the page to act.
+import { useRef, useState, type KeyboardEvent } from "react";
 import { StopIcon } from "./ladder-map";
-import { prefersReducedMotion } from "./paper-toast-context";
+import { boardStretches, stretchOf } from "./story-board-stretches";
 import { campaignById, STORY } from "./story-mode-data";
 import type { Lane, Space, SpaceKind, StoryRun } from "./story-mode";
 
@@ -79,7 +81,17 @@ function stateOf(run: StoryRun, at: Placed): SpaceState {
 
 const STATE_WORDS: Record<SpaceState, string> = { here: "you are here", done: "done", passed: "passed by", ahead: "ahead", off: "on the route not taken" };
 
-/** The page: its spaces in walking order, the peg, and a note on any space you pick (arrows move along the path). */
+/** Earlier / Later buttons between a board's stretches, with where you are. Ends stay focusable (aria-disabled). */
+function StretchPager({ shown, count, pegStretch, onBrowse }: { shown: number; count: number; pegStretch: number; onBrowse: (stretch: number) => void }) {
+  const turn = (to: number) => () => { if (to >= 0 && to < count) onBrowse(to); };
+  return <nav className="sm-stretch-nav" aria-label="Stretches of this page">
+    <button type="button" className="button sm-stretch-turn" aria-disabled={shown === 0} onClick={turn(shown - 1)}><span aria-hidden="true">←</span> Earlier</button>
+    <p className="sm-stretch-count" aria-live="polite">Stretch {shown + 1} of {count}{shown === pegStretch ? " · you are here" : ""}</p>
+    <button type="button" className="button sm-stretch-turn" aria-disabled={shown === count - 1} onClick={turn(shown + 1)}>Later <span aria-hidden="true">→</span></button>
+  </nav>;
+}
+
+/** The page: the peg's stretch of spaces in walking order, the peg, and a note on any space you pick (arrows move along the stretch). */
 export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg: string; pageStyle: string }) {
   const boardRef = useRef<HTMLOListElement>(null);
   const [info, setInfo] = useState("");
@@ -89,20 +101,19 @@ export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg:
     : (["risky", "safe"] as Lane[]).flatMap((lane) => segment.fork[lane].map((space, at) => ({ space, segment: index, lane, index: at, of: segment.fork[lane].length }))));
   const here = placed.find((entry) => stateOf(run, entry) === "here");
   const pegKey = `${run.page}:${run.peg.segment}:${run.peg.lane ?? ""}:${run.peg.index}`;
-  // Keep the peg's space in view along the path (phones scroll it sideways), without moving the page.
-  useEffect(() => {
-    const board = boardRef.current;
-    const current = board?.querySelector<HTMLElement>("[aria-current='step']");
-    if (!board || !current) return;
-    const left = current.offsetLeft - board.clientWidth / 2 + current.offsetWidth / 2;
-    board.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [pegKey]);
+  // The stretch on show: the peg's, until the player browses; a move of the peg brings its stretch back.
+  const stretches = boardStretches(run.board);
+  const pegStretch = stretchOf(stretches, run.peg.segment);
+  const [browsed, setBrowsed] = useState<{ pegKey: string; stretch: number } | null>(null);
+  const shown = browsed?.pegKey === pegKey ? browsed.stretch : pegStretch;
+  const isShown = (segment: number) => stretchOf(stretches, segment) === shown;
+  const entry = (here && isShown(here.segment) ? here : undefined) ?? placed.find((at) => isShown(at.segment));
   const label = (at: Placed) => `${at.lane ? `${at.lane === "risky" ? "Risky route" : "Safe route"}, space ${at.index + 1} of ${at.of}` : `Stop ${at.index + 1} of ${at.of}`}, ${SPACE_LABEL[at.space.kind]}`;
   const onKey = (event: KeyboardEvent<HTMLOListElement>) => {
     const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     const step = keys[event.key];
     if (!step && event.key !== "Home" && event.key !== "End") return;
-    const buttons = [...(boardRef.current?.querySelectorAll<HTMLButtonElement>(".sm-space-button") ?? [])];
+    const buttons = [...(boardRef.current?.querySelectorAll<HTMLButtonElement>(".sm-seg:not([hidden]) .sm-space-button") ?? [])];
     const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
     const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : Math.max(0, Math.min(buttons.length - 1, at + step));
     event.preventDefault();
@@ -113,7 +124,7 @@ export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg:
     const kind = at.space.kind;
     return <li key={at.space.id} className={`sm-space is-${state} is-${kind}`} aria-current={state === "here" ? "step" : undefined}>
       {state === "here" && <span key={pegKey} className="sm-peg" aria-hidden="true"><img src={pegArt} alt="" /></span>}
-      <button type="button" className="sm-space-button" tabIndex={at === here || (!here && at === placed[0]) ? 0 : -1}
+      <button type="button" className="sm-space-button" tabIndex={at === entry ? 0 : -1}
         onClick={() => setInfo(`${label(at)}, ${STATE_WORDS[state]}. ${SPACE_HINT[kind]}`)}>
         <span className="sm-space-node"><StopIcon kind={kind} />{state === "done" && <span className="sm-space-check" aria-hidden="true">✓</span>}</span>
         <span className="sm-space-label">{SPACE_LABEL[kind]}</span>
@@ -127,10 +138,11 @@ export function PageBoard({ run, peg: pegArt, pageStyle }: { run: StoryRun; peg:
       <span className="eyebrow">{run.board.length === "short" ? "Short board" : "Standard board"} · page {run.pagesPlayed.indexOf(run.page) + 1} of this run</span>
       <h2 id="sm-page-title">{campaign?.title ?? run.page}</h2>
     </header>
-    <ol ref={boardRef} className="sm-path" aria-label={`${campaign?.title ?? "This page"}: the path. Arrow keys move along it.`} onKeyDown={onKey}>
+    {stretches.length > 1 && <StretchPager shown={shown} count={stretches.length} pegStretch={pegStretch} onBrowse={(stretch) => setBrowsed({ pegKey, stretch })} />}
+    <ol ref={boardRef} className="sm-path" aria-label={`${campaign?.title ?? "This page"}: stretch ${shown + 1} of the path. Arrow keys move along it.`} onKeyDown={onKey}>
       {run.board.segments.map((segment, index) => "trunk" in segment
-        ? <li key={index} className="sm-seg is-trunk"><ol className="sm-lane" aria-label={`Stretch ${index + 1}`}>{placed.filter((at) => at.segment === index).map(spaceItem)}</ol></li>
-        : <li key={index} className="sm-seg is-fork">{(["risky", "safe"] as Lane[]).map((lane) => {
+        ? <li key={index} className="sm-seg is-trunk" hidden={!isShown(index)}><ol className="sm-lane" aria-label="Main path">{placed.filter((at) => at.segment === index).map(spaceItem)}</ol></li>
+        : <li key={index} className="sm-seg is-fork" hidden={!isShown(index)}>{(["risky", "safe"] as Lane[]).map((lane) => {
           const taken = laneTaken(run, index);
           return <ol key={lane} className={`sm-lane is-${lane}${taken && taken !== lane ? " is-off" : ""}`} aria-label={lane === "risky" ? "Short and risky route" : "Long and safe route"}>
             <li className="sm-lane-tag" aria-hidden="true">{lane === "risky" ? "Risky" : "Safe"}</li>

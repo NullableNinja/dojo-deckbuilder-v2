@@ -11,6 +11,7 @@ import { boxToBeat, boxesToScript, hasWords } from "../app/story-scenes.ts";
 import { factsFrom } from "../app/story-facts.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { MATCH_EVENTS, eventBanterMode, eventPays } from "../app/match-events.ts";
+import { boardStretches, stretchOf } from "../app/story-board-stretches.ts";
 
 const RUN_FIGHTER = "DDB-CHR-CORE-005";
 const livingWith = (nodes) => {
@@ -299,4 +300,23 @@ test("the safe route keeps its promise on every seed: at least one rest, and few
     }
   }
   assert.ok(forksSeen >= 3 * 200 * 5);
+});
+
+test("the board is shown a stretch at a time: every segment once, in order, each fork beside the trunk before it", () => {
+  const facts = factsFrom(livingWith([]), true);
+  const story = sm.emptyStory();
+  for (const length of ["standard", "short"]) {
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const board = sm.buildPage("DDB-CHR-CORE-006", length, seed, facts, { act: "I", story, fighterId: RUN_FIGHTER });
+      const stretches = boardStretches(board);
+      assert.deepEqual(stretches.flat(), board.segments.map((_, index) => index), `${length} seed ${seed}: every segment once, in order`);
+      for (const members of stretches) {
+        assert.ok("trunk" in board.segments[members[0]], `${length} seed ${seed}: a stretch opens on the main path`);
+        assert.ok(members.slice(1).every((index) => "fork" in board.segments[index]), `${length} seed ${seed}: only forks follow it`);
+      }
+      board.segments.forEach((_, index) => assert.ok(stretches[stretchOf(stretches, index)].includes(index)));
+    }
+  }
+  assert.deepEqual(boardStretches({ segments: [{ fork: { risky: [], safe: [] } }, { trunk: [] }] }), [[0], [1]]);
+  assert.equal(stretchOf([[0, 1], [2]], 9), 0);
 });
