@@ -379,15 +379,16 @@ export class SecondPrintingGame extends Game {
       return true;
     });
   }
-  /** Under Stapled an Attack must use the recorded zone, or another card must be discarded to pull the staple. */
-  stapleAllows(playerId, cardId, zones = null) {
+  /** Under Stapled an Attack must use the recorded zone, or another card must be discarded to pull the staple (never one
+   * of the `excluding` cards a Combo has already set aside). */
+  stapleAllows(playerId, cardId, zones = null, excluding = []) {
     const staple = stapledZone(this.sp().ledger, playerId);
     if (!staple) return true;
     const player = this.players[playerId];
     const card = player.hand.find((entry) => entry.instanceId === cardId);
     if (!card) return true;
     const declarable = zones ?? this.attackZoneOptions(player, card).map((option) => option.zone);
-    return declarable.includes(staple) || player.hand.some((other) => other !== card);
+    return declarable.includes(staple) || player.hand.some((other) => other !== card && !excluding.includes(other.instanceId));
   }
 
   reversalCandidates(player, target) { return this.restricted(player.id, "normalReversal") ? [] : super.reversalCandidates(player, target); }
@@ -444,6 +445,9 @@ export class SecondPrintingGame extends Game {
     delete this.sp().attackBindings;
     // A Combo's riders on an Attack that never resolved end with the turn.
     for (const [id, entry] of Object.entries(this.sp().comboAttacks ?? {})) if (entry.player === player.id) delete this.sp().comboAttacks[id];
+    // So do a Combo's riders on a Defense committed against a strike that never resolved (every Defense answers a strike
+    // of the turn now ending): that card, played again later, is an ordinary Defense.
+    delete this.sp().comboDefenses;
     delete this.sp().kataBonus[player.id];
     // A declared Attack that never resolved keeps nothing a Location gave it.
     for (const [id, record] of Object.entries(this.sp().sceneAttacks ?? {})) if (record.attackerId === player.id) delete this.sp().sceneAttacks[id];
@@ -960,10 +964,10 @@ export class SecondPrintingGame extends Game {
     return bought;
   }
 
-  /** Ask the buyer whether the card just bought goes on top of their deck (asked like any program choice). */
   /** "Bought from the ordinary Market this Ascend" (paying Focus): forgotten at that player's Hide. */
   recordAscendPurchase(player, card) { ((this.sp().ascendPurchases ??= {})[player.id] ??= []).push(card.instanceId); }
 
+  /** Ask the buyer whether the card just bought goes on top of their deck (asked like any program choice). */
   offerTopdeckPurchase(player, card, discount) {
     const ops = [{ action: "choice", target: "self", options: [
       { label: `Put ${card.name} on top of your deck`, effects: [{ action: "choice", target: "self", options: { operation: "moveCards", from: "eventCard", to: "deckTop" } }] },
@@ -1450,9 +1454,7 @@ export class SecondPrintingGame extends Game {
       const zones = this.comboAttackZones(player, card, defender, anyZone);
       // A Combo's Attack declared in a printed zone meets a staple only there (or pulls it with another card).
       const declared = filter.legalDeclaredZone ? [filter.legalDeclaredZone] : zones;
-      const others = player.hand.filter((other) => other !== card && !excluding.includes(other.instanceId));
-      const stapleOk = ignoreStapled || !stapledZone(this.sp().ledger, player.id) || declared.includes(stapledZone(this.sp().ledger, player.id)) || others.length > 0;
-      return stapleOk && attackFilterAccepts(card, filter, zones);
+      return (ignoreStapled || this.stapleAllows(player.id, card.instanceId, declared, excluding)) && attackFilterAccepts(card, filter, zones);
     });
   }
 

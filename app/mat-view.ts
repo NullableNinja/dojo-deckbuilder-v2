@@ -227,6 +227,10 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "cards-revealed": return `${cardName(event.source)}: ${name(event.player)} ${verb(event.player, "reveal", "reveals")} ${revealedList((Array.isArray(event.cards) ? event.cards : []).map(cardName))}.`;
       case "scene-discount": return `${placeName(event)}: ${possessive(event.player)} ${cardName(event.card)} costs ${event.amount} less Focus.`;
       case "equipment-returned": return `${name(event.player)} ${verb(event.player, "take", "takes")} ${cardName(event.card)} back to hand.`;
+      // A Learned Combo that replays an Attack or commits a Defense, and Armor a Combo's Hit knocks off a fighter.
+      case "combo-replay": return `${cardName(event.combo)}: ${name(event.player)} ${verb(event.player, "replay", "replays")} ${cardName(event.card)} against ${name(event.target)}.`;
+      case "combo-defense": return `${cardName(event.combo)}: ${name(event.player)} ${verb(event.player, "defend", "defends")} with ${cardName(event.card)}.`;
+      case "equipment-discarded": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is knocked off and discarded.`;
       case "reveal-replaced": return event.kind === "market" ? `${name(event.player)} ${verb(event.player, "discard", "discards")} ${cardName(event.card)} from the Market; its slot refills.` : null;
       case "purchase-surcharge": return `${cardName(event.card)}: ${possessive(event.player)} next paid Market purchase this round costs ${event.amount} more Focus.`;
       case "fighter-restricted": return restrictionLine(cardName(event.source), name(event.player), event.actions);

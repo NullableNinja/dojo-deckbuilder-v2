@@ -116,6 +116,7 @@ function stageComboNeeds(game, staged, program, combo) {
   if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
   staged.add(key);
   const opponent = game.opponentOf(seat);
+  const playedTag = programOperations(program).find((op) => op.options?.operation === "playPhysicalAttack")?.options.filter?.actualTag ?? null;
   for (const op of programOperations(program)) {
     const options = op.options ?? {};
     if (options.operation === "select" && options.owner === "opponent" && opponent) for (const status of options.filter?.withStatuses ?? []) if (!game.statusStacks(opponent, status)) game.giveStatus(opponent, status, 1);
@@ -127,9 +128,10 @@ function stageComboNeeds(game, staged, program, combo) {
     if (theirs && opponent && !opponent.equipment.some(fits)) equipDealt(game, opponent, fits);
     const tag = options.operation === "playPhysicalAttack" ? options.filter?.actualTag : null;
     if (tag && !seat.hand.some((card) => card.tags?.includes(tag))) addDealt(game, seat, (card) => card.subtype === "Attack" && card.tags?.includes(tag));
-    // Hand cards the Combo chooses by tag ("2 other Hand Attacks"): enough of them.
+    // Hand cards the Combo chooses by tag ("2 other Hand Attacks"): enough of them, none of which is the kind of Attack
+    // the Combo then plays (that one is dealt above).
     if (options.operation === "select" && options.from === "hand" && options.filter?.actualTag) {
-      const wanted = (card) => card.subtype === "Attack" && card.tags?.includes(options.filter.actualTag) && !card.tags?.includes("Kick");
+      const wanted = (card) => card.subtype === "Attack" && card.tags?.includes(options.filter.actualTag) && !(playedTag && card.tags?.includes(playedTag));
       while (seat.hand.filter(wanted).length < options.min && addDealt(game, seat, wanted));
     }
   }

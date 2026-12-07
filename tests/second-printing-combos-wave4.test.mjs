@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { inspectCardProgram } from "../engine/effect-program.mjs";
-import { windowAnswers } from "../app/mat-view.ts";
+import { fightLog, windowAnswers } from "../app/mat-view.ts";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json") };
@@ -99,6 +99,7 @@ test("wave 4: Per My Last Elbow replays an Attack played earlier this Yell, same
   assert.equal(me.focus, focus, "the replay grants no printed Focus");
   assert.ok(me.played.includes(knee), "the same card is back in the play area");
   assert.ok(game.events.some((event) => event.type === "combo-replay" && event.combo === COMBO.perMyLastElbow));
+  assert.ok(fightLog(game, me.id).some((line) => /^Per My Last Elbow: You replay .+ against /.test(line)), "the log names the replay");
 });
 
 test("wave 4: a replay needs the same fighter: a knocked-out or replaced recorded target leaves nothing to replay", () => {
@@ -159,6 +160,23 @@ test("wave 4: Appeal Denied commits a Defense with +3 Guard; on a Block the atta
   assert.equal(event.damage, 0);
   assert.equal(game.statusStacks(me, "Denied"), 1);
   assert.equal(game.momentum(them), momentum - 100, "the Combo's own Block gives no Momentum back");
+  assert.ok(fightLog(game, them.id).some((line) => /^Appeal Denied: You defend with /.test(line)), "the log names the Combo's Defense");
+});
+
+test("wave 4: a Defense a Combo committed against a strike that never resolved is an ordinary Defense after that turn", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  const defense = instance(game, MID_DEFENSE);
+  them.hand = [defense];
+  // The Combo committed it, then the strike was cancelled before it resolved.
+  game.sp().comboDefenses = { [defense.instanceId]: { player: them.id, sourceId: "combo", catalogId: COMBO.appealDenied, riders: [], bindings: {} } };
+  for (let guard = 0; game.activePlayer === me.id && guard < 20; guard += 1) {
+    if (game.pendingChoice) settle(game);
+    else if (game.phase === "Honor") game.advanceAutomaticEvents();
+    else game.applyAction({ type: "pass", playerId: game.activePlayer });
+  }
+  assert.notEqual(game.activePlayer, me.id, "the turn ended");
+  assert.equal(game.sp().comboDefenses?.[defense.instanceId], undefined, "its riders ended with that turn");
 });
 
 test("wave 4: Catch and Release Program answers only a Kick, and a Block returns the attacker's Gear to their hand", () => {
@@ -243,6 +261,7 @@ test("wave 4: Pointy End Forward exhausts a Weapon, ignores the named Mid Armor 
   assert.equal(blockPart(event, "Armor"), 0);
   assert.ok(event.damage > 0);
   assert.ok(!them.equipment.includes(armor) && them.discard.includes(armor), "that same Armor is discarded");
+  assert.ok(fightLog(game, me.id).some((line) => / is knocked off and discarded\.$/.test(line)), "the log says the Armor came off");
 });
 
 test("wave 4: Head, Shoulders, Knees & Regret: any zone at +2; on a Hit the defender discards an Armor covering that zone, of their choice", () => {
