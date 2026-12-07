@@ -62,3 +62,21 @@ Goal: "at least 100% better in every possible way", the penultimate way to play.
 - Stop any battle at any point and take over by hand.
 - Fully Second Printing.
 A design phase (with measurable before/after targets, as with the Card Forge scorecard) comes first.
+
+## Parked ideas (owner, not yet scheduled)
+
+### The Forge as a workshop for enhancing cards (Dec 7)
+Owner: "Maybe the forge should be used for more than just making cards… enhancing cards. Maybe we should add the ability
+to level up or further refine other cards from the game permanently. This would of course have to be a rare resource,
+maybe something that you only get a couple of from the campaign or from just leveling up in general. This could be
+another monetization thing for when we turn it into a mobile game, but it's also a way that we could allow users to take
+some of their favorite cards and make them even better."
+Notes for the design pass (Claude):
+- A rare material (working name "Refinement Stamp") earned from Story Mode milestones and Clearance Levels, like Forge
+  slots; a refinement is a small, priced step on one card the player owns (for example +1 to a stat, a rider, a Quality
+  step), using the same pricing rules as the card writing guidelines so a refined card stays honest about its cost.
+- Refined cards follow the Forge Five's fairness rule: they count in the player's own matches, never in shared tables
+  (Daily Bout, Weekly Incident, Quarterly Review, Case Files, Kata Problems, friend and online duels).
+- Monetization: if it is ever sold, sell time or cosmetics (the look of a refined card), not power that reaches other
+  players; power stays earned in play. Decide before any store exists.
+- Fits after the Second Printing cut-over (Phase 3), alongside or after Story Mode v2, which can award the material.
