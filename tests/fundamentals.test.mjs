@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { EXAMINERS, examinerCard, examOpen, examSetup, practiceFor, techniquesFor } from "../app/fundamentals.ts";
 import { emptyFundamentals } from "../app/fundamentals-progress.ts";
+import { CERTIFICATE, CERTIFICATE_PAGE, exhibitLetter, exhibitState, FILE_PAGES, fileShift, openingPage, sealedUntil, shiftAnnouncement } from "../app/fundamentals-file.ts";
 import { EngineSession } from "../app/engine-session.ts";
 import { ACTOR_POSES, EXAMINER_ACTORS } from "../app/examiner-actors.ts";
 import { existsSync } from "node:fs";
@@ -68,4 +69,52 @@ test("each examiner's actor pack has the essential poses the mat maps", () => {
       assert.ok(existsSync(new URL(`../app/assets/forge/actors-runtime/${actor}/${file}.webp`, import.meta.url)), `${actor}/${file}`);
     }
   }
+});
+
+// ---------- The case file (app/fundamentals-file.ts): which page opens, and the turn after a pass ----------
+
+const passing = (count) => {
+  const progress = emptyFundamentals();
+  for (const examiner of EXAMINERS.slice(0, count)) progress.passed[examiner.id] = "2026-12-05T10:00:00.000Z";
+  return progress;
+};
+const passedIds = (count) => EXAMINERS.slice(0, count).map((examiner) => examiner.id);
+
+test("the case file has one exhibit per examiner, A to D, then the certificate", () => {
+  assert.deepEqual(FILE_PAGES, [...EXAMINERS.map((examiner) => examiner.id), CERTIFICATE]);
+  assert.equal(CERTIFICATE_PAGE, 4);
+  assert.deepEqual(EXAMINERS.map((_, index) => exhibitLetter(index)), ["A", "B", "C", "D"]);
+});
+
+test("the file opens on the first exam not yet passed, and on the certificate once all four are", () => {
+  assert.equal(openingPage(passing(0)), 0, "a new recruit opens on The Dummy");
+  assert.equal(openingPage(passing(1)), 1, "Alice next");
+  assert.equal(openingPage(passing(2)), 2, "Bob next");
+  assert.equal(openingPage(passing(3)), 3, "Formless next");
+  assert.equal(openingPage(passing(4)), CERTIFICATE_PAGE, "certified: the certificate");
+});
+
+test("passed exhibits stay open to review; the next is open; the rest are sealed, not hidden", () => {
+  const progress = passing(1);
+  assert.deepEqual(FILE_PAGES.map((_, index) => exhibitState(progress, index)), ["passed", "open", "sealed", "sealed", "sealed"]);
+  assert.equal(sealedUntil(2), "Sealed until Alice signs off");
+  assert.equal(sealedUntil(CERTIFICATE_PAGE), "Sealed until Formless signs off");
+  assert.deepEqual(FILE_PAGES.map((_, index) => exhibitState(passing(4), index)), ["passed", "passed", "passed", "passed", "passed"]);
+});
+
+test("coming back from a pass, the file turns from that exhibit to the next exam", () => {
+  assert.deepEqual(fileShift(passing(2), passedIds(1)), { from: 1, to: 2 }, "passed Alice: turn to Bob");
+  assert.equal(shiftAnnouncement(2), "Exhibit C, Bob: next exam");
+  assert.deepEqual(fileShift(passing(1), passedIds(0)), { from: 0, to: 1 }, "passed The Dummy: turn to Alice");
+});
+
+test("after the last exam, the file turns to the certificate", () => {
+  assert.deepEqual(fileShift(passing(4), passedIds(3)), { from: 3, to: CERTIFICATE_PAGE });
+  assert.equal(shiftAnnouncement(CERTIFICATE_PAGE), "Certificate: all four exams passed");
+});
+
+test("no turn without a new pass, or when the file was not open earlier this visit", () => {
+  assert.equal(fileShift(passing(2), passedIds(2)), null, "a retry or a loss: the file stays where it opens");
+  assert.equal(fileShift(passing(2), null), null, "first look this visit: it simply opens on the next exam");
+  assert.equal(fileShift(passing(0), []), null);
 });
