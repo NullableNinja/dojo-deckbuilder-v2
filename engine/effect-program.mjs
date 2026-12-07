@@ -15,6 +15,7 @@
 export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
+import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -37,7 +38,7 @@ const NATIVE = new Set(["core.destroy", "core.draw", "core.heal", "core.gainFocu
 const NATIVE_OF = { destroySource: "core.destroy", draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
 // An operation-level nativeEffect that names that operation's own effect (a label only): "equipment.exhaust" on an
 // exhaust cost.
-const NATIVE_LABEL = { "equipment.exhaust": "exhaustSource" };
+const NATIVE_LABEL = { "equipment.exhaust": "exhaustSource", "core.choice": "choice", "combat.chooseZone": "chooseZone", "core.moveCard": "choice" };
 // A labelled choice may come wrapped: { options: [...labelled options], ...flags }. Only these flags are understood:
 //   chooser "playerController"     the card's controller chooses (the default);
 //   atomicPayment                  an option's costs are judged together when offered and paid in full (as always);
@@ -138,6 +139,9 @@ const CONDITION_FIELDS = {
   // discard pile" (the event's card, written by engine/location-compositions.mjs).
   locationEvent: ["value"],
   eventCardInDiscard: [],
+  // Learned Combos: the strike of the played Attack (1 is its first), and "after that whole Attack resolves".
+  strikeOrdinal: ["value"],
+  selectedActionFinished: ["value"],
 };
 /**
  * The scene events the game reports to the current Location (SecondPrintingGame.locationEvent). A Location effect
@@ -305,6 +309,8 @@ export function conditionsPass(run, conditions = []) {
       case "strikeRole": return ctx.role === condition.value;
       case "locationEvent": return ctx.locationEvent === condition.value;
       case "eventCardInDiscard": { const id = ctx.eventCard?.instanceId ?? ctx.eventCardId; return Boolean(id) && host.cards(run.actorId, "discard").some((card) => card.instanceId === id); }
+      case "strikeOrdinal": return compare(ctx.strike ?? 1, condition);
+      case "selectedActionFinished": return compare(Boolean(ctx.selectedActionFinished), condition);
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
       case "canNewlyApplyStatus": return host.statusStacks(subject, condition.status) === 0 && host.statusApplicable(subject, condition.status);
@@ -350,6 +356,8 @@ export function normalizeLimit(limit) {
   const max = limit.count ?? limit.max ?? 1;
   if (!Number.isInteger(max) || max < 1) return `limit count ${max}`;
   if (limit.scope === "sourceAction") return { period: "action", max, ability: "" };
+  // "Once in this action" (a Learned Combo's rider on the Attack it plays).
+  if (limit.per === "action" && limit.scope === undefined && limit.sharedBy === undefined) return { period: "action", max, ability: "" };
   const period = limit.period ?? limit.per ?? (["turn", "round"].includes(limit.scope) ? limit.scope : null);
   if (!["turn", "round"].includes(period)) return `limit period ${period ?? limit.scope}`;
   const shared = limit.sharedBy ?? (["turn", "round"].includes(limit.scope) ? null : limit.scope);
@@ -500,7 +508,7 @@ const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition",
   "escape", "affectsBonusFocus", "cancelPlay", "printedOwnTurnGainOnly", "actualAttackCardPlayOnly", "grantsZonePermission", "honorTicks",
   "refreshSharedTickCounter", "removesLaminateWithoutTear", "targetFighter"];
 // function: the card's function ("discard 1 Attack"), read like a type (starter Attacks included).
-const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus", "printedGuard", "function"];
+const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus", "printedGuard", "function", ...ACTUAL_FILTER_FIELDS];
 /** Fighter selectors and the side each one names ("either": the op's own target). */
 const FIGHTER_SELECTORS = { recordedTarget: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
 /** Actions a card can forbid for a while (restrictActions), when they expire and what lifts them early. */
@@ -566,7 +574,7 @@ const ACTION_RULES = {
   removeStatus: (op, reasons) => {
     // preserveRemainingCounter: the stacks left keep their timer (the ledger never resets it on a removal).
     // recordActualRemoved: the stacks actually removed are recorded (the interpreter always records them).
-    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount", "recordActualRemoved"]);
+    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount", "bindActualRemoved", "recordActualRemoved"]);
     if (extra.length) reasons.push(`removeStatus option ${extra.join(", ")}`);
     if (op.options?.recordActualRemoved !== undefined && op.options.recordActualRemoved !== true) reasons.push("removeStatus recordActualRemoved");
     if (op.amount !== "all" && (!Number.isInteger(op.amount) || op.amount < 1)) reasons.push("removeStatus amount");
@@ -583,7 +591,7 @@ const ACTION_RULES = {
     if (op.amount < 0 && !isFocusPayment(op)) reasons.push("gainFocus negative without payment");
     if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`);
   },
-  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
+  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "consciousOriginalSourceOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
     // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
     // mustRemainConscious: as a cost it needs more HP than it takes (as every HP cost here already does).
@@ -644,7 +652,11 @@ const ACTION_RULES = {
     // "Put 1 back on top and the rest on the bottom": exactly one kept on top, the rest to the bottom, nothing taken.
     if (op.options?.chooseTop !== undefined && (op.options.chooseTop !== 1 || op.options.choose || remainderOf(op.options.remainder).destination !== "deckBottom")) reasons.push("inspect chooseTop shape");
     const choose = op.options?.choose;
-    if (choose && (only(choose, ["max", "min", "filter", "destination", "reveal", "countsAsDraw"]).length || !["hand", undefined].includes(choose.destination) || only(choose.filter, CARD_FILTER_FIELDS).length)) reasons.push("inspect choose shape");
+    // distinctInstances: never the same card twice (a pick is always of distinct cards); distinctBy "actualCardType":
+    // at most one card of each actual type (a starter counts by its playable function).
+    if (choose && (only(choose, ["max", "min", "filter", "destination", "reveal", "countsAsDraw", "distinctInstances", "distinctBy"]).length || !["hand", undefined].includes(choose.destination) || only(choose.filter, CARD_FILTER_FIELDS).length
+      || (choose.distinctInstances !== undefined && choose.distinctInstances !== true) || (choose.distinctBy !== undefined && choose.distinctBy !== "actualCardType"))) reasons.push("inspect choose shape");
+    if (choose) reasons.push(...actualFilterReasons(choose.filter));
     const remainder = remainderOf(op.options?.remainder);
     if (!["deckBottom", "deckTop", "discard", "splitTopBottom"].includes(remainder.destination) || only(remainder.raw, ["destination", "order", "anySplit", "orderEach"]).length) reasons.push(`inspect remainder ${JSON.stringify(op.options?.remainder)}`);
     if (op.options?.reshuffle === true) reasons.push("inspect reshuffle");
@@ -659,6 +671,9 @@ const ACTION_RULES = {
     if (op.options?.revealCondition) reasons.push("repair revealCondition");
   },
   choice: (op, reasons) => {
+    // A Learned Combo's choice operations (engine/combo-programs.mjs).
+    const combo = comboChoiceReasons(op, inspectOp);
+    if (combo) { reasons.push(...combo); return; }
     if (!Array.isArray(op.options) && Array.isArray(op.options?.options)) {
       const flags = Object.keys(op.options).filter((key) => key !== "options");
       const unknown = flags.filter((key) => !CHOICE_WRAPPER_FLAGS[key] || !CHOICE_WRAPPER_FLAGS[key](op.options[key], op));
@@ -1004,7 +1019,8 @@ export function inspectProgram(printed) {
 export function inspectCardProgram(card, printed) {
   const reasons = inspectProgram(printed);
   if (!Array.isArray(printed) || !printed.length) return reasons;
-  return [...new Set([...reasons, ...unsupportedLimitKeywords(printed, card?.tags ?? [])])].sort();
+  const combo = card?.designType === "Learned Combo" ? [...learnedComboReasons(card), ...comboProgramReasons(plainProgram(printed))] : [];
+  return [...new Set([...reasons, ...combo, ...unsupportedLimitKeywords(printed, card?.tags ?? [])])].sort();
 }
 
 // ---------- Execution ----------
@@ -1012,7 +1028,8 @@ export function inspectCardProgram(card, printed) {
 const opponentId = (run) => run.host.opponentId(run.actorId);
 /** A status's canonical name ("Haste" is Rush Order), as snapshots record it. */
 const statusNameOf = (run, name) => run.host.statusName?.(name) ?? name;
-const targetId = (run, target) => target === "opponent" ? opponentId(run) : run.actorId;
+/** "Opponent": the fighter this resolution chose as its target (a Learned Combo's select), else the opponent. */
+const targetId = (run, target) => target === "opponent" ? run.bindings?.fighters?.target ?? opponentId(run) : run.actorId;
 /** Every fighter an operation lands on: each opposing active fighter for allOpponents, else the one target. */
 const targetIds = (run, target) => target === ALL_OPPONENTS ? run.host.opponentIds(run.actorId) : [targetId(run, target)];
 /** A starter card's kind comes from its stats and tags: Attack Power → Attack, Guard → Defense, the Kata and Junk tags. */
@@ -1022,10 +1039,20 @@ function starterKind(card) {
   if (Number(card.stats?.Guard) > 0) return "Defense";
   return (card.tags ?? []).find((tag) => tag === "Kata" || tag === "Junk") ?? null;
 }
+/** A card's actual type: a starter by its playable function, any other card by its printed type. */
+const actualCardType = (card) => starterKind(card) ?? card.designType ?? card.subtype;
+/** Picks in order, keeping only the first of each group when the request groups its cards (one per card type). */
+export function distinctPicks(ids, groups) {
+  if (!groups) return ids;
+  const seen = new Set();
+  return ids.filter((id) => { const group = groups[id]; if (seen.has(group)) return false; seen.add(group); return true; });
+}
 const isType = (card, type) => card.designType === type || card.subtype === type || card.cardType === type || starterKind(card) === type;
 const printedFocus = (card, fallback) => { const value = Number(card.focusValue); return Number.isFinite(value) ? value : fallback; };
 function matchesFilter(card, filter) {
   if (filter?.type && !isType(card, filter.type)) return false;
+  if (filter?.actualType && !isType(card, filter.actualType)) return false;
+  if (!matchesActualFilter(card, filter ?? {})) return false;
   if (filter?.function && !isType(card, filter.function)) return false;
   if (filter?.typeIn && !filter.typeIn.some((type) => isType(card, type))) return false;
   const focusRule = filter?.numericPrintedFocus;
@@ -1125,6 +1152,27 @@ export function activationUsable(run, program) {
     if (op.trigger !== "activate" || !conditionsPass(run, op.conditions) || !limitOpen(run, op)) return false;
     const costed = op.action === "choice" && (op.options?.handler === "paperfu.optionalCostedUse" || op.options?.resolver === "v3.optionalCostedUse" || op.options?.kind === "optionalGearUse");
     return !costed || (optionalUseOpen(run, op) && (op.options.costs ?? []).every((cost) => payable(run, cost)));
+  });
+}
+
+/**
+ * Whether a Learned Combo may be activated now (Combo policy: validate every target and mandatory payment before
+ * spending): each fighter it must choose, each Attack it must play and each mandatory cost is available, and a deck it
+ * looks at holds a card. A Combo that could not finish is never started.
+ */
+export function comboActivationReady(run, program) {
+  const ops = program.filter((op) => op.trigger === "activate");
+  const targets = run.host.targetableOpponents(run.actorId);
+  return ops.length > 0 && ops.every((op, index) => {
+    if (!conditionsPass(run, op.conditions) || !limitOpen(run, op)) return false;
+    if (isTargetSelect(op.options)) return targets.length > 0;
+    if (isBlockedAttackSelect(op.options)) return run.host.blockedAttacksThisTurn(run.actorId).length > 0;
+    // The Attack is judged as it will be played: after the Combo's own earlier removal of your Stapled, if it prints one.
+    const unstapled = ops.slice(0, index).some((earlier) => earlier.action === "removeStatus" && (earlier.target ?? "self") === "self" && earlier.status === "Stapled");
+    if (op.options?.operation === "playPhysicalAttack") return targets.some((target) => run.host.comboAttackCandidates(run, op.options.filter ?? {}, target, { ignoreStapled: unstapled }).length > 0);
+    if (["cost", "mandatoryCost"].includes(op.options?.role) || op.options?.operation === "exhaustChosenEquipmentAsCost") return payable(run, op);
+    if (op.action === "inspect") return run.host.cards(run.actorId, "deck").length > 0;
+    return true;
   });
 }
 
@@ -1280,6 +1328,48 @@ function cardResolverStep(run, task, op) {
   return true;
 }
 
+// ---------- Learned Combo choices (engine/combo-programs.mjs) ----------
+
+/** "Choose a conscious, legally targetable opposing active fighter": bound by name for what follows. */
+function selectTarget(run, task, op) {
+  const candidates = run.host.targetableOpponents(run.actorId);
+  if (!candidates.length) return null;
+  const picked = candidates.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Choose the fighter", options: candidates.map((id, index) => ({ index, label: run.host.fighterName(id) })) });
+  if (picked === PENDING) return PENDING;
+  run.bindings.fighters = { ...(run.bindings.fighters ?? {}), [op.options.bind]: candidates[picked] ?? candidates[0] };
+  return null;
+}
+
+/** Choose one of these cards, bound by name for what follows (a move of "that card"). */
+function selectCards(run, task, op, candidates) {
+  if (!candidates.length) return null;
+  const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Choose 1", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const picked = candidates.find((card) => [].concat(answer).includes(card.instanceId)) ?? candidates[0];
+  run.bindings.cards = { ...(run.bindings.cards ?? {}), [op.options.bind]: [picked.instanceId] };
+  return null;
+}
+
+/** Play one actual Attack from hand against the bound fighter; its riders change that Attack only. */
+function playPhysicalAttack(run, task, op) {
+  const options = op.options;
+  const target = run.bindings.fighters?.[options.targetBind];
+  if (target === undefined) return null;
+  const candidates = run.host.comboAttackCandidates(run, options.filter ?? {}, target);
+  if (!candidates.length) return null;
+  const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Play which Attack?", min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+  if (answer === PENDING) return PENDING;
+  const card = candidates.find((entry) => [].concat(answer).includes(entry.instanceId)) ?? candidates[0];
+  run.host.playComboAttack(run, card.instanceId, { targetId: target, zone: options.declaredZone ?? null, riders: options.program ?? [], bindings: { removedCounts: run.bindings.removedCounts ?? {}, fighters: run.bindings.fighters } });
+  return null;
+}
+
+/** "N + a count bound earlier", within its printed minimum and maximum. */
+function formulaAmount(run, options) {
+  const { base, bound } = formulaParts(options.amountFormula);
+  return Math.min(options.max, Math.max(options.min, base + (run.bindings?.removedCounts?.[bound] ?? 0)));
+}
+
 /**
  * Every printed operation the interpreter has carried out, as "catalogId|operation" (for the card trials' audit of
  * effects that never happen). Keyed by content, so an operation resumed from a saved continuation still counts.
@@ -1321,6 +1411,11 @@ function step(run, task, queue) {
     }
     case "choice": {
       if (op.options?.operation === "returnSourceToSupply") { host.returnSourceToSupply(run); break; }
+      if (isTargetSelect(op.options)) { if (selectTarget(run, task, op) === PENDING) return PENDING; break; }
+      if (isBlockedAttackSelect(op.options)) { if (selectCards(run, task, op, host.blockedAttacksThisTurn(run.actorId)) === PENDING) return PENDING; break; }
+      if (op.options?.operation === "moveCards" && op.options.bind !== undefined) { for (const id of run.bindings.cards?.[op.options.bind] ?? []) host.moveCard(run, run.actorId, id, "play", op.options.to); break; }
+      if (op.options?.operation === "playPhysicalAttack") { if (playPhysicalAttack(run, task, op) === PENDING) return PENDING; break; }
+      if (op.options?.operation === "endAttacks") { host.restrictActions(run, { actions: ["playAttack"], expires: "thisTurnEnd" }); break; }
       if (op.options?.kind === "revealHand") {
         const hand = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== run.sourceId);
         run.bindings.snapshots = { ...(run.bindings.snapshots ?? {}), [op.options.bindSnapshot]: hand.map((card) => ({ catalogId: card.catalogId, designType: card.designType, subtype: card.subtype, cardType: card.cardType, tags: card.tags, stats: card.stats })) };
@@ -1679,7 +1774,7 @@ function step(run, task, queue) {
       run.bindings.removed = { ...(run.bindings.removed ?? {}), [subject]: { ...(run.bindings.removed?.[subject] ?? {}), [op.status]: host.statusStacks(subject, op.status) } };
       const had = host.statusStacks(subject, op.status);
       host.removeStatus(run, subject, op.status, op.amount ?? "all");
-      const bound = op.options?.bindRemovedCount;
+      const bound = op.options?.bindRemovedCount ?? op.options?.bindActualRemoved;
       if (bound) run.bindings.removedCounts = { ...(run.bindings.removedCounts ?? {}), [bound]: (run.bindings.removedCounts?.[bound] ?? 0) + had - host.statusStacks(subject, op.status) };
       // "Remove X: Y" and "remove X, then Y": the follow-up needs something removed, unless it reads the bound count itself.
       if (op.then && (had > 0 || bound)) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
@@ -1687,13 +1782,14 @@ function step(run, task, queue) {
     }
     case "draw": if (op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.draw(run.actorId, amount)); else host.draw(run.actorId, amount); break;
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
-    case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false)) host.heal(run.actorId, amount); break;
+    case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false || op.options?.consciousOriginalSourceOnly)) host.heal(run.actorId, amount); break;
     case "loseHP": {
       // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
       for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount); }
       break;
     }
     case "modifyAttackPower": {
+      if (op.options?.amountFormula !== undefined) { host.modifyAttackPower(run, op, formulaAmount(run, op.options), "strike"); break; }
       if (op.duration === "nextAttackThisTurnFirstStrike") { host.modifyAttackPower(run, op, amount, "nextAttackThisTurn"); break; }
       // A Reaction's change to the Attack it answers: nothing to change outside that Attack.
       if (op.duration === "boundPendingAttackFirstStrike" && !run.ctx.attackCard) break;
@@ -1771,9 +1867,11 @@ function step(run, task, queue) {
         let picked = [];
         if (eligible.length && choose.max > 0) {
           // Taking into hand is the benefit, so an answer that cannot wait (mid-strike) takes as many as allowed.
-          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Take up to ${choose.max}`, min: Math.min(options.chooseExactlyOneIfAvailable ? 1 : choose.min ?? 0, eligible.length), max: Math.min(choose.max, eligible.length), cards: eligible.map((card) => card.instanceId), prefer: "max" });
+          const groups = choose.distinctBy ? Object.fromEntries(eligible.map((card) => [card.instanceId, actualCardType(card)])) : null;
+          const most = groups ? new Set(Object.values(groups)).size : eligible.length;
+          const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: groups ? `Take up to ${choose.max}, each of a different card type` : `Take up to ${choose.max}`, min: Math.min(options.chooseExactlyOneIfAvailable ? 1 : choose.min ?? 0, most), max: Math.min(choose.max, most), cards: eligible.map((card) => card.instanceId), prefer: "max", ...(groups ? { groups } : {}) });
           if (answer === PENDING) return PENDING;
-          picked = [].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)).slice(0, choose.max);
+          picked = distinctPicks([].concat(answer).filter((id) => eligible.some((card) => card.instanceId === id)), groups).slice(0, choose.max);
         }
         task.taken = picked;
       }

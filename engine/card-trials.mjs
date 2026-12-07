@@ -66,9 +66,11 @@ function stage(game, card) {
   game.revealLocation();
 }
 
-/** Stack copies of the card for seat 0: some in hand, some on top of the deck (a Location is staged as the scene). */
+/** Stack copies of the card for seat 0: some in hand, some on top of the deck (a Location is staged as the scene, and a
+ * Learned Combo takes seat 0's Combo slot). */
 function stack(game, card) {
   if (card.cardType === "Location") { stage(game, card); return; }
+  if (card.subtype === "Learned Combo") { game.slotLearnedCombo(0, card); return; }
   const player = game.players[0];
   for (let copy = 0; copy < COPIES_IN_HAND; copy += 1) player.hand.push(game.cardInstance(card));
   // The engine draws from the end of the deck array: that end is the top.

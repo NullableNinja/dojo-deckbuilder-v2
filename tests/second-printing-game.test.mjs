@@ -58,7 +58,7 @@ test("only cards whose whole program runs are dealt; fighters and the starter de
   const coverage = read("coverage.json");
   // The canonical starter deck stays: a redesigned starter can run without being dealt.
   const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location"].includes(card.type)).map((card) => card.catalogId).sort();
+  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...currentData.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(currentData.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => currentData.byId.has(entry.catalogId)));

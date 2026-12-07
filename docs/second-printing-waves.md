@@ -131,6 +131,25 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   scene action while above half HP. The trials stage a Location under test as the current scene. Review fix: Junk
   that a Fighter's own ability destroys (the core's "destroy the discarded Junk" choice) is a `junkDestroyed` scene
   event too, so it counts toward Basement Lost-Property Office's Scene Change.
+  Learned Combos wave 2 (2026-12-06): a Learned Combo is an equipped ultimate in its player's one **Combo slot**
+  (`SecondPrintingGame.slotLearnedCombo`), never a Market, deck, hand or discard card. Its activation is a legal action
+  (`activate-combo`) in its player's own Yell, once per controller cycle (reset at that player's Initiate), offered only
+  when its whole program could finish now: every fighter it must choose, every Attack it must play and every mandatory
+  cost is available (`comboActivationReady`). Native choices (`engine/combo-programs.mjs`, exact printed shapes only):
+  `select` a conscious, legally targetable opposing fighter (later "opponent" effects land on it) or a wholly Blocked
+  Attack still in your play area from this Yell; `moveCards` that card to the top of the deck; `playPhysicalAttack` one
+  actual Attack from hand (tag and declared-zone filters) through the normal pipeline, with riders on that Attack only
+  (+N or "N + Barrier removed" first-strike Power, Piercing, any legal zone, an on-Hit and an after-resolve effect);
+  `endAttacks`. The Combo's Attack gives its attacker no Focus. A look at the top of the deck may now take cards of
+  different card types (one per type). A Combo whose window is not its own Yell, or whose authors marked its program
+  `partial-proposed` (Block, Stock, and Barrel; Guarded Optimism), stays blocked. Five of the 16 unprogrammed Combos were
+  programmed from their printed text in `redesign/combat-v3/combo-overrides.mjs` (Bird Law, Body Shop Special, Comment
+  Period Closed, Flexible Schedule, High-Low Budget Cut; synced into `published-models.json`, awaiting the D7 review).
+  Running Combos: Bird Law, Body Shop Special, Budget Breathe Bonk, Comment Period Closed, Curriculum Vitae, Flexible
+  Schedule, High-Low Budget Cut, Low-Hanging Fruit, Lowered Expectations, Personal Space Violation, Questionable
+  Geometry, Permit and Roundhouse, Return Receipt: 465 cards. Nothing deals a Combo into a slot in a real match yet (the
+  Combo redesign decides how Combos are acquired and what Momentum costs); the trials slot the Combo under test for seat
+  0, and computer opponents use a slotted Combo whenever it is offered.
   Every dealt card passes its trial.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
@@ -183,5 +202,8 @@ wave 4). Switching to the redesigned starters is a separate decision.
   often `attack`, `afterAttack`, `strikeResult`, `block`, `defense`: strike-time effects that mark an Attack or change
   its first strike) and on their own one-card resolvers. `markEventAttack` and `eventAttackMarked` belong with those
   strike events, in a later wave.
-- **Learned Combos**: waiting on the combo redesign (Tommy and ChatGPT). 16 have no program yet.
+- **Learned Combos**: 13 of 59 run (Learned Combos wave 2), but none reaches a slot in a real match until the combo
+  redesign (Tommy and ChatGPT) decides acquisition and Momentum. 11 have no program yet. The rest wait on their
+  windows (a Reaction, a Reversal, Ascend), on choices from the hand, discard or Equipment, on replaying an Attack from
+  the play area, on repeated strikes and on their own `ultimate.v3.*` resolvers.
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

@@ -365,6 +365,9 @@ function defenderFor(game, player) {
   return targets.length ? minBy(targets, (target) => target.hp) : null;
 }
 
+/** A slotted Learned Combo (Second Printing): used whenever the engine offers it (it is offered only when it can finish). */
+const comboAction = (legal) => legal.find((action) => action.type === "activate-combo") ?? null;
+
 /** The current Location's action (Second Printing): taken while the fighter is healthy, since some cost HP. */
 const sceneAction = (player, legal) => player.hp * 2 > player.maxHp ? legal.find((action) => action.type === "use-location") ?? null : null;
 
@@ -372,6 +375,7 @@ function yellAction(game, player, legal, profile) {
   // Cashing a Bad Habit (when the engine offers it) turns a dead card into Focus.
   return legal.find((action) => action.type === "bad-habit-focus")
     ?? sceneAction(player, legal)
+    ?? comboAction(legal)
     ?? supportCardAction(game, player, legal, { afterAttacks: false })
     ?? practiceAction(game, player, legal)
     ?? attackAction(game, player, legal, profile)
