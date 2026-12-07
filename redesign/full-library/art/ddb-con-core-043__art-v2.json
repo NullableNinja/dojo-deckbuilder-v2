@@ -18,7 +18,7 @@
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-5e87552b-51f2-41fa-8b26-ccff22580996.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
   "inspection": "Pass: Independent visual review: One slate pocket pouch turns its ivory lining outward and spills charcoal paper toner grains over a rust courier envelope flap; one bounded ivory curl forms the protection bubble shape. No wearer, hand or body part is present. Both composites preserve full pouch/envelope/curl framing, crisp facets, tactile shadows and clean transparent outer space, with no ghost cloud, checkerboard, stage or imported reference props.",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
   "rawTechnicalMetadata": {
     "mode": "RGBA",

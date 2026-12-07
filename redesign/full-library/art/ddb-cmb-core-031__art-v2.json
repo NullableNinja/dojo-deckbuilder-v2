@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-031",
+  "name": "Panic Into Purpose",
+  "category": "Learned Combo",
+  "artBrief": "Alice feeds one or two crumpled worry notes into a locked tiny shredder. Fresh pages emerge beside a short protective paper wall; no brass currency tokens. Ivory/slate-teal/rust, no text.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-031__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu card artwork: Panic Into Purpose. Alice feeds one or two crumpled worry notes into a locked tiny shredder. Fresh pages emerge beside a short protective paper wall; no brass currency tokens. Ivory/slate-teal/rust, no text. Use only the indicated illustration actors ILL-ALICE, ILL-DUMMY. Supplied masters lock identity/costume/proportion; action anchor locks materials only, do not copy its props. Dummy, if present, has two ROUND punched eyes and one bent red strip mouth; it has no limbs. Each human has exactly two arms, two hands, two legs; all exposed hands have a credible thumb plus four fingers or clearly occluded natural grip, connected aligned wrist, no twisted palm. Keep the scene a single readable moment. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-8ba3c02e-03fc-4d37-81cd-105c92efaa4c.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Alice retains her approved adult face, brown skin, curled hair silhouette, white-and-iris eyes and ivory/slate/rust folded gi. Two attached forearms end in credible crumpled-note grips; native light/dark hand details show continuous wrists and plausible partially occluded digits. Locked tiny shredder, two worry notes, fresh blank pages, short protective paper wall and dummy are readable, with no brass currency. Actual light/dark composites show complete framing, crisp tactile paper/felt layers and clear isolation without ghost cloud, checkerboard or unrelated reference furniture.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json#DDB-CMB-CORE-031",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

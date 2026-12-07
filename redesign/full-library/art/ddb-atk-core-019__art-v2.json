@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-ATK-CORE-019",
+  "name": "Upward Mobility Dropkick",
+  "file": "redesign/full-library/art/ddb-atk-core-019__art-v2.png",
+  "status": "Pending independent review",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/attacks/art/019-art-v1.png",
+    "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-1e518a68-5744-4fff-85e7-be572c34d170.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove visible diffuse pale haze around ALL flying ivory sheets and physical paper impact wedges, and the empty gaps between them. Empty air must be fully transparent right up to tight antialiased object edges. Preserve every existing physical sheet, wedge and paper motion strip, original airborne Alice with both tucked fists and double kick, both shoes, her face/expression/hair/eyes, belt tails, ladder, dummy face/stack/torso/clips/stand, and original object-on-object depth shadows. No glow or bloom.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+  "references": [
+    "redesign/attacks/art/019-art-v1.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/attacks/art/019-art-v1.png",
+    "redesign/art-production/reviews/proofs-batch-02/33-DDB-ATK-CORE-019.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-019-detail.png"
+  ],
+  "repairRequest": "Preserve exact cast, material, pose and physical paper components while removing visible diffuse alpha residue outside objects. Keep raw master; separate current-design selection review remains required.",
+  "reviewFindings": {
+    "anatomy": "Alice two tucked fists, foreshortened legs and separate shoes connect plausibly for airborne double kick.",
+    "styleAndCast": "Alice remains recognizable with adult limbs and iris-white eyes, though grin is broader than master. Dummy retains round eyes/bent strip.",
+    "alpha": "HOLD: native detail shows pale diffuse alpha haze around flying sheets and impact wedges, extending beyond tight material edges.",
+    "framing": "Complete airborne actor, both shoes, ladder and dummy; flying sheets are intact."
+  },
+  "productionStatus": "Candidate saved; Pending independent review",
+  "sha256": "9f0e5884a554174d206647b1dfddb3ff99088210f8e23ecd7530aac98b22a334",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 836174,
+    "partialAlphaPixels": 734862,
+    "opaquePixels": 1492,
+    "alphaBBox": [
+      0,
+      0,
+      1434,
+      1086
+    ],
+    "visibleAlphaBBoxAt8": [
+      65,
+      11,
+      1392,
+      1067
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/attacks/art/019-art-v1.png",
+      "sha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": false,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Exact old-target comparison retains airborne Alice, two-leg double kick, guard fists, original expression, paper sheets/wedges, dummy and four-wheel step stool. Folded costume, adult scale and matte paper/felt identity remain faithful. Actual corrected light/dark panels show clear page/wedge gaps instead of the old broad diffuse residue; local object shadows remain. All actor/props are complete, with no invented limbs, significant new objects or checkerboard.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-ATK-CORE-019",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

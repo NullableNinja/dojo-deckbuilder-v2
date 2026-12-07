@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-KAT-PPR-006",
+    "anatomy": "Two arms connect through plausible shoulder/forearm overlap; mitten palms support envelope and page, with no extra floating limb.",
+    "styleAndCast": "Blank oval form, faceted gi, curled ledger pages and teal book stand retain approved cast/materials.",
+    "alpha": "Real composites are clear around breath strips and page; contact shadows stay beneath feet and stand.",
+    "framing": "Full figure, envelope, ledger tabs and stand feet fit."
+  },
+  {
+    "catalogId": "DDB-STA-CORE-001",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Crumpled paper has crisp facets, thick folded edges and restrained ochre stamps; faceted pencil and rust pocket remain tactile.",
+    "alpha": "No cloudy exterior on either composite; individual shadows follow physical paper/pencil shapes.",
+    "framing": "All crumpled sheets, pencil ends and pocket remain complete."
+  },
+  {
+    "catalogId": "DDB-STA-CORE-005",
+    "anatomy": "Two connected arms grip bellows; both knees and legs form a coherent stance; mitten hands match anonymous form.",
+    "styleAndCast": "Blank oval face, angular gi, pleated bellows and small physical bandage retain cast and paper depth.",
+    "alpha": "Clear background around single breath strip and limb gaps; small foot shadow only.",
+    "framing": "Whole form, bellows, bandage and breath strip fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-001",
+    "anatomy": "Anonymous paper hands connect to cuffed forearms; blade grip and bracing hand are plausible with intentional wrapped/occluded mitten digits.",
+    "styleAndCast": "Guillotine uses faceted card planes, rust handle and teal output tray, with local overlap shadows.",
+    "alpha": "Exterior and blade gap are clear on both actual composites; no diffuse backdrop.",
+    "framing": "Full guillotine blade, feet and tray are visible; detached forearm entries are intentional equipment-vignette framing."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-002",
+    "anatomy": "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
+    "styleAndCast": "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
+    "alpha": "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
+    "framing": "Full pointer tip, sheet, arrow, waiting red form and actor fit.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Soft white exterior blob above the practice cylinder is visible on both actual composites; native crop confirms it is outside the physical object.",
+        "repair": "Reference-preserving correction of the exterior white alpha contamination only; preserve pointer, practice sheet, arrow, actor and all existing props."
+      }
+    ]
+  }
+]
+

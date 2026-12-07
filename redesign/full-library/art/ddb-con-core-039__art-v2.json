@@ -1,0 +1,22 @@
+{
+  "catalogId": "DDB-CON-CORE-039",
+  "name": "Overbooked Protein Shake",
+  "category": "Consumable",
+  "file": "ddb-con-core-039__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-cf83f0b3-c40f-426c-bf71-d0369c62dd08.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Consumable card illustration, DDB-CON-CORE-039, Overbooked Protein Shake (metadata only, render no name).\nPrimary request: A rust shaker bottle is wedged between two separate folded-fist appointment cards. Two clean ivory cards overflow its open cap, while a small navy approval clip hangs crookedly from an overfilled side pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. This card's cast is empty: no humans, body parts, faces, eyes or characters. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nONE rust-red angular paper shaker bottle is visibly wedged between exactly TWO separate rectangular folded-fist appointment cards, one on either side. Each appointment card has its own raised gray/slate folded-paper fist motif. Exactly TWO additional CLEAN BLANK IVORY cards spill upward from the shaker's open neck/cap opening, both distinct and countable. ONE small navy approval clip hangs crookedly from a small overfilled integral folded side pocket on the bottle's paper outer sleeve. Make the cramped overbooking legible by physical crowding. The fists are embossed folded-paper motifs on their rectangular cards, not human hands or living characters. Only shaker bottle with its integral side pocket, two fist appointment cards, two blank overflowing cards and one crooked navy clip. No tray, reference folder, ruler, loose glove, hardware, brass bars, coin, stamps, text, symbols, human or background. Strong LOCAL overlaps, all objects intact within generous clear alpha margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A rust shaker bottle is wedged between two separate folded-fist appointment cards. Two clean ivory cards overflow its open cap, while a small navy approval clip hangs crookedly from an overfilled side pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "3CFCD2BFD259DF689CB042F44843A7B41D7851BE3B4A2101F785E722CE456009"
+}

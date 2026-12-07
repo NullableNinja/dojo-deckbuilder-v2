@@ -1,0 +1,653 @@
+{
+  "createdAt": "2026-12-07T21:43:50.938621+00:00",
+  "sourceInventory": "redesign/art-production/forge-poses-25/source-inventory.json",
+  "sourcesAndCanvasVerified": true,
+  "existingCounts": {
+    "alice": 20,
+    "bob": 20,
+    "form": 20,
+    "dummy": 12
+  },
+  "additionalCounts": {
+    "alice": 25,
+    "bob": 25,
+    "form": 25,
+    "dummy": 25
+  },
+  "eventualCounts": {
+    "alice": 45,
+    "bob": 45,
+    "form": 45,
+    "dummy": 37
+  },
+  "eventualTotal": 172,
+  "dedupMethod": "All72 manifest IDs/names/descriptions, four full contact sheets and actual approved individual PNGs inspected. Proposed IDs do not collide; named silhouette/joint/deformation distinctions recorded. New bitmaps are separate image_gen calls, never renamed copies or mirrored existing files.",
+  "poses": [
+    {
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge."
+    },
+    {
+      "actor": "alice",
+      "pose": "elbow-horizontal",
+      "nearestExisting": "punch-mid/block-mid",
+      "distinctBecause": "Elbow is contact point, arms are not crossed and no fist extends outward."
+    },
+    {
+      "actor": "alice",
+      "pose": "knee-strike",
+      "nearestExisting": "kick-front/hit-low",
+      "distinctBecause": "Bent knee leads deliberate strike; no extended lower-leg kick or off-balance low-hit flail."
+    },
+    {
+      "actor": "alice",
+      "pose": "hammerfist-down",
+      "nearestExisting": "uppercut",
+      "distinctBecause": "Downward strike beside hip, opposite path and silhouette to rising uppercut."
+    },
+    {
+      "actor": "alice",
+      "pose": "backfist-outward",
+      "nearestExisting": "punch-high",
+      "distinctBecause": "Bent-arm sideways arc and knuckles-back presentation instead of long straight punch."
+    },
+    {
+      "actor": "alice",
+      "pose": "hook-body",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Bent hooking arc rather than extended straight body punch."
+    },
+    {
+      "actor": "alice",
+      "pose": "knifehand-out",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Edge-on joined fingers, lateral chop and short stance distinguish from fist and palm lunge."
+    },
+    {
+      "actor": "alice",
+      "pose": "double-palm-push",
+      "nearestExisting": "lunge/block-mid",
+      "distinctBecause": "Two separated forward palms and upright compact stance, not one palm or crossed guard."
+    },
+    {
+      "actor": "alice",
+      "pose": "elbow-rising",
+      "nearestExisting": "uppercut/block-high",
+      "distinctBecause": "Elbow leads at face level while fist remains beside ear, unlike fist uppercut or horizontal forearm roof."
+    },
+    {
+      "actor": "alice",
+      "pose": "elbow-rear",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Rearward elbow contact and turned back distinguish from forward punch."
+    },
+    {
+      "actor": "alice",
+      "pose": "roundhouse-mid",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Rotated hip and instep-leading curved kick, not heel-leading straight front or side kick."
+    },
+    {
+      "actor": "alice",
+      "pose": "back-kick",
+      "nearestExisting": "kick-side",
+      "distinctBecause": "Back-facing hip line and forward torso hinge distinguish from side-on high kick."
+    },
+    {
+      "actor": "alice",
+      "pose": "shin-check",
+      "nearestExisting": "hit-low/kick-front",
+      "distinctBecause": "Controlled vertical shin shield and tight guard, no flailing or extended kick."
+    },
+    {
+      "actor": "alice",
+      "pose": "heel-drop",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Steep near-vertical raised heel, not horizontal front or side kick."
+    },
+    {
+      "actor": "alice",
+      "pose": "side-kick-chamber",
+      "nearestExisting": "kick-side/kick-front",
+      "distinctBecause": "Pre-extension tightly folded chamber is distinct from finished kicks."
+    },
+    {
+      "actor": "alice",
+      "pose": "parry-outside",
+      "nearestExisting": "block-high",
+      "distinctBecause": "Palm beside head with vertical forearm, not overhead forearm roof."
+    },
+    {
+      "actor": "alice",
+      "pose": "parry-inside",
+      "nearestExisting": "block-mid/block-low",
+      "distinctBecause": "Single open cross-body parry at ribs, not crossed fists or downward thigh block."
+    },
+    {
+      "actor": "alice",
+      "pose": "duck-weave",
+      "nearestExisting": "crouch/dodge",
+      "distinctBecause": "Forward folded lateral weave, unlike upright squat or backward lean."
+    },
+    {
+      "actor": "alice",
+      "pose": "sidestep-guard",
+      "nearestExisting": "ready/lunge",
+      "distinctBecause": "Crossed footwork and narrow stance distinguish from broad ready or advancing lunge."
+    },
+    {
+      "actor": "alice",
+      "pose": "pivot-rear-guard",
+      "nearestExisting": "ready",
+      "distinctBecause": "New rear-quarter camera/body orientation, not horizontal flip of ready."
+    },
+    {
+      "actor": "alice",
+      "pose": "shoulder-check",
+      "nearestExisting": "lunge",
+      "distinctBecause": "Shoulder leads contact with both hands retracted; no forward palm."
+    },
+    {
+      "actor": "alice",
+      "pose": "roll-tuck",
+      "nearestExisting": "fallen/recover",
+      "distinctBecause": "Tucked rolling silhouette, not extended side-lying or one-knee get-up."
+    },
+    {
+      "actor": "alice",
+      "pose": "seated-guard",
+      "nearestExisting": "fallen/focus",
+      "distinctBecause": "Upright seated asymmetric legs, unlike lying side pose or symmetrical kneeling meditation."
+    },
+    {
+      "actor": "alice",
+      "pose": "standing-salute",
+      "nearestExisting": "focus/ready",
+      "distinctBecause": "Upright feet-together salute, not kneeling focus or broad combat guard."
+    },
+    {
+      "actor": "alice",
+      "pose": "hands-on-hips",
+      "nearestExisting": "ready",
+      "distinctBecause": "Arms akimbo and relaxed torso differ from all existing guarded stances."
+    },
+    {
+      "actor": "bob",
+      "pose": "palm-heel-high",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge."
+    },
+    {
+      "actor": "bob",
+      "pose": "elbow-horizontal",
+      "nearestExisting": "punch-mid/block-mid",
+      "distinctBecause": "Elbow is contact point, arms are not crossed and no fist extends outward."
+    },
+    {
+      "actor": "bob",
+      "pose": "knee-strike",
+      "nearestExisting": "kick-front/hit-low",
+      "distinctBecause": "Bent knee leads deliberate strike; no extended lower-leg kick or off-balance low-hit flail."
+    },
+    {
+      "actor": "bob",
+      "pose": "hammerfist-down",
+      "nearestExisting": "uppercut",
+      "distinctBecause": "Downward strike beside hip, opposite path and silhouette to rising uppercut."
+    },
+    {
+      "actor": "bob",
+      "pose": "backfist-outward",
+      "nearestExisting": "punch-high",
+      "distinctBecause": "Bent-arm sideways arc and knuckles-back presentation instead of long straight punch."
+    },
+    {
+      "actor": "bob",
+      "pose": "hook-body",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Bent hooking arc rather than extended straight body punch."
+    },
+    {
+      "actor": "bob",
+      "pose": "knifehand-out",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Edge-on joined fingers, lateral chop and short stance distinguish from fist and palm lunge."
+    },
+    {
+      "actor": "bob",
+      "pose": "double-palm-push",
+      "nearestExisting": "lunge/block-mid",
+      "distinctBecause": "Two separated forward palms and upright compact stance, not one palm or crossed guard."
+    },
+    {
+      "actor": "bob",
+      "pose": "elbow-rising",
+      "nearestExisting": "uppercut/block-high",
+      "distinctBecause": "Elbow leads at face level while fist remains beside ear, unlike fist uppercut or horizontal forearm roof."
+    },
+    {
+      "actor": "bob",
+      "pose": "elbow-rear",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Rearward elbow contact and turned back distinguish from forward punch."
+    },
+    {
+      "actor": "bob",
+      "pose": "roundhouse-mid",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Rotated hip and instep-leading curved kick, not heel-leading straight front or side kick."
+    },
+    {
+      "actor": "bob",
+      "pose": "back-kick",
+      "nearestExisting": "kick-side",
+      "distinctBecause": "Back-facing hip line and forward torso hinge distinguish from side-on high kick."
+    },
+    {
+      "actor": "bob",
+      "pose": "shin-check",
+      "nearestExisting": "hit-low/kick-front",
+      "distinctBecause": "Controlled vertical shin shield and tight guard, no flailing or extended kick."
+    },
+    {
+      "actor": "bob",
+      "pose": "heel-drop",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Steep near-vertical raised heel, not horizontal front or side kick."
+    },
+    {
+      "actor": "bob",
+      "pose": "side-kick-chamber",
+      "nearestExisting": "kick-side/kick-front",
+      "distinctBecause": "Pre-extension tightly folded chamber is distinct from finished kicks."
+    },
+    {
+      "actor": "bob",
+      "pose": "parry-outside",
+      "nearestExisting": "block-high",
+      "distinctBecause": "Palm beside head with vertical forearm, not overhead forearm roof."
+    },
+    {
+      "actor": "bob",
+      "pose": "parry-inside",
+      "nearestExisting": "block-mid/block-low",
+      "distinctBecause": "Single open cross-body parry at ribs, not crossed fists or downward thigh block."
+    },
+    {
+      "actor": "bob",
+      "pose": "duck-weave",
+      "nearestExisting": "crouch/dodge",
+      "distinctBecause": "Forward folded lateral weave, unlike upright squat or backward lean."
+    },
+    {
+      "actor": "bob",
+      "pose": "sidestep-guard",
+      "nearestExisting": "ready/lunge",
+      "distinctBecause": "Crossed footwork and narrow stance distinguish from broad ready or advancing lunge."
+    },
+    {
+      "actor": "bob",
+      "pose": "pivot-rear-guard",
+      "nearestExisting": "ready",
+      "distinctBecause": "New rear-quarter camera/body orientation, not horizontal flip of ready."
+    },
+    {
+      "actor": "bob",
+      "pose": "shoulder-check",
+      "nearestExisting": "lunge",
+      "distinctBecause": "Shoulder leads contact with both hands retracted; no forward palm."
+    },
+    {
+      "actor": "bob",
+      "pose": "roll-tuck",
+      "nearestExisting": "fallen/recover",
+      "distinctBecause": "Tucked rolling silhouette, not extended side-lying or one-knee get-up."
+    },
+    {
+      "actor": "bob",
+      "pose": "seated-guard",
+      "nearestExisting": "fallen/focus",
+      "distinctBecause": "Upright seated asymmetric legs, unlike lying side pose or symmetrical kneeling meditation."
+    },
+    {
+      "actor": "bob",
+      "pose": "standing-salute",
+      "nearestExisting": "focus/ready",
+      "distinctBecause": "Upright feet-together salute, not kneeling focus or broad combat guard."
+    },
+    {
+      "actor": "bob",
+      "pose": "hands-on-hips",
+      "nearestExisting": "ready",
+      "distinctBecause": "Arms akimbo and relaxed torso differ from all existing guarded stances."
+    },
+    {
+      "actor": "form",
+      "pose": "palm-heel-high",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge."
+    },
+    {
+      "actor": "form",
+      "pose": "elbow-horizontal",
+      "nearestExisting": "punch-mid/block-mid",
+      "distinctBecause": "Elbow is contact point, arms are not crossed and no fist extends outward."
+    },
+    {
+      "actor": "form",
+      "pose": "knee-strike",
+      "nearestExisting": "kick-front/hit-low",
+      "distinctBecause": "Bent knee leads deliberate strike; no extended lower-leg kick or off-balance low-hit flail."
+    },
+    {
+      "actor": "form",
+      "pose": "hammerfist-down",
+      "nearestExisting": "uppercut",
+      "distinctBecause": "Downward strike beside hip, opposite path and silhouette to rising uppercut."
+    },
+    {
+      "actor": "form",
+      "pose": "backfist-outward",
+      "nearestExisting": "punch-high",
+      "distinctBecause": "Bent-arm sideways arc and knuckles-back presentation instead of long straight punch."
+    },
+    {
+      "actor": "form",
+      "pose": "hook-body",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Bent hooking arc rather than extended straight body punch."
+    },
+    {
+      "actor": "form",
+      "pose": "knifehand-out",
+      "nearestExisting": "punch-high/lunge",
+      "distinctBecause": "Edge-on joined fingers, lateral chop and short stance distinguish from fist and palm lunge."
+    },
+    {
+      "actor": "form",
+      "pose": "double-palm-push",
+      "nearestExisting": "lunge/block-mid",
+      "distinctBecause": "Two separated forward palms and upright compact stance, not one palm or crossed guard."
+    },
+    {
+      "actor": "form",
+      "pose": "elbow-rising",
+      "nearestExisting": "uppercut/block-high",
+      "distinctBecause": "Elbow leads at face level while fist remains beside ear, unlike fist uppercut or horizontal forearm roof."
+    },
+    {
+      "actor": "form",
+      "pose": "elbow-rear",
+      "nearestExisting": "punch-mid",
+      "distinctBecause": "Rearward elbow contact and turned back distinguish from forward punch."
+    },
+    {
+      "actor": "form",
+      "pose": "roundhouse-mid",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Rotated hip and instep-leading curved kick, not heel-leading straight front or side kick."
+    },
+    {
+      "actor": "form",
+      "pose": "back-kick",
+      "nearestExisting": "kick-side",
+      "distinctBecause": "Back-facing hip line and forward torso hinge distinguish from side-on high kick."
+    },
+    {
+      "actor": "form",
+      "pose": "shin-check",
+      "nearestExisting": "hit-low/kick-front",
+      "distinctBecause": "Controlled vertical shin shield and tight guard, no flailing or extended kick."
+    },
+    {
+      "actor": "form",
+      "pose": "heel-drop",
+      "nearestExisting": "kick-front/kick-side",
+      "distinctBecause": "Steep near-vertical raised heel, not horizontal front or side kick."
+    },
+    {
+      "actor": "form",
+      "pose": "side-kick-chamber",
+      "nearestExisting": "kick-side/kick-front",
+      "distinctBecause": "Pre-extension tightly folded chamber is distinct from finished kicks."
+    },
+    {
+      "actor": "form",
+      "pose": "parry-outside",
+      "nearestExisting": "block-high",
+      "distinctBecause": "Palm beside head with vertical forearm, not overhead forearm roof."
+    },
+    {
+      "actor": "form",
+      "pose": "parry-inside",
+      "nearestExisting": "block-mid/block-low",
+      "distinctBecause": "Single open cross-body parry at ribs, not crossed fists or downward thigh block."
+    },
+    {
+      "actor": "form",
+      "pose": "duck-weave",
+      "nearestExisting": "crouch/dodge",
+      "distinctBecause": "Forward folded lateral weave, unlike upright squat or backward lean."
+    },
+    {
+      "actor": "form",
+      "pose": "sidestep-guard",
+      "nearestExisting": "ready/lunge",
+      "distinctBecause": "Crossed footwork and narrow stance distinguish from broad ready or advancing lunge."
+    },
+    {
+      "actor": "form",
+      "pose": "pivot-rear-guard",
+      "nearestExisting": "ready",
+      "distinctBecause": "New rear-quarter camera/body orientation, not horizontal flip of ready."
+    },
+    {
+      "actor": "form",
+      "pose": "shoulder-check",
+      "nearestExisting": "lunge",
+      "distinctBecause": "Shoulder leads contact with both hands retracted; no forward palm."
+    },
+    {
+      "actor": "form",
+      "pose": "roll-tuck",
+      "nearestExisting": "fallen/recover",
+      "distinctBecause": "Tucked rolling silhouette, not extended side-lying or one-knee get-up."
+    },
+    {
+      "actor": "form",
+      "pose": "seated-guard",
+      "nearestExisting": "fallen/focus",
+      "distinctBecause": "Upright seated asymmetric legs, unlike lying side pose or symmetrical kneeling meditation."
+    },
+    {
+      "actor": "form",
+      "pose": "standing-salute",
+      "nearestExisting": "focus/ready",
+      "distinctBecause": "Upright feet-together salute, not kneeling focus or broad combat guard."
+    },
+    {
+      "actor": "form",
+      "pose": "hands-on-hips",
+      "nearestExisting": "ready",
+      "distinctBecause": "Arms akimbo and relaxed torso differ from all existing guarded stances."
+    },
+    {
+      "actor": "dummy",
+      "pose": "torsion-quarter",
+      "nearestExisting": "hit-mid",
+      "distinctBecause": "New axial twisting reaction, not frontal concave dent."
+    },
+    {
+      "actor": "dummy",
+      "pose": "accordion-extended",
+      "nearestExisting": "recover",
+      "distinctBecause": "Vertical extension without S-bent post or tipped base."
+    },
+    {
+      "actor": "dummy",
+      "pose": "lateral-shear",
+      "nearestExisting": "bent-back",
+      "distinctBecause": "Torso shear rather than whole post bow/tilt."
+    },
+    {
+      "actor": "dummy",
+      "pose": "uniform-squash",
+      "nearestExisting": "crumpled/block-mid",
+      "distinctBecause": "Uniform vertical compression, not uneven crumpling or one flat guard panel."
+    },
+    {
+      "actor": "dummy",
+      "pose": "upper-zigzag",
+      "nearestExisting": "hit-high",
+      "distinctBecause": "New upper-torso Z deformation; head does not simply jolt backward."
+    },
+    {
+      "actor": "dummy",
+      "pose": "lower-zigzag",
+      "nearestExisting": "hit-low",
+      "distinctBecause": "Local angular lower-body shear, not upward lower-fold compression with tilted post."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-nod",
+      "nearestExisting": "bent-forward",
+      "distinctBecause": "Head-only hinge instead of whole dummy bow."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-roll-tilt",
+      "nearestExisting": "hit-high",
+      "distinctBecause": "Lateral head roll, not backward pitch of high-impact pose."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-corner-buckle",
+      "nearestExisting": "crumpled",
+      "distinctBecause": "Localized head-corner fold rather than torso wrinkling."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-sheets-fan",
+      "nearestExisting": "hit-high",
+      "distinctBecause": "Distinct radial sheet fan without backward whole-head jolt."
+    },
+    {
+      "actor": "dummy",
+      "pose": "torso-corkscrew",
+      "nearestExisting": "hit-mid",
+      "distinctBecause": "Progressive spiral compression, not single concave mid dent."
+    },
+    {
+      "actor": "dummy",
+      "pose": "torso-v-fold",
+      "nearestExisting": "hit-mid",
+      "distinctBecause": "Large hinged V silhouette, not narrow waist dent."
+    },
+    {
+      "actor": "dummy",
+      "pose": "base-corner-rock",
+      "nearestExisting": "recover",
+      "distinctBecause": "Rigid intact assembly balancing on corner, not springing S-post."
+    },
+    {
+      "actor": "dummy",
+      "pose": "rebound-overshoot",
+      "nearestExisting": "recover",
+      "distinctBecause": "Flat-base overshoot and extended torso, unlike half-rise with lifted base edge."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fallen-face-up",
+      "nearestExisting": "fallen",
+      "distinctBecause": "Different axial rotation with face-up broad head instead of side-resting profile; not merely mirrored."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fallen-face-down-quarter",
+      "nearestExisting": "fallen",
+      "distinctBecause": "Front-quarter rolling orientation and raised base, not mirrored side topple."
+    },
+    {
+      "actor": "dummy",
+      "pose": "diagonal-tip",
+      "nearestExisting": "bent-back",
+      "distinctBecause": "Rigid diagonal whole-body tipping versus post bending; base itself tilted."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fold-over-base",
+      "nearestExisting": "bent-forward",
+      "distinctBecause": "Deep C-fold bringing body near base, not shallow forward bow."
+    },
+    {
+      "actor": "dummy",
+      "pose": "hourglass-pleats",
+      "nearestExisting": "hit-mid",
+      "distinctBecause": "Symmetrical two-sided flare and pinch, unlike one-sided concave dent."
+    },
+    {
+      "actor": "dummy",
+      "pose": "lower-pleat-fan",
+      "nearestExisting": "block-low",
+      "distinctBecause": "Radial multi-fold fan rather than single downward protective flap."
+    },
+    {
+      "actor": "dummy",
+      "pose": "upper-pleat-slump",
+      "nearestExisting": "crumpled",
+      "distinctBecause": "Single upper fold collapse rather than global wrinkles."
+    },
+    {
+      "actor": "dummy",
+      "pose": "folded-flat-sprawl",
+      "nearestExisting": "fallen",
+      "distinctBecause": "Articulated zigzag sprawl, not straight horizontal topple."
+    },
+    {
+      "actor": "dummy",
+      "pose": "recovery-accordion-push",
+      "nearestExisting": "recover",
+      "distinctBecause": "Recovery driven by lower accordion unfolding, not S-post spring."
+    },
+    {
+      "actor": "dummy",
+      "pose": "split-compression",
+      "nearestExisting": "hit-low",
+      "distinctBecause": "Opposite upper/lower expansion contrast, not lower impact compression."
+    },
+    {
+      "actor": "dummy",
+      "pose": "edge-on-recoil",
+      "nearestExisting": "ready",
+      "distinctBecause": "Distinct narrow axial recoil orientation, not frontal ready or horizontal mirror."
+    }
+  ],
+  "pilotJobs": [
+    "ILL-ALICE--palm-heel-high",
+    "ILL-ALICE--elbow-horizontal",
+    "ILL-ALICE--knee-strike",
+    "ILL-BOB--palm-heel-high",
+    "ILL-BOB--elbow-horizontal",
+    "ILL-BOB--knee-strike",
+    "ILL-FORM--palm-heel-high",
+    "ILL-FORM--elbow-horizontal",
+    "ILL-FORM--knee-strike",
+    "ILL-DUMMY--torsion-quarter",
+    "ILL-DUMMY--accordion-extended",
+    "ILL-DUMMY--lateral-shear"
+  ],
+  "generationGate": {
+    "firstBatch": "first3 new poses per actor (12 total)",
+    "remaining88": "Do not generate until pilot consistency review returns; no self-approval."
+  },
+  "writeScope": "Only own forge-poses-25 raws, sidecars, plan/inventory/jobs proposal/progress. No global jobs/manifests/exports/runtime/Git.",
+  "bobReferences": {
+    "generation": [
+      "app/assets/forge/actors/bob/punch-high.png",
+      "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+    ],
+    "directQaOnly": "redesign/attacks/art/002-art-v1.png"
+  }
+}

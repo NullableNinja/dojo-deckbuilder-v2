@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-013",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Ivory cushion has restrained felt softness, navy folded corners and an angular teal pocket/tray with a blue card.",
+    "alpha": "Real light/dark composites are clean around all corners; soft shading remains inside cushion and pocket.",
+    "framing": "Entire cushion and corner caps are contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-015",
+    "anatomy": "Anonymous form's kick, supporting leg, fists and elbow hinges are connected; strapped foot guards wrap feet coherently.",
+    "styleAndCast": "Blank oval head, angular gi and round punched-eye dummy match masters; breath cues are bounded physical paper strips.",
+    "alpha": "Clear space surrounds breath strips, kick and stand; localized shoe/base shadows only.",
+    "framing": "Complete form, guard straps, ribbon and target have outer margins."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-016",
+    "anatomy": "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
+    "styleAndCast": "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
+    "alpha": "Open exterior and arrow gaps remain clean on both real composites.",
+    "framing": "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary.",
+    "issues": [
+      {
+        "type": "framing",
+        "finding": "Lower curved rims of both guard openings are sliced at the native bottom edge; equipment lacks transparent breathing room. Native bottom-detail proof preserved separately.",
+        "repair": "Preserve grips, armor and arrow; extend/reframe narrowly to contain the complete lower guard rims with clear transparent margins. Intentional arm entry may remain."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-018",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Nested faceted helmets have corrugated paper edges, layered straps and muted ivory/navy/teal; no plastic-like rendering.",
+    "alpha": "Background shows correctly through lower strap openings; exterior is clear with no stage/haze.",
+    "framing": "Whole helmet cluster, inset small helmet and bottom chin buckle are contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-020",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Faceted helmet, paper shield visor, small card tray and brass pivots share approved layered tactile materials.",
+    "alpha": "Actual backgrounds remain clean around helmet, stack and straps; visor shading is confined to physical frame.",
+    "framing": "All helmet curves, buckle, visor and tray fit with visible outer margins."
+  }
+]
+

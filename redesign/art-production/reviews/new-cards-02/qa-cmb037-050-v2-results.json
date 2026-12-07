@@ -1,14 +1,14 @@
 {
   "reviewer": "independent visual reviewer02",
   "batch": "qa-cmb037-050-v2",
-  "updatedAt": "2026-12-07T21:09:24.781888+00:00",
-  "reviewComplete": false,
+  "updatedAt": "2026-12-07T21:26:49.594725+00:00",
+  "reviewComplete": true,
   "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
   "summary": {
-    "reviewed": 1,
-    "pass": 1,
+    "reviewed": 10,
+    "pass": 10,
     "hold": 0,
-    "pending": 9
+    "pending": 0
   },
   "results": [
     {
@@ -90,64 +90,659 @@
         }
       },
       "inspectionBasis": "Opened target light/dark pair, direct old002/old007/target full-scene comparison on both themes, both normalized face/hair details and both native hand details. Old approved card scenes are primary; no approval from master or metadata."
-    }
-  ],
-  "pending": [
+    },
     {
       "catalogId": "DDB-CMB-CORE-037",
+      "name": "Questionable Geometry",
       "file": "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+      "filename": "ddb-cmb-core-037__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "abe610cfd36d80b1d4426fcc2b42f4f19cf01cd5ae21e4094d34df68bda181e7",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.541349+00:00",
+      "findings": [
+        "Faceless anonymous form retains blank oval head, angular ivory/gray paper body, simple mitten hands and connected two-arm/two-leg construction matching its opened master. Crooked unmarked protractor and one lifted attack-shaped sheet read as physical paper props beside the correctly faced dummy.",
+        "Both actual composites show fully framed figure/protractor/sheet/dummy, crisp matte paper layers and clean outer transparency, without new human eyes, cloud/checkerboard, writing or unrelated props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 886942,
+        "partialAlphaPixels": 684185,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1444,
+            1086
+          ],
+          "8": [
+            80,
+            19,
+            1324,
+            1068
+          ],
+          "32": [
+            81,
+            19,
+            1324,
+            1067
+          ],
+          "128": [
+            81,
+            20,
+            1323,
+            1067
+          ],
+          "255": [
+            82,
+            25,
+            1322,
+            1064
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-038",
+      "name": "Permit and Roundhouse",
       "file": "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+      "filename": "ddb-cmb-core-038__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "c66a8661c88e8440c4290c64c89c0b8add832e7970211bcc2c8dddc0969e7f26",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.550747+00:00",
+      "findings": [
+        "Alice retains adult identity, white/iris eyes, brown skin, curly updo and folded ivory/slate/rust costume. Exactly two connected legs form the roundhouse, with two plausible permit/clip grips; the lower forearm is reasonably occluded behind the held paper.",
+        "Stamp-shaped strike cue, blank permit and dummy are physical papercraft. Both actual composites show complete framing, restrained material and clear outer alpha, with no duplicate anatomy, stray reference props, cloud/checkerboard or writing."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 893495,
+        "partialAlphaPixels": 677546,
+        "alphaBBoxes": {
+          "1": [
+            19,
+            24,
+            1416,
+            1077
+          ],
+          "8": [
+            32,
+            27,
+            1393,
+            1075
+          ],
+          "32": [
+            33,
+            27,
+            1393,
+            1075
+          ],
+          "128": [
+            33,
+            28,
+            1392,
+            1074
+          ],
+          "255": [
+            35,
+            29,
+            1387,
+            1073
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-039",
+      "name": "Return Receipt",
       "file": "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+      "filename": "ddb-cmb-core-039__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "48afab1365d67860df45c01cd7a6cb5481a1b3ff26be764811587ef150185593",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.558508+00:00",
+      "findings": [
+        "Two protective paper folders, blank envelope, fresh page/deck layers and one compact mail chute form a coherent office-paper still life. Paper grain, crisp cut edges and slate/rust/ivory depth match the approved material reference.",
+        "Both actual composites show complete prop framing and clear isolation, with no human cast, currency, writing, ghost cloud/checkerboard or broad display stage."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 915337,
+        "partialAlphaPixels": 656782,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1386,
+            1054
+          ],
+          "8": [
+            168,
+            36,
+            1380,
+            1027
+          ],
+          "32": [
+            168,
+            38,
+            1380,
+            1027
+          ],
+          "128": [
+            169,
+            39,
+            1379,
+            1026
+          ],
+          "255": [
+            183,
+            40,
+            1378,
+            1017
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-041",
+      "name": "Shell Company",
       "file": "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+      "filename": "ddb-cmb-core-041__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "932681cd22471874122f961bb430ad7a29a99cf368e8fea58e6ddbfdd079c3ce",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.569511+00:00",
+      "findings": [
+        "Two blue folder office facades occupy the holding-company box and separate discard tray; one unfolds toward the explicitly requested empty hand-shaped desk stand. The stand is rigid rust paper equipment, not a detached flesh hand.",
+        "Both actual composites preserve fully framed architectural/folder/stand shapes, muted layered paper/felt material and clear outer space, with no added human cast, haze/checkerboard, logos or writing."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 560788,
+        "partialAlphaPixels": 1010220,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            47,
+            115,
+            1409,
+            1067
+          ],
+          "32": [
+            47,
+            115,
+            1407,
+            1067
+          ],
+          "128": [
+            48,
+            116,
+            1407,
+            1067
+          ],
+          "255": [
+            49,
+            117,
+            1402,
+            1062
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-044",
+      "name": "Swan Song",
       "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+      "filename": "ddb-cmb-core-044__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "0ccf06f18c4878ccee27c8c268a47271dc93347a01deebbcf44b8144c2933245",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.579169+00:00",
+      "findings": [
+        "Alice retains adult face/hair/white-iris eyes and ivory/slate/rust costume, exactly two connected arms/legs and natural guard wrists. Her high kick is linked by a bounded swan-shaped physical paper arc; no duplicated limb is drawn.",
+        "Desk, little blue-paper pond, folded swan, closed envelope box and dummy are coherent requested scene props. Both actual composites are fully framed with tactile angular folds and clean alpha, without ghost cloud/checkerboard or unrelated reference props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1447,
+          1087
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 598373,
+        "partialAlphaPixels": 972884,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1433,
+            1087
+          ],
+          "8": [
+            40,
+            19,
+            1423,
+            1069
+          ],
+          "32": [
+            40,
+            19,
+            1423,
+            1069
+          ],
+          "128": [
+            40,
+            20,
+            1423,
+            1068
+          ],
+          "255": [
+            48,
+            33,
+            1409,
+            1067
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-046",
+      "name": "The Full Tax Audit",
       "file": "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+      "filename": "ddb-cmb-core-046__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "e407228f4247a569e175d06f276796699a0f3454903eecb421bcba7945676754",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.590353+00:00",
+      "findings": [
+        "Three receipt spindles at distinct heights, two sharply folded receipts, one brass disc in a cashier tray and one booklet beneath the deck are readable on the small navy audit desk. Muted tactile cardstock/felt geometry remains consistent.",
+        "Both actual composites show complete spindle/desk/paper framing and clear isolation. Blank lower-shelf filing layers are minor audit-desk staging, not a separate contaminating organizer; no writing, human cast, haze/checkerboard or decorative stage."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 616936,
+        "partialAlphaPixels": 954195,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1420,
+            1086
+          ],
+          "8": [
+            54,
+            15,
+            1386,
+            1074
+          ],
+          "32": [
+            56,
+            15,
+            1386,
+            1074
+          ],
+          "128": [
+            57,
+            16,
+            1386,
+            1073
+          ],
+          "255": [
+            58,
+            17,
+            1385,
+            1071
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-047",
+      "name": "Three Breaths, One Regret",
       "file": "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+      "filename": "ddb-cmb-core-047__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "523fe6719264abfbfc1cfe07e901e4ce1031321afffb9e9cb7688f25863bebd6",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.598737+00:00",
+      "findings": [
+        "Faceless form retains blank oval head, simple paper mitts and connected angular limbs. Fan, crossed blocked envelope, red attack sheet, sealed pending envelope and the long physical ivory ribbon make the three stations readable beside the correct dummy.",
+        "Both actual composites preserve full framing and matte cut-paper/felt identity. Ribbon/breath strips have physical bounded edges; no added human face, disconnected limb, diffuse haze/checkerboard, text or unrelated props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 833600,
+        "partialAlphaPixels": 737043,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1070
+          ],
+          "8": [
+            42,
+            84,
+            1431,
+            1051
+          ],
+          "32": [
+            43,
+            84,
+            1418,
+            1047
+          ],
+          "128": [
+            43,
+            85,
+            1413,
+            1043
+          ],
+          "255": [
+            48,
+            90,
+            1412,
+            1037
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-048",
+      "name": "Three Forms, No Refunds",
       "file": "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+      "filename": "ddb-cmb-core-048__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "414a99e74cf113a5ca8a3dda4ac846619385e530118eaf7ddddcd746e0404590",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.605997+00:00",
+      "findings": [
+        "Compact stepped filing cabinet contains blank upper/lower curled sheets under deck layers and a sealed middle envelope. Muted rust/navy/teal/ivory cardstock planes and material depth match the reference.",
+        "Both actual composites show complete cabinet/feet/folder edges, although vertical margins are close; no actual physical crop is visible. Drawer staging is not a style defect. Clear outer transparency, no cloud/checkerboard, cast, writing or significant unintended props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 695575,
+        "partialAlphaPixels": 875699,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1378,
+            1086
+          ],
+          "8": [
+            187,
+            6,
+            1205,
+            1086
+          ],
+          "32": [
+            188,
+            6,
+            1196,
+            1085
+          ],
+          "128": [
+            188,
+            6,
+            1195,
+            1080
+          ],
+          "255": [
+            193,
+            10,
+            1194,
+            1069
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     },
     {
       "catalogId": "DDB-CMB-CORE-050",
+      "name": "Three-Piece, No Biscuit",
       "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+      "filename": "ddb-cmb-core-050__art-v2.png",
       "version": 2,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "60278d8a3cef7c81d4aa9d756d185c26391ccc0c6faa521d5e2a7ad1e79e4bfd",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:14:19.614229+00:00",
+      "findings": [
+        "Three explicitly linked anonymous-form poses retain blank heads, simple mitten hands and coherent two-arm/two-leg constructions per pose; the final folded boot sleeve contacts the correctly faced dummy. Tray compartments, two hand-strike envelopes and combined sleeve remain physical paper props.",
+        "Both actual composites and native left/right edge crops confirm complete outer elbow/mitten and dummy sheet/base contours, with narrow horizontal margins but no actual crop. Muted angular material and clear alpha remain; no extra human eyes, cloud/checkerboard, writing or unrelated stage."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-pair.png",
+        "nativeFrameEdgesLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB050-v2-native-frame-edges-light.png",
+        "nativeFrameEdgesDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB050-v2-native-frame-edges-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 829533,
+        "partialAlphaPixels": 741539,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            4,
+            159,
+            1447,
+            977
+          ],
+          "32": [
+            6,
+            165,
+            1446,
+            972
+          ],
+          "128": [
+            6,
+            173,
+            1446,
+            962
+          ],
+          "255": [
+            24,
+            174,
+            1438,
+            956
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
     }
   ],
+  "pending": [],
   "blockers": [],
   "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
 }

@@ -18,7 +18,7 @@
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b96eb29f-6eb7-47ff-bd15-d1fc300e9a61.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
   "inspection": "Pass: Independent visual review: One dark teal seaweed-paper strip peels a sharp ivory seam off a clearly hollow manila practice sleeve; a second ivory band remains on the sleeve and exactly two chunky brass tokens descend into the small rust dish. No actual limb appears inside the sleeve. Both composites preserve full sleeve mouth, strip/dish/token boundaries and appropriate matte papercraft depth with clear outer transparency and no ghost cloud, checkerboard, stage or unrelated props.",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
   "rawTechnicalMetadata": {
     "mode": "RGBA",

@@ -1,0 +1,33 @@
+{
+  "catalogId": "DDB-RIT-CORE-003",
+  "name": "Dojo Folding Mat",
+  "category": "Reaction Item",
+  "file": "ddb-rit-core-003__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bdcf46d3-dc64-4f75-b29d-04cdfa959838.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Bob's sheet pinch and stabilizing mat hand have continuous forearms and neutral wrists; hidden grip digits are plausibly occluded by sheet/mat. Adult crouch joints/shoes coherent. Compared directly to old002/007, angled cheek/chin, swept layered hair, white/iris eyes, broad adult shoulders and faceted rust/navy costume persist. Clear negative air around low mat, sheet corners and figure; mat openings reveal true background and local fold shadows. Full hair, both hands, all shoes, low folded mat and sheets complete with margins. Muted teal mat is a physical requested object, not a broad display stage; ivory/teal/rust/navy relief reads on both themes.",
+  "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-003, Dojo Folding Mat; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.\nScene specifics: Bob crouches beside ONE low folded teal practice mat, not a broad stage. Exactly TWO blank ivory practice forms are tucked into TWO SEPARATE mat folds, both visible; exactly ONE further usable blank form remains outside. Show Bob's connected arms with neutral wrists: one hand inserts the second form, the other steadies the mat, or remains naturally hidden. Preserve master's face and outfit; full figure comfortably in frame. Only Bob, mat and three forms, no extra papers, ruler, trays or folders.\nCast in this new scene: BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "referenceRoles": {
+    "redesign/attacks/art/002-art-v1.png": "PRIMARY old approved Bob CARD SCENE style reference; dominant face, physique, scale, hair, hand size and paper folds.",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png": "PRIMARY old approved Bob CARD SCENE style reference; dominant face, physique, scale, hair, hand size and paper folds.",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Supporting paper/felt material reference only; unrelated props excluded.",
+    "redesign/prototype/art/cast/bob-master-v1.png": "SUPPORTING cast identity/anatomy only; Bob master never overrides old approved scenes."
+  },
+  "artBrief": "Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.",
+  "artCastIds": [
+    "ILL-BOB"
+  ],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "55B805F76749127D364FC8BA46C02C855C1F60DF8A749450273C7FB658C4789E",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-003__art-v2--55b805f76749-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-RIT-CORE-003",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

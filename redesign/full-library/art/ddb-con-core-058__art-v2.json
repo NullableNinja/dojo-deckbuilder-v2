@@ -1,0 +1,15 @@
+{
+  "catalogId": "DDB-CON-CORE-058",
+  "name": "Warranty-Approved Ice Pop",
+  "category": "Consumable",
+  "artBrief": "An absurd ivory ice pop in an opened blank manila warranty wrapper cools one bent navy binder-clip hinge; a tiny paper puddle stays on a felt repair mat. No labels, gauge, digits or human hands. Tactile cut paper, clean silhouettes, heavy soft shadows.",
+  "file": "ddb-con-core-058__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu illustration for Warranty-Approved Ice Pop. Props only. An absurd ivory ice pop in an opened blank manila warranty wrapper cools one bent navy binder-clip hinge; a tiny paper puddle stays on a felt repair mat. No labels, gauge, digits or human hands. Tactile cut paper, clean silhouettes, heavy soft shadows. Reference is MATERIAL/PALETTE ONLY: do not copy filing organizer, ruler, reference folder or training glove unless explicitly described here. No actual human limbs. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-69d68ccf-9367-453f-a057-9e96c6fc83b5.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

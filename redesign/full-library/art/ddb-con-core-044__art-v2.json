@@ -18,7 +18,7 @@
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-d6c2857a-1f6f-40dd-8468-4ac30ed9d75b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
   "inspection": "Pass: Independent visual review: One navy pocket thermos releases exactly two thick brass paper curls toward a blank ivory meditation fan; one rust cap lies separately with a smooth blank approval slip emerging. The curls are bounded paper rather than smoke. Both composites show consistent angular paper/felt geometry, complete fan/cap/slip edges and clear negative space; no human cast, writing, backdrop or unrelated filing props.",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
   "rawTechnicalMetadata": {
     "mode": "RGBA",

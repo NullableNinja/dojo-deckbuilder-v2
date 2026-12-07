@@ -1,0 +1,193 @@
+# Prompt: rewrite the Dojo Deckbuilder cards to the shared standard
+
+Copy everything below the line into ChatGPT (one message). It is self-contained. Attach the card list you want rewritten
+(for example `content/editions/second-printing/cards.json`, or a family of it) when you send it.
+
+---
+
+You are the Lead Systems Architect for **Dojo Deckbuilder (Paper-Fu)**, a deckbuilding card game where office-supply
+martial artists fight across High, Mid and Low zones. The Lead Software Engineer (Claude) builds the engine; you own card
+design and balance. We are rewriting the cards so that **every card is assembled from one small shared vocabulary**,
+which the engine can run without per-card code. The standard you must follow is below, then your task.
+
+## The standard
+
+From the Lead Software Engineer, for ChatGPT and Tommy. These are the rules that would let every card be built,
+tested and balanced by the engine without per-card code. They come from implementing the Second Printing: of its 646
+cards, 230 run today and 359 are still blocked, and almost all of the blocking comes from how the effects were written,
+not from the game being hard.
+
+## 1. What went wrong last time, in numbers
+
+- The Second Printing's effect programs use **188 custom resolvers; 160 of them are used by exactly one card.** Each
+  needs its own engine code and its own test. That is why wiring cards took weeks.
+- Many effects describe things the game does not track cleanly ("copy the base power and zone of an earlier Attack",
+  "the first time each turn", "a card that was revealed earlier"), or point at a specific card (one program excludes
+  its own catalog ID by name).
+- Rules text and the effect program were written separately, so they can disagree, and a disagreement blocks the card
+  until someone rules on it.
+
+The fix is not "simpler cards". It is a **small shared vocabulary**: every card is put together from the same pieces,
+like the Card Forge already does.
+
+## 2. The card contract: every card is trigger + condition + effects
+
+Write every card as data first, then generate (or at least check) the rules text from the data:
+
+```json
+{
+  "name": "Courtesy-Counter Knee",
+  "type": "Attack", "zone": "Low", "cost": 4, "power": 3,
+  "abilities": [
+    { "when": "onHit", "if": [{ "is": "targetHasStatus", "status": "Wet Floor" }],
+      "do": [{ "verb": "draw", "amount": 1 }, { "verb": "applyStatus", "status": "Crumpled", "amount": 1, "target": "opponent" }],
+      "limit": "oncePerTurn" }
+  ],
+  "text": "On hit: if they are on a Wet Floor, draw 1 and give them 1 Crumpled."
+}
+```
+
+- **One card, at most two abilities; one ability, at most two effects.** Rare and Legendary cards may go to three.
+- **The program is the source of truth.** The printed text describes the program; if the two disagree, the program wins
+  and the text is fixed.
+- **Never mention a card by name or ID** in an effect. Refer to a type, a tag, a zone, a stat or a status instead.
+
+## 3. Closed lists (anything else needs the owner's approval first)
+
+Pick only from these lists. A new entry is fine, but it is added to the list once and then reused by many cards, never
+invented for one card.
+
+**Triggers (when):** `onPlay` (as you play it), `onHit`, `onBlock`, `afterStrike` (after the Attack resolves, hit or
+blocked), `startOfYell`, `onHide` (end of your turn), `reaction` (in the Reaction window, on the opponent's turn),
+`onEquip`, `whileEquipped` (a constant bonus), `onKO`.
+
+**Conditions (if), each a simple check of the current state:** this turn's Attack count (`attacksThisTurn ≥ n`), zone
+of this Attack, target has / you have a status (and how many stacks), HP at or below n or half, hand size ≥ / ≤ n,
+you have Equipment of a kind, your Belt is at least a colour, it is your first Attack this turn. Nothing that needs a
+history further back than this turn, and nothing that looks at hidden cards.
+
+**Effects (do):** `draw n`, `discard n` (you choose / they choose), `gainFocus n`, `heal n`, `dealDamage n` (direct, not
+combat), `modifyAttackPower ±n` (this strike / next Attack), `modifyGuard ±n` (this strike / until your next turn),
+`applyStatus name n` / `removeStatus name n`, `searchDeck type` (top n cards, take 1, rest to bottom), `returnFromDiscard
+type`, `exhaust` / `ready` Equipment, `destroy` Equipment, `changeZone`, `gainSpeed n`, `chooseOne [effect, effect]`.
+
+**Targets:** `self`, `opponent`, `attacker`, `defender`, `allOpponents` (Free-for-All), `chosenOpponent`.
+
+**Durations:** `thisStrike`, `thisTurn`, `untilYourNextTurn`, `thisRound`, `whileEquipped`.
+
+**Limits:** `oncePerTurn`, `oncePerRound`, `oncePerGame`, or none.
+
+**Statuses:** only the ten that exist (Ink Blot, Scorch, Laminate, Stapled, Denied, Paper Cut, Wet Floor, Barrier,
+Rush Order, Crumpled), with their caps. Define a status once; a card only says "give 2 Paper Cut".
+
+## 4. Things to avoid (each one cost us days)
+
+1. **Choices in the middle of a strike.** A decision while damage resolves cannot wait for a player, so the engine has
+   to guess. Put choices on play ("as you play this, choose one") or in the Reaction window.
+2. **Memory.** "If you played a Kata earlier this turn" is fine (this turn); "the last Attack you were hit by",
+   "the first card you bought this game", "an Attack that was blocked before" are not.
+3. **Replacement effects** ("if you would take damage, instead…") and effects that change the rules of other cards.
+4. **Copying** another card's numbers or text ("copy the base power of an earlier Attack").
+5. **Undefined words.** "Unarmed", "basic", "weak", "big": if a word decides an effect, it must be a defined tag or stat.
+6. **Order puzzles between simultaneous triggers.** If two things happen "at the start of your Yell", the card must not
+   depend on which one goes first.
+7. **Counting across zones** ("for each card in your discard pile and hand") and hidden-information checks ("if the top
+   card of their deck is an Attack").
+8. **Loops.** Any "draw / gain Focus / ready" effect that could feed itself needs a once-per-turn limit.
+9. **Effects only a person can value.** The computer opponents must be able to judge a card. "Look at their hand and
+   name a card" is hard to bot; "they discard 1 at random" is not.
+
+## 5. Balance: a price list, not a feeling
+
+Cost every card with one formula, the way the Card Forge does, and publish the table so every card is checked:
+
+**Cost = base + stat + zone + Σ(effect price × amount)**, rounded up.
+
+| Piece | Price (Focus) | Notes |
+|---|---|---|
+| Base, Attack or Defense | 1 | |
+| Base, Kata | 2 | no stat, at least one effect |
+| Attack Power / Guard | 1 per point | today's printed average: power ≈ cost ÷ 2 + 0.5 (cost 3 → 2, 4 → 2.6, 5 → 3.0, 6 → 3.4, 7 → 4.1) |
+| Any zone | +0.5 | |
+| Draw 1 | 1 | |
+| Gain 1 Focus | 0.5 | |
+| +1 power on your next Attack | 0.5 | |
+| Counter damage 1 | 1 | |
+| Heal 1 | 0.5 | |
+| Status stack | 1 (Scorch 1.5, Laminate 2, Rush Order 1.5) | |
+| Condition attached | × 0.6 to 0.8 of the effect | the harder to meet, the cheaper |
+| Once-per-turn limit on an engine piece | free, but required | |
+
+Ranges that keep matches readable:
+
+- **Fighter HP 25.** A single card should not deal more than **8** damage, and a whole turn should rarely pass **12**
+  (about half of a fighter). Today's matches last about 6 rounds; aim to keep that.
+- **Power 1–5, Guard 1–5, cost 1–9.** Power above 5 only on Legendary cards with a real cost.
+- **Card advantage is the strongest thing in the game.** Keep "draw" at 1–2 and never unconditional on a cheap card.
+- **Each family has a job.** Attacks deal damage; Defenses prevent it and punish; Katas set up the next Attack;
+  Equipment is a lasting edge; Consumables are one-shot swings; Reactions answer on the opponent's turn. A card that
+  does another family's job should pay extra.
+- **Complexity budget:** about 60% of a set is "one ability, one effect", 30% two, 10% the showpieces. New players meet
+  the simple ones first (starter decks, Market rarity).
+
+## 6. How we will check each card (please write with this in mind)
+
+- Every card is played automatically in seeded full matches (the card trials). A card **passes** when it is played,
+  its effect is seen to happen, and nothing breaks.
+- The balance report (`npm run balance`, `docs/BALANCE.md`) shows fighter win rates; the same report can show card win
+  rates once the set is written. Outliers outside 40–60% get looked at.
+- So: every effect must change something visible (HP, a card moving, a status, a number). "Gain the initiative of
+  intent" cannot be tested; "gain 1 Speed this round" can.
+
+## 7. What to hand back
+
+For each card: the JSON above (name, type, subtype, zone, cost, stats, abilities, text, flavor), using only the lists in
+section 3, priced by section 5. Add a short list of any new verb, condition or status you want, with a one-line
+definition, so it can be built once for every card that uses it. If a card cannot be expressed with the lists, flag it
+rather than inventing a one-off; that is the conversation we want to have before it is printed.
+
+
+## Your task
+
+Rewrite the attached cards to the standard, one family at a time (Attacks, Defenses, Katas, Weapons, Defense Equipment,
+Gear, Consumables, Reaction Items), in batches of about 25 cards.
+
+For every card:
+1. **Keep its catalog ID, name and concept** (the joke and the fantasy). Flavor text may stay. Change the mechanics so
+   they use only the lists in section 3 of the standard.
+2. **Price it with the formula in section 5** and show the arithmetic in a `"costCheck"` field
+   (e.g. `"1 base + 3 power + 1 draw = 5"`). If you deliberately price off the formula, say why in one line.
+3. Write the rules text so it says exactly what the abilities do, in the house voice, and nothing more.
+4. If the card's concept cannot be expressed with the lists, either (a) propose the smallest new verb, condition or
+   status that would serve **several** cards, with a one-line definition, or (b) propose replacing the card, with a
+   reason. Never invent a one-off.
+
+Return each batch as one JSON array, then a short report:
+
+```json
+[
+  {
+    "catalogId": "DDB-ATK-CORE-011",
+    "name": "Courtesy-Counter Knee",
+    "type": "Technique", "subtype": "Attack", "zone": "Low", "cost": 5,
+    "stats": { "Attack Power": 3 },
+    "rarity": "Common",
+    "abilities": [
+      { "when": "onHit", "if": [{ "is": "targetHasStatus", "status": "Wet Floor" }],
+        "do": [{ "verb": "draw", "amount": 1 }], "limit": "oncePerTurn" }
+    ],
+    "text": "On hit: if they are on a Wet Floor, draw 1.",
+    "flavor": "Please mind the step. The step will mind you.",
+    "costCheck": "1 base + 3 power + 0.8 conditional draw = 4.8 -> 5"
+  }
+]
+```
+
+Report after each batch: how many cards, the cost curve (cards per cost), how many use one, two or three effects, any
+new vocabulary you propose (name, definition, which cards use it), and any card you suggest replacing.
+
+## Ground rules
+- No faction systems; affiliations are story only.
+- Do not change fighters (Character cards), Boss cards, Locations or Learned Combos in this pass unless asked.
+- Light, family-friendly humour; no real brands or real people.
+- Ask before changing anything in the standard itself; propose changes at the end of a batch instead.

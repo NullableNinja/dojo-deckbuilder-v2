@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-032",
+  "name": "Paperwork and Pain",
+  "category": "Learned Combo",
+  "artBrief": "Bob retrieves one paid blank lesson booklet directly from a discard tray into his hand, behind two protective folders. The cashier tray already holds payment; brick-red/navy/ivory, no words.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-032__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu card artwork: Paperwork and Pain. Bob retrieves one paid blank lesson booklet directly from a discard tray into his hand, behind two protective folders. The cashier tray already holds payment; brick-red/navy/ivory, no words. Use only the indicated illustration actors ILL-BOB, ILL-DUMMY. Supplied masters lock identity/costume/proportion; action anchor locks materials only, do not copy its props. Dummy, if present, has two ROUND punched eyes and one bent red strip mouth; it has no limbs. Each human has exactly two arms, two hands, two legs; all exposed hands have a credible thumb plus four fingers or clearly occluded natural grip, connected aligned wrist, no twisted palm. Keep the scene a single readable moment. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b6d24295-35a0-4418-b1c8-56f545750cd1.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

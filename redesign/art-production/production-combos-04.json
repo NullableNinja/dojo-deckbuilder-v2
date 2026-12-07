@@ -2,7 +2,7 @@
   "assignment": "Learned Combo CMB-CORE002–030",
   "worker": "combos-04",
   "generator": "included built-in image_gen; no paid API",
-  "status": "In progress",
+  "status": "Raw production complete; independent review/recheck pending",
   "reviewStatus": "Pending independent review",
   "scope": "Only raw PNGs, adjacent provenance JSONs and this progress file. No global metadata, mechanics, card copy, costs, Git or CMB001.",
   "createdAt": "2026-12-07T20:49:50.276Z",
@@ -113,13 +113,16 @@
         "ILL-FORM",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-008__art-v2.png",
-      "status": "Saved candidate",
+      "file": "ddb-cmb-core-008__art-v3.png",
+      "status": "Correction saved; independent recheck pending",
       "reviewStatus": "Pending independent review",
-      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-3583ed3e-88ab-4df7-a105-90fe67963e09.png",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-6e53f83c-04a7-4d0a-9dd4-618641e45932.png",
       "preservedVersions": [
-        "ddb-cmb-core-008__art-v2.png"
-      ]
+        "ddb-cmb-core-008__art-v2.png",
+        "ddb-cmb-core-008__art-v3.png"
+      ],
+      "pendingCorrectionFile": "ddb-cmb-core-008__art-v3.png",
+      "producerSelection": "None; parent/reviewer03 to recheck and select"
     },
     {
       "catalogId": "DDB-CMB-CORE-009",
@@ -225,13 +228,16 @@
         "ILL-BOB",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-015__art-v2.png",
-      "status": "Saved candidate",
+      "file": "ddb-cmb-core-015__art-v3.png",
+      "status": "Correction saved; independent recheck pending",
       "reviewStatus": "Pending independent review",
-      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-b6c5c312-51ff-4538-b8f5-b93d6ce4b02e.png",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-8047cb2c-8e75-4d8c-ae63-da15075421f9.png",
       "preservedVersions": [
-        "ddb-cmb-core-015__art-v2.png"
-      ]
+        "ddb-cmb-core-015__art-v2.png",
+        "ddb-cmb-core-015__art-v3.png"
+      ],
+      "pendingCorrectionFile": "ddb-cmb-core-015__art-v3.png",
+      "producerSelection": "None; parent/reviewer03 to recheck and select"
     },
     {
       "catalogId": "DDB-CMB-CORE-016",
@@ -242,8 +248,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-016__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-606720ed-653d-4230-897f-9c46406e15b9.png",
+      "preservedVersions": [
+        "ddb-cmb-core-016__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-017",
@@ -254,8 +264,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-017__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-acb0eb7a-724a-4591-bd67-571d3e7fc502.png",
+      "preservedVersions": [
+        "ddb-cmb-core-017__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-018",
@@ -266,8 +280,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-018__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-18ed36d7-b598-4a86-b3b5-0eb5103ee336.png",
+      "preservedVersions": [
+        "ddb-cmb-core-018__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-019",
@@ -277,10 +295,14 @@
         "ILL-BOB",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-019__art-v2.png",
-      "status": "Queued",
+      "file": "ddb-cmb-core-019__art-v3.png",
+      "status": "Saved candidate",
       "reviewStatus": "Pending independent review",
-      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-38d914ac-2804-4649-b9d9-1ad69cbe66cf.png",
+      "preservedVersions": [
+        "ddb-cmb-core-019__art-v2.png",
+        "ddb-cmb-core-019__art-v3.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-020",
@@ -291,8 +313,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-020__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-7b03bcac-5675-41c2-bff4-d341aa7e0fd2.png",
+      "preservedVersions": [
+        "ddb-cmb-core-020__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-021",
@@ -303,8 +329,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-021__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-5da23bef-9c37-4610-8355-64033b319844.png",
+      "preservedVersions": [
+        "ddb-cmb-core-021__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-022",
@@ -314,10 +344,14 @@
         "ILL-BOB",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-022__art-v2.png",
-      "status": "Queued",
+      "file": "ddb-cmb-core-022__art-v3.png",
+      "status": "Saved candidate",
       "reviewStatus": "Pending independent review",
-      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-19863707-bb05-4557-bb6c-c41ea9d97148.png",
+      "preservedVersions": [
+        "ddb-cmb-core-022__art-v2.png",
+        "ddb-cmb-core-022__art-v3.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-023",
@@ -328,17 +362,26 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-023__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-132f353a-2217-45d3-844b-8dc6cf6ae9b0.png",
+      "preservedVersions": [
+        "ddb-cmb-core-023__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-024",
       "modelId": "PF-M024",
       "name": "Kata-lytic Converter",
       "artCastIds": [],
-      "file": "ddb-cmb-core-024__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "file": "ddb-cmb-core-024__art-v3.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1ae6fe59-c8a7-4266-a2c9-68d38da9903b.png",
+      "preservedVersions": [
+        "ddb-cmb-core-024__art-v2.png",
+        "ddb-cmb-core-024__art-v3.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-025",
@@ -349,9 +392,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-025__art-v2.png",
-      "status": "Queued",
+      "status": "Saved candidate",
       "reviewStatus": "Pending independent review",
-      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c86fb472-1a8f-4830-a278-f48d10a8ed9e.png",
+      "preservedVersions": [
+        "ddb-cmb-core-025__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-026",
@@ -362,8 +408,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-026__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-041c1287-30d8-4ebe-8227-d7807e513d73.png",
+      "preservedVersions": [
+        "ddb-cmb-core-026__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-027",
@@ -373,9 +423,14 @@
         "ILL-ALICE",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-027__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "file": "ddb-cmb-core-027__art-v3.png",
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-af2187e2-b843-446a-a198-1b40641d9ce2.png",
+      "preservedVersions": [
+        "ddb-cmb-core-027__art-v2.png",
+        "ddb-cmb-core-027__art-v3.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-028",
@@ -386,9 +441,12 @@
         "ILL-BOB"
       ],
       "file": "ddb-cmb-core-028__art-v2.png",
-      "status": "Queued",
+      "status": "Saved candidate",
       "reviewStatus": "Pending independent review",
-      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1decd8a9-f364-4912-8e6d-872785c56fcc.png",
+      "preservedVersions": [
+        "ddb-cmb-core-028__art-v2.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-029",
@@ -398,10 +456,14 @@
         "ILL-BOB",
         "ILL-DUMMY"
       ],
-      "file": "ddb-cmb-core-029__art-v2.png",
-      "status": "Queued",
+      "file": "ddb-cmb-core-029__art-v3.png",
+      "status": "Saved candidate",
       "reviewStatus": "Pending independent review",
-      "holdReason": "User style correction: do not launch Bob generations until parent supplies corrected approved old-scene anchors."
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c98da918-f22f-4c51-8d37-fc71f406a8b4.png",
+      "preservedVersions": [
+        "ddb-cmb-core-029__art-v2.png",
+        "ddb-cmb-core-029__art-v3.png"
+      ]
     },
     {
       "catalogId": "DDB-CMB-CORE-030",
@@ -412,8 +474,12 @@
         "ILL-DUMMY"
       ],
       "file": "ddb-cmb-core-030__art-v2.png",
-      "status": "Queued",
-      "reviewStatus": "Pending independent review"
+      "status": "Saved candidate",
+      "reviewStatus": "Pending independent review",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-8a18a633-7c50-484c-9da1-848d947cf355.png",
+      "preservedVersions": [
+        "ddb-cmb-core-030__art-v2.png"
+      ]
     }
   ],
   "bobHold": {
@@ -431,7 +497,703 @@
     "resumedAt": "2026-12-07T21:05:15.987656+00:00",
     "resumeBasis": "User authorized resumption after independent CMB032v3 pass, reviews/new-cards-02/bob-pilot-v3-results.json. Only old002/old007 primary; no approval inherited by new outputs."
   },
-  "updatedAt": "2026-12-07T21:09:11.431795+00:00",
-  "savedCount": 14,
-  "heldBobCount": 10
+  "updatedAt": "2026-12-07T21:26:45.738512+00:00",
+  "savedCount": 29,
+  "heldBobCount": 10,
+  "completedRawProductionAt": "2026-12-07T21:28:30.945321+00:00",
+  "technicalVerification": {
+    "method": "Read-only PNG/Pillow alpha and SHA-256 checks; raw copies unchanged. No visual self-approval or registry selection.",
+    "distinctAssignedIds": 29,
+    "rawPngVersions": 38,
+    "allSourceCopiesIdentical": true,
+    "allSidecarsPresent": true,
+    "allRgbaLandscapeWithAlphaZero": true,
+    "files": [
+      {
+        "file": "ddb-cmb-core-002__art-v2.png",
+        "rawSha256": "c4c9962a4017db0f59f5c12e7ab4923b466b51a750d257621f35f762c402e8cb",
+        "bytes": 1960683,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1021102,
+        "sidecar": "ddb-cmb-core-002__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-003__art-v2.png",
+        "rawSha256": "8dcbf383bcf9032bb3fc4fdde13402c2576324f34f37283abf81cd8b1ee7e414",
+        "bytes": 2121679,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1001022,
+        "sidecar": "ddb-cmb-core-003__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-004__art-v2.png",
+        "rawSha256": "e4bc8279994a82b79b15403bec20215d3e5c5af07baca0823bea45786583d085",
+        "bytes": 2187200,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 914830,
+        "sidecar": "ddb-cmb-core-004__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-004__art-v3.png",
+        "rawSha256": "e91350ac790207bf54bf7155b5312dbbcb98f62681405c176ae4438e8bc137b5",
+        "bytes": 2059033,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1008398,
+        "sidecar": "ddb-cmb-core-004__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-004__art-v4.png",
+        "rawSha256": "74dabb7af878d4fe20d4548984e9ea6b2545e6ff2dfec66a525b37b24b4c9eff",
+        "bytes": 2152003,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 936141,
+        "sidecar": "ddb-cmb-core-004__art-v4.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-005__art-v2.png",
+        "rawSha256": "d849ebeef33b849233efb1312b887ad23fe7201cb27acceb39b873643581d78a",
+        "bytes": 2296176,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 798815,
+        "sidecar": "ddb-cmb-core-005__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-006__art-v2.png",
+        "rawSha256": "2b66b46fe707c6c0492ce3571b2b2138d517b933af0c0223b66fbd072f9126ef",
+        "bytes": 2142466,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 935053,
+        "sidecar": "ddb-cmb-core-006__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-007__art-v2.png",
+        "rawSha256": "363c80e5d724d9cc076aa7eaf3afbfa6a4cf3706feca98b3bbea75773b767ed0",
+        "bytes": 2085488,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 964223,
+        "sidecar": "ddb-cmb-core-007__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-008__art-v2.png",
+        "rawSha256": "98b7e69d912fc7d97acfcf8ca19e9d0f3c9e4711dc53ac15f06c866080f872ff",
+        "bytes": 2013412,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 823117,
+        "sidecar": "ddb-cmb-core-008__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-008__art-v3.png",
+        "rawSha256": "f6495ebee8a6110d4b0a54fddb7c5ac44434d432ae2c593550343f1cbed29427",
+        "bytes": 1886557,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1108938,
+        "sidecar": "ddb-cmb-core-008__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-009__art-v2.png",
+        "rawSha256": "4fa877393672907821491f57986dd2ada5b19365e862b77fc269217bf87e9340",
+        "bytes": 2016746,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 977916,
+        "sidecar": "ddb-cmb-core-009__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-010__art-v2.png",
+        "rawSha256": "33edd8283c9bdb08d4ec7183224993ac46624b3e338e22e8c945a946f432685d",
+        "bytes": 2193206,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 902146,
+        "sidecar": "ddb-cmb-core-010__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-011__art-v2.png",
+        "rawSha256": "d11b11bbbf38d8260990076ed3a720d906e9334054b6895a736bdd4e0b673a68",
+        "bytes": 1864031,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1003918,
+        "sidecar": "ddb-cmb-core-011__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-012__art-v2.png",
+        "rawSha256": "ac597dd26cc450c95c6b5b0f94d77e2e5e65cd29816abf15e6126de3fe2ca7a8",
+        "bytes": 2133450,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 937254,
+        "sidecar": "ddb-cmb-core-012__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-013__art-v2.png",
+        "rawSha256": "9e5730f43db2cc7f956b3b51ffafd8240294cd95571b1238c795dc1907218544",
+        "bytes": 2144349,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 944273,
+        "sidecar": "ddb-cmb-core-013__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-014__art-v2.png",
+        "rawSha256": "60f6a42287a0c8e70357fb200413e1284f68b6b3580e87170e9505cd67c9ba48",
+        "bytes": 2180936,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 906560,
+        "sidecar": "ddb-cmb-core-014__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-015__art-v2.png",
+        "rawSha256": "f5ead57d543ca1499ce9e67bae0d73659253e21628c62b454206937413e36ee1",
+        "bytes": 2368514,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 822623,
+        "sidecar": "ddb-cmb-core-015__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-015__art-v3.png",
+        "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+        "bytes": 2457063,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          253
+        ],
+        "alphaZeroPixels": 731,
+        "sidecar": "ddb-cmb-core-015__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-016__art-v2.png",
+        "rawSha256": "b958cbc16dbda0dbf8fd6b9a0e9e494d373d90e89da609182a0ad7765c91f539",
+        "bytes": 1957767,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1003423,
+        "sidecar": "ddb-cmb-core-016__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-017__art-v2.png",
+        "rawSha256": "df63c5a72a531de66bc7e49f0818c868c0e69cb064adc7898f2058ddda87a219",
+        "bytes": 2484789,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 717595,
+        "sidecar": "ddb-cmb-core-017__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-018__art-v2.png",
+        "rawSha256": "aa80af8d792daf93d064c95823e44adc9a0a168e7e06b9de3ad1ad790291417f",
+        "bytes": 1698249,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1171846,
+        "sidecar": "ddb-cmb-core-018__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-019__art-v2.png",
+        "rawSha256": "514b6d64266e67a3075c837c7201c7b521b44706a94f773cfb1e271bcfc66b6b",
+        "bytes": 2177513,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 961437,
+        "sidecar": "ddb-cmb-core-019__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-019__art-v3.png",
+        "rawSha256": "86113b35179cd43dab1ddf21addcf6b1fa7713b0ec98391fcdcfe84ff13e34a8",
+        "bytes": 2247449,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 940509,
+        "sidecar": "ddb-cmb-core-019__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-020__art-v2.png",
+        "rawSha256": "7342a161e8368f29b71196b182a170a91ffc728ee4e7ba70a62665aafc8fdbd7",
+        "bytes": 2104590,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 672422,
+        "sidecar": "ddb-cmb-core-020__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-021__art-v2.png",
+        "rawSha256": "669e256954a92736e6a733205d2675a042ba072a8dc4adbaac48c7e14a3e86e6",
+        "bytes": 2216033,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 910573,
+        "sidecar": "ddb-cmb-core-021__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-022__art-v2.png",
+        "rawSha256": "52d297922415113eb94cef7f4a41089947eaacfe153540e83f7399e7ff7ab5de",
+        "bytes": 2277889,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 809236,
+        "sidecar": "ddb-cmb-core-022__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-022__art-v3.png",
+        "rawSha256": "57ae423e06300efa1701d718687a762b965ffdc95af33c71319c03b0fd1a9227",
+        "bytes": 2269825,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 827190,
+        "sidecar": "ddb-cmb-core-022__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-023__art-v2.png",
+        "rawSha256": "e45761c3fc2596987340db9691679280d095d3c65db91b09482ea4be44a49687",
+        "bytes": 2246386,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 830702,
+        "sidecar": "ddb-cmb-core-023__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-024__art-v2.png",
+        "rawSha256": "ce2a67114ab1afad7924b92f606e3ff71e2265d8f7d6f00661428653347b0c45",
+        "bytes": 1959511,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 937344,
+        "sidecar": "ddb-cmb-core-024__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-024__art-v3.png",
+        "rawSha256": "adf6e882e5b1fa851359e922a05b1ea26938c7d6042e91b048831af10df86263",
+        "bytes": 1961684,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 299471,
+        "sidecar": "ddb-cmb-core-024__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-025__art-v2.png",
+        "rawSha256": "4e12620f933f6d33718b51b28a9f17c8a45dce5c84850df295f1ba195206c4ba",
+        "bytes": 2284572,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 769077,
+        "sidecar": "ddb-cmb-core-025__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-026__art-v2.png",
+        "rawSha256": "40cc8f69321bd94a9d0250c60c1e8c6eadf14edd05b88d82bc3a6788f914708a",
+        "bytes": 1911856,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1071871,
+        "sidecar": "ddb-cmb-core-026__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-027__art-v2.png",
+        "rawSha256": "50fa3a99f318f3653db3679b33cc8aeb0dc6561598d987e7a19269235cf1e6df",
+        "bytes": 2323242,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 737392,
+        "sidecar": "ddb-cmb-core-027__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-027__art-v3.png",
+        "rawSha256": "94e0a80e4becf3d246a34afef2a1ff4e03fdeee490e7b04d45c8a9c07f34fd7a",
+        "bytes": 2181456,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 789713,
+        "sidecar": "ddb-cmb-core-027__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-028__art-v2.png",
+        "rawSha256": "6af908d28b03c29d6f31fc1f6d5c091477175346a29d8ecdce6f9641e6c6b61e",
+        "bytes": 2310147,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 828812,
+        "sidecar": "ddb-cmb-core-028__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-029__art-v2.png",
+        "rawSha256": "5329d037bab28f22149e698a1b486fc31c884ee9b0cfb15cad5162a3b5c5ebfa",
+        "bytes": 2280420,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 876138,
+        "sidecar": "ddb-cmb-core-029__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-029__art-v3.png",
+        "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+        "bytes": 2230554,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 448963,
+        "sidecar": "ddb-cmb-core-029__art-v3.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      },
+      {
+        "file": "ddb-cmb-core-030__art-v2.png",
+        "rawSha256": "090e5d1bf7e51738a7088ebf34271bba4ce238ae237ba09be4f7cdaf01bf2c1a",
+        "bytes": 1988746,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1026991,
+        "sidecar": "ddb-cmb-core-030__art-v2.json",
+        "sourceCopyIdentical": true,
+        "reviewStatus": "Pending independent review"
+      }
+    ]
+  },
+  "independentReview": "reviewer03 owns combo verdicts; own 008/015/022 v3 and other new sibling corrections awaiting recheck; no producer selection."
 }

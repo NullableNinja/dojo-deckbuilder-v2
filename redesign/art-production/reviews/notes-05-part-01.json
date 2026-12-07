@@ -1,0 +1,38 @@
+[
+  {
+    "catalogId": "DDB-WPN-CORE-003",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Dispenser has faceted teal planes, thick paper target tabs and restrained brass tacks; trajectory is a bounded paper strip.",
+    "alpha": "Clear exterior and open lever/target gaps on both composites; shadows remain close to props.",
+    "framing": "Entire dispenser, raised lever, pinned target and open drawer fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-004",
+    "anatomy": "Props only; padded glove is standalone equipment.",
+    "styleAndCast": "Tactile trays/ruler/glove directly match approved material reference; translucent ruler is bounded to the physical prop.",
+    "alpha": "Clean exterior and tray openings; no cloud or stage.",
+    "framing": "Complete ruler, both trays and glove are visible."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-005",
+    "anatomy": "Faceted anonymous-paper fist is continuous with forearm; thumb opposes folded knuckles and ring grip remains plausible.",
+    "styleAndCast": "Ivory paper hand, brass rings and rust folder retain angular card construction; no cast face present.",
+    "alpha": "Clear ring/arm gaps and clean exterior on both backgrounds; local shadows only.",
+    "framing": "Intentional sleeve entry at left; fist, three rings, folder, tray and small stack are complete."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-006",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Thick curled paper mug/chip and layered teal/rust padded target use restrained tactile materials.",
+    "alpha": "Mug handle opening exposes each real background; exterior remains clear.",
+    "framing": "Full mug, chip, pad feet and functional tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-007",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Badge reel, curved cord, physical translucent sleeve, envelope and trays have believable layered thickness.",
+    "alpha": "No haze outside badge or cord; transparency is confined to physical sleeve and shadows are localized.",
+    "framing": "Complete reel clip, cord, badge, envelope and both empty trays fit."
+  }
+]
+

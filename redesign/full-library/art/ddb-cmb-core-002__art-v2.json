@@ -1,0 +1,29 @@
+{
+  "catalogId": "DDB-CMB-CORE-002",
+  "modelId": "PF-M002",
+  "name": "Appeal Denied",
+  "artBrief": "Three paper-relief vignettes: a faceless form braces behind a folded appeal folder, returns a short punch to the square paper dummy, then files that same blue folder beneath a deck-shaped paper stack. One red unlettered seal ties the steps together; slate-teal and rust accents, deep soft shadows, no text, UI, frame or roster fighter.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "artMode": "instruction",
+  "file": "ddb-cmb-core-002__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: new unique Paper-Fu Learned Combo card illustration using supplied images as cast-identity and material references only. Do NOT render the title or ID.\nSTYLE LOCK: layered angular cardstock with crisp Material-design geometry, restrained tactile paper/felt grain, muted warm ivory/slate-teal/rust/navy, heavy LOCAL contact shadows inside objects and between overlapping layers. Hand-built paper relief, not glossy plastic, toys, clay, dolls or chibi. Full LANDSCAPE 3:2 transparent-alpha cutout, whole composition inside with generous clear margins on every edge. No decorative stage, mat, wall, room, floor, atmosphere, fog, glow, gradient, checker patterns, writing, letters, numerals, UI, frame or watermark. True alpha-zero background around all isolated subjects, no painted transparency. Do not inherit unrelated props from material anchors.\nCAST LOCK: Alice is an ADULT with warm brown skin, high puff of curly dark hair, white-and-brown-iris eyes, ivory gi with slate-teal sleeves and trousers, rust sash, dark shoes. Bob is an ADULT stocky man with chestnut wavy hair, warm light tan skin, white-and-brown-iris eyes, brick-red gi, ivory belt, navy trousers, dark shoes. Match applicable masters' identities and adult head/body proportions, restrained closed expressions. Faceless form: angular ivory/gray adult paper humanoid with completely BLANK oval face, no eyes/mouth. Paper dummy is NEVER humanoid: square ivory stacked-sheet head, EXACTLY TWO ROUND punched dark eyes and ONE bent red paper strip mouth, brass binder-clip neck, accordion-paper torso on square foot/post base, NO human arms, legs, hands, feet or human face. Any dummy guard/glove sits on a clipped panel or folded flat paper flap, never a human limb.\nANATOMMY: simple credible actions take priority. Natural shoulders/elbows, neutral wrists, five-digit human hands with correct thumb side and plausible connected grips. Exactly two arms and two legs per adult pose. Sequential poses MUST be separate complete figures with clear gaps, not a many-limbed body. Only authored cast.\n\nAUTHORED BRIEF: Three paper-relief vignettes: a faceless form braces behind a folded appeal folder, returns a short punch to the square paper dummy, then files that same blue folder beneath a deck-shaped paper stack. One red unlettered seal ties the steps together; slate-teal and rust accents, deep soft shadows, no text, UI, frame or roster fighter.\nCOMPOSITION: Exactly three separated unframed complete action groups left to right; no shared limbs.\nReference roles: masters lock only listed cast; attack/weapon anchors lock material, palette, geometry and local shadows, NOT their props or scene. Render only this cast: ILL-FORM, ILL-DUMMY.",
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-a97cf49e-7145-4867-a7b5-50a2592c08c1.png",
+  "transparentBackgroundRequested": true,
+  "createdAt": "2026-12-07T20:50:59.202Z",
+  "inspection": "Pass: Independent visual review. Three distinct faceless figures have continuous limb chains; folder contacts and punch fist connect naturally. Dummy has no human limbs. Blank oval heads and angular layered gray/ivory bodies retain Form identity; dummy has two round punched eyes and solid bent red strip. No unintended Alice/Bob. Both composites have clear air between stations, paper ribbon and equipment; no diffuse backdrop. All three poses, stands, filing tray and seal/ribbon fit with outer margins. Ivory, teal and navy forms remain legible on ivory and dark navy; layer shadows stay local.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-002__art-v2--c4c9962a4017-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

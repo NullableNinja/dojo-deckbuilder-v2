@@ -1,0 +1,67 @@
+{
+  "batch": "04",
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "name": "Per My Last Elbow",
+      "selectedFile": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "sha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+      "category": "Learned Combo",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 434547,
+        "partialAlphaPixels": 1137608
+      },
+      "queueIndexAtStart": 30,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/06-DDB-CMB-CORE-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "56c48773d27fc5108b04e54e4da12387ede4f7b8d316ed16c39e1741a5188309",
+        "registryModelArtIdentity": null
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "visualInspection": "Individually opened actual light/dark raw composites and native detail; visible alpha haze confirmed.",
+      "findings": {
+        "anatomy": "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
+        "styleAndCast": "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
+        "alpha": "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
+        "framing": "All three sequence poses and targets fit; no crop."
+      },
+      "visualIssues": [
+        {
+          "type": "alpha",
+          "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+          "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-CMB-CORE-001-detail.png",
+      "approvalEffect": "None; exact-version visual hold only."
+    }
+  ]
+}

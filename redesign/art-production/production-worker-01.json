@@ -841,7 +841,7 @@
   },
   "batch3": {
     "scope": "DDB-RIT-CORE-001 through 012 and DDB-RIT-PPR-001 through 003",
-    "status": "Generating remaining Bob scenes with old approved card scenes primary",
+    "status": "Production complete; all 15 current raw candidates inspected; pending independent review",
     "generator": "Included image_gen",
     "inspection": "Pending independent review",
     "referencesInspected": [
@@ -892,7 +892,6 @@
         "artMode": "scene",
         "artBrief": "Alice unfolds a rust caution tent exactly where Bob's padded Low Kick plants beside one tiny teal puddle.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "previousCandidates": [
           {
             "file": "redesign/full-library/art/ddb-rit-core-001__art-v2.png",
@@ -903,7 +902,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-001__art-v3.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-df433b46-836a-4a31-afae-29827129af40.png",
         "prompt": "Use case: style-transfer / precise identity-preserving edit.\nAsset: Paper-Fu DDB-RIT-CORE-001 Caution: Wet Floor; no rendered text.\nInput image 1: OLD APPROVED Margin Cutter card scene, PRIMARY Bob style anchor.\nInput image 2: OLD APPROVED confirmed Swivel-Chair card scene, PRIMARY Bob style anchor.\nInput image 3: EDIT TARGET ddb-rit-core-001__art-v2.png. Retain this target's composition, Alice crouching at left, her identity/costume/pose/hands, the blank rust caution tent, one tiny teal puddle, Bob's same planted-low-kick stance and all prop positions.\nMake a narrow Bob consistency correction ONLY: replace his newer broad rounded face with the old scenes' more angular cheek/jaw and restrained brow/nose/half-smile, swept layered hair silhouette with pointed cut-paper edges. Preserve the OLD SCENES' adult broad shoulder/chest/forearm physique and correct head-to-body relationship, natural hand size, neutral wrist alignment, correctly placed thumbs and plausible fingers. Sharpen his rust gi collar/shoulder/cuff planes into faceted layered folded cardstock with deep LOCAL contact shadows; keep his ivory belt and navy trousers. Skin is matte restrained warm paper, never padded plastic or doll-like. Preserve visible iris-and-white eyes. Old 002 and 007 dominate Bob's design, never reinterpret him from a generic master.\nKeep all target props and scene action unchanged. Do not copy the old references' folder strike, knee pad, swivel chair, dummy, wheels, arrow, mug or platform. No new background, floor, cloudy halo, aura, marks, wording, title, UI or frame. Genuine transparent alpha, 4:3, complete uncropped composition. Raw target is preserved; this is a sibling correction awaiting independent review.",
-        "sha256": "84B5E67F70812C59CF915C8241CD85206F438CC0251945B00E46D01C9003EDA2"
+        "sha256": "84B5E67F70812C59CF915C8241CD85206F438CC0251945B00E46D01C9003EDA2",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-002",
@@ -919,7 +919,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-002__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-34d7b64a-89af-4368-939d-861ea8c3fbc0.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-002, Disposable Elbow Pad; card identity is metadata only, render no title.\nExact current art brief: An anonymous forearm fastens one three-layer disposable elbow pad as a practice spike perforates only its loose warranty corner.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash; Bob has swept brown hair, rust gi, ivory belt and navy trousers. Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Object close-up: one naturally connected bent anonymous ivory/gray papercraft forearm/elbow in the master's material, with exactly ONE THREE-LAYER disposable elbow pad. A second connected plain paper hand from its visible cuff fastens the strap, neutral wrist and correct thumb. One blunt paper practice spike pierces ONLY a loose blank warranty corner extending from the pad, never arm or padding. No head, human eyes or full character, no blood or injury. Only connected cropped arm/fastening hand, pad, loose warranty corner and practice spike. No text, ruler, tray or folder.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "DBDC0F66897530B2B98BA18DFE83961DB87C620A8EAD3876DF1334BF466F930D"
+        "sha256": "DBDC0F66897530B2B98BA18DFE83961DB87C620A8EAD3876DF1334BF466F930D",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-003",
@@ -931,12 +932,12 @@
         "artMode": "scene",
         "artBrief": "Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "file": "redesign/full-library/art/ddb-rit-core-003__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-003__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bdcf46d3-dc64-4f75-b29d-04cdfa959838.png",
         "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-003, Dojo Folding Mat; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob tucks exactly two blank practice forms into separate folds of a low teal mat while one usable form remains outside.\nScene specifics: Bob crouches beside ONE low folded teal practice mat, not a broad stage. Exactly TWO blank ivory practice forms are tucked into TWO SEPARATE mat folds, both visible; exactly ONE further usable blank form remains outside. Show Bob's connected arms with neutral wrists: one hand inserts the second form, the other steadies the mat, or remains naturally hidden. Preserve master's face and outfit; full figure comfortably in frame. Only Bob, mat and three forms, no extra papers, ruler, trays or folders.\nCast in this new scene: BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
-        "sha256": "55B805F76749127D364FC8BA46C02C855C1F60DF8A749450273C7FB658C4789E"
+        "sha256": "55B805F76749127D364FC8BA46C02C855C1F60DF8A749450273C7FB658C4789E",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-004",
@@ -950,7 +951,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-004__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-025e7c69-558f-4ee6-97d5-c4b0a3302bcf.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-004, Emergency Coupon Override; card identity is metadata only, render no title.\nExact current art brief: A blank emergency coupon lifts one newly purchased sheet from a checkout tray onto a separate deck stack through a single small discount notch.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only, no body parts or characters. ONE blank emergency coupon with exactly ONE small discount notch bends up as a tiny paper lever, lifting exactly ONE newly purchased ivory sheet from ONE small checkout tray toward ONE SEPARATE compact deck stack. The lifted sheet is shown once, midway between zones; never duplicate it at both ends. Small singular checkout tray, no tiered reference filing system. Only coupon, sheet, tray and deck. No ruler, glove, coins, hardware, text or arrows.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "53B4B55D50F243BB3DF5364C065F0AE19FC596EEA9550B42311C2A61B51AAFF9"
+        "sha256": "53B4B55D50F243BB3DF5364C065F0AE19FC596EEA9550B42311C2A61B51AAFF9",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-005",
@@ -966,7 +968,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-005__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c34538ca-759e-447f-a2d1-49f8813d05ae.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-005, Instant Noodle Smokescreen; card identity is metadata only, render no title.\nExact current art brief: Alice sacrifices an unopened snack packet into a steaming noodle cup while an untouched sealed drink waits at the supply edge.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Only Alice, ONE unopened blank snack packet, ONE steaming noodle cup, and ONE untouched sealed teal drink beside the supply edge. Alice's connected hand drops the unopened snack packet toward the cup; neutral wrist and believable pinch/grip. Keep her other hand naturally hidden or resting near her body. Steam is a few solid ivory cut-paper folded ribbons close to the cup, not translucent smoke, haze or background. Sealed drink remains away from the cup, unopened. Preserve Alice master identity, adult proportions and outfit. No extra snacks, people, tray, floor or scenery.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "BEA0383062B6FF5D9829FCAAED4DECD8C877725150D1FD585A3C8D3B383A906D"
+        "sha256": "BEA0383062B6FF5D9829FCAAED4DECD8C877725150D1FD585A3C8D3B383A906D",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-006",
@@ -979,12 +982,12 @@
         "artMode": "scene",
         "artBrief": "Bob holds a blank time-out card across only the decorative last ribbon of Alice's linked practice sequence while her padded fist continues.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "file": "redesign/full-library/art/ddb-rit-core-006__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-006__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-849abb57-5a11-4788-83b8-597a754bfdb0.png",
         "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-006, Official Time-Out Card; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob holds a blank time-out card across only the decorative last ribbon of Alice's linked practice sequence while her padded fist continues.\nScene specifics: Alice makes a continuing padded practice punch with a neutral aligned wrist; her closed grip can stay hidden inside the practice pad. A linked folded-paper ribbon sequence trails behind it. Bob holds ONE entirely blank time-out card against ONLY the final decorative ribbon end, clearly distant from the advancing padded fist; card does not block her fist. Both actors have naturally connected arms, credible stances, correct hands and adult master proportions. No extra ribbons, cards, fighters, aura, words or background.\nCast in this new scene: BOB and ALICE only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
-        "sha256": "513B168122099240CAB408DE5CD1DDE2C6F43634F3DA5E36DFF2AD952215DD51"
+        "sha256": "513B168122099240CAB408DE5CD1DDE2C6F43634F3DA5E36DFF2AD952215DD51",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-007",
@@ -998,7 +1001,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-007__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-902b7ba0-f4a9-41cd-a0af-53e799c189a4.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-007, Parking Validation Stub; card identity is metadata only, render no title.\nExact current art brief: A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only. ONE perforated blank parking stub lifts exactly ONE blue-gray guard form into a tiny open folded-paper garage positioned above ONE discard chute. Exactly ONE other gray sheet is falling down that chute, still being discarded. Show each form once. Garage is a small roof-and-post paper object, not a vehicle scene or backdrop. No car, person, hand, ruler, reference folder, glove, arrows, words or digits.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "6D4AD8298099DD837F60DF8DEF053675DF389AA97F5AA229343DD2CFDCC41B36"
+        "sha256": "6D4AD8298099DD837F60DF8DEF053675DF389AA97F5AA229343DD2CFDCC41B36",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-008",
@@ -1010,12 +1014,12 @@
         "artMode": "scene",
         "artBrief": "Bob flicks tiny blank receipt scraps across a High practice lane while two loose deck sheets wait in a small inspection tray.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "file": "redesign/full-library/art/ddb-rit-core-008__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-008__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-b2c6f8b7-0903-4420-aedc-1de84c483bbb.png",
         "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-008, Pocket-Sand Receipt; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Bob flicks tiny blank receipt scraps across a High practice lane while two loose deck sheets wait in a small inspection tray.\nScene specifics: Bob flicks a few tiny BLANK ivory receipt scraps horizontally at head/shoulder height, indicating a High practice lane without UI or text. His visible flicking hand is naturally connected to his forearm, wrist neutral, correct thumb/finger directions; other hand may remain hidden. Exactly TWO loose ivory deck sheets wait in ONE small separate inspection tray beside him, away from the airborne scraps. Preserve Bob identity, outfit and adult proportions. No second person, target with a face, additional papers, rulers or background.\nCast in this new scene: BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
-        "sha256": "D8E9C57E59D7171042827A8195CA67A0852B2CE4A656355076C9462745AE31FB"
+        "sha256": "D8E9C57E59D7171042827A8195CA67A0852B2CE4A656355076C9462745AE31FB",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-009",
@@ -1031,7 +1035,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-core-009__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-d0931ef0-4a57-4122-aed5-6056d216c723.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-009, Pop-Up Safety Seminar; card identity is metadata only, render no title.\nExact current art brief: A small paper safety lectern pops open beside one blue guard form, then funnels that same form toward a bottom tray.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Prop-only composition, no full anonymous person or face. ONE small folded-paper safety lectern pops open. Exactly ONE blue guard form slides from beside its open upper panel down an integral folded-paper funnel toward ONE lower tray. Depict that SAME single form once in transit; do not duplicate it above and below. Anonymous Form master is a material reference only. No human, eyes, ruler, glove, extra folders, signs, words or broad stage.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "F52BBA3612151C846007D7E5E421B78B7D1A1F85F0B44C0DD18979D1BBBE2161"
+        "sha256": "F52BBA3612151C846007D7E5E421B78B7D1A1F85F0B44C0DD18979D1BBBE2161",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-010",
@@ -1041,14 +1046,14 @@
           "ILL-ALICE"
         ],
         "artMode": "scene",
-        "artBrief": "An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.",
+        "artBrief": "An unlettered temporary pass peels from a backing sheet beside Bob\u2019s sleeve, leaving one folded crease when a paper strike gets through.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "file": "redesign/full-library/art/ddb-rit-core-010__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-010__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-1620c7df-fa7d-4797-9d8b-e24d97054774.png",
-        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-010, Temporary Tattoo Pass; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: An unlettered temporary pass peels from a backing sheet beside Bob’s sleeve, leaving one folded crease when a paper strike gets through.\nScene specifics: Reconcile the supplied cast/brief without changing either: Alice peels ONE unlettered ivory temporary pass from ONE backing sheet beside Bob's rust sleeve. A restrained folded-paper practice strike has just passed the sleeve and leaves ONE folded crease in it. Bob's sleeve must connect naturally to his arm and torso, not float; Alice's peeling hand connects naturally to her forearm with correct thumb and neutral wrist. Keep both adults' master identities/outfits; no extra pass, sticker lettering, injury, holes, aura or scenery.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
-        "sha256": "80C4DB01D1BE17475BBEA4F02228A4AA2EFD528EE913174F26C89608A09C9092"
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-010, Temporary Tattoo Pass; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: An unlettered temporary pass peels from a backing sheet beside Bob\u2019s sleeve, leaving one folded crease when a paper strike gets through.\nScene specifics: Reconcile the supplied cast/brief without changing either: Alice peels ONE unlettered ivory temporary pass from ONE backing sheet beside Bob's rust sleeve. A restrained folded-paper practice strike has just passed the sleeve and leaves ONE folded crease in it. Bob's sleeve must connect naturally to his arm and torso, not float; Alice's peeling hand connects naturally to her forearm with correct thumb and neutral wrist. Keep both adults' master identities/outfits; no extra pass, sticker lettering, injury, holes, aura or scenery.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "80C4DB01D1BE17475BBEA4F02228A4AA2EFD528EE913174F26C89608A09C9092",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-011",
@@ -1060,12 +1065,12 @@
         "artMode": "scene",
         "artBrief": "Alice commits one blank crayon testimony card face down before a second paper jab reaches a practice shield.",
         "status": "Generated; pending independent review",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors.",
         "file": "redesign/full-library/art/ddb-rit-core-011__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-011__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-d0fe2381-7ac0-4106-9ee4-7b5b846f169a.png",
         "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-CORE-011, Witness Statement in Crayon; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: Alice commits one blank crayon testimony card face down before a second paper jab reaches a practice shield.\nScene specifics: Alice commits exactly ONE entirely blank crayon testimony card FACE DOWN beside a small plain crayon before Bob's second padded PAPER JAB reaches ONE practice shield. Bob's connected practice arm has neutral wrist, closed fist/pad with hidden grip permitted; Alice's placing hand has natural thumb/fingers and neutral wrist. Show the intended temporal ordering as one paused physical scene, not multiple ghost arms or duplicate fists. Preserve both masters, adults and restrained expressions. No writing, arrows, numeral two, extra cards, people or floor.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
-        "sha256": "572FE1874F3CDBF28B6BECB6CDA1589626B4F6155155B8C4A28077B17163756F"
+        "sha256": "572FE1874F3CDBF28B6BECB6CDA1589626B4F6155155B8C4A28077B17163756F",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-CORE-012",
@@ -1073,13 +1078,14 @@
         "category": "Reaction Item",
         "artCastIds": [],
         "artMode": "object",
-        "artBrief": "A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.",
+        "artBrief": "A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee\u2019s ordinary fist remains solid.",
         "status": "Generated; pending independent review",
         "file": "redesign/full-library/art/ddb-rit-core-012__art-v2.png",
         "provenance": "redesign/full-library/art/ddb-rit-core-012__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-30d696be-98f5-4f8b-bbfb-04a78004a624.png",
-        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-012, X-Ray Paper; card identity is metadata only, render no title.\nExact current art brief: A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Object close-up ONLY: ONE translucent unlettered folded-paper scan sheet reveals ONE unmarked ruler-shaped office weapon. Beside it, ONE ordinary OPAQUE ivory papercraft trainee fist stays solid, continuous with its plain ivory/gray forearm and cuff. Correct closed-hand construction: four naturally folded fingers and one properly crossing thumb, neutral wrist, no extra digits or detached hand. No full figure, face, named actor, costume or Bob. The forearm is intentionally cropped as one coherent object vignette. No skeleton, X-ray text, UI, numerical ruler marks, extra glove, people, stage or haze.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "E29D4B45A4B9AB3A8FC1DBBA4B8A533099ABFDAE1BA24611002BCF3622593D81"
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-012, X-Ray Paper; card identity is metadata only, render no title.\nExact current art brief: A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee\u2019s ordinary fist remains solid.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Object close-up ONLY: ONE translucent unlettered folded-paper scan sheet reveals ONE unmarked ruler-shaped office weapon. Beside it, ONE ordinary OPAQUE ivory papercraft trainee fist stays solid, continuous with its plain ivory/gray forearm and cuff. Correct closed-hand construction: four naturally folded fingers and one properly crossing thumb, neutral wrist, no extra digits or detached hand. No full figure, face, named actor, costume or Bob. The forearm is intentionally cropped as one coherent object vignette. No skeleton, X-ray text, UI, numerical ruler marks, extra glove, people, stage or haze.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+        "sha256": "E29D4B45A4B9AB3A8FC1DBBA4B8A533099ABFDAE1BA24611002BCF3622593D81",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-PPR-001",
@@ -1091,8 +1097,13 @@
         ],
         "artMode": "scene",
         "artBrief": "One blank burn notice curls at its brown edge behind a successfully held paper shield.",
-        "status": "Pending generation using old approved Bob card scenes primary",
-        "styleHold": "User correction: do not launch further Bob generations until parent supplies old approved scene anchors."
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-rit-ppr-001__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-rit-ppr-001__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7e24472f-fec6-4784-9809-d962ceccefd4.png",
+        "prompt": "Use case: stylized-concept\nAsset: Paper-Fu Reaction Item DDB-RIT-PPR-001, Burn After Reading; render no name or lettering.\nPRIMARY BOB REFERENCES: image 1 OLD approved Margin Cutter (002-art-v1), image 2 OLD approved confirmed Swivel-Chair (ATK007v3). These OLD CARD SCENES dominate Bob's appearance. Remaining material/cast images are supporting only.\nExact current art brief: One blank burn notice curls at its brown edge behind a successfully held paper shield.\nScene specifics: Bob successfully holds ONE layered paper practice shield against Alice's restrained padded practice strike. A SINGLE blank burn notice curls at its brown singed-paper edge BEHIND the shield, protected behind it. No flames, smoke, fire aura, writing or second notice. Both actors retain adult master proportions and natural connected arms; grips may stay hidden behind the shield/pad. Correct neutral wrists, realistic thumb sides where visible. Isolated close grouped scene with complete heads, hands and feet inside frame, no floor or extra props.\nCast in this new scene: ALICE and BOB only. Do not introduce the old reference scenes' additional actors or props.\nBOB LOCK: Preserve old scenes' angular cheek/jaw and chin plane, restrained brow/nose/half-smile with visible iris-and-white eyes, swept layered brown forelock and pointed side/back hair silhouette, broad adult shoulders/chest/forearms with the old adult head-to-body scale, naturally sized hands. Rust gi must have sharp faceted layered collar/shoulder/cuff paper folds and deep LOCAL overlap shadows, ivory belt and navy trousers. Matte warm paper skin and restrained felt grain; no broadly rounded toy or doll makeover. Bob master is SUPPORTING only.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nHuman anatomy: naturally connected shoulders/elbows/wrists, neutral wrists, correct thumb sides and four fingers plus a thumb where exposed. Hidden grips stay hidden. All requested props and figures fully inside clear alpha margins.\nDo not inherit reference folder strike, chair, dummy, knee pad, arrow, mug, filing stacks, ruler or glove unless the exact NEW brief specifically requests one. No words, symbols, UI, frame, aura, room or floor. Genuine transparent alpha, target 1536x1152 4:3.",
+        "sha256": "8E3927CDC9A7D7E6B606AB572B2EC60F4BD800D473E834F08BB2DF87E84B2FB3",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-PPR-002",
@@ -1108,7 +1119,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-083f1fb3-8a38-46d3-8b9c-5564a111ade7.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-002, Rubber Stamp of Refusal; card identity is metadata only, render no title.\nExact current art brief: A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only, no human or full anonymous character. ONE round navy rubber stamp pins ONE blank rust express envelope flat. ONE solid folded-paper speed ribbon detaches from that same envelope and curls loose beside it. No lettering on stamp or envelope; stamping face can stay hidden downward. Anonymous Form reference supplies blank paper/felt construction only. No separate faceless person, human hand, tray, ruler, folder, glove, extra stamp, coins, symbols or background.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "44F13FCF0487414B31B82FB0CE3B57AE02B29AC58CFA02CC3CDCD39B2B4EC82F"
+        "sha256": "44F13FCF0487414B31B82FB0CE3B57AE02B29AC58CFA02CC3CDCD39B2B4EC82F",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       },
       {
         "catalogId": "DDB-RIT-PPR-003",
@@ -1124,7 +1136,8 @@
         "provenance": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.json",
         "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-1fda66d7-ba52-4d8b-8917-c5f603fbdae3.png",
         "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-003, Unfiled Appeal; card identity is metadata only, render no title.\nExact current art brief: A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Alice slips exactly ONE blank appeal sheet BENEATH a raised discard stamp; exactly ONE OTHER blank ivory form remains safely OUTSIDE a small discard chute. Clearly separate the appeal and the spared form, two forms total. Alice has natural connected arms/neutral wrists, with one realistic hand guiding the appeal; other hand may stay hidden behind the stamp. Only Alice, two forms, stamp and small chute. Preserve her face/body/costume master. No writing, signs, arrows, extra people, ruler, reference folder, trays or floor.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
-        "sha256": "A235D72FC9F3ADCD14C5DE8B9AF8EF4D12A85B0A30A6AB05EA9FCC46871FBAD8"
+        "sha256": "A235D72FC9F3ADCD14C5DE8B9AF8EF4D12A85B0A30A6AB05EA9FCC46871FBAD8",
+        "producerInspection": "Final native raw viewed on light/dark alpha composites; Pending independent review."
       }
     ],
     "blockers": [],
@@ -1168,9 +1181,932 @@
     },
     "reviewConcerns": [
       {
+        "catalogId": "DDB-RIT-CORE-003",
+        "concern": "Three visible forms inside mat plus one outside, rather than exactly two inside and one outside; count mismatch for independent review."
+      },
+      {
         "catalogId": "DDB-RIT-CORE-009",
-        "concern": "Generator substituted a full faceless figure for the single blue guard form despite prop-only instructions. Preserve raw candidate; independent review required."
+        "concern": "Full faceless figure substituted for the single blue guard form; independent subject review required."
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-012",
+        "concern": "Actual native-alpha composites show a diffuse pale halo around scan sheet and fist on the dark background. Raw preserved; independent alpha review required."
+      }
+    ],
+    "generatedCount": 15,
+    "rawVersionCount": 18,
+    "technicalVerification": [
+      {
+        "catalogId": "DDB-RIT-CORE-001",
+        "file": "redesign/full-library/art/ddb-rit-core-001__art-v3.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-002",
+        "file": "redesign/full-library/art/ddb-rit-core-002__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-003",
+        "file": "redesign/full-library/art/ddb-rit-core-003__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-004",
+        "file": "redesign/full-library/art/ddb-rit-core-004__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-005",
+        "file": "redesign/full-library/art/ddb-rit-core-005__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-006",
+        "file": "redesign/full-library/art/ddb-rit-core-006__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-007",
+        "file": "redesign/full-library/art/ddb-rit-core-007__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-008",
+        "file": "redesign/full-library/art/ddb-rit-core-008__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-009",
+        "file": "redesign/full-library/art/ddb-rit-core-009__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-010",
+        "file": "redesign/full-library/art/ddb-rit-core-010__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-011",
+        "file": "redesign/full-library/art/ddb-rit-core-011__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-012",
+        "file": "redesign/full-library/art/ddb-rit-core-012__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-001",
+        "file": "redesign/full-library/art/ddb-rit-ppr-001__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-002",
+        "file": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      },
+      {
+        "catalogId": "DDB-RIT-PPR-003",
+        "file": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "sourceHashVerified": true,
+        "provenanceVerified": true
+      }
+    ],
+    "producerInspection": {
+      "allCurrentRawFilesInspected": true,
+      "method": "Read-only Pillow alpha_composite of untouched native raw RGBA onto #f4f0e6 and #16232d; in-memory viewing resize only, no inspection files or source edits.",
+      "backgrounds": [
+        "#f4f0e6",
+        "#16232d"
+      ],
+      "independentApprovalGranted": false
+    },
+    "repairCandidates": [
+      {
+        "catalogId": "DDB-RIT-CORE-009",
+        "file": "redesign/full-library/art/ddb-rit-core-009__art-v3.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-009__art-v3.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-2c631232-ae50-4757-8a9f-858fd94d8632.png",
+        "sha256": "10EE617CC5A193D7A602680AF96D6570E7E88AFDAFC544EE5B985F3D6951675B",
+        "editTarget": "redesign/full-library/art/ddb-rit-core-009__art-v2.png",
+        "status": "Pending Reviewer03 independent recheck; not selected"
+      },
+      {
+        "catalogId": "DDB-RIT-CORE-012",
+        "file": "redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+        "provenance": "redesign/full-library/art/ddb-rit-core-012__art-v3.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-08ca8780-6985-4d26-9379-2af6e1fe2134.png",
+        "sha256": "0E75286B158AF263B42EA5A02513E0AC015B89AA6C92595BA25DB64E2FD15B2A",
+        "editTarget": "redesign/full-library/art/ddb-rit-core-012__art-v2.png",
+        "status": "Pending Reviewer03 independent recheck; not selected"
       }
     ]
+  },
+  "batch4": {
+    "scope": "DDB-LOC-CORE-011 through DDB-LOC-CORE-030 only",
+    "status": "Production complete; Pending independent review by others",
+    "generator": "Included image_gen",
+    "inspection": "Pending independent review",
+    "existingCurrentRawCheck": {
+      "result": "No existing assigned LOC raw PNG or adjacent sidecar before generation.",
+      "catalogIds": [
+        "DDB-LOC-CORE-011",
+        "DDB-LOC-CORE-012",
+        "DDB-LOC-CORE-013",
+        "DDB-LOC-CORE-014",
+        "DDB-LOC-CORE-015",
+        "DDB-LOC-CORE-016",
+        "DDB-LOC-CORE-017",
+        "DDB-LOC-CORE-018",
+        "DDB-LOC-CORE-019",
+        "DDB-LOC-CORE-020",
+        "DDB-LOC-CORE-021",
+        "DDB-LOC-CORE-022",
+        "DDB-LOC-CORE-023",
+        "DDB-LOC-CORE-024",
+        "DDB-LOC-CORE-025",
+        "DDB-LOC-CORE-026",
+        "DDB-LOC-CORE-027",
+        "DDB-LOC-CORE-028",
+        "DDB-LOC-CORE-029",
+        "DDB-LOC-CORE-030"
+      ]
+    },
+    "references": [
+      "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ],
+    "cards": [
+      {
+        "catalogId": "DDB-LOC-CORE-011",
+        "name": "Corporate Conference Room",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a triangular corporate conference table with three unlettered agenda folders on tall, middle and floor-level stands. Each chair points conspicuously toward one folder. A wall clock is featureless; layered navy carpet, ivory tabletop and rust presentation trays give tactile depth. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-011__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-011__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-5f1adedf-64c3-4a46-af62-e35099d21f75.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-011, Corporate Conference Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a triangular corporate conference table with three unlettered agenda folders on tall, middle and floor-level stands. Each chair points conspicuously toward one folder. A wall clock is featureless; layered navy carpet, ivory tabletop and rust presentation trays give tactile depth. No text, people, UI or frame.\nRequired visual relationships/counts: Exactly THREE blank agenda folders: ONE on a tall stand, ONE on a middle-height stand, ONE on a floor-level stand. Each chair aims toward one of those folders around the triangular table. Clock is entirely featureless, no hands/digits. Interior navy carpet belongs only to the compact room footprint.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "11DB866CC234D42939D06601755A2A9196880E19CFB5DAE0CA7C6F7186B6F7EE"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-012",
+        "name": "Department Lobby During a Fire Drill",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a department lobby mid-fire-drill: an evacuation lane winds around a reception desk piled with emergency staplers and three abandoned briefcases. Open teal doors lead outward; a tiny alarm bell hangs crookedly above blank directional panels. Ivory walls, rust props, deep soft shadows. No writing, actors, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-012__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-012__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3d136b46-8053-422f-a92c-94804cfb8e9e.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-012, Department Lobby During a Fire Drill; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a department lobby mid-fire-drill: an evacuation lane winds around a reception desk piled with emergency staplers and three abandoned briefcases. Open teal doors lead outward; a tiny alarm bell hangs crookedly above blank directional panels. Ivory walls, rust props, deep soft shadows. No writing, actors, UI or frame.\nRequired visual relationships/counts: Exactly THREE abandoned briefcases. The evacuation lane visibly snakes around the overloaded reception desk toward open teal doors. Alarm bell is crooked above BLANK directional panels, without letters or arrows. Staplers are paper props, no real fire, smoke, people or emergency lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "D911C03F23E1659D3B2404C9C2D3A6C086218C61B9C0241484F726124C38A802"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-013",
+        "name": "Surplus Supply Grand Reopening",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a surplus supply counter reopening inside an office storeroom: an express chute climbs above a slow overflowing returns bin, with one blank package poised at the chute mouth. Festive paper ribbons sag over practical steel shelves. Teal, manila and restrained rust accents. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-013__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-013__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-f3dee4f4-c2fa-492f-b8f2-f91613853853.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-013, Surplus Supply Grand Reopening; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a surplus supply counter reopening inside an office storeroom: an express chute climbs above a slow overflowing returns bin, with one blank package poised at the chute mouth. Festive paper ribbons sag over practical steel shelves. Teal, manila and restrained rust accents. No text, people, UI or frame.\nRequired visual relationships/counts: ONE blank package is poised at the elevated EXPRESS chute mouth. The lower slow returns bin is overflowing and distinct. Paper party ribbons visibly sag over practical folded-gray-paper steel-like shelves. No duplicate chutes or package at multiple positions.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "5CECB1BC8EE0B3AF6A16C7A079274E6D6F4107498BCC156E2D620E4F81235E5F"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-014",
+        "name": "Shredding Bay Behind Records",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a secure shredding bay: a crumpled sheet enters a squat shredder while a clean protective folder is lifted by a small conveyor from the very top of the outgoing tray. Only that top folder is accessible. Warm ivory strips, slate-teal machinery, rust roller. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-014__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-014__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-941639aa-f212-46e8-af91-11575e0453a6.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-014, Shredding Bay Behind Records; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a secure shredding bay: a crumpled sheet enters a squat shredder while a clean protective folder is lifted by a small conveyor from the very top of the outgoing tray. Only that top folder is accessible. Warm ivory strips, slate-teal machinery, rust roller. No text, people, UI or frame.\nRequired visual relationships/counts: ONE crumpled sheet enters the squat shredder. ONE clean protective folder lifts off the VERY TOP of a separate outgoing tray by a small conveyor; lower folders stay inaccessible underneath. Distinct top-versus-below relation, no duplicate lifted folder.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "2F78BE602369FC5698696029059E16DC054FD71FADC1BE3C64DFBE1F5616FE1A"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-015",
+        "name": "Elevator of Poor Decisions",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama exposing a tiny elevator shaft across three office floors: the car sits at the middle landing, a mechanical pointer cycles among three blank colored buttons, and six fallen folders fill its floor. Teal doors, ivory layered walls, rust cables, deep shaft shadows. No lettering, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-015__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-015__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-e3b67c92-13d7-45a2-88af-34b28f37356e.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-015, Elevator of Poor Decisions; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama exposing a tiny elevator shaft across three office floors: the car sits at the middle landing, a mechanical pointer cycles among three blank colored buttons, and six fallen folders fill its floor. Teal doors, ivory layered walls, rust cables, deep shaft shadows. No lettering, people, UI or frame.\nRequired visual relationships/counts: Show exactly THREE office-floor landings with the elevator car at the MIDDLE level. Exactly SIX fallen blank folders inside its floor. One mechanical pointer and exactly THREE unmarked colored physical buttons, no letters or numerals anywhere. Shaft is a bounded cutaway paper object.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "BFA37F044B0BABF54D7AD87B0386C6B79126E66E33B14CAC6473D6F07F4E951B"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-016",
+        "name": "Employee Recreation Cabinet Room",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a cramped employee recreation room with a single blank-faced arcade cabinet, a prize-ticket spool feeding into a two-slot card dispenser, and a pizza-shaped felt seat. Only two large tickets remain on the spool. Ivory cabinetry, brick-red trim, navy carpet. No text, actors, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-016__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-016__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c89f5e31-abe9-479b-ba5e-8c1c344cf55b.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-016, Employee Recreation Cabinet Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a cramped employee recreation room with a single blank-faced arcade cabinet, a prize-ticket spool feeding into a two-slot card dispenser, and a pizza-shaped felt seat. Only two large tickets remain on the spool. Ivory cabinetry, brick-red trim, navy carpet. No text, actors, UI or frame.\nRequired visual relationships/counts: ONE arcade cabinet has an entirely BLANK screen. Exactly TWO large blank tickets remain on the spool feeding a dispenser with TWO separate slots. Include one pizza-shaped felt seat; no cartoon faces, characters or printed game display.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "FF8A10CEB4975ACDA06AE895B1173FFF60C33FD3C3B68D12A68D6CCC086244FF"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-017",
+        "name": "Wellness Produce Counter",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a wellness produce counter wedged between filing cabinets: an exchange tray holds a folded red practice form beside a giant paper pear, and a tiny fruit cart has a quiet bench-side delivery chute. Felt apple skins, ivory counter, teal drawers. No lettering, actors, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-017__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-017__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-60f95a01-fc02-4481-8087-1c6e907de8b9.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-017, Wellness Produce Counter; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a wellness produce counter wedged between filing cabinets: an exchange tray holds a folded red practice form beside a giant paper pear, and a tiny fruit cart has a quiet bench-side delivery chute. Felt apple skins, ivory counter, teal drawers. No lettering, actors, UI or frame.\nRequired visual relationships/counts: Counter is wedged between filing cabinets. One exchange tray contains ONE folded red practice form beside ONE giant faceted paper pear. Small fruit cart's delivery chute ends at a quiet bench. Fruit skins may use restrained felt; furniture remains layered cardstock.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "30A0700D3045AAFEE1A7DE302FABD3A6594E68DFE29CC46B0B7B0A6527A20B17"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-018",
+        "name": "Fire Exit Between Two Training Rooms",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama centered on a double-swing fire door connecting two tiny corporate training rooms. Opposed paper push-bars bend in opposite directions; a low outgoing chute runs beneath a two-slot incoming tray. Scuffed teal door, ivory walls, rust training pads, deep hinge shadows. No words, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-018__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-018__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7e727b20-d11f-4036-b42c-2dc2c44002e6.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-018, Fire Exit Between Two Training Rooms; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama centered on a double-swing fire door connecting two tiny corporate training rooms. Opposed paper push-bars bend in opposite directions; a low outgoing chute runs beneath a two-slot incoming tray. Scuffed teal door, ivory walls, rust training pads, deep hinge shadows. No words, people, UI or frame.\nRequired visual relationships/counts: Opposing push-bars on the double-swing fire door visibly bend in opposite directions. A low OUTGOING chute passes beneath ONE two-slot INCOMING tray. Two compact training rooms flank it with rust practice pads; no arrows or exit lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "F5B1F3A1B6D6DDC82415E6C5DE791541DE3285CF1082AAC35A7A540C37C893DE"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-019",
+        "name": "Ergonomics Test Lab",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of an ergonomics test lab containing a chair with adjustable paper bolsters surrounding conspicuously bare head and ankle spaces, three compression-test blocks, and a small inspection desk. Teal felt upholstery, ivory folded armatures, rust knobs and soft dimensional shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-019__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-019__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bc2dd387-ff16-4779-a4ea-61bce4535676.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-019, Ergonomics Test Lab; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an ergonomics test lab containing a chair with adjustable paper bolsters surrounding conspicuously bare head and ankle spaces, three compression-test blocks, and a small inspection desk. Teal felt upholstery, ivory folded armatures, rust knobs and soft dimensional shadows. No text, people, UI or frame.\nRequired visual relationships/counts: The adjustable chair has paper bolsters yet visibly EMPTY, unprotected head and ankle spaces. Exactly THREE compression test blocks beside a small inspection desk. No occupant, anatomical body, mannequin, eyes or humanoid test figure.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "90AA1C2CD7A65A4590917E2FCEBB33A6E934387F01D10DFBCA5AFC1C6B18EB1B"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-020",
+        "name": "Night-Shift Reception Kiosk",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a lonely night-shift reception kiosk under one warm desk lamp: two incoming folders face two outgoing trays, a sagging felt cushion slumps behind the desk, and a cold empty mug sits beside a silent bell. Vast navy negative space, teal glass, rust lamp. No letters, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-020__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-020__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9a0c258a-abfe-4cd3-8664-59020a812f1f.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-020, Night-Shift Reception Kiosk; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a lonely night-shift reception kiosk under one warm desk lamp: two incoming folders face two outgoing trays, a sagging felt cushion slumps behind the desk, and a cold empty mug sits beside a silent bell. Vast navy negative space, teal glass, rust lamp. No letters, people, UI or frame.\nRequired visual relationships/counts: Exactly ONE warm rust desk lamp, TWO incoming folders and TWO outgoing trays. Sagging felt cushion behind desk, ONE empty cold mug and ONE silent bell. Navy negative space is contained within the room's navy paper surfaces, never a broad opaque image background or external vignette.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "A7BDC1AFC70895AD736229DA4781FE86B00ECE7A90E3FDEE6876DF75CCCF7CDF"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-021",
+        "name": "Fastener Supply Counter",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of an internal fastener counter with a tiny installation vice, binder clips arranged in three empty fittings, and a payment slot that accepts an entire blank sheet. An Accessory-sized pegboard niche stands above a teal desk. Brass paper handles, manila stock, heavy soft shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-021__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bb3bdcb3-882b-4962-839c-23a8f578fc83.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-021, Fastener Supply Counter; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an internal fastener counter with a tiny installation vice, binder clips arranged in three empty fittings, and a payment slot that accepts an entire blank sheet. An Accessory-sized pegboard niche stands above a teal desk. Brass paper handles, manila stock, heavy soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: Small installation vice on teal counter, THREE vacant installation fittings with binder clips arranged neatly at them, a sheet-wide payment slot and an accessory-sized pegboard niche above. Entire blank sheet can enter slot. No printed pegboard labels, rulers or extra tools from the material reference.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "A5CB44EC1852A153F858FDEB8C2A3F19797099EDD82002DA542917CAF9ADE327"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-022",
+        "name": "Basement Lost-Property Office",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a basement lost-property office whose cubbies contain abandoned crumpled habits shaped like old training props. A single claim hatch opens onto two pristine blank folders; below it a locked waste slot swallows one ragged sheet. Dusty felt, ivory shelves, rust lamp, teal pipes. No words, ghosts, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-022__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-f9af5763-8c19-4e6b-bbc2-6ab2cd55662c.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-022, Basement Lost-Property Office; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a basement lost-property office whose cubbies contain abandoned crumpled habits shaped like old training props. A single claim hatch opens onto two pristine blank folders; below it a locked waste slot swallows one ragged sheet. Dusty felt, ivory shelves, rust lamp, teal pipes. No words, ghosts, people, UI or frame.\nRequired visual relationships/counts: Exactly TWO pristine blank folders at the single claim hatch; exactly ONE ragged sheet enters the locked waste slot below. Cubbies hold crumpled old training-prop shapes, not ghosts, people, faces or living figures. Restrained dusty felt, teal pipes and one rust lamp.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "FAF3D21681526F6DC100FD9F67E8F90E39858948FFA3BC30ADBA9C08EC6F5189"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-023",
+        "name": "Staff Birthday Party Room",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a staff birthday room: a tiny paper cake sits behind a rolled exercise mat and an empty snack wrapper in a conspicuous three-prop line. Exactly three cupcake wells are cut into the buffet tray. Rust bunting, ivory folders used as plates, teal office chairs. No lettering, actors, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-023__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-534f9fbb-88a7-4b22-87d3-020188c354ef.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-023, Staff Birthday Party Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a staff birthday room: a tiny paper cake sits behind a rolled exercise mat and an empty snack wrapper in a conspicuous three-prop line. Exactly three cupcake wells are cut into the buffet tray. Rust bunting, ivory folders used as plates, teal office chairs. No lettering, actors, UI or frame.\nRequired visual relationships/counts: Conspicuous THREE-PROP LINE: one tiny paper cake behind one rolled exercise mat and one empty snack wrapper. Buffet tray has exactly THREE EMPTY cupcake wells. Keep rust bunting entirely unlettered; no extra cakes, cupcakes, candles with numerals or people.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "2EF3897E4A6E5B546ACB2C4D24142A550A2056A71A73CF055BA3AEEC070DEA90"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-024",
+        "name": "Uniform Laundry Room",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-024__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-5c14dd61-f71a-4dc1-8c25-b3eaf997a157.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-024, Uniform Laundry Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.\nRequired visual relationships/counts: Washer drum contains folded guard-shaped paper sheets. Exactly ONE freshly pressed folder hangs at the VERY TOP of a drying rack over an outgoing bin. Steam is a few solid restrained felt/paper curls close to machinery, no cloudy atmospheric backdrop. No clothing-wearing people.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "C69EC543C7131027E4E3EDAEB59E5006070A5F904CA90F73201D3736293F26E4"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-025",
+        "name": "Compliance Recording Studio",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a compliance recording booth with a tiny camera aimed at a padded demonstration spot. One crumpled filmstrip winds into an outtake tray that yields two clean blank sheets; a separate pristine film spool waits behind glass. Teal acoustic felt, rust camera, ivory backdrop. No lettering, actors, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-025__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9821b715-2096-439b-8424-838ca94eccfa.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-025, Compliance Recording Studio; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a compliance recording booth with a tiny camera aimed at a padded demonstration spot. One crumpled filmstrip winds into an outtake tray that yields two clean blank sheets; a separate pristine film spool waits behind glass. Teal acoustic felt, rust camera, ivory backdrop. No lettering, actors, UI or frame.\nRequired visual relationships/counts: ONE rust camera aims at one padded demonstration spot. ONE crumpled filmstrip winds into an outtake tray yielding exactly TWO clean blank sheets. A distinct pristine film spool waits behind glass. No actors on camera screens, labels, text or printed imagery.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "BAB8142B671823E80F0F15C503064D928F489BBD88552A7DEB7368CC39AA391E"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-026",
+        "name": "Equipment Locker Room",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a staff equipment locker room with one open torso-shaped locker, a protective accordion file hung on a paper hanger, and a mirror reflecting an unmistakably empty armor stand. Separate small body-slot cubbies surround the main locker. Ivory laminate, teal doors, rust bench and soft shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-026__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7a2d9991-9049-4e75-be48-1c7ccf49f1fc.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-026, Equipment Locker Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a staff equipment locker room with one open torso-shaped locker, a protective accordion file hung on a paper hanger, and a mirror reflecting an unmistakably empty armor stand. Separate small body-slot cubbies surround the main locker. Ivory laminate, teal doors, rust bench and soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: ONE open torso-shaped equipment locker holds one protective accordion file on a paper hanger. A mirror reflects the SAME unmistakably EMPTY armor stand. Small body-slot storage cubbies around it contain no human body parts, occupant, face or living mannequin.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "475721F9385A7C62DF333C36C9C616804FB399D05791F1EB5B4E43923C275E84"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-027",
+        "name": "Canteen Tray-Return Conveyor",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of an office canteen tray-return conveyor looping visibly under the floor: an empty snack tray enters one side, a folded practice sheet rides to the bottom of a vertical sorter, and a single fresh sheet exits above. Teal belt, rust rollers, ivory trays, felt crumbs. No words, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-027__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-4106106f-eeb4-4fdd-b18b-fa400c485121.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-027, Canteen Tray-Return Conveyor; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an office canteen tray-return conveyor looping visibly under the floor: an empty snack tray enters one side, a folded practice sheet rides to the bottom of a vertical sorter, and a single fresh sheet exits above. Teal belt, rust rollers, ivory trays, felt crumbs. No words, people, UI or frame.\nRequired visual relationships/counts: Conveyor loop is visibly exposed BENEATH the room's own cutaway floor. ONE empty snack tray enters; ONE folded practice sheet reaches the BOTTOM of a vertical sorter; exactly ONE fresh sheet exits ABOVE. Keep top/bottom and looping belt route clear, no extra output sheets.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "D3D74FA1266FABEF64AEF7226BB617067AD478952095F039A24F6C3F2426DF51"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-028",
+        "name": "Interior Zen Atrium",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of an interior zen atrium enclosed by glass meeting-room walls: a single red practice folder lies beneath a layered sand circle, while two clean pages rest on a stone-like paper meditation seat. Tiny raked felt gravel, teal glazing, ivory leaves and warm soft shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-028__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-5c888a77-887c-485d-a3a6-cf6c9ad0551d.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-028, Interior Zen Atrium; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an interior zen atrium enclosed by glass meeting-room walls: a single red practice folder lies beneath a layered sand circle, while two clean pages rest on a stone-like paper meditation seat. Tiny raked felt gravel, teal glazing, ivory leaves and warm soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: ONE red practice folder peeks from BENEATH the layered sand circle. Exactly TWO clean ivory pages sit on the stone-like paper meditation seat. Glass meeting-room walls enclose the compact atrium; raked felt gravel and ivory paper leaves are contained inside, no outside scenery or real sand floor.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "08499224A6D0E230897DFFFF48FC3466AF2C6E015DFDD237EA7FB6418E6AA33F"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-029",
+        "name": "Bamboo-Partition Design Studio",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a design studio divided by bamboo-like rolled blueprint partitions: one dense screen is dented at torso height while a clear low corridor bends around its edge. Drafting desks hold blank plans and rolled ivory tubes. Slate-teal felt flooring, rust brackets, pronounced soft paper shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-029__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-6a72656b-55d3-48ae-8cee-3c1c0619df3f.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-029, Bamboo-Partition Design Studio; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a design studio divided by bamboo-like rolled blueprint partitions: one dense screen is dented at torso height while a clear low corridor bends around its edge. Drafting desks hold blank plans and rolled ivory tubes. Slate-teal felt flooring, rust brackets, pronounced soft paper shadows. No text, people, UI or frame.\nRequired visual relationships/counts: Bamboo-like partitions are rolled BLANK blueprint paper tubes. ONE dense screen has a clear dent at torso height while an open LOW corridor visibly bends around its edge. Drafting desks carry blank plans and rolled ivory tubes, no drawn diagrams, rulers, figures or lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "91A8D82933C01C7292887A33BB5C3D9AE8251C487521BE756613112F1AB77A30"
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-030",
+        "name": "Municipal Budget Hearing Mat",
+        "category": "Location",
+        "artCastIds": [],
+        "artMode": "location",
+        "artBrief": "Cutaway paper office diorama of a municipal hearing room where a small practice mat replaces the witness chair. A paper guillotine trims one red practice form into a pair of blank purchasing vouchers on a committee desk. Tiered ivory benches, teal carpet, rust microphone stems, heavy soft shadows. No text, people, UI or frame.",
+        "status": "Generated; pending independent review",
+        "file": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+        "provenance": "redesign/full-library/art/ddb-loc-core-030__art-v2.json",
+        "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-a977f927-0e22-49e6-bda4-1f59d6596d0a.png",
+        "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-030, Municipal Budget Hearing Mat; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a municipal hearing room where a small practice mat replaces the witness chair. A paper guillotine trims one red practice form into a pair of blank purchasing vouchers on a committee desk. Tiered ivory benches, teal carpet, rust microphone stems, heavy soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: One small practice mat replaces the witness CHAIR. ONE paper guillotine on the committee desk trims ONE red practice form into exactly TWO blank purchasing vouchers. Tiered ivory benches and rust microphone stems are empty, no audience, people, letters, budget numbers or UI.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+        "sha256": "8660FA8D58A781410CC32BD8C5CF5A54243787C6A6ECFE59BA21C13F9FAE8879"
+      }
+    ],
+    "blockers": [],
+    "generatedCount": 20,
+    "technicalCopyVerification": [
+      {
+        "catalogId": "DDB-LOC-CORE-011",
+        "file": "redesign/full-library/art/ddb-loc-core-011__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-012",
+        "file": "redesign/full-library/art/ddb-loc-core-012__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-013",
+        "file": "redesign/full-library/art/ddb-loc-core-013__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-014",
+        "file": "redesign/full-library/art/ddb-loc-core-014__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-015",
+        "file": "redesign/full-library/art/ddb-loc-core-015__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-016",
+        "file": "redesign/full-library/art/ddb-loc-core-016__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-017",
+        "file": "redesign/full-library/art/ddb-loc-core-017__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-018",
+        "file": "redesign/full-library/art/ddb-loc-core-018__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-019",
+        "file": "redesign/full-library/art/ddb-loc-core-019__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-020",
+        "file": "redesign/full-library/art/ddb-loc-core-020__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-021",
+        "file": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-022",
+        "file": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-023",
+        "file": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-024",
+        "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-025",
+        "file": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-026",
+        "file": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-027",
+        "file": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-028",
+        "file": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-029",
+        "file": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "catalogId": "DDB-LOC-CORE-030",
+        "file": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "sourceHashVerified": true,
+        "provenanceVerified": true,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      }
+    ],
+    "selfIndependentReviewPerformed": false
+  },
+  "followOnQueue": {
+    "repairs": [
+      "DDB-RIT-CORE-009",
+      "DDB-RIT-CORE-012"
+    ],
+    "independentQA": [
+      "DDB-LOC-CORE-001",
+      "DDB-LOC-CORE-002",
+      "DDB-LOC-CORE-003",
+      "DDB-LOC-CORE-004",
+      "DDB-LOC-CORE-005",
+      "DDB-LOC-CORE-006",
+      "DDB-LOC-CORE-007",
+      "DDB-LOC-CORE-008",
+      "DDB-LOC-CORE-009",
+      "DDB-LOC-CORE-010",
+      "DDB-LOC-CORE-031",
+      "DDB-LOC-CORE-032",
+      "DDB-LOC-CORE-033",
+      "DDB-LOC-CORE-034",
+      "DDB-LOC-CORE-035",
+      "DDB-LOC-CORE-036",
+      "DDB-LOC-CORE-037",
+      "DDB-LOC-CORE-038",
+      "DDB-LOC-CORE-039",
+      "DDB-LOC-CORE-040"
+    ],
+    "excludedOwnQA": "Never independently review own LOC011-030 or RIT cards.",
+    "CONQA": "Removed by user; Reviewer03 owns remaining CON QA."
+  },
+  "independentQA": {
+    "scope": "DDB-LOC-CORE-001 through 010 and 031 through 040; own LOC011-030 and all own RIT excluded; CON excluded by user.",
+    "report": "redesign/art-production/reviews/producer01-other-loc-01/results.json",
+    "status": "Review in progress",
+    "ownCardsExcluded": true
   }
 }

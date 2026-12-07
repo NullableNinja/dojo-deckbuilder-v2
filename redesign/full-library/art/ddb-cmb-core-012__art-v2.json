@@ -1,0 +1,46 @@
+{
+  "catalogId": "DDB-CMB-CORE-012",
+  "modelId": "PF-M012",
+  "name": "Clock In, Block Out",
+  "artMode": "scene",
+  "artBrief": "Bob punches a blank timecard into a miniature mechanical clock, braces that timecard folder against a dummy strike, then turns the same hip into a return jab. Two small clock hands lean forward together on the prop. Brick-red/navy/ivory paper and felt, stocky chestnut-haired Bob, no clock digits, text or frame.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-012__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nBOB CONSISTENCY OVERRIDE: Image1 old approved Margin Cutter and image2 confirmed Swivel-Chair card scene are PRIMARY and DOMINANT. Match those old scenes' angular cheek/jaw, swept chestnut hair silhouette, broad adult chest/shoulders and head/body scale, natural hands/forearms, faceted layered rust-red gi folds, ivory belt, navy trousers, restrained matte paper skin and felt grain. White sclera and brown irises, restrained expression. Do not reinterpret Bob as round-faced toy, puffed doll, chibi or glossy plastic. Bob master is SUPPORTING ONLY, must not override old scenes. Do not inherit any other people from scene references unless listed in authored cast.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: Bob punches a blank timecard into a miniature mechanical clock, braces that timecard folder against a dummy strike, then turns the same hip into a return jab. Two small clock hands lean forward together on the prop. Brick-red/navy/ivory paper and felt, stocky chestnut-haired Bob, no clock digits, text or frame.\nCOMPOSITION: Three separate complete Bob poses for blank timecard insertion, folder block, return jab. Clock only two hands, no digits. No unrequested Alice.\nOnly authored cast: ILL-BOB, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-02ae6462-3a2f-4829-9b21-19242d785816.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/bob-master-v1.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:07:55.544Z",
+  "inspection": "Pass: Independent visual review. Three separate Bob poses have continuous adult joints. Timecard release, two folder-edge grips and final straight fist connect naturally; no fused repeated limbs. Compared to old002/007, angular cheek/jaw, swept layered forelock, restrained eyes/smile and broad adult chest/arms remain. Rust gi folds are faceted; dummy has round eyes/bent strip. Clear actual air through clock slot, arrows and vignette gaps on both themes; no cloudy background. Full figures, feet, hair, cards, clock and both dummy stands complete. Rust clock/gi, navy pants and ivory folders retain local shadow separation on both backgrounds.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-012__art-v2--ac597dd26cc4-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-012",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,19 @@
+{
+  "catalogId": "DDB-CMB-CORE-034",
+  "name": "Bob old-art consistency repair 034",
+  "category": "Learned Combo",
+  "file": "ddb-cmb-core-034__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-034__art-v2.png",
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: identity-preserve. Repair image 1's BOB to match the EXACT SAME BOB and papercraft rendering in old approved card images 2 and 3. Image 1 is the edit target: preserve its action, framing, prop arrangement, dummy and transparent isolation. Images 2 and 3 are the DOMINANT identity/style references, NOT new scene props. Restore the old adult face shape, angular cheek/jaw planes, nose, eye/brow construction, swept layered brown hair silhouette, broad adult physique and original head-to-body and hand-to-forearm scale. Preserve the warm paper skin, substantial folded rust gi with ivory belt and dark navy folded trousers, charcoal shoes, tactile cut layers and local heavy overlap shadows EXACTLY as old references. Avoid newer flattened broad face, puffed mitten hands, enlarged head, rounded toy body or simplified sticker-like facial planes. Keep every exposed human hand naturally connected with correct thumbs and plausible five-digit grip; do not invent limbs. Keep target props and their exact functions, no copying chair, knee pad, folder-strike or arrows from references. No text, frame, UI, floor, haze or painted checkerboard. Genuine transparent alpha, all target objects complete with clear margins. Output a landscape 4:3 independent illustration. This is a correction to the existing target only.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e88c16c8-212f-444b-8b15-ff3de7938c02.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Direct old002/old007/v2/v3 comparison shows a narrower faceted lower face, swept pointed hair silhouette, adult body/head relationship and sharper rust gi/forearm planes; white/iris eyes and restrained expression remain. Native comparisons show less puffed napkin pinch and a credible snack pinch with natural thumb opposition and connected wrists. Napkin, sleeve ailment, intact snack wrapper, dummy and crouched scene layout remain. Both actual composites are clean and completely framed, with restrained matte paper/felt depth.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json#DDB-CMB-CORE-034",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

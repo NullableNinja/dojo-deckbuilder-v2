@@ -7,7 +7,9 @@ OUT = pathlib.Path(__file__).resolve().parent
 ART = ROOT / 'redesign/full-library/art'
 IDS = ([f'DDB-CMB-CORE-{i:03}' for i in range(2,31)] +
        [f'DDB-RIT-CORE-{i:03}' for i in range(1,13)] +
-       [f'DDB-RIT-PPR-{i:03}' for i in range(1,4)])
+       [f'DDB-RIT-PPR-{i:03}' for i in range(1,4)] +
+       [f'DDB-CON-CORE-{i:03}' for i in range(60,63)] +
+       [f'DDB-CON-PPR-{i:03}' for i in (2,4,5,6,7,8,9)])
 BG = ('#f4f0e6', '#16232d')
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def info(path):

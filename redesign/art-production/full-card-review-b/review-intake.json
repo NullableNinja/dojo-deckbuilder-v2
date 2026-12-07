@@ -1,0 +1,137 @@
+{
+  "reviewer": "B / independent reviewer02",
+  "updatedAt": "2026-12-07T21:32:06.679229+00:00",
+  "scope": {
+    "expectedCards": 646,
+    "allIdsIndividual": true,
+    "independentOfReviewerA": true,
+    "primaryEmphasis": [
+      "distinct identity",
+      "flavorful effects",
+      "interaction",
+      "memorable play decisions",
+      "dull or redundant designs",
+      "frustrating play patterns"
+    ],
+    "alsoAssess": [
+      "theme and fit",
+      "sense and clarity",
+      "acceptability",
+      "mechanical compatibility and shared primitives"
+    ]
+  },
+  "status": "semantic-review-paused-awaiting-authoritative-publication-source-confirmation",
+  "semanticReviewsCompleted": 0,
+  "verifiedSnapshot": {
+    "manifest": "redesign/art-production/review-inputs/manifest.json",
+    "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+    "modelSha256": "3d1fe8a6e3c4c36250c18361e91e2b96ff3c315d0d111e1ea5b9b1c8279b01a0",
+    "count": 646
+  },
+  "sourcePolicy": "Do not assess gameplay from stale art-branch models. Parent supplies verified latest Second Printing catalog, governing rules/primitive contract, source/version and hashes. Verify all 646 unique IDs before semantic review. Preparation references do not verify current catalog content.",
+  "instructionReferences": [
+    {
+      "file": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/AGENTS.md",
+      "exists": true,
+      "sha256": "e383a73c9a5ef4d03ffee82fad9970d60a870f76553c34867c36af0ba02c2cb4",
+      "use": "Instructions and preparation only; not a verified current card catalog."
+    },
+    {
+      "file": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/combat-v3/authoring-contract.json",
+      "exists": true,
+      "sha256": "b8277a6b5f53aa60e96345c819ca0b209310f6f7c0c9bd59ad0f647fd01fe0ae",
+      "use": "Instructions and preparation only; not a verified current card catalog."
+    },
+    {
+      "file": "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/combat-v3/art-style-lock.json",
+      "exists": true,
+      "sha256": "5d612ce4aae2ea77f086d819cb641780ff5a383da73f40a7129a61e9284cd1aa",
+      "use": "Instructions and preparation only; not a verified current card catalog."
+    },
+    {
+      "file": "C:/Users/Thoma/Downloads/chatgpt-card-rewrite-prompt.md",
+      "exists": true,
+      "sha256": "4cfd68875d554fee64bc8ed6cbbd0eb76194eb485405cac2d6cb0faa37333494",
+      "use": "Instructions and preparation only; not a verified current card catalog."
+    }
+  ],
+  "contractDiscrepanciesToResolveAgainstVerifiedSource": [
+    {
+      "topic": "Program shape",
+      "authoringContract": "effectProgram array with trigger/action/conditions/limit and actions including conditional/choice.",
+      "downloadsBrief": "abilities with when/if/do/limit and chooseOne.",
+      "handling": "Record the actual supplied grammar and exact mismatch; propose compatible data, never silently translate or invent engine support."
+    },
+    {
+      "topic": "Trigger timing",
+      "authoringContract": "onInitiate, afterResolve, passive, activate and declaration triggers.",
+      "downloadsBrief": "startOfYell, afterStrike, whileEquipped, reaction, onKO.",
+      "handling": "Need parent-verified governing timing and runtime vocabulary. Flag unresolved differences rather than treating names as interchangeable."
+    },
+    {
+      "topic": "Shared vocabulary and balance model",
+      "authoringContract": "Ten status definitions, hidden wear, provisional density floors and retained fighter identities.",
+      "downloadsBrief": "Closed primitive lists, ability/effect budgets and cost formula.",
+      "handling": "Use latest verified rules to judge compatibility; keep cost estimates and fun/balance judgments explicitly untested."
+    }
+  ],
+  "artQueue": {
+    "parentCmb": {
+      "index": "redesign/art-production/reviews/new-cards-02/qa-parent-cmb031-055-ppr-index.json",
+      "summary": {
+        "reviewed": 29,
+        "pass": 23,
+        "hold": 6,
+        "pending": 0
+      },
+      "holdsAwaitingSuppliedCorrections": [
+        "redesign/full-library/art/ddb-cmb-core-043__art-v2.png",
+        "redesign/full-library/art/ddb-cmb-core-045__art-v2.png",
+        "redesign/full-library/art/ddb-cmb-core-049__art-v2.png",
+        "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
+        "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
+        "redesign/full-library/art/ddb-cmb-core-054__art-v2.png"
+      ]
+    },
+    "oldRepairs": {
+      "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
+      "pass": 9,
+      "hold": 0
+    },
+    "pendingParentFirstReviewHandoff": [
+      {
+        "file": "redesign/full-library/art/ddb-atk-core-061__art-v2.png",
+        "exists": true,
+        "reviewed": false
+      },
+      {
+        "file": "redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
+        "exists": true,
+        "reviewed": false
+      },
+      {
+        "file": "redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
+        "exists": true,
+        "reviewed": false
+      }
+    ],
+    "handoffEvidence": "No parent first-review result found in top-level art-production batch reports as of this intake; sidecars say Pending independent visual review. File existence is not a visual verdict.",
+    "ownership": "Continue assigned anatomy/style/alpha QA in reviews/new-cards-02; reviewer03 owns art CMB002-030/RIT. Full-card semantic review covers all 646 regardless of art reviewer ownership."
+  },
+  "writes": "Only this reviewer folder for full-card reports/proposals; existing exclusive art QA folder for outstanding image review. No global metadata, mechanics, engine, card JSON, raw images, sidecars or Git writes.",
+  "nextSteps": [
+    "Finish art corrections when explicitly supplied and additional three repairs after parent first-review handoff.",
+    "Validate parent supplied latest 646-card snapshot and rules provenance.",
+    "Assess every ID in batches with individual evidence and specific reasons; record tested=false.",
+    "Compare the full set for redundant roles and revise provisional redundancy findings.",
+    "Propose warranted concrete remakes using shared primitives; preserve IDs/names/art/flavor unless a stated concrete reason requires a change.",
+    "Validate exact ID coverage, evidence, hashes and proposal compatibility, then hand reports to parent for reconciliation."
+  ],
+  "currentWritingGuide": "Snapshot R1-R46 rulings govern price and authoring amendments, including default permanent equipment and optional Wear prices.",
+  "provisionalIndividualNotes": 50,
+  "pauseReason": "Parent reports local V2 HEAD f3a53aad has a different model blob from supplied origin/main b8a7de739bdf8304129c917daa30dd3a546d495e; publication source under investigation. User explicitly paused further semantic review.",
+  "provisionalNoteFiles": [
+    "batch-01-notes.json",
+    "batch-01-notes-part2.json"
+  ]
+}

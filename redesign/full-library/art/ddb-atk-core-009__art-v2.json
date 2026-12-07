@@ -1,0 +1,87 @@
+{
+  "catalogId": "DDB-ATK-CORE-009",
+  "name": "Three-Hole Breach",
+  "file": "redesign/full-library/art/ddb-atk-core-009__art-v2.png",
+  "status": "Pending independent review",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/attacks/art/009-art-v1.png",
+    "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-5666e50b-2900-45aa-b03b-c7f2c323580c.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority. Image 2 is a component reference ONLY for the dummy face; do not import its pose, stand or background.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY the paper dummy's mouth at upper right. Replace its open triangular red mouth with ONE narrow solid bent red cardstock strip matching the mouth construction in image 2, with a small angular bend, no open interior, no hollow polygon, no teeth. Preserve the existing TWO round punched-paper eyes, sheet head angle, accordion torso with punched holes, clips, stand, all flying disks and wedges. Keep Alice, both hand grips, mechanical hole-punch prop and full pose exactly as in image 1.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+  "references": [
+    "redesign/attacks/art/009-art-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/attacks/art/009-art-v1.png",
+    "redesign/art-production/reviews/proofs-batch-02/23-DDB-ATK-CORE-009.png"
+  ],
+  "repairRequest": "Preserve exact punch/actor composition and restore the approved bent red mouth strip; do not treat the visual change as approval for new mechanics.",
+  "reviewFindings": {
+    "anatomy": "Alice has two connected mechanical-punch grips with credible finger wraps and wrist alignment; legs remain adult and continuous.",
+    "styleAndCast": "HOLD: dummy mouth becomes an open triangular red shape, departing from approved bent-strip construction. Alice and paper material retain identity.",
+    "alpha": "Actual light/dark air through punch handle and around flying disks is clean; no atmospheric haze.",
+    "framing": "Complete punch, all disks, Alice and dummy stand."
+  },
+  "productionStatus": "Candidate saved; Pending independent review",
+  "sha256": "49547e65bb07bd0d7dd31fd055d830ebcf56ebd0d9519cf4beeb84f30db80f21",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 826081,
+    "partialAlphaPixels": 745145,
+    "opaquePixels": 1302,
+    "alphaBBox": [
+      0,
+      20,
+      1401,
+      1066
+    ],
+    "visibleAlphaBBoxAt8": [
+      16,
+      26,
+      1396,
+      1059
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/attacks/art/009-art-v1.png",
+      "sha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b"
+    },
+    {
+      "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": false,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Exact old-target comparison replaces the dummy open polygon mouth with the approved single bent red paper strip; round punched eyes, sheet head, accordion torso, punch-tool/holes/cut disks and Alice remain coherent. Both actual composites preserve Alice identity, credible two-handle grips, stance, material depth and full framing, with clear alpha and no significant restaging or unrelated props. Existing old scene content is preserved; this is art approval only.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-ATK-CORE-009",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

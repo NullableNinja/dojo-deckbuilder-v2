@@ -1,0 +1,49 @@
+{
+  "verifiedAt": "2026-12-07T21:40:22.251253+00:00",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "cardCount": 646,
+  "inputHashesVerified": [
+    {
+      "source": "redesign/combat-v3/published-models.json",
+      "file": "redesign/art-production/review-inputs/redesign__combat-v3__published-models.json",
+      "sha256": "3d1fe8a6e3c4c36250c18361e91e2b96ff3c315d0d111e1ea5b9b1c8279b01a0"
+    },
+    {
+      "source": "redesign/combat-v3/authoring-contract.json",
+      "file": "redesign/art-production/review-inputs/redesign__combat-v3__authoring-contract.json",
+      "sha256": "92b97fb22c40cf3156c45540b4aa3688823a47e54796da2125b1cd37a5186e31"
+    },
+    {
+      "source": "content/editions/second-printing/cards.json",
+      "file": "redesign/art-production/review-inputs/content__editions__second-printing__cards.json",
+      "sha256": "e69d5be689fa714523d4ee72d859071d0b41b7c9042a5662e47f004fe44539cf"
+    },
+    {
+      "source": "content/editions/second-printing/effects.json",
+      "file": "redesign/art-production/review-inputs/content__editions__second-printing__effects.json",
+      "sha256": "f6425f8b6d9d735016e1f5dc39efca09a373dd61db51af4579f62b6ea2bf4916"
+    },
+    {
+      "source": "docs/card-writing-guidelines.md",
+      "file": "redesign/art-production/review-inputs/docs__card-writing-guidelines.md",
+      "sha256": "df1a36c8741e84920e68734b1296097337dac179571eacaad205373cf6c9910c"
+    },
+    {
+      "source": "docs/chatgpt-card-rewrite-prompt.md",
+      "file": "redesign/art-production/review-inputs/docs__chatgpt-card-rewrite-prompt.md",
+      "sha256": "4cfd68875d554fee64bc8ed6cbbd0eb76194eb485405cac2d6cb0faa37333494"
+    },
+    {
+      "source": "content/rules.json",
+      "file": "redesign/art-production/review-inputs/content__rules.json",
+      "sha256": "c798cab0abf7e9162c5d2ac3ddb0cab7ff6ae7004d6d6ac5fa6bd9ffaa656c2a"
+    }
+  ],
+  "uniqueModelAndEditionIds": true,
+  "modelEditionNameCostRulesFlavorMatch": true,
+  "modelAndEditionEffectProgramsMatch": true,
+  "currentGameplayAuthority": "The supplied latest-main snapshots, not frozen art-branch models. Current guidelines R1-R46 amend the older generic prompt; specific authoring-contract status definitions govern the ten combat statuses.",
+  "downloadsPromptCompared": "C:/Users/Thoma/Downloads/chatgpt-card-rewrite-prompt.md is text-identical to the supplied docs prompt snapshot.",
+  "reads": "Complete authoring contract, both cardwriting guides, user Downloads prompt, supplied core-rule chapters/rulings/glossary/house rules read. Every card and paired program is individually assessed in batches; parsing/source parity alone is never a design verdict.",
+  "sourceParityIsNot": "No runtime, balance, gameplay or visual acceptance claim."
+}

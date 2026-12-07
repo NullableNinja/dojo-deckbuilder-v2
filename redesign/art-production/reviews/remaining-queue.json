@@ -1,12 +1,15 @@
 {
-  "updatedAt": "2026-12-07T20:40:31.709691+00:00",
-  "snapshotAt": "2026-12-07T20:21:29.319619+00:00",
-  "policy": "All remaining current/preexisting selected illustration paths discovered from full-library, accepted registry and production manifest. Refresh against live selections before each batch; retain ledger and skip identical reviewed file/hash tuples. Candidate recovery and future generation stay with producer. Cards precede new sprites/bosses.",
+  "updatedAt": "2026-12-07T21:43:16.164602+00:00",
+  "snapshotAt": "2026-12-07T21:43:16.164602+00:00",
+  "policy": "Current selected raw/hash pending queue only. Full existing-art scope restored across ATK/DEF/DEQ/GEA/KAT/STA/WPN and CMB001. New candidates and repair snapshots owned by Pauli/reviewer03 excluded from selection. Original416 queue archived.",
   "counts": {
     "discoveredSelectedOrDirectedCandidate": 416,
-    "reviewed": 100,
-    "remaining": 316,
-    "heldForProducerRecheck": 10
+    "reviewed": 250,
+    "remaining": 125,
+    "heldForProducerRecheck": 17,
+    "currentExportTotal": 505,
+    "currentPending": 126,
+    "externallyOwnedNewPending": 1
   },
   "recheckQueue": [
     {
@@ -87,3175 +90,1567 @@
       "reason": "Dummy has half-lidded semicircle eyes with dark horizontal lids instead of the approved master round punched circles. The human remains recognizable, though Bob has a much broader open grin than the restrained master.",
       "status": "producer correction required; recheck a new replacement hash only",
       "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "heldFile": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png",
+      "heldSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Actual dark composite retains pale alpha glow outside flying paper-stack edges above Alice arm.",
+          "repair": "Preserve exact cast, inbox, paper stacks and pose; remove visible pale fringe outside physical objects."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-PPR-001",
+      "heldFile": "redesign/full-library/art/ddb-con-ppr-001__art-v1.png",
+      "heldSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "reason": [
+        {
+          "type": "style",
+          "finding": "Large rectangular teal felt display floor spans almost full composition, contrary to no broad decorative stage requirement.",
+          "repair": "If this exact hash remains selected, preserve cannon/target/cloud props and remove only broad felt display stage using included generator; do not repair a superseded version."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "heldFile": "redesign/full-library/art/ddb-con-ppr-003__art-v1.png",
+      "heldSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+      "reason": [
+        {
+          "type": "style",
+          "finding": "Broad rounded teal rectangular felt platform under form pad, stamp and tray reads as a decorative floor.",
+          "repair": "If still-current selected hash, preserve paperwork/stamp/tray and remove broad stage; leave superseded raw preserved."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "heldFile": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "heldSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+          "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-016",
+      "heldFile": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+      "heldSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+      "reason": [
+        {
+          "type": "framing",
+          "finding": "Lower curved rims of both guard openings are sliced at the native bottom edge; equipment lacks transparent breathing room. Native bottom-detail proof preserved separately.",
+          "repair": "Preserve grips, armor and arrow; extend/reframe narrowly to contain the complete lower guard rims with clear transparent margins. Intentional arm entry may remain."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "heldFile": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+      "heldSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Soft white exterior blob above the practice cylinder is visible on both actual composites; native crop confirms it is outside the physical object.",
+          "repair": "Reference-preserving correction of the exterior white alpha contamination only; preserve pointer, practice sheet, arrow, actor and all existing props."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "heldFile": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "heldSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Broad gray smoky alpha contamination visible above/around upper power strip and in negative space inside cord; native composite confirms rendered haze.",
+          "repair": "Reference-preserving alpha/background correction only; retain both outlet blocks, cord, loops, paper sheet and all local material/contact shadows."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-05.json"
     }
   ],
   "remaining": [
     {
-      "catalogId": "DDB-CON-PPR-001",
-      "name": "Toner Cloud",
-      "selectedFile": "redesign/full-library/art/ddb-con-ppr-001__art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Consumable",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CON-PPR-003",
-      "name": "Form 27-B",
-      "selectedFile": "redesign/full-library/art/ddb-con-ppr-003__art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Consumable",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-014",
-      "name": "Noise-Cancelling Headband",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-014__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "d2c20853ea30ed2abeb3d66418aec7a0af0bbb6e07790cfc24b76e34a84b895f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-015",
-      "name": "Plastic Medal Rack",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-015__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "15dbe499b366a86e88afbea75a59258cd5ee15ab212e929882de11c3afe2f517",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-016",
-      "name": "Pocket Abacus of Pain",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-016__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "512559d25f3b14d22ba199436e9df6e45c421d10f1897c2731adf9101bcfbbe7",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-017",
-      "name": "Portable Belt-Exam Bell",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-017__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "0c78b8fab107d39c906923096dfe7519545bc5f4c072f4c38efbfb30a45617c6",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-018",
-      "name": "Portable Suggestion Box",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-018__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "6a678455e54c94e6e820ea2bb4defa422dadb7fac5635f348e56cf220a632c06",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-019",
-      "name": "Refillable Punch Card",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-019__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "40798bfd468c3b88175170f693eca63a58c55f182d36b071dcbad32965df52c3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-020",
-      "name": "Rental Chair Recoil",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-020__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "b0cca880072b813a73329dcfc08410fd1074add056217ce3b85c0232ad2848e3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-021",
-      "name": "Scene-Change Clapperboard",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-021__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "6a7e0a24614d241add0877b43d425ac808fea916a17cac353bea48ae77300876",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-022",
-      "name": "Three-Hole Punch Holster",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-022__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "4916397f1d18386235f0e0573b5b257049cf0ddf6ecf2b58a28fcdac93e49313",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-023",
-      "name": "Tiny Lockbox of Momentum",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-023__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "15ffe54dece03fd9d3df5ec8c28b156624e9562438d47b0b4ee2fce48c166e61",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-CORE-024",
-      "name": "Yellow Tape Measure",
-      "selectedFile": "redesign/full-library/art/ddb-gea-core-024__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "83a1d2e31f104c1e4208030026acfef5baa0d406f99b9418abdc8e8c7054a205",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-PPR-001",
-      "name": "Industrial Stapler",
-      "selectedFile": "redesign/full-library/art/ddb-gea-ppr-001__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "c48c2c2a28e77b95321a60a9320c8cb14c336b339ac9d43b791eb5633985cac3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-GEA-PPR-002",
-      "name": "Binder Clip",
-      "selectedFile": "redesign/full-library/art/ddb-gea-ppr-002__art-v2.png",
-      "sha256": null,
-      "selectionSource": "production manifest; cross-checked accepted art registry",
-      "category": "Gear",
-      "acceptedRegistrySha256": "54dfdbf3ef5060b91ba57405421630c0cbd291de2138d6cf5b03da4fc34ddcec",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-004",
-      "name": "Buckler",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-004__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-005",
-      "name": "Budget Bike Helmet",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-006",
-      "name": "Cardboard Chestplate",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-006__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-011",
-      "name": "Emergency Clipboard",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-011__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-013",
-      "name": "Emotional Support Pillow",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-013__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "a23335c27469042ff73e32370af76c5c6f5927b3b7df224f4af6f24448edc2e7",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-015",
-      "name": "Foot Guards",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-015__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "883ba61f2a5b988ca94e0e2c53a81e131dfe1f435a014e1ef6cef9e0fce4a511",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-016",
-      "name": "Forearm Guards",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-016__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-018",
-      "name": "Helmet Made of Smaller Helmets",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-018__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "7cc67e14df346684c88c727141b8f59519361d16ea41506126f719cb217c6bcb",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-020",
-      "name": "Inspection-Grade Headgear",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-020__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "7774fd11dae2d8500b17752b3ac2c19c57bdd386a58a558da62104e4706a0153",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-021",
-      "name": "Kendo Do",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-021__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "98a7513d04e21d40d50ba8e0a7c24870cec7f2fb9c9891d919b5cedb27350a52",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-DEQ-CORE-022",
-      "name": "Kendo Men",
-      "selectedFile": "redesign/full-library/art/ddb-deq-core-022__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Defense Equipment",
-      "acceptedRegistrySha256": "5bf2cb8bab6b1ee9e555aae07d2eb6492c95749b11268a88cffbdfad0a6ab4a0",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-024",
-      "name": "Revolving-Door Crescent",
-      "selectedFile": "redesign/attacks/art/024-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-038",
-      "name": "Out-Tray Crescent",
-      "selectedFile": "redesign/attacks/art/038-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
       "catalogId": "DDB-ATK-CORE-039",
       "name": "Overhead Allocation",
       "selectedFile": "redesign/attacks/art/039-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-040",
-      "name": "Overtime Open-Palm",
-      "selectedFile": "redesign/attacks/art/040-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-041",
       "name": "Severance Palm",
       "selectedFile": "redesign/attacks/art/041-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-042",
-      "name": "Pop-Up Roundhouse",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-042__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-043",
       "name": "Punch-Clock Uppercut",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-043__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
       "category": "Attack",
-      "acceptedRegistrySha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-044",
       "name": "Clarification Kick",
       "selectedFile": "redesign/attacks/art/044-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-045",
       "name": "Carbon-Back Straight",
       "selectedFile": "redesign/attacks/art/045-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-046",
-      "name": "Return-Address Thrust",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-046__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-047",
       "name": "Receipt-Roll Jab",
       "selectedFile": "redesign/attacks/art/047-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-048",
       "name": "Refundable Elbow",
       "selectedFile": "redesign/attacks/art/048-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-049",
       "name": "Reverse-Charge Punch",
       "selectedFile": "redesign/attacks/art/049-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-050",
-      "name": "Circular Memo Kick",
-      "selectedFile": "redesign/attacks/art/050-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-051",
       "name": "Second Opinion Straight",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-051__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
       "category": "Attack",
-      "acceptedRegistrySha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-052",
       "name": "Partition Side Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-052__retained-art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+      "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
       "category": "Attack",
-      "acceptedRegistrySha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-053",
-      "name": "Rubber-Band Snap Kick",
-      "selectedFile": "redesign/attacks/art/053-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-054",
       "name": "Pivot-Table Backfist",
       "selectedFile": "redesign/attacks/art/054-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-055",
-      "name": "Office-Chair Elbow",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-055__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-056",
       "name": "Lanyard Hook Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-056__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+      "sha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
       "category": "Attack",
-      "acceptedRegistrySha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-057",
       "name": "Executive Fly-In",
       "selectedFile": "redesign/attacks/art/057-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-058",
-      "name": "Letterhead Swan Kick",
-      "selectedFile": "redesign/attacks/art/058-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-059",
-      "name": "Change-Order Axe Kick",
-      "selectedFile": "redesign/attacks/art/059-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-060",
       "name": "Do-Not-Disturb Teep",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-060__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+      "sha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
       "category": "Attack",
-      "acceptedRegistrySha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-061",
-      "name": "Inbox Blitz",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-062",
-      "name": "Three-Gate Tour",
-      "selectedFile": "redesign/attacks/art/062-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-063",
-      "name": "Three-Stamp Roundhouse",
-      "selectedFile": "redesign/attacks/art/063-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-064",
       "name": "Shredder-Vortex Crescent",
       "selectedFile": "redesign/attacks/art/064-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-065",
-      "name": "Paper-Storm Round Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-065__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "078d5a91699a7014b80e53d327343fc47c5221323106ad4de647928f2147ec5e",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-066",
-      "name": "Three-Copy Round Kick",
-      "selectedFile": "redesign/attacks/art/066-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-067",
       "name": "Turn-the-Page Side Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-067__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "sha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
       "category": "Attack",
-      "acceptedRegistrySha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-068",
-      "name": "Turnstile Side Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-068__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "26aae19c3c671f2409ff48a2fde23a23bc647421d90e0915498a8ca72fea01d0",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-069",
       "name": "Staple-Lifter Uppercut",
-      "selectedFile": "redesign/full-library/art/ddb-atk-core-069__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "sha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
       "category": "Attack",
-      "acceptedRegistrySha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-CORE-070",
       "name": "Raised-Exception Elbow",
       "selectedFile": "redesign/attacks/art/070-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-071",
-      "name": "Caster-Wheel Kick",
-      "selectedFile": "redesign/attacks/art/071-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-001",
-      "name": "Toaster Uppercut",
-      "selectedFile": "redesign/attacks/art/p001-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-002",
       "name": "Cold Storage Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-002__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "sha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
       "category": "Attack",
-      "acceptedRegistrySha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-003",
-      "name": "Laminate Ripper",
-      "selectedFile": "redesign/attacks/art/p003-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-004",
       "name": "Appeal Rejected",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-004__retained-art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "sha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
       "category": "Attack",
-      "acceptedRegistrySha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-005",
-      "name": "Sharp Memo",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "f0fac30c6e31d36b919c57201ad19f368ae21ab24b7c60c9ff172badd83792c0",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-006",
       "name": "Slip Sweep",
       "selectedFile": "redesign/attacks/art/p006-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-007",
-      "name": "Photocopier Jam",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-007__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "6b7dc07f7db64037a5ab5c3fe51aad8777e2f8f8825f16b4806b72650fc3a466",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-008",
       "name": "Overnight Delivery Kick",
       "selectedFile": "redesign/attacks/art/p008-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
       "category": "Attack",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-009",
-      "name": "Crumple Zone",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-009__retained-art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Attack",
-      "acceptedRegistrySha256": "67c3530b5362206a81e772ca2b0f7c7cc5ee18bd73d516a177fc1ca61596dd9d",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-010",
       "name": "Paper Shredder",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-010__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "sha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
       "category": "Attack",
-      "acceptedRegistrySha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-011",
       "name": "Footnote Feint",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-011__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "sha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
       "category": "Attack",
-      "acceptedRegistrySha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-ATK-PPR-012",
       "name": "Recycling Kick",
-      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-012__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "sha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
       "category": "Attack",
-      "acceptedRegistrySha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CMB-CORE-001",
-      "name": "Per My Last Elbow",
-      "selectedFile": "redesign/combos/art/per-my-last-elbow-review-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Learned Combo",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-001",
       "name": "Triplicate Parry",
       "selectedFile": "redesign/defenses/art/001-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-002",
       "name": "Return to Sender",
       "selectedFile": "redesign/defenses/art/002-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-003",
       "name": "Asset-Register Brace",
       "selectedFile": "redesign/defenses/art/003-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-004",
       "name": "Bob and Weave",
       "selectedFile": "redesign/defenses/art/004-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-005",
       "name": "Carbon-Wing Bong Sao",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "sha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
       "category": "Defense",
-      "acceptedRegistrySha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-006",
       "name": "Last-Bus Sidestep",
       "selectedFile": "redesign/defenses/art/006-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-007",
       "name": "Calculated Flinch",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-007__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "sha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
       "category": "Defense",
-      "acceptedRegistrySha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-008",
       "name": "Catch-and-File Sweep",
       "selectedFile": "redesign/defenses/art/008-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-009",
       "name": "Clipboard Cover",
       "selectedFile": "redesign/defenses/art/009-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-010",
       "name": "Crossed-Out X-Block",
       "selectedFile": "redesign/defenses/art/010-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-011",
       "name": "Do-Not-Enter Stance",
       "selectedFile": "redesign/defenses/art/011-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-012",
       "name": "Two-Forearm Filing",
       "selectedFile": "redesign/defenses/art/012-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-013",
       "name": "Desk-Sweep Down Block",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-013__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+      "sha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
       "category": "Defense",
-      "acceptedRegistrySha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-014",
       "name": "Emergency Cubicle",
       "selectedFile": "redesign/defenses/art/014-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-015",
       "name": "Pivot-Table Evade",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-015__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+      "sha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
       "category": "Defense",
-      "acceptedRegistrySha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-016",
       "name": "Final-Notice Shell",
       "selectedFile": "redesign/defenses/art/016-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-017",
       "name": "Folding-Screen Guard",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-017__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+      "sha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
       "category": "Defense",
-      "acceptedRegistrySha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-018",
       "name": "Desktop Forearm Frame",
       "selectedFile": "redesign/defenses/art/018-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-019",
       "name": "Duplicate-Receipt Parry",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-019__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+      "sha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
       "category": "Defense",
-      "acceptedRegistrySha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-020",
       "name": "Shrimp Under the Desk",
       "selectedFile": "redesign/defenses/art/020-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-021",
       "name": "Internal-Mail Block",
       "selectedFile": "redesign/defenses/art/021-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-022",
       "name": "Inspection-Grade Tilt",
       "selectedFile": "redesign/defenses/art/022-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-023",
       "name": "Kick-Jam Doorstop",
       "selectedFile": "redesign/defenses/art/023-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-024",
       "name": "Knee-High Privacy Screen",
       "selectedFile": "redesign/defenses/art/024-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-025",
       "name": "Letter-Opener Block",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-025__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+      "sha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
       "category": "Defense",
-      "acceptedRegistrySha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-026",
       "name": "Long-Reach Desk Guard",
       "selectedFile": "redesign/defenses/art/026-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-027",
       "name": "Lunch-Tray Lid",
       "selectedFile": "redesign/defenses/art/027-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "df95377702a847b8fc54070cedfe84eb106c2644acb0093284507841242a9862",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-028",
       "name": "Not the Face!",
       "selectedFile": "redesign/defenses/art/028-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "8ab3d7021a7c84248e4fd995db871284ee2e575d370b8a2908829efd70a5b5dc",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-029",
       "name": "Office-Chair Rollaway",
       "selectedFile": "redesign/defenses/art/029-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "1676961e239ee6410637368a19a4ff9f51eafa5e2c641188c38aa5f178181a5b",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-030",
       "name": "Outgoing-Mail Block",
       "selectedFile": "redesign/defenses/art/030-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "fd497cb8ae9d6feab46b3cbc6a4d1af7668fd52513e4f5709543e89cbd7d119b",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-031",
       "name": "Palm-Receipt Parry",
       "selectedFile": "redesign/defenses/art/031-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "deac93a0e1eb7e1b6bffbb2e145d74ec356076e0480308f5fe54a19c4a3890cd",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-032",
       "name": "Rubber-Stamp Parry",
       "selectedFile": "redesign/defenses/art/032-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-033",
       "name": "Permit-Pending Posture",
       "selectedFile": "redesign/defenses/art/033-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "7b0a29dfa051d1c04904bd57ddfab7fc8e5a15cfbbc8d99786264e295dd8d403",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-034",
       "name": "Receipt-Check Guard",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-034__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "sha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
       "category": "Defense",
-      "acceptedRegistrySha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-035",
       "name": "Top-Shelf Rising Block",
       "selectedFile": "redesign/defenses/art/035-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "f697584758f6588205369b0530f8dbbc401c15ff4eb126d73c05209cf44c918a",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-036",
       "name": "Rolling-Chair Retreat",
       "selectedFile": "redesign/defenses/art/036-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "0c8f840c8198e461d6ac40b1c24f7703892287657d2f7e53f786cfbe9993e484",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-037",
       "name": "Quick-Release Guard",
       "selectedFile": "redesign/defenses/art/037-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-038",
       "name": "Hands-Up Roll Call",
       "selectedFile": "redesign/defenses/art/038-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-039",
       "name": "In-Tray Shell Guard",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-039__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "sha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
       "category": "Defense",
-      "acceptedRegistrySha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-040",
       "name": "Shin-Splint Check",
       "selectedFile": "redesign/defenses/art/040-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-041",
       "name": "Liability Shoulder Roll",
       "selectedFile": "redesign/defenses/art/041-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-042",
       "name": "Out-of-Office Slip",
       "selectedFile": "redesign/defenses/art/042-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-043",
       "name": "Sprawl on the Backlog",
-      "selectedFile": "redesign/full-library/art/ddb-def-core-043__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "sha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
       "category": "Defense",
-      "acceptedRegistrySha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-044",
       "name": "Step-Back Revision",
       "selectedFile": "redesign/defenses/art/044-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-045",
       "name": "Expense-Account Wing",
       "selectedFile": "redesign/defenses/art/045-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-046",
       "name": "Palm-Up Paperwork",
       "selectedFile": "redesign/defenses/art/046-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-047",
       "name": "Stand-Up Reassessment",
       "selectedFile": "redesign/defenses/art/047-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-048",
       "name": "Department of No, You",
       "selectedFile": "redesign/defenses/art/048-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-049",
       "name": "Two-Handrail Tuck",
       "selectedFile": "redesign/defenses/art/049-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-CORE-050",
       "name": "Witness-Protection Posture",
       "selectedFile": "redesign/defenses/art/050-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB",
+        "ILL-FORM"
+      ]
     },
     {
       "catalogId": "DDB-DEF-PPR-001",
       "name": "Pinning Stance",
       "selectedFile": "redesign/defenses/art/p001-art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-DEF-PPR-002",
       "name": "File in Triplicate",
       "selectedFile": "redesign/defenses/art/p002-art-v2.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-DEF-PPR-003",
       "name": "Carbon Copy",
       "selectedFile": "redesign/defenses/art/p003-art-v2.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
       "category": "Defense",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-001",
-      "name": "Collate and Conquer",
-      "selectedFile": "redesign/katas/art/collate-conquer-review-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Kata",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-002",
       "name": "Exit Interview",
       "selectedFile": "redesign/katas/art/exit-interview-review-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
+      "sha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
       "category": "Kata",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-003",
-      "name": "Fortress Evacuation Drill",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-003__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "e3923d0b8f9a4bcc92d412799ea295cfd0e7cf51faa0041eca279d8bf733221f",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-004",
       "name": "Capital Expenditure Hearing",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-004__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "sha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
       "category": "Kata",
-      "acceptedRegistrySha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-005",
-      "name": "Lunchbox Breathing",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-005__art-v1.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Kata",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-006",
-      "name": "Water-Cooler Sidestep",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-006__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "cac21e248744f286b558553f2ff3ab27ca60237bd966a7e677af5ae49885c2f0",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-007",
-      "name": "Bellows in the Breakroom",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-007__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "f80ec7f566032ca0bda8bcd33af6401eef8b3f9f6deaac758845dda75347786b",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-008",
       "name": "Syncopated Paper Jam",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-008__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "sha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
       "category": "Kata",
-      "acceptedRegistrySha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-009",
-      "name": "Night-Shift Listening Form",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-009__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "4ad06acf9553d2150b3047e63293106e9ed247d6f46ab66053384d447549e64f",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-010",
       "name": "Desktop Spring Cleaning",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-010__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "sha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
       "category": "Kata",
-      "acceptedRegistrySha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-011",
-      "name": "Last Customer Meditation",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-011__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "023c96352ea562c2bc3842ac6b9d5af63c6b1f21c5f460c7cfc0c035d3e6b02b",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-012",
       "name": "Two-Item Shopping Pilgrimage",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-012__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "sha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
       "category": "Kata",
-      "acceptedRegistrySha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-013",
-      "name": "Industrial Coupon Origami",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-013__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-014",
-      "name": "Emergency Oxygen Circular",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-014__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "3ba6837b2d76221ab79053e3811b827ea46da48ea95c51303ce07edf5cca2156",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-015",
       "name": "Upwardly Mobile Swallow",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-015__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "sha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
       "category": "Kata",
-      "acceptedRegistrySha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-016",
-      "name": "Empty-Hand Expense Account",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-016__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "beef84ec7b47e6949c73bc2341cf2f290107fb6c3c1f4dbfdff186cf264aa8d6",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-017",
       "name": "Read the Exploded Diagram",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-017__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "sha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
       "category": "Kata",
-      "acceptedRegistrySha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-018",
-      "name": "Exhibit A: Excellent Posture",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-018__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "a8987be6f92a756364646c375fcbacf280f383f3b6a57ae546b7511c3c5860c2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-019",
-      "name": "Mandatory Training Video",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-019__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "79806fb69fc68f8ae5ed28ac204bc3cadab61269d954cfb4b960a3ab5bad61c2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-020",
-      "name": "Fold the Safety Manual",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-020__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "00ae975f347abedef5ebac6c9fc0cc7917684d3d692c0bbea5135f2fd2bd6324",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-021",
-      "name": "Fast Lane, Slow Paperwork",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-021__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "50599b4a3b9a8773444c29965be84e3e9d95b916ef203e6dd9a45b4cb9c2f1ae",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-022",
       "name": "Form 27B: Replace the Problem",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-022__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "sha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
       "category": "Kata",
-      "acceptedRegistrySha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-023",
-      "name": "Form 82-C: Scheduled Escalation",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-023__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "cbfb6990bc11d8e93cd432c96a37ccfc7382f6780e90baa1195ec7dc5adec8b8",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-024",
       "name": "Apology With Attachments",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-024__art-v1.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "sha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
       "category": "Kata",
-      "acceptedRegistrySha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-025",
-      "name": "First Drawer, Best Drawer",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-025__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-026",
-      "name": "Beginner's Zoning Permit",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-026__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-027",
       "name": "Peaceful Retirement of the Fist",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-027__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "sha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
       "category": "Kata",
-      "acceptedRegistrySha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-028",
-      "name": "The Patient In-Tray",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-028__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-029",
-      "name": "Skylight Filing Method",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-029__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-030",
-      "name": "Where Did I Park My Gear?",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-030__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-031",
       "name": "Bad-Habit Buyback Scheme",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-031__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "sha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
       "category": "Kata",
-      "acceptedRegistrySha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-032",
       "name": "Look Up, File Down",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-032__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "sha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
       "category": "Kata",
-      "acceptedRegistrySha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-033",
-      "name": "Ledger-Line Footwork",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-033__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-034",
-      "name": "Please Remain on This Screen",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-034__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-035",
-      "name": "Lost-Property Exchange Stance",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-035__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-036",
       "name": "Mall Demonstration Waiver",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-036__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "sha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
       "category": "Kata",
-      "acceptedRegistrySha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-037",
-      "name": "Margin-of-Error Insurance",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-037__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-038",
       "name": "Mirror the Overflowing Inbox",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-038__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "sha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
       "category": "Kata",
-      "acceptedRegistrySha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-039",
       "name": "Morning-Shift Waste Sorting",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-039__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "sha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
       "category": "Kata",
-      "acceptedRegistrySha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-040",
-      "name": "Persistent Knocking Stance",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-040__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-041",
-      "name": "Off-Peak Enlightenment",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-041__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-042",
       "name": "One More Time From the Top",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-042__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "sha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
       "category": "Kata",
-      "acceptedRegistrySha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-043",
-      "name": "Parking-Lot Physics Seminar",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-043__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-044",
-      "name": "Pinan: Advance Deposit",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-044__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-045",
-      "name": "Pocket-Change Breathing",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-045__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "6168c4e57e733444abb1bf21424a2e44a7004ac99ea64eaa3d2f128d359117bb",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-046",
       "name": "Provisional Equipment Seminar",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-046__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "sha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
       "category": "Kata",
-      "acceptedRegistrySha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-047",
       "name": "Recovery Stance: Desk Duty",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-047__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "sha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
       "category": "Kata",
-      "acceptedRegistrySha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-048",
-      "name": "Red-Stamp Graduation",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-048__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "3b02c9369dc12e26fd095321ef164456f6c34ea9d3d9244031ba710433581f83",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-049",
       "name": "Saifa: Unpick the Binder",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-049__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "sha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
       "category": "Kata",
-      "acceptedRegistrySha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-050",
-      "name": "Sanchin: Lock the Desk",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-050__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "cf8c8fc6d0ddf2788957c43a9e09c3a0e046141ed9974b6d4084e56f17c4e345",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-051",
-      "name": "Second Wind, First Form",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-051__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "52c61735c53dbff834e4ad54d0761dbba2df4a47e2d6e008ad0a6646a657bc2c",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-052",
       "name": "Second-Cup Centering",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-052__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "sha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
       "category": "Kata",
-      "acceptedRegistrySha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-053",
-      "name": "Seipai: Browse the Syllabus",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-053__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "067863d58d3ccfaa890bf965c42aaf09aeb7bf76acd39362f3320d103f122f08",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-054",
       "name": "Seisan: Count the Bruises",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-054__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "sha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
       "category": "Kata",
-      "acceptedRegistrySha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-055",
-      "name": "Shadowboxing the Backlog",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-055__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "c12d08ab39de88fb46bb8e9f177147b47243a817d3041bacbb2bf864e2baa4cd",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-056",
-      "name": "Swan Lake in the Supply Closet",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-056__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "b4d469d5a4b729e7fe3ee1c82ef2b9b9e260ddeaaf57cf41d441d30a0ac39e6a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-057",
-      "name": "Tekki: Low Drawer Rhythm",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-057__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "ffad0dc93e6c18e66c5c363c6424d1e72678aee78590f268a02567423d77c8b9",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-058",
-      "name": "Tensho: Rotate the In-Trays",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-058__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "d0c61262aafc8b4a39d207b5bb581ff76a71265cfaeeade77e54d59c25b73825",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-059",
       "name": "Three-Receipt Rhythm",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-059__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "sha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
       "category": "Kata",
-      "acceptedRegistrySha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-060",
-      "name": "Three-Ring Attendance Form",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-060__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "081cc6c641922e99386c35dd0105beb2217c08a88f5603b4c019b3151ab48393",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-CORE-061",
       "name": "Weapon Familiarization: Appendix B",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-061__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "sha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
       "category": "Kata",
-      "acceptedRegistrySha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-062",
-      "name": "Weapon Form: Rest the Implement",
-      "selectedFile": "redesign/full-library/art/ddb-kat-core-062__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "3f28a537592ea22bddc20547f7940097a77d0d966bdccb7e7ccc28646d944e8f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-001",
-      "name": "Hot Coffee Spill",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-001__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "af7e3d05f258ca87963ef6c81668ddc8c3c0d8042785d1b9e7c0e670a74c1db3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-002",
-      "name": "Laminating Press",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-002__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "70cc879e335d726bb413e27559123340293fdc8e0d7fe69a91a09ff1ba934ad1",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-KAT-PPR-003",
       "name": "Carpet Shuffle",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-003__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "sha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
       "category": "Kata",
-      "acceptedRegistrySha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-004",
-      "name": "Index Finger Feng Shui",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-004__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "534dce134fdca30a0d863eb44bebfb3d0dd7441f0749a269b1b2aa21f7e3b78f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-005",
-      "name": "Archive Dive",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "3e8d7a549d51f5811d5854a04ae0a63af466037af6141890ff1a716576b35bbb",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-006",
-      "name": "Open-Hand Ledger",
-      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-006__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Kata",
-      "acceptedRegistrySha256": "b2bef43a43bc92a0630c4aa0e172b8869d5a0512abedcf80263807ab886177aa",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-STA-CORE-001",
-      "name": "Bad Habit",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-001__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Starter",
-      "acceptedRegistrySha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-002",
       "name": "Basic Body Kick",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-002__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "sha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
       "category": "Starter",
-      "acceptedRegistrySha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-STA-CORE-003",
-      "name": "Basic Jab",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-003__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Starter",
-      "acceptedRegistrySha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-STA-CORE-004",
-      "name": "Basic Shin Kick",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-004__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Starter",
-      "acceptedRegistrySha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-STA-CORE-005",
-      "name": "Breathing Drill",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Starter",
-      "acceptedRegistrySha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-006",
       "name": "Center Guard",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-006__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "sha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
       "category": "Starter",
-      "acceptedRegistrySha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-007",
       "name": "Cover Up",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-007__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "sha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
       "category": "Starter",
-      "acceptedRegistrySha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-008",
       "name": "Footwork Drill",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-008__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "sha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
       "category": "Starter",
-      "acceptedRegistrySha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-009",
       "name": "High Guard",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-009__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "sha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
       "category": "Starter",
-      "acceptedRegistrySha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-STA-CORE-010",
       "name": "Low Guard",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-010__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "sha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
       "category": "Starter",
-      "acceptedRegistrySha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-STA-CORE-011",
-      "name": "Wild Swing",
-      "selectedFile": "redesign/full-library/art/ddb-sta-core-011__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Starter",
-      "acceptedRegistrySha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-001",
-      "name": "Desktop Guillotine",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-001__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "29af3f5fd00961a58f4e2a61776d2caffd9a267b3bdcbbac63afe6ccc6852e89",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-002",
-      "name": "Telescoping Presentation Pointer",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-002__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-003",
-      "name": "Thumbtack Dispenser",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-003__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "155671fc74b469290a3fa187cce7bfcfbdb61c36a4e79a42eb051f61b3dd294e",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-004",
-      "name": "Proofreader's Ruler",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-005",
-      "name": "Binder-Ring Knuckles",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-005__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "2f1fa6e4e21e7621250d6b2c510bc6bfd3679ca3046e9ea634809b461d03932b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-006",
-      "name": "Chipped Coffee Mug",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-006__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "f14d5edced4f3ef0802a40c9d1a09951ef2782174e8d8e6a854c93533664ec3f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-007",
-      "name": "Badge-Reel Flail",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-007__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "e2e6ff02acc576d2fcaed7f668cc8a98b0c0907ebe975a6d5a3b8d5f9474765a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-008",
-      "name": "Folding Desk Scissors",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-008__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "52454dba632af8b1e3c4d1eed868bacb0a37bd9ffc372da71f42532ae4843678",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-009",
-      "name": "Queue-Belt Chain",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-009__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "650c13302b9979f87b2a90a5c5e8788ac59df2e12ec4d159272d2f6d01931ee7",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-010",
-      "name": "Rubber Mallet of Calibration",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-010__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "cc940c5ff461d61571fa6da8c7914ded392c79be1131a88e7f37ebf38bb8e87d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-011",
-      "name": "Collapsible Queue Pole",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-011__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "5dcae11ec26c787d176673fa8f149d50c68463c73a6afaf127a6884cb35d2344",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-012",
-      "name": "Letter-Sorter Saber",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-012__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "4e78325f099e35c63d0a52448827a0a47307ceb42d7384f8240dcbe29d97c346",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-013",
-      "name": "Staple-Remover Antlers",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-013__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "c2e730a64148d5ef8b2309ce5698cd1b12ca703075dea17860c101dce0321a53",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-014",
-      "name": "Dojo Mop",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-014__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "3ca75acc0d6508657f18299cf5d684b446e51199ae5d3d14e7c9a30028697784",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-015",
-      "name": "Boardroom Dragon Gavel",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-015__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "7b827e201d1d32cea5c8b6e366ced50fb26881615e682c322735cb22fe65763d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-016",
-      "name": "Telescoping Desk Leg",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-016__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "887abd26d2e4967ad77cbe1816b31ce7feabe6a07b8f77c1d1cdc74aae3c1545",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-017",
-      "name": "Inbox Snow-Shovel Paddle",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-017__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "7a99eebb76989e4172063781abe3dc579d2aec65d37b66553a7d6054a1d3038d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-018",
-      "name": "Emotional Support Brick",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-018__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "584096bf8d28300a69f0c40ba70bc933c4b905119b0ad0c0896a9cc850b30d72",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-019",
-      "name": "Paired Highlighters",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-019__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "4aeb66301d422da4e8558c821d9d115a6f280420570c3e636861a21b0998bdc6",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-020",
-      "name": "Executive Foam Sword",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-020__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "225542c18062161498ddbd54a81aefe2114b83e673746dab81aebf33c400e67c",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-021",
-      "name": "Extension-Cord Nunchaku",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-021__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-022",
-      "name": "Folding Payroll Fan",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-022__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "849a0cfb79bcaafaa1dce555b3e78753597d99471369c954aeb7e765a9c3ad40",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-023",
-      "name": "Folding Chair of Destiny",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-023__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "3d9dcac173c499ce0fdd81b866079b588e287dfa4d6e0295c926d9e066109039",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-024",
-      "name": "Folding-Sign Staff",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-024__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "4de52d4fea5fbad9995c69741a1bb34f5029888cac33cf2420de027a2f9cb043",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-025",
-      "name": "Frozen Burrito",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-025__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "f6fbf16d1c4421d04ad36e07521bf896c857e7b10cdbdc441c1559e429c7166d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-026",
-      "name": "Giant Foam Finger",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-026__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "636c4edcc8548d259920343caddc0a3120169fa5c9df30a66a5c691421c0c1f4",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-027",
-      "name": "Inbox-Divider Gladius",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-027__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "18c54fa5e6775a3f1ab4904eafc7ff79e38a30e35c461486b6aaaea3f8289e19",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-028",
-      "name": "Grandma's Wooden Spoon",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-028__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "46ee68b6f5c5699da0cf5fe28942becc34be85a9bad3c2e5df5c41984c96a5ed",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-029",
-      "name": "Fire-Door Hatchet",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-029__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "5a2157dd0ef78d8816e972085e2df146f84e0d7ce35d46f4a2543a6646cb22f2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-030",
-      "name": "Coat-Hook Swords",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-030__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "1d33e9cac384cddb46f8a0d0b345fd184f08e87e2ae7b64716420c43b9126d96",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-031",
-      "name": "Letter-Opening Foil",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-031__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "5439dd802cf9328b6ea402a7496d07a8a6acffe662c76b9d05b569bb084cc2b3",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-032",
-      "name": "Whiteboard Marker Staff",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-032__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "ff61366b79ebb3941c6fa719b40bae4c4bae9e4540b3d952aba80936da53f458",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-033",
-      "name": "Correction-Tape Batons",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-033__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "1619266b97abb469744c5cb0814f824cad26dfa0e4cb7dcb5cdabb593b68cb5b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-034",
-      "name": "Staple-Lifter Sickle",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-034__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "85bc026be6c677a615368712255012765894f46a14d3282b18189038578d3cb0",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-035",
-      "name": "Breakroom Bench Plank",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-035__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "a33a6327c8821407f02ce287743e4f6e7eb46b2e9c66c81dea20ad407ecd2d9b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-036",
-      "name": "Box-Cutter Hook",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-036__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "20e81399f1e13f9d28ba6db7791ebf3989f760aa33c939bfc89c6330e5290892",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-037",
-      "name": "Boardroom Paper Katana",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-037__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "6b97f2b31ebe3b52dd08eb078d6dd209243e414316c55e38c297eaad27d50c7d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-038",
-      "name": "Ribbon-Cutting Scissors",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-038__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "2e0472c373a72a7012c918ab275dde288ff81c11babe357393d346ba4766a769",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-039",
-      "name": "Keychain Kubotan",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-039__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "505fb211cdb4fe3607cfc9da9f2e45267be74f83fbb6ca0ad69c6f206abb360d",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-040",
-      "name": "Pushpin Throwing Kit",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-040__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "796cb0c9e30c41f3899f731df47e989efbfaa5c3748864c74af9b70cedf091c9",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-041",
-      "name": "Suspended Desk Pendulum",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-041__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "cc4b3a337b891fc2ed090c9fda4048ecafbdecd7a0a2c300d63e0a97b0675885",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-042",
-      "name": "Parking-Lot Patience Stick",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-042__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "2e536ef1debcde7b5d5616e38cd0b5c76cb1aa64aa26bc61c72ac7de68852f9b",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-043",
-      "name": "Municipal Training Tonfa",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-043__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "b62650c746e255e0d89d9b09462c74173825895c442cd28ec2347db5852cac39",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-044",
-      "name": "Mop-Handle Polearm",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-044__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "b62167fab09772d813785370b0f1a8d2e002bbf97ca925a2ec114d7ee4531193",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-045",
-      "name": "Telephone-Cord Nunchaku",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-045__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "de07ca7acc8b8a343e94dc260b6eab3dd4dccd35d0ddb4cd0cc5395df05db6d8",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-046",
-      "name": "Orange Permit Puncher",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-046__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "55203d206f08584846df1b7dec1722eecd9679f9acc34d45a02336922c186dc2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-047",
-      "name": "Pocket Mechanical Pencil",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-047__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "ff6d3f69cf206ab6c9095c57996f56425f75455b6a0e43118880e1bb7171ac6a",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-048",
-      "name": "Pool Noodle of Shame",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-048__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-049",
-      "name": "Retractable Laser Pointer",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-049__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-050",
-      "name": "Receipt-Spindle Sai",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-050__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-051",
-      "name": "Rolled-Up Rulebook",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-051__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-052",
-      "name": "Charging-Cable Rope Dart",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-052__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
-      "category": "Weapon",
-      "acceptedRegistrySha256": "0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ]
     },
     {
       "catalogId": "DDB-WPN-CORE-053",
       "name": "Binder-Clip Trident",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-053__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "sha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
       "category": "Weapon",
-      "acceptedRegistrySha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-054",
       "name": "Paper-Ream Scythe",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-054__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "sha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
       "category": "Weapon",
-      "acceptedRegistrySha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-055",
       "name": "Three-Section Tripod Staff",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-055__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "sha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
       "category": "Weapon",
-      "acceptedRegistrySha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-056",
       "name": "Utility-Knife Shortsword",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-056__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "sha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
       "category": "Weapon",
-      "acceptedRegistrySha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-057",
       "name": "Bulldog-Clip Throwing Star",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-057__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "sha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
       "category": "Weapon",
-      "acceptedRegistrySha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-058",
       "name": "Staff of Questionable Lineage",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-058__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "sha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
       "category": "Weapon",
-      "acceptedRegistrySha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-059",
       "name": "Tactical Baguette",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-059__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "sha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
       "category": "Weapon",
-      "acceptedRegistrySha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-060",
       "name": "Capped Letter Opener",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-060__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "sha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
       "category": "Weapon",
-      "acceptedRegistrySha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-061",
       "name": "Stapler-Grip Tekko",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-061__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "sha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
       "category": "Weapon",
-      "acceptedRegistrySha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-FORM"
+      ]
     },
     {
       "catalogId": "DDB-WPN-CORE-062",
       "name": "Stapler-Handle Tonfa",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-062__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "sha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
       "category": "Weapon",
-      "acceptedRegistrySha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-FORM"
+      ]
     },
     {
       "catalogId": "DDB-WPN-CORE-063",
       "name": "Traffic Cone",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-063__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "sha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
       "category": "Weapon",
-      "acceptedRegistrySha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-064",
       "name": "Retractable Lanyard Whip",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-064__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "sha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
       "category": "Weapon",
-      "acceptedRegistrySha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-CORE-065",
       "name": "Badge-Reel Yo-Yo",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-core-065__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "sha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
       "category": "Weapon",
-      "acceptedRegistrySha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-PPR-001",
       "name": "Leaky Fountain Pen",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-ppr-001__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "sha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
       "category": "Weapon",
-      "acceptedRegistrySha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-PPR-002",
       "name": "Envelope Edge",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-ppr-002__art-v3.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "sha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
       "category": "Weapon",
-      "acceptedRegistrySha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-PPR-003",
       "name": "Petty Cash Letter Opener",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-ppr-003__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "sha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
       "category": "Weapon",
-      "acceptedRegistrySha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     },
     {
       "catalogId": "DDB-WPN-PPR-004",
       "name": "Red Pen",
-      "selectedFile": "redesign/full-library/art/ddb-wpn-ppr-004__art-v2.png",
-      "sha256": null,
-      "selectionSource": "accepted art registry",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "sha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
       "category": "Weapon",
-      "acceptedRegistrySha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-001",
-      "name": "Auntie Parry",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-001__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-002",
-      "name": "Baron von Backflip",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-002__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-003",
-      "name": "Blurred Monk",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-003__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-004",
-      "name": "Boo-Fu",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-004__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-005",
-      "name": "Coach Karen",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-005__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-006",
-      "name": "Coupon Carl, Black Belt in Fine Print",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-006__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-007",
-      "name": "Crash Test Dummy",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-007__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-008",
-      "name": "Custodian Kwon",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-008__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-009",
-      "name": "Disco Dojo Dan",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-009__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-010",
-      "name": "Doodle Bopper",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-010__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-011",
-      "name": "El Pollo Rojo",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-011__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-012",
-      "name": "Flaming Monk Dude Broski",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-012__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-013",
-      "name": "Glitterpunch",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-013__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-014",
-      "name": "Gramma Uppercut",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-014__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-015",
-      "name": "Honorable Trash Panda",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-015__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-016",
-      "name": "Ink Fist",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-016__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-017",
-      "name": "Janitor Joe",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-017__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-018",
-      "name": "Karatesaurus",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-018__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-019",
-      "name": "Knuckleton the Brawler",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-019__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-020",
-      "name": "Late Bell Lee",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-020__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-021",
-      "name": "Librarian Lin",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-021__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-022",
-      "name": "Margo Two-Forms",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-022__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-023",
-      "name": "Master Bento Blitz",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-023__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-024",
-      "name": "Master Mimen",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-024__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-025",
-      "name": "Miss Direction",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-025__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-026",
-      "name": "Mr. Clip",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-026__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-027",
-      "name": "Paper Crane",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-027__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-028",
-      "name": "Punchline Pete",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-028__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-029",
-      "name": "Ronin Reroll",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-029__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-030",
-      "name": "Sensei Ducktape",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-030__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-031",
-      "name": "Sentry Bobby",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-031__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-032",
-      "name": "Sir Kixalot",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-032__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-033",
-      "name": "Some guy named Steve",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-033__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-034",
-      "name": "The Belt Collector",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-034__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-035",
-      "name": "The Nerfhammer",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-035__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-036",
-      "name": "The Rebooter",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-036__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-037",
-      "name": "Three Squirrels in One Gi",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-037__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-038",
-      "name": "Tia Three Gates",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-038__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-039",
-      "name": "Venue Val",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-039__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-040",
-      "name": "Wavey Davey",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-040__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
-    },
-    {
-      "catalogId": "DDB-CHR-CORE-041",
-      "name": "Whirlwind Wynn",
-      "selectedFile": "redesign/fighters/art/ddb-chr-core-041__portrait.png",
-      "sha256": null,
-      "selectionSource": "full-library manifest current card",
-      "category": "Fighter",
-      "acceptedRegistrySha256": null,
-      "technical": null
+      "selectionSource": "Exact current normalized source/hash; independently hash-verified at handoff",
+      "currentCastIdsForRoutingOnly": []
     }
   ],
   "batchHistory": [
     "01",
-    "02"
+    "02",
+    "03",
+    "04",
+    "05"
   ],
   "nextPriority": "Continue human scenes and cast fidelity from remaining existing queue; keep visual style and current-design selection readiness separate.",
   "recheckPolicy": "Producer owns corrections. Never recheck unchanged held hashes. CON008v3 remains held and is expressly excluded from recheck; only a new replacement may be independently reviewed when requested.",
-  "liveRefreshNote": "Counts cover the original 416 selected/raw-candidate snapshot. Newly produced CON014-029 are owned elsewhere and not silently inserted. Refresh live selections before future batches while preserving reviewed hash deduplication."
+  "liveRefreshNote": "Refresh via parent summarize-independent-review.mjs after completed normalization and before every batch. Exact hash identity only; superseded reviews remain historical evidence.",
+  "policyClarification": "Existing-art handoff current505 exports, exact current pending existing125. Pauli/reviewer03 own the separate new candidate. Preserve all earlier raw/hash evidence; no image batch06 started.",
+  "sourceManifestSha256": "b02188796da0be75481852eaa0bb38595c6f28d810209220a6ea74cbd5244eab",
+  "handoff": "redesign/art-production/reviews/image-audit-handoff-after-batch-05.json",
+  "externalCandidateQueue": [
+    {
+      "catalogId": "DDB-CMB-CORE-019",
+      "name": "Head, Shoulders, Knees & Regret",
+      "file": "redesign/full-library/art/ddb-cmb-core-019__art-v2.png",
+      "rawSha256": "514b6d64266e67a3075c837c7201c7b521b44706a94f773cfb1e271bcfc66b6b",
+      "status": "pending-independent-review",
+      "currentCastIdsForRoutingOnly": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "visualVerdict": "not-yet-reviewed-at-this-exact-current-hash"
+    }
+  ]
 }

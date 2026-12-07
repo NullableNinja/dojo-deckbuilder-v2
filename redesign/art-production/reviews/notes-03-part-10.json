@@ -1,0 +1,38 @@
+[
+  {
+    "catalogId": "DDB-GEA-CORE-016",
+    "anatomy": "Prop-only hollow padded mitt counters on rods; no human hands or detached anatomy.",
+    "styleAndCast": "Navy frame, ivory mitt shapes, rust rods and gold disks retain tactile cut geometry.",
+    "alpha": "Actual backgrounds clean outside abacus silhouette; dark backboard is a physical part.",
+    "framing": "Whole frame, rods, mitt counters and two disks."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-017",
+    "anatomy": "Empty belt, bell, folders and stool; no human anatomy.",
+    "styleAndCast": "Ivory belt and brass/rust bell match angular paper depth; folder edges and stool are tactile.",
+    "alpha": "Both composites clear through belt loop, bell rim and stool aperture.",
+    "framing": "Complete belt knot, bell, paper curl, two folders and stool."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-018",
+    "anatomy": "Empty belt and portable box; no wearer or human hands.",
+    "styleAndCast": "Teal box, ivory belt, rust hinge and bounded laminate window fit muted cardstock geometry.",
+    "alpha": "Actual light/dark background clean through belt loop; window highlights stay on physical panel.",
+    "framing": "Whole belt, single folder, single return sheet and box."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-019",
+    "anatomy": "Mechanical punch only; two holes are equipment apertures, not an anthropomorphic face.",
+    "styleAndCast": "Rust/teal punch, ivory card and brass collection tray retain layered paper material.",
+    "alpha": "Both composites clean around falling disks and punch openings; no cloud.",
+    "framing": "Complete punch, card, two disks and tray sockets."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-020",
+    "anatomy": "Prop-only spring mechanism and padded arm; no wearer, flesh or disconnected hand.",
+    "styleAndCast": "Navy/rust padding, faceted teal hinge and ivory support stool match accepted prop material.",
+    "alpha": "Actual backgrounds clear through spring, stool and paper chute gaps.",
+    "framing": "Whole padded mechanism, spring, functional stool and paper tray."
+  }
+]
+

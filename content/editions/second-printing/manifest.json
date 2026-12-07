@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "edition": "second-printing",
   "source": "redesign/combat-v3/published-models.json",
-  "sha256": "456ca5875f9ef3e6d5fd604b16de7eaa6ef96a74d142e48bdf32116f8976baf7",
+  "sha256": "f7e9af0f1d4d329e98173d1115b15dc3d6b9dfe1375f4b8973b7b701195c1858",
   "counts": {
     "cards": 646,
     "programs": 588,

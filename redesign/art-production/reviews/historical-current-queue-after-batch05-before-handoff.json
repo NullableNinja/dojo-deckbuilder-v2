@@ -1,0 +1,1331 @@
+{
+  "updatedAt": "2026-12-07T21:33:58.684219+00:00",
+  "snapshotAt": "2026-12-07T21:23:14.339190+00:00",
+  "policy": "Current selected raw/hash pending queue only. Full existing-art scope restored across ATK/DEF/DEQ/GEA/KAT/STA/WPN and CMB001. New candidates and repair snapshots owned by Pauli/reviewer03 excluded from selection. Original416 queue archived.",
+  "counts": {
+    "discoveredSelectedOrDirectedCandidate": 416,
+    "reviewed": 250,
+    "remaining": 125,
+    "heldForProducerRecheck": 17,
+    "currentExportTotal": 459,
+    "currentPending": 175
+  },
+  "recheckQueue": [
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "heldFile": "redesign/full-library/art/ddb-con-core-008__art-v3.png",
+      "heldSha256": "049dcb8ec20ff6e9de7fe861933ebebe23f8ce6be492330ef5c90d09e0243d31",
+      "reason": "Visible alternating square/checker patches occupy the negative space beneath peeled foil and directly below lower lid rim on dark composite; faint pale residue also reads on light. Actual alpha composite retains these artifacts; not hidden alpha-zero RGB.",
+      "status": "awaiting producer correction; no later raw auto-approved"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "heldFile": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+      "heldSha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "reason": "Fully exposed releasing hand beside rust belt resolves into only three long finger strips; thumb/fourth-finger construction is not legible in native detail. Wrist is sharply flexed downward. This is an anatomy-clarity hold, not a claim that every occluded digit elsewhere must be exposed.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "heldFile": "redesign/attacks/art/001-art-v1.png",
+      "heldSha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "reason": "Native detail light/dark composites show a broad diffuse pale smoky halo in negative space above/around the three flying ivory sheets. This is visible after compositing, not arbitrary RGB beneath alpha zero.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "heldFile": "redesign/attacks/art/008-art-v1.png",
+      "heldSha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+      "reason": "Dummy uses chevron/squeezed eyes and a large open jagged mouth. Approved paper-dummy master and corrected DEQ040 use round punched eyes with one bent red strip. Bob retains his master identity.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "heldFile": "redesign/attacks/art/009-art-v1.png",
+      "heldSha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+      "reason": "Dummy mouth is a broad open triangular red shape rather than the approved bent red strip. Round eyes remain, but the mouth changes the established dummy face construction.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "heldFile": "redesign/attacks/art/019-art-v1.png",
+      "heldSha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+      "reason": "Native light/dark detail shows diffuse pale haze around floating paper sheets and the impact wedges, extending through negative space instead of remaining a tight object edge.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "heldFile": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+      "heldSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "reason": "Native light/dark detail shows a conspicuous diffuse pale halo outside the extended palm, pointing hand, curved paper arrows and dummy edge; actual dark composite retains it.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "heldFile": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+      "heldSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "reason": "Open releasing hand above desk resolves into two extended finger forms plus a thumb. Remaining fingers are not distinctly curled or plausibly occluded at native detail; the human hand reads as a simplified three-digit claw.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "heldFile": "redesign/attacks/art/036-art-v1.png",
+      "heldSha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+      "reason": "Native light/dark checklist detail shows pale diffuse bloom in transparent negative space just beyond the loose checklist edges. This light halo remains visible over dark navy and is distinct from the dark local contact shadow below the page.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "heldFile": "redesign/attacks/art/037-art-v1.png",
+      "heldSha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+      "reason": "Dummy has half-lidded semicircle eyes with dark horizontal lids instead of the approved master round punched circles. The human remains recognizable, though Bob has a much broader open grin than the restrained master.",
+      "status": "producer correction required; recheck a new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-02.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "heldFile": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png",
+      "heldSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Actual dark composite retains pale alpha glow outside flying paper-stack edges above Alice arm.",
+          "repair": "Preserve exact cast, inbox, paper stacks and pose; remove visible pale fringe outside physical objects."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-PPR-001",
+      "heldFile": "redesign/full-library/art/ddb-con-ppr-001__art-v1.png",
+      "heldSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "reason": [
+        {
+          "type": "style",
+          "finding": "Large rectangular teal felt display floor spans almost full composition, contrary to no broad decorative stage requirement.",
+          "repair": "If this exact hash remains selected, preserve cannon/target/cloud props and remove only broad felt display stage using included generator; do not repair a superseded version."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "heldFile": "redesign/full-library/art/ddb-con-ppr-003__art-v1.png",
+      "heldSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+      "reason": [
+        {
+          "type": "style",
+          "finding": "Broad rounded teal rectangular felt platform under form pad, stamp and tray reads as a decorative floor.",
+          "repair": "If still-current selected hash, preserve paperwork/stamp/tray and remove broad stage; leave superseded raw preserved."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-03.json"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "heldFile": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "heldSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+          "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-016",
+      "heldFile": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+      "heldSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+      "reason": [
+        {
+          "type": "framing",
+          "finding": "Lower curved rims of both guard openings are sliced at the native bottom edge; equipment lacks transparent breathing room. Native bottom-detail proof preserved separately.",
+          "repair": "Preserve grips, armor and arrow; extend/reframe narrowly to contain the complete lower guard rims with clear transparent margins. Intentional arm entry may remain."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "heldFile": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+      "heldSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Soft white exterior blob above the practice cylinder is visible on both actual composites; native crop confirms it is outside the physical object.",
+          "repair": "Reference-preserving correction of the exterior white alpha contamination only; preserve pointer, practice sheet, arrow, actor and all existing props."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-04.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "heldFile": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "heldSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+      "reason": [
+        {
+          "type": "alpha",
+          "finding": "Broad gray smoky alpha contamination visible above/around upper power strip and in negative space inside cord; native composite confirms rendered haze.",
+          "repair": "Reference-preserving alpha/background correction only; retain both outlet blocks, cord, loops, paper sheet and all local material/contact shadows."
+        }
+      ],
+      "status": "parent owns visual repair; review new replacement hash only",
+      "report": "redesign/art-production/reviews/batch-05.json"
+    }
+  ],
+  "remaining": [
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "selectedFile": "redesign/attacks/art/039-art-v1.png",
+      "sha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "selectedFile": "redesign/attacks/art/041-art-v1.png",
+      "sha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "selectedFile": "redesign/attacks/art/044-art-v1.png",
+      "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "selectedFile": "redesign/attacks/art/045-art-v1.png",
+      "sha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "selectedFile": "redesign/attacks/art/047-art-v1.png",
+      "sha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "selectedFile": "redesign/attacks/art/048-art-v1.png",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "selectedFile": "redesign/attacks/art/049-art-v1.png",
+      "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+      "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "selectedFile": "redesign/attacks/art/054-art-v1.png",
+      "sha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+      "sha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "selectedFile": "redesign/attacks/art/057-art-v1.png",
+      "sha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+      "sha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "selectedFile": "redesign/attacks/art/064-art-v1.png",
+      "sha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "sha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "sha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "selectedFile": "redesign/attacks/art/070-art-v1.png",
+      "sha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "sha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "sha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "selectedFile": "redesign/attacks/art/p006-art-v1.png",
+      "sha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "selectedFile": "redesign/attacks/art/p008-art-v1.png",
+      "sha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "sha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "sha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "sha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "selectedFile": "redesign/defenses/art/001-art-v1.png",
+      "sha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "selectedFile": "redesign/defenses/art/002-art-v1.png",
+      "sha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "selectedFile": "redesign/defenses/art/003-art-v1.png",
+      "sha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "selectedFile": "redesign/defenses/art/004-art-v1.png",
+      "sha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "sha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "selectedFile": "redesign/defenses/art/006-art-v1.png",
+      "sha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "sha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "selectedFile": "redesign/defenses/art/008-art-v1.png",
+      "sha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "selectedFile": "redesign/defenses/art/009-art-v1.png",
+      "sha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "selectedFile": "redesign/defenses/art/010-art-v1.png",
+      "sha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "selectedFile": "redesign/defenses/art/011-art-v1.png",
+      "sha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "selectedFile": "redesign/defenses/art/012-art-v1.png",
+      "sha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+      "sha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "selectedFile": "redesign/defenses/art/014-art-v1.png",
+      "sha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+      "sha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "selectedFile": "redesign/defenses/art/016-art-v1.png",
+      "sha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+      "sha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "selectedFile": "redesign/defenses/art/018-art-v1.png",
+      "sha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+      "sha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "selectedFile": "redesign/defenses/art/020-art-v1.png",
+      "sha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "selectedFile": "redesign/defenses/art/021-art-v1.png",
+      "sha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "selectedFile": "redesign/defenses/art/022-art-v1.png",
+      "sha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "selectedFile": "redesign/defenses/art/023-art-v1.png",
+      "sha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "selectedFile": "redesign/defenses/art/024-art-v1.png",
+      "sha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+      "sha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "selectedFile": "redesign/defenses/art/026-art-v1.png",
+      "sha256": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "selectedFile": "redesign/defenses/art/027-art-v1.png",
+      "sha256": "df95377702a847b8fc54070cedfe84eb106c2644acb0093284507841242a9862",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "selectedFile": "redesign/defenses/art/028-art-v1.png",
+      "sha256": "8ab3d7021a7c84248e4fd995db871284ee2e575d370b8a2908829efd70a5b5dc",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "selectedFile": "redesign/defenses/art/029-art-v1.png",
+      "sha256": "1676961e239ee6410637368a19a4ff9f51eafa5e2c641188c38aa5f178181a5b",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "selectedFile": "redesign/defenses/art/030-art-v1.png",
+      "sha256": "fd497cb8ae9d6feab46b3cbc6a4d1af7668fd52513e4f5709543e89cbd7d119b",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "selectedFile": "redesign/defenses/art/031-art-v1.png",
+      "sha256": "deac93a0e1eb7e1b6bffbb2e145d74ec356076e0480308f5fe54a19c4a3890cd",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "selectedFile": "redesign/defenses/art/032-art-v1.png",
+      "sha256": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "selectedFile": "redesign/defenses/art/033-art-v1.png",
+      "sha256": "7b0a29dfa051d1c04904bd57ddfab7fc8e5a15cfbbc8d99786264e295dd8d403",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "sha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "selectedFile": "redesign/defenses/art/035-art-v1.png",
+      "sha256": "f697584758f6588205369b0530f8dbbc401c15ff4eb126d73c05209cf44c918a",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "selectedFile": "redesign/defenses/art/036-art-v1.png",
+      "sha256": "0c8f840c8198e461d6ac40b1c24f7703892287657d2f7e53f786cfbe9993e484",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "selectedFile": "redesign/defenses/art/037-art-v1.png",
+      "sha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "selectedFile": "redesign/defenses/art/038-art-v1.png",
+      "sha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "sha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "selectedFile": "redesign/defenses/art/040-art-v1.png",
+      "sha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "selectedFile": "redesign/defenses/art/041-art-v1.png",
+      "sha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "selectedFile": "redesign/defenses/art/042-art-v1.png",
+      "sha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "sha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "selectedFile": "redesign/defenses/art/044-art-v1.png",
+      "sha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "selectedFile": "redesign/defenses/art/045-art-v1.png",
+      "sha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "selectedFile": "redesign/defenses/art/046-art-v1.png",
+      "sha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "selectedFile": "redesign/defenses/art/047-art-v1.png",
+      "sha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "selectedFile": "redesign/defenses/art/048-art-v1.png",
+      "sha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "selectedFile": "redesign/defenses/art/049-art-v1.png",
+      "sha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "selectedFile": "redesign/defenses/art/050-art-v1.png",
+      "sha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "selectedFile": "redesign/defenses/art/p001-art-v1.png",
+      "sha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "selectedFile": "redesign/defenses/art/p002-art-v2.png",
+      "sha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "selectedFile": "redesign/defenses/art/p003-art-v2.png",
+      "sha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "selectedFile": "redesign/katas/art/exit-interview-review-v1.png",
+      "sha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "sha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "sha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "sha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "sha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "sha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "sha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "sha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "sha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "sha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "sha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "sha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "sha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "sha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "sha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "sha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "sha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "sha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "sha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "sha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "sha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "sha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "sha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "selectedFile": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "sha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "sha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "sha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "sha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "sha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "sha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "sha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "sha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "sha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "sha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "sha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "sha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "sha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "sha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "sha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "sha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "sha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "sha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "sha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "sha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "sha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "sha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "sha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "sha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false
+    }
+  ],
+  "batchHistory": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "nextPriority": "Continue human scenes and cast fidelity from remaining existing queue; keep visual style and current-design selection readiness separate.",
+  "recheckPolicy": "Producer owns corrections. Never recheck unchanged held hashes. CON008v3 remains held and is expressly excluded from recheck; only a new replacement may be independently reviewed when requested.",
+  "liveRefreshNote": "Refresh via parent summarize-independent-review.mjs after completed normalization and before every batch. Exact hash identity only; superseded reviews remain historical evidence.",
+  "policyClarification": "Current selected hashes only. Historical superseded evidence preserved. Visual-only holds go to parent; selection-readiness-only discrepancies never request regeneration. Do not recheck unchanged held versions or duplicate Pauli/reviewer03 candidate ownership.",
+  "sourceManifestSha256": "c0255f35b518d1fe7ccbe8c0775c19da83e692633297901eac2ae4dd7ebcacea"
+}

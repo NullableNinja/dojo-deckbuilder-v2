@@ -12,5 +12,5 @@
   "inspection": "Pass: Alice and book retained; text and opaque remnants removed. Natural two-arm card pinch and cover grip; no halo on either browser background.",
   "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
   "inspectionProof": "redesign/art-production/inspections/core-033-v3_core-034-v3.png",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

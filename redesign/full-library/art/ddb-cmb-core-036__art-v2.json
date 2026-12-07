@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-036",
+  "name": "Purchase Order of Pain",
+  "category": "Learned Combo",
+  "artBrief": "Bob presents a paid blank procurement token at a tiny hatch; his old baton lands in his own discard tray as a longer replacement is equipped. Brick-red/navy/ivory paper depth, no receipt text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-036__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu card artwork: Purchase Order of Pain. Bob presents a paid blank procurement token at a tiny hatch; his old baton lands in his own discard tray as a longer replacement is equipped. Brick-red/navy/ivory paper depth, no receipt text. Use only illustration actors ILL-BOB, ILL-DUMMY. Supplied masters lock identity/costume/proportion; action anchor locks materials only, no copied props. Dummy, if present, has two ROUND punched eyes and one bent red strip mouth; no limbs. Each human has exactly two arms, two hands, two legs, credible five-digit or naturally occluded hands, neutral connected wrists and shoulders. Single readable physical moment, no unrelated narrative objects. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0d865f56-0f03-41b4-96e7-f10de0358df4.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

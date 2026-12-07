@@ -14,5 +14,5 @@
   "scope": "Card art only. No card text, abilities, costs, rules or engine edits.",
   "inspectionProof": "redesign/art-production/inspections/ddb-con-core-010-v2_ddb-con-core-011-v2.png",
   "independentReview": "redesign/art-production/reviews/batch-01.json#DDB-CON-CORE-010",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

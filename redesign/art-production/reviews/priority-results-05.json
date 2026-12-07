@@ -1,0 +1,64 @@
+{
+  "batch": "05",
+  "results": [
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "name": "Extension-Cord Nunchaku",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "sha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 356200,
+        "partialAlphaPixels": 1215953
+      },
+      "queueIndexAtStart": 126,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/19-DDB-WPN-CORE-021.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9660822d72edcc352ab8a03f5f9f81739940da0525744e21c46a42a17f907b81",
+        "registryModelArtIdentity": "9660822d72edcc352ab8a03f5f9f81739940da0525744e21c46a42a17f907b81"
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "visualInspection": "Individually opened actual light/dark raw composites and native detail; rendered gray haze confirmed.",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
+        "alpha": "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
+        "framing": "Both outlet blocks, loops, connecting cord and central sheet are complete."
+      },
+      "visualIssues": [
+        {
+          "type": "alpha",
+          "finding": "Broad gray smoky alpha contamination visible above/around upper power strip and in negative space inside cord; native composite confirms rendered haze.",
+          "repair": "Reference-preserving alpha/background correction only; retain both outlet blocks, cord, loops, paper sheet and all local material/contact shadows."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-05/DDB-WPN-CORE-021-detail.png",
+      "approvalEffect": "None; exact-version visual hold only."
+    }
+  ]
+}

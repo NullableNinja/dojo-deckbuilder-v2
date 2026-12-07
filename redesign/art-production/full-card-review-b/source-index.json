@@ -1,0 +1,5175 @@
+{
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "order": "published models array order; batches of 50, last batch 46",
+  "hashMethod": "SHA-256 of UTF-8 JSON, sort_keys=True, separators=(comma,colon), ensure_ascii=False",
+  "cards": [
+    {
+      "ordinal": 1,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "type": "Attack",
+      "modelSha256": "5c3aa79503753bba5b88eeca21a7b98fe048122e47bfc3106d93416c93d58c34"
+    },
+    {
+      "ordinal": 2,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-002",
+      "name": "Margin Cutter",
+      "type": "Attack",
+      "modelSha256": "25857fd7074794890435db0339e98758b179beb26e347a140937171d9ffd24ef"
+    },
+    {
+      "ordinal": 3,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-003",
+      "name": "Follow-up Memo",
+      "type": "Attack",
+      "modelSha256": "95293fcc221b2627311da441c88b12b844706d56c00f313c61396dfe4930198b"
+    },
+    {
+      "ordinal": 4,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-004",
+      "name": "Redundancy Axe Kick",
+      "type": "Attack",
+      "modelSha256": "c7c883cac0b3fba3502f67542ff7fe65b04a0c3670ebc8305ecc10de93d45a18"
+    },
+    {
+      "ordinal": 5,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-005",
+      "name": "Out-of-Office Back Kick",
+      "type": "Attack",
+      "modelSha256": "e0271d0967479328d832f4de87555ff30b070f1c333c52796d24dee50c2da307"
+    },
+    {
+      "ordinal": 6,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-006",
+      "name": "Blind-Copy Backfist",
+      "type": "Attack",
+      "modelSha256": "83ce17f324f1a3372d173fedf6a6f29e2effa6ca1b0fafdff5f77240417d0ad2"
+    },
+    {
+      "ordinal": 7,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-007",
+      "name": "Swivel-Chair Side Kick",
+      "type": "Attack",
+      "modelSha256": "34308c3432d473e86dfd5e440e43ce04a9325f1752b650b174dcbe6614b30e1e"
+    },
+    {
+      "ordinal": 8,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "type": "Attack",
+      "modelSha256": "d9c5b87a545f4246683d18dbc4bd2abfc4f4976c5dda81af4d14fed0c59089ba"
+    },
+    {
+      "ordinal": 9,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "type": "Attack",
+      "modelSha256": "e799b3266f06dc07da5145423b2847457378d41e14b02168dc7f0c49803a5a5c"
+    },
+    {
+      "ordinal": 10,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-010",
+      "name": "Notarized Palm",
+      "type": "Attack",
+      "modelSha256": "8f69d20b19408b21202cb22e1ac8b1e910ec2f07899ccc7d12dbf77d9c4ae4ea"
+    },
+    {
+      "ordinal": 11,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-011",
+      "name": "Service-Desk Knee",
+      "type": "Attack",
+      "modelSha256": "c0fc2527f25bb8301095dab93073efe0ef322190d7122fd976803adb39b00806"
+    },
+    {
+      "ordinal": 12,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-012",
+      "name": "Final Notice Knee",
+      "type": "Attack",
+      "modelSha256": "4312e33dfe1cf8accb349795aefd7aff4ec18e38e96ed153eaeea711b52b6384"
+    },
+    {
+      "ordinal": 13,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-013",
+      "name": "Doorstop Front Kick",
+      "type": "Attack",
+      "modelSha256": "38eaa372e409834534f4c76b414a5296e90c75946cf375d343906dd3a897c2fa"
+    },
+    {
+      "ordinal": 14,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-014",
+      "name": "Reply-All Side Kick",
+      "type": "Attack",
+      "modelSha256": "3aecf41d6b117ff0721ea41191cba8a13e54ce6dd1d9b64b0600d8d240ae25b7"
+    },
+    {
+      "ordinal": 15,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-015",
+      "name": "Discount Dim Mak",
+      "type": "Attack",
+      "modelSha256": "70c8c970f71ac4a5767e162ab9ee8b0b93f204e93abfb1437c65a5ec7bdca640"
+    },
+    {
+      "ordinal": 16,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-016",
+      "name": "Two-Factor Punch",
+      "type": "Attack",
+      "modelSha256": "92231c02ad9769df260c425cb6a6220d0ed41ea9867bad7eb4b1526110ff2ef6"
+    },
+    {
+      "ordinal": 17,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-017",
+      "name": "Cable-Management Sweep",
+      "type": "Attack",
+      "modelSha256": "310f7398d16eae9d861150fbed263f223068fcff663b89130bfcc9fcd12c206a"
+    },
+    {
+      "ordinal": 18,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-018",
+      "name": "Emotional Support Headbutt",
+      "type": "Attack",
+      "modelSha256": "c04c9c170d91986290ee08f292d52e5f65fb59e700fa1e4bcf0004d6ee11c37d"
+    },
+    {
+      "ordinal": 19,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "type": "Attack",
+      "modelSha256": "26df55547758ec66c20f7e2c1081e16a4509447fb981bb051107730b0f48604e"
+    },
+    {
+      "ordinal": 20,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "type": "Attack",
+      "modelSha256": "c21bfe21761ca4a3a37daeb600a0cb055065074c57bb2a71d69f4888dc76df7b"
+    },
+    {
+      "ordinal": 21,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-021",
+      "name": "Emergency Exit Elbow",
+      "type": "Attack",
+      "modelSha256": "d7377904b8ec3301a020a529435353480f6178107b4ca1083c056b7c907be65c"
+    },
+    {
+      "ordinal": 22,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-022",
+      "name": "Air-Mail Front Kick",
+      "type": "Attack",
+      "modelSha256": "a2deda39faf4c0e6c8c9d421675a3ff12940d4d8c02ae905434d6736dfc27025"
+    },
+    {
+      "ordinal": 23,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-023",
+      "name": "Ceiling-Tile Knee",
+      "type": "Attack",
+      "modelSha256": "25427201adf8bec20c78ff4832add6e90ce9e8d0497f642fe99bfcde4f685265"
+    },
+    {
+      "ordinal": 24,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-024",
+      "name": "Revolving-Door Crescent",
+      "type": "Attack",
+      "modelSha256": "70c9ecb0de89d0cc993b6d97966e41fee435b3b4b5fcf2871f34462b7bb68b4d"
+    },
+    {
+      "ordinal": 25,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-025",
+      "name": "First Draft Jab",
+      "type": "Attack",
+      "modelSha256": "a9dfe664bbf8a15e446baa05a1c4780746bbb2b58a32914abd321dd7282fc7e0"
+    },
+    {
+      "ordinal": 26,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-026",
+      "name": "Folder-Tab Ridgehand",
+      "type": "Attack",
+      "modelSha256": "9bc6a339a2ac7105f7f42779cadb47f15c1e17ce4f6c4e1ff265793473769a85"
+    },
+    {
+      "ordinal": 27,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-027",
+      "name": "Stapler Hammerfist",
+      "type": "Attack",
+      "modelSha256": "424cf509215ffaf80b941890a3394b904c503e169ceff59fdf57132760991a10"
+    },
+    {
+      "ordinal": 28,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-028",
+      "name": "Helmet Check",
+      "type": "Attack",
+      "modelSha256": "4fafef2385a466d855ff853d793714e91c3b624043d723e1a2e1d661f6010dda"
+    },
+    {
+      "ordinal": 29,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-029",
+      "name": "Binder-Ring Hook Kick",
+      "type": "Attack",
+      "modelSha256": "afd641508765f2f5881aa2b44bd6c2e755c61757e7964e3e902d80e082a8968d"
+    },
+    {
+      "ordinal": 30,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-030",
+      "name": "Callback Hook",
+      "type": "Attack",
+      "modelSha256": "9cfc42680269f5683e6a7a970f0768d55fcb9fd907ba35704e3aca099ac55a19"
+    },
+    {
+      "ordinal": 31,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-031",
+      "name": "Desk-Clearing Elbow",
+      "type": "Attack",
+      "modelSha256": "73cadf0b0da56fba5b6e01ea1df507eb11a40f510cb73242451a672b355aa970"
+    },
+    {
+      "ordinal": 32,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-032",
+      "name": "In-Tray Crescent",
+      "type": "Attack",
+      "modelSha256": "93f0c446ba9181434de0b7167e7453a93574e3140de02a67a0b3ea8650828839"
+    },
+    {
+      "ordinal": 33,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "type": "Attack",
+      "modelSha256": "6ef6c9df27f415569af6c782169081b5a69a0517683cda9292e83f5c794aa1d4"
+    },
+    {
+      "ordinal": 34,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-034",
+      "name": "Letter-Opener Chop",
+      "type": "Attack",
+      "modelSha256": "c08fa3fed42c1f36042cb4829a03ec68edbf0a049f5ad4cc8deb9220f1a59c77"
+    },
+    {
+      "ordinal": 35,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-035",
+      "name": "Expense-Report Body Shot",
+      "type": "Attack",
+      "modelSha256": "537c1a542be0396a6925ab1b28a425bc1e6691c58661f2ca71fc5eb911d17d20"
+    },
+    {
+      "ordinal": 36,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "type": "Attack",
+      "modelSha256": "a38200b83a1a4e3c5bf9f171dee0338658300bbf6e7970b5a32ab9e1eb424c9a"
+    },
+    {
+      "ordinal": 37,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "type": "Attack",
+      "modelSha256": "24428b092f9c5bb480ebdde1154df3b630c1b3326f90346f44a962ec59e66769"
+    },
+    {
+      "ordinal": 38,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-038",
+      "name": "Out-Tray Crescent",
+      "type": "Attack",
+      "modelSha256": "5039a188d8e4cfe9950a7452be611b987902dd0c727db334ca451f615449d3ec"
+    },
+    {
+      "ordinal": 39,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "type": "Attack",
+      "modelSha256": "3a442de7996bf45d3df662bc870670145e8ab48fd8896a8d76d1215e39236998"
+    },
+    {
+      "ordinal": 40,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-040",
+      "name": "Overtime Open-Palm",
+      "type": "Attack",
+      "modelSha256": "e10f07eb952845417c5077eca30c417cac9bfb35d96b681fdbaf6c62887ec3b3"
+    },
+    {
+      "ordinal": 41,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "type": "Attack",
+      "modelSha256": "59cf1eae13f42b5fea89ac32552d6d54686b3dccd7225f798ddcbb130abe9233"
+    },
+    {
+      "ordinal": 42,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-042",
+      "name": "Pop-Up Roundhouse",
+      "type": "Attack",
+      "modelSha256": "b6069ce482785aeb41f22afe405705f974810ebc6b29f9c673d0c3d1e331d2dc"
+    },
+    {
+      "ordinal": 43,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "type": "Attack",
+      "modelSha256": "acb7e0b690e2adc93c38de4117975f686ded7bf9b70be605db0c41827764c344"
+    },
+    {
+      "ordinal": 44,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "type": "Attack",
+      "modelSha256": "512d9fad11509700b0a38b5215136bafbc8ac9ea003c9254f2f743123d67fc1c"
+    },
+    {
+      "ordinal": 45,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "type": "Attack",
+      "modelSha256": "14f26ed6d89530a5a5650fb3af40dfcaeba534cf1693f972fb3d35b4d9c41795"
+    },
+    {
+      "ordinal": 46,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-046",
+      "name": "Return-Address Thrust",
+      "type": "Attack",
+      "modelSha256": "2766c7bc0547083b93c33c56ace39d78d9d7e86322226ee3dff87f12ed90ecce"
+    },
+    {
+      "ordinal": 47,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "type": "Attack",
+      "modelSha256": "dec99f3ddb5721072db66e299c39070bf28676a1af472fb963fb9896623ee65a"
+    },
+    {
+      "ordinal": 48,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "type": "Attack",
+      "modelSha256": "27841769bd2604b67841ec44c869112a96c061fd4023a90b28a628c5a8220501"
+    },
+    {
+      "ordinal": 49,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "type": "Attack",
+      "modelSha256": "fdcf0992099dfa2d0c5e102e70a975a52e7fc7f757553ca68511130af17e3df3"
+    },
+    {
+      "ordinal": 50,
+      "batch": 1,
+      "catalogId": "DDB-ATK-CORE-050",
+      "name": "Circular Memo Kick",
+      "type": "Attack",
+      "modelSha256": "bd3108da10a65a00e4c7eef6f6f46e9f5a28c1102ca21e9c8dbe61c98af738a0"
+    },
+    {
+      "ordinal": 51,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "type": "Attack",
+      "modelSha256": "8a3733188e5e0b761293a3a4fcc25cdd6168d959e82f667ee607caa57cf4f764"
+    },
+    {
+      "ordinal": 52,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "type": "Attack",
+      "modelSha256": "6708c4d51907bae699824abaa256500990777f9e55c1549bd9546fa604e99662"
+    },
+    {
+      "ordinal": 53,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-053",
+      "name": "Rubber-Band Snap Kick",
+      "type": "Attack",
+      "modelSha256": "0c2613d2feef3c94c498337cd59d3a0dbfee84abefff2d6b5b5cd66bb74dc838"
+    },
+    {
+      "ordinal": 54,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "type": "Attack",
+      "modelSha256": "a7451f54b9da8c8ab4708cd323989aba185a87f7166cf53f44e4b34c7bf8ddb7"
+    },
+    {
+      "ordinal": 55,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-055",
+      "name": "Office-Chair Elbow",
+      "type": "Attack",
+      "modelSha256": "d163e879b8f7df5b8f0aa71baa07c1d890820b97363f81da5782cb87172089e6"
+    },
+    {
+      "ordinal": 56,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "type": "Attack",
+      "modelSha256": "dcd3ff43c3798427833221750923d1e9835dc414f4b357c3b859f1ade1d13848"
+    },
+    {
+      "ordinal": 57,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "type": "Attack",
+      "modelSha256": "f76c0c872bfe72dd428c59c04823a9ced2cd178fefe797d1f9b28f1e4dd87287"
+    },
+    {
+      "ordinal": 58,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-058",
+      "name": "Letterhead Swan Kick",
+      "type": "Attack",
+      "modelSha256": "a223b7e867de53509b256f81684e26cf97df6ffcdde993546df74723d34a1a0e"
+    },
+    {
+      "ordinal": 59,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-059",
+      "name": "Change-Order Axe Kick",
+      "type": "Attack",
+      "modelSha256": "ed777a4fd694aa9425815d4b293999e308523489da1a114d6dabf175720ab428"
+    },
+    {
+      "ordinal": 60,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "type": "Attack",
+      "modelSha256": "03d26c04a636fc36eee166301fe8af2096dbb64253de73e3984e21ce98ab2f4e"
+    },
+    {
+      "ordinal": 61,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-061",
+      "name": "Inbox Blitz",
+      "type": "Attack",
+      "modelSha256": "34b8d5426c763cc22fa935a73749f97fde9de85a3dfa952cb071c305c38e1a5c"
+    },
+    {
+      "ordinal": 62,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-062",
+      "name": "Three-Gate Tour",
+      "type": "Attack",
+      "modelSha256": "b94284efa263edda8f98b4a392af0c12f441341ee8569f4ec8ad8c9a1210ddb6"
+    },
+    {
+      "ordinal": 63,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-063",
+      "name": "Three-Stamp Roundhouse",
+      "type": "Attack",
+      "modelSha256": "493ead45d76b66e6d7a802b0c434728814db32f819ae41721ac1f98deddf8464"
+    },
+    {
+      "ordinal": 64,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "type": "Attack",
+      "modelSha256": "bfb676d513c9ed5407a3e6eba448182bcd3d82601cb061daacf97eff062708b2"
+    },
+    {
+      "ordinal": 65,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-065",
+      "name": "Paper-Storm Round Kick",
+      "type": "Attack",
+      "modelSha256": "650f607606dbb6290e80bf6461a933a2270b6759b33b9a4c7ea11d51d186c925"
+    },
+    {
+      "ordinal": 66,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-066",
+      "name": "Three-Copy Round Kick",
+      "type": "Attack",
+      "modelSha256": "6afe35834129e9710bc189217b012813a355917fdb85fbe6ec9c21c4f23d1dd6"
+    },
+    {
+      "ordinal": 67,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "type": "Attack",
+      "modelSha256": "39c487d98ca1d2a02de4eb52531289879dd625e92a236b3a908012d0b6ea9080"
+    },
+    {
+      "ordinal": 68,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-068",
+      "name": "Turnstile Side Kick",
+      "type": "Attack",
+      "modelSha256": "9ef7980491d655c8dec8557d10a5782a02c4d4099b6e1e94cbe4880a77fad7f1"
+    },
+    {
+      "ordinal": 69,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "type": "Attack",
+      "modelSha256": "b71d5fa85c1615bb9b88d8d6b59ea1b43707e2294072cbedfe79ad6c9d2eb81d"
+    },
+    {
+      "ordinal": 70,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "type": "Attack",
+      "modelSha256": "53bbf6d6c7678c4bf2eda9b8da7bd5c4b839b47ea043495f0789169b5f868ff6"
+    },
+    {
+      "ordinal": 71,
+      "batch": 2,
+      "catalogId": "DDB-ATK-CORE-071",
+      "name": "Caster-Wheel Kick",
+      "type": "Attack",
+      "modelSha256": "b8990ab0522498ea2bd72f240ecd9d9afbca865f754501e76993bb9e0abeba04"
+    },
+    {
+      "ordinal": 72,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-001",
+      "name": "Toaster Uppercut",
+      "type": "Attack",
+      "modelSha256": "df859d1bcc3f918700f94c3582f7aba9215f83f17577f99aced4d4bc643ac1e4"
+    },
+    {
+      "ordinal": 73,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "type": "Attack",
+      "modelSha256": "c740a8a8d736015f8ea8793f410f519be0752dfe31a18a7a1ca8115164a8493f"
+    },
+    {
+      "ordinal": 74,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-003",
+      "name": "Laminate Ripper",
+      "type": "Attack",
+      "modelSha256": "5f45f24075caef431fd797a47ac7c5beb34b62ca8e3bfb243e8aa1b460d0ebb2"
+    },
+    {
+      "ordinal": 75,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "type": "Attack",
+      "modelSha256": "0f67864c02cf798712c89b9553e8a67d3dccce7ff8554368ed32820304ffc40e"
+    },
+    {
+      "ordinal": 76,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-005",
+      "name": "Sharp Memo",
+      "type": "Attack",
+      "modelSha256": "0ba9e2fe9d10423a17eb5b39d25832f1d6fe5b80008ac2f7136b901a31b8017a"
+    },
+    {
+      "ordinal": 77,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "type": "Attack",
+      "modelSha256": "4b0b4d4b676a3db905b0e741a72581993be0507a7c98165cf8600ef7b5e30095"
+    },
+    {
+      "ordinal": 78,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-007",
+      "name": "Photocopier Jam",
+      "type": "Attack",
+      "modelSha256": "5792f5f0f5c2d95f1187e18868f6e0f916069149cd696b9f19263d4db191770a"
+    },
+    {
+      "ordinal": 79,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "type": "Attack",
+      "modelSha256": "015e09ce8b4ffbb866c4fb3fc98f0d4d085ffde314c3c8c3874c796d030bff4b"
+    },
+    {
+      "ordinal": 80,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-009",
+      "name": "Crumple Zone",
+      "type": "Attack",
+      "modelSha256": "08f83fce74d9312f5318899793e87e5470d2b85a668df1d3ab87dbc4f7fa569c"
+    },
+    {
+      "ordinal": 81,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "type": "Attack",
+      "modelSha256": "792ef18f27c3237dfecc39f83cce92e5e1163eaa630b8c2ffb9be01364a4347a"
+    },
+    {
+      "ordinal": 82,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "type": "Attack",
+      "modelSha256": "2475192a8e5bd2499363ff228d9ab4c5bac14d7e622fc3acc1ee12f009a78a35"
+    },
+    {
+      "ordinal": 83,
+      "batch": 2,
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "type": "Attack",
+      "modelSha256": "af74d56d7460248c9dab9bd0aaa1876aba99791e93750bea3f08cee6d8648920"
+    },
+    {
+      "ordinal": 84,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-001",
+      "name": "Caster-Lock Sweep",
+      "type": "Boss Attack",
+      "modelSha256": "8fd1add34682f058d9a313d5294364ad792286fe7c8289843004dcc7449395bf"
+    },
+    {
+      "ordinal": 85,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-002",
+      "name": "Ceiling-Fan Incident",
+      "type": "Boss Attack",
+      "modelSha256": "860ef290cff8fc8b335cc98bb5bf893b1018f6b4d994bff1e44899963f676451"
+    },
+    {
+      "ordinal": 86,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-003",
+      "name": "Belt-Loop Eviction",
+      "type": "Boss Attack",
+      "modelSha256": "a78148186f7b7e23b1b9f7b8ef37ef26e247d8e92f2744ad7396e1532b397a77"
+    },
+    {
+      "ordinal": 87,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-004",
+      "name": "Duplicate-Form Press",
+      "type": "Boss Attack",
+      "modelSha256": "4741080471658d3108b98540ee39ec41d3ba7dc21cfcadeeda0a233434e668ae"
+    },
+    {
+      "ordinal": 88,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-005",
+      "name": "Archive-Lid Guillotine",
+      "type": "Boss Attack",
+      "modelSha256": "97ea5fcedda9dc2f6d508bef4517a5b80c706ca1baaff9a2406967ca79c21436"
+    },
+    {
+      "ordinal": 89,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-006",
+      "name": "Loading-Dock Landslide",
+      "type": "Boss Attack",
+      "modelSha256": "77377f92819bbb07e85e8e29cb46f5adaddd87d37a6ec3660b6b301e805bb0d0"
+    },
+    {
+      "ordinal": 90,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-007",
+      "name": "Rubber-Stamp Halo",
+      "type": "Boss Attack",
+      "modelSha256": "f4d2ebcc4e9e71e6d389de0a9e3b0a1682f892b3b439d728cfb88b900edc81d4"
+    },
+    {
+      "ordinal": 91,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-008",
+      "name": "Parking-Meter Punt",
+      "type": "Boss Attack",
+      "modelSha256": "edff49732ec81df7d72e1ded1dd80944df136bc7602d6991d3c9a5211c3443a5"
+    },
+    {
+      "ordinal": 92,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-009",
+      "name": "Raised-Floor Collapse",
+      "type": "Boss Attack",
+      "modelSha256": "1c68dadd8189ce8a4515debb4505cb4647c62c4ab258c28d08cd714afcbd76e8"
+    },
+    {
+      "ordinal": 93,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-010",
+      "name": "Eight-Hour Mandatory Meeting",
+      "type": "Boss Attack",
+      "modelSha256": "a12b41ddae61c61c39413f34f491a78e9753784a957d79b22844a83058a8c600"
+    },
+    {
+      "ordinal": 94,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-011",
+      "name": "Wet-Paint Hopscotch",
+      "type": "Boss Attack",
+      "modelSha256": "1446ab0932b8bc8181ff4731b5970519636d8ec7375099a39d72686b4b524ba1"
+    },
+    {
+      "ordinal": 95,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-012",
+      "name": "Triplicate Impact Notice",
+      "type": "Boss Attack",
+      "modelSha256": "a307834a1393b6b1f2d7d9c12fd59218765a5029937de9d9bb6f760e0ae215b7"
+    },
+    {
+      "ordinal": 96,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-013",
+      "name": "Delivery-Window Body Check",
+      "type": "Boss Attack",
+      "modelSha256": "17fb8f356bc3fd856320bd921479960d645cc2052df29ca0d3be98b6a8de021e"
+    },
+    {
+      "ordinal": 97,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-014",
+      "name": "Queue-Rope Sweep",
+      "type": "Boss Attack",
+      "modelSha256": "bd74972ab794e30eb2ef360b36605ab84b4f78e0c8d62497aaea5436df81eb85"
+    },
+    {
+      "ordinal": 98,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-015",
+      "name": "Floor-Plan Guillotine",
+      "type": "Boss Attack",
+      "modelSha256": "1710049dc7554aa8835b34a8cb0ea5cd6b1adf38dc0038688f94dd493d3e608a"
+    },
+    {
+      "ordinal": 99,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-016",
+      "name": "Meteorology Stapler",
+      "type": "Boss Attack",
+      "modelSha256": "3e69c8d4083acb45ea9c7d803447397b717ca1d8d4eb9eb1127af31f1350be79"
+    },
+    {
+      "ordinal": 100,
+      "batch": 2,
+      "catalogId": "DDB-BAT-CORE-017",
+      "name": "Parallel-Track Roundhouse",
+      "type": "Boss Attack",
+      "modelSha256": "ca2888cdf12504516cb2f675b481ebf8762f3aba200f2ccd256eca391a24fe69"
+    },
+    {
+      "ordinal": 101,
+      "batch": 3,
+      "catalogId": "DDB-BAT-CORE-018",
+      "name": "Accordion-Rib Compression",
+      "type": "Boss Attack",
+      "modelSha256": "9aa0baf07aed6d38765fa7757bc25cfcf8825fa6de8562b851d1b7c566c21153"
+    },
+    {
+      "ordinal": 102,
+      "batch": 3,
+      "catalogId": "DDB-BAT-CORE-019",
+      "name": "Elevator-Door Elbow",
+      "type": "Boss Attack",
+      "modelSha256": "91dcc95be0e0b7b07bfc8e378577e6af1508292ef5a3a3bc638393fe8c76ab7c"
+    },
+    {
+      "ordinal": 103,
+      "batch": 3,
+      "catalogId": "DDB-BAT-CORE-020",
+      "name": "Lunch-Bell Shoulder",
+      "type": "Boss Attack",
+      "modelSha256": "587dc9fcb137f89df8373cd1be8b03a942396208ab1cdb1fe1ab51c28e4642cb"
+    },
+    {
+      "ordinal": 104,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-001",
+      "name": "Hard-Hat Complaint Box",
+      "type": "Boss Defense",
+      "modelSha256": "c931c8119ef602225ecfbd1cf465edf43d09d02b893ccbfd03767fc8ee1b60df"
+    },
+    {
+      "ordinal": 105,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-002",
+      "name": "Ballast-Paper Cocoon",
+      "type": "Boss Defense",
+      "modelSha256": "ea9cc6e3335a5d4dc1baeb79adda43768022601eb4f4aa4f25f556488ea11ac7"
+    },
+    {
+      "ordinal": 106,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-003",
+      "name": "Self-Addressed Torso Envelope",
+      "type": "Boss Defense",
+      "modelSha256": "5be583db4310111873b1471e565d3ddcd446109b3317eccc31214f466d653eef"
+    },
+    {
+      "ordinal": 107,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-004",
+      "name": "Root-Directory Barricade",
+      "type": "Boss Defense",
+      "modelSha256": "b0978ef31fd8d0a200087b3b3208f6f22a7cb76cad1f25088bb4ef4c30d53238"
+    },
+    {
+      "ordinal": 108,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-005",
+      "name": "Ribbed-Inbox Baffle",
+      "type": "Boss Defense",
+      "modelSha256": "33e9725048982ecb3199d8eaf6ade876fe242aff59235ebd6fd69134853bffc2"
+    },
+    {
+      "ordinal": 109,
+      "batch": 3,
+      "catalogId": "DDB-BDF-CORE-006",
+      "name": "Folded-Roof Escape Hatch",
+      "type": "Boss Defense",
+      "modelSha256": "8186406c071f9fee9e3aa6e0d97dd982d79a361c686df288801b137f07d06182"
+    },
+    {
+      "ordinal": 110,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-001",
+      "name": "Archive of Practical Fighting Wisdom, Now Upright",
+      "type": "Boss Profile",
+      "modelSha256": "980159926d538653beb576b87a6144988a2197f5e0c71427ac186fc181a2771b"
+    },
+    {
+      "ordinal": 111,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-002",
+      "name": "Captain Cone, Prophet of the Double-Parked Path",
+      "type": "Boss Profile",
+      "modelSha256": "ceb8da51d0026c9abfabb5adc2365c9b0e266a5d54324e317ec87c904205545d"
+    },
+    {
+      "ordinal": 112,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-003",
+      "name": "Chairman Foldwell, Supreme Director of Seating",
+      "type": "Boss Profile",
+      "modelSha256": "9e714c3630d8a3ec3c63220bd71eff05b383878652f70301edb6d148016dd685"
+    },
+    {
+      "ordinal": 113,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-004",
+      "name": "Chief Inspector Buffer, Keeper of the Wet Floor",
+      "type": "Boss Profile",
+      "modelSha256": "477b3a2bb4f43dea7121042c62b035378a0cfe26960a6d6bdec65605f5cca70e"
+    },
+    {
+      "ordinal": 114,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-005",
+      "name": "Director Clipwell and the Three Staplers of Doom",
+      "type": "Boss Profile",
+      "modelSha256": "b551b09113560d4b59335b66787c2534a89a2c380b2130d8036f8ec4714a14ef"
+    },
+    {
+      "ordinal": 115,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-006",
+      "name": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
+      "type": "Boss Profile",
+      "modelSha256": "166f3fb82f04b661b7053a55f86b35d8f4f0f1d31070d6bb5cf76a0151f71f76"
+    },
+    {
+      "ordinal": 116,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-007",
+      "name": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
+      "type": "Boss Profile",
+      "modelSha256": "d5313c7d1034f96bd1f72bef108ac7e476e376c7bb128344ebca7b9a43071506"
+    },
+    {
+      "ordinal": 117,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-008",
+      "name": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
+      "type": "Boss Profile",
+      "modelSha256": "ebc1e0902e366c4279ed655da45e842ea4401b61fe24c69af6d67c3525831056"
+    },
+    {
+      "ordinal": 118,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-009",
+      "name": "Snack-Fu 5000: Vending Machine of Refund Denial",
+      "type": "Boss Profile",
+      "modelSha256": "f257e010462eea96647f790d3377e1cc50b97b9b37f92832c84553d432c60a6e"
+    },
+    {
+      "ordinal": 119,
+      "batch": 3,
+      "catalogId": "DDB-BPR-CORE-010",
+      "name": "The Warranty Void: Combat Robot Sold Some Assembly Required",
+      "type": "Boss Profile",
+      "modelSha256": "dc361fb415e4cd4951b23b147039243998580aa31f3a4f16c5cd79c7b23a9623"
+    },
+    {
+      "ordinal": 120,
+      "batch": 3,
+      "catalogId": "DDB-BST-CORE-001",
+      "name": "Final Boss",
+      "type": "Boss Stage",
+      "modelSha256": "64e09ef566f6df6b621b66ad1078cb80402f1737389f17dbda5f5c196fd315e9"
+    },
+    {
+      "ordinal": 121,
+      "batch": 3,
+      "catalogId": "DDB-BST-CORE-002",
+      "name": "Mini-Boss",
+      "type": "Boss Stage",
+      "modelSha256": "b1035bd32605e51bc32e87e207802923d598e74f7aa3714f543c9716731924ff"
+    },
+    {
+      "ordinal": 122,
+      "batch": 3,
+      "catalogId": "DDB-BST-CORE-003",
+      "name": "Rival",
+      "type": "Boss Stage",
+      "modelSha256": "5072eeb4a14253051b5900ea351bb120e58f13d9d2ab092f475363b9ee253d3c"
+    },
+    {
+      "ordinal": 123,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-001",
+      "name": "Final-Notice Bell",
+      "type": "Boss Technique",
+      "modelSha256": "45b76c98942550989600c00e54a983cbf5d56316ee6687b48e2336d2d88ce484"
+    },
+    {
+      "ordinal": 124,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-002",
+      "name": "Unscheduled Repair Break",
+      "type": "Boss Technique",
+      "modelSha256": "34b0cf115fba39b65d7143647a6d5068cb1b70d5b30f7ce4b278d6962cb16182"
+    },
+    {
+      "ordinal": 125,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-003",
+      "name": "Compulsory Demonstration",
+      "type": "Boss Technique",
+      "modelSha256": "d94544a74d45c85662ba0ebf688196504d988dddd65b9ab5229c79c177389aff"
+    },
+    {
+      "ordinal": 126,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-004",
+      "name": "Emergency Air-Horn Drill",
+      "type": "Boss Technique",
+      "modelSha256": "a01796f97873e725d7707304fec396e010012179617e0b4c089997b0e0972b16"
+    },
+    {
+      "ordinal": 127,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-005",
+      "name": "Two-Sided Inspection Screen",
+      "type": "Boss Technique",
+      "modelSha256": "e1590647d31cf19a219f73db247d8b53e5a00c57e42d2960189f9818af596739"
+    },
+    {
+      "ordinal": 128,
+      "batch": 3,
+      "catalogId": "DDB-BTQ-CORE-006",
+      "name": "Return-Route Drill",
+      "type": "Boss Technique",
+      "modelSha256": "4a85f4026352b7acb7da48fcd4a8c1ae866d7c54b69a23445cac03e50f110988"
+    },
+    {
+      "ordinal": 129,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-001",
+      "name": "Auntie Parry",
+      "type": "Fighter",
+      "modelSha256": "fcd068ef01a21f9273c8fa9843dd6ca376f7b6cc45eb68d6c45f1db870bf0942"
+    },
+    {
+      "ordinal": 130,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-002",
+      "name": "Baron von Backflip",
+      "type": "Fighter",
+      "modelSha256": "9aa8e6ab141bfc46ab60f0485ae13a37e1607bea0ce350ccbfcfc382c8042592"
+    },
+    {
+      "ordinal": 131,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-003",
+      "name": "Blurred Monk",
+      "type": "Fighter",
+      "modelSha256": "93d282ce2f0a6e2853a16ff6e4bb1af187e13070ed2a5039105ef41f47c383c7"
+    },
+    {
+      "ordinal": 132,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-004",
+      "name": "Boo-Fu",
+      "type": "Fighter",
+      "modelSha256": "bd178bcb48a3427b65a7803bdd4e35f36a2731f1bd513ae29b51b6ebbeea7ddb"
+    },
+    {
+      "ordinal": 133,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-005",
+      "name": "Coach Karen",
+      "type": "Fighter",
+      "modelSha256": "6c4172f88d51c2f913e4750e2329d176fb0fc4ba518424288a4ef079d59def77"
+    },
+    {
+      "ordinal": 134,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-006",
+      "name": "Coupon Carl, Black Belt in Fine Print",
+      "type": "Fighter",
+      "modelSha256": "6a87878756a1d03fadc736d68b3fb50d46d50ccf7ead002f71c8ff5dc28840e3"
+    },
+    {
+      "ordinal": 135,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-007",
+      "name": "Crash Test Dummy",
+      "type": "Fighter",
+      "modelSha256": "207cbe727653fb57b4235e5117776bb20be39b57e923192ea4122d676a21f18e"
+    },
+    {
+      "ordinal": 136,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-008",
+      "name": "Custodian Kwon",
+      "type": "Fighter",
+      "modelSha256": "cbe5982cbc216cc2abc6730e34c804953294ebb1fd50b8e8a5d209ae880e0bfd"
+    },
+    {
+      "ordinal": 137,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-009",
+      "name": "Disco Dojo Dan",
+      "type": "Fighter",
+      "modelSha256": "bea0afc138680270b30b2ec43c563e2a07631cebb267c0d5e96eb689f338e713"
+    },
+    {
+      "ordinal": 138,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-010",
+      "name": "Doodle Bopper",
+      "type": "Fighter",
+      "modelSha256": "88f73f2bad9cc069a6a3ad8b546598d8bd292c7010511d35184494959e5e1d6f"
+    },
+    {
+      "ordinal": 139,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-011",
+      "name": "El Pollo Rojo",
+      "type": "Fighter",
+      "modelSha256": "a8454c5912c9e7d5a26712f31862de3216f0d39be9ce8384f1967dced2ecb190"
+    },
+    {
+      "ordinal": 140,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-012",
+      "name": "Flaming Monk Dude Broski",
+      "type": "Fighter",
+      "modelSha256": "f11191a18da1be4b0c7bd702f08cbe29ed1c3fac2472ef1b6aeafbb2ad32aa2a"
+    },
+    {
+      "ordinal": 141,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-013",
+      "name": "Glitterpunch",
+      "type": "Fighter",
+      "modelSha256": "b1b51e2871440d8c5c6184d3453a8a69a1fe55d213543601888ba9807001862d"
+    },
+    {
+      "ordinal": 142,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-014",
+      "name": "Gramma Uppercut",
+      "type": "Fighter",
+      "modelSha256": "beaf07e187567f44aefa2e433b67ae97eecf2b55c832d75d6fc6e1c0c8df3916"
+    },
+    {
+      "ordinal": 143,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-015",
+      "name": "Honorable Trash Panda",
+      "type": "Fighter",
+      "modelSha256": "a214605124b97bf53a78cea5d3630a135c0a97436139dcac38cf73f204751273"
+    },
+    {
+      "ordinal": 144,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-016",
+      "name": "Ink Fist",
+      "type": "Fighter",
+      "modelSha256": "780e365b545bf34f207708bd1d86701319d166cd89931d8b8c8175bf961ef6c2"
+    },
+    {
+      "ordinal": 145,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-017",
+      "name": "Janitor Joe",
+      "type": "Fighter",
+      "modelSha256": "f46b2fc92b9465078a30bd529160d53c779934e385423809bfac8f9b6bd0cf9c"
+    },
+    {
+      "ordinal": 146,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-018",
+      "name": "Karatesaurus",
+      "type": "Fighter",
+      "modelSha256": "d55d5f7da1acb7545a42a4deb1a2fc95747369853cdc4fac6668585c2ee563d6"
+    },
+    {
+      "ordinal": 147,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-019",
+      "name": "Knuckleton the Brawler",
+      "type": "Fighter",
+      "modelSha256": "0f5e8ec01c9c7970aba7623b206ae60379ce3cf29a29473291ac994a8f1d36fa"
+    },
+    {
+      "ordinal": 148,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-020",
+      "name": "Late Bell Lee",
+      "type": "Fighter",
+      "modelSha256": "6a6f20c580e08706d6bc5515abb6791a3de985cfbca83e7b34d9775d42f42e8a"
+    },
+    {
+      "ordinal": 149,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-021",
+      "name": "Librarian Lin",
+      "type": "Fighter",
+      "modelSha256": "35046c6b240d2b8f377eda02fc99eec355076f43da423d9632234987e9c041d6"
+    },
+    {
+      "ordinal": 150,
+      "batch": 3,
+      "catalogId": "DDB-CHR-CORE-022",
+      "name": "Margo Two-Forms",
+      "type": "Fighter",
+      "modelSha256": "f671027522cf9ed3db78022fb12982b32e39e39952848ebd1394a37a20f14f2f"
+    },
+    {
+      "ordinal": 151,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-023",
+      "name": "Master Bento Blitz",
+      "type": "Fighter",
+      "modelSha256": "6503c277be840f0622eb5d52e3e2745897f025945fa9ffff3e520cb802cd3c4a"
+    },
+    {
+      "ordinal": 152,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-024",
+      "name": "Master Mimen",
+      "type": "Fighter",
+      "modelSha256": "b78908cdacd1d4b45acd0406a8c8799552988c66cf03eeddc1f6436e8da48cc2"
+    },
+    {
+      "ordinal": 153,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-025",
+      "name": "Miss Direction",
+      "type": "Fighter",
+      "modelSha256": "ac9934131ab73ac7e0723ce4c647917fb0620d9ac09853e94019a465ee90eee0"
+    },
+    {
+      "ordinal": 154,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-026",
+      "name": "Mr. Clip",
+      "type": "Fighter",
+      "modelSha256": "096d0f12c38df88317ea314599fe9c5ec379597a8f33ea651bc0261a9c676e6e"
+    },
+    {
+      "ordinal": 155,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-027",
+      "name": "Paper Crane",
+      "type": "Fighter",
+      "modelSha256": "4189d2a4c085f7f63742f7e9ea136752bc9f8c50aef9b9f5f4cbf6381af5d47d"
+    },
+    {
+      "ordinal": 156,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-028",
+      "name": "Punchline Pete",
+      "type": "Fighter",
+      "modelSha256": "b31419c2a00a47729ddeb5e4044648acca6edd57542a8386c6c0a39df91dd62e"
+    },
+    {
+      "ordinal": 157,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-029",
+      "name": "Ronin Reroll",
+      "type": "Fighter",
+      "modelSha256": "a0347dc23d26cc55f1d061fcc045b5bcb918236cce5ee3f852466c7e104d1408"
+    },
+    {
+      "ordinal": 158,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-030",
+      "name": "Sensei Ducktape",
+      "type": "Fighter",
+      "modelSha256": "9dc4a41cf99db68e31879c1a03e9eb3101f776cf2e66b4008a27a62d4b63523b"
+    },
+    {
+      "ordinal": 159,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-031",
+      "name": "Sentry Bobby",
+      "type": "Fighter",
+      "modelSha256": "b8fabf2c25dc0eeabaeb280d3993123bede9d4cf754c572f92a061d3a9388845"
+    },
+    {
+      "ordinal": 160,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-032",
+      "name": "Sir Kixalot",
+      "type": "Fighter",
+      "modelSha256": "0b054ed8c582a5427e2cb7da5cb9c33a44faa4640bdb6695baa27242bc2826b5"
+    },
+    {
+      "ordinal": 161,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-033",
+      "name": "Some guy named Steve",
+      "type": "Fighter",
+      "modelSha256": "f20c86239389cc57ccb650ad917b23868cffd2706a38e836f3d9cf1274cc1ca7"
+    },
+    {
+      "ordinal": 162,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-034",
+      "name": "The Belt Collector",
+      "type": "Fighter",
+      "modelSha256": "17029e92d18352fd9c89619f7060e917c4fbbd95f50f4fdb451c7c4f53dbe900"
+    },
+    {
+      "ordinal": 163,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-035",
+      "name": "The Nerfhammer",
+      "type": "Fighter",
+      "modelSha256": "13cda8e08b6d0f1c27a150f5e3361c3f995e533f42f332a862a58a0b3e4839f8"
+    },
+    {
+      "ordinal": 164,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-036",
+      "name": "The Rebooter",
+      "type": "Fighter",
+      "modelSha256": "c14c883e13fabb46593bfb2d800a4ea4972e299d795f2fe767d24462930e3256"
+    },
+    {
+      "ordinal": 165,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-037",
+      "name": "Three Squirrels in One Gi",
+      "type": "Fighter",
+      "modelSha256": "394904f9092680133a4fff0b05df1830ea47d4a602176468b11a9f1ff6ec5bc7"
+    },
+    {
+      "ordinal": 166,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-038",
+      "name": "Tia Three Gates",
+      "type": "Fighter",
+      "modelSha256": "702f6bf21873574d7f03d368ca553088d73d9903ae80f7dfdeb573fd84393822"
+    },
+    {
+      "ordinal": 167,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-039",
+      "name": "Venue Val",
+      "type": "Fighter",
+      "modelSha256": "5b2a657921ccae66ec47a54e2595403d3abafb78c27c0372d5ce9fb8b31c8ae3"
+    },
+    {
+      "ordinal": 168,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-040",
+      "name": "Wavey Davey",
+      "type": "Fighter",
+      "modelSha256": "89b1590aa25558b5ba021500c6abb57786fdd92728c4e394dea5e5a5336a903d"
+    },
+    {
+      "ordinal": 169,
+      "batch": 4,
+      "catalogId": "DDB-CHR-CORE-041",
+      "name": "Whirlwind Wynn",
+      "type": "Fighter",
+      "modelSha256": "c9ba8f7d0c69498e631e58bf840585403a4f55cf659ae2df47e903abaf11896a"
+    },
+    {
+      "ordinal": 170,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-001",
+      "name": "Per My Last Elbow",
+      "type": "Learned Combo",
+      "modelSha256": "31fc56f5ab53c4ccaf3a70ae0dbc4a162437a4a4b205d871711d41808912579a"
+    },
+    {
+      "ordinal": 171,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-002",
+      "name": "Appeal Denied",
+      "type": "Learned Combo",
+      "modelSha256": "62aa773a9a4f3968a2aba31382ee877785f71857c1e6353510c260d8d65638fb"
+    },
+    {
+      "ordinal": 172,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-003",
+      "name": "Bird Law",
+      "type": "Learned Combo",
+      "modelSha256": "1855a536f0a76cbef855b4949cfdb638a3743ff136d1ece4ceba7e6356248a11"
+    },
+    {
+      "ordinal": 173,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-004",
+      "name": "Blitzed Expectations",
+      "type": "Learned Combo",
+      "modelSha256": "9db067842611206e2d6e57a9ad74c0ae085054ca23ea1343bb3a32427c6f21a3"
+    },
+    {
+      "ordinal": 174,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-005",
+      "name": "Block, Stock, and Barrel",
+      "type": "Learned Combo",
+      "modelSha256": "c4565e850b5b56eed109c8e29f575a882b69e378ab62339ce758505ea8889039"
+    },
+    {
+      "ordinal": 175,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-006",
+      "name": "Blunt Force Seminar",
+      "type": "Learned Combo",
+      "modelSha256": "bf9a98b4a9427df7d28038272cd184298ca809bd7c7cac44d5a51acc852a1ddb"
+    },
+    {
+      "ordinal": 176,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-007",
+      "name": "Body Shop Special",
+      "type": "Learned Combo",
+      "modelSha256": "3b6d9a44c6902acfec39bdd8710e347b39f2e084a0bf1404aa116f8477321781"
+    },
+    {
+      "ordinal": 177,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-008",
+      "name": "Breathe In, Violence Out",
+      "type": "Learned Combo",
+      "modelSha256": "4a446a0eade5d06c2169bd139ef796484353a0cf4c52569abdaa898f606c318e"
+    },
+    {
+      "ordinal": 178,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-009",
+      "name": "Budget, Breathe, Bonk",
+      "type": "Learned Combo",
+      "modelSha256": "1d80ec82956b8e84a1f081a2bb05ef592c9f1eef01e671727bad280cae708beb"
+    },
+    {
+      "ordinal": 179,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-010",
+      "name": "Catch and Release Program",
+      "type": "Learned Combo",
+      "modelSha256": "b154b135c1b099cd4436e2ab0747bcfd85c07a0087f74823ef2ad02530d6bc56"
+    },
+    {
+      "ordinal": 180,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-011",
+      "name": "Catch These Hands",
+      "type": "Learned Combo",
+      "modelSha256": "0ae6e2b11dbb79aa57121b6b98b91d15a637a7d1272f54e2f301b92515e84f7f"
+    },
+    {
+      "ordinal": 181,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-012",
+      "name": "Clock In, Block Out",
+      "type": "Learned Combo",
+      "modelSha256": "14d6a9e18c698d1eb8d0cb7df65ed7b1add5f73b2708c8a9820351056fed9116"
+    },
+    {
+      "ordinal": 182,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-013",
+      "name": "Comment Period Closed",
+      "type": "Learned Combo",
+      "modelSha256": "4455bca318dc94c5c0af7b62c9fbf724c8160950305e5d1ca8060da9f01b06e9"
+    },
+    {
+      "ordinal": 183,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-014",
+      "name": "Curriculum Vitae",
+      "type": "Learned Combo",
+      "modelSha256": "248ae07c3845a8738c591ebfd46df0815f692254f08e3c82b511acbc8290db42"
+    },
+    {
+      "ordinal": 184,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "type": "Learned Combo",
+      "modelSha256": "6628d7bac8120beeccc2f91e4b0bc489d70a4b0548f6a0fe277076b57d028e8f"
+    },
+    {
+      "ordinal": 185,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-016",
+      "name": "Flexible Schedule",
+      "type": "Learned Combo",
+      "modelSha256": "ec1f417e3d060b14ca502f97fb90706da3481f0f4069bd3f7657d55a7f7789fb"
+    },
+    {
+      "ordinal": 186,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-017",
+      "name": "Guarded Optimism",
+      "type": "Learned Combo",
+      "modelSha256": "06f2e45b72a52a0937f6445debb624f0d9f63821aa839d2747431774e6f9b1ce"
+    },
+    {
+      "ordinal": 187,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-018",
+      "name": "Hands, Feet, Repeat",
+      "type": "Learned Combo",
+      "modelSha256": "3ec17d02a5f50261c17d39da13cd317ef1058609aa8de48d528647275a165652"
+    },
+    {
+      "ordinal": 188,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-019",
+      "name": "Head, Shoulders, Knees & Regret",
+      "type": "Learned Combo",
+      "modelSha256": "15cb6fbddd29eabde56385564d44ea984549eeac0428a32a9230f2e8f3c33890"
+    },
+    {
+      "ordinal": 189,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-020",
+      "name": "High-Low Budget Cut",
+      "type": "Learned Combo",
+      "modelSha256": "5388c2cbcc470b6c3ddb86f9e8bbf1068b494ab9562cf487af2e4d2edbd56061"
+    },
+    {
+      "ordinal": 190,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-021",
+      "name": "I Meant To Do That",
+      "type": "Learned Combo",
+      "modelSha256": "3c549b225c4a823b6d0bde0cede30f6ad4da78d409437e2bf80aa147830c0589"
+    },
+    {
+      "ordinal": 191,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-022",
+      "name": "Improvised Curriculum",
+      "type": "Learned Combo",
+      "modelSha256": "504afa187e6d8abeababc3f2d8f51063724e92eb0c9317b189593b8ecc1268da"
+    },
+    {
+      "ordinal": 192,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-023",
+      "name": "Inner Peace Was a Mistake",
+      "type": "Learned Combo",
+      "modelSha256": "241df5dd9b72e82f5ec93354b8e09e3058de3ae69d47a52f4e3a6adcb74b26a2"
+    },
+    {
+      "ordinal": 193,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-024",
+      "name": "Kata-lytic Converter",
+      "type": "Learned Combo",
+      "modelSha256": "b1d6aa6f0be1cf8f31c9adc33171b65222a8f6f36813271cd63156973f1be618"
+    },
+    {
+      "ordinal": 194,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-025",
+      "name": "Low-Hanging Fruit",
+      "type": "Learned Combo",
+      "modelSha256": "8b21bb71dcc2c79a0d46141e46c568e42802d6eacd5a7ab17895f6500548d715"
+    },
+    {
+      "ordinal": 195,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-026",
+      "name": "Lowered Expectations",
+      "type": "Learned Combo",
+      "modelSha256": "d1f8cc41729a304602de945b5647a18173b5177c5d000a9a834e291ad17caf7f"
+    },
+    {
+      "ordinal": 196,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-027",
+      "name": "Maximum Overdojo",
+      "type": "Learned Combo",
+      "modelSha256": "4e177c76675f4a73c0696ea168a551accc2adeb6da4ceb0f41bd2abf4c3f9e44"
+    },
+    {
+      "ordinal": 197,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-028",
+      "name": "No, YOU Come Here",
+      "type": "Learned Combo",
+      "modelSha256": "47681662afc0065adbd08b74be7f8e1784b4bdb644b97756cf3aaacca2e5da86"
+    },
+    {
+      "ordinal": 198,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-029",
+      "name": "Not Today, Gravity",
+      "type": "Learned Combo",
+      "modelSha256": "d1d4e8b0b8699a31a06c4b97fff7d933a4f634a09b640696ed742075884ac23e"
+    },
+    {
+      "ordinal": 199,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-030",
+      "name": "One-Two-Oh-No",
+      "type": "Learned Combo",
+      "modelSha256": "946b0be5cd52bb8b29ae285d7cd993fabb3c1d37f50ae04a5a73e46c7a6e36f3"
+    },
+    {
+      "ordinal": 200,
+      "batch": 4,
+      "catalogId": "DDB-CMB-CORE-031",
+      "name": "Panic Into Purpose",
+      "type": "Learned Combo",
+      "modelSha256": "b1429a12b9b59fcf918ae1583a4c479bac80dae1ce87b32f8d7a3ad73acb1010"
+    },
+    {
+      "ordinal": 201,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-032",
+      "name": "Paperwork and Pain",
+      "type": "Learned Combo",
+      "modelSha256": "e16a067a96480bc44ae03f371acd00e41652dd551985a8964d4efe4274dec826"
+    },
+    {
+      "ordinal": 202,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation",
+      "type": "Learned Combo",
+      "modelSha256": "bf25df79b8f1bc59abbd289489641a2192bf7d3db7b08213236f5c908eca3dc4"
+    },
+    {
+      "ordinal": 203,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-034",
+      "name": "Pocket Snack Tactics",
+      "type": "Learned Combo",
+      "modelSha256": "47bc015462de5f0966a06940b80f97fc545a72287da43ee7dbdce5bb34cbbc6e"
+    },
+    {
+      "ordinal": 204,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-035",
+      "name": "Pointy End Forward",
+      "type": "Learned Combo",
+      "modelSha256": "0a057904c86336723bbf3f8439deaa831b4af9b1f8e4ab527452158edc99ace7"
+    },
+    {
+      "ordinal": 205,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-036",
+      "name": "Purchase Order of Pain",
+      "type": "Learned Combo",
+      "modelSha256": "80acaa6cb79f0b567b5fead9099fc6cd59349d6648461819c9d035b135c580b0"
+    },
+    {
+      "ordinal": 206,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-037",
+      "name": "Questionable Geometry",
+      "type": "Learned Combo",
+      "modelSha256": "65537b6cf97f777b9f39f4f8c855c44398c005d8f8e669cacc817d9266907949"
+    },
+    {
+      "ordinal": 207,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-038",
+      "name": "Permit and Roundhouse",
+      "type": "Learned Combo",
+      "modelSha256": "a2fef90b7ef3aff0783b78ff7fa41c3a520da4eafdc879a2f8ef5b724e984515"
+    },
+    {
+      "ordinal": 208,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-039",
+      "name": "Return Receipt",
+      "type": "Learned Combo",
+      "modelSha256": "fc4cd455664b3cd86e77cb01e3b6fbf75369021a00c2e981be36a0947b2c8795"
+    },
+    {
+      "ordinal": 209,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-040",
+      "name": "Rope-a-Dope-a-Dojo",
+      "type": "Learned Combo",
+      "modelSha256": "46609939924b5ea7b95ed0661ff0f33c27eb5ecfb214f44525415392b14efa68"
+    },
+    {
+      "ordinal": 210,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-041",
+      "name": "Shell Company",
+      "type": "Learned Combo",
+      "modelSha256": "6ad542168f6720fd864b4cec9a9d52a307359a7bfd219a3eff62cd260207c50c"
+    },
+    {
+      "ordinal": 211,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-042",
+      "name": "Shin Happens",
+      "type": "Learned Combo",
+      "modelSha256": "febcf062d0331d3e0cd2c66d8ac9f16d4f1d41a9c4f2be9720f90248d8877f59"
+    },
+    {
+      "ordinal": 212,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "type": "Learned Combo",
+      "modelSha256": "03bfc756c3976d27027e59b7c42f3a24a6724015b5a792f4640093646949151e"
+    },
+    {
+      "ordinal": 213,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-044",
+      "name": "Swan Song",
+      "type": "Learned Combo",
+      "modelSha256": "bd5423d1c2d6c01cd056314b3147c0984438ba1e8dd46ba42501660f33021f5b"
+    },
+    {
+      "ordinal": 214,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "type": "Learned Combo",
+      "modelSha256": "a7b692480eb99a88242c0187986fb7c1c667c4e58701f7fc9192dce3a6c6e4ba"
+    },
+    {
+      "ordinal": 215,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-046",
+      "name": "The Full Tax Audit",
+      "type": "Learned Combo",
+      "modelSha256": "03ab6339ef796d3c6c4268314cb0baf296efc216158d40a68cf3d08e56d69545"
+    },
+    {
+      "ordinal": 216,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-047",
+      "name": "Three Breaths, One Regret",
+      "type": "Learned Combo",
+      "modelSha256": "75fb2160ab353263d496c57738e2756fe98c5b180d365d6d29ec93267c85a8ec"
+    },
+    {
+      "ordinal": 217,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-048",
+      "name": "Three Forms, No Refunds",
+      "type": "Learned Combo",
+      "modelSha256": "0e19d169309eaf212c4852b31c1d6d510f867bcabd83d491883f321af83c78bf"
+    },
+    {
+      "ordinal": 218,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "type": "Learned Combo",
+      "modelSha256": "dc3fcf8364b7ccc0143cce749005ea83b4dc70a4798825ccee4f4129ea676d1e"
+    },
+    {
+      "ordinal": 219,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-050",
+      "name": "Three-Piece, No Biscuit",
+      "type": "Learned Combo",
+      "modelSha256": "b7abb836ea9ecb9cfd15c7833a6a67e460972bf8fa8c375ac7d86d8151882c0e"
+    },
+    {
+      "ordinal": 220,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "type": "Learned Combo",
+      "modelSha256": "d59de887d1ea43130f771b662cbda316b900be2c3e160b7539684979ae295f3d"
+    },
+    {
+      "ordinal": 221,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-052",
+      "name": "Weaponized Serenity",
+      "type": "Learned Combo",
+      "modelSha256": "f6bef3a8a491a580c4d72062476649b1f73085098366e3117fec7e91eb024220"
+    },
+    {
+      "ordinal": 222,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "type": "Learned Combo",
+      "modelSha256": "a6a5e611fefe1afd708928785a9ea8d1b405900473663441e0500e24dc4d87e7"
+    },
+    {
+      "ordinal": 223,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "type": "Learned Combo",
+      "modelSha256": "2bf38b85d8819f52296f1d1c723c8f6751731ba549d6bcea19e6d32b1c42f830"
+    },
+    {
+      "ordinal": 224,
+      "batch": 5,
+      "catalogId": "DDB-CMB-CORE-055",
+      "name": "You Missed, Congratulations",
+      "type": "Learned Combo",
+      "modelSha256": "48e19378438c8ec9f74aa02e684d62eee04614ef8dfd06c061e297eb52a14e48"
+    },
+    {
+      "ordinal": 225,
+      "batch": 5,
+      "catalogId": "DDB-CMB-PPR-001",
+      "name": "Slip and Seal",
+      "type": "Learned Combo",
+      "modelSha256": "0a2762672de7fcc5c82ddeba25ffa18ad940cebaa13d4bb0d9cdb51f526426bd"
+    },
+    {
+      "ordinal": 226,
+      "batch": 5,
+      "catalogId": "DDB-CMB-PPR-002",
+      "name": "Inkfire",
+      "type": "Learned Combo",
+      "modelSha256": "8cfe973d96e2a27b6b1eb47b70f6fb63430a46986394ff5e02a4df2d7fdf681e"
+    },
+    {
+      "ordinal": 227,
+      "batch": 5,
+      "catalogId": "DDB-CMB-PPR-003",
+      "name": "Carbon-Copy Bonfire",
+      "type": "Learned Combo",
+      "modelSha256": "45b5ea328bc09731950a7cd3a644c593d6b6be48a68ef77f6af41f207ab76f8b"
+    },
+    {
+      "ordinal": 228,
+      "batch": 5,
+      "catalogId": "DDB-CMB-PPR-004",
+      "name": "Paper Trail",
+      "type": "Learned Combo",
+      "modelSha256": "d9b6f7e254195136986f2a6476671545ab187e8587ba9f613b68b4dbc8bdac1f"
+    },
+    {
+      "ordinal": 229,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-001",
+      "name": "Emergency Coffee",
+      "type": "Consumable",
+      "modelSha256": "c9046f58fd4c94a0e16ce358eb3424401db7a3f2321e814e266d0b514a876539"
+    },
+    {
+      "ordinal": 230,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-016",
+      "name": "Emergency Ice Pack",
+      "type": "Consumable",
+      "modelSha256": "4d39b16895be0d37b45b9bd1aa6fa7866d3642ff3a76285c34de4092226b3904"
+    },
+    {
+      "ordinal": 231,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "type": "Consumable",
+      "modelSha256": "d648e2cded5c6575973f7517daa44f275a9580863b31f87d30f2e8058a413d13"
+    },
+    {
+      "ordinal": 232,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-045",
+      "name": "Receipt-Printer Ribbon",
+      "type": "Consumable",
+      "modelSha256": "efa3374474c1aa7af57544afdbb08772893b412d8a757a67c10e615be0801163"
+    },
+    {
+      "ordinal": 233,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-050",
+      "name": "Spare Wrap",
+      "type": "Consumable",
+      "modelSha256": "233bcab409da01432c00c74c5f544b925d6e7b4240b950c9bddda0b34aedfca7"
+    },
+    {
+      "ordinal": 234,
+      "batch": 5,
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "type": "Consumable",
+      "modelSha256": "31c038fa2845bb787c24c6c99d602cab7d4e0ba589e5250ea299449219e10494"
+    },
+    {
+      "ordinal": 235,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-001",
+      "name": "Toner Cloud",
+      "type": "Consumable",
+      "modelSha256": "616fdeed0390050be96f8b3fa83d7e0673226a30392ae26f7097d05781489c58"
+    },
+    {
+      "ordinal": 236,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-002",
+      "name": "Correction Fluid",
+      "type": "Consumable",
+      "modelSha256": "e7e242d4a8fe43583a957373963ac02f11ce6f6186c3ac10e47336f7f380c8aa"
+    },
+    {
+      "ordinal": 237,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-003",
+      "name": "Form 27-B",
+      "type": "Consumable",
+      "modelSha256": "6191a57bb0afd31c3d98f6c4d951a5142d961fd99dc753cb74be99c568b475a8"
+    },
+    {
+      "ordinal": 238,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-004",
+      "name": "First-Aid Tape",
+      "type": "Consumable",
+      "modelSha256": "96a05359fe3ba0b0dda37874f26ee3e46fd7fb18379818be64c3c72b50dad6db"
+    },
+    {
+      "ordinal": 239,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-005",
+      "name": "Mop Bucket",
+      "type": "Consumable",
+      "modelSha256": "aa06d9a5aa6aad9e5adf04a58904cde8fc4ad38c3614b0eb12ab59cf8454827f"
+    },
+    {
+      "ordinal": 240,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-006",
+      "name": "Express Courier",
+      "type": "Consumable",
+      "modelSha256": "2264190ec70e0bed17fb01e69fc57c8b549f0c177754b549a6221ea7f11b0508"
+    },
+    {
+      "ordinal": 241,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-007",
+      "name": "Margin Notes",
+      "type": "Consumable",
+      "modelSha256": "39198650bc7ad76db9eb5659ba6191ce9827a2fef9323b8c6eca3f50570b3fa6"
+    },
+    {
+      "ordinal": 242,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "type": "Consumable",
+      "modelSha256": "f5bf554a1290247731261ae9d8b04b323bf5220c7b53efbe2b1864dea8fa99fd"
+    },
+    {
+      "ordinal": 243,
+      "batch": 5,
+      "catalogId": "DDB-CON-PPR-009",
+      "name": "Clean Counter",
+      "type": "Consumable",
+      "modelSha256": "0bf9a65bfdeb9e94c98cbba452c8d5f8c8cd20b232ed8f83954a0a2d3825123d"
+    },
+    {
+      "ordinal": 244,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "type": "Defense",
+      "modelSha256": "79a743c3326318b1ddebc5616cdf714a2a4459e537d0e572a50cbfca4599245e"
+    },
+    {
+      "ordinal": 245,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "type": "Defense",
+      "modelSha256": "3cc74382832b6dd55f769facaa380f1fd08b6a32d9db626f87dfa90dc46ff6fe"
+    },
+    {
+      "ordinal": 246,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "type": "Defense",
+      "modelSha256": "cb472d9ed64a93f4a27129063e56c5b6f9ff405931ba4a9fba3377a7dac734d3"
+    },
+    {
+      "ordinal": 247,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "type": "Defense",
+      "modelSha256": "1f6b9402a440c841fda8db576b4ac63ac6f317a2336f0529af55d2f238db51d7"
+    },
+    {
+      "ordinal": 248,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "type": "Defense",
+      "modelSha256": "66a055694e70121e4f0880ab76bb78df499a10a8322129ac6825c71ff2a39447"
+    },
+    {
+      "ordinal": 249,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "type": "Defense",
+      "modelSha256": "d79c172a501299291ceac8ee0aee571595ddf6eddc293cd3a805c81bfbacf388"
+    },
+    {
+      "ordinal": 250,
+      "batch": 5,
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "type": "Defense",
+      "modelSha256": "cff2a14526896a2debc043f6fee1c6e5e562d69b612adeca7dad27e6b53043ed"
+    },
+    {
+      "ordinal": 251,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "type": "Defense",
+      "modelSha256": "269af34dc3cd89c42897055d51b839bb65fdd0dcf2ddd854ecc40c8ac5edba83"
+    },
+    {
+      "ordinal": 252,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "type": "Defense",
+      "modelSha256": "6385acf2be2e78f10a97876f80a3154c0f934e3d4557d709cbc3e2ce0adcf4e3"
+    },
+    {
+      "ordinal": 253,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "type": "Defense",
+      "modelSha256": "51ade6f6870544a590708c2becde17844e11169f52c480fa81ccfbe074e7ff50"
+    },
+    {
+      "ordinal": 254,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "type": "Defense",
+      "modelSha256": "7b6d48f01907961c3a440d53c4eee9c15425544188d39d72a630c39e7280f0af"
+    },
+    {
+      "ordinal": 255,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "type": "Defense",
+      "modelSha256": "166fa7554e0cc284c4213810d11db88cea9da96b1f7ffd5c0b86b10fbeaeca4a"
+    },
+    {
+      "ordinal": 256,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "type": "Defense",
+      "modelSha256": "3244a99e83989aa1d046e505f63a1769bd0d433decbb5bc9cfe58bbe4732f90c"
+    },
+    {
+      "ordinal": 257,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "type": "Defense",
+      "modelSha256": "7120d9a60e57f1a45029bd7106ebaee4d6b9b54559d5326b0b3c8e61e590ac32"
+    },
+    {
+      "ordinal": 258,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "type": "Defense",
+      "modelSha256": "c4d56aee0da55fb5ecc167e2b0a4694040fe5eb9f90260245b169509250fa7d4"
+    },
+    {
+      "ordinal": 259,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "type": "Defense",
+      "modelSha256": "4f889bbe0e6a1eaa09bb0ec774c5bb417d0dc7909bee49817548424632490908"
+    },
+    {
+      "ordinal": 260,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "type": "Defense",
+      "modelSha256": "121b6150356c3fac662c360619964faa14f1a0c374d4f87eb4452a89fbf9c614"
+    },
+    {
+      "ordinal": 261,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "type": "Defense",
+      "modelSha256": "a4cd655ef8927d2741dfce03b817f5135f4b92711c31cf98e12df6d4709d335e"
+    },
+    {
+      "ordinal": 262,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "type": "Defense",
+      "modelSha256": "9388fd0eb8c4b7613555094d420617b979e4289607bad3ca6b1933cc1dc49427"
+    },
+    {
+      "ordinal": 263,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "type": "Defense",
+      "modelSha256": "eb74a315844972fc668b043ee809aae06a65e3afa07693afe5ebd45862e35267"
+    },
+    {
+      "ordinal": 264,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "type": "Defense",
+      "modelSha256": "1dbf8935b087843397c4404db5e8d9ade26535f149d0bfe858546ee055890c6d"
+    },
+    {
+      "ordinal": 265,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "type": "Defense",
+      "modelSha256": "717c7f2e2d5439ef746d78ee2a9d7de8064f92cc9c83cf84bcde802295230a5b"
+    },
+    {
+      "ordinal": 266,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "type": "Defense",
+      "modelSha256": "e1f7d91c3caefd35627bd9065f77a92e851ffba93fcc1245f9a1c9b843e4a595"
+    },
+    {
+      "ordinal": 267,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "type": "Defense",
+      "modelSha256": "ac143b959f6ade63b3cda437948d9b43a41c47b7b0b31641597282aca859b603"
+    },
+    {
+      "ordinal": 268,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "type": "Defense",
+      "modelSha256": "48120b2e18da8fda54421c401bf629e97c338980dc96ca7b8e383f6f2f78e1ed"
+    },
+    {
+      "ordinal": 269,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "type": "Defense",
+      "modelSha256": "db20f2061718454a70556dc5ad0da8a5ac91d01b6db0e2451fd3d83151133d41"
+    },
+    {
+      "ordinal": 270,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "type": "Defense",
+      "modelSha256": "d3c0300fe9257f9ab41e80d854a60292c66b00cb0330bf7f25a07b42e5e770ab"
+    },
+    {
+      "ordinal": 271,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "type": "Defense",
+      "modelSha256": "858eaf8111fb77a50a00c583d6085b1f3ca142921d599b9f1d6727e40cecf377"
+    },
+    {
+      "ordinal": 272,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "type": "Defense",
+      "modelSha256": "cca967985f8116d2c84ff7d1c9e706fca8384ba6afbd1bc1a13236645a029a2a"
+    },
+    {
+      "ordinal": 273,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "type": "Defense",
+      "modelSha256": "3918891f863179860c3de7170b04889e94806dd088033c19a588502fde12f85c"
+    },
+    {
+      "ordinal": 274,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "type": "Defense",
+      "modelSha256": "7e696d609a50a5d0ea19fa859e61eed43adf6331063c892108c266d3af1ced45"
+    },
+    {
+      "ordinal": 275,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "type": "Defense",
+      "modelSha256": "e256f3b23829f1ce82a80d08e5aacca4671f669a8e8b605aff27624801b0d5af"
+    },
+    {
+      "ordinal": 276,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "type": "Defense",
+      "modelSha256": "f8ffb1a9bb92b55cd67407d074829aa2afe9cc9c7ded2ce6b3eca5b9f195c678"
+    },
+    {
+      "ordinal": 277,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "type": "Defense",
+      "modelSha256": "eb8bbcccff28d3b298e2be62262df164cc22a9e78f3cdd95683e250d92c4c2be"
+    },
+    {
+      "ordinal": 278,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "type": "Defense",
+      "modelSha256": "08dcf81aefdb8941986a730267c8a960dca23e2e52db47fa6d85541fa59ccda0"
+    },
+    {
+      "ordinal": 279,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "type": "Defense",
+      "modelSha256": "d423bb01ba7899cd1d9d0f5c5833f732b6ea77b74bcf541f60d92da462cc1c04"
+    },
+    {
+      "ordinal": 280,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "type": "Defense",
+      "modelSha256": "0edb6bd127b0af2a60991747316e9ee39fcb4aa2d58c6f797fd8d0125225011c"
+    },
+    {
+      "ordinal": 281,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "type": "Defense",
+      "modelSha256": "5445935e48679c89e1a8346b7f799638c06cd8085f443016d454a399d6046267"
+    },
+    {
+      "ordinal": 282,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "type": "Defense",
+      "modelSha256": "29824fe0a50b29edd11acd72d71812a212791e613b340f5d93683be46b85176e"
+    },
+    {
+      "ordinal": 283,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "type": "Defense",
+      "modelSha256": "47c4e68496337c8060e9d7ddd1c5b77b19ed4ea8d56432c5ad9d71ae1c08e253"
+    },
+    {
+      "ordinal": 284,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "type": "Defense",
+      "modelSha256": "e7b766687611c416f7a2f6051628747a25a38cc02eb3ed2bd60db4f3fa5f19ed"
+    },
+    {
+      "ordinal": 285,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "type": "Defense",
+      "modelSha256": "78c5f9e4d451d61e0b994f6b2c47bbc6b2ad2d0206ad88e4052f37b968e7319c"
+    },
+    {
+      "ordinal": 286,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "type": "Defense",
+      "modelSha256": "1e5d1463bfc7146d5677652de8b181fe3983b68f48e1d3988f1f3536faec3e67"
+    },
+    {
+      "ordinal": 287,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "type": "Defense",
+      "modelSha256": "15d112acb5bc542e24371f561fe3b1181441d9022f5f25c50f54af4c425412a8"
+    },
+    {
+      "ordinal": 288,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "type": "Defense",
+      "modelSha256": "cfbe9c40faf4b371757198f6207de500a7b89b19993de2f9c683b1893517f0a3"
+    },
+    {
+      "ordinal": 289,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "type": "Defense",
+      "modelSha256": "c270fee59299b2a51cfc55bbc0106b91123210c05e2ff17bd770769175bf75a6"
+    },
+    {
+      "ordinal": 290,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "type": "Defense",
+      "modelSha256": "92e2e9c01f0742f1c0c9e6df20ee2de0f5e3d7aa6f3cd72194038385c754a688"
+    },
+    {
+      "ordinal": 291,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "type": "Defense",
+      "modelSha256": "acb48564464f2d3b5f40a460ed0c72b1e1f5fd87ff5a86139bb9e277a73c3b48"
+    },
+    {
+      "ordinal": 292,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "type": "Defense",
+      "modelSha256": "30fc0bf13ae30d7551105cdb3445e960b5e68695f2150dd5366a822ed1e8ceb5"
+    },
+    {
+      "ordinal": 293,
+      "batch": 6,
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "type": "Defense",
+      "modelSha256": "eb57255926668f4244aa2f7f11e8e048f8548a3914e75ebecbf54664afae3b82"
+    },
+    {
+      "ordinal": 294,
+      "batch": 6,
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "type": "Defense",
+      "modelSha256": "bce4cf87583cf5d91a6479f129a0d6056328651fb35295136277c7d74a87a531"
+    },
+    {
+      "ordinal": 295,
+      "batch": 6,
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "type": "Defense",
+      "modelSha256": "cc723736fed9f1dac1f8ea296cd65ee62df4a745dc4dd9d7d243e9e96643e4ae"
+    },
+    {
+      "ordinal": 296,
+      "batch": 6,
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "type": "Defense",
+      "modelSha256": "a3f6d8366c81f7a1d73d19b22f91caf31ca4561fdd9ffbc4e12e21b4da60aec2"
+    },
+    {
+      "ordinal": 297,
+      "batch": 6,
+      "catalogId": "DDB-DEQ-CORE-001",
+      "name": "Personnel File Fortress",
+      "type": "Armor",
+      "modelSha256": "60f57eb9800b207e499be17987e3743505c2d224fa84dd186f1ed16f11218a1c"
+    },
+    {
+      "ordinal": 298,
+      "batch": 6,
+      "catalogId": "DDB-DEQ-CORE-002",
+      "name": "Breakroom Apron Plating",
+      "type": "Armor",
+      "modelSha256": "0de69643471d1697db159c6295d6923bd178bb1b2619f488088688922f1e6384"
+    },
+    {
+      "ordinal": 299,
+      "batch": 6,
+      "catalogId": "DDB-DEQ-CORE-003",
+      "name": "Bubble Wrap Gi",
+      "type": "Armor",
+      "modelSha256": "98bffe5d7fecabcad9c5cbab9ca3f17c783ba5a3009149ed8de4909059c296e6"
+    },
+    {
+      "ordinal": 300,
+      "batch": 6,
+      "catalogId": "DDB-DEQ-CORE-004",
+      "name": "Buckler",
+      "type": "Armor",
+      "modelSha256": "48a841777faf95738a2ed8e301fc7508a310ffffeca98630fd0da223f1e26649"
+    },
+    {
+      "ordinal": 301,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-005",
+      "name": "Budget Bike Helmet",
+      "type": "Armor",
+      "modelSha256": "6a86605c4196c31d204c3034da787cbef63a36a87c76bb24e18d00d2d0be6cd9"
+    },
+    {
+      "ordinal": 302,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-006",
+      "name": "Cardboard Chestplate",
+      "type": "Armor",
+      "modelSha256": "82b6909c6fb1557f93ae24d0a79d2a5fb5498537e77021a84eedcdb3ac8b99b3"
+    },
+    {
+      "ordinal": 303,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-007",
+      "name": "Cardboard Cutout of Yourself",
+      "type": "Armor",
+      "modelSha256": "6b69b18f0d87cd2cd34a00da88dee237e53496636bf2bac831cde1685ca9d8d4"
+    },
+    {
+      "ordinal": 304,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-008",
+      "name": "Chest Protector",
+      "type": "Armor",
+      "modelSha256": "1115509e893e774fb15425556e73c0d565875d2d2190d4b078cfadb20a446fa4"
+    },
+    {
+      "ordinal": 305,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-009",
+      "name": "Cookie Sheet Bracer",
+      "type": "Armor",
+      "modelSha256": "c853cab85f9338adacaba2c48adbd36b19ebbe20e310a594f3c1659a5dcf0cf6"
+    },
+    {
+      "ordinal": 306,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-010",
+      "name": "Dojo Door",
+      "type": "Armor",
+      "modelSha256": "06d5c6aaf2e868d29a70dab988a11a445094128014f1a6ae6eb838f7fd8c0304"
+    },
+    {
+      "ordinal": 307,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-011",
+      "name": "Emergency Clipboard",
+      "type": "Armor",
+      "modelSha256": "fcec09c57defc80ea45f2059f5f7cb6ef60f79a73f2abc5a024951f859a1123a"
+    },
+    {
+      "ordinal": 308,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-012",
+      "name": "Emergency Exit Sign",
+      "type": "Armor",
+      "modelSha256": "fbdea74b52818f2e0629a797c16a93b476138d6d089c12623a3de0bdd9944508"
+    },
+    {
+      "ordinal": 309,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-013",
+      "name": "Emotional Support Pillow",
+      "type": "Armor",
+      "modelSha256": "42f3e940118589ca80918b349b3c0ecfbf12c8083ccb494edc28ba24e3fcad69"
+    },
+    {
+      "ordinal": 310,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-014",
+      "name": "Fire-Code Padded Vest",
+      "type": "Armor",
+      "modelSha256": "b5a6f76b65787f7d02b091c24d10aa1417f0421a6376f62a780ea3e3d5514799"
+    },
+    {
+      "ordinal": 311,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-015",
+      "name": "Foot Guards",
+      "type": "Armor",
+      "modelSha256": "9df03bbb5af14487386b1b4c1714e63a0424e5a046d99067fb6d4b9edf5b886e"
+    },
+    {
+      "ordinal": 312,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-016",
+      "name": "Forearm Guards",
+      "type": "Armor",
+      "modelSha256": "0eb6f76671c32155aca432f4858c30b9463a0b35d335b20ddb1ab42421a35ad7"
+    },
+    {
+      "ordinal": 313,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-017",
+      "name": "Groin Guard",
+      "type": "Armor",
+      "modelSha256": "5f08eaa201e1aa13bd8de95fa4ec8755ef25e2b3b3b175907d58f522404f04f1"
+    },
+    {
+      "ordinal": 314,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-018",
+      "name": "Helmet Made of Smaller Helmets",
+      "type": "Armor",
+      "modelSha256": "d59407de40fcddd95e2f31f33a9d79aa29e2ad832138929bb88c22ff561f02cf"
+    },
+    {
+      "ordinal": 315,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-019",
+      "name": "Inflatable Sumo Suit",
+      "type": "Armor",
+      "modelSha256": "fcb4b633e6677d3b939e338e024e3d2209e6e61e6491cb90e77933c8779f7ee8"
+    },
+    {
+      "ordinal": 316,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-020",
+      "name": "Inspection-Grade Headgear",
+      "type": "Armor",
+      "modelSha256": "4a7c618b4d5085e1f388f3a245e78dc513dd096e1e4881e3eb373bdf2e731335"
+    },
+    {
+      "ordinal": 317,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-021",
+      "name": "Kendo Do",
+      "type": "Armor",
+      "modelSha256": "b5b30d0116e6e148d06c07c8919dbb3cb87cec4660e035b0ceef5b363b4878a6"
+    },
+    {
+      "ordinal": 318,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-022",
+      "name": "Kendo Men",
+      "type": "Armor",
+      "modelSha256": "e2c282c329b88b22d15d2bdb6bc281327f19ece856ee52360b6fd7f104bcc585"
+    },
+    {
+      "ordinal": 319,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-023",
+      "name": "Knee Pads",
+      "type": "Armor",
+      "modelSha256": "d7595140e1403558102dee6ae6a1439912be48f3e199959f7f17013cd3e7d6b0"
+    },
+    {
+      "ordinal": 320,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "type": "Armor",
+      "modelSha256": "f23fa71809dc0add880625485b2e9a74ce9bf26f5769e87d187adbf9b7929f92"
+    },
+    {
+      "ordinal": 321,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-025",
+      "name": "Layers of Hoodies",
+      "type": "Armor",
+      "modelSha256": "dec829fc40dfb373e33bcfa5c2cccc3185ae66a1b93e0a7785adbd3afc002b7a"
+    },
+    {
+      "ordinal": 322,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-026",
+      "name": "Leather Bracers",
+      "type": "Armor",
+      "modelSha256": "f91c0e3a90ebe1c82daf7eb039b8f109edfb9f5e9965db63271c24cfde4bb0f4"
+    },
+    {
+      "ordinal": 323,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-027",
+      "name": "Mom's Tupperware Lid",
+      "type": "Armor",
+      "modelSha256": "7c0832ad8c493fcb5079851868c91280c252dcdc73c0b5da1a99582b3e9d4801"
+    },
+    {
+      "ordinal": 324,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-028",
+      "name": "Mouthguard",
+      "type": "Armor",
+      "modelSha256": "4891419d4828838e283607342e0a65dd77e329fb960a5eb0102b21a420d1974e"
+    },
+    {
+      "ordinal": 325,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-029",
+      "name": "Museum Rope Barrier",
+      "type": "Armor",
+      "modelSha256": "791b29e1f982d8e1da106e83891254d4b8cc8389348f01c525fd9e06013d2b7c"
+    },
+    {
+      "ordinal": 326,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-030",
+      "name": "No Soliciting Sign",
+      "type": "Armor",
+      "modelSha256": "ecedfbbdb6b2b86886927d0b54b6429c37b6b075e7a85b0968471ce4ecd2d56c"
+    },
+    {
+      "ordinal": 327,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-031",
+      "name": "Padded Gi",
+      "type": "Armor",
+      "modelSha256": "4e5cb141cb6ef05c755b46bbf9ea0f9a2931e071ff23d91cbfdc877d30ae52b6"
+    },
+    {
+      "ordinal": 328,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-032",
+      "name": "Participation Trophy Shield",
+      "type": "Armor",
+      "modelSha256": "5fd882a3cd8b070e700a091a52a9e0f458223cd10867ba5f7e6bad0e34209416"
+    },
+    {
+      "ordinal": 329,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-033",
+      "name": "Phone Book Chest Guard",
+      "type": "Armor",
+      "modelSha256": "3d6b3d53514150ea0563e488ce81524e741eae5f31486f03cec18ccc95f2d7cc"
+    },
+    {
+      "ordinal": 330,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-034",
+      "name": "Pool Noodle Shield",
+      "type": "Armor",
+      "modelSha256": "0b3db0f67e0d95f582e9d728726b760b4a51a929e73d1ca1f9134627c0cca0fe"
+    },
+    {
+      "ordinal": 331,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-035",
+      "name": "Reflective Safety Vest",
+      "type": "Armor",
+      "modelSha256": "a18780948e15d00c4f06991b9701d7140898acd7fad9e75ab2cd7e115fee6463"
+    },
+    {
+      "ordinal": 332,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-036",
+      "name": "Rush-Hour Shin Guards",
+      "type": "Armor",
+      "modelSha256": "604515f2af6081fc810cb0840ac5816643bf7dfff1e93cbd63a543eadb95efe9"
+    },
+    {
+      "ordinal": 333,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-037",
+      "name": "Sensei's Disapproving Stare",
+      "type": "Armor",
+      "modelSha256": "a903c3050f1eeabe66f633428c6b92cbb6be85677ed96a6c6de59b5ef3879fe9"
+    },
+    {
+      "ordinal": 334,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-038",
+      "name": "Shin Guards",
+      "type": "Armor",
+      "modelSha256": "046cc2d61eb5ca5502b411291a3d7e49c6a5d78fc343496668c4ff0223e551b5"
+    },
+    {
+      "ordinal": 335,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-039",
+      "name": "Sparring Headgear",
+      "type": "Armor",
+      "modelSha256": "82bda5d4c0842b6e61c4c3df4c7190d866fdfd0f31d16fc90c7bf45d27de338b"
+    },
+    {
+      "ordinal": 336,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-040",
+      "name": "Stunt Double",
+      "type": "Armor",
+      "modelSha256": "ed1d4e2fbb852123d53901781bffbe561378e8600db3bb6ca5f3bccd699b5b66"
+    },
+    {
+      "ordinal": 337,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-041",
+      "name": "Taekwondo Hogu",
+      "type": "Armor",
+      "modelSha256": "43bb9a952347d64f620326763ce7f64a2efcd80408fde64611fb41829405641a"
+    },
+    {
+      "ordinal": 338,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-042",
+      "name": "Three-Ring Binder Cuirass",
+      "type": "Armor",
+      "modelSha256": "488af44fd9e7ef7d77274d3c2e38e5e14f153c13e8aa2b6cf8ece4a34041ee6e"
+    },
+    {
+      "ordinal": 339,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-043",
+      "name": "Traffic Cone Helmet",
+      "type": "Armor",
+      "modelSha256": "6d8c4a047b0769687b2c60c2661e0147de9e04b83d9c86ed8d5fe46bb01bc885"
+    },
+    {
+      "ordinal": 340,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-044",
+      "name": "Trash Can Lid",
+      "type": "Armor",
+      "modelSha256": "81b00980ea630de1849517ee0ff033e9be4e21fd2ced185992c60b20aac73649"
+    },
+    {
+      "ordinal": 341,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-045",
+      "name": "Two-Way Mirror Bracer",
+      "type": "Armor",
+      "modelSha256": "4c832ab7a086adc209ba3cdbef95bb963d578cede2417f54a4affc0727fcd3b7"
+    },
+    {
+      "ordinal": 342,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-CORE-046",
+      "name": "Yoga Mat Cape",
+      "type": "Armor",
+      "modelSha256": "12ba926f4daef176cc0286c02eacbe490f86923b7d145c64adccdcd7e0cc1cff"
+    },
+    {
+      "ordinal": 343,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-PPR-001",
+      "name": "Bureaucratic Wall",
+      "type": "Armor",
+      "modelSha256": "3561bff3499056918b8d6a98284795afb89eca7c210257392984361a649c7633"
+    },
+    {
+      "ordinal": 344,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-PPR-002",
+      "name": "Accordion Folder",
+      "type": "Armor",
+      "modelSha256": "b6a79429a13c8a42320028490dc638f9e05dd70e64d6374f0efc847f78f7df26"
+    },
+    {
+      "ordinal": 345,
+      "batch": 7,
+      "catalogId": "DDB-DEQ-PPR-003",
+      "name": "Expense Report Buckler",
+      "type": "Armor",
+      "modelSha256": "c693026225c20f00f153de44a611d03cf5f3b5f28f1a7e5e329653f3405cd07f"
+    },
+    {
+      "ordinal": 346,
+      "batch": 7,
+      "catalogId": "DDB-GEA-CORE-001",
+      "name": "Carbon Copy Clip",
+      "type": "Gear",
+      "modelSha256": "87e8acddf4b35e3e4cd8e1e1d0556f40e33f40695d0763fc6a91c8a6764d86eb"
+    },
+    {
+      "ordinal": 347,
+      "batch": 7,
+      "catalogId": "DDB-GEA-CORE-002",
+      "name": "Belt-Exam Punch Card",
+      "type": "Gear",
+      "modelSha256": "e82bf5896c4a9f6e054f9656f280759603974a2182cbd13819e57cf12f34ba00"
+    },
+    {
+      "ordinal": 348,
+      "batch": 7,
+      "catalogId": "DDB-GEA-CORE-003",
+      "name": "Blue Belt Equipment Trolley",
+      "type": "Gear",
+      "modelSha256": "be2aa275504aa13ae83934057b69d6115b73433cb6ee571527acc93f8d2573eb"
+    },
+    {
+      "ordinal": 349,
+      "batch": 7,
+      "catalogId": "DDB-GEA-CORE-004",
+      "name": "Caution-Tape Spool",
+      "type": "Gear",
+      "modelSha256": "7802e7437a5ab7e7e2dfd89d21bbf394eb22efa9e68fd6f7b7cd15382e5c0e04"
+    },
+    {
+      "ordinal": 350,
+      "batch": 7,
+      "catalogId": "DDB-GEA-CORE-005",
+      "name": "Clip-On Tempo Meter",
+      "type": "Gear",
+      "modelSha256": "841ee39745c44f8bb592c90ef1899c56949600cf59defc36f432968794c90d66"
+    },
+    {
+      "ordinal": 351,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-006",
+      "name": "Department-Issue Stopwatch",
+      "type": "Gear",
+      "modelSha256": "66ae898274c3f14e8f54d4be8a5ca6346691888c7aacd3e52dcfd856ea3737e1"
+    },
+    {
+      "ordinal": 352,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-007",
+      "name": "Dojo Suggestion Slot",
+      "type": "Gear",
+      "modelSha256": "2cbddf1ad4bbe143a52ce376086a73e746a45ce264a8d0ef1ef240b90686903c"
+    },
+    {
+      "ordinal": 353,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-008",
+      "name": "Emergency Whistle Lanyard",
+      "type": "Gear",
+      "modelSha256": "e1a4cb098e51105bee5893c5cf60c98d5cad272b8e5d443c4440be6dfc365572"
+    },
+    {
+      "ordinal": 354,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-009",
+      "name": "Green Counter-Signature",
+      "type": "Gear",
+      "modelSha256": "e2dc912ecb1ef23719299cea5cce90b0af8b8229cdf3713689e5df7559edbcc6"
+    },
+    {
+      "ordinal": 355,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-010",
+      "name": "Laminated Floor Plan",
+      "type": "Gear",
+      "modelSha256": "cd250d7ffb3c62908fc2777afc4fd2e5a956b7771e901f47299338eba05f6ea9"
+    },
+    {
+      "ordinal": 356,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-011",
+      "name": "Late-Fee Wrist Counter",
+      "type": "Gear",
+      "modelSha256": "b1dcb45d53540f8d1550e93006c7b6871682f8042a77145d68e047311647eff8"
+    },
+    {
+      "ordinal": 357,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-012",
+      "name": "Market Aisle Map",
+      "type": "Gear",
+      "modelSha256": "308403133c3b1efc9b4e55aee3a75a4e139a5809f17f4ac68122a6bff221fbdf"
+    },
+    {
+      "ordinal": 358,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-013",
+      "name": "Municipal Lanyard of Authority",
+      "type": "Gear",
+      "modelSha256": "ba2412aa356dfa1c1fee6fd98feb63beed622e78ca5bf2dc746ac20e1ec6b88b"
+    },
+    {
+      "ordinal": 359,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-014",
+      "name": "Noise-Cancelling Headband",
+      "type": "Gear",
+      "modelSha256": "2dbb0f85eb10f7bd33041fb9301f7aae5225d1b48ce3c5f62887dac64c553a78"
+    },
+    {
+      "ordinal": 360,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-015",
+      "name": "Plastic Medal Rack",
+      "type": "Gear",
+      "modelSha256": "ba52814df78f8cf5bfd2cb5a981fa455aa089236f839c2e1785660ff86b74bc5"
+    },
+    {
+      "ordinal": 361,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-016",
+      "name": "Pocket Abacus of Pain",
+      "type": "Gear",
+      "modelSha256": "5cf7379038ad14194601754e29e84c507e128cf8faf488e14723939238bce391"
+    },
+    {
+      "ordinal": 362,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-017",
+      "name": "Portable Belt-Exam Bell",
+      "type": "Gear",
+      "modelSha256": "82aede547f15f05a490603bed5df6771626946d55c1cec73ac82dbf270072846"
+    },
+    {
+      "ordinal": 363,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-018",
+      "name": "Portable Suggestion Box",
+      "type": "Gear",
+      "modelSha256": "9aabead6c35b28371d0e3dec2be9273460c34e3592080564d99884d97bb47c14"
+    },
+    {
+      "ordinal": 364,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-019",
+      "name": "Refillable Punch Card",
+      "type": "Gear",
+      "modelSha256": "85686a35ad010146ad5497830820d51c7fe324933e95723a8c758a7fae641ab0"
+    },
+    {
+      "ordinal": 365,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-020",
+      "name": "Rental Chair Recoil",
+      "type": "Gear",
+      "modelSha256": "0e0819e12a719c1411e1e1d26af424fcd4c3483508f6cf3fbf39570b8cea5c8f"
+    },
+    {
+      "ordinal": 366,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-021",
+      "name": "Scene-Change Clapperboard",
+      "type": "Gear",
+      "modelSha256": "58af6013f7604c51b2fdcc89f5c08e827a9128a26f569aa911c4d2cc1b289955"
+    },
+    {
+      "ordinal": 367,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-022",
+      "name": "Three-Hole Punch Holster",
+      "type": "Gear",
+      "modelSha256": "746b338829081d9bd729e0d5e21f7cf78cc3df89b65ae7bb1d0b17c25e555da4"
+    },
+    {
+      "ordinal": 368,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-023",
+      "name": "Tiny Lockbox of Momentum",
+      "type": "Gear",
+      "modelSha256": "e315f8f5ebf05c720d272b235ac1de7e56ee1d9de995effe200ab7764f1065dd"
+    },
+    {
+      "ordinal": 369,
+      "batch": 8,
+      "catalogId": "DDB-GEA-CORE-024",
+      "name": "Yellow Tape Measure",
+      "type": "Gear",
+      "modelSha256": "669c14832294433023a7557576f4f109101537039eefccfa632b9b4f2a6471cb"
+    },
+    {
+      "ordinal": 370,
+      "batch": 8,
+      "catalogId": "DDB-GEA-PPR-001",
+      "name": "Industrial Stapler",
+      "type": "Gear",
+      "modelSha256": "08f9920498d1be9e373901b43ddf7674cfd4acb04293aaffc5915062bfe76f42"
+    },
+    {
+      "ordinal": 371,
+      "batch": 8,
+      "catalogId": "DDB-GEA-PPR-002",
+      "name": "Binder Clip",
+      "type": "Gear",
+      "modelSha256": "522dc7ae68c7c21282846d1a65900924597133934e124e43d15c18fcf0f28fe2"
+    },
+    {
+      "ordinal": 372,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-001",
+      "name": "Collate and Conquer",
+      "type": "Kata",
+      "modelSha256": "4c3904f17394275f3de1b9f0e1f66a959ef0d19ee14cba1ae9fb48e6b6e639c8"
+    },
+    {
+      "ordinal": 373,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "type": "Kata",
+      "modelSha256": "7bb48c99d5233658d6b159e1b0cef53bfafc542d7ee9e927e3500a0971179db8"
+    },
+    {
+      "ordinal": 374,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-003",
+      "name": "Fortress Evacuation Drill",
+      "type": "Kata",
+      "modelSha256": "1333bfcdddd5af147449dd9e8bb3f6c4658df0f421b503f0d3eda6e4cb524334"
+    },
+    {
+      "ordinal": 375,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "type": "Kata",
+      "modelSha256": "c8764ddabdbcca83f13c854b8bdbd3b7c4a8e751e1879e9dcb02c01ef1e85ed8"
+    },
+    {
+      "ordinal": 376,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-005",
+      "name": "Lunchbox Breathing",
+      "type": "Kata",
+      "modelSha256": "db3ab063696e959993055fc0b28fdf7890a71a09a4e2e47e6a0c3043258a7eb7"
+    },
+    {
+      "ordinal": 377,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-006",
+      "name": "Water-Cooler Sidestep",
+      "type": "Kata",
+      "modelSha256": "3ef0cb59b296d3cf3c04f95562ac313c66a15d1d2f272b4d011b557fb053413d"
+    },
+    {
+      "ordinal": 378,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-007",
+      "name": "Bellows in the Breakroom",
+      "type": "Kata",
+      "modelSha256": "74c148166d047bc3d15f1a06ae2d63b28801b247075a0d75644490c0970a4e8b"
+    },
+    {
+      "ordinal": 379,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "type": "Kata",
+      "modelSha256": "b5f96d2572db8c75637af0e63e0ed2c50e6ae54a7b7e5f3634d96e6de90ecdc0"
+    },
+    {
+      "ordinal": 380,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-009",
+      "name": "Night-Shift Listening Form",
+      "type": "Kata",
+      "modelSha256": "1ba81441939c341ffcbc122ad44edc79a7faee05a98938a1330e66b09f678da3"
+    },
+    {
+      "ordinal": 381,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "type": "Kata",
+      "modelSha256": "f83502bc4299f77284d7aa8c666e5698965354913531e04b54255ec7096b5126"
+    },
+    {
+      "ordinal": 382,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-011",
+      "name": "Last Customer Meditation",
+      "type": "Kata",
+      "modelSha256": "4e52748edff49c546b6d6f17aac15919d28b24f9c6199601708ac4429adbad94"
+    },
+    {
+      "ordinal": 383,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "type": "Kata",
+      "modelSha256": "40ff23d1e7f71480475c24a3e621973040dd6f6cb490cda67e2fe89b453c386d"
+    },
+    {
+      "ordinal": 384,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-013",
+      "name": "Industrial Coupon Origami",
+      "type": "Kata",
+      "modelSha256": "18316e89e917e9ebe319ed26186f9f92ebb60fdc79f4ca138dac0d84629a626f"
+    },
+    {
+      "ordinal": 385,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-014",
+      "name": "Emergency Oxygen Circular",
+      "type": "Kata",
+      "modelSha256": "62a62d6b1539a634b4428d55d60786225ad35873a3480d9ac82ce426bce89468"
+    },
+    {
+      "ordinal": 386,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "type": "Kata",
+      "modelSha256": "3cacb6d5584541f828faf206a561c5106879e65804925a3e1d875ab3a63fd472"
+    },
+    {
+      "ordinal": 387,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-016",
+      "name": "Empty-Hand Expense Account",
+      "type": "Kata",
+      "modelSha256": "44899c1c643032c1565206a99223b75e9393cc48f8d2a84c8e8a72b04f1bf06b"
+    },
+    {
+      "ordinal": 388,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "type": "Kata",
+      "modelSha256": "2ef7c2d857da1fde789f231f579ae36fe5ce72878547d424c39784b0b5d8decb"
+    },
+    {
+      "ordinal": 389,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-018",
+      "name": "Exhibit A: Excellent Posture",
+      "type": "Kata",
+      "modelSha256": "b0271d6cf16e348e0935c1a045a680374245eab1c037f1b469b456b2c4cc7f6a"
+    },
+    {
+      "ordinal": 390,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-019",
+      "name": "Mandatory Training Video",
+      "type": "Kata",
+      "modelSha256": "1e018b762e63d8c9a2c7f239b99cc8147624e12f5e55c3532f9dc52a3dee8533"
+    },
+    {
+      "ordinal": 391,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-020",
+      "name": "Fold the Safety Manual",
+      "type": "Kata",
+      "modelSha256": "a4170e761086de7f30f1bcc0ea795dd71bbbd722fe193baf561194a86c0fa9c3"
+    },
+    {
+      "ordinal": 392,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-021",
+      "name": "Fast Lane, Slow Paperwork",
+      "type": "Kata",
+      "modelSha256": "9cdd3f9d2701beb8f0d45161c1ffb6309446eb134cc611567b87ee60533c5f2d"
+    },
+    {
+      "ordinal": 393,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "type": "Kata",
+      "modelSha256": "2ac0b6024714dbc6f0b3866d8b2793211e47b4a575eed98657993ca329a5b7f4"
+    },
+    {
+      "ordinal": 394,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-023",
+      "name": "Form 82-C: Scheduled Escalation",
+      "type": "Kata",
+      "modelSha256": "21f55f1ada1edb08d26a63a49631fd71f25cd31520ac6b5d1323ade303adaa09"
+    },
+    {
+      "ordinal": 395,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "type": "Kata",
+      "modelSha256": "6fbb59084e1fdb06a0fe972c90669cbc2f83f8443b155501c550504386a23038"
+    },
+    {
+      "ordinal": 396,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-025",
+      "name": "First Drawer, Best Drawer",
+      "type": "Kata",
+      "modelSha256": "4b02152be0dd13e2256a1f2e93719800953adeba61f390d27d1ff22a47c5b4cc"
+    },
+    {
+      "ordinal": 397,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-026",
+      "name": "Beginner's Zoning Permit",
+      "type": "Kata",
+      "modelSha256": "2122c8b2cd85eea77a9f2e7837cde103a3a29814f05844ed9079e3d69ac33bf2"
+    },
+    {
+      "ordinal": 398,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "type": "Kata",
+      "modelSha256": "1b0f1d8d3555fca9e1d84a1c83b96e9e65ddaf7480d67cbb95cfe4ac28767ac6"
+    },
+    {
+      "ordinal": 399,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-028",
+      "name": "The Patient In-Tray",
+      "type": "Kata",
+      "modelSha256": "e968901f2e00e8e09dbc735855d8e6cc74deded16a55de35e2207c6f9709bc9a"
+    },
+    {
+      "ordinal": 400,
+      "batch": 8,
+      "catalogId": "DDB-KAT-CORE-029",
+      "name": "Skylight Filing Method",
+      "type": "Kata",
+      "modelSha256": "54b2fc933e8af47e4f83541534148d5e555d92b920e0e145fa9e4cbdccb33f39"
+    },
+    {
+      "ordinal": 401,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-030",
+      "name": "Where Did I Park My Gear?",
+      "type": "Kata",
+      "modelSha256": "6d4b67fa45ca7a3b8a73fa27f314101126cc064ebee13c169b8b2bee809e2239"
+    },
+    {
+      "ordinal": 402,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "type": "Kata",
+      "modelSha256": "6abddcd0790fd447b8bbe3cefa62a31c0812d211ec7c16c7f4fb3b74991070f2"
+    },
+    {
+      "ordinal": 403,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "type": "Kata",
+      "modelSha256": "8887e64ac6b78e1ac312372b91e041ef09508c7e46a58be0dfb2392ce57ac341"
+    },
+    {
+      "ordinal": 404,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-033",
+      "name": "Ledger-Line Footwork",
+      "type": "Kata",
+      "modelSha256": "4267f8ad57d3fd01e751351b32cf31cf51419cb6825f567b746836e7f41f40e7"
+    },
+    {
+      "ordinal": 405,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-034",
+      "name": "Please Remain on This Screen",
+      "type": "Kata",
+      "modelSha256": "ff4fa0d83da216e662bef9a4b1e94886d1f67a2669eafa79e7446db09395b7bd"
+    },
+    {
+      "ordinal": 406,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-035",
+      "name": "Lost-Property Exchange Stance",
+      "type": "Kata",
+      "modelSha256": "f6f96abeffe6404d460186f0f4911242526c5a5996647f3d1f410481f3d05019"
+    },
+    {
+      "ordinal": 407,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "type": "Kata",
+      "modelSha256": "c11591bceb23308d899e15b7ddeecd7c45f6af61534fb2cdd6114e904519e569"
+    },
+    {
+      "ordinal": 408,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-037",
+      "name": "Margin-of-Error Insurance",
+      "type": "Kata",
+      "modelSha256": "80e88b76df64fa428bdef4050a825706bc2e2b9c3a028f46525484eb23c230d1"
+    },
+    {
+      "ordinal": 409,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "type": "Kata",
+      "modelSha256": "c37d31eee3f325400db14c39adbb0e6e8289ebd887ef9e1f931535e331542e70"
+    },
+    {
+      "ordinal": 410,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "type": "Kata",
+      "modelSha256": "6b321a70077366a278e121e80dd1456b9272ca0cff137768f6878044d289b2e9"
+    },
+    {
+      "ordinal": 411,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-040",
+      "name": "Persistent Knocking Stance",
+      "type": "Kata",
+      "modelSha256": "6070f4e3ef45c15b0a0c94b615910f1501ea44b848302eb7bdd500b8ab9fc097"
+    },
+    {
+      "ordinal": 412,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-041",
+      "name": "Off-Peak Enlightenment",
+      "type": "Kata",
+      "modelSha256": "c44d9f98a6734a3cc29c40ed9f0af3709f2cb315673dde876cfb59734f744787"
+    },
+    {
+      "ordinal": 413,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "type": "Kata",
+      "modelSha256": "2515c9a97f0b705ee9c67c799817118b55c78d9a3c239c2d400716612455c389"
+    },
+    {
+      "ordinal": 414,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-043",
+      "name": "Parking-Lot Physics Seminar",
+      "type": "Kata",
+      "modelSha256": "c3b5d06f76b63d93ec6a3aee4457ec6e958a6be12cde7777e378a1c4af9ba610"
+    },
+    {
+      "ordinal": 415,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-044",
+      "name": "Pinan: Advance Deposit",
+      "type": "Kata",
+      "modelSha256": "53b9e309ab5ec4e3f7866e1992ef6e982216acf7f2342182ae5a35f957c07130"
+    },
+    {
+      "ordinal": 416,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-045",
+      "name": "Pocket-Change Breathing",
+      "type": "Kata",
+      "modelSha256": "227cec4a68a651aa224db1e7d871197fdd83f83e9e8334431c15dd012b78edc4"
+    },
+    {
+      "ordinal": 417,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "type": "Kata",
+      "modelSha256": "c63604783aaf2945715381129ed4be5a422b41fe7cfd49679c2bb66b453761a3"
+    },
+    {
+      "ordinal": 418,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "type": "Kata",
+      "modelSha256": "0d49a35e5f641dcef5316a7c2d0507f61f92cef57e72e78322cb094686a435a7"
+    },
+    {
+      "ordinal": 419,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-048",
+      "name": "Red-Stamp Graduation",
+      "type": "Kata",
+      "modelSha256": "6396215da0f4d009b719b85c683c1806a3912e1a6dd0df81074ad14f000528dd"
+    },
+    {
+      "ordinal": 420,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "type": "Kata",
+      "modelSha256": "a42384bf2ad00f2c47794910d2f216f5aa746911d0a67cf65d6ec8ab19a3b606"
+    },
+    {
+      "ordinal": 421,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-050",
+      "name": "Sanchin: Lock the Desk",
+      "type": "Kata",
+      "modelSha256": "4b7c2a86d13f6b54cef80f02c6b82d63199b04ad956571239c67ba6389873213"
+    },
+    {
+      "ordinal": 422,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-051",
+      "name": "Second Wind, First Form",
+      "type": "Kata",
+      "modelSha256": "16fbfafd37175370eed7571f9a68ffe6513ec494aceefdffce57a514ce528c58"
+    },
+    {
+      "ordinal": 423,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "type": "Kata",
+      "modelSha256": "09b6c92a848e675e8a6d77a6a567880a11325e8100794c13ecd835d919e1999d"
+    },
+    {
+      "ordinal": 424,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-053",
+      "name": "Seipai: Browse the Syllabus",
+      "type": "Kata",
+      "modelSha256": "6050c3130f454fd09afffd9ea1224612642ffa178f07499a871577d0651e2166"
+    },
+    {
+      "ordinal": 425,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "type": "Kata",
+      "modelSha256": "9f5d5da9e3d5208e5561b27cfeb6b028a93aa4463ae42dedddecabada85e3299"
+    },
+    {
+      "ordinal": 426,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-055",
+      "name": "Shadowboxing the Backlog",
+      "type": "Kata",
+      "modelSha256": "96e76ccc7c7c3e1aaba0c305dd75b8e84aaaca427f870efac48c5ee93111f8a6"
+    },
+    {
+      "ordinal": 427,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-056",
+      "name": "Swan Lake in the Supply Closet",
+      "type": "Kata",
+      "modelSha256": "ffcde4177d9a3c8f84bf3b54d7caca482ce81061caabd43e2296c47c516d47c5"
+    },
+    {
+      "ordinal": 428,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-057",
+      "name": "Tekki: Low Drawer Rhythm",
+      "type": "Kata",
+      "modelSha256": "b3f81d51d5836d831e3a823091bed84010f2e8cde6bd3a50e426f557b10eb7ef"
+    },
+    {
+      "ordinal": 429,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-058",
+      "name": "Tensho: Rotate the In-Trays",
+      "type": "Kata",
+      "modelSha256": "7578fb2dd4ac2887b4fcad15aa929f328b5693892bf73ce54696d58fc1bf6bc9"
+    },
+    {
+      "ordinal": 430,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "type": "Kata",
+      "modelSha256": "50998909a8bbebe6268c3f66794619dfa11e1d68d2f8d5bd8cf832d0484ac802"
+    },
+    {
+      "ordinal": 431,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-060",
+      "name": "Three-Ring Attendance Form",
+      "type": "Kata",
+      "modelSha256": "0102534f8e30f307bad9ca953c4e5a04ad5febfa9ef9c96d23918829a23518e2"
+    },
+    {
+      "ordinal": 432,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "type": "Kata",
+      "modelSha256": "62551da004f350cd3814cd14b0cee17c18902a60ebc8545c75c343d51a89a0ad"
+    },
+    {
+      "ordinal": 433,
+      "batch": 9,
+      "catalogId": "DDB-KAT-CORE-062",
+      "name": "Weapon Form: Rest the Implement",
+      "type": "Kata",
+      "modelSha256": "9984bcf10560c7437b2001ba9d3e205448fb7c223fa6bce30179dcf5e11eb351"
+    },
+    {
+      "ordinal": 434,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-001",
+      "name": "Hot Coffee Spill",
+      "type": "Kata",
+      "modelSha256": "1588e9484fa0b132899dc4a19ab87d810615e12312e645dabe431ec7711a2322"
+    },
+    {
+      "ordinal": 435,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-002",
+      "name": "Laminating Press",
+      "type": "Kata",
+      "modelSha256": "8fdf69f519c3ffe3c1ed43f3643dcb0b0e4e7bfb8078cfc49a9c5b35765ce10f"
+    },
+    {
+      "ordinal": 436,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "type": "Kata",
+      "modelSha256": "2ef8a2fffc2af5e90357837796601307ad18260520107aafd45df9dffcd506b5"
+    },
+    {
+      "ordinal": 437,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-004",
+      "name": "Index Finger Feng Shui",
+      "type": "Kata",
+      "modelSha256": "87b49c366f9e01ff0b6ce04ddb3927095ae5db76eaaad0c35da31ab923a91bb2"
+    },
+    {
+      "ordinal": 438,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-005",
+      "name": "Archive Dive",
+      "type": "Kata",
+      "modelSha256": "fefca53fc79ff1dd06e2ae6dc4272a388f58fe369e1fd9e165c5b3b776bff8dc"
+    },
+    {
+      "ordinal": 439,
+      "batch": 9,
+      "catalogId": "DDB-KAT-PPR-006",
+      "name": "Open-Hand Ledger",
+      "type": "Kata",
+      "modelSha256": "3dfb2596211fb744839b9c1622f8b3838f11263ca0fa7dcf0a65e4d36608b93c"
+    },
+    {
+      "ordinal": 440,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-001",
+      "name": "After-Hours Equipment Cage",
+      "type": "Location",
+      "modelSha256": "523b2b7b729a4a23ead91e70d9976b83f6a45a9cdfdf36d1d9771730230648fa"
+    },
+    {
+      "ordinal": 441,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-002",
+      "name": "Projection Training Suite",
+      "type": "Location",
+      "modelSha256": "73be62b73bf2e5c874c9608a0fecccd5c89f3b48924f5051f434fd87ec0930a4"
+    },
+    {
+      "ordinal": 442,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-003",
+      "name": "Service Alley Behind Payroll",
+      "type": "Location",
+      "modelSha256": "425724aa2f24fc7bcd26168ce40ed41aa3b81b36a85fd56eabcb818a91fc04ae"
+    },
+    {
+      "ordinal": 443,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-004",
+      "name": "Accreditation Stamp Room",
+      "type": "Location",
+      "modelSha256": "e8b246d7d0b59310319e9120c803606a75b92a499907630981dd5a84c92f7370"
+    },
+    {
+      "ordinal": 444,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-005",
+      "name": "Indoor Sandbox Wellness Room",
+      "type": "Location",
+      "modelSha256": "74567c99af803125a21f916ac3e56c23325e6ccfdcf5096938a8834dfa3c5538"
+    },
+    {
+      "ordinal": 445,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-006",
+      "name": "Belt Testing Annex, Room 4",
+      "type": "Location",
+      "modelSha256": "eeb8e64e4d70beb6e8950f0ab72253bd0b5dfccafb91f6cc50b48df1b508fe04"
+    },
+    {
+      "ordinal": 446,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-007",
+      "name": "Pneumatic Records Transfer Room",
+      "type": "Location",
+      "modelSha256": "4658b35705078b8f2992b057235ecc1b75a9e86f5b74ee19b877484e3ee700b0"
+    },
+    {
+      "ordinal": 447,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-008",
+      "name": "Freezer-Storage Annex",
+      "type": "Location",
+      "modelSha256": "6e52874f6828ee8dd5294e7999475fb4f0f09bef50b17426d948058df8529245"
+    },
+    {
+      "ordinal": 448,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-009",
+      "name": "Concrete Stairwell Between Departments",
+      "type": "Location",
+      "modelSha256": "c4a50f422e7b577c9c335242adcdfd0c3c9e4567820fe63fa785e3d08babfda6"
+    },
+    {
+      "ordinal": 449,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-010",
+      "name": "Renovation Procurement Bay",
+      "type": "Location",
+      "modelSha256": "cb4504040f2f2fe2cc80c41fe2921eab881ec886f411cc624f7df8e009c772e2"
+    },
+    {
+      "ordinal": 450,
+      "batch": 9,
+      "catalogId": "DDB-LOC-CORE-011",
+      "name": "Corporate Conference Room",
+      "type": "Location",
+      "modelSha256": "c13a849d457b7fff8f313f2bd9f1127abf49c047d3e9e7d4199d004a02bae347"
+    },
+    {
+      "ordinal": 451,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-012",
+      "name": "Department Lobby During a Fire Drill",
+      "type": "Location",
+      "modelSha256": "3a8bee32bf47fd47eb88413e32184781633eeadd7f7d552c80bf928f880355e0"
+    },
+    {
+      "ordinal": 452,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-013",
+      "name": "Surplus Supply Grand Reopening",
+      "type": "Location",
+      "modelSha256": "633f2d6d80077449bd71a041782c33613c9b17ce82e6e8080581ed43036d293c"
+    },
+    {
+      "ordinal": 453,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-014",
+      "name": "Shredding Bay Behind Records",
+      "type": "Location",
+      "modelSha256": "cd4c99dbc30b0815439b1002fe15f2cf7baa1769074fe6e410d22996a807f2f5"
+    },
+    {
+      "ordinal": 454,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-015",
+      "name": "Elevator of Poor Decisions",
+      "type": "Location",
+      "modelSha256": "620556a4e36dd1782b37e0f8a85a627cc8ef204a17bb470bfacabbe4a1819ed6"
+    },
+    {
+      "ordinal": 455,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-016",
+      "name": "Employee Recreation Cabinet Room",
+      "type": "Location",
+      "modelSha256": "84f1cd302338f4a68cb605d1a638a006f9356ddb19f39b1f817746d2d879fec4"
+    },
+    {
+      "ordinal": 456,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-017",
+      "name": "Wellness Produce Counter",
+      "type": "Location",
+      "modelSha256": "881c3a89c5bd34de24e57fb7d5124fd062f09cdb672af1fe896aac247937a9ca"
+    },
+    {
+      "ordinal": 457,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-018",
+      "name": "Fire Exit Between Two Training Rooms",
+      "type": "Location",
+      "modelSha256": "de27b4f06b4aa95d82d392e950d1521336c6c0d8ee66ed7531d014531346f644"
+    },
+    {
+      "ordinal": 458,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-019",
+      "name": "Ergonomics Test Lab",
+      "type": "Location",
+      "modelSha256": "6bfa70b24c52e3c8e3ca0d683bfc36f4d391ae5b2dea24f46de156fe2a998d73"
+    },
+    {
+      "ordinal": 459,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-020",
+      "name": "Night-Shift Reception Kiosk",
+      "type": "Location",
+      "modelSha256": "71a8b6b1a9f7b0bf61dd9963a85a26bd72cc356fd652074adf4c64230ee9fb40"
+    },
+    {
+      "ordinal": 460,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-021",
+      "name": "Fastener Supply Counter",
+      "type": "Location",
+      "modelSha256": "0cec2aab8cd30af5c58b71b557891c502e7df28e53967dfb7ea159c296370dde"
+    },
+    {
+      "ordinal": 461,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-022",
+      "name": "Basement Lost-Property Office",
+      "type": "Location",
+      "modelSha256": "084e62ae9a77ded6b8ba080c1cb60d068d40f36398d758ade1f9f3fb42851a8f"
+    },
+    {
+      "ordinal": 462,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-023",
+      "name": "Staff Birthday Party Room",
+      "type": "Location",
+      "modelSha256": "a4419fe1e2901a256499c7151ec8f1001391bd13ab3a1e90c68a29d38cde608e"
+    },
+    {
+      "ordinal": 463,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-024",
+      "name": "Uniform Laundry Room",
+      "type": "Location",
+      "modelSha256": "1afaac0a3650bfabdc96297cf294ec7b361ce06f94f726058e64bea42113eb1c"
+    },
+    {
+      "ordinal": 464,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-025",
+      "name": "Compliance Recording Studio",
+      "type": "Location",
+      "modelSha256": "a9d61de6e77faf0c8275a1579de3b484c7c8328a4844e825942f9ef99e5c88c3"
+    },
+    {
+      "ordinal": 465,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-026",
+      "name": "Equipment Locker Room",
+      "type": "Location",
+      "modelSha256": "7b0bc76ef2d6b401a018628f486dbc4414e8393805449313e48af7b585224520"
+    },
+    {
+      "ordinal": 466,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-027",
+      "name": "Canteen Tray-Return Conveyor",
+      "type": "Location",
+      "modelSha256": "321eef569dca5415b1f8c29687a7f03e1fa35511b85f57491235e4d9603133dc"
+    },
+    {
+      "ordinal": 467,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-028",
+      "name": "Interior Zen Atrium",
+      "type": "Location",
+      "modelSha256": "af0ab15220c1ac58d9557c8d38df84a5e27ff3147c430372541bdf4b2e99f5f0"
+    },
+    {
+      "ordinal": 468,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-029",
+      "name": "Bamboo-Partition Design Studio",
+      "type": "Location",
+      "modelSha256": "4cdc704ef1be783a13049cf9ba6f864060027a0a81e67b4839a029573485a112"
+    },
+    {
+      "ordinal": 469,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-030",
+      "name": "Municipal Budget Hearing Mat",
+      "type": "Location",
+      "modelSha256": "3ee4b3b02f9fb72219a701348d9137ef927f5fb35c83056513e4dbcd1e921ef7"
+    },
+    {
+      "ordinal": 470,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-031",
+      "name": "Janitorial Hydrotherapy Room",
+      "type": "Location",
+      "modelSha256": "dc4fb58b6ec3ecdad7df72f2f74237a6ae682ca5e58fceb694361c1ac02bca4d"
+    },
+    {
+      "ordinal": 471,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-032",
+      "name": "Under-Desk Night Exchange",
+      "type": "Location",
+      "modelSha256": "4dcbbc808f4dadc321c68eb71a09b5830af48bbc6efb7b587543ee450e19960e"
+    },
+    {
+      "ordinal": 472,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-033",
+      "name": "No-Parking Loading Dock",
+      "type": "Location",
+      "modelSha256": "57bfc7a6ece02e5c873dc9e7651abbb8ead2292afb381e5656374bd58fc05f17"
+    },
+    {
+      "ordinal": 473,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-034",
+      "name": "Office Cubicle Maze",
+      "type": "Location",
+      "modelSha256": "cfbe9ca8fb3a412fb5503510d4d1477036557b4545d765583b5a3f3a7f2d626f"
+    },
+    {
+      "ordinal": 474,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-035",
+      "name": "Rail Archive Mezzanine",
+      "type": "Location",
+      "modelSha256": "f72f48ad5ca421f47f1160be1dc2a646bdd26b124d1de0ddf8990c483d9ab6c6"
+    },
+    {
+      "ordinal": 475,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-036",
+      "name": "Spiral Records Ramp",
+      "type": "Location",
+      "modelSha256": "4075e703062c18710a0925a330e73c2f4e9174b1998684747d66417c8146b6e1"
+    },
+    {
+      "ordinal": 476,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-037",
+      "name": "Visitor Parking Validation Booth",
+      "type": "Location",
+      "modelSha256": "9f7e547f38380f8a4abf06883fae175ef4a1d1926a2069196b95f4afeb4a55b5"
+    },
+    {
+      "ordinal": 477,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-038",
+      "name": "Permit Office Rooftop Garden",
+      "type": "Location",
+      "modelSha256": "8bfb6fc43a064c5fd0704c0e57565f270e805140cba49e3ea85274b983116d3d"
+    },
+    {
+      "ordinal": 478,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-039",
+      "name": "Policy Reference Library",
+      "type": "Location",
+      "modelSha256": "71e69b57c16e0377996814c7fe16335f76bd94961747ed2bc3a3a6c7f27ee1bf"
+    },
+    {
+      "ordinal": 479,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-040",
+      "name": "Rain-Slick Service Corridor",
+      "type": "Location",
+      "modelSha256": "bfe46ccd0cdd06ca864e682390a6cdbe32a8ef34f70185c97c935e8c09930991"
+    },
+    {
+      "ordinal": 480,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-041",
+      "name": "Mail-Canal Sorting Dock",
+      "type": "Location",
+      "modelSha256": "7586a5db18dfe790e09539023b5bcc04cfc9e6d4873265fdc64abd876d42b50b"
+    },
+    {
+      "ordinal": 481,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-042",
+      "name": "Skylight Pitch Terrace",
+      "type": "Location",
+      "modelSha256": "a697faacdcd95db2ce02be756e8d9dbb0567e4fdafd8117312c934f892298fa1"
+    },
+    {
+      "ordinal": 482,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-043",
+      "name": "First-Aid Certification Classroom",
+      "type": "Location",
+      "modelSha256": "3bd94a776f43ddfadcef7cc6af54848635dd47c93eb8ed0ffa6805120de6ffd3"
+    },
+    {
+      "ordinal": 483,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-044",
+      "name": "Certification Franchise Office",
+      "type": "Location",
+      "modelSha256": "c81690db4f18db35dea3b44cf032c598fb4e9875d51ddd96a34f5e2631713910"
+    },
+    {
+      "ordinal": 484,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-045",
+      "name": "Executive Skybridge Queue",
+      "type": "Location",
+      "modelSha256": "1d32cf5b25fc5e8075b3cb6dbd7d29314c7a532fc7df2b18545c41ea8d28fb54"
+    },
+    {
+      "ordinal": 485,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-046",
+      "name": "Live-Demo Boardroom",
+      "type": "Location",
+      "modelSha256": "e0755ecb7b71dbfde30ccbed4a2975f6a8a629aaf3f8ca721ddd7c9d744b0fd3"
+    },
+    {
+      "ordinal": 486,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-047",
+      "name": "Armor Inspection Turntable",
+      "type": "Location",
+      "modelSha256": "4bba0deab6a315edb342284f608f478472706182ce72ca33dcb139900e2738f3"
+    },
+    {
+      "ordinal": 487,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-048",
+      "name": "Heritage Training Office",
+      "type": "Location",
+      "modelSha256": "7a1f6dfdcdc11e5c3b5104cd571ad0aa9b0f979f66dcea071c8534b17320f8da"
+    },
+    {
+      "ordinal": 488,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-049",
+      "name": "Assembly-Chair Storage Room",
+      "type": "Location",
+      "modelSha256": "9a434f23b3c1474580a82fc992c5b4f4b9cbef9ebc5132d83555928110c3cf6c"
+    },
+    {
+      "ordinal": 489,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-050",
+      "name": "After-Hours Disciplinary Pit",
+      "type": "Location",
+      "modelSha256": "f4924ce3abbd7b9a6b0185199301904e10f401a11347cd1c0696e51b31ef0456"
+    },
+    {
+      "ordinal": 490,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-051",
+      "name": "Vending-Machine Meditation Nook",
+      "type": "Location",
+      "modelSha256": "9dcf8a004dde06d7d4bee53198784e9323d6c397fd4214fe29d5e184b13a7b72"
+    },
+    {
+      "ordinal": 491,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-052",
+      "name": "Bulk Records Pallet Bay",
+      "type": "Location",
+      "modelSha256": "c1abc3dcfd7fcb370e5610a9a0aa25a5195b28a4ec177bf932dfbc300ca94e2b"
+    },
+    {
+      "ordinal": 492,
+      "batch": 10,
+      "catalogId": "DDB-LOC-CORE-053",
+      "name": "Wellness Stretch Office",
+      "type": "Location",
+      "modelSha256": "8ec179c2cfdab511cb626caf117163c93c72588b3a4bb036f604fa5c1467bf36"
+    },
+    {
+      "ordinal": 493,
+      "batch": 10,
+      "catalogId": "DDB-LOC-PPR-001",
+      "name": "Server Room",
+      "type": "Location",
+      "modelSha256": "9a96879ec5c85a4c505932a5644e528ce3206075ce077e8604bbe148bed333e7"
+    },
+    {
+      "ordinal": 494,
+      "batch": 10,
+      "catalogId": "DDB-LOC-PPR-002",
+      "name": "Break Room Sink",
+      "type": "Location",
+      "modelSha256": "1ab24442e93446d76a4c999d3e435f3ddd11b5ac462dbad49a425f6756faab12"
+    },
+    {
+      "ordinal": 495,
+      "batch": 10,
+      "catalogId": "DDB-LOC-PPR-003",
+      "name": "Archive Basement",
+      "type": "Location",
+      "modelSha256": "21c138106e62b1991b1161a32c964180ed6127d4c9e9301325142a518eb07ae8"
+    },
+    {
+      "ordinal": 496,
+      "batch": 10,
+      "catalogId": "DDB-RIT-CORE-001",
+      "name": "Caution: Wet Floor",
+      "type": "Reaction Item",
+      "modelSha256": "fdfcff1c9fc7c865507391cd22c768e72037a19870a0f26bcc56789c3330d7d5"
+    },
+    {
+      "ordinal": 497,
+      "batch": 10,
+      "catalogId": "DDB-RIT-CORE-002",
+      "name": "Disposable Elbow Pad",
+      "type": "Reaction Item",
+      "modelSha256": "a0848577dc85f76c07aedaa4099af52541d3cbb3dae0afa3965f517bfa471f47"
+    },
+    {
+      "ordinal": 498,
+      "batch": 10,
+      "catalogId": "DDB-RIT-CORE-003",
+      "name": "Dojo Folding Mat",
+      "type": "Reaction Item",
+      "modelSha256": "efeaa9859b7d85f07e05601bb396396950a58c2797cb1511bfbd3ed9871b7d65"
+    },
+    {
+      "ordinal": 499,
+      "batch": 10,
+      "catalogId": "DDB-RIT-CORE-004",
+      "name": "Emergency Coupon Override",
+      "type": "Reaction Item",
+      "modelSha256": "130fc2238f64e6d332464037309fa9618d1aceccbbb387efa3daf9cae7d5dba3"
+    },
+    {
+      "ordinal": 500,
+      "batch": 10,
+      "catalogId": "DDB-RIT-CORE-005",
+      "name": "Instant Noodle Smokescreen",
+      "type": "Reaction Item",
+      "modelSha256": "18f4ddf3a09327c759b70a9bd452d83e0af202189f49ea1b3ee1335424a54a27"
+    },
+    {
+      "ordinal": 501,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-006",
+      "name": "Official Time-Out Card",
+      "type": "Reaction Item",
+      "modelSha256": "2adafb9200db6ef6a21205a40ce04dd2f7e8ae731291d3e146d991dc2bec88f3"
+    },
+    {
+      "ordinal": 502,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-007",
+      "name": "Parking Validation Stub",
+      "type": "Reaction Item",
+      "modelSha256": "60648aefc41cdb605f3d9abf73be9952fdbeb3f1f90755e33ef3dc32f45a6d75"
+    },
+    {
+      "ordinal": 503,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-008",
+      "name": "Pocket-Sand Receipt",
+      "type": "Reaction Item",
+      "modelSha256": "ffcf3998ee18317a9b30838f37e407bd3533fd20e0a5d5eb250384895e6dc922"
+    },
+    {
+      "ordinal": 504,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "type": "Reaction Item",
+      "modelSha256": "be5646108abbba3d7db50c16b09f385b7ce9f654018db029f8618f27b2280de7"
+    },
+    {
+      "ordinal": 505,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-010",
+      "name": "Temporary Tattoo Pass",
+      "type": "Reaction Item",
+      "modelSha256": "4d45645267f64e5f686ab0e0e2ea7fbcbab7468f78dd31648b989f2b931b7a3c"
+    },
+    {
+      "ordinal": 506,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-011",
+      "name": "Witness Statement in Crayon",
+      "type": "Reaction Item",
+      "modelSha256": "1cbdee768f2a350b0f3c3b1564e321faf79a9ec3189d75ac129b5620a6121776"
+    },
+    {
+      "ordinal": 507,
+      "batch": 11,
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "type": "Reaction Item",
+      "modelSha256": "009f75d408eb1b1379a0a9a55c5ce0e2c4d13af2be386440dace66f1f710aa0e"
+    },
+    {
+      "ordinal": 508,
+      "batch": 11,
+      "catalogId": "DDB-RIT-PPR-001",
+      "name": "Burn After Reading",
+      "type": "Reaction Item",
+      "modelSha256": "586e806ac330581226f647cd2e8680cfd71438ddd14d44744c6b6f3f5e74a9ec"
+    },
+    {
+      "ordinal": 509,
+      "batch": 11,
+      "catalogId": "DDB-RIT-PPR-002",
+      "name": "Rubber Stamp of Refusal",
+      "type": "Reaction Item",
+      "modelSha256": "0dee28f4876b97ad589173798e547d77adda3b529df103ae96b08f07b2abda3e"
+    },
+    {
+      "ordinal": 510,
+      "batch": 11,
+      "catalogId": "DDB-RIT-PPR-003",
+      "name": "Unfiled Appeal",
+      "type": "Reaction Item",
+      "modelSha256": "f7d158087092429b7eec68999f96de40866f80b84d949c2fa97210c8172f0c48"
+    },
+    {
+      "ordinal": 511,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-001",
+      "name": "Bad Habit",
+      "type": "Junk",
+      "modelSha256": "ab2dbe16e783f1c728816b865bbada3b93410e1ee22bf050a7d96a38a979836c"
+    },
+    {
+      "ordinal": 512,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "type": "Attack",
+      "modelSha256": "cb583bb562e4d0256195da2393908aea4590943c8d36161576c0290b2e977447"
+    },
+    {
+      "ordinal": 513,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "type": "Attack",
+      "modelSha256": "5988fb39ac92697b618388f4ec835bcb78db4f7cbf9e3d78d3b2442073adcda5"
+    },
+    {
+      "ordinal": 514,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "type": "Attack",
+      "modelSha256": "9c0642904d54d483cd3d31346daf08a2d43eff35c559c9d87724b79e16024f1a"
+    },
+    {
+      "ordinal": 515,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-005",
+      "name": "Breathing Drill",
+      "type": "Kata",
+      "modelSha256": "28cada1aaafc17b80d74d2afd8804c681c0974bfb1de8768e78dea34bfc2d0cc"
+    },
+    {
+      "ordinal": 516,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "type": "Defense",
+      "modelSha256": "984d21d435e55b5cab4e8526f44236f49ecbb52a366e2501e69ae9eee4d635de"
+    },
+    {
+      "ordinal": 517,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "type": "Defense",
+      "modelSha256": "4f0696a43fe9a8a8c84a3125012990f558ed3d346e61e85a9b93247864555952"
+    },
+    {
+      "ordinal": 518,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "type": "Kata",
+      "modelSha256": "66196a7350232a9d7aea1f45ddf0ed4a6f48feb10a45abeaaf270ad7958a1bfb"
+    },
+    {
+      "ordinal": 519,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "type": "Defense",
+      "modelSha256": "7aab338b84ef19865890b08d2060af47ad750442c5bfe3ac1eaf5d9332cfd89b"
+    },
+    {
+      "ordinal": 520,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "type": "Defense",
+      "modelSha256": "7ba275991991759f731d39a77d444f8182036815caac83b96eb8b43d6c4cee7b"
+    },
+    {
+      "ordinal": 521,
+      "batch": 11,
+      "catalogId": "DDB-STA-CORE-011",
+      "name": "Wild Swing",
+      "type": "Attack",
+      "modelSha256": "88979b4deb905ef705e51fd0ad2a8d4ae604859e20564b4949c87a2b77bf6a92"
+    },
+    {
+      "ordinal": 522,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-001",
+      "name": "Desktop Guillotine",
+      "type": "Weapon",
+      "modelSha256": "f1c0c8ae0e4bbfa306dcc34ccf6a400b2403bed4c66e1fd29c6fed0918a9675e"
+    },
+    {
+      "ordinal": 523,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-002",
+      "name": "Telescoping Presentation Pointer",
+      "type": "Weapon",
+      "modelSha256": "881b5ad14070647662086d04b22eba26ff6584c7dfc9122aa7b15d4bf89f2d47"
+    },
+    {
+      "ordinal": 524,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-003",
+      "name": "Thumbtack Dispenser",
+      "type": "Weapon",
+      "modelSha256": "0b241b1dac26046fb590bc56a6961efbac4b2d404c2040286808e249906f25a5"
+    },
+    {
+      "ordinal": 525,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-004",
+      "name": "Proofreader's Ruler",
+      "type": "Weapon",
+      "modelSha256": "a8149f6cea6cb89c606758902a43abf7670c816018a211e879e2a558bd898486"
+    },
+    {
+      "ordinal": 526,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-005",
+      "name": "Binder-Ring Knuckles",
+      "type": "Weapon",
+      "modelSha256": "a15cec6bde54cda91e3bf0ca9b102c69cd3d9480e078db0de9afc2508a9efb4b"
+    },
+    {
+      "ordinal": 527,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-006",
+      "name": "Chipped Coffee Mug",
+      "type": "Weapon",
+      "modelSha256": "506acbad858c05f8c667eb9f1d297adefa7ecff0fc2c3a26e52df9929bfe6d9a"
+    },
+    {
+      "ordinal": 528,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-007",
+      "name": "Badge-Reel Flail",
+      "type": "Weapon",
+      "modelSha256": "86abc02b99e2860299e554e9e59d464a1eca8c9a918a7d4da23225abab3f05c3"
+    },
+    {
+      "ordinal": 529,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-008",
+      "name": "Folding Desk Scissors",
+      "type": "Weapon",
+      "modelSha256": "f316cdf992daeef65b3396f47f303a0e31188cade346c91b5ac4ee9091dd4165"
+    },
+    {
+      "ordinal": 530,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-009",
+      "name": "Queue-Belt Chain",
+      "type": "Weapon",
+      "modelSha256": "667553bc7ed0bf979d2f71bd4a0b98011480f7ea2a1b90050c0e41aec097fd00"
+    },
+    {
+      "ordinal": 531,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-010",
+      "name": "Rubber Mallet of Calibration",
+      "type": "Weapon",
+      "modelSha256": "0dc23c2bdf31253bf3722ab371cce27dabe7702af517d21052406feff31c5921"
+    },
+    {
+      "ordinal": 532,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-011",
+      "name": "Collapsible Queue Pole",
+      "type": "Weapon",
+      "modelSha256": "a31507df9dd68b3beee8b0314cf544596c05f83406627249d5e1b3b9f06286fe"
+    },
+    {
+      "ordinal": 533,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-012",
+      "name": "Letter-Sorter Saber",
+      "type": "Weapon",
+      "modelSha256": "b0f7422937f4efd96a4b36a6e5d1c4f36226c0a88706a139f65d63222473b650"
+    },
+    {
+      "ordinal": 534,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-013",
+      "name": "Staple-Remover Antlers",
+      "type": "Weapon",
+      "modelSha256": "f50a39bb829a626e58d33782b8f145e78c3ac3fe215bd857667ade88b51c9230"
+    },
+    {
+      "ordinal": 535,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-014",
+      "name": "Dojo Mop",
+      "type": "Weapon",
+      "modelSha256": "0bca6f8dc9923f44a70b7beaed75a382797521fbc3f8135d1b3cebb1d0e3e59c"
+    },
+    {
+      "ordinal": 536,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-015",
+      "name": "Boardroom Dragon Gavel",
+      "type": "Weapon",
+      "modelSha256": "30d75b0269f8a1db104f0b7c1e62081274b20f690f994bec454aa8d86ad00849"
+    },
+    {
+      "ordinal": 537,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-016",
+      "name": "Telescoping Desk Leg",
+      "type": "Weapon",
+      "modelSha256": "42fb8625b10fb44988635a477bdc5c4a4232b2da22b62842d010f2d344a224d8"
+    },
+    {
+      "ordinal": 538,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-017",
+      "name": "Inbox Snow-Shovel Paddle",
+      "type": "Weapon",
+      "modelSha256": "9cdfd1118236fdaa351e68f4addd8354f04d3cbded857671988892b63f8646b3"
+    },
+    {
+      "ordinal": 539,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-018",
+      "name": "Emotional Support Brick",
+      "type": "Weapon",
+      "modelSha256": "22b6eb2ecec478a805f1fbaec793ec8579ca8ce97865cbb1f867f2d76e931c51"
+    },
+    {
+      "ordinal": 540,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-019",
+      "name": "Paired Highlighters",
+      "type": "Weapon",
+      "modelSha256": "6769243672daad83fca454ab3a79f1c1785fdb95f9f21f6a84139c1afc030f35"
+    },
+    {
+      "ordinal": 541,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-020",
+      "name": "Executive Foam Sword",
+      "type": "Weapon",
+      "modelSha256": "3dae1edc4db532bf2daa00fb43d6ebe773b09a8c5b7043c7ee06c2cf2f5839ad"
+    },
+    {
+      "ordinal": 542,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-021",
+      "name": "Extension-Cord Nunchaku",
+      "type": "Weapon",
+      "modelSha256": "2bd3bab6b63eab5da8a1109e13af2630689129050a6987305c210c593ff44c58"
+    },
+    {
+      "ordinal": 543,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-022",
+      "name": "Folding Payroll Fan",
+      "type": "Weapon",
+      "modelSha256": "5adf22ec88f150a90bb0027c7e2c13e385e3320aba95d6ca638c4ee0d489f788"
+    },
+    {
+      "ordinal": 544,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-023",
+      "name": "Folding Chair of Destiny",
+      "type": "Weapon",
+      "modelSha256": "7bc20a6d722a510a89080eae45b164d86f67814029e55f0eeea1add6b1491434"
+    },
+    {
+      "ordinal": 545,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-024",
+      "name": "Folding-Sign Staff",
+      "type": "Weapon",
+      "modelSha256": "1c2eb427936c9af064019099a9bc235f336bda3cb7882aa13a41b94b3840ef97"
+    },
+    {
+      "ordinal": 546,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-025",
+      "name": "Frozen Burrito",
+      "type": "Weapon",
+      "modelSha256": "7af7b55e27162e940f03b49803e0c5b6185252f07bcbd0f704519ed125014598"
+    },
+    {
+      "ordinal": 547,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-026",
+      "name": "Giant Foam Finger",
+      "type": "Weapon",
+      "modelSha256": "7b9d2788053f4563f9f776f1a121beb460565ef274260be6d930245a7efef7c5"
+    },
+    {
+      "ordinal": 548,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-027",
+      "name": "Inbox-Divider Gladius",
+      "type": "Weapon",
+      "modelSha256": "aa91f031d299d02c751019ee075c640232ea1600e307b48ce905c2686a6903f0"
+    },
+    {
+      "ordinal": 549,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-028",
+      "name": "Grandma's Wooden Spoon",
+      "type": "Weapon",
+      "modelSha256": "c69d47df1a98df5afcae6ec77517216b1eb0c3f06a6df15ff598e92399ad9480"
+    },
+    {
+      "ordinal": 550,
+      "batch": 11,
+      "catalogId": "DDB-WPN-CORE-029",
+      "name": "Fire-Door Hatchet",
+      "type": "Weapon",
+      "modelSha256": "42d358535a1846c381c063972de6547960b3bd50b5d660812f8271bbd868b232"
+    },
+    {
+      "ordinal": 551,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-030",
+      "name": "Coat-Hook Swords",
+      "type": "Weapon",
+      "modelSha256": "01304936490ee9cc41b9dc9723370ec4b54427f001f721844f768cb093cecda4"
+    },
+    {
+      "ordinal": 552,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-031",
+      "name": "Letter-Opening Foil",
+      "type": "Weapon",
+      "modelSha256": "4b54dc85502da9c6a5544e1b7dada088c66bab36ca1ad62ac167aee0201fc090"
+    },
+    {
+      "ordinal": 553,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-032",
+      "name": "Whiteboard Marker Staff",
+      "type": "Weapon",
+      "modelSha256": "7afb0e8b34543ccd5293c9fb6b5f3dbfedeceea03264810cc6028e289165ce6d"
+    },
+    {
+      "ordinal": 554,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-033",
+      "name": "Correction-Tape Batons",
+      "type": "Weapon",
+      "modelSha256": "bdf8839775316d4b990aaeb354b89a31465acb9e1b1cf3be1a09d87bcfcf7682"
+    },
+    {
+      "ordinal": 555,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-034",
+      "name": "Staple-Lifter Sickle",
+      "type": "Weapon",
+      "modelSha256": "cdbd69aacd8706a52f55ba8406d9b370bbc329d4b61c888afe2868a7c3cbdd9e"
+    },
+    {
+      "ordinal": 556,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-035",
+      "name": "Breakroom Bench Plank",
+      "type": "Weapon",
+      "modelSha256": "0b8a09279df44a8b5b3e04ca2556ad91bb01754cd33308874e2184540122d5cd"
+    },
+    {
+      "ordinal": 557,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-036",
+      "name": "Box-Cutter Hook",
+      "type": "Weapon",
+      "modelSha256": "c9b7170a1d50fb671c40cbd75ba43adbca268295cca4a0d2909eb88f7091fffd"
+    },
+    {
+      "ordinal": 558,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-037",
+      "name": "Boardroom Paper Katana",
+      "type": "Weapon",
+      "modelSha256": "c8330898259ef92d4eb058bef32866164f310b150e51523d7c7c96e74b1bddbc"
+    },
+    {
+      "ordinal": 559,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-038",
+      "name": "Ribbon-Cutting Scissors",
+      "type": "Weapon",
+      "modelSha256": "7549f4583c4c21a7d99d45a537342e41e12aa6e233721f0b84f4a8a76b5d5858"
+    },
+    {
+      "ordinal": 560,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-039",
+      "name": "Keychain Kubotan",
+      "type": "Weapon",
+      "modelSha256": "3c54ebc6a337eff6b38009c2b495308997db40aa89f24cc1bf10ddff23b15855"
+    },
+    {
+      "ordinal": 561,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-040",
+      "name": "Pushpin Throwing Kit",
+      "type": "Weapon",
+      "modelSha256": "87dc2dd4f9ca807a069fbe0afd4217299fc3b555268b6984449943d5bfbe3cec"
+    },
+    {
+      "ordinal": 562,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-041",
+      "name": "Suspended Desk Pendulum",
+      "type": "Weapon",
+      "modelSha256": "c1c6b3e0e58710c63aa2805c6d5168dce72f206120cb92b52dd039bd3bbead10"
+    },
+    {
+      "ordinal": 563,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-042",
+      "name": "Parking-Lot Patience Stick",
+      "type": "Weapon",
+      "modelSha256": "13bf72d09f38c7f336c15f1091811c407a26ed72ee95bba437c7db6dd357a7c4"
+    },
+    {
+      "ordinal": 564,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-043",
+      "name": "Municipal Training Tonfa",
+      "type": "Weapon",
+      "modelSha256": "c1b8978a07d35e66b4305dc84eca94370135d8800909b3425fef0d23a2521521"
+    },
+    {
+      "ordinal": 565,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-044",
+      "name": "Mop-Handle Polearm",
+      "type": "Weapon",
+      "modelSha256": "2d92eda3d1d30b66eb32aabab02a2d78515640062bc45292355a92847f05bfd8"
+    },
+    {
+      "ordinal": 566,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-045",
+      "name": "Telephone-Cord Nunchaku",
+      "type": "Weapon",
+      "modelSha256": "e91afd886f0cd18c40e518d13c04030b18b0d8daeb639ea9daa9134b4a312b1d"
+    },
+    {
+      "ordinal": 567,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-046",
+      "name": "Orange Permit Puncher",
+      "type": "Weapon",
+      "modelSha256": "b4d34bd246c4c9584dd4f89d7fbc78011c3c0ed368e394e003230b6578170785"
+    },
+    {
+      "ordinal": 568,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-047",
+      "name": "Pocket Mechanical Pencil",
+      "type": "Weapon",
+      "modelSha256": "ea0861cef3099d7bd3f111cfb0d382eae6b96d566ed9285db9c312e618f06bad"
+    },
+    {
+      "ordinal": 569,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-048",
+      "name": "Pool Noodle of Shame",
+      "type": "Weapon",
+      "modelSha256": "501979e436bf9913fde76b6fdefaa44b3cc231287cf6f8fb7f57b914e87d5c4f"
+    },
+    {
+      "ordinal": 570,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-049",
+      "name": "Retractable Laser Pointer",
+      "type": "Weapon",
+      "modelSha256": "44f3f67e01fb5b4ac3df32ba1edeb01b5873771a2d0a084a4481021153bc9501"
+    },
+    {
+      "ordinal": 571,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-050",
+      "name": "Receipt-Spindle Sai",
+      "type": "Weapon",
+      "modelSha256": "a17d4220ee796d4207b77d7ea1a48aabb38676fd58b168dd5576611bc8303f30"
+    },
+    {
+      "ordinal": 572,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-051",
+      "name": "Rolled-Up Rulebook",
+      "type": "Weapon",
+      "modelSha256": "1ffa2e2de90c1e79c191054fbd2f013f841434c9524e21170de9b758933a24d5"
+    },
+    {
+      "ordinal": 573,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-052",
+      "name": "Charging-Cable Rope Dart",
+      "type": "Weapon",
+      "modelSha256": "e292870053bff1aeaa193f658447caf51d2943cdfb3a528ac5f9172ff27cdb8b"
+    },
+    {
+      "ordinal": 574,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "type": "Weapon",
+      "modelSha256": "8f8c6ddc60a0d4e3835aa502a185d917da967f956f716416ec9b9e0ddfba53a9"
+    },
+    {
+      "ordinal": 575,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "type": "Weapon",
+      "modelSha256": "86ad1d3288bbe4f1ecadbea87763dee2e897fc793aeaa1f5faa43e1ec90a163b"
+    },
+    {
+      "ordinal": 576,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "type": "Weapon",
+      "modelSha256": "b4d972779e353131865162935b4fc3341035a248f2cf04cf51963750805ace5a"
+    },
+    {
+      "ordinal": 577,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "type": "Weapon",
+      "modelSha256": "89c4827fb149049dd17bcf59dffa0bf43eec0884b56fdd7010e2ca7e6f4a4495"
+    },
+    {
+      "ordinal": 578,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "type": "Weapon",
+      "modelSha256": "8549ee94de035cb2d6f153184e005bdbd93c37fa62f4ac141cfa64df92045628"
+    },
+    {
+      "ordinal": 579,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "type": "Weapon",
+      "modelSha256": "f3d132b64d7612b2dd461522a408be9c66240092a2e364c082d0519ba7dd2238"
+    },
+    {
+      "ordinal": 580,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "type": "Weapon",
+      "modelSha256": "a5adc2693c8a9c139026ce4525cb157a66c50a4aab8182990c0b31ae5219f63e"
+    },
+    {
+      "ordinal": 581,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "type": "Weapon",
+      "modelSha256": "e7736a1de1be9485b75df1cc1e807880d41940beded973e2fe45e49bcb5fa704"
+    },
+    {
+      "ordinal": 582,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "type": "Weapon",
+      "modelSha256": "b2c755114f82aeae5bb915094a323fe25ea66ae23e998db31f44597424a09b3c"
+    },
+    {
+      "ordinal": 583,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "type": "Weapon",
+      "modelSha256": "949c044723950f77ce936b800625d8c7f77fed25cdb1d774a2a10f42cc76d8a2"
+    },
+    {
+      "ordinal": 584,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "type": "Weapon",
+      "modelSha256": "2516edbe8d1dce3b6aa59e29b51b8b3f9352693d76662ef4c0e3339c502fa33b"
+    },
+    {
+      "ordinal": 585,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "type": "Weapon",
+      "modelSha256": "3ee6799ee7df6da2ed223f7648d5f69227558c07f3fba1999eb8264c7ad26419"
+    },
+    {
+      "ordinal": 586,
+      "batch": 12,
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "type": "Weapon",
+      "modelSha256": "01c581311561b79055a09468168294ba2d311f2b2cdd247cd38bf4059e0722e8"
+    },
+    {
+      "ordinal": 587,
+      "batch": 12,
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "type": "Weapon",
+      "modelSha256": "2e97a50889f0fc8b367a8a74239d95096c0d3ade09308a29e60a29838921734c"
+    },
+    {
+      "ordinal": 588,
+      "batch": 12,
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "type": "Weapon",
+      "modelSha256": "e30ef735707b47ecf280f64e5f5d8966356e0fb527b33c5eea2fe38dbcdcaa3d"
+    },
+    {
+      "ordinal": 589,
+      "batch": 12,
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "type": "Weapon",
+      "modelSha256": "3a38913fa29781ad38809a4a5ae826031893234c40f42cd808b6fea4a53f7864"
+    },
+    {
+      "ordinal": 590,
+      "batch": 12,
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "type": "Weapon",
+      "modelSha256": "5289f82553551dc7b4af3f7d961dfb1e25c4b6b36499cb93d9ac8fe5303d7f86"
+    },
+    {
+      "ordinal": 591,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-002",
+      "name": "Banana Peel",
+      "type": "Consumable",
+      "modelSha256": "829526c014075d9bf87a655548e38fbd1b04a7ee1bbc29ffa17e53557056c0f3"
+    },
+    {
+      "ordinal": 592,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-003",
+      "name": "Bandages",
+      "type": "Consumable",
+      "modelSha256": "ecd712eff81e3ec6f361ccf95ef31842235c72ea75ad88eb15156e4177e43e21"
+    },
+    {
+      "ordinal": 593,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-004",
+      "name": "Carbon-Knuckle Boxing Gloves",
+      "type": "Consumable",
+      "modelSha256": "32dd00daca2c476eef58e68ad42074cd3f6d0104e84e87c3031c8248863ccce5"
+    },
+    {
+      "ordinal": 594,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-005",
+      "name": "Bubble Wrap",
+      "type": "Consumable",
+      "modelSha256": "682fcbce5e2746c0a3757e07d4e685bd60dd5fcb68fefabc5457c970667f2de2"
+    },
+    {
+      "ordinal": 595,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-006",
+      "name": "Caffeinated Mochi",
+      "type": "Consumable",
+      "modelSha256": "3178ebbaaaf17602d6b8f11451c2bbdfdb96d8dc026005ba4222ff115b751d9a"
+    },
+    {
+      "ordinal": 596,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-007",
+      "name": "Carbonated Confidence",
+      "type": "Consumable",
+      "modelSha256": "cf5359f6f2705d0135db9dec5f75bc7da591c181274f51da2d2a04b919a8d997"
+    },
+    {
+      "ordinal": 597,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-008",
+      "name": "Complimentary Fruit Cup",
+      "type": "Consumable",
+      "modelSha256": "f393fe5f9de160feb86e1d5f968f514f6b7809cae4490f585362c09f3d57198e"
+    },
+    {
+      "ordinal": 598,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-009",
+      "name": "Toner Confetti Cannon",
+      "type": "Consumable",
+      "modelSha256": "0049f0bf40c00181622f2942ce48d7d4f4aca075fcb0942477a9da4df6a34a6b"
+    },
+    {
+      "ordinal": 599,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-010",
+      "name": "Department-Issue Trail Mix",
+      "type": "Consumable",
+      "modelSha256": "a79d11f345a508a34d36361a634576b161bae5e736a48f47c9661d16f71393a0"
+    },
+    {
+      "ordinal": 600,
+      "batch": 12,
+      "catalogId": "DDB-CON-CORE-011",
+      "name": "Dojo Coupon",
+      "type": "Consumable",
+      "modelSha256": "b7ec39795293ebc3698d0b3288518bd2917caa8d30c188c2cc359f2aa392aa35"
+    },
+    {
+      "ordinal": 601,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "type": "Consumable",
+      "modelSha256": "643c5bbc47795c4bfbf0fbb9341206070e9bc607048c7208d73f6551676fe0cf"
+    },
+    {
+      "ordinal": 602,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "type": "Consumable",
+      "modelSha256": "854dfce5897600fcf630f9807081b54487dea8b907caeae805cd38a21fa554dd"
+    },
+    {
+      "ordinal": 603,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-014",
+      "name": "Emergency Burrito",
+      "type": "Consumable",
+      "modelSha256": "4eb7a5e6d5ea7a50e3c3a2c8542b213a563096178503cf29db487dc34a9b23a8"
+    },
+    {
+      "ordinal": 604,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-015",
+      "name": "Emergency Bus Fare",
+      "type": "Consumable",
+      "modelSha256": "21ea5ccfc1fb5a79a708d44a63991718f0fe92a4bb1dd809c80e276dea2859d3"
+    },
+    {
+      "ordinal": 605,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-017",
+      "name": "Emergency Shoelace",
+      "type": "Consumable",
+      "modelSha256": "a182d859f04b2f6deba01d80c69a22e02b0792c9913630a3e8856885092e4129"
+    },
+    {
+      "ordinal": 606,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-018",
+      "name": "Leaking Energy Gel",
+      "type": "Consumable",
+      "modelSha256": "063c0e438ebb14053be02eb8971dad421f3144cc2f303f7fd3b239962cdf392c"
+    },
+    {
+      "ordinal": 607,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-019",
+      "name": "Expired Protein Shake",
+      "type": "Consumable",
+      "modelSha256": "217228df09bed63ca95147810bbb4e439c3bb920be609f3e797daebc38b8899d"
+    },
+    {
+      "ordinal": 608,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-021",
+      "name": "Paper-Edge Foam Finger",
+      "type": "Consumable",
+      "modelSha256": "da5eb53332cb2b3828f01a92c9c2a8149a1baec966bea773baf86bc9ef1a244c"
+    },
+    {
+      "ordinal": 609,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-022",
+      "name": "Fortune Cookie",
+      "type": "Consumable",
+      "modelSha256": "1829e8936267c1c12a46bb29df121cf9bcb3167a1ad12590d966431cd97e53e3"
+    },
+    {
+      "ordinal": 610,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-023",
+      "name": "Fresh Fruit",
+      "type": "Consumable",
+      "modelSha256": "16884f6ff8742cedd2cdaa9541820593de4841d7d62a8e2f501ee4c733eb9d8d"
+    },
+    {
+      "ordinal": 611,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-024",
+      "name": "Fresh Martial Arts Gi",
+      "type": "Consumable",
+      "modelSha256": "773663cb77d7eba67286c8f544addb736415d50ef1ef0fa706b38586911edb76"
+    },
+    {
+      "ordinal": 612,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-025",
+      "name": "Green Tea",
+      "type": "Consumable",
+      "modelSha256": "ffa7f90bc35c54c68ccdbfd11e2c2c2d1256425a652a51538cd34065ed80e7c0"
+    },
+    {
+      "ordinal": 613,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "type": "Consumable",
+      "modelSha256": "70b57716fe580c8c27341d9b43141b6e75ba2c39222546d95d13bea15f12d5dc"
+    },
+    {
+      "ordinal": 614,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-027",
+      "name": "Ice Pack",
+      "type": "Consumable",
+      "modelSha256": "9e4b8932233abcd570101f2f588b493ab2d3ef7c3dd695643455606b3d6c49d0"
+    },
+    {
+      "ordinal": 615,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-028",
+      "name": "Instant Noodles",
+      "type": "Consumable",
+      "modelSha256": "eeea73273e29c64372c574f4567713cfb11a63a837f06da5585a7639e2215a33"
+    },
+    {
+      "ordinal": 616,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-029",
+      "name": "Kombucha",
+      "type": "Consumable",
+      "modelSha256": "3900bc3216c4643f9f1948a3ed0648c1cf3eb00a7c717c9502a0c87b49a2736c"
+    },
+    {
+      "ordinal": 617,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-030",
+      "name": "Laminated Lunch Voucher",
+      "type": "Consumable",
+      "modelSha256": "6b29d9b4768687f4c57625cee8e0638633887cf042459f581d32cdec671f104e"
+    },
+    {
+      "ordinal": 618,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-031",
+      "name": "Laminated Pep Talk",
+      "type": "Consumable",
+      "modelSha256": "d4c1e41f636e191e7af4e1e913f0f4cc48841937e6def802e3475acc7f139bb6"
+    },
+    {
+      "ordinal": 619,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-032",
+      "name": "Last-Call Electrolytes",
+      "type": "Consumable",
+      "modelSha256": "330597ee2eb53a78799774e37fcfd667209497ae631381990217d2ef78f4aa41"
+    },
+    {
+      "ordinal": 620,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-033",
+      "name": "Stapled Fortune Dumpling",
+      "type": "Consumable",
+      "modelSha256": "4522dc52f4788587da308df765130c6c499256ea17a1237cd089e1196e3a971f"
+    },
+    {
+      "ordinal": 621,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-034",
+      "name": "Manager-Approved Trail Mix",
+      "type": "Consumable",
+      "modelSha256": "7e2b37ba4c0b110fb6474204765aea3e840e3b44b11d2fb7e3fbf2b85714aa2e"
+    },
+    {
+      "ordinal": 622,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-035",
+      "name": "Solvent Muscle Ointment",
+      "type": "Consumable",
+      "modelSha256": "e47f3b9dd7c02c3ac439fb69fc6bd5ce499ece225bed2c7ce282ae2a6cc33ce0"
+    },
+    {
+      "ordinal": 623,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-036",
+      "name": "Muscle Relaxant",
+      "type": "Consumable",
+      "modelSha256": "07be90b68a9805765d46edb185f18231f67e0c2a1d2c58fefbc8045b88e20aa3"
+    },
+    {
+      "ordinal": 624,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-037",
+      "name": "Mystery Dojo Jerky",
+      "type": "Consumable",
+      "modelSha256": "4e02e06cc380914fbe210bcd572380f4688582acbdc34405c4277c48a8f307b6"
+    },
+    {
+      "ordinal": 625,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-038",
+      "name": "Night-Shift Noodles",
+      "type": "Consumable",
+      "modelSha256": "af077dca0f007c8868b5c0218a5e0829681c01102aa836f8fd4d1b194e1e62a1"
+    },
+    {
+      "ordinal": 626,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "type": "Consumable",
+      "modelSha256": "bda4572afb6b1cc995a6442133836c9bf3f53db514feed05e3599dac30d71512"
+    },
+    {
+      "ordinal": 627,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-040",
+      "name": "Overtime Espresso",
+      "type": "Consumable",
+      "modelSha256": "fc198786fa592ae26e2c6f28a3ca1ef768466754d1b75a937e79e782a9a54534"
+    },
+    {
+      "ordinal": 628,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-041",
+      "name": "Painkiller",
+      "type": "Consumable",
+      "modelSha256": "57c2ae1906856a4b0b2fafd11aeded225483e1992e3ba83424b4ef1a67bce85a"
+    },
+    {
+      "ordinal": 629,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flambé Plum Wine",
+      "type": "Consumable",
+      "modelSha256": "8a0edf4e64c6ef423caaa93a94912bdede51f37fcc3424fe6dd1369673a97138"
+    },
+    {
+      "ordinal": 630,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-043",
+      "name": "Toner Pocket Sand",
+      "type": "Consumable",
+      "modelSha256": "b4e7ef6b5cf393ea6dc6b6a3d8dca885d41a99bd2f05c7d51d45cadebb3bae9f"
+    },
+    {
+      "ordinal": 631,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-044",
+      "name": "Pocket Thermos of Resolve",
+      "type": "Consumable",
+      "modelSha256": "9a42ca5517db02b6debd7bcbd06845468e0d284869f58d81965f1aac76220484"
+    },
+    {
+      "ordinal": 632,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-046",
+      "name": "Rubber Chicken",
+      "type": "Consumable",
+      "modelSha256": "7a0c16b4c4d7e196271e2fd279a79df4577be1fdf696b9683f579ed789351ed5"
+    },
+    {
+      "ordinal": 633,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-047",
+      "name": "Seaweed Wrap",
+      "type": "Consumable",
+      "modelSha256": "803263b947be4dc5227ca35ff947a7d5e7982d006e809239b5bfae353b81d479"
+    },
+    {
+      "ordinal": 634,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-048",
+      "name": "Sensei's Advice",
+      "type": "Consumable",
+      "modelSha256": "e7023d51878f3576d2a56961c91ddc89c14d29bc943514740fed03af79cd0d07"
+    },
+    {
+      "ordinal": 635,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-049",
+      "name": "Smoke Bomb",
+      "type": "Consumable",
+      "modelSha256": "64acfb67197ab9620cec550f004e1f7ecb43c9bd74efaa4bdad2ec41308e11e1"
+    },
+    {
+      "ordinal": 636,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-051",
+      "name": "Sparring Dummy",
+      "type": "Consumable",
+      "modelSha256": "fe73dcebf19be7b8c5470af7017e3423d0516215f2d3ccbf288adc9e79fffc81"
+    },
+    {
+      "ordinal": 637,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-052",
+      "name": "Sizzling Spinach",
+      "type": "Consumable",
+      "modelSha256": "51ad28503d6c1243853e6834231c7b4a3b5c2194762479d049684dddcd8fb92a"
+    },
+    {
+      "ordinal": 638,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-053",
+      "name": "Sports Drink",
+      "type": "Consumable",
+      "modelSha256": "fb4e74bb3aa6ceb159598af5c6087efc7f89d635d710785b7697e7fbe63960c6"
+    },
+    {
+      "ordinal": 639,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "type": "Consumable",
+      "modelSha256": "2117ef78c5bd14f712292c682afee8311dc437b834c2cad11fd118ea941af58b"
+    },
+    {
+      "ordinal": 640,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-055",
+      "name": "Paper-Seam Sweatband",
+      "type": "Consumable",
+      "modelSha256": "dbf28eceb4190a94eee5dfff969b594c76ee9fec434f5786c1b2756b314c5912"
+    },
+    {
+      "ordinal": 641,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-056",
+      "name": "Tiger Balm",
+      "type": "Consumable",
+      "modelSha256": "4e715c970be44a708f15c65191036a461b946e3a2f43384dedeaa3a9420fd6e5"
+    },
+    {
+      "ordinal": 642,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-057",
+      "name": "Vitamins",
+      "type": "Consumable",
+      "modelSha256": "c7d499c171540a3b09796794a34411ba03e850f48245d35290fd1966d3ea1779"
+    },
+    {
+      "ordinal": 643,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-059",
+      "name": "Water Balloon",
+      "type": "Consumable",
+      "modelSha256": "cd819f2edf10ea006ba627ffc512a563d75b5dbd70265452c5f0d6e9ec285a36"
+    },
+    {
+      "ordinal": 644,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "type": "Consumable",
+      "modelSha256": "62f30f90d61ff1178b59439ecff8e971ec4c7a4ccbb7a4d1f0440ea555cf1c30"
+    },
+    {
+      "ordinal": 645,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "type": "Consumable",
+      "modelSha256": "76bcf3c24c8c334f53d0c04dccbc32f8f1f1d36ef6856cc4745560aed5bfa363"
+    },
+    {
+      "ordinal": 646,
+      "batch": 13,
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "type": "Consumable",
+      "modelSha256": "7bf7f2315b19ce1cd9bdf657771908f9bd36a846f4374638e22460a46c7aa575"
+    }
+  ]
+}

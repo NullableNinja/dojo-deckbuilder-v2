@@ -1,0 +1,109 @@
+{
+  "reviewer": "independent reviewer03",
+  "status": "Current visual holds at audited latest saved-version snapshot",
+  "counts": {
+    "reviewed": 54,
+    "pass": 51,
+    "hold": 3,
+    "rawVersionsInspected": 63,
+    "latestCorrectedVersionsVerified": true
+  },
+  "holds": [
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+      "version": 3,
+      "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+      "failedCriteria": {
+        "anatomy": {
+          "result": "hold",
+          "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+        },
+        "alpha": {
+          "result": "hold",
+          "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+        }
+      },
+      "repairRequest": "Preserve raw v3 and correct in a higher sibling: retain natural far hand, resolve near hand as credible four fingers plus opposed thumb, remove all exterior colored/blocky alpha residue. Freeze old Bob identity, poses, objects and paper folds.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-pair.png"
+        },
+        {
+          "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-pair.png"
+        },
+        {
+          "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-pair.png"
+        }
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "name": "Not Today, Gravity",
+      "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+      "version": 3,
+      "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+      "failedCriteria": {
+        "alpha": {
+          "result": "hold",
+          "finding": "HOLD: v3 actual light composite contains a diffuse mottled gray field in negative space, including far above/left of Bob's hair and shoulder. Native upper-negative-space crop confirms visible residue distant from physical edges, not local contact shadow or invisible alpha-zero RGB."
+        }
+      },
+      "repairRequest": "Alpha-only extraction cleanup outside physical actors/props, preserving corrected page/deck placement, all objects, old Bob identity/pose, paper folds and localized shadows. Keep v3 raw; review a higher sibling independently.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB029-v3-upper-negative-space--84be76ec8e01-detail-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB029-v3-upper-negative-space--84be76ec8e01-detail-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB029-v3-upper-negative-space--84be76ec8e01-detail-pair.png"
+        }
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+      "version": 2,
+      "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+      "failedCriteria": {
+        "alpha": {
+          "result": "hold",
+          "finding": "HOLD: actual dark native bottom-edge crop shows a diffuse pale exterior halo below/left of the laminate and around the outer curled sleeve edge. It extends beyond the physical bright border rather than remaining inside intentional translucency or a tight antialias line. Local dark prop shadow is separate."
+        }
+      },
+      "repairRequest": "Remove only exterior pale alpha residue around laminate perimeter/curl. Preserve transparent material inside sleeve, card, tool, brass staple, folds and localized dark contact shadows.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "light": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-pair.png"
+        }
+      ]
+    }
+  ],
+  "scope": "Other producers: CMB-CORE002\u2013030; RIT-CORE001\u2013012, RIT-PPR001\u2013003; CON-CORE060\u2013062, CON-PPR002/004\u2013009. Latest actually saved raw versions; own nine repairs excluded.",
+  "latestSavedVersionSnapshotAt": "2026-12-07T21:40:57.018278+00:00",
+  "allRawHashesAndNativeProofsVerified": true,
+  "auditFile": "redesign/art-production/reviews/new-cards-03/integrity-audit.json"
+}

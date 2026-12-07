@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-037",
+  "name": "Questionable Geometry",
+  "category": "Learned Combo",
+  "artBrief": "An anonymous form rotates around an unmarked crooked protractor into one chosen dummy zone, then lifts a single attack-shaped sheet from three pages. Ivory/navy/rust office drafting joke, no text.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-037__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Questionable Geometry. An anonymous form rotates around an unmarked crooked protractor into one chosen dummy zone, then lifts a single attack-shaped sheet from three pages. Ivory/navy/rust office drafting joke, no text. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ea923578-520b-4a01-9de7-32271629ffd4.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Faceless anonymous form retains blank oval head, angular ivory/gray paper body, simple mitten hands and connected two-arm/two-leg construction matching its opened master. Crooked unmarked protractor and one lifted attack-shaped sheet read as physical paper props beside the correctly faced dummy. Both actual composites show fully framed figure/protractor/sheet/dummy, crisp matte paper layers and clean outer transparency, without new human eyes, cloud/checkerboard, writing or unrelated props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json#DDB-CMB-CORE-037",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

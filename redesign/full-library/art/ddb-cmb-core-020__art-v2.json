@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-020",
+  "modelId": "PF-M020",
+  "name": "High-Low Budget Cut",
+  "artMode": "instruction",
+  "artBrief": "An anonymous form's High blank budget sheet bounces from the dummy's raised folder, then a long red trimming ruler slides neatly under one Low armor flap. A single brass budget disc rolls out only behind the lower contact. Clear high rejection and low seam, soft paper relief, no words, numbers or frame.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-020__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nANONYMOUS FORM: ivory/gray angular paper humanoid, adult proportions, completely blank oval face without eyes, mouth or hair. No human-faced trainees or observers.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: An anonymous form's High blank budget sheet bounces from the dummy's raised folder, then a long red trimming ruler slides neatly under one Low armor flap. A single brass budget disc rolls out only behind the lower contact. Clear high rejection and low seam, soft paper relief, no words, numbers or frame.\nCOMPOSITION: Two distinct complete faceless poses: high blank sheet rejected by guard, low red ruler under armor flap. Exactly one budget disc only behind low contact.\nOnly authored cast: ILL-FORM, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-7b03bcac-5675-41c2-bff4-d341aa7e0fd2.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:12:17.534Z",
+  "inspection": "Pass: Independent visual review. Form's high sheet pinch and low ruler grip have continuous forearms, natural joint alignment and plausible folded finger wraps; adult lunge/feet coherent. Blank oval face and angular gray/ivory Form match master. Round dummy eyes and bent solid strip, layered accordion torso and clipped folder retain materials. Both actual composites have clear air around raised sheet, ruler and falling disc; no opaque filled background or broad stage. Complete raised sheet, arms, long ruler, disc, both feet and dummy post. Ivory paper and brass disc remain distinct against both themes; ruler marks are physical ticks, not rendered UI/text.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-020__art-v2--7342a161e836-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-020",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

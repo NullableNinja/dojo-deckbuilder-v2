@@ -1,0 +1,373 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-024",
+    "anatomy": "Anonymous form's raised kick, supporting leg and both elbow joints are continuous; mitten hands match the form master.",
+    "styleAndCast": "Blank oval face, gray faceted gi and round-eyed dummy preserve cast construction; revolving door is layered card.",
+    "alpha": "Both real composites are clear between door, kick arc and target; only small foot/base contact shadows.",
+    "framing": "Complete form, curved ribbons, door and target with visible outer margins."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-058",
+    "anatomy": "One standing leg and one raised leg join naturally to the form; lifted and forward arms remain connected.",
+    "styleAndCast": "Featureless form and punched-eye/bent-strip dummy match masters; long ribbon has real cut-paper thickness.",
+    "alpha": "Ribbon interior and outside silhouette reveal the intended backgrounds; shadows stay beneath feet, ribbon tip and stand.",
+    "framing": "Full ribbon arc and all extremities are contained."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-062",
+    "anatomy": "Form has two continuous arms and two legs; mitten hands and exposed rust hinge joints are intentional.",
+    "styleAndCast": "Three layered rust/teal gates and blank-faced form retain angular paper construction and muted palette.",
+    "alpha": "Open gate windows, limb gaps and exterior are clear on both composites; short base shadows are localized.",
+    "framing": "All three gates, kick, wastebasket and loose-paper cue fit inside the frame."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-066",
+    "anatomy": "Main form's round kick and guard pose are connected; miniature copy figures preserve the same joint construction.",
+    "styleAndCast": "All four dummy depictions keep round punched eyes and bent red mouth strips; physical copy sheets explain inset scenes.",
+    "alpha": "Actual backgrounds remain clear around the main figure and between physical copy sheets; no continuous stage or cloud.",
+    "framing": "Three inset sheets and complete main actor/target remain contained; lower sheet has a narrow clear margin."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-071",
+    "anatomy": "High kicking leg extends from the hip; standing leg and two arms connect cleanly; no human fingers on form.",
+    "styleAndCast": "Blank oval head, paper gi, round-eyed dummy and layered gate/ribbon motifs follow the approved cast/material language.",
+    "alpha": "Dark and light composites are clear between sweeping strips and caster; shadows concentrate at contact points.",
+    "framing": "Raised foot, attention wedges, caster rings and stand are fully visible."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-001",
+    "anatomy": "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
+    "styleAndCast": "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
+    "alpha": "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
+    "framing": "All three sequence poses and targets fit; no crop.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+        "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-004",
+    "anatomy": "Native grip detail shows opposed thumb across strap and four curled fingers with partial overlap; wrist continues neutrally from cuff.",
+    "styleAndCast": "Round buckler uses layered ivory/navy card, brass boss and restrained paper/felt; stylized detached sleeve is an intentional equipment vignette.",
+    "alpha": "Exterior and strap gaps reveal real light/dark backgrounds; only local hand/strap/shield shadows.",
+    "framing": "Full round shield, folded reply form, hand and sleeve remain contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-005",
+    "anatomy": "Props only; no human anatomy.",
+    "styleAndCast": "Faceted corrugated helmet shell, muted navy straps and physical crumpled paper match approved materials.",
+    "alpha": "Clean exterior and clear strap openings on both composites; no floor/cloud.",
+    "framing": "Helmet shell, complete chin buckle, stack and crumpled strip fit with narrow but clear lower margin."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-006",
+    "anatomy": "Props only; unattached padded glove is equipment, not a severed human hand.",
+    "styleAndCast": "Angular chest card, thick folded side flaps, navy straps and rust glove match material anchor.",
+    "alpha": "Background is transparent around straps and glove; shadows remain at folds/overlaps.",
+    "framing": "Complete chestplate, straps, buckles and glove are visible."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-011",
+    "anatomy": "Native hand crop resolves four overlapping long fingers plus opposed thumb, with a continuous neutral cuff/wrist connection.",
+    "styleAndCast": "Physical cut-paper sleeve/hand, brass clip and rust tray retain restrained texture and hard-edged layering.",
+    "alpha": "Actual composites show clear space around reaching hand and airborne form; no haze.",
+    "framing": "Entire hand, complete airborne form and tray/clipboard fit inside frame."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-013",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Ivory cushion has restrained felt softness, navy folded corners and an angular teal pocket/tray with a blue card.",
+    "alpha": "Real light/dark composites are clean around all corners; soft shading remains inside cushion and pocket.",
+    "framing": "Entire cushion and corner caps are contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-015",
+    "anatomy": "Anonymous form's kick, supporting leg, fists and elbow hinges are connected; strapped foot guards wrap feet coherently.",
+    "styleAndCast": "Blank oval head, angular gi and round punched-eye dummy match masters; breath cues are bounded physical paper strips.",
+    "alpha": "Clear space surrounds breath strips, kick and stand; localized shoe/base shadows only.",
+    "framing": "Complete form, guard straps, ribbon and target have outer margins."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-016",
+    "anatomy": "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
+    "styleAndCast": "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
+    "alpha": "Open exterior and arrow gaps remain clean on both real composites.",
+    "framing": "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary.",
+    "issues": [
+      {
+        "type": "framing",
+        "finding": "Lower curved rims of both guard openings are sliced at the native bottom edge; equipment lacks transparent breathing room. Native bottom-detail proof preserved separately.",
+        "repair": "Preserve grips, armor and arrow; extend/reframe narrowly to contain the complete lower guard rims with clear transparent margins. Intentional arm entry may remain."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-018",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Nested faceted helmets have corrugated paper edges, layered straps and muted ivory/navy/teal; no plastic-like rendering.",
+    "alpha": "Background shows correctly through lower strap openings; exterior is clear with no stage/haze.",
+    "framing": "Whole helmet cluster, inset small helmet and bottom chin buckle are contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-020",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Faceted helmet, paper shield visor, small card tray and brass pivots share approved layered tactile materials.",
+    "alpha": "Actual backgrounds remain clean around helmet, stack and straps; visor shading is confined to physical frame.",
+    "framing": "All helmet curves, buckle, visor and tray fit with visible outer margins."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-021",
+    "anatomy": "Form's two arms and both legs connect naturally; fists are intentional master-style mittens.",
+    "styleAndCast": "Blank oval face, faceted gray gi and navy/brass chest armor retain anonymous-form identity.",
+    "alpha": "Light/dark silhouette is clear; only small local foot/armor overlap shadows.",
+    "framing": "Complete head, feet and armor edge fit inside frame."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-022",
+    "anatomy": "Props only; suspended rust fist is a physical padded fist icon with four knuckle forms and opposed thumb.",
+    "styleAndCast": "Layered helmet shell, corrugated flaps, brass grille and folded ivory ribbon keep approved tactile geometry.",
+    "alpha": "Grille is truly open to each background; exterior/ribbon gaps are clean.",
+    "framing": "Entire helmet flaps, hanging ribbon and fist cue are contained."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-021",
+    "anatomy": "Props only; miniature chair/desk have no actors.",
+    "styleAndCast": "Clapperboard and both miniature sets are layered angular card. Rolled mats are explicit physical scene-change props in the art brief, not an added continuous display platform.",
+    "alpha": "Actual composites show clean exterior and open space under loose script sheets; shadows remain on physical props.",
+    "framing": "Complete clapper, two rolled office sets, falling sheets and tray fit."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-022",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Rust holster, faceted punch mechanism and three paper target tabs use restrained texture and coherent mechanical layering.",
+    "alpha": "No haze around holster, target tabs or crumpled strip; open mechanism gaps expose background.",
+    "framing": "Full holster belt, three tabs and small wastebasket remain visible."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-023",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Box, brass disks/key and thick ivory arrow have tactile layered cut edges with local lid shadows.",
+    "alpha": "Clear handle opening and exterior; shadow is short and confined beneath feet/box.",
+    "framing": "Full handle, lid, arrow, box feet and loose key fit."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-024",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Faceted ochre housing and continuous yellow paper tape wrap a two-part ivory display; visible thickness and local shadows.",
+    "alpha": "Exterior and post gaps are clean on both composites; no broad ground.",
+    "framing": "Entire tape loop, housing, display and stand are contained."
+  },
+  {
+    "catalogId": "DDB-GEA-PPR-001",
+    "anatomy": "No human anatomy; target remains an accordion dummy.",
+    "styleAndCast": "Dummy keeps punched round eyes and bent rust strip. Stapler uses folded card planes and coherent hinge/press depth.",
+    "alpha": "Clear exterior and open stapler jaw on light/dark; no haze or display stage.",
+    "framing": "Complete stapler, dummy stand, held sheet and small stack fit."
+  },
+  {
+    "catalogId": "DDB-GEA-PPR-002",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Thick teal/navy trays, ivory sheets and brass binder clip match the approved object-material anchors.",
+    "alpha": "Tray openings and clip handle reveal the actual backgrounds; local stacking shadows only.",
+    "framing": "Full trays and binder clip fit, with clear outer margins."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-001",
+    "anatomy": "Kneeling form has connected shoulders, elbows and both folded legs; mitten palms coherently grip envelopes.",
+    "styleAndCast": "Blank oval face and layered gi match anonymous-form master; trays and physical paper arrows remain tactile.",
+    "alpha": "Clear gaps under arms and around arrows; small contact shadows beneath trays and crumple/envelope.",
+    "framing": "Full kneeling figure, both trays and foreground paper cues are contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-005",
+    "anatomy": "Cross-legged form has coherent leg overlap and connected arms; mitten hands are intentional cast construction.",
+    "styleAndCast": "Blank-faced form and angular folds remain faithful. Explicit physical breathing mat is a functional prop named in this existing scene, with visible edge thickness; not diffuse backdrop residue.",
+    "alpha": "Clear exterior around the bounded mat; shadows are confined to mat and object overlaps.",
+    "framing": "Complete seated figure, lunchbox, two loose cards and mat corners fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-007",
+    "anatomy": "Two forearms connect naturally to bellows grips; legs form a coherent wide stance.",
+    "styleAndCast": "Anonymous oval head and faceted gi remain faithful; bellows pleats, pad and paper furnace/box are angular tactile objects.",
+    "alpha": "Clean gaps around breath ribbons, ember tabs and stand; local foot/contact shadows.",
+    "framing": "Complete form, left foot, breath strips and target structure fit with narrow clear margins."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-013",
+    "anatomy": "Props only; chair contains no human.",
+    "styleAndCast": "Origami crane has crisp load-bearing folds and rust sling; chair uses restrained navy/teal felt accents.",
+    "alpha": "Actual negative space around crane and suspended chair is clear; small dark chair shadow is localized below it.",
+    "framing": "Boom tip, counterweight tray, chair casters and folded crane feet remain complete."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-016",
+    "anatomy": "Both offering arms and wide stance connect coherently; empty mitten palms match the form master.",
+    "styleAndCast": "Blank oval face, angular gray gi and navy tray preserve approved cast/material construction.",
+    "alpha": "Clear background around floating sheets, under tray and between limbs; no mat/stage/haze.",
+    "framing": "Full form, open palms, three sheets and empty tray fit; sheet count is outside this visual-only verdict."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-018",
+    "anatomy": "Upright form's two presenting arms connect naturally; bent mitten palms support cards/shield plausibly.",
+    "styleAndCast": "Blank oval face and faceted gi retain cast identity; shield and paper stack use layered card depth.",
+    "alpha": "Clean space around arm, floating stack and narrow nick tab; no cloudy exterior.",
+    "framing": "Complete form from head to feet, shield, cards and stack are visible."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-020",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Physical translucent slate sleeve wraps a folded paper manual; shield pages and brass/rust details stay tactile and angular.",
+    "alpha": "Translucency is bounded to the actual sleeve; exterior and spaces between pages show clean intended backgrounds.",
+    "framing": "Entire manual sleeve, four-page fan and small discard tray fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-026",
+    "anatomy": "Pointing arm, clipboard arm and both legs have continuous paper joints; pointing mitten has a clear index extension.",
+    "styleAndCast": "Anonymous oval form and punched-eye/bent-strip dummy match masters; armor labels are physical blank tabs.",
+    "alpha": "Clear gaps around pointing hand, breath strips, target and tray; no broad haze.",
+    "framing": "Whole figure, dummy stand, clipboard and tray are contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-028",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Angular in-tray, stacked cards and folded packet use paper thickness, restrained teal and small brass/rust accents.",
+    "alpha": "Exterior and object gaps are clear on real light/dark composites; shadow lies within trays/overlaps.",
+    "framing": "Full upright card stack, rear packet and broad functional tray remain visible."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-029",
+    "anatomy": "Raised and lower arms connect to shoulders through rust elbows; mitten grips/palms plausibly support frame and folder.",
+    "styleAndCast": "Blank oval face and angular gi retain anonymous cast; hanging folders/frame/box read as physical card.",
+    "alpha": "Clean transparent window in frame and open limb gaps; no exterior cloud.",
+    "framing": "Full raised frame and top folder, complete body and box fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-033",
+    "anatomy": "Wide stance and both arms connect naturally; pinching mitten/hidden opposite side of disk form a plausible prop grip.",
+    "styleAndCast": "Faceted gray form, paper ledger strip, teal tray and brass disks retain approved material language.",
+    "alpha": "Negative space under tray and around thin paper line stays clear; shadows are local to strip/feet.",
+    "framing": "Complete figure, entire ledger line and tray fit inside raw frame."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-034",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Monitor-like housing contains physical radial paper pleats, a central spindle and continuous output sheets; muted tactile materials.",
+    "alpha": "Actual exterior and output-sheet gaps are clean; dark interior is bounded by physical housing.",
+    "framing": "Full upper feed sheet, side knob, lower stand and stack remain contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-037",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Folded envelope enclosure, brass seal, navy caster and bounded translucent zigzag bands share tactile paper depth.",
+    "alpha": "Translucent bands remain inside physical envelope; actual exterior is clean with a short base shadow.",
+    "framing": "Complete envelope flaps, caster and protective ring fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-041",
+    "anatomy": "Seated form's crossed legs overlap coherently; two forearms continue into resting mitten hands.",
+    "styleAndCast": "Featureless oval head, angular gi and slate joints preserve form identity; clock/ruler/trays are physical cut-card props.",
+    "alpha": "No haze around clock or trays on either background; local shadows remain at object contacts.",
+    "framing": "Full seated figure, blank clock, ruler and both trays are contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-044",
+    "anatomy": "Two connected arms reach toward envelope and disk; legs form a coherent stance; mitten grips fit cast.",
+    "styleAndCast": "Blank oval form and angular gray folds remain consistent; brass disks and layered trays keep muted materials.",
+    "alpha": "Clean open space around raised tray, floating stack and between limbs.",
+    "framing": "Complete figure, both trays, envelope and card stack remain visible."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-050",
+    "anatomy": "Two arms connect through clear paper elbow joints; key pinch is continuous with forearm; both feet join legs behind desk.",
+    "styleAndCast": "Corrected selected version has a fully blank oval face; no human eyes. Gray faceted form and local material depth match master.",
+    "alpha": "Clear exterior around breath strips, hand/key and desk legs; no floor or haze.",
+    "framing": "Whole form, entire desk, glove and small key remain contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-053",
+    "anatomy": "Supporting hand joins lower forearm; raised selecting hand joins upper forearm and bends plausibly over scroll. Paper fingers overlap the rim rather than forming an extra limb.",
+    "styleAndCast": "Blank oval form, crisp gi folds, curled paper scrolls and teal cabinet retain approved construction.",
+    "alpha": "Actual dark/light negatives are clear around breath strips, scrolls and cabinet; short contact shadows only.",
+    "framing": "Full form, all three scrolls, cabinet feet and two organizers fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-057",
+    "anatomy": "Low wide stance joins both legs to hips; connected arms grip drawer and upper paper form; mitten hands match master.",
+    "styleAndCast": "Featureless oval head, angular gi and rust hinge joints remain faithful; teal cabinet has convincing paper folds.",
+    "alpha": "Real backgrounds stay clear around breath strips, knees and drawer; foot shadows are short/local.",
+    "framing": "Complete form, open drawer cabinet, tray and lifted form fit."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-058",
+    "anatomy": "Two continuous arms sweep in opposite directions; layered underside of raised forearm is paper depth, not a disconnected extra limb.",
+    "styleAndCast": "Blank oval face, crisp gi facets and bounded paper breath strips keep cast identity.",
+    "alpha": "Actual exterior and gaps between flying sheets are clean; no smoky fill.",
+    "framing": "Full figure, all airborne sheets, round tray and shield-shaped folders are contained."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-062",
+    "anatomy": "Cross-legged posture overlaps coherently; both forearms connect into mitten staff grips.",
+    "styleAndCast": "Anonymous face remains fully blank; horizontal implement, cuffs and gray faceted gi share approved paper construction.",
+    "alpha": "Clean backgrounds between sheets/staff and around breath strips; no broad base or haze.",
+    "framing": "Entire staff tips, seated feet, hands and both large sheets fit."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-002",
+    "anatomy": "No human anatomy; paper dummy remains connected to its own stand.",
+    "styleAndCast": "Dummy keeps round punched eyes and bent red strip; teal press and rollers have angular paper/felt depth.",
+    "alpha": "Laminate transparency/highlights are bounded to a physical film around dummy, not exterior haze; surrounding negatives are clear.",
+    "framing": "Complete press lever, side trays, dummy head/stand and output sheets fit."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-004",
+    "anatomy": "Crouching form's two legs and both arms connect coherently; reaching mitten wrist follows forearm naturally.",
+    "styleAndCast": "Blank oval form and angular gray gi retain identity; speed accents are discrete tapered dark strips next to moving cards.",
+    "alpha": "Exterior is clear; discrete motion strips and local foot/tray shadows are visible physical marks, not broad cloud.",
+    "framing": "Complete form, organizing tray and all four loose cards have outer margins."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-006",
+    "anatomy": "Two arms connect through plausible shoulder/forearm overlap; mitten palms support envelope and page, with no extra floating limb.",
+    "styleAndCast": "Blank oval form, faceted gi, curled ledger pages and teal book stand retain approved cast/materials.",
+    "alpha": "Real composites are clear around breath strips and page; contact shadows stay beneath feet and stand.",
+    "framing": "Full figure, envelope, ledger tabs and stand feet fit."
+  },
+  {
+    "catalogId": "DDB-STA-CORE-001",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Crumpled paper has crisp facets, thick folded edges and restrained ochre stamps; faceted pencil and rust pocket remain tactile.",
+    "alpha": "No cloudy exterior on either composite; individual shadows follow physical paper/pencil shapes.",
+    "framing": "All crumpled sheets, pencil ends and pocket remain complete."
+  },
+  {
+    "catalogId": "DDB-STA-CORE-005",
+    "anatomy": "Two connected arms grip bellows; both knees and legs form a coherent stance; mitten hands match anonymous form.",
+    "styleAndCast": "Blank oval face, angular gi, pleated bellows and small physical bandage retain cast and paper depth.",
+    "alpha": "Clear background around single breath strip and limb gaps; small foot shadow only.",
+    "framing": "Whole form, bellows, bandage and breath strip fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-001",
+    "anatomy": "Anonymous paper hands connect to cuffed forearms; blade grip and bracing hand are plausible with intentional wrapped/occluded mitten digits.",
+    "styleAndCast": "Guillotine uses faceted card planes, rust handle and teal output tray, with local overlap shadows.",
+    "alpha": "Exterior and blade gap are clear on both actual composites; no diffuse backdrop.",
+    "framing": "Full guillotine blade, feet and tray are visible; detached forearm entries are intentional equipment-vignette framing."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-002",
+    "anatomy": "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
+    "styleAndCast": "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
+    "alpha": "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
+    "framing": "Full pointer tip, sheet, arrow, waiting red form and actor fit.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Soft white exterior blob above the practice cylinder is visible on both actual composites; native crop confirms it is outside the physical object.",
+        "repair": "Reference-preserving correction of the exterior white alpha contamination only; preserve pointer, practice sheet, arrow, actor and all existing props."
+      }
+    ]
+  }
+]

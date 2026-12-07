@@ -1,0 +1,555 @@
+{
+  "reviewer": "independent reviewer03",
+  "status": "Independent visual review and source/proof audit complete for listed exact raw hashes",
+  "counts": {
+    "reviewed": 5,
+    "pass": 4,
+    "hold": 1
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-008",
+      "name": "Breathe In, Violence Out",
+      "file": "redesign/full-library/art/ddb-cmb-core-008__art-v3.png",
+      "filename": "ddb-cmb-core-008__art-v3.png",
+      "version": 3,
+      "rawSha256": "f6495ebee8a6110d4b0a54fddb7c5ac44434d432ae2c593550343f1cbed29427",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "five-repair-rechecks",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:34:37.999Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Three distinct Form bodies retain continuous adult limb chains; page/fan grips and punch are plausible. No extra human limbs on dummy."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Blank oval Form faces and angular gray/ivory construction match master. Round dummy eyes and bent red strip retained; no unintended Alice/Bob."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Corrected v3 native breathing-strip crop shows clean actual air through all gaps and outside physical strips. Diffuse pale bloom from held v2 is removed; tight material shadows remain."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All three forms, fan/deck, red page, paper ribbon and complete dummy post remain intact with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted paper relief and local shadows remain legible on light/dark; no atmospheric backdrop."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-008__art-v3--f6495ebee8a6-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-008__art-v3--f6495ebee8a6-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-008__art-v3--f6495ebee8a6-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-008__art-v3.png",
+          "rawSha256": "f6495ebee8a6110d4b0a54fddb7c5ac44434d432ae2c593550343f1cbed29427",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1536,
+              1024
+            ],
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "zeroAlphaPixels": 1108938,
+            "partialAlphaPixels": 463926,
+            "alphaBBox": [
+              17,
+              25,
+              1506,
+              984
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB008-v3-breath-alpha--f6495ebee8a6-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB008-v3-breath-alpha--f6495ebee8a6-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB008-v3-breath-alpha--f6495ebee8a6-detail-pair.png"
+          },
+          "crop": [
+            300,
+            135,
+            535,
+            345
+          ],
+          "renderedAt": "2026-12-07T21:32:13.978257+00:00"
+        }
+      ],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "zeroAlphaPixels": 1108938,
+        "partialAlphaPixels": 463926,
+        "alphaBBox": [
+          17,
+          25,
+          1506,
+          984
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+      "filename": "ddb-cmb-core-015__art-v3.png",
+      "version": 3,
+      "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+      "result": "hold",
+      "reviewer": "independent reviewer03",
+      "assignment": "five-repair-rechecks",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:34:38.000Z",
+      "criteria": {
+        "anatomy": {
+          "result": "hold",
+          "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Compared directly to old002/007, Bob retains angular cheek/chin, swept layered forelock, white/iris eyes, broad adult body and faceted rust/navy gi. Dummy round eyes/bent strip unchanged."
+        },
+        "alpha": {
+          "result": "hold",
+          "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Physical actors, hands, feet, empty hook, deck/folder and dummy stand fit the frame; added residue reaches outer space and is an alpha defect."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Physical paper palette remains coherent, but large colored exterior blocks obscure clean isolation on both themes."
+        }
+      },
+      "repairRequest": "Preserve raw v3 and correct in a higher sibling: retain natural far hand, resolve near hand as credible four fingers plus opposed thumb, remove all exterior colored/blocky alpha residue. Freeze old Bob identity, poses, objects and paper folds.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1536,
+              1024
+            ],
+            "alphaExtrema": [
+              0,
+              253
+            ],
+            "zeroAlphaPixels": 731,
+            "partialAlphaPixels": 1572133,
+            "alphaBBox": [
+              0,
+              0,
+              1536,
+              1024
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-far-hand--c31a1d0cb040-detail-pair.png"
+          },
+          "crop": [
+            1015,
+            325,
+            1205,
+            550
+          ],
+          "renderedAt": "2026-12-07T21:32:18.617533+00:00"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1536,
+              1024
+            ],
+            "alphaExtrema": [
+              0,
+              253
+            ],
+            "zeroAlphaPixels": 731,
+            "partialAlphaPixels": 1572133,
+            "alphaBBox": [
+              0,
+              0,
+              1536,
+              1024
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-near-hand--c31a1d0cb040-detail-pair.png"
+          },
+          "crop": [
+            740,
+            425,
+            1010,
+            660
+          ],
+          "renderedAt": "2026-12-07T21:32:23.622607+00:00"
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1536,
+              1024
+            ],
+            "alphaExtrema": [
+              0,
+              253
+            ],
+            "zeroAlphaPixels": 731,
+            "partialAlphaPixels": 1572133,
+            "alphaBBox": [
+              0,
+              0,
+              1536,
+              1024
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB015-v3-exterior-residue--c31a1d0cb040-detail-pair.png"
+          },
+          "crop": [
+            55,
+            50,
+            420,
+            360
+          ],
+          "renderedAt": "2026-12-07T21:32:27.262098+00:00"
+        }
+      ],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          253
+        ],
+        "zeroAlphaPixels": 731,
+        "partialAlphaPixels": 1572133,
+        "alphaBBox": [
+          0,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-022",
+      "name": "Improvised Curriculum",
+      "file": "redesign/full-library/art/ddb-cmb-core-022__art-v3.png",
+      "filename": "ddb-cmb-core-022__art-v3.png",
+      "version": 3,
+      "rawSha256": "57ae423e06300efa1701d718687a762b965ffdc95af33c71319c03b0fd1a9227",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "five-repair-rechecks",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:34:38.001Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Reopened exact v3 raw: releasing wrist/fingers remain naturally connected with opposed thumb and overlapping four-finger depth; stapler hand has a credible wrap. Prior native v3 detail on identical hash remains valid."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Direct old002/007 comparison retains angular face/jaw, swept hair, adult broad shoulders/forearms, natural hand scale and faceted rust/navy gi. Dummy round eyes/bent strip correct."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual re-rendered light/dark exterior remains clear around falling roll, sheet, tray and actor; no haze or stage."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full Bob, hands/shoes, stapler, single falling baton, empty tray, sheet and dummy post complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Exactly one falling baton and empty tray retained; corrected prop count and muted paper relief remain sound on both themes."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-022__art-v3--57ae423e0630-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-022__art-v3--57ae423e0630-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-022__art-v3--57ae423e0630-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-022__art-v3.png",
+          "rawSha256": "57ae423e06300efa1701d718687a762b965ffdc95af33c71319c03b0fd1a9227",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1536,
+              1024
+            ],
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "zeroAlphaPixels": 827190,
+            "partialAlphaPixels": 745674,
+            "alphaBBox": [
+              0,
+              10,
+              1488,
+              1024
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CMB022-v3-release-hand--57ae423e0630-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CMB022-v3-release-hand--57ae423e0630-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB022-v3-release-hand--57ae423e0630-detail-pair.png"
+          },
+          "crop": [
+            55,
+            485,
+            285,
+            730
+          ],
+          "renderedAt": "2026-12-07T21:24:10.978991+00:00"
+        }
+      ],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "zeroAlphaPixels": 827190,
+        "partialAlphaPixels": 745674,
+        "alphaBBox": [
+          0,
+          10,
+          1488,
+          1024
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "file": "redesign/full-library/art/ddb-rit-core-009__art-v3.png",
+      "filename": "ddb-rit-core-009__art-v3.png",
+      "version": 3,
+      "rawSha256": "10ee617cc5a193d7a602680af96d6570e7e88afdafc544ee5b985f3d6951675b",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "five-repair-rechecks",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:34:38.002Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Corrected prop-only assembly has coherent lectern hinge, funnel/ramp and receiving tray; no humanoid anatomy remains."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Unwanted full Form from held v2 is replaced by one blue guard sheet/panel with an integral folded corner. Layered teal/ivory/rust/navy paper construction retained; no face or limbs."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clear actual air outside lectern, ramp and tray on both themes; shadows remain within physical construction, no figure-shaped residue."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Entire open lectern, blue sheet in transit, ramp edges and lower tray complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Single physical guard sheet restores requested prop-only scene; muted paper palette/relief readable on light and dark without text or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-009__art-v3--10ee617cc5a1-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-009__art-v3--10ee617cc5a1-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-009__art-v3--10ee617cc5a1-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 924082,
+        "partialAlphaPixels": 647311,
+        "alphaBBox": [
+          41,
+          22,
+          1368,
+          1055
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "file": "redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+      "filename": "ddb-rit-core-012__art-v3.png",
+      "version": 3,
+      "rawSha256": "0e75286b158af263b42ea5a02513e0ac015b89aa6c92595ba25db64e2fd15b2a",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "five-repair-rechecks",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:34:38.002Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Geometric fist retains coherent curled block fingers, opposed thumb and straight sleeve/wrist; ruler and folded scan-sheet joins intact."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Anonymous ivory/gray paper fist, muted cuff, translucent folded scan sheet and physical ruler remain consistent with Form/prop material; no face or toy/plastic conversion."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Corrected v3 native outer-edge crop has clean actual dark air beyond the physical scan-sheet rim. Broad smoky exterior bloom around sheet/fist from held v2 is removed; intentional material/translucency remains inside borders."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full scan-sheet perimeter, ruler, fist and cuff complete with clear margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Tight physical edges and local layer shadows read cleanly on both themes; no atmospheric field, lettering or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-012__art-v3--0e75286b158a-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-012__art-v3--0e75286b158a-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-012__art-v3--0e75286b158a-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+          "rawSha256": "0e75286b158af263b42ea5a02513e0ac015b89aa6c92595ba25db64e2fd15b2a",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1448,
+              1086
+            ],
+            "alphaExtrema": [
+              0,
+              255
+            ],
+            "zeroAlphaPixels": 747746,
+            "partialAlphaPixels": 823773,
+            "alphaBBox": [
+              0,
+              17,
+              1421,
+              1070
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/RIT012-v3-outer-alpha--0e75286b158a-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/RIT012-v3-outer-alpha--0e75286b158a-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/RIT012-v3-outer-alpha--0e75286b158a-detail-pair.png"
+          },
+          "crop": [
+            80,
+            170,
+            430,
+            450
+          ],
+          "renderedAt": "2026-12-07T21:34:37.719171+00:00"
+        }
+      ],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 747746,
+        "partialAlphaPixels": 823773,
+        "alphaBBox": [
+          0,
+          17,
+          1421,
+          1070
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    }
+  ],
+  "pendingIds": [],
+  "latestSavedVersionSnapshotAt": "2026-12-07T21:40:57.018278+00:00",
+  "rawHashesUnchanged": true,
+  "nativeLightDarkProofsVerified": true
+}

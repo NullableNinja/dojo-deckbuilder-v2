@@ -1,0 +1,809 @@
+{
+  "status": "Planned; pilot generation next",
+  "generated": 0,
+  "target": 100,
+  "pilotTarget": 12,
+  "reviewStatus": "Pending independent review",
+  "entries": [
+    {
+      "id": "ILL-ALICE--palm-heel-high",
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-ALICE--elbow-horizontal",
+      "actor": "alice",
+      "pose": "elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-ALICE--knee-strike",
+      "actor": "alice",
+      "pose": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-ALICE--hammerfist-down",
+      "actor": "alice",
+      "pose": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--backfist-outward",
+      "actor": "alice",
+      "pose": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--hook-body",
+      "actor": "alice",
+      "pose": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--knifehand-out",
+      "actor": "alice",
+      "pose": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--double-palm-push",
+      "actor": "alice",
+      "pose": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--elbow-rising",
+      "actor": "alice",
+      "pose": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--elbow-rear",
+      "actor": "alice",
+      "pose": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--roundhouse-mid",
+      "actor": "alice",
+      "pose": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--back-kick",
+      "actor": "alice",
+      "pose": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--back-kick-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--shin-check",
+      "actor": "alice",
+      "pose": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--heel-drop",
+      "actor": "alice",
+      "pose": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--heel-drop-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--side-kick-chamber",
+      "actor": "alice",
+      "pose": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--side-kick-chamber-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--parry-outside",
+      "actor": "alice",
+      "pose": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--parry-inside",
+      "actor": "alice",
+      "pose": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--duck-weave",
+      "actor": "alice",
+      "pose": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--duck-weave-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--sidestep-guard",
+      "actor": "alice",
+      "pose": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--pivot-rear-guard",
+      "actor": "alice",
+      "pose": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--pivot-rear-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--shoulder-check",
+      "actor": "alice",
+      "pose": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shoulder-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--roll-tuck",
+      "actor": "alice",
+      "pose": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--seated-guard",
+      "actor": "alice",
+      "pose": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--seated-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--standing-salute",
+      "actor": "alice",
+      "pose": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-ALICE--hands-on-hips",
+      "actor": "alice",
+      "pose": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hands-on-hips-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--palm-heel-high",
+      "actor": "bob",
+      "pose": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "actor": "bob",
+      "pose": "elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-BOB--knee-strike",
+      "actor": "bob",
+      "pose": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-BOB--hammerfist-down",
+      "actor": "bob",
+      "pose": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--backfist-outward",
+      "actor": "bob",
+      "pose": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--hook-body",
+      "actor": "bob",
+      "pose": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--knifehand-out",
+      "actor": "bob",
+      "pose": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--double-palm-push",
+      "actor": "bob",
+      "pose": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--elbow-rising",
+      "actor": "bob",
+      "pose": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--elbow-rear",
+      "actor": "bob",
+      "pose": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--roundhouse-mid",
+      "actor": "bob",
+      "pose": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roundhouse-mid-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--back-kick",
+      "actor": "bob",
+      "pose": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--shin-check",
+      "actor": "bob",
+      "pose": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--heel-drop",
+      "actor": "bob",
+      "pose": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--side-kick-chamber",
+      "actor": "bob",
+      "pose": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--side-kick-chamber-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--parry-outside",
+      "actor": "bob",
+      "pose": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--parry-inside",
+      "actor": "bob",
+      "pose": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--duck-weave",
+      "actor": "bob",
+      "pose": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--sidestep-guard",
+      "actor": "bob",
+      "pose": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--sidestep-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--pivot-rear-guard",
+      "actor": "bob",
+      "pose": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--pivot-rear-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--shoulder-check",
+      "actor": "bob",
+      "pose": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--roll-tuck",
+      "actor": "bob",
+      "pose": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--seated-guard",
+      "actor": "bob",
+      "pose": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--standing-salute",
+      "actor": "bob",
+      "pose": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--standing-salute-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-BOB--hands-on-hips",
+      "actor": "bob",
+      "pose": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hands-on-hips-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--palm-heel-high",
+      "actor": "form",
+      "pose": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-FORM--elbow-horizontal",
+      "actor": "form",
+      "pose": "elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-FORM--knee-strike",
+      "actor": "form",
+      "pose": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-FORM--hammerfist-down",
+      "actor": "form",
+      "pose": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--backfist-outward",
+      "actor": "form",
+      "pose": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--hook-body",
+      "actor": "form",
+      "pose": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--knifehand-out",
+      "actor": "form",
+      "pose": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knifehand-out-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--double-palm-push",
+      "actor": "form",
+      "pose": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/form--double-palm-push-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--elbow-rising",
+      "actor": "form",
+      "pose": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--elbow-rear",
+      "actor": "form",
+      "pose": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--roundhouse-mid",
+      "actor": "form",
+      "pose": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roundhouse-mid-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--back-kick",
+      "actor": "form",
+      "pose": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--shin-check",
+      "actor": "form",
+      "pose": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shin-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--heel-drop",
+      "actor": "form",
+      "pose": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/form--heel-drop-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--side-kick-chamber",
+      "actor": "form",
+      "pose": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/form--side-kick-chamber-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--parry-outside",
+      "actor": "form",
+      "pose": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-outside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--parry-inside",
+      "actor": "form",
+      "pose": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-inside-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--duck-weave",
+      "actor": "form",
+      "pose": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/form--duck-weave-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--sidestep-guard",
+      "actor": "form",
+      "pose": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--sidestep-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--pivot-rear-guard",
+      "actor": "form",
+      "pose": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--shoulder-check",
+      "actor": "form",
+      "pose": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--roll-tuck",
+      "actor": "form",
+      "pose": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--seated-guard",
+      "actor": "form",
+      "pose": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--standing-salute",
+      "actor": "form",
+      "pose": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-FORM--hands-on-hips",
+      "actor": "form",
+      "pose": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--torsion-quarter",
+      "actor": "dummy",
+      "pose": "torsion-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-DUMMY--accordion-extended",
+      "actor": "dummy",
+      "pose": "accordion-extended",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-DUMMY--lateral-shear",
+      "actor": "dummy",
+      "pose": "lateral-shear",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+      "status": "Pilot queued",
+      "pilot": true
+    },
+    {
+      "id": "ILL-DUMMY--uniform-squash",
+      "actor": "dummy",
+      "pose": "uniform-squash",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--upper-zigzag",
+      "actor": "dummy",
+      "pose": "upper-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--lower-zigzag",
+      "actor": "dummy",
+      "pose": "lower-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--head-nod",
+      "actor": "dummy",
+      "pose": "head-nod",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--head-roll-tilt",
+      "actor": "dummy",
+      "pose": "head-roll-tilt",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--head-corner-buckle",
+      "actor": "dummy",
+      "pose": "head-corner-buckle",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--head-sheets-fan",
+      "actor": "dummy",
+      "pose": "head-sheets-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--torso-corkscrew",
+      "actor": "dummy",
+      "pose": "torso-corkscrew",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--torso-v-fold",
+      "actor": "dummy",
+      "pose": "torso-v-fold",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--base-corner-rock",
+      "actor": "dummy",
+      "pose": "base-corner-rock",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--rebound-overshoot",
+      "actor": "dummy",
+      "pose": "rebound-overshoot",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-up",
+      "actor": "dummy",
+      "pose": "fallen-face-up",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-up-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-down-quarter",
+      "actor": "dummy",
+      "pose": "fallen-face-down-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--diagonal-tip",
+      "actor": "dummy",
+      "pose": "diagonal-tip",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--fold-over-base",
+      "actor": "dummy",
+      "pose": "fold-over-base",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fold-over-base-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--hourglass-pleats",
+      "actor": "dummy",
+      "pose": "hourglass-pleats",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--hourglass-pleats-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--lower-pleat-fan",
+      "actor": "dummy",
+      "pose": "lower-pleat-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--upper-pleat-slump",
+      "actor": "dummy",
+      "pose": "upper-pleat-slump",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-pleat-slump-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--folded-flat-sprawl",
+      "actor": "dummy",
+      "pose": "folded-flat-sprawl",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--recovery-accordion-push",
+      "actor": "dummy",
+      "pose": "recovery-accordion-push",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--split-compression",
+      "actor": "dummy",
+      "pose": "split-compression",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    },
+    {
+      "id": "ILL-DUMMY--edge-on-recoil",
+      "actor": "dummy",
+      "pose": "edge-on-recoil",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
+      "status": "Gated until first3-per-actor review",
+      "pilot": false
+    }
+  ]
+}

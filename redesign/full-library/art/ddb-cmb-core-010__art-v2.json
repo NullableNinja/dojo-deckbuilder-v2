@@ -1,0 +1,46 @@
+{
+  "catalogId": "DDB-CMB-CORE-010",
+  "modelId": "PF-M010",
+  "name": "Catch and Release Program",
+  "artMode": "scene",
+  "artBrief": "Alice catches Bob's padded training kick with a soft open folder, follows with a short counter palm, and neatly unhooks one oversized office lanyard accessory into Bob's free hand. Bob keeps his helmet and weapon untouched. One readable catch-and-return arc, felt safety pads, warm paper shadows, no letters or frame.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-010__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nBOB CONSISTENCY OVERRIDE: Image1 old approved Margin Cutter and image2 confirmed Swivel-Chair card scene are PRIMARY and DOMINANT. Match those old scenes' angular cheek/jaw, swept chestnut hair silhouette, broad adult chest/shoulders and head/body scale, natural hands/forearms, faceted layered rust-red gi folds, ivory belt, navy trousers, restrained matte paper skin and felt grain. White sclera and brown irises, restrained expression. Do not reinterpret Bob as round-faced toy, puffed doll, chibi or glossy plastic. Bob master is SUPPORTING ONLY, must not override old scenes. Do not inherit any other people from scene references unless listed in authored cast.\nALICE: Match supporting master identity: adult warm-brown-skinned woman, high curly dark puff, white-and-brown-iris eyes, ivory gi, slate-teal sleeves/trousers, rust sash, dark shoes, restrained expression; adult head/body and natural hands.\n\nAUTHORED BRIEF: Alice catches Bob's padded training kick with a soft open folder, follows with a short counter palm, and neatly unhooks one oversized office lanyard accessory into Bob's free hand. Bob keeps his helmet and weapon untouched. One readable catch-and-return arc, felt safety pads, warm paper shadows, no letters or frame.\nCOMPOSITION: Exactly two distinct mini-scenes containing Alice and Bob: safe folder catch of padded training kick; counter palm and return of one lanyard into Bob's free hand. Bob's simple helmet and sheathed paper baton remain untouched.\nOnly authored cast: ILL-ALICE, ILL-BOB. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-3f9ef97a-53ac-43c0-8c43-27757e7f4b4e.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/bob-master-v1.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:07:08.674Z",
+  "inspection": "Pass: Independent visual review. Two separate Alice/Bob pairs have continuous limbs; caught leg remains anatomically attached, both Alice folder grips believable. Native Bob lanyard grip shows four curled fingers with correctly placed thumb; separate opposing Alice grip. Bob compared to old002/007 keeps angular cheek/chin, swept forelock beneath helmet, broad adult body and faceted rust gi. Alice old001 puff/eyes/skin/costume retained; both use paper material. No diffuse field between actors, lanyard loops, helmet cutouts or arrows; both backgrounds clear. Complete paired actors, helmets, hands, weapons, lanyard and feet; no clipping. Rust/teal/navy/ivory surfaces and local shadows retain readable separation on both backgrounds.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-010__art-v2--33edd8283c9b-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-010",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

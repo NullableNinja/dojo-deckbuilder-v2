@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-033",
+  "name": "Personal Space Violation",
+  "category": "Learned Combo",
+  "artBrief": "Alice makes one padded close-range elbow, then backs behind a miniature personal-space rug and smooths her sleeve. Her remaining attack envelopes stay shut. Approved cast, slate-teal/brick-red, no lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-033__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu card artwork: Personal Space Violation. Alice makes one padded close-range elbow, then backs behind a miniature personal-space rug and smooths her sleeve. Her remaining attack envelopes stay shut. Approved cast, slate-teal/brick-red, no lettering. Use only the indicated illustration actors ILL-ALICE, ILL-BOB. Supplied masters lock identity/costume/proportion; action anchor locks materials only, do not copy its props. Dummy, if present, has two ROUND punched eyes and one bent red strip mouth; it has no limbs. Each human has exactly two arms, two hands, two legs; all exposed hands have a credible thumb plus four fingers or clearly occluded natural grip, connected aligned wrist, no twisted palm. Keep the scene a single readable moment. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e9fb34fa-bb77-47bb-ae98-06261f234242.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

@@ -1,0 +1,359 @@
+[
+  {
+    "catalogId": "DDB-WPN-CORE-003",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Dispenser has faceted teal planes, thick paper target tabs and restrained brass tacks; trajectory is a bounded paper strip.",
+    "alpha": "Clear exterior and open lever/target gaps on both composites; shadows remain close to props.",
+    "framing": "Entire dispenser, raised lever, pinned target and open drawer fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-004",
+    "anatomy": "Props only; padded glove is standalone equipment.",
+    "styleAndCast": "Tactile trays/ruler/glove directly match approved material reference; translucent ruler is bounded to the physical prop.",
+    "alpha": "Clean exterior and tray openings; no cloud or stage.",
+    "framing": "Complete ruler, both trays and glove are visible."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-005",
+    "anatomy": "Faceted anonymous-paper fist is continuous with forearm; thumb opposes folded knuckles and ring grip remains plausible.",
+    "styleAndCast": "Ivory paper hand, brass rings and rust folder retain angular card construction; no cast face present.",
+    "alpha": "Clear ring/arm gaps and clean exterior on both backgrounds; local shadows only.",
+    "framing": "Intentional sleeve entry at left; fist, three rings, folder, tray and small stack are complete."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-006",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Thick curled paper mug/chip and layered teal/rust padded target use restrained tactile materials.",
+    "alpha": "Mug handle opening exposes each real background; exterior remains clear.",
+    "framing": "Full mug, chip, pad feet and functional tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-007",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Badge reel, curved cord, physical translucent sleeve, envelope and trays have believable layered thickness.",
+    "alpha": "No haze outside badge or cord; transparency is confined to physical sleeve and shadows are localized.",
+    "framing": "Complete reel clip, cord, badge, envelope and both empty trays fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-008",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Scissor handles/blades, crumpled gray form and rust check sheets retain cut-card thickness and restrained texture.",
+    "alpha": "Handle apertures and open blade gap expose each background; exterior is clean.",
+    "framing": "All scissor tips, handles, wastebasket and both physical forms fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-009",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Queue ribbon follows a continuous woven-card curve around physical pads and posts; faceted muted materials.",
+    "alpha": "Clean exterior and belt gaps; localized shadows beneath posts and pads.",
+    "framing": "Native detail confirms the very close left post base retains its complete circular rim; all remaining props fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-010",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Paper target dents inward at mallet contact; head, wrapped grip and layered card stand preserve tactile depth.",
+    "alpha": "Clear exterior on light/dark, including under mallet; no pale haze around dent.",
+    "framing": "Full target, mallet, stand legs and small feed tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-011",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Selected corrected queue pole has telescoping card cylinders, bounded functional base and paper chute; no broad extra stage.",
+    "alpha": "Clear exterior/chute gaps and local shadows only.",
+    "framing": "Whole top cap, pole base, separate grip and output stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-012",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Wrapped ivory/navy saber handle, faceted brass blade and paper target/sorter match object materials.",
+    "alpha": "Open background around blade and sorter is clear; small local contact shading.",
+    "framing": "Entire saber, two upright envelopes, output envelope and target sheet remain visible."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-013",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Remover jaw, brass spring/staple and curled ivory collar read as thick layered paper with restrained felt grips.",
+    "alpha": "Jaw/collar openings show true backgrounds; no external smoke or floor.",
+    "framing": "Complete handles, jaw tips, collar and loose paper curl fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-014",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Continuous faceted mop shaft and curled paper strands retain tactile geometry; teal spill is a bounded physical shape.",
+    "alpha": "Clear exterior and shaft gaps; spill has crisp contained edges rather than cloudy alpha.",
+    "framing": "Full top ring/ribbons, mop strands, target and feed tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-015",
+    "anatomy": "Two anonymous paper hands connect naturally to cuffed forearms and grip one continuous shaft; hidden thumbs are plausibly behind handle.",
+    "styleAndCast": "Angular dragon-gavel head, folded sleeves, navy shaft and tactile clock/stack match paper language.",
+    "alpha": "Clear space around raised gavel and between arms; local object shadows only.",
+    "framing": "Gavel head, shaft ends and lower props complete; forearms enter intentionally through upper edges."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-016",
+    "anatomy": "Both paper hands connect to forearms; wrapped fingers oppose hidden thumbs plausibly around the collar.",
+    "styleAndCast": "Selected correction has faceted telescoping leg and bounded tray props without a broad display platform.",
+    "alpha": "Clear real exterior, including under weapon; no haze or extra stage.",
+    "framing": "Complete weapon tip, collar and both trays; intentional cropped sleeve entries."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-017",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Continuous navy shovel shaft, rust wraps and thick blue/gray sheets retain angular tactile card depth.",
+    "alpha": "Clean exterior and open space beside shaft; local tray and card overlap shadows.",
+    "framing": "Entire long handle, shovel/tray and separate output stack remain contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-018",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Felt brick is a bounded material prop in an angular ivory wrapper/tray; rust strap and folded paper retain depth.",
+    "alpha": "Actual exterior and wrapper gaps are clear; translucency is confined to thin physical flaps.",
+    "framing": "Full wrapper wings, brick and under-sliding sheet fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-019",
+    "anatomy": "Both anonymous paper hands have continuous neutral cuff connections; thumb opposition and partially hidden fingers support markers/ruler credibly.",
+    "styleAndCast": "Layered paper hands and muted markers match the accepted material anchor; restrained paper/felt depth.",
+    "alpha": "Clean exterior around hands and ruler; physical target sleeve remains bounded.",
+    "framing": "Complete paired markers, ruler, target and feed tray fit; forearm entries intentionally cropped."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-020",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Foam sword is built from layered navy/teal card planes; ivory guard and rust wrap preserve tactile geometry.",
+    "alpha": "Clear exterior and space between falling disks; bounded translucent folded prop is not haze.",
+    "framing": "Full sword, target pad, disk tray and folded side prop fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-021",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
+    "alpha": "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
+    "framing": "Both outlet blocks, loops, connecting cord and central sheet are complete.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Broad gray smoky alpha contamination visible above/around upper power strip and in negative space inside cord; native composite confirms rendered haze.",
+        "repair": "Reference-preserving alpha/background correction only; retain both outlet blocks, cord, loops, paper sheet and all local material/contact shadows."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-022",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Radial ivory paper pleats and navy ribs have crisp physical layering; integrated folder and teal slip retain muted palette.",
+    "alpha": "Actual exterior and rib gaps are clear; local support/pivot shadows only.",
+    "framing": "Full fan arc, side ribs, two small supports and lower stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-023",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Nested folding chairs have distinct card frames, restrained navy cushions and physical brass hinges.",
+    "alpha": "Clean open frame gaps and exterior; shadows remain localized to small tray/loose prop.",
+    "framing": "Complete folded chair feet, top grip, loose pad and tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-024",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Long folded-sign shaft, thin curling ribbon and separate textured strip are bounded physical card props; no shared decorative stage.",
+    "alpha": "Actual exterior/ribbon gaps are clean with small object contact shadows.",
+    "framing": "Entire long shaft, ribbon ends, two signs and A-frame support fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-025",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Angular frosted paper wrapper, curled tortilla layers and faceted filling stay tactile; arrow and envelopes match approved paper language.",
+    "alpha": "No pale cloud beyond wrapper/frost; exterior is clean on both composites.",
+    "framing": "Full burrito, functional plate, two envelopes and bent arrow are contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-026",
+    "anatomy": "No human limb; giant foam finger is an explicitly hollow equipment prop with index extension, curled finger forms and opposed thumb.",
+    "styleAndCast": "Bounded teal padded prop, thick rust cuff and angular tray/easel preserve material depth.",
+    "alpha": "Clean exterior; dark shadows follow physical props closely rather than forming haze.",
+    "framing": "Entire pointing tip, hollow cuff, easel and output tray/sheet fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-027",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Gladius has thick ivory blade, faceted teal guard and navy wrap; folders/trays preserve paper layering.",
+    "alpha": "Actual exterior is clear; hard local offset shadows remain attached to each physical prop.",
+    "framing": "Full blade tip, pommel, tray and both envelopes remain visible."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-028",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Wood-grain spoon is an explicit wooden prop surrounded by angular card trays, folded crumples and bounded teal chute.",
+    "alpha": "Actual exterior and chute interior stay clear; no broad ground/cloud.",
+    "framing": "Complete spoon handle, bowl, both trays, target and connecting chute fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-029",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Hatchet has faceted navy handle, layered rust/ivory head and angular teal target board.",
+    "alpha": "Clean real backgrounds around handle and small disk tray; contact shadows are local.",
+    "framing": "Full blade/hook, handle tip, board and separate tray are contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-030",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Paired coat-hook blades have layered ivory shapes, brass pivots and wrapped navy grips; folder/tray remain thick card.",
+    "alpha": "Exterior and handle gaps are clear on both composites.",
+    "framing": "Both sword grips and hooks, full folder tray and card stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-031",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Foil has faceted brass blade, wrapped navy handle and bounded paper ribbon; envelope and folded teal packet retain crisp layers.",
+    "alpha": "Native crop shows the soft shadow closely following ribbon underside; free negative space stays clear rather than mottled/cloudy.",
+    "framing": "Full ribbon loop, foil tip/handle, envelope and stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-032",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Marker staff uses faceted ivory cylinders and layered wraps; ribbon and ink drop are bounded paper/felt shapes.",
+    "alpha": "Actual backgrounds are clear between ribbon loops; diagonal staff shadow is localized to the object, not a filled stage.",
+    "framing": "Complete cap, nib, drop, ribbon and tray/packet fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-033",
+    "anatomy": "Two paper hands connect neutrally to sleeve cuffs; wrapped/overlapping digits credibly hold paired rollers and ruler.",
+    "styleAndCast": "Faceted ivory hands, small brass roller axles and angular blue folder/chute preserve anonymous paper-vignette construction.",
+    "alpha": "Clean exterior and gaps around rollers/ruler; shadows confined to physical props.",
+    "framing": "Both rollers, ruler, folder and trays complete; intentional sleeve entries."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-034",
+    "anatomy": "Anonymous form has two connected arms, plausible tool/stack mitten grips and continuous stance.",
+    "styleAndCast": "Blank oval head, faceted gi and layered ivory stack preserve cast; brass sickle and small arrow read as card props.",
+    "alpha": "Actual limb gaps and space around breath strips/stack stay clear; no haze.",
+    "framing": "Whole form, hook, stack and hinged tray are contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-035",
+    "anatomy": "Both hands join cuffed forearms naturally; thumbs and partially occluded fingers oppose across plank grips without reversed wrists.",
+    "styleAndCast": "Wood-grain plank is explicit material, framed by angular paper sleeves, navy wraps and brass/rust brackets.",
+    "alpha": "Clean background between hands and around plank; no broad ground or cloud.",
+    "framing": "Complete plank ends/brackets and small paper/envelope cue fit; forearm entry crops intentional."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-036",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Cutter housing, curved brass hook and lifted rust strap use thick layered paper with crisp folds.",
+    "alpha": "Open loop under raised strap and exterior remain clear; local package/tool shadows only.",
+    "framing": "Full handle, hook, raised strap and folded package fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-037",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Katana and scabbard have faceted card edges, wrapped navy handle and thick folded rust folder beneath; physical folder is not an added felt stage.",
+    "alpha": "Exterior of bounded folder and open scabbard mouth are clean on both backgrounds.",
+    "framing": "Whole sword tip, handle, scabbard ends and folder corners are contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-038",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Scissors have faceted ivory blades and navy handles; cut teal ribbon and package remain physical folded card.",
+    "alpha": "Handle holes and open blade/ribbon gaps show clean actual backgrounds.",
+    "framing": "Complete scissors, package, cut ribbon and output tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-039",
+    "anatomy": "Props only; glove is hollow protective equipment.",
+    "styleAndCast": "Faceted kubotan, layered ivory loop and card target match palette/materials; rust glove matches accepted equipment anchor.",
+    "alpha": "Clean exterior and ring hole; no haze around raised teal strip.",
+    "framing": "Native detail confirms complete rounded glove fingers despite narrow right margin; all weapon/target/tray props fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-040",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Faceted pin case, three brass pushpins and thick taped paper target keep tactile card depth.",
+    "alpha": "Clear exterior and gaps between pins; navy receiving vessel is a bounded physical prop.",
+    "framing": "Whole open case lid, target stand, all pins and receiving vessel fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-041",
+    "anatomy": "Main form has two connected arms and a coherent stance; two mitten grips align with control bar. Separate cuffed practice-paddle vignette is not a third arm attached to form.",
+    "styleAndCast": "Blank oval face, angular gi, continuous cord and muted paper/felt props retain cast/material construction.",
+    "alpha": "Clear exterior and cord/limb gaps; small foot and suspended-weight shadows remain localized.",
+    "framing": "Complete main figure, paddle vignette, barrier, weight and stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-042",
+    "anatomy": "Props only; empty chair contains no actor.",
+    "styleAndCast": "Wrapped stick, brass clip, folded rust envelope and angular chair/tray retain tactile paper depth.",
+    "alpha": "Chair openings and ribbon gaps expose each actual background; no cloud or stage.",
+    "framing": "Full stick ends, chair feet, ribbon and output tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-043",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Continuous hooked tonfa shape, wrapped navy grip and angular package/trays maintain thick card construction.",
+    "alpha": "Actual exterior and spaces between stacked props remain clear; local shadows follow props.",
+    "framing": "Full weapon, red tray, package, blue form and card stack fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-044",
+    "anatomy": "Two paper hands connect naturally to cuffed forearms; thumbs oppose visible/occluded fingers around one continuous shaft with neutral wrists.",
+    "styleAndCast": "Faceted shaft, layered sleeves and card exhibits retain muted paper language.",
+    "alpha": "Clean gaps around grip and blade; no cloudy background.",
+    "framing": "Whole polearm ends, exhibit, two disks and struck stack fit; sleeve entries intentional."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-045",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Coiled cord comprises repeated thick paper curls; navy handsets and folded rust/ivory sheets preserve tactile depth.",
+    "alpha": "Open coil gaps and exterior show true backgrounds; no broad haze.",
+    "framing": "Both handset ends, complete cord loop and sheet/tray props fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-046",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Faceted orange puncher, charred-edged physical holes and layered blue/ivory forms retain angular tactile materials.",
+    "alpha": "Punched holes are genuinely open to both backgrounds; exterior remains clean.",
+    "framing": "Entire puncher lever, forms, tray and separate brass disk fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-047",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Pencil has faceted navy barrel, small brass clip and bounded refill vial; paper target/stack and teal folded packet retain depth.",
+    "alpha": "Actual exterior is clean around nib/drop and vial; local contact shadows only.",
+    "framing": "Full pencil ends, hanging vial, folder, stack and target are contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-048",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Curved teal noodle is a bounded foam/felt prop, meeting a sharply folded paper impact target; muted card supports/tray preserve style.",
+    "alpha": "Noodle lumen and surrounding negatives show true backgrounds; localized target/tray shadows only.",
+    "framing": "Complete noodle curve and opening, target legs, blue exhibit and rust tray fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-049",
+    "anatomy": "Anonymous form's two arms connect and support one continuous pointer; stance and wrist alignment remain plausible.",
+    "styleAndCast": "Blank oval face, angular gi and paper breath strips preserve cast; bounded physical clear target sleeve and brass pointer retain depth.",
+    "alpha": "Clear exterior and limb gaps; transparent film/highlight confined to real target sleeve.",
+    "framing": "Full actor, pointer tip/beam, target legs and disks remain contained."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-050",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Selected corrected sai has one attached spindle assembly and an empty discarded base socket; textured paper cards and pad retain material language.",
+    "alpha": "Native crop shows shadows localized beneath floating sheets and stack; exterior free space is clear, without broad mottled smoke.",
+    "framing": "Full target, sai, empty base tray and lower paper stack are visible."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-051",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Rolled ivory paper, navy band, layered octagonal target and brass disk have tactile cut edges and restrained felt.",
+    "alpha": "Actual exterior around target/roll is clean; short object-contact shadows only.",
+    "framing": "Entire target corners, roll ends, envelope cue and disk fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-052",
+    "anatomy": "Both paper hands connect neutrally to cuffs; fingers wrap cable/plug with opposed thumbs and plausible hidden digits.",
+    "styleAndCast": "Continuous navy cord, faceted ivory USB plug and layered paper hands/trays preserve approved paper-vignette style.",
+    "alpha": "Actual cable loops and exterior are clear; bounded teal strip/spill remains a physical prop.",
+    "framing": "Whole cord/plug, paper drip display and output tray fit; sleeve entries intentional."
+  }
+]

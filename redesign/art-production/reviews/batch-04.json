@@ -1,0 +1,2930 @@
+{
+  "batch": "04",
+  "role": "Independent visual review only",
+  "reviewedAt": "2026-12-07T21:22:02.148445+00:00",
+  "snapshotAt": "2026-12-07T21:16:10.001566+00:00",
+  "scope": "Exact current-selected existing raw/hash versions at batch snapshot; reports/proofs/ledger only. No pixels, sidecars, global manifests, card data, mechanics, engine, layout or Git state altered.",
+  "method": {
+    "selection": "Current selected raw/hash pending queue only. Full existing-art scope restored across ATK/DEF/DEQ/GEA/KAT/STA/WPN and CMB001. New candidates and repair snapshots owned by Pauli/reviewer03 excluded from selection. Original416 queue archived. Unique raw hashes; human scenes first. Bob-containing/mixed scenes deferred under user gate.",
+    "composites": "Pillow RGBA alpha_composite over #f4f0e6 and #16232d; noncreative contain/downsample and optional native crops. Every selected composite opened for manual inspection.",
+    "alpha": "RGB beneath alpha zero is invisible, never grounds for a hold. Actual visible haze/fringe/background is distinct from localized overlap/contact shadows.",
+    "references": "Old approved Bob card scenes attacks/art/002-art-v1.png and full-library/art/ddb-atk-core-007__art-v3.png are PRIMARY; Bob master supporting only. Alice, anonymous-form and paper-dummy masters plus accepted WPN004v2 materials. Bob-containing scenes deferred under user gate.",
+    "readiness": "Informational only; visually passing legacy art receives no request to regenerate because mechanics/acceptance identity changed.",
+    "integrity": "Every selected raw hash checked again unchanged when saving this report."
+  },
+  "counts": {
+    "reviewed": 50,
+    "visualPass": 47,
+    "visualHold": 3,
+    "selectionReadiness": {
+      "informational-unregistered-legacy-selection": 8,
+      "current-registered-selection": 42
+    }
+  },
+  "flaggedCatalogIds": [
+    "DDB-CMB-CORE-001",
+    "DDB-DEQ-CORE-016",
+    "DDB-WPN-CORE-002"
+  ],
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-024",
+      "name": "Revolving-Door Crescent",
+      "selectedFile": "redesign/attacks/art/024-art-v1.png",
+      "sha256": "883021ac74464ac6363dec14fda24e307df2f4a96354e11edd1b3797481ee753",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1439,
+          1086
+        ],
+        "zeroAlphaPixels": 746168,
+        "partialAlphaPixels": 825006
+      },
+      "queueIndexAtStart": 0,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/01-DDB-ATK-CORE-024.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "aa24c7c598466321a86aede3a1c9915f4e0fa91064769cc5ae148f7e483c595a",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Anonymous form's raised kick, supporting leg and both elbow joints are continuous; mitten hands match the form master.",
+        "styleAndCast": "Blank oval face, gray faceted gi and round-eyed dummy preserve cast construction; revolving door is layered card.",
+        "alpha": "Both real composites are clear between door, kick arc and target; only small foot/base contact shadows.",
+        "framing": "Complete form, curved ribbons, door and target with visible outer margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-058",
+      "name": "Letterhead Swan Kick",
+      "selectedFile": "redesign/attacks/art/058-art-v1.png",
+      "sha256": "b11ba67a3f201870b42f246e516373498b45bbce3e4b48e0c9bc78067254b714",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 954210,
+        "partialAlphaPixels": 616507
+      },
+      "queueIndexAtStart": 14,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/02-DDB-ATK-CORE-058.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "ea423854449801239bf722cea179742d7998b820ed0892e1206699ebba71ab0a",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "One standing leg and one raised leg join naturally to the form; lifted and forward arms remain connected.",
+        "styleAndCast": "Featureless form and punched-eye/bent-strip dummy match masters; long ribbon has real cut-paper thickness.",
+        "alpha": "Ribbon interior and outside silhouette reveal the intended backgrounds; shadows stay beneath feet, ribbon tip and stand.",
+        "framing": "Full ribbon arc and all extremities are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-062",
+      "name": "Three-Gate Tour",
+      "selectedFile": "redesign/attacks/art/062-art-v1.png",
+      "sha256": "0c8b91def6b9e17de0e3e8b774df731498f22ba37f839e22062119932832e7ef",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 918008,
+        "partialAlphaPixels": 652556
+      },
+      "queueIndexAtStart": 16,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/03-DDB-ATK-CORE-062.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "c4212d87c0dd86d067cec54e79c7b2c96b042529611a576f073a216d88f2797a",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Form has two continuous arms and two legs; mitten hands and exposed rust hinge joints are intentional.",
+        "styleAndCast": "Three layered rust/teal gates and blank-faced form retain angular paper construction and muted palette.",
+        "alpha": "Open gate windows, limb gaps and exterior are clear on both composites; short base shadows are localized.",
+        "framing": "All three gates, kick, wastebasket and loose-paper cue fit inside the frame."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-066",
+      "name": "Three-Copy Round Kick",
+      "selectedFile": "redesign/attacks/art/066-art-v1.png",
+      "sha256": "ab22ceea0cfdccf36e3b25fe7b446fc6b22d2f6294c0e77edf62fab1a7453b4e",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 431485,
+        "partialAlphaPixels": 1140415
+      },
+      "queueIndexAtStart": 18,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/04-DDB-ATK-CORE-066.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "da8771312587f60de51ba65561e0d0e2b1333f63af44e3f02c2bd4aafe2e7124",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Main form's round kick and guard pose are connected; miniature copy figures preserve the same joint construction.",
+        "styleAndCast": "All four dummy depictions keep round punched eyes and bent red mouth strips; physical copy sheets explain inset scenes.",
+        "alpha": "Actual backgrounds remain clear around the main figure and between physical copy sheets; no continuous stage or cloud.",
+        "framing": "Three inset sheets and complete main actor/target remain contained; lower sheet has a narrow clear margin."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-071",
+      "name": "Caster-Wheel Kick",
+      "selectedFile": "redesign/attacks/art/071-art-v1.png",
+      "sha256": "fa9f5bd3a9ee785f98390244b3b91f97195fdc860754fd198c3ba23bfd33eba5",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 575659,
+        "partialAlphaPixels": 996046
+      },
+      "queueIndexAtStart": 22,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/05-DDB-ATK-CORE-071.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "266049525745dbb98e9b8a4c4cbf1677bc5e7e426eb3d296e1551bcdc4e113e0",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "High kicking leg extends from the hip; standing leg and two arms connect cleanly; no human fingers on form.",
+        "styleAndCast": "Blank oval head, paper gi, round-eyed dummy and layered gate/ribbon motifs follow the approved cast/material language.",
+        "alpha": "Dark and light composites are clear between sweeping strips and caster; shadows concentrate at contact points.",
+        "framing": "Raised foot, attention wedges, caster rings and stand are fully visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "name": "Per My Last Elbow",
+      "selectedFile": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "sha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+      "category": "Learned Combo",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 434547,
+        "partialAlphaPixels": 1137608
+      },
+      "queueIndexAtStart": 30,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/06-DDB-CMB-CORE-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "56c48773d27fc5108b04e54e4da12387ede4f7b8d316ed16c39e1741a5188309",
+        "registryModelArtIdentity": null
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "hold",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
+        "styleAndCast": "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
+        "alpha": "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
+        "framing": "All three sequence poses and targets fit; no crop."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "alpha",
+          "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+          "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-CMB-CORE-001-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-004",
+      "name": "Buckler",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-004__art-v3.png",
+      "sha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1081533,
+        "partialAlphaPixels": 490643
+      },
+      "queueIndexAtStart": 84,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/07-DDB-DEQ-CORE-004.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9f8f2208333181c83dd0e327c9bc952a878fc6f45d73dfe9bff2f49acdca8b37",
+        "registryModelArtIdentity": "9f8f2208333181c83dd0e327c9bc952a878fc6f45d73dfe9bff2f49acdca8b37"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Native grip detail shows opposed thumb across strap and four curled fingers with partial overlap; wrist continues neutrally from cuff.",
+        "styleAndCast": "Round buckler uses layered ivory/navy card, brass boss and restrained paper/felt; stylized detached sleeve is an intentional equipment vignette.",
+        "alpha": "Exterior and strap gaps reveal real light/dark backgrounds; only local hand/strap/shield shadows.",
+        "framing": "Full round shield, folded reply form, hand and sleeve remain contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-DEQ-CORE-004-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-005",
+      "name": "Budget Bike Helmet",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-005__art-v2.png",
+      "sha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 676064,
+        "partialAlphaPixels": 896002
+      },
+      "queueIndexAtStart": 85,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/08-DDB-DEQ-CORE-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "6309c7c0201b15a17017b6fa230d8439c36598ea0e70a8fc701550bc1a4c9c32",
+        "registryModelArtIdentity": "6309c7c0201b15a17017b6fa230d8439c36598ea0e70a8fc701550bc1a4c9c32"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy.",
+        "styleAndCast": "Faceted corrugated helmet shell, muted navy straps and physical crumpled paper match approved materials.",
+        "alpha": "Clean exterior and clear strap openings on both composites; no floor/cloud.",
+        "framing": "Helmet shell, complete chin buckle, stack and crumpled strip fit with narrow but clear lower margin."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-006",
+      "name": "Cardboard Chestplate",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-006__art-v2.png",
+      "sha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1418,
+          1086
+        ],
+        "zeroAlphaPixels": 843693,
+        "partialAlphaPixels": 727396
+      },
+      "queueIndexAtStart": 86,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/09-DDB-DEQ-CORE-006.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d70a2ec0595ed5cb5aff0f6be586421d9bf2f198e6051a34c4fdc4deffe64269",
+        "registryModelArtIdentity": "d70a2ec0595ed5cb5aff0f6be586421d9bf2f198e6051a34c4fdc4deffe64269"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; unattached padded glove is equipment, not a severed human hand.",
+        "styleAndCast": "Angular chest card, thick folded side flaps, navy straps and rust glove match material anchor.",
+        "alpha": "Background is transparent around straps and glove; shadows remain at folds/overlaps.",
+        "framing": "Complete chestplate, straps, buckles and glove are visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-011",
+      "name": "Emergency Clipboard",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-011__art-v2.png",
+      "sha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          23,
+          0,
+          1406,
+          1086
+        ],
+        "zeroAlphaPixels": 1144061,
+        "partialAlphaPixels": 427506
+      },
+      "queueIndexAtStart": 87,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/10-DDB-DEQ-CORE-011.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "77db44f6463caf97e80ec15bff7a6f50dc5c9e86692e4a106d6efb7a91d977a9",
+        "registryModelArtIdentity": "77db44f6463caf97e80ec15bff7a6f50dc5c9e86692e4a106d6efb7a91d977a9"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Native hand crop resolves four overlapping long fingers plus opposed thumb, with a continuous neutral cuff/wrist connection.",
+        "styleAndCast": "Physical cut-paper sleeve/hand, brass clip and rust tray retain restrained texture and hard-edged layering.",
+        "alpha": "Actual composites show clear space around reaching hand and airborne form; no haze.",
+        "framing": "Entire hand, complete airborne form and tray/clipboard fit inside frame."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-DEQ-CORE-011-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-013",
+      "name": "Emotional Support Pillow",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-013__art-v2.png",
+      "sha256": "a23335c27469042ff73e32370af76c5c6f5927b3b7df224f4af6f24448edc2e7",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 706329,
+        "partialAlphaPixels": 865950
+      },
+      "queueIndexAtStart": 88,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/11-DDB-DEQ-CORE-013.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ee2cc5b78ddecb15730c4914e8fdaaabfb091cd42d118e601538164b8556d14c",
+        "registryModelArtIdentity": "ee2cc5b78ddecb15730c4914e8fdaaabfb091cd42d118e601538164b8556d14c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Ivory cushion has restrained felt softness, navy folded corners and an angular teal pocket/tray with a blue card.",
+        "alpha": "Real light/dark composites are clean around all corners; soft shading remains inside cushion and pocket.",
+        "framing": "Entire cushion and corner caps are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-015",
+      "name": "Foot Guards",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-015__art-v2.png",
+      "sha256": "883ba61f2a5b988ca94e0e2c53a81e131dfe1f435a014e1ef6cef9e0fce4a511",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 916048,
+        "partialAlphaPixels": 655817
+      },
+      "queueIndexAtStart": 89,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/12-DDB-DEQ-CORE-015.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a9a1e425a697db424f177b3bbb8369e74c229698c2714817490db5c28dc2ceab",
+        "registryModelArtIdentity": "a9a1e425a697db424f177b3bbb8369e74c229698c2714817490db5c28dc2ceab"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Anonymous form's kick, supporting leg, fists and elbow hinges are connected; strapped foot guards wrap feet coherently.",
+        "styleAndCast": "Blank oval head, angular gi and round punched-eye dummy match masters; breath cues are bounded physical paper strips.",
+        "alpha": "Clear space surrounds breath strips, kick and stand; localized shoe/base shadows only.",
+        "framing": "Complete form, guard straps, ribbon and target have outer margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-016",
+      "name": "Forearm Guards",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+      "sha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 727596,
+        "partialAlphaPixels": 844494
+      },
+      "queueIndexAtStart": 90,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/13-DDB-DEQ-CORE-016.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f3c573241294c6799dea2290149deda72b786a28439007a0e982ac133346d45b",
+        "registryModelArtIdentity": "f3c573241294c6799dea2290149deda72b786a28439007a0e982ac133346d45b"
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "hold",
+      "findings": {
+        "anatomy": "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
+        "styleAndCast": "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
+        "alpha": "Open exterior and arrow gaps remain clean on both real composites.",
+        "framing": "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "framing",
+          "finding": "Lower curved rims of both guard openings are sliced at the native bottom edge; equipment lacks transparent breathing room. Native bottom-detail proof preserved separately.",
+          "repair": "Preserve grips, armor and arrow; extend/reframe narrowly to contain the complete lower guard rims with clear transparent margins. Intentional arm entry may remain."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-DEQ-CORE-016-detail.png"
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-018",
+      "name": "Helmet Made of Smaller Helmets",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-018__art-v2.png",
+      "sha256": "7cc67e14df346684c88c727141b8f59519361d16ea41506126f719cb217c6bcb",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 801724,
+        "partialAlphaPixels": 770353
+      },
+      "queueIndexAtStart": 91,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/14-DDB-DEQ-CORE-018.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9eeec61e06d38047dfd497a650229bc09448d1144230d01c64ee4a48d0f41c65",
+        "registryModelArtIdentity": "9eeec61e06d38047dfd497a650229bc09448d1144230d01c64ee4a48d0f41c65"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Nested faceted helmets have corrugated paper edges, layered straps and muted ivory/navy/teal; no plastic-like rendering.",
+        "alpha": "Background shows correctly through lower strap openings; exterior is clear with no stage/haze.",
+        "framing": "Whole helmet cluster, inset small helmet and bottom chin buckle are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-020",
+      "name": "Inspection-Grade Headgear",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-020__art-v2.png",
+      "sha256": "7774fd11dae2d8500b17752b3ac2c19c57bdd386a58a558da62104e4706a0153",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1422,
+          1086
+        ],
+        "zeroAlphaPixels": 657858,
+        "partialAlphaPixels": 913321
+      },
+      "queueIndexAtStart": 92,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/15-DDB-DEQ-CORE-020.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "21b1d6bdc4be55685fc50b06b3655db0a2c0b946063710c74c4162badeafd9ed",
+        "registryModelArtIdentity": "21b1d6bdc4be55685fc50b06b3655db0a2c0b946063710c74c4162badeafd9ed"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Faceted helmet, paper shield visor, small card tray and brass pivots share approved layered tactile materials.",
+        "alpha": "Actual backgrounds remain clean around helmet, stack and straps; visor shading is confined to physical frame.",
+        "framing": "All helmet curves, buckle, visor and tray fit with visible outer margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-021",
+      "name": "Kendo Do",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-021__art-v2.png",
+      "sha256": "98a7513d04e21d40d50ba8e0a7c24870cec7f2fb9c9891d919b5cedb27350a52",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          37,
+          0,
+          1354,
+          1071
+        ],
+        "zeroAlphaPixels": 1293317,
+        "partialAlphaPixels": 278708
+      },
+      "queueIndexAtStart": 93,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/16-DDB-DEQ-CORE-021.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a6d01489aa260dde345f735bc603c81dd89d396df2b0e499e7a15897febb657e",
+        "registryModelArtIdentity": "a6d01489aa260dde345f735bc603c81dd89d396df2b0e499e7a15897febb657e"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Form's two arms and both legs connect naturally; fists are intentional master-style mittens.",
+        "styleAndCast": "Blank oval face, faceted gray gi and navy/brass chest armor retain anonymous-form identity.",
+        "alpha": "Light/dark silhouette is clear; only small local foot/armor overlap shadows.",
+        "framing": "Complete head, feet and armor edge fit inside frame."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-022",
+      "name": "Kendo Men",
+      "selectedFile": "redesign/armor/art/ddb-deq-core-022__art-v2.png",
+      "sha256": "5bf2cb8bab6b1ee9e555aae07d2eb6492c95749b11268a88cffbdfad0a6ab4a0",
+      "category": "Defense Equipment",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1410,
+          1086
+        ],
+        "zeroAlphaPixels": 746130,
+        "partialAlphaPixels": 825334
+      },
+      "queueIndexAtStart": 94,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/17-DDB-DEQ-CORE-022.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "60ad5453d19edce4800b2613c66d5942441379d3f1613645bef5b5d00f60dfa0",
+        "registryModelArtIdentity": "60ad5453d19edce4800b2613c66d5942441379d3f1613645bef5b5d00f60dfa0"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; suspended rust fist is a physical padded fist icon with four knuckle forms and opposed thumb.",
+        "styleAndCast": "Layered helmet shell, corrugated flaps, brass grille and folded ivory ribbon keep approved tactile geometry.",
+        "alpha": "Grille is truly open to each background; exterior/ribbon gaps are clean.",
+        "framing": "Entire helmet flaps, hanging ribbon and fist cue are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-021",
+      "name": "Scene-Change Clapperboard",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-021__art-v2.png",
+      "sha256": "6a7e0a24614d241add0877b43d425ac808fea916a17cac353bea48ae77300876",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          31,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 867386,
+        "partialAlphaPixels": 703761
+      },
+      "queueIndexAtStart": 95,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/18-DDB-GEA-CORE-021.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "1c16444e34e67cee016821d75ee716614902fe43eb999316f4478eaeac61eadd",
+        "registryModelArtIdentity": "1c16444e34e67cee016821d75ee716614902fe43eb999316f4478eaeac61eadd"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; miniature chair/desk have no actors.",
+        "styleAndCast": "Clapperboard and both miniature sets are layered angular card. Rolled mats are explicit physical scene-change props in the art brief, not an added continuous display platform.",
+        "alpha": "Actual composites show clean exterior and open space under loose script sheets; shadows remain on physical props.",
+        "framing": "Complete clapper, two rolled office sets, falling sheets and tray fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-022",
+      "name": "Three-Hole Punch Holster",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-022__art-v2.png",
+      "sha256": "4916397f1d18386235f0e0573b5b257049cf0ddf6ecf2b58a28fcdac93e49313",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          7,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 611750,
+        "partialAlphaPixels": 959225
+      },
+      "queueIndexAtStart": 96,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/19-DDB-GEA-CORE-022.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a816a97ac7d8a028cf79b375883eb8616945a552427af202cd0797de7a703d39",
+        "registryModelArtIdentity": "a816a97ac7d8a028cf79b375883eb8616945a552427af202cd0797de7a703d39"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Rust holster, faceted punch mechanism and three paper target tabs use restrained texture and coherent mechanical layering.",
+        "alpha": "No haze around holster, target tabs or crumpled strip; open mechanism gaps expose background.",
+        "framing": "Full holster belt, three tabs and small wastebasket remain visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-023",
+      "name": "Tiny Lockbox of Momentum",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-023__art-v2.png",
+      "sha256": "15ffe54dece03fd9d3df5ec8c28b156624e9562438d47b0b4ee2fce48c166e61",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 742361,
+        "partialAlphaPixels": 829652
+      },
+      "queueIndexAtStart": 97,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/20-DDB-GEA-CORE-023.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "1ddd86ea47d6febb5173e357b2294a9976ae91db33fce300be142ec14df8cf31",
+        "registryModelArtIdentity": "1ddd86ea47d6febb5173e357b2294a9976ae91db33fce300be142ec14df8cf31"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Box, brass disks/key and thick ivory arrow have tactile layered cut edges with local lid shadows.",
+        "alpha": "Clear handle opening and exterior; shadow is short and confined beneath feet/box.",
+        "framing": "Full handle, lid, arrow, box feet and loose key fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-024",
+      "name": "Yellow Tape Measure",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-024__art-v2.png",
+      "sha256": "83a1d2e31f104c1e4208030026acfef5baa0d406f99b9418abdc8e8c7054a205",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1414,
+          1086
+        ],
+        "zeroAlphaPixels": 1037450,
+        "partialAlphaPixels": 534481
+      },
+      "queueIndexAtStart": 98,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/21-DDB-GEA-CORE-024.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "db41de98c50c9b7a126233929b0a662598743617a9e3b83803cf5f93f5049acd",
+        "registryModelArtIdentity": "db41de98c50c9b7a126233929b0a662598743617a9e3b83803cf5f93f5049acd"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Faceted ochre housing and continuous yellow paper tape wrap a two-part ivory display; visible thickness and local shadows.",
+        "alpha": "Exterior and post gaps are clean on both composites; no broad ground.",
+        "framing": "Entire tape loop, housing, display and stand are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-001",
+      "name": "Industrial Stapler",
+      "selectedFile": "redesign/full-library/art/ddb-gea-ppr-001__art-v2.png",
+      "sha256": "c48c2c2a28e77b95321a60a9320c8cb14c336b339ac9d43b791eb5633985cac3",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1077
+        ],
+        "zeroAlphaPixels": 734826,
+        "partialAlphaPixels": 836748
+      },
+      "queueIndexAtStart": 99,
+      "currentCastIds": [
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/22-DDB-GEA-PPR-001.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "75ae5a568fc60d9faf78a5f3c3f2cc7eb76b7dc2183ff6ff59a44536033a184d",
+        "registryModelArtIdentity": "75ae5a568fc60d9faf78a5f3c3f2cc7eb76b7dc2183ff6ff59a44536033a184d"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "No human anatomy; target remains an accordion dummy.",
+        "styleAndCast": "Dummy keeps punched round eyes and bent rust strip. Stapler uses folded card planes and coherent hinge/press depth.",
+        "alpha": "Clear exterior and open stapler jaw on light/dark; no haze or display stage.",
+        "framing": "Complete stapler, dummy stand, held sheet and small stack fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-PPR-002",
+      "name": "Binder Clip",
+      "selectedFile": "redesign/full-library/art/ddb-gea-ppr-002__art-v2.png",
+      "sha256": "54dfdbf3ef5060b91ba57405421630c0cbd291de2138d6cf5b03da4fc34ddcec",
+      "category": "Gear",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          16,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 424451,
+        "partialAlphaPixels": 1147152
+      },
+      "queueIndexAtStart": 100,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/23-DDB-GEA-PPR-002.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d91c81ba2bf47e6e5292d736160108bc02e0d696d2cbe072702da7f0a03687a9",
+        "registryModelArtIdentity": "d91c81ba2bf47e6e5292d736160108bc02e0d696d2cbe072702da7f0a03687a9"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Thick teal/navy trays, ivory sheets and brass binder clip match the approved object-material anchors.",
+        "alpha": "Tray openings and clip handle reveal the actual backgrounds; local stacking shadows only.",
+        "framing": "Full trays and binder clip fit, with clear outer margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-001",
+      "name": "Collate and Conquer",
+      "selectedFile": "redesign/katas/art/collate-conquer-review-v1.png",
+      "sha256": "33f7e2bb6bcc8f80d5bdd29ca1303b59e96e962e7acc6518a272b098d774926d",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 933827,
+        "partialAlphaPixels": 637917
+      },
+      "queueIndexAtStart": 101,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/24-DDB-KAT-CORE-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "d2d215c3ff405f1d0aed30019cdf0a54074909fb89abb3fa5ab95c2628c3c48c",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Kneeling form has connected shoulders, elbows and both folded legs; mitten palms coherently grip envelopes.",
+        "styleAndCast": "Blank oval face and layered gi match anonymous-form master; trays and physical paper arrows remain tactile.",
+        "alpha": "Clear gaps under arms and around arrows; small contact shadows beneath trays and crumple/envelope.",
+        "framing": "Full kneeling figure, both trays and foreground paper cues are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-005",
+      "name": "Lunchbox Breathing",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-005__art-v1.png",
+      "sha256": "10ec275010c52b69005582216249ec2fbecad5b71409d47acbe0282002e7df72",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 841872,
+        "partialAlphaPixels": 729770
+      },
+      "queueIndexAtStart": 104,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/25-DDB-KAT-CORE-005.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "3479db58afd7bbb935fd3ce648478b1f157e4a2792ad0f09778a3e332ea38c3f",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Cross-legged form has coherent leg overlap and connected arms; mitten hands are intentional cast construction.",
+        "styleAndCast": "Blank-faced form and angular folds remain faithful. Explicit physical breathing mat is a functional prop named in this existing scene, with visible edge thickness; not diffuse backdrop residue.",
+        "alpha": "Clear exterior around the bounded mat; shadows are confined to mat and object overlaps.",
+        "framing": "Complete seated figure, lunchbox, two loose cards and mat corners fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-007",
+      "name": "Bellows in the Breakroom",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-007__art-v2.png",
+      "sha256": "f80ec7f566032ca0bda8bcd33af6401eef8b3f9f6deaac758845dda75347786b",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 944229,
+        "partialAlphaPixels": 626658
+      },
+      "queueIndexAtStart": 105,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/26-DDB-KAT-CORE-007.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f258424251249c3956b45f8dac753f8848ff7a0d693a027f34c139b85914ec74",
+        "registryModelArtIdentity": "f258424251249c3956b45f8dac753f8848ff7a0d693a027f34c139b85914ec74"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two forearms connect naturally to bellows grips; legs form a coherent wide stance.",
+        "styleAndCast": "Anonymous oval head and faceted gi remain faithful; bellows pleats, pad and paper furnace/box are angular tactile objects.",
+        "alpha": "Clean gaps around breath ribbons, ember tabs and stand; local foot/contact shadows.",
+        "framing": "Complete form, left foot, breath strips and target structure fit with narrow clear margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-013",
+      "name": "Industrial Coupon Origami",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "sha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1535,
+          1024
+        ],
+        "zeroAlphaPixels": 749434,
+        "partialAlphaPixels": 823430
+      },
+      "queueIndexAtStart": 109,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/27-DDB-KAT-CORE-013.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "53a1bdfe4928433d83eb132750e9dac9b168b713d06b076cfaf80d8785b4c068",
+        "registryModelArtIdentity": "53a1bdfe4928433d83eb132750e9dac9b168b713d06b076cfaf80d8785b4c068"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; chair contains no human.",
+        "styleAndCast": "Origami crane has crisp load-bearing folds and rust sling; chair uses restrained navy/teal felt accents.",
+        "alpha": "Actual negative space around crane and suspended chair is clear; small dark chair shadow is localized below it.",
+        "framing": "Boom tip, counterweight tray, chair casters and folded crane feet remain complete."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-016",
+      "name": "Empty-Hand Expense Account",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-016__art-v1.png",
+      "sha256": "beef84ec7b47e6949c73bc2341cf2f290107fb6c3c1f4dbfdff186cf264aa8d6",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 1001449,
+        "partialAlphaPixels": 570351
+      },
+      "queueIndexAtStart": 111,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/28-DDB-KAT-CORE-016.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c01605a7d3a5132db4852e495b6b2c58c6ba2af4cb46cdc32a47ca2a60394313",
+        "registryModelArtIdentity": "c01605a7d3a5132db4852e495b6b2c58c6ba2af4cb46cdc32a47ca2a60394313"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Both offering arms and wide stance connect coherently; empty mitten palms match the form master.",
+        "styleAndCast": "Blank oval face, angular gray gi and navy tray preserve approved cast/material construction.",
+        "alpha": "Clear background around floating sheets, under tray and between limbs; no mat/stage/haze.",
+        "framing": "Full form, open palms, three sheets and empty tray fit; sheet count is outside this visual-only verdict."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-018",
+      "name": "Exhibit A: Excellent Posture",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-018__art-v1.png",
+      "sha256": "a8987be6f92a756364646c375fcbacf280f383f3b6a57ae546b7511c3c5860c2",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 1131220,
+        "partialAlphaPixels": 439687
+      },
+      "queueIndexAtStart": 113,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/29-DDB-KAT-CORE-018.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "59b222908bda6043c10c505e6c87d9be5a997b8a11a56bfcc7adc2ddc9f6269d",
+        "registryModelArtIdentity": "59b222908bda6043c10c505e6c87d9be5a997b8a11a56bfcc7adc2ddc9f6269d"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Upright form's two presenting arms connect naturally; bent mitten palms support cards/shield plausibly.",
+        "styleAndCast": "Blank oval face and faceted gi retain cast identity; shield and paper stack use layered card depth.",
+        "alpha": "Clean space around arm, floating stack and narrow nick tab; no cloudy exterior.",
+        "framing": "Complete form from head to feet, shield, cards and stack are visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-020",
+      "name": "Fold the Safety Manual",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-020__art-v1.png",
+      "sha256": "00ae975f347abedef5ebac6c9fc0cc7917684d3d692c0bbea5135f2fd2bd6324",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 533312,
+        "partialAlphaPixels": 1038038
+      },
+      "queueIndexAtStart": 114,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/30-DDB-KAT-CORE-020.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3886997f3bb2675ead2b3688b58cc3145af52060ba6633e5d438d7be6f1590ac",
+        "registryModelArtIdentity": "3886997f3bb2675ead2b3688b58cc3145af52060ba6633e5d438d7be6f1590ac"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Physical translucent slate sleeve wraps a folded paper manual; shield pages and brass/rust details stay tactile and angular.",
+        "alpha": "Translucency is bounded to the actual sleeve; exterior and spaces between pages show clean intended backgrounds.",
+        "framing": "Entire manual sleeve, four-page fan and small discard tray fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-026",
+      "name": "Beginner's Zoning Permit",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-026__art-v2.png",
+      "sha256": "d840ba75737e0f65f3ab9e0d85b5532057c08c37e3a12151d3c8ecc4aac0eb2c",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 835559,
+        "partialAlphaPixels": 735456
+      },
+      "queueIndexAtStart": 117,
+      "currentCastIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/31-DDB-KAT-CORE-026.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "674ade217a85683a1469daa4d18ffb216a61364f95ff9c36eac948f460d864a3",
+        "registryModelArtIdentity": "674ade217a85683a1469daa4d18ffb216a61364f95ff9c36eac948f460d864a3"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Pointing arm, clipboard arm and both legs have continuous paper joints; pointing mitten has a clear index extension.",
+        "styleAndCast": "Anonymous oval form and punched-eye/bent-strip dummy match masters; armor labels are physical blank tabs.",
+        "alpha": "Clear gaps around pointing hand, breath strips, target and tray; no broad haze.",
+        "framing": "Whole figure, dummy stand, clipboard and tray are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-028",
+      "name": "The Patient In-Tray",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-028__art-v2.png",
+      "sha256": "6a84dc987d7e3f65c5afb6625f1a63dc01cb3086b257e3b766440c46e74a32f2",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          39,
+          1435,
+          1086
+        ],
+        "zeroAlphaPixels": 458966,
+        "partialAlphaPixels": 1112618
+      },
+      "queueIndexAtStart": 119,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/32-DDB-KAT-CORE-028.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9c1ace394c807d419e1751a2947e046f60452ebf3950d8bf4bf90d997542738f",
+        "registryModelArtIdentity": "9c1ace394c807d419e1751a2947e046f60452ebf3950d8bf4bf90d997542738f"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Angular in-tray, stacked cards and folded packet use paper thickness, restrained teal and small brass/rust accents.",
+        "alpha": "Exterior and object gaps are clear on real light/dark composites; shadow lies within trays/overlaps.",
+        "framing": "Full upright card stack, rear packet and broad functional tray remain visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-029",
+      "name": "Skylight Filing Method",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-029__art-v2.png",
+      "sha256": "966b005cf870342bbc6c168b1ac121c98dca4807ca22a66936128ec6dea1b5e5",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          41,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1133584,
+        "partialAlphaPixels": 438475
+      },
+      "queueIndexAtStart": 120,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/33-DDB-KAT-CORE-029.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4655df3c8412c11633893177350a78dd9ba758206854cc7a196f297284a63478",
+        "registryModelArtIdentity": "4655df3c8412c11633893177350a78dd9ba758206854cc7a196f297284a63478"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Raised and lower arms connect to shoulders through rust elbows; mitten grips/palms plausibly support frame and folder.",
+        "styleAndCast": "Blank oval face and angular gi retain anonymous cast; hanging folders/frame/box read as physical card.",
+        "alpha": "Clean transparent window in frame and open limb gaps; no exterior cloud.",
+        "framing": "Full raised frame and top folder, complete body and box fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-033",
+      "name": "Ledger-Line Footwork",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-033__art-v2.png",
+      "sha256": "1f92dd72b3ed30528981c0e0b8f66afe5227a5ace8da998546c6fec24fb6b908",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 1157039,
+        "partialAlphaPixels": 414633
+      },
+      "queueIndexAtStart": 123,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/34-DDB-KAT-CORE-033.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "701bf49f89a631506659568d9316e6f6e557123858902270ff1d08884ed579b4",
+        "registryModelArtIdentity": "701bf49f89a631506659568d9316e6f6e557123858902270ff1d08884ed579b4"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Wide stance and both arms connect naturally; pinching mitten/hidden opposite side of disk form a plausible prop grip.",
+        "styleAndCast": "Faceted gray form, paper ledger strip, teal tray and brass disks retain approved material language.",
+        "alpha": "Negative space under tray and around thin paper line stays clear; shadows are local to strip/feet.",
+        "framing": "Complete figure, entire ledger line and tray fit inside raw frame."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "name": "Please Remain on This Screen",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-034__art-v2.png",
+      "sha256": "53fd18e83b10bc254305e467e40d09d6ad44b8279ad47f7e2d331ff5b76806c0",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          8,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 830436,
+        "partialAlphaPixels": 741373
+      },
+      "queueIndexAtStart": 124,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/35-DDB-KAT-CORE-034.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ded2bf4d592a37f212734113ab70d84f0f6160cae8d579dae0e539128f49db18",
+        "registryModelArtIdentity": "ded2bf4d592a37f212734113ab70d84f0f6160cae8d579dae0e539128f49db18"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Monitor-like housing contains physical radial paper pleats, a central spindle and continuous output sheets; muted tactile materials.",
+        "alpha": "Actual exterior and output-sheet gaps are clean; dark interior is bounded by physical housing.",
+        "framing": "Full upper feed sheet, side knob, lower stand and stack remain contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-037",
+      "name": "Margin-of-Error Insurance",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-037__art-v2.png",
+      "sha256": "194703eebea84eb5b2c4e097a9ba2329614aec136d7ae1dff30a84934bfb79c5",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 594727,
+        "partialAlphaPixels": 977220
+      },
+      "queueIndexAtStart": 126,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/36-DDB-KAT-CORE-037.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "fd77b6b1cb9578e9ab3692cc353b23dda5118a4bba5276e64fdd1ab68a75d3df",
+        "registryModelArtIdentity": "fd77b6b1cb9578e9ab3692cc353b23dda5118a4bba5276e64fdd1ab68a75d3df"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Folded envelope enclosure, brass seal, navy caster and bounded translucent zigzag bands share tactile paper depth.",
+        "alpha": "Translucent bands remain inside physical envelope; actual exterior is clean with a short base shadow.",
+        "framing": "Complete envelope flaps, caster and protective ring fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-041",
+      "name": "Off-Peak Enlightenment",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-041__art-v2.png",
+      "sha256": "40c0bfbaba14017b2a01b14480e0fed26114ecb308a719eb50cb22fd32dfc9c0",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          23,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 929446,
+        "partialAlphaPixels": 642672
+      },
+      "queueIndexAtStart": 129,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/37-DDB-KAT-CORE-041.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d82a6879619c6f5f493b54df53edc9441a7be14c206b5bcd5ee364e0e71dcd3b",
+        "registryModelArtIdentity": "d82a6879619c6f5f493b54df53edc9441a7be14c206b5bcd5ee364e0e71dcd3b"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Seated form's crossed legs overlap coherently; two forearms continue into resting mitten hands.",
+        "styleAndCast": "Featureless oval head, angular gi and slate joints preserve form identity; clock/ruler/trays are physical cut-card props.",
+        "alpha": "No haze around clock or trays on either background; local shadows remain at object contacts.",
+        "framing": "Full seated figure, blank clock, ruler and both trays are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-044",
+      "name": "Pinan: Advance Deposit",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-044__art-v2.png",
+      "sha256": "5ec8ac99f4f27de6aaf7aff521cdfb8b4dfe3218d61c3af3da36f9314754b2f8",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          12,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 816980,
+        "partialAlphaPixels": 755161
+      },
+      "queueIndexAtStart": 131,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/38-DDB-KAT-CORE-044.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "332f2e311880b3d9232629842098948566d07c5c601457ba2be715e58260d52b",
+        "registryModelArtIdentity": "332f2e311880b3d9232629842098948566d07c5c601457ba2be715e58260d52b"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two connected arms reach toward envelope and disk; legs form a coherent stance; mitten grips fit cast.",
+        "styleAndCast": "Blank oval form and angular gray folds remain consistent; brass disks and layered trays keep muted materials.",
+        "alpha": "Clean open space around raised tray, floating stack and between limbs.",
+        "framing": "Complete figure, both trays, envelope and card stack remain visible."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "name": "Sanchin: Lock the Desk",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-050__art-v3.png",
+      "sha256": "cf8c8fc6d0ddf2788957c43a9e09c3a0e046141ed9974b6d4084e56f17c4e345",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          13,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 977526,
+        "partialAlphaPixels": 593913
+      },
+      "queueIndexAtStart": 135,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/39-DDB-KAT-CORE-050.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "bc190f1b123bb3efd151a0747151a625d48f0c8d0f5bebd52660bd4e907ca492",
+        "registryModelArtIdentity": "bc190f1b123bb3efd151a0747151a625d48f0c8d0f5bebd52660bd4e907ca492"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two arms connect through clear paper elbow joints; key pinch is continuous with forearm; both feet join legs behind desk.",
+        "styleAndCast": "Corrected selected version has a fully blank oval face; no human eyes. Gray faceted form and local material depth match master.",
+        "alpha": "Clear exterior around breath strips, hand/key and desk legs; no floor or haze.",
+        "framing": "Whole form, entire desk, glove and small key remain contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "name": "Seipai: Browse the Syllabus",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-053__art-v2.png",
+      "sha256": "067863d58d3ccfaa890bf965c42aaf09aeb7bf76acd39362f3320d103f122f08",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1438,
+          1070
+        ],
+        "zeroAlphaPixels": 867529,
+        "partialAlphaPixels": 703788
+      },
+      "queueIndexAtStart": 137,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/40-DDB-KAT-CORE-053.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "44f8e5fcf826748a6791fd96fb704d76df5414dee7c5f7eba5c8171603aea986",
+        "registryModelArtIdentity": "44f8e5fcf826748a6791fd96fb704d76df5414dee7c5f7eba5c8171603aea986"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Supporting hand joins lower forearm; raised selecting hand joins upper forearm and bends plausibly over scroll. Paper fingers overlap the rim rather than forming an extra limb.",
+        "styleAndCast": "Blank oval form, crisp gi folds, curled paper scrolls and teal cabinet retain approved construction.",
+        "alpha": "Actual dark/light negatives are clear around breath strips, scrolls and cabinet; short contact shadows only.",
+        "framing": "Full form, all three scrolls, cabinet feet and two organizers fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "name": "Tekki: Low Drawer Rhythm",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-057__art-v2.png",
+      "sha256": "ffad0dc93e6c18e66c5c363c6424d1e72678aee78590f268a02567423d77c8b9",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1418,
+          1070
+        ],
+        "zeroAlphaPixels": 967357,
+        "partialAlphaPixels": 604854
+      },
+      "queueIndexAtStart": 139,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/41-DDB-KAT-CORE-057.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "197760ca673f082779a059e5610e113a52540f05b5a79646e4e1caffa2023579",
+        "registryModelArtIdentity": "197760ca673f082779a059e5610e113a52540f05b5a79646e4e1caffa2023579"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Low wide stance joins both legs to hips; connected arms grip drawer and upper paper form; mitten hands match master.",
+        "styleAndCast": "Featureless oval head, angular gi and rust hinge joints remain faithful; teal cabinet has convincing paper folds.",
+        "alpha": "Real backgrounds stay clear around breath strips, knees and drawer; foot shadows are short/local.",
+        "framing": "Complete form, open drawer cabinet, tray and lifted form fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "name": "Tensho: Rotate the In-Trays",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-058__art-v2.png",
+      "sha256": "d0c61262aafc8b4a39d207b5bb581ff76a71265cfaeeade77e54d59c25b73825",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 942384,
+        "partialAlphaPixels": 629378
+      },
+      "queueIndexAtStart": 140,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/42-DDB-KAT-CORE-058.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "88063444ba54842fb5f8fe814e5747617216231699c451f7c142fa0ed4a34277",
+        "registryModelArtIdentity": "88063444ba54842fb5f8fe814e5747617216231699c451f7c142fa0ed4a34277"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two continuous arms sweep in opposite directions; layered underside of raised forearm is paper depth, not a disconnected extra limb.",
+        "styleAndCast": "Blank oval face, crisp gi facets and bounded paper breath strips keep cast identity.",
+        "alpha": "Actual exterior and gaps between flying sheets are clean; no smoky fill.",
+        "framing": "Full figure, all airborne sheets, round tray and shield-shaped folders are contained."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "name": "Weapon Form: Rest the Implement",
+      "selectedFile": "redesign/katas/art/ddb-kat-core-062__art-v2.png",
+      "sha256": "3f28a537592ea22bddc20547f7940097a77d0d966bdccb7e7ccc28646d944e8f",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          16,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 731906,
+        "partialAlphaPixels": 839408
+      },
+      "queueIndexAtStart": 143,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/43-DDB-KAT-CORE-062.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "0e4230cd01faefffc075bce13ae16be46d04eb8865b26b0ea01d0684f7ed0472",
+        "registryModelArtIdentity": "0e4230cd01faefffc075bce13ae16be46d04eb8865b26b0ea01d0684f7ed0472"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Cross-legged posture overlaps coherently; both forearms connect into mitten staff grips.",
+        "styleAndCast": "Anonymous face remains fully blank; horizontal implement, cuffs and gray faceted gi share approved paper construction.",
+        "alpha": "Clean backgrounds between sheets/staff and around breath strips; no broad base or haze.",
+        "framing": "Entire staff tips, seated feet, hands and both large sheets fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "name": "Laminating Press",
+      "selectedFile": "redesign/katas/art/ddb-kat-ppr-002__art-v2.png",
+      "sha256": "70cc879e335d726bb413e27559123340293fdc8e0d7fe69a91a09ff1ba934ad1",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1076
+        ],
+        "zeroAlphaPixels": 607141,
+        "partialAlphaPixels": 964672
+      },
+      "queueIndexAtStart": 144,
+      "currentCastIds": [
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/44-DDB-KAT-PPR-002.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9b01b08b2a268ebb53899dcdfe95f8152b2e5001a3abd131e7232bc270e0195b",
+        "registryModelArtIdentity": "9b01b08b2a268ebb53899dcdfe95f8152b2e5001a3abd131e7232bc270e0195b"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "No human anatomy; paper dummy remains connected to its own stand.",
+        "styleAndCast": "Dummy keeps round punched eyes and bent red strip; teal press and rollers have angular paper/felt depth.",
+        "alpha": "Laminate transparency/highlights are bounded to a physical film around dummy, not exterior haze; surrounding negatives are clear.",
+        "framing": "Complete press lever, side trays, dummy head/stand and output sheets fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-004",
+      "name": "Index Finger Feng Shui",
+      "selectedFile": "redesign/katas/art/ddb-kat-ppr-004__art-v2.png",
+      "sha256": "534dce134fdca30a0d863eb44bebfb3d0dd7441f0749a269b1b2aa21f7e3b78f",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1444,
+          1086
+        ],
+        "zeroAlphaPixels": 769623,
+        "partialAlphaPixels": 802074
+      },
+      "queueIndexAtStart": 146,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/45-DDB-KAT-PPR-004.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f20c13afb655377463f861251f6490e1eb592fe564ecb05fd952120a98618376",
+        "registryModelArtIdentity": "f20c13afb655377463f861251f6490e1eb592fe564ecb05fd952120a98618376"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Crouching form's two legs and both arms connect coherently; reaching mitten wrist follows forearm naturally.",
+        "styleAndCast": "Blank oval form and angular gray gi retain identity; speed accents are discrete tapered dark strips next to moving cards.",
+        "alpha": "Exterior is clear; discrete motion strips and local foot/tray shadows are visible physical marks, not broad cloud.",
+        "framing": "Complete form, organizing tray and all four loose cards have outer margins."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-006",
+      "name": "Open-Hand Ledger",
+      "selectedFile": "redesign/katas/art/ddb-kat-ppr-006__art-v2.png",
+      "sha256": "b2bef43a43bc92a0630c4aa0e172b8869d5a0512abedcf80263807ab886177aa",
+      "category": "Kata",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 869267,
+        "partialAlphaPixels": 702427
+      },
+      "queueIndexAtStart": 147,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/46-DDB-KAT-PPR-006.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "816ead4d2d155fe89a18c5fb3aa39fc01a4369fda96f2e1f776a25a74d1f9295",
+        "registryModelArtIdentity": "816ead4d2d155fe89a18c5fb3aa39fc01a4369fda96f2e1f776a25a74d1f9295"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two arms connect through plausible shoulder/forearm overlap; mitten palms support envelope and page, with no extra floating limb.",
+        "styleAndCast": "Blank oval form, faceted gi, curled ledger pages and teal book stand retain approved cast/materials.",
+        "alpha": "Real composites are clear around breath strips and page; contact shadows stay beneath feet and stand.",
+        "framing": "Full figure, envelope, ledger tabs and stand feet fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "name": "Bad Habit",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-001__art-v2.png",
+      "sha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 746272,
+        "partialAlphaPixels": 825674
+      },
+      "queueIndexAtStart": 148,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/47-DDB-STA-CORE-001.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "7f2fb0d8070b6570ce84ad7065d59db5c236f377aefa3289726edba7fe479b01",
+        "registryModelArtIdentity": "7f2fb0d8070b6570ce84ad7065d59db5c236f377aefa3289726edba7fe479b01"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no anatomy.",
+        "styleAndCast": "Crumpled paper has crisp facets, thick folded edges and restrained ochre stamps; faceted pencil and rust pocket remain tactile.",
+        "alpha": "No cloudy exterior on either composite; individual shadows follow physical paper/pencil shapes.",
+        "framing": "All crumpled sheets, pencil ends and pocket remain complete."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "name": "Breathing Drill",
+      "selectedFile": "redesign/starters/art/ddb-sta-core-005__art-v2.png",
+      "sha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+      "category": "Starter",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          27,
+          1426,
+          1066
+        ],
+        "zeroAlphaPixels": 1241743,
+        "partialAlphaPixels": 329929
+      },
+      "queueIndexAtStart": 150,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/48-DDB-STA-CORE-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "8b184293dcf17501638620373a26a2a6ba1e12077e962ca74440de43c92273b9",
+        "registryModelArtIdentity": "8b184293dcf17501638620373a26a2a6ba1e12077e962ca74440de43c92273b9"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two connected arms grip bellows; both knees and legs form a coherent stance; mitten hands match anonymous form.",
+        "styleAndCast": "Blank oval face, angular gi, pleated bellows and small physical bandage retain cast and paper depth.",
+        "alpha": "Clear background around single breath strip and limb gaps; small foot shadow only.",
+        "framing": "Whole form, bellows, bandage and breath strip fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "name": "Desktop Guillotine",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-001__art-v2.png",
+      "sha256": "29af3f5fd00961a58f4e2a61776d2caffd9a267b3bdcbbac63afe6ccc6852e89",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 746582,
+        "partialAlphaPixels": 824854
+      },
+      "queueIndexAtStart": 156,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/49-DDB-WPN-CORE-001.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c3dd381ea51e0608be92bad395a827c7c25113f2c9b7f59b7e4c8996f76af342",
+        "registryModelArtIdentity": "c3dd381ea51e0608be92bad395a827c7c25113f2c9b7f59b7e4c8996f76af342"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Anonymous paper hands connect to cuffed forearms; blade grip and bracing hand are plausible with intentional wrapped/occluded mitten digits.",
+        "styleAndCast": "Guillotine uses faceted card planes, rust handle and teal output tray, with local overlap shadows.",
+        "alpha": "Exterior and blade gap are clear on both actual composites; no diffuse backdrop.",
+        "framing": "Full guillotine blade, feet and tray are visible; detached forearm entries are intentional equipment-vignette framing."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "name": "Telescoping Presentation Pointer",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+      "sha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1447,
+          1070
+        ],
+        "zeroAlphaPixels": 1059780,
+        "partialAlphaPixels": 511261
+      },
+      "queueIndexAtStart": 157,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-04/50-DDB-WPN-CORE-002.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a640ebbd2c27a5f501978b07defbda0bc00a8efb387ea41a5c4b08f336a7f2ae",
+        "registryModelArtIdentity": "a640ebbd2c27a5f501978b07defbda0bc00a8efb387ea41a5c4b08f336a7f2ae"
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "hold",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
+        "styleAndCast": "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
+        "alpha": "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
+        "framing": "Full pointer tip, sheet, arrow, waiting red form and actor fit."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "alpha",
+          "finding": "Soft white exterior blob above the practice cylinder is visible on both actual composites; native crop confirms it is outside the physical object.",
+          "repair": "Reference-preserving correction of the exterior white alpha contamination only; preserve pointer, practice sheet, arrow, actor and all existing props."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-04/DDB-WPN-CORE-002-detail.png"
+    }
+  ]
+}

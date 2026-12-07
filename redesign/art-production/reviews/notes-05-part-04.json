@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-WPN-CORE-018",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Felt brick is a bounded material prop in an angular ivory wrapper/tray; rust strap and folded paper retain depth.",
+    "alpha": "Actual exterior and wrapper gaps are clear; translucency is confined to thin physical flaps.",
+    "framing": "Full wrapper wings, brick and under-sliding sheet fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-019",
+    "anatomy": "Both anonymous paper hands have continuous neutral cuff connections; thumb opposition and partially hidden fingers support markers/ruler credibly.",
+    "styleAndCast": "Layered paper hands and muted markers match the accepted material anchor; restrained paper/felt depth.",
+    "alpha": "Clean exterior around hands and ruler; physical target sleeve remains bounded.",
+    "framing": "Complete paired markers, ruler, target and feed tray fit; forearm entries intentionally cropped."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-020",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Foam sword is built from layered navy/teal card planes; ivory guard and rust wrap preserve tactile geometry.",
+    "alpha": "Clear exterior and space between falling disks; bounded translucent folded prop is not haze.",
+    "framing": "Full sword, target pad, disk tray and folded side prop fit."
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-021",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
+    "alpha": "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
+    "framing": "Both outlet blocks, loops, connecting cord and central sheet are complete.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Broad gray smoky alpha contamination visible above/around upper power strip and in negative space inside cord; native composite confirms rendered haze.",
+        "repair": "Reference-preserving alpha/background correction only; retain both outlet blocks, cord, loops, paper sheet and all local material/contact shadows."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-022",
+    "anatomy": "Props only; no anatomy.",
+    "styleAndCast": "Radial ivory paper pleats and navy ribs have crisp physical layering; integrated folder and teal slip retain muted palette.",
+    "alpha": "Actual exterior and rib gaps are clear; local support/pivot shadows only.",
+    "framing": "Full fan arc, side ribs, two small supports and lower stack fit."
+  }
+]
+

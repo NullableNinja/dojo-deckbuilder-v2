@@ -1,36 +1,246 @@
 {
   "reviewer": "independent visual reviewer02",
   "batch": "qa-bob033-034-036-v3",
-  "updatedAt": "2026-12-07T21:09:24.799252+00:00",
-  "reviewComplete": false,
+  "updatedAt": "2026-12-07T21:26:49.745087+00:00",
+  "reviewComplete": true,
   "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
   "summary": {
-    "reviewed": 0,
-    "pass": 0,
+    "reviewed": 3,
+    "pass": 3,
     "hold": 0,
-    "pending": 3
+    "pending": 0
   },
-  "results": [],
-  "pending": [
+  "results": [
     {
       "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation \u2014 Bob consistency repair",
       "file": "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+      "filename": "ddb-cmb-core-033__art-v3.png",
       "version": 3,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "3078756fb67fe4fee980d28f86e1a5c994d7e3f241a02857b569905613637600",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:11:24.044313+00:00",
+      "findings": [
+        "Direct old002/old007/v2/v3 comparison shows restored angular cheek/chin and pointed swept hair layers, with white/iris eye construction, broad adult physique and sharper layered rust gi. The preserved wink/gritted reaction is appropriate to the existing recoil scene, not a new generic expression.",
+        "Native comparisons show two credible attached guard hands with correctly opposed thumbs and natural wrist/forearm scale. Alice, her elbow pose, rug, costumes and prop framing remain stable. Both actual composites are clear and fully framed; no copied reference props or new actor."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 760168,
+        "partialAlphaPixels": 810242,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            11,
+            1428,
+            1086
+          ],
+          "8": [
+            51,
+            13,
+            1411,
+            1078
+          ],
+          "32": [
+            53,
+            14,
+            1410,
+            1077
+          ],
+          "128": [
+            53,
+            14,
+            1409,
+            1077
+          ],
+          "255": [
+            55,
+            16,
+            1408,
+            1075
+          ]
+        }
+      },
+      "inspectionBasis": "Opened actual target light/dark pair; direct old approved002/007/v2/v3 full-scene and face comparisons; native v2/v3 hand comparisons on both themes. Master alone not used for approval."
     },
     {
       "catalogId": "DDB-CMB-CORE-034",
+      "name": "Bob old-art consistency repair 034",
       "file": "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+      "filename": "ddb-cmb-core-034__art-v3.png",
       "version": 3,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "1010af4f6a3143cedf2c31fe231ab3400f26811e9b51197360821adc602bfea6",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:11:24.050402+00:00",
+      "findings": [
+        "Direct old002/old007/v2/v3 comparison shows a narrower faceted lower face, swept pointed hair silhouette, adult body/head relationship and sharper rust gi/forearm planes; white/iris eyes and restrained expression remain.",
+        "Native comparisons show less puffed napkin pinch and a credible snack pinch with natural thumb opposition and connected wrists. Napkin, sleeve ailment, intact snack wrapper, dummy and crouched scene layout remain. Both actual composites are clean and completely framed, with restrained matte paper/felt depth."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 689528,
+        "partialAlphaPixels": 881906,
+        "alphaBBoxes": {
+          "1": [
+            57,
+            0,
+            1400,
+            1086
+          ],
+          "8": [
+            71,
+            4,
+            1369,
+            1082
+          ],
+          "32": [
+            73,
+            6,
+            1369,
+            1082
+          ],
+          "128": [
+            73,
+            7,
+            1369,
+            1081
+          ],
+          "255": [
+            80,
+            14,
+            1368,
+            1072
+          ]
+        }
+      },
+      "inspectionBasis": "Opened actual target light/dark pair; direct old approved002/007/v2/v3 full-scene and face comparisons; native v2/v3 hand comparisons on both themes. Master alone not used for approval."
     },
     {
       "catalogId": "DDB-CMB-CORE-036",
+      "name": "Bob old-art consistency repair 036",
       "file": "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+      "filename": "ddb-cmb-core-036__art-v3.png",
       "version": 3,
-      "status": "awaiting-individual-visual-review"
+      "rawSha256": "2b74c38c7e5768b9505ba56082c5bcb349794cd855604830a855d764c7779221",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:11:24.055324+00:00",
+      "findings": [
+        "Direct old002/old007/v2/v3 comparison restores angular lower-face planes and swept paper hair, adult broad physique and lifted layered gi/cuff shadows while retaining Bob eyes, target stance and token presentation.",
+        "Native comparisons show credible baton wrap grip and token pinch with natural hand scale, clear thumb opposition and continuous forearms. Hatch, dummy, longer equipped baton and separate discarded old baton retain scene placement. Both actual composites are clear and fully framed with no reference prop contamination."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 751372,
+        "partialAlphaPixels": 819169,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1429,
+            1086
+          ],
+          "8": [
+            34,
+            26,
+            1399,
+            1077
+          ],
+          "32": [
+            34,
+            26,
+            1399,
+            1076
+          ],
+          "128": [
+            35,
+            27,
+            1399,
+            1076
+          ],
+          "255": [
+            36,
+            28,
+            1397,
+            1075
+          ]
+        }
+      },
+      "inspectionBasis": "Opened actual target light/dark pair; direct old approved002/007/v2/v3 full-scene and face comparisons; native v2/v3 hand comparisons on both themes. Master alone not used for approval."
     }
   ],
+  "pending": [],
   "blockers": [],
   "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
 }

@@ -1,0 +1,36 @@
+{
+  "catalogId": "DDB-CMB-CORE-011",
+  "modelId": "PF-M011",
+  "name": "Catch These Hands",
+  "artBrief": "A faceless paper form catches a dummy's practice glove, opens both unmistakably empty hands for a brief beat, then returns one straight punch. Two empty glove-shaped paper outlines hang from a coat rack behind it; no extra arms or human limbs on the dummy. Slate-teal, rust, deep tactile shadows, no text.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "artMode": "instruction",
+  "file": "ddb-cmb-core-011__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: new unique Paper-Fu Learned Combo card illustration using supplied images as cast-identity and material references only. Do NOT render the title or ID.\nSTYLE LOCK: layered angular cardstock with crisp Material-design geometry, restrained tactile paper/felt grain, muted warm ivory/slate-teal/rust/navy, heavy LOCAL contact shadows inside objects and between overlapping layers. Hand-built paper relief, not glossy plastic, toys, clay, dolls or chibi. Full LANDSCAPE 3:2 transparent-alpha cutout, whole composition inside with generous clear margins on every edge. No decorative stage, mat, wall, room, floor, atmosphere, fog, glow, gradient, checker patterns, writing, letters, numerals, UI, frame or watermark. True alpha-zero background around all isolated subjects, no painted transparency. Do not inherit unrelated props from material anchors.\nCAST LOCK: Faceless form: angular ivory/gray adult paper humanoid with completely BLANK oval face, no eyes/mouth. Paper dummy is NEVER humanoid: square ivory stacked-sheet head, EXACTLY TWO ROUND punched dark eyes and ONE bent red paper strip mouth, brass binder-clip neck, accordion-paper torso on square foot/post base, NO human arms, legs, hands, feet or human face. Any dummy guard/glove sits on a clipped panel or folded flat paper flap, never a human limb.\nANATOMMY: simple credible actions take priority. Natural shoulders/elbows, neutral wrists, five-digit human hands with correct thumb side and plausible connected grips. Exactly two arms and two legs per adult pose. Sequential poses MUST be separate complete figures with clear gaps, not a many-limbed body. Only authored cast.\n\nAUTHORED BRIEF: A faceless paper form catches a dummy's practice glove, opens both unmistakably empty hands for a brief beat, then returns one straight punch. Two empty glove-shaped paper outlines hang from a coat rack behind it; no extra arms or human limbs on the dummy. Slate-teal, rust, deep tactile shadows, no text.\nCOMPOSITION: Three separate faceless forms: catch dummy's paper-mounted glove, show two empty hands, straight punch. Rack has two empty glove outlines.\nReference roles: masters lock only listed cast; attack/weapon anchors lock material, palette, geometry and local shadows, NOT their props or scene. Render only this cast: ILL-FORM, ILL-DUMMY.\nFRAMING CRITICAL: shrink the entire composition to fit within the central 80% of the canvas, leave at least 8% completely empty alpha margin on all four sides. Nothing reaches or crosses an edge. No broad translucent backdrop. Anonymous form remains ivory/gray and does not copy human costume colors.\\nNo extra observers. Use only supplied cast masters. Weapon reference supplies MATERIAL ONLY: do not inherit trays, red folder, ruler or glove unless authored brief explicitly requires them.",
+  "status": "Saved candidate",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-899de648-afe3-4c42-a0b2-767015e00bee.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "createdAt": "2026-12-07T20:59:31.942Z",
+  "inspection": "Pass: Independent visual review. Three separate faceless forms have connected limbs; center figure shows two distinct empty five-digit hands, no extra arms. Practice glove is a held prop rather than a human dummy limb. Form faces remain blank and bodies angular gray/ivory; dummy face uses round punched eyes/bent strip. No unintended human observers. Coat-rack prongs, glove outlines and gaps between figures/dummies are clear on both composites. All figures, shoes, glove props, rack and dummy stands complete with margins. Muted paper palette and local layer shadows legible on both backgrounds; no text or atmosphere.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-011__art-v2--d11b11bbbf38-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-011",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

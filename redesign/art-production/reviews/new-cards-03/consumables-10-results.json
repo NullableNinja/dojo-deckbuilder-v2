@@ -1,0 +1,692 @@
+{
+  "reviewer": "independent reviewer03",
+  "counts": {
+    "reviewed": 10,
+    "pass": 9,
+    "hold": 1
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "file": "redesign/full-library/art/ddb-con-core-060__art-v3.png",
+      "filename": "ddb-con-core-060__art-v3.png",
+      "version": 3,
+      "rawSha256": "25b0171ce13a2ea48d365911d73c70142fd2b1e41418222964c64c11d6212f61",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.169Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Prop-only bottle, towel and stacked cards form a coherent assembly. Raised fist is a folded-paper card emblem with four finger blocks and an opposed thumb, not an extra human limb."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Faceted ivory bottle, navy cap, rust strap/emblem and muted teal felt towel match locked paper/Material geometry; no character contamination or toy gloss."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual composites have clear air around bottle strap, card corners and towel. Absorbed blue patch stays on the physical towel; no cloudy exterior or broad floor."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete cap/strap, bottle, all card corners and towel folds with clear margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Ivory cards and navy cap remain legible on light/dark through local fold/contact shadows; physical icon is unlettered."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-060__art-v3--25b0171ce13a-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-060__art-v3--25b0171ce13a-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-060__art-v3--25b0171ce13a-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1239244,
+        "partialAlphaPixels": 332478,
+        "alphaBBox": [
+          25,
+          37,
+          1378,
+          1045
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "file": "redesign/full-library/art/ddb-con-core-061__art-v3.png",
+      "filename": "ddb-con-core-061__art-v3.png",
+      "version": 3,
+      "rawSha256": "4acd0bad16f411b54d082c9d8ae6ff03109833460bd93a30b8821afffd826e28",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.186Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Prop-only vest straps/pockets coherently wrap the same fractured navy chest plate; detached fist card is an object, not a humanoid appendage."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Angular cut-paper vest, restrained frayed paper seams, rust pockets and brass buckle retain material lock; no smooth plastic or duplicate standing actor."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual exterior air and strap openings are clean on both themes. Small torn fibers and shadows stay next to the material; repair mat is bounded physical cloth."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All shoulder straps, side opening, buckle, mat corners and discarded card complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Battered navy plate separates from ivory reinforcement and muted teal repair mat on both themes; no gauge, writing or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-061__art-v3--4acd0bad16f4-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-061__art-v3--4acd0bad16f4-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-061__art-v3--4acd0bad16f4-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1137323,
+        "partialAlphaPixels": 434295,
+        "alphaBBox": [
+          0,
+          21,
+          1209,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "file": "redesign/full-library/art/ddb-con-core-062__art-v2.png",
+      "filename": "ddb-con-core-062__art-v2.png",
+      "version": 2,
+      "rawSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Yoyo, taut cord, hooked shell tab and creased sleeve connect coherently; no hands/person or malformed physical joins."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Rust faceted yoyo, manila sleeve, navy shell tabs and ivory paper cord use angular layered paper with restrained tactile grain; no unwanted cast."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Cord/sleeve openings reveal actual light/dark background; local object shadows only, no atmospheric glow."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Whole yoyo, cord, both shell tabs and sleeve edges are complete with clear margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted rust/navy/manila/ivory geometry remains readable on both themes; shell construction is physical paper relief rather than UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-062__art-v2--a92d1789b472-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-062__art-v2--a92d1789b472-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-062__art-v2--a92d1789b472-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1222584,
+        "partialAlphaPixels": 349425,
+        "alphaBBox": [
+          0,
+          19,
+          1428,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-002",
+      "name": "Correction Fluid",
+      "file": "redesign/full-library/art/ddb-con-ppr-002__art-v3.png",
+      "filename": "ddb-con-ppr-002__art-v3.png",
+      "version": 3,
+      "rawSha256": "279ff0b1a62625331ae845d64d1de6c6eeb812c45b9760cae9002e85ab42e00c",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Prop-only brush stem/bristles, open bottle, removable patch and sealed bandage have coherent physical joins; no hands or person."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Faceted ivory bottle/cap, folded white patch, manila sheet and paper bandage wrapper retain restrained cut-paper grain/local depth; no medical logo or human cast."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clear actual air around brush/cap, bottle mouth, wrapper teeth and sheet edges; no broad pale fringe on either background."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete bottle neck, cap/brush, patch, form and sealed bandage with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Ivory-on-manila shapes remain distinct through local cut-edge shadows on light, and clean silhouettes on dark; ink spots are physical marks without writing."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-002__art-v3--279ff0b1a626-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-002__art-v3--279ff0b1a626-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-002__art-v3--279ff0b1a626-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1054004,
+        "partialAlphaPixels": 517618,
+        "alphaBBox": [
+          0,
+          23,
+          1417,
+          1062
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "name": "First-Aid Tape",
+      "file": "redesign/full-library/art/ddb-con-ppr-004__art-v2.png",
+      "filename": "ddb-con-ppr-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "e27f4c023e57fa3dead23edb9b552cbac6d816ee954de09300003617ffaf4b94",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "One tape roll with physically continuous loose strips, patched slit sleeve and cracked chest folder; no humanoid hand/limb contamination."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Ivory tape/manila sleeve, slate-teal/navy folder, brass corners and bounded felt work mat stay angular paper/Material geometry; restrained texture."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Sleeve bore, tape-roll opening and exterior air remain clear on both composites. Crack and contact shadows are confined to physical props."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete sleeve cuffs, tape roll/ends, folder corners and mat edges fit inside clear margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted navy/ivory/rust/teal palette reads on both themes; tape patches are physical objects, not diagram arrows or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-004__art-v2--e27f4c023e57-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-004__art-v2--e27f4c023e57-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-004__art-v2--e27f4c023e57-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 981665,
+        "partialAlphaPixels": 590594,
+        "alphaBBox": [
+          0,
+          28,
+          1418,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-005",
+      "name": "Mop Bucket",
+      "file": "redesign/full-library/art/ddb-con-ppr-005__art-v3.png",
+      "filename": "ddb-con-ppr-005__art-v3.png",
+      "version": 3,
+      "rawSha256": "826ab05c52bbc5712bb5542b8da4ac67064575bba52993c0f60962f1f304ebf8",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Bucket handle hinges/wheels, folded towel and bounded paper puddle are mechanically coherent; no human limbs or face."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Faceted slate-teal cardstock bucket, brass handle, rust grip and ivory towel match material lock; flat manila caution wedge is unlettered."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clear actual air outside bucket/towel/puddle and through wedge handle; water is opaque bounded blue paper, no diffuse atmospheric spill."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Entire bucket rim/handle/wheels, towel, puddle/drop and flat caution wedge complete."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted teal/navy/ivory/rust materials and local shadows read clearly on light/dark; no broad stage or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-005__art-v3--826ab05c52bb-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-005__art-v3--826ab05c52bb-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-005__art-v3--826ab05c52bb-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1155585,
+        "partialAlphaPixels": 416351,
+        "alphaBBox": [
+          37,
+          50,
+          1408,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-006",
+      "name": "Express Courier",
+      "file": "redesign/full-library/art/ddb-con-ppr-006__art-v3.png",
+      "filename": "ddb-con-ppr-006__art-v3.png",
+      "version": 3,
+      "rawSha256": "dbf81c0e195dbaf360e3cc5f3e6fe33825e7985d1af88e9ea93bec3fc3da1e8d",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Envelope has exactly two intentionally authored folded-paper shoes/short paper joins, no human body or face. One card fits one attached pouch; tray construction coherent."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Rust cardstock envelope, ivory/teal angular shoes, manila pouch, brass clasp and navy tray retain paper/felt geometry. No borrowed actors, wings or toy/plastic face."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clear air under envelope and around shoes/pouch/tray on both composites. Bounded small shoe shadows are local, not a broad floor or cloudy field."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All envelope corners, both shoes, pouch/card and outgoing tray complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted rust/navy/teal/ivory planes stay readable on both themes; single blank card, no clock digits or writing."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-006__art-v3--dbf81c0e195d-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-006__art-v3--dbf81c0e195d-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-006__art-v3--dbf81c0e195d-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1184046,
+        "partialAlphaPixels": 387978,
+        "alphaBBox": [
+          0,
+          53,
+          1418,
+          1029
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-007",
+      "name": "Margin Notes",
+      "file": "redesign/full-library/art/ddb-con-ppr-007__art-v3.png",
+      "filename": "ddb-con-ppr-007__art-v3.png",
+      "version": 3,
+      "rawSha256": "9d7f37915fb7c755300c7553bbcac1427d103419d58fb7c43f0036527d3b7c66",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Prop-only open manual, two margin notes and mesh wastebasket with separate clean/crumpled paper are physically coherent; no unwanted hands/person."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Angular book/card layers, restrained paper creases, charcoal basket strips, rust cover and brass corners match material lock; basket lattice is a real object, not a background pattern."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual air around book corners, note edges and emerging clean sheet stays clear on both themes; interior basket darkness is physically bounded."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete manual spine/corners, both notes, wastebasket rim/base and all loose paper with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Blank ivory/manila pages contrast through local layer shadows on light, and clean silhouettes on dark; no handwriting/symbols/UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-007__art-v3--9d7f37915fb7-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-007__art-v3--9d7f37915fb7-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-007__art-v3--9d7f37915fb7-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1128315,
+        "partialAlphaPixels": 443621,
+        "alphaBBox": [
+          0,
+          21,
+          1378,
+          1062
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+      "filename": "ddb-con-ppr-008__art-v2.png",
+      "version": 2,
+      "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+      "result": "hold",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Remover jaws, separate brass staple, loosened laminate curl and single sliding card connect coherently; no humanoid fingers or face."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Navy angular tool, brass staple and folded translucent paper laminate retain controlled paper/Material surfaces; no plastic toy cast drift."
+        },
+        "alpha": {
+          "result": "hold",
+          "finding": "HOLD: actual dark native bottom-edge crop shows a diffuse pale exterior halo below/left of the laminate and around the outer curled sleeve edge. It extends beyond the physical bright border rather than remaining inside intentional translucency or a tight antialias line. Local dark prop shadow is separate."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Whole tool, staple legs, laminate edges/curl and clean card complete with clear margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Materials/contrast otherwise coherent on light and dark, but exterior pale laminate glow breaks clean dark-theme isolation."
+        }
+      },
+      "repairRequest": "Remove only exterior pale alpha residue around laminate perimeter/curl. Preserve transparent material inside sleeve, card, tool, brass staple, folds and localized dark contact shadows.",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-pair.png"
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+          "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+          "technical": {
+            "format": "PNG",
+            "mode": "RGBA",
+            "size": [
+              1448,
+              1086
+            ],
+            "alphaExtrema": [
+              0,
+              255
+            ],
+            "zeroAlphaPixels": 1138479,
+            "partialAlphaPixels": 433829,
+            "alphaBBox": [
+              0,
+              28,
+              1434,
+              1086
+            ]
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-pair.png"
+          },
+          "crop": [
+            310,
+            665,
+            790,
+            915
+          ],
+          "renderedAt": "2026-12-07T21:30:08.790636+00:00"
+        }
+      ],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1138479,
+        "partialAlphaPixels": 433829,
+        "alphaBBox": [
+          0,
+          28,
+          1434,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-009",
+      "name": "Clean Counter",
+      "file": "redesign/full-library/art/ddb-con-ppr-009__art-v2.png",
+      "filename": "ddb-con-ppr-009__art-v2.png",
+      "version": 2,
+      "rawSha256": "726e6a762b504b1f049fb6762518bf4fc5a845da24bd290182996254abfe53b5",
+      "result": "pass",
+      "reviewer": "independent reviewer03",
+      "assignment": "worker02-consumables-10",
+      "current": true,
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Prop-only small brush, shredded paper strips, token/receipt and one tray have coherent physical joins; no cast or human limbs."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Authored bounded desk corner is angular slate-teal paper/felt with restrained grain; manila tray, ivory receipt, gray scraps and unmarked brass token fit palette/relief."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual backgrounds remain clear outside the physical desk-corner silhouette; no ambient room fill, haze or added oversized stage."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All desk edges, tray corners, brush/scraps, token and receipt teeth complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Muted teal/manila/ivory/rust surfaces and local heavy overlap shadows read equally on both themes; no prices, lettering or UI."
+        }
+      },
+      "repairRequest": null,
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-009__art-v2--726e6a762b50-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-009__art-v2--726e6a762b50-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-009__art-v2--726e6a762b50-pair.png"
+      },
+      "nativeDetails": [],
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1003957,
+        "partialAlphaPixels": 568195,
+        "alphaBBox": [
+          0,
+          212,
+          1339,
+          1086
+        ]
+      },
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+    }
+  ],
+  "method": "Each raw individually opened as actual RGBA alpha_composite onto #f4f0e6/#16232d. Full native RGB theme proofs saved; pair is LANCZOS contain view. Native unresampled detail pairs inspected for questionable hands, dummy components or visible alpha. RGB beneath alpha zero never judged as haze. Old Bob card scenes dominate cast comparison; Alice old001, Form and Dummy masters. No image generation or pixel repair.",
+  "status": "Independent visual review and source/proof audit complete for listed exact raw hashes",
+  "latestSavedVersionSnapshotAt": "2026-12-07T21:40:57.018278+00:00",
+  "rawHashesUnchanged": true,
+  "nativeLightDarkProofsVerified": true
+}

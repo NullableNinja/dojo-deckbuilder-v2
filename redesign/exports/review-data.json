@@ -1454,7 +1454,7 @@
         ],
         "artMode": "scene",
         "artBrief": "Alice, the illustration-only trainee in an ivory/slate-teal gi and rust sash, crouches into a straight punch with a large brick-red rubber stamp. Its face meets the paper dummy’s upper form-stack head; three blank sheets fly and its paper eyes tilt in alarm. Preserve the cast masters’ faces and material construction. Warm tactile paper, strong soft contact shadows, no playable fighter, aura, text or frame.",
-        "artFile": "001-art-v1.png",
+        "artFile": "ddb-atk-core-001__art-v2.png",
         "archivedArtFile": "priority-stamp-ink-fist-v3.png",
         "example": "Gain Rush Order now: +2 Speed and one extra draw at your next Initiate.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
@@ -1485,7 +1485,7 @@
             ]
           }
         ],
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "runtimeNotes": [
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
@@ -1572,7 +1572,16 @@
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
-        "runtimeImplemented": false
+        "runtimeImplemented": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Exact old-target comparison preserves Alice identity/pose, stamp grip, guard hand, dummy, physical yellow impact paper and all three flying sheets. Character/prop relationships and restrained paper/felt material remain faithful. Actual corrected dark/light panels show clean negative space above/around the flying sheets and between their edges, resolving the broad pale smoky residue. Complete framing and credible attached hands remain; no new props, faces or scene restaging.",
+        "artSource": {
+          "tool": "image_gen.imagegen",
+          "mode": "built-in edit",
+          "transparent_background": true,
+          "paidApi": false
+        },
+        "artVersion": "ddb-atk-core-001__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -1693,10 +1702,10 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-001__aftermarket-uppercut__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/001-art-v1.png",
-        "current": false,
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-001__art-v2.png",
+        "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-001.png",
-        "needsRevision": true
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -3062,7 +3071,7 @@
       "catalogId": "DDB-CMB-CORE-002",
       "model": {
         "id": "PF-M002",
-        "artFile": "ddb-cmb-core-002__art-v1.png",
+        "artFile": "ddb-cmb-core-002__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-002",
         "name": "Appeal Denied",
@@ -3224,9 +3233,13 @@
         ],
         "designAssessment": "Replaced Block-then-Reversal sequencing with a paid defensive ruling; no Attack or free counter is manufactured.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three distinct faceless figures have continuous limb chains; folder contacts and punch fist connect naturally. Dummy has no human limbs. Blank oval heads and angular layered gray/ivory bodies retain Form identity; dummy has two round punched eyes and solid bent red strip. No unintended Alice/Bob. Both composites have clear air between stations, paper ribbon and equipment; no diffuse backdrop. All three poses, stands, filing tray and seal/ribbon fit with outer margins. Ivory, teal and navy forms remain legible on ivory and dark navy; layer shadows stay local.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-002__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -3359,10 +3372,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-002__appeal-denied__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-002__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-002.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -9940,7 +9953,7 @@
       "catalogId": "DDB-CMB-CORE-003",
       "model": {
         "id": "PF-M003",
-        "artFile": "ddb-cmb-core-003__art-v1.png",
+        "artFile": "ddb-cmb-core-003__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-003",
         "name": "Bird Law",
@@ -10104,9 +10117,13 @@
         ],
         "designAssessment": "Kept the bird-law altitude joke as immediate legal-zone choice plus a bounded future delivery.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two separated Alice poses each have two continuous arms and legs; landing tuck and extended kick connect naturally, with credible guard palms and fists. Compared to old001, Alice retains high curled puff, warm skin, white/iris eyes, adult scale, ivory/teal gi and rust sash. Dummy round eyes/bent strip and folded pigeon fit paper material. Clean air around plane, sash tails, pigeon, kick and stand on both backgrounds; no atmospheric field. Hair, hands, shoes, paper airplane, courthouse and dummy stand complete with margins. Muted paper palette, cut planes and localized shadows read clearly on both themes.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-003__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -10247,10 +10264,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-003__bird-law__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-003__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-003.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -10768,7 +10785,7 @@
       "catalogId": "DDB-CMB-CORE-004",
       "model": {
         "id": "PF-M004",
-        "artFile": "ddb-cmb-core-004__art-v1.png",
+        "artFile": "ddb-cmb-core-004__art-v4.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-004",
         "name": "Blitzed Expectations",
@@ -10931,9 +10948,13 @@
         ],
         "designAssessment": "Turned an old multi-strike setup into a finite two-strike investment; explicitly excluded nested Attack factories.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two connected Form arms hold opposite folder edges; visible digit strips and opposing thumb are plausible for paper-form grips. Continuous legs and natural lunge. Latest v4 has a blank Form face, no unintended Bob/Alice observers; dummy remains two round punched eyes and bent red strip without human limbs. Clear negative space around two suspended panels, physical wedges and isolated unused slip; no haze or added stage. Complete faceless head, hands, feet, large red folder, panels, stand and loose slip; all inside frame. Ivory/gray Form and rust folder contrast on both backgrounds; paper edges retain local relief shadows.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-004__art-v4.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -11074,10 +11095,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-004__blitzed-expectations__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-004__art-v4.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-004.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -11086,7 +11107,7 @@
       "catalogId": "DDB-CMB-CORE-005",
       "model": {
         "id": "PF-M005",
-        "artFile": "ddb-cmb-core-005__art-v1.png",
+        "artFile": "ddb-cmb-core-005__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-005",
         "name": "Block, Stock, and Barrel",
@@ -11257,9 +11278,13 @@
         ],
         "designAssessment": "Made stockholding matter directly; removed the incidental normal-Reversal prerequisite and all implied repair.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two separate Bob poses have connected adult limbs; native front-palm crop resolves four fingers and opposing thumb against dummy. Top/side equipment grips are plausible with fingers curled over separate faces. Direct old002/007 comparison retains swept layered brown forelock, angular cheek/chin, white/iris eyes and broad adult chest/forearms; faceted rust gi/navy trousers remain matte. Dummy round eyes/bent strip correct. Clear actual air between crate, drawer sheet, apparatus and bodies; shadows remain on/under physical objects without broad haze. Both full figures, crate, shield/holster, sheet and flipping equipment fit with margins. Muted rust/teal/navy/ivory relief remains readable on light and dark without material glare.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-005__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -11388,10 +11413,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-005__block-stock-and-barrel__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-005__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-005.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -11894,7 +11919,7 @@
       "catalogId": "DDB-CMB-CORE-006",
       "model": {
         "id": "PF-M006",
-        "artFile": "ddb-cmb-core-006__art-v1.png",
+        "artFile": "ddb-cmb-core-006__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-006",
         "name": "Blunt Force Seminar",
@@ -12057,9 +12082,13 @@
         ],
         "designAssessment": "Preserved blunt-force instruction as a precise Mid armor lesson, distinct from all-Armor Piercing and on-Hit disassembly.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice two separate poses have attached arms and credible baton wraps. Native side-on presenting palm has a separate raised thumb and layered fingers aligned with forearm; no detached hand. Alice matches old001 curled puff, warm skin, white/iris eyes, adult limbs and angular ivory/teal costume. Both dummies use round punched eyes/bent red strips; helmet is paper planes. No cloudy fill through baton openings or between lectern, figures and dummies on either background. Complete hair, hands, batons, helmet, feet, lectern and stands; clear outer margins. Ivory poster/diagram remains distinct on both themes through restrained cut-edge shadows; blank surfaces and muted palette.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-006__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -12200,10 +12229,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-006__blunt-force-seminar__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-006__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-006.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -13494,7 +13523,7 @@
       "catalogId": "DDB-CMB-CORE-007",
       "model": {
         "id": "PF-M007",
-        "artFile": "ddb-cmb-core-007__art-v1.png",
+        "artFile": "ddb-cmb-core-007__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-007",
         "name": "Body Shop Special",
@@ -13659,9 +13688,13 @@
         ],
         "designAssessment": "Replaced a Punch-then-Kick sequence with one brawler action and an explicitly once-per-action repair payoff.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Distinct punch and front-kick poses each have two connected arms/legs. Both fists have credible curled digits; kicking leg flows through knee, ankle and shoe. Bob old002/007 face/hair/adult broad physique persists, with sharply layered rust sleeves and matte paper skin. Dummy face remains round eyes and bent strip, no human limbs. Clear air around loose cloth, impact wedges and scissor-lift gaps; no fog/stage on light or dark. Both figures, all shoes/hair/hands, cloth and complete lifts fit frame. Navy trousers remain readable on dark through faceted folds; local paper relief and muted rust/teal consistent.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-007__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -13804,10 +13837,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-007__body-shop-special__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-007__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-007.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -18731,7 +18764,7 @@
       "catalogId": "DDB-CMB-CORE-009",
       "model": {
         "id": "PF-M009",
-        "artFile": "ddb-cmb-core-009__art-v1.png",
+        "artFile": "ddb-cmb-core-009__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-009",
         "name": "Budget, Breathe, Bonk",
@@ -18923,9 +18956,13 @@
         ],
         "designAssessment": "Replaced Focus-funded sequence draw with a fixed card budget; checked the real +2 hand arithmetic.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separate Alice poses retain connected adult limbs; fan pinch, padded-spine two-hand grip and coin pinches align naturally with wrists. Alice retains old001 face/hair, white/iris eyes and angular ivory/teal gi. Native dummy face confirms two round punched eyes and a solid bent strip, not an open mouth. Clear negative air around discs, paper arrows, physical breath strips and sorter on both actual backgrounds; only local edge/contact softness. All poses, hair, hands, feet, discs, sorter and stand inside frame. Ivory pages and brass discs separate on both themes; shadows stay within physical folds/trays.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-009__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -19048,10 +19085,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-009__budget-breathe-bonk__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-009__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-009.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -21409,7 +21446,7 @@
       "catalogId": "DDB-CMB-CORE-010",
       "model": {
         "id": "PF-M010",
-        "artFile": "ddb-cmb-core-010__art-v1.png",
+        "artFile": "ddb-cmb-core-010__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-010",
         "name": "Catch and Release Program",
@@ -21572,9 +21609,13 @@
         ],
         "designAssessment": "Kept catch/release identity while removing any dependence on a free or successful counterattack.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two separate Alice/Bob pairs have continuous limbs; caught leg remains anatomically attached, both Alice folder grips believable. Native Bob lanyard grip shows four curled fingers with correctly placed thumb; separate opposing Alice grip. Bob compared to old002/007 keeps angular cheek/chin, swept forelock beneath helmet, broad adult body and faceted rust gi. Alice old001 puff/eyes/skin/costume retained; both use paper material. No diffuse field between actors, lanyard loops, helmet cutouts or arrows; both backgrounds clear. Complete paired actors, helmets, hands, weapons, lanyard and feet; no clipping. Rust/teal/navy/ivory surfaces and local shadows retain readable separation on both backgrounds.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-010__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -21715,10 +21756,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-010__catch-and-release-program__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-010__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-010.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -21926,7 +21967,7 @@
       "catalogId": "DDB-CMB-CORE-011",
       "model": {
         "id": "PF-M011",
-        "artFile": "ddb-cmb-core-011__art-v1.png",
+        "artFile": "ddb-cmb-core-011__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-011",
         "name": "Catch These Hands",
@@ -22090,9 +22131,13 @@
         ],
         "designAssessment": "Retained the empty-hands hook while charging the meter and the existing normal counter allowance exactly once.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separate faceless forms have connected limbs; center figure shows two distinct empty five-digit hands, no extra arms. Practice glove is a held prop rather than a human dummy limb. Form faces remain blank and bodies angular gray/ivory; dummy face uses round punched eyes/bent strip. No unintended human observers. Coat-rack prongs, glove outlines and gaps between figures/dummies are clear on both composites. All figures, shoes, glove props, rack and dummy stands complete with margins. Muted paper palette and local layer shadows legible on both backgrounds; no text or atmosphere.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-011__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -22235,10 +22280,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-011__catch-these-hands__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-011__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-011.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -22520,7 +22565,7 @@
       "catalogId": "DDB-RIT-CORE-001",
       "model": {
         "id": "PF-R001",
-        "artFile": "ddb-rit-core-001__art-v1.png",
+        "artFile": "ddb-rit-core-001__art-v3.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-001",
         "sourceCategory": "Reaction Item",
@@ -22707,7 +22752,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice has two connected sign grips and a credible crouch. Native Bob guard detail resolves four finger forms plus opposed thumb, naturally aligned wrists; legs/ankles continuous. Latest corrected v3 directly compared to old002/007 retains angular cheek/chin, swept pointed forelock, broad adult chest/forearms and faceted rust gi. Alice old001 face/puff/eyes and ivory/teal costume remain. Clear air through caution-sign handle and between bodies/sign; teal puddle is a bounded physical paper shape, not background haze. Both full actors, hair, hands, shoes, blank sign and puddle complete. Ivory, muted teal, rust and navy read equally on both backgrounds; no lettering or artificial stage.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-001__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -22828,10 +22877,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-001__caution-wet-floor__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-001__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-001.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -23157,7 +23206,7 @@
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Remove up to 3 existing Barrier before the strike; no piercing or Armor bypass is implied.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-        "artFile": "009-art-v1.png",
+        "artFile": "ddb-atk-core-009__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Attack",
         "effectProgram": [
@@ -23184,7 +23233,7 @@
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "identityFooter": "COMBAT V3 PLAYTEST",
         "parentReviewPending": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "runtimeNotes": [
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
@@ -23271,7 +23320,16 @@
           "printedAcquisitionCost": 6
         },
         "detailsPending": false,
-        "runtimeImplemented": false
+        "runtimeImplemented": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Exact old-target comparison replaces the dummy open polygon mouth with the approved single bent red paper strip; round punched eyes, sheet head, accordion torso, punch-tool/holes/cut disks and Alice remain coherent. Both actual composites preserve Alice identity, credible two-handle grips, stance, material depth and full framing, with clear alpha and no significant restaging or unrelated props. Existing old scene content is preserved; this is art approval only.",
+        "artSource": {
+          "tool": "image_gen.imagegen",
+          "mode": "built-in edit",
+          "transparent_background": true,
+          "paidApi": false
+        },
+        "artVersion": "ddb-atk-core-009__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -23404,10 +23462,10 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-009__centerline-breaker__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/009-art-v1.png",
-        "current": false,
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-009__art-v2.png",
+        "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-009.png",
-        "needsRevision": true
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -26456,7 +26514,7 @@
       "catalogId": "DDB-CMB-CORE-012",
       "model": {
         "id": "PF-M012",
-        "artFile": "ddb-cmb-core-012__art-v1.png",
+        "artFile": "ddb-cmb-core-012__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-012",
         "name": "Clock In, Block Out",
@@ -26619,9 +26677,13 @@
         ],
         "designAssessment": "Made clocking in a real Tempo cost rather than an old retrospective sequence reward.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separate Bob poses have continuous adult joints. Timecard release, two folder-edge grips and final straight fist connect naturally; no fused repeated limbs. Compared to old002/007, angular cheek/jaw, swept layered forelock, restrained eyes/smile and broad adult chest/arms remain. Rust gi folds are faceted; dummy has round eyes/bent strip. Clear actual air through clock slot, arrows and vignette gaps on both themes; no cloudy background. Full figures, feet, hair, cards, clock and both dummy stands complete. Rust clock/gi, navy pants and ivory folders retain local shadow separation on both backgrounds.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-012__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -26744,10 +26806,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-012__clock-in-block-out__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-012__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-012.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -28022,7 +28084,7 @@
       "catalogId": "DDB-CMB-CORE-013",
       "model": {
         "id": "PF-M013",
-        "artFile": "ddb-cmb-core-013__art-v1.png",
+        "artFile": "ddb-cmb-core-013__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-013",
         "name": "Comment Period Closed",
@@ -28184,9 +28246,13 @@
         ],
         "designAssessment": "Kept the comment-closing joke as an explicit first-contact action rather than Block-then-Hit sequencing.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice guard palm and near-chest hand are naturally connected; second pose's closed fist and top-lid grip attach through continuous elbows/wrists. No extra limbs. Alice old001 puff, warm face, white/iris eyes, adult body and ivory/teal folds retained; round-eyed dummy and bent strip remain paper components. No broad pale or dark residue around hands, lectern edges or protruding sheet on actual composites. Both full Alice poses, blue folder, lecterns, red box and loose sheet fit with margins. Muted ivory/teal/rust/navy paper planes read on both themes; diagram surfaces remain unlettered.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-013__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -28311,10 +28377,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-013__comment-period-closed__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-013__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-013.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -32783,7 +32849,7 @@
       "catalogId": "DDB-CMB-CORE-014",
       "model": {
         "id": "PF-M014",
-        "artFile": "ddb-cmb-core-014__art-v1.png",
+        "artFile": "ddb-cmb-core-014__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-014",
         "name": "Curriculum Vitae",
@@ -32969,9 +33035,13 @@
         ],
         "designAssessment": "Replaced four ordered plays with immediate, type-diverse portfolio selection and explicit no-reshuffle bounds.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Four separated adult Form figures have continuous arms/legs. Cap adjustment, fan fold, straight punch and cup pinch show plausible connected grips; no many-limbed merge. All four faces remain blank ovals and bodies retain angular gray/ivory Form construction. Dummy round eyes/bent strip, paper cap and cup fit locked materials. Clear spaces through long physical ribbon loops and between stations; local overlap shadows only. Complete caps, hands, cup, portfolio sheets, feet and stand with clear margins. Gray/ivory relief stays distinct on ivory and navy via folded planes and local shadows; no atmosphere/text.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-014__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -33104,10 +33174,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-014__curriculum-vitae__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-014__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-014.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -36538,7 +36608,7 @@
       "catalogId": "DDB-RIT-CORE-002",
       "model": {
         "id": "PF-R002",
-        "artFile": "ddb-rit-core-002__art-v1.png",
+        "artFile": "ddb-rit-core-002__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-002",
         "sourceCategory": "Reaction Item",
@@ -36796,7 +36866,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Intentional isolated anonymous forearms are continuous through their sleeves/wrists; fastening grip and closed paper fist are plausible. Spike meets loose strap corner rather than a human limb. Angular ivory/gray anonymous Form materials with rust/teal layered pad; no human face, skin or toy/plastic rendering introduced. Cuff openings and spaces around strap/spike remain transparent on actual light/dark composites; shadows stay within layers. Complete isolated sleeve shapes, hands, pad, loose warranty corner and entire spike/handle; no edge crop. Light neutral hand/strap planes remain distinct on ivory through cut-edge shadows and on dark without pale bloom.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-002__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -36919,10 +36993,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-002__disposable-elbow-pad__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-002__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-002.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -37654,7 +37728,7 @@
       "catalogId": "DDB-RIT-CORE-003",
       "model": {
         "id": "PF-R003",
-        "artFile": "ddb-rit-core-003__art-v1.png",
+        "artFile": "ddb-rit-core-003__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-003",
         "sourceCategory": "Reaction Item",
@@ -37884,7 +37958,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Bob's sheet pinch and stabilizing mat hand have continuous forearms and neutral wrists; hidden grip digits are plausibly occluded by sheet/mat. Adult crouch joints/shoes coherent. Compared directly to old002/007, angled cheek/chin, swept layered hair, white/iris eyes, broad adult shoulders and faceted rust/navy costume persist. Clear negative air around low mat, sheet corners and figure; mat openings reveal true background and local fold shadows. Full hair, both hands, all shoes, low folded mat and sheets complete with margins. Muted teal mat is a physical requested object, not a broad display stage; ivory/teal/rust/navy relief reads on both themes.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-003__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -38005,10 +38083,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-003__dojo-folding-mat__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-003__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-003.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -44128,7 +44206,7 @@
       "catalogId": "DDB-RIT-CORE-004",
       "model": {
         "id": "PF-R004",
-        "artFile": "ddb-rit-core-004__art-v1.png",
+        "artFile": "ddb-rit-core-004__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-004",
         "sourceCategory": "Reaction Item",
@@ -44368,7 +44446,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Prop-only construction: coupon notch, arched sheet and two tray/deck stacks connect coherently; no unintended human limbs. Angular teal/navy trays, ivory paper and rust coupon use restrained cardstock grain and local layer shadows; no cast contamination. Clear actual air beneath arched sheet and around coupon corners; dark material contact shadows stay on paper/trays, no bloom. Complete coupon, curl, checkout tray and separate deck base with margins. Ivory/rust/teal/navy planes and small notch remain readable on both themes, no text/UI.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-004__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -44489,10 +44571,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-004__emergency-coupon-override__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-004__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-004.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -48068,7 +48150,7 @@
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "As your second or later Attack this turn, its first strike gets +2 Power.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-        "artFile": "019-art-v1.png",
+        "artFile": "ddb-atk-core-019__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Attack",
         "effectProgram": [
@@ -48102,7 +48184,7 @@
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "identityFooter": "COMBAT V3 PLAYTEST",
         "parentReviewPending": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "runtimeNotes": [
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
@@ -48196,7 +48278,16 @@
           "printedAcquisitionCost": 5
         },
         "detailsPending": false,
-        "runtimeImplemented": false
+        "runtimeImplemented": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Exact old-target comparison retains airborne Alice, two-leg double kick, guard fists, original expression, paper sheets/wedges, dummy and four-wheel step stool. Folded costume, adult scale and matte paper/felt identity remain faithful. Actual corrected light/dark panels show clear page/wedge gaps instead of the old broad diffuse residue; local object shadows remain. All actor/props are complete, with no invented limbs, significant new objects or checkerboard.",
+        "artSource": {
+          "tool": "image_gen.imagegen",
+          "mode": "built-in edit",
+          "transparent_background": true,
+          "paidApi": false
+        },
+        "artVersion": "ddb-atk-core-019__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -48317,10 +48408,10 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-019__escalator-dropkick__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/019-art-v1.png",
-        "current": false,
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-019__art-v2.png",
+        "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-019.png",
-        "needsRevision": true
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -53127,7 +53218,7 @@
       "catalogId": "DDB-CMB-CORE-016",
       "model": {
         "id": "PF-M016",
-        "artFile": "ddb-cmb-core-016__art-v1.png",
+        "artFile": "ddb-cmb-core-016__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-016",
         "name": "Flexible Schedule",
@@ -53290,9 +53381,13 @@
         ],
         "designAssessment": "Kept the flexible scheduling prop as a concrete weapon commitment and two answerable tokens.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separate Alice figures have naturally connected shoulders/elbows/wrists and believable two-hand calendar-strip grips. Each stance has continuous knees/ankles. Alice old001 curled puff, adult limbs, white/iris eyes, ivory/teal gi and rust sash preserved. Three dummy heads have round punched eyes and bent solid red strips. Negative spaces through flexible calendar arcs and pendulum remain clear; local material edge shadows, no cloudy field. All three actors, strips, clocks/pendulum, wedges and dummy stands fit frame. Muted paper relief reads on light and dark; blank calendar panels carry no dates/text.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-016__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -53435,10 +53530,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-016__flexible-schedule__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-016__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-016.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -63010,7 +63105,7 @@
       "catalogId": "DDB-CMB-CORE-017",
       "model": {
         "id": "PF-M017",
-        "artFile": "ddb-cmb-core-017__art-v1.png",
+        "artFile": "ddb-cmb-core-017__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-017",
         "name": "Guarded Optimism",
@@ -63179,9 +63274,13 @@
         ],
         "designAssessment": "Removed the spend-a-Reversal fiction; preserved optimistic delayed cards behind finite protection.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's high folder grip and low arrow/envelope pinch are attached to natural wrists; crouched legs/feet continuous. Dummy strike is a clipped folded prop, no human limb. Alice old001 face, high puff, eye whites/irises, adult scale and faceted gi remain; dummy round eyes/bent strip correct. Plant is a small physical paper prop. Native idea-sheet crop confirms tight material edge, clear adjacent dark air and no broad bloom; rest of both composites clear. Full Alice, hair, hands, feet, folder, envelope, planter, idea sheet and dummy stand complete. Ivory sheet remains visible on light with cut-edge shadow and on navy without halo; small green leaves read as plant material, not a background wash.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-017__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -63322,10 +63421,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-017__guarded-optimism__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-017__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-017.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -63946,7 +64045,7 @@
       "catalogId": "DDB-CMB-CORE-018",
       "model": {
         "id": "PF-M018",
-        "artFile": "ddb-cmb-core-018__art-v1.png",
+        "artFile": "ddb-cmb-core-018__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-018",
         "name": "Hands, Feet, Repeat",
@@ -64110,9 +64209,13 @@
         ],
         "designAssessment": "Kept the alternating-limb toolkit while eliminating sequence tracking and arbitrary extra Attack plays.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separate Form poses have continuous adult limbs; raised palm, kick and backfist attach naturally without merged arms. Dummies have folded torsos/posts only, no human limbs. Blank Form faces and angular gray/ivory construction match master. All three dummy faces retain round punched eyes and bent red strips. Clear air through filing-loop arches and around detached envelope; no broad glow/floor on either background. All figures, feet, red loop, stamp tabs, envelope and dummy posts complete with margins. Long red loop and ivory relief stay legible on both themes; restrained material grain and local shadows.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-018__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -64253,10 +64356,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-018__hands-feet-repeat__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-018__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-018.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -64874,7 +64977,7 @@
       "catalogId": "DDB-CMB-CORE-019",
       "model": {
         "id": "PF-M019",
-        "artFile": "ddb-cmb-core-019__art-v1.png",
+        "artFile": "ddb-cmb-core-019__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-019",
         "name": "Head, Shoulders, Knees & Regret",
@@ -65037,9 +65140,13 @@
         ],
         "designAssessment": "Replaced three descending Hits with one contestable fitting; defender choice limits the disassembly.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three separated Bob figures have connected joints; high palm, near-dummy hand and low pad grip attach naturally. Kneeling feet/shoes remain continuous; no human limbs on dummy. Old002/007 comparison preserves swept hair, angular cheek/chin, white/iris eyes and broad adult physique; faceted rust/navy gi. Paper helmets, round dummy eyes and bent strips coherent. Air through descending paper ribbon, basket handles and between poses is clear; no broad background residue. All three figures, helmets, hands, shoes, pads, basket and posts complete with margins. Rust/teal/ivory/navy layers and local shadows read on both themes.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-019__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -65178,10 +65285,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-019__head-shoulders-knees-regret__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-019__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-019.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -66661,7 +66768,7 @@
       "catalogId": "DDB-CMB-CORE-020",
       "model": {
         "id": "PF-M020",
-        "artFile": "ddb-cmb-core-020__art-v1.png",
+        "artFile": "ddb-cmb-core-020__art-v2.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-020",
         "name": "High-Low Budget Cut",
@@ -66823,9 +66930,13 @@
         ],
         "designAssessment": "Made the budget cut an actual protection-layer decision and removed the old attack-generated Focus payout.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Form's high sheet pinch and low ruler grip have continuous forearms, natural joint alignment and plausible folded finger wraps; adult lunge/feet coherent. Blank oval face and angular gray/ivory Form match master. Round dummy eyes and bent solid strip, layered accordion torso and clipped folder retain materials. Both actual composites have clear air around raised sheet, ruler and falling disc; no opaque filled background or broad stage. Complete raised sheet, arms, long ruler, disc, both feet and dummy post. Ivory paper and brass disc remain distinct against both themes; ruler marks are physical ticks, not rendered UI/text.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-020__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -66966,10 +67077,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-020__high-low-budget-cut__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-020__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-020.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -68824,7 +68935,7 @@
       "catalogId": "DDB-CMB-CORE-021",
       "model": {
         "id": "PF-M021",
-        "artFile": "ddb-cmb-core-021__art-v1.png",
+        "artFile": "ddb-cmb-core-021__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-021",
         "name": "I Meant To Do That",
@@ -69089,10 +69200,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves I Meant To Do That's office-comedy identity as a complete Yell ultimate: Resubmit one rejected technique in another department instead of pretending its first delivery succeeded.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's guard hand and envelope edge grip connect naturally through shoulders/elbows/wrists; grip digits are plausible above/behind sheet. Stance continuous. Old001 Alice face/puff, white/iris eyes, adult scale and faceted ivory/teal/rust costume retained; dummy round eyes/bent strip correct. Clear actual gaps around envelope, divider feet and dummy folds on light/dark; no diffuse atmosphere. All hair, hands, shoes, one envelope, divider and dummy stand complete. Layered paper planes and restrained local shadows remain clear on both themes.",
+        "artSource": "included built-in image_gen reference-based illustration",
+        "artVersion": "ddb-cmb-core-021__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -69231,10 +69346,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-021__i-meant-to-do-that__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-021__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-021.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -72188,7 +72303,7 @@
       "catalogId": "DDB-RIT-CORE-005",
       "model": {
         "id": "PF-R005",
-        "artFile": "ddb-rit-core-005__art-v1.png",
+        "artFile": "ddb-rit-core-005__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-005",
         "sourceCategory": "Reaction Item",
@@ -72438,7 +72553,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Native packet-pinch crop shows fingers curling down from a palm aligned with forearm, rather than a broken wrist; opposed thumb/other grip parts plausibly behind packet. Resting hand joins naturally at hip. Alice old001 high puff, warm face, white/iris eyes and angular ivory/teal/rust gi retained; adult waist-up composition. Cup, noodles and sealed can rendered as matte paper. Steam is solid folded paper ribbons with clear air between them; no translucent smoke or broad background haze on either composite. Hair, both hands, packet, cup/steam and full can fit; lower torso is an intentional waist-up crop. Ivory noodles/ribbons separate from light theme by edge shadows and dark by clean cutouts; subdued palette, no branding.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-005__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -72559,10 +72678,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-005__instant-noodle-smokescreen__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-005__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-005.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -85653,7 +85772,7 @@
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "Land the lunge to gain 2 bonus Focus in addition to normal printed Focus.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-        "artFile": "036-art-v1.png",
+        "artFile": "ddb-atk-core-036__art-v2.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Attack",
         "effectProgram": [
@@ -85679,7 +85798,7 @@
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "identityFooter": "COMBAT V3 PLAYTEST",
         "parentReviewPending": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "runtimeNotes": [
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
@@ -85765,7 +85884,16 @@
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
-        "runtimeImplemented": false
+        "runtimeImplemented": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Exact old-target comparison preserves Alice lunge, two top-handle grips, rust tool, original crate/packing paper, existing crate pictogram and foreground checklist marks, dummy and impact wedges. No new text or pictogram was introduced. Actual corrected dark/light panels show clean negative space around the checklist instead of diffuse bloom, retaining a tight physical edge shadow. Adult face/eyes, angular costume, full framing and hand connections remain faithful.",
+        "artSource": {
+          "tool": "image_gen.imagegen",
+          "mode": "built-in edit",
+          "transparent_background": true,
+          "paidApi": false
+        },
+        "artVersion": "ddb-atk-core-036__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -85886,10 +86014,10 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-036__loading-dock-lunge__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/036-art-v1.png",
-        "current": false,
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-036__art-v2.png",
+        "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-036.png",
-        "needsRevision": true
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -101909,7 +102037,7 @@
       "catalogId": "DDB-RIT-CORE-006",
       "model": {
         "id": "PF-R006",
-        "artFile": "ddb-rit-core-006__art-v1.png",
+        "artFile": "ddb-rit-core-006__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-006",
         "sourceCategory": "Reaction Item",
@@ -102085,7 +102213,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's padded punch continues through a credible forearm/wrist; Bob top and bottom card-edge grips naturally oppose each other. Separate human bodies each have continuous limbs. Bob old002/007 angular jaw, swept forelock, white/iris eyes and broad adult shoulders persist; Alice old001 face/puff/eyes/costume coherent. Folded ribbon and glove remain paper props. Clear gaps between accordion ribbon folds and card/actors; no diffuse field or stage on either background. Both full actors, all hands/hair/shoes, glove, trailing ribbon and card complete. Faceted rust/teal/navy/ivory relief and local shadows legible on both themes.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-006__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -102206,10 +102338,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-006__official-time-out-card__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-006__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-006.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -104022,14 +104154,14 @@
       "catalogId": "DDB-CON-CORE-039",
       "model": {
         "id": "PF-C039",
-        "artFile": "ddb-con-core-039__art-v1.png",
+        "artFile": "ddb-con-core-039__art-v3.png",
         "reviewStatus": "Individually authored combat-v3 proposal; artwork, runtime and match balance pending",
         "type": "Consumable",
         "sourceCategory": "Consumable",
         "sourceBaseline": "redesign/combat-v3/baseline/models.json",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "runtimeImplemented": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artworkStatus": "Art brief only; no new artwork supplied",
         "sourceCatalogId": "DDB-CON-CORE-039",
         "name": "Overbooked Protein Shake",
@@ -104129,7 +104261,11 @@
         "artBrief": "A rust shaker bottle is wedged between two separate folded-fist appointment cards. Two clean ivory cards overflow its open cap, while a small navy approval clip hangs crookedly from an overfilled side pocket. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
         "supplyDisposition": "Return to Supply",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Actual light/dark composites show substantial transparent clearance above the raised lid tip and below the bottle base, resolving the frame-contact hold. Entire grouping is smaller and centered with clear margins on every side. Rust shaker, two distinct paper-fist appointment cards, two blank overflow cards and crooked navy/brass clip remain intact and proportionate, with consistent angular paper/felt material. No new actor, unrelated props, haze, checkerboard or display stage.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-con-core-039__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -104250,10 +104386,10 @@
       },
       "originalPng": "/redesign/consumables/output/originals/DDB-CON-CORE-039__overbooked-protein-shake__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-con-core-039__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CON-CORE-039.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -106154,7 +106290,7 @@
       "catalogId": "DDB-CMB-CORE-031",
       "model": {
         "id": "PF-M031",
-        "artFile": "ddb-cmb-core-031__art-v1.png",
+        "artFile": "ddb-cmb-core-031__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-031",
         "name": "Panic Into Purpose",
@@ -106421,10 +106557,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Panic Into Purpose's office-comedy identity as a complete Yell ultimate: Turn a bounded worry backlog into a fresh hand and a small protective filing wall.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice retains her approved adult face, brown skin, curled hair silhouette, white-and-iris eyes and ivory/slate/rust folded gi. Two attached forearms end in credible crumpled-note grips; native light/dark hand details show continuous wrists and plausible partially occluded digits. Locked tiny shredder, two worry notes, fresh blank pages, short protective paper wall and dummy are readable, with no brass currency. Actual light/dark composites show complete framing, crisp tactile paper/felt layers and clear isolation without ghost cloud, checkerboard or unrelated reference furniture.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-031__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -106563,10 +106703,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-031__panic-into-purpose__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-031.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -106747,7 +106887,7 @@
       "catalogId": "DDB-CMB-CORE-032",
       "model": {
         "id": "PF-M032",
-        "artFile": "ddb-cmb-core-032__art-v1.png",
+        "artFile": "ddb-cmb-core-032__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-032",
         "name": "Paperwork and Pain",
@@ -106987,10 +107127,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Paperwork and Pain's office-comedy identity as a complete Ascend ultimate: Expedite one paid training request directly to the desk behind a temporary protective folder.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Compared directly to old 002 and 007: v3 restores a narrower angular cheek/chin plane from the broad flatter v2 face. Bob nose, restrained half-smile and brow identity remain; visible whites and irises are preserved, not solid oval eyes. Swept layered brown forelock and cut pointed side/back layers now have the old card-scene silhouette and overlap depth; v2 had a rounder piled edge. Full-scene comparison retains broad adult shoulders/chest, substantial forearms and adult head/body relationship. Target crouched stance remains intact; no chibi head or toy-body conversion. Normalized feature crops were not used to measure proportions. Rust gi now has sharper layered collar/shoulder/cuff planes, lifted cut edges and deeper local fold shadows comparable to old 002/007; ivory belt and faceted navy trousers remain coherent. Warm matte paper skin, tactile rust/navy grain and restrained felt/cut-layer rendering align with the old scenes; no glossy plastic or broadly rounded doll shading. Native v2/v3 hand crops show a less puffed folder grip with separately readable digits, correctly placed thumb and connected wrist. Extended hand has a plausible booklet pinch with thumb on near face and other digits reasonably occluded; natural forearm/hand scale and neutral wrist. Both actual light/dark composites have clean isolation and complete framing. Two folders, booklet retrieval, dummy, paper trays and payments retain target placement; no chair/knee-pad/folder-strike props copied from old references.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-032__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -107129,10 +107273,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-032__paperwork-and-pain__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-032.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -107749,7 +107893,7 @@
       "catalogId": "DDB-RIT-CORE-007",
       "model": {
         "id": "PF-R007",
-        "artFile": "ddb-rit-core-007__art-v1.png",
+        "artFile": "ddb-rit-core-007__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-007",
         "sourceCategory": "Reaction Item",
@@ -107967,7 +108111,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Prop-only garage, perforated stub, guard panel and chute form a coherent folded-paper assembly; no anatomical issue or unwanted person. Teal/navy/ivory/rust geometry with brass fasteners stays within layered paper material; shield mark is a physical simple cutout, no text/UI. Both actual backgrounds show clear air around roof, stub notch and chute exit; dark interior is bounded by real walls, not background residue. Roof, projecting ticket, guard panel, chute and falling sheet complete with margins. Ivory stub and dark garage/chute surfaces remain readable in both themes through edge/contact shadows.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-007__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -108090,10 +108238,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-007__parking-validation-stub__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-007__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-007.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -109446,7 +109594,7 @@
       "catalogId": "DDB-CMB-CORE-033",
       "model": {
         "id": "PF-M033",
-        "artFile": "ddb-cmb-core-033__art-v1.png",
+        "artFile": "ddb-cmb-core-033__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-033",
         "name": "Personal Space Violation",
@@ -109766,10 +109914,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Personal Space Violation's office-comedy identity as a complete Yell ultimate: Make one close-range boundary statement and commit the rest of the Yell to stepping back.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Direct old002/old007/v2/v3 comparison shows restored angular cheek/chin and pointed swept hair layers, with white/iris eye construction, broad adult physique and sharper layered rust gi. The preserved wink/gritted reaction is appropriate to the existing recoil scene, not a new generic expression. Native comparisons show two credible attached guard hands with correctly opposed thumbs and natural wrist/forearm scale. Alice, her elbow pose, rug, costumes and prop framing remain stable. Both actual composites are clear and fully framed; no copied reference props or new actor.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-033__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -109910,10 +110062,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-033__personal-space-violation__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-033.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -111614,7 +111766,7 @@
       "catalogId": "DDB-CMB-CORE-034",
       "model": {
         "id": "PF-M034",
-        "artFile": "ddb-cmb-core-034__art-v1.png",
+        "artFile": "ddb-cmb-core-034__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-034",
         "name": "Pocket Snack Tactics",
@@ -111893,10 +112045,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Pocket Snack Tactics's office-comedy identity as a complete Yell ultimate: Save tomorrow's snack while spending its clean napkin on one current office ailment.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Direct old002/old007/v2/v3 comparison shows a narrower faceted lower face, swept pointed hair silhouette, adult body/head relationship and sharper rust gi/forearm planes; white/iris eyes and restrained expression remain. Native comparisons show less puffed napkin pinch and a credible snack pinch with natural thumb opposition and connected wrists. Napkin, sleeve ailment, intact snack wrapper, dummy and crouched scene layout remain. Both actual composites are clean and completely framed, with restrained matte paper/felt depth.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-034__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -112035,10 +112191,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-034__pocket-snack-tactics__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-034.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -112807,7 +112963,7 @@
       "catalogId": "DDB-RIT-CORE-008",
       "model": {
         "id": "PF-R008",
-        "artFile": "ddb-rit-core-008__art-v1.png",
+        "artFile": "ddb-rit-core-008__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-008",
         "sourceCategory": "Reaction Item",
@@ -112971,7 +113127,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Native flick-hand detail resolves two extended fingers, two curled fingers and opposed thumb with continuous neutral wrist; other hand plausibly hidden behind torso. Adult stance coherent. Direct old002/007 comparison preserves angular face/jaw, swept layered hair, white/iris eyes, broad adult physique and faceted rust gi/navy pants. Actual air between receipt scraps, arm and tray stays clear on both backgrounds; only tight paper edge softness. Complete full Bob, hand, shoes, airborne receipts and small two-sheet tray; no edge crop. Muted rust/navy/ivory/teal relief reads on both themes without stage, smoke or lettering.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-008__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -113094,10 +113254,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-008__pocket-sand-receipt__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-008__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-008.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -113106,7 +113266,7 @@
       "catalogId": "DDB-CMB-CORE-035",
       "model": {
         "id": "PF-M035",
-        "artFile": "ddb-cmb-core-035__art-v1.png",
+        "artFile": "ddb-cmb-core-035__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-035",
         "name": "Pointy End Forward",
@@ -113454,10 +113614,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Pointy End Forward's office-comedy identity as a complete Yell ultimate: Commit one implement to a precise fastening, then remove only the panel actually pierced.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice retains adult scale, identity, white/iris eyes, restrained expression and angular gi/trouser construction. Native hand details show one credible neutral-wrist letter-opener grip and a continuous supporting palm against the paper target; no disconnected or reversed hand. One intact folded manila panel falls while adjacent target panels remain; dummy round punched eyes and bent red strip mouth remain intact. Both actual composites have complete prop/actor framing, muted tactile material and clean isolation without haze, checkerboard, writing or injury imagery.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-035__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -113596,10 +113760,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-035__pointy-end-forward__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-035.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -116659,7 +116823,7 @@
       "catalogId": "DDB-CMB-CORE-036",
       "model": {
         "id": "PF-M036",
-        "artFile": "ddb-cmb-core-036__art-v1.png",
+        "artFile": "ddb-cmb-core-036__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-036",
         "name": "Purchase Order of Pain",
@@ -116915,10 +117079,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Purchase Order of Pain's office-comedy identity as a complete Ascend ultimate: Trade the field-tested tool for an actually purchased replacement without waiting for another Initiate.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Direct old002/old007/v2/v3 comparison restores angular lower-face planes and swept paper hair, adult broad physique and lifted layered gi/cuff shadows while retaining Bob eyes, target stance and token presentation. Native comparisons show credible baton wrap grip and token pinch with natural hand scale, clear thumb opposition and continuous forearms. Hatch, dummy, longer equipped baton and separate discarded old baton retain scene placement. Both actual composites are clear and fully framed with no reference prop contamination.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-036__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -117041,10 +117209,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-036__purchase-order-of-pain__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-036.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -117682,7 +117850,7 @@
       "catalogId": "DDB-CMB-CORE-037",
       "model": {
         "id": "PF-M037",
-        "artFile": "ddb-cmb-core-037__art-v1.png",
+        "artFile": "ddb-cmb-core-037__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-037",
         "name": "Questionable Geometry",
@@ -117982,10 +118150,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Questionable Geometry's office-comedy identity as a complete Yell ultimate: Choose a strange legal angle now, then draft one bounded follow-up from the available pages.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Faceless anonymous form retains blank oval head, angular ivory/gray paper body, simple mitten hands and connected two-arm/two-leg construction matching its opened master. Crooked unmarked protractor and one lifted attack-shaped sheet read as physical paper props beside the correctly faced dummy. Both actual composites show fully framed figure/protractor/sheet/dummy, crisp matte paper layers and clean outer transparency, without new human eyes, cloud/checkerboard, writing or unrelated props.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-037__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -118126,10 +118298,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-037__questionable-geometry__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-037.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -120605,7 +120777,7 @@
       "catalogId": "DDB-CMB-CORE-038",
       "model": {
         "id": "PF-M038",
-        "artFile": "ddb-cmb-core-038__art-v1.png",
+        "artFile": "ddb-cmb-core-038__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-038",
         "name": "Permit and Roundhouse",
@@ -120903,10 +121075,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Permit and Roundhouse's office-comedy identity as a complete Yell ultimate: Clear one filing pin from your own permit and deliver a bounded rejection with a roundhouse.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice retains adult identity, white/iris eyes, brown skin, curly updo and folded ivory/slate/rust costume. Exactly two connected legs form the roundhouse, with two plausible permit/clip grips; the lower forearm is reasonably occluded behind the held paper. Stamp-shaped strike cue, blank permit and dummy are physical papercraft. Both actual composites show complete framing, restrained material and clear outer alpha, with no duplicate anatomy, stray reference props, cloud/checkerboard or writing.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-038__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -121033,10 +121209,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-038__red-tape-and-roundhouse__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-038.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -122447,7 +122623,7 @@
       "catalogId": "DDB-CMB-CORE-039",
       "model": {
         "id": "PF-M039",
-        "artFile": "ddb-cmb-core-039__art-v1.png",
+        "artFile": "ddb-cmb-core-039__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-039",
         "name": "Return Receipt",
@@ -122695,10 +122871,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Return Receipt's office-comedy identity as a complete Yell ultimate: File one rejected delivery on top where you can find it and rebuild a small protective inbox.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two protective paper folders, blank envelope, fresh page/deck layers and one compact mail chute form a coherent office-paper still life. Paper grain, crisp cut edges and slate/rust/ivory depth match the approved material reference. Both actual composites show complete prop framing and clear isolation, with no human cast, currency, writing, ghost cloud/checkerboard or broad display stage.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-039__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -122839,10 +123019,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-039__return-receipt__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-039.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -126025,7 +126205,7 @@
       "catalogId": "DDB-CMB-CORE-040",
       "model": {
         "id": "PF-M040",
-        "artFile": "ddb-cmb-core-040__art-v1.png",
+        "artFile": "ddb-cmb-core-040__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-040",
         "name": "Rope-a-Dope-a-Dojo",
@@ -126296,10 +126476,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Rope-a-Dope-a-Dojo's office-comedy identity as a complete Reversal ultimate: Sacrifice the exact protective original to fund one emphatic reply from the ropes.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Direct old002/old007 full-scene and normalized feature comparisons preserve Bob angular cheek/chin, swept cut-paper brown hair, white/iris eyes and restrained expression. Broad adult chest/shoulders and normal head/body relationship remain; no rounded toy/chibi conversion. Rust gi has sharply layered collar/shoulder/cuff planes, substantial local overlap depth, ivory belt and faceted navy trousers; warm matte paper skin and felt grain align with the old scenes. Native light/dark hand details show a connected relaxed folder-feed wrist with plausible fingers/thumb occlusion behind the folder; padded punch glove joins naturally to the extended forearm with a credible glove-thumb form and adult scale. Exactly two arms and two crossed/leaning legs remain coherent. Soft physical ring ropes, one used folder, tiny corner shredder and dummy match the intended scene. Both actual composites are clear, fully framed and free of ghost cloud/checkerboard/unrelated reference props. This is a pass for this exact new scene, not blanket Bob approval.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-040__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -126442,10 +126626,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-040__rope-a-dope-a-dojo__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-040.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -132501,7 +132685,7 @@
       "catalogId": "DDB-CMB-CORE-041",
       "model": {
         "id": "PF-M041",
-        "artFile": "ddb-cmb-core-041__art-v1.png",
+        "artFile": "ddb-cmb-core-041__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-041",
         "name": "Shell Company",
@@ -132707,10 +132891,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Shell Company's office-comedy identity as a complete Block ultimate: Build the next hand from real defensive assets instead of adding an extra Block now.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two blue folder office facades occupy the holding-company box and separate discard tray; one unfolds toward the explicitly requested empty hand-shaped desk stand. The stand is rigid rust paper equipment, not a detached flesh hand. Both actual composites preserve fully framed architectural/folder/stand shapes, muted layered paper/felt material and clear outer space, with no added human cast, haze/checkerboard, logos or writing.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-041__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -132851,10 +133039,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-041__shell-company__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-041.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -142305,7 +142493,7 @@
       "catalogId": "DDB-CMB-CORE-044",
       "model": {
         "id": "PF-M044",
-        "artFile": "ddb-cmb-core-044__art-v1.png",
+        "artFile": "ddb-cmb-core-044__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-044",
         "name": "Swan Song",
@@ -142514,10 +142702,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Swan Song's office-comedy identity as a complete Yell ultimate: Make one committed finishing attempt through Armor and close your own attack sequence.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice retains adult face/hair/white-iris eyes and ivory/slate/rust costume, exactly two connected arms/legs and natural guard wrists. Her high kick is linked by a bounded swan-shaped physical paper arc; no duplicated limb is drawn. Desk, little blue-paper pond, folded swan, closed envelope box and dummy are coherent requested scene props. Both actual composites are fully framed with tactile angular folds and clean alpha, without ghost cloud/checkerboard or unrelated reference props.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-044__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -142658,10 +142850,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-044__swan-song__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-044.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -142870,14 +143062,14 @@
       "catalogId": "DDB-CON-CORE-054",
       "model": {
         "id": "PF-C054",
-        "artFile": "ddb-con-core-054__art-v1.png",
+        "artFile": "ddb-con-core-054__art-v3.png",
         "reviewStatus": "Individually authored combat-v3 proposal; artwork, runtime and match balance pending",
         "type": "Consumable",
         "sourceCategory": "Consumable",
         "sourceBaseline": "redesign/combat-v3/baseline/models.json",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "runtimeImplemented": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artworkStatus": "Art brief only; no new artwork supplied",
         "sourceCatalogId": "DDB-CON-CORE-054",
         "name": "Sweat Towel",
@@ -142972,7 +143164,11 @@
         "artBrief": "An ivory felt sweat towel pulls a loose brass staple out of a folded manila sleeve. Its other corner neatly folds a blank meditation-fan card beneath a small navy deck, from which two clean cards lift forward. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
         "supplyDisposition": "Return to Supply",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. New face, eyebrows, mouth, arms, cuffs and glove hands are removed. The original ivory felt towel remains, with a folded corner lifting the brass staple and another corner supporting the meditation fan beneath the navy deck/two blank cards. Muted tactile towel/paper materials, sleeve, staple, fan, deck and two cards remain coherent and completely framed. Both actual light/dark composites show clean isolation with no ghost cloud, checkerboard, new cast or unrelated props. Previous invented-character blocker is resolved.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-con-core-054__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -143103,10 +143299,10 @@
       },
       "originalPng": "/redesign/consumables/output/originals/DDB-CON-CORE-054__sweat-towel__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-con-core-054__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CON-CORE-054.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -146493,7 +146689,7 @@
       "catalogId": "DDB-RIT-CORE-010",
       "model": {
         "id": "PF-R010",
-        "artFile": "ddb-rit-core-010__art-v1.png",
+        "artFile": "ddb-rit-core-010__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-010",
         "sourceCategory": "Reaction Item",
@@ -146673,7 +146869,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's sheet-peel pinch and supporting palm attach through natural wrists; hidden fingers plausibly occluded by backing. Bob compact fist and forearm connect naturally. Bob retains old002/007 angular cheek/jaw, swept paper hair, adult broad shoulders/forearm and faceted rust folds. Alice old001 puff/white-iris eyes/warm skin/ivory-teal costume remains, with an alert expression. Clear air around peeling pass, backing, paper strike and sleeve wedges on light/dark; no cloudy halo. Intentional waist-up illustration; both heads, hair, hands, pass/backing and paper strike complete with outer margins. Matte rust/teal/navy/ivory paper material and local overlap shadows stay readable on both themes.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-010__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -146798,10 +146998,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-010__temporary-tattoo-pass__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-010__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-010.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -148044,7 +148244,7 @@
       "catalogId": "DDB-CMB-CORE-046",
       "model": {
         "id": "PF-M046",
-        "artFile": "ddb-cmb-core-046__art-v1.png",
+        "artFile": "ddb-cmb-core-046__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-046",
         "name": "The Full Tax Audit",
@@ -148247,10 +148447,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves The Full Tax Audit's office-comedy identity as a complete Ascend ultimate: Spend your ultimate on purchasing and draw order rather than immediate combat.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three receipt spindles at distinct heights, two sharply folded receipts, one brass disc in a cashier tray and one booklet beneath the deck are readable on the small navy audit desk. Muted tactile cardstock/felt geometry remains consistent. Both actual composites show complete spindle/desk/paper framing and clear isolation. Blank lower-shelf filing layers are minor audit-desk staging, not a separate contaminating organizer; no writing, human cast, haze/checkerboard or decorative stage.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-046__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -148391,10 +148595,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-046__the-full-tax-audit__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-046.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -149028,7 +149232,7 @@
       "catalogId": "DDB-CMB-CORE-047",
       "model": {
         "id": "PF-M047",
-        "artFile": "ddb-cmb-core-047__art-v1.png",
+        "artFile": "ddb-cmb-core-047__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-047",
         "name": "Three Breaths, One Regret",
@@ -149261,10 +149465,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Three Breaths, One Regret's office-comedy identity as a complete Yell ultimate: Trade a little safety for a larger, better-planned offensive hand.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Faceless form retains blank oval head, simple paper mitts and connected angular limbs. Fan, crossed blocked envelope, red attack sheet, sealed pending envelope and the long physical ivory ribbon make the three stations readable beside the correct dummy. Both actual composites preserve full framing and matte cut-paper/felt identity. Ribbon/breath strips have physical bounded edges; no added human face, disconnected limb, diffuse haze/checkerboard, text or unrelated props.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-047__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -149407,10 +149615,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-047__three-breaths-one-regret__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-047.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -149419,7 +149627,7 @@
       "catalogId": "DDB-CMB-CORE-048",
       "model": {
         "id": "PF-M048",
-        "artFile": "ddb-cmb-core-048__art-v1.png",
+        "artFile": "ddb-cmb-core-048__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-048",
         "name": "Three Forms, No Refunds",
@@ -149632,10 +149840,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Three Forms, No Refunds's office-comedy identity as a complete Yell ultimate: Sort spent attacks into one scheduled hand card and a known later deck segment.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Compact stepped filing cabinet contains blank upper/lower curled sheets under deck layers and a sealed middle envelope. Muted rust/navy/teal/ivory cardstock planes and material depth match the reference. Both actual composites show complete cabinet/feet/folder edges, although vertical margins are close; no actual physical crop is visible. Drawer staging is not a style defect. Clear outer transparency, no cloud/checkerboard, cast, writing or significant unintended props.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-048__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -149756,10 +149968,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-048__three-forms-no-refunds__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-048.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -150876,7 +151088,7 @@
       "catalogId": "DDB-CMB-CORE-050",
       "model": {
         "id": "PF-M050",
-        "artFile": "ddb-cmb-core-050__art-v1.png",
+        "artFile": "ddb-cmb-core-050__art-v2.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-050",
         "name": "Three-Piece, No Biscuit",
@@ -151087,10 +151299,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Three-Piece, No Biscuit's office-comedy identity as a complete Yell ultimate: Commit a three-card hand to one carefully priced printed-Power replacement.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Three explicitly linked anonymous-form poses retain blank heads, simple mitten hands and coherent two-arm/two-leg constructions per pose; the final folded boot sleeve contacts the correctly faced dummy. Tray compartments, two hand-strike envelopes and combined sleeve remain physical paper props. Both actual composites and native left/right edge crops confirm complete outer elbow/mitten and dummy sheet/base contours, with narrow horizontal margins but no actual crop. Muted angular material and clear alpha remain; no extra human eyes, cloud/checkerboard, writing or unrelated stage.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-050__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -151231,10 +151447,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-050__three-piece-no-biscuit__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-050.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -159964,7 +160180,7 @@
       "catalogId": "DDB-CON-CORE-058",
       "model": {
         "id": "PF-C058",
-        "artFile": "ddb-con-core-058__art-v1.png",
+        "artFile": "ddb-con-core-058__art-v3.png",
         "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -160059,7 +160275,12 @@
           "Explicit program is a proposed implementation plan, not verified runtime support."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Added eyes/brows/mouths are absent from both the ice pop and binder clip. Ivory ice pop, open manila wrapper, bent clip hinge, small paper puddle and functional felt repair mat retain the prior physical composition. Both actual composites preserve complete object boundaries and tactile restrained paper/felt rendering, with clean outer transparency and no ghost cloud/checkerboard, new character or unrelated prop. Previous invented-face blocker is resolved.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-con-core-058__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -160180,9 +160401,9 @@
       },
       "originalPng": "/redesign/consumables/output/originals/DDB-CON-CORE-058__warranty-approved-ice-pop__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
+        "sourceUrl": "/redesign/full-library/art/ddb-con-core-058__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CON-CORE-058.png",
         "needsRevision": false
       },
       "png": null,

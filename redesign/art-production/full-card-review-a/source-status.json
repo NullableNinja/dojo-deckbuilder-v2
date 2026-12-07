@@ -1,0 +1,16 @@
+{
+  "status": "Semantic first pass paused by parent pending authoritative publication source investigation",
+  "snapshotPrepared": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "newerCandidateUnderInvestigation": "f3a53aad (parent investigating remote dojo-deckbuilder-v2 branch/publication record)",
+  "sourceVerification": "B8 input hashes and model/edition/effect parity verified; that does not establish publication authority.",
+  "finalizedVerdicts": 0,
+  "finalizedProposals": 0,
+  "readForPreliminarySemanticInspection": "ATK CORE001-040 actual rules, abilities, programs and price records, plus complete supplied contract and guides; no verdicts finalized.",
+  "preservedFiles": [
+    "source-verification.json",
+    "methodology.json",
+    "selection-snapshot-01.json"
+  ],
+  "next": "Await parent authoritative snapshot. Never inherit draft judgments across changed model hashes. Continue current-image audit meanwhile."
+}
+

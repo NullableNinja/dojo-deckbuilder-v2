@@ -1,7 +1,7 @@
 {
   "reviewer": "independent visual reviewer02",
   "batch": "qa-con054-058-v3",
-  "updatedAt": "2026-12-07T21:09:24.797740+00:00",
+  "updatedAt": "2026-12-07T21:26:49.688102+00:00",
   "reviewComplete": true,
   "rendererMethod": "Pillow Image.alpha_composite: unmodified native raw RGBA over opaque #f4f0e6 and #16232d, saved as RGB proofs. Pairs use a LANCZOS viewing resize only. No creative pixel or alpha repair; hidden RGB at alpha zero is not haze.",
   "summary": {

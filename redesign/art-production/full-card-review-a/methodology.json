@@ -1,0 +1,28 @@
+{
+  "reviewer": "A",
+  "scope": "Every one of the 646 Second Printing catalog IDs, independent of reviewer B, in source-order batches of 50 (final batch 46).",
+  "authority": "Read-only review-inputs snapshot revision b8a7de739bdf8304129c917daa30dd3a546d495e. Latest supplied cardwriting rulings R1-R46 amend the generic Downloads prompt. No gameplay inference from older art-branch models.",
+  "checks": [
+    "Actual printed rules, structured abilities and paired runtime program: timing, targets, durations, limits, costs and visible resolution agree.",
+    "Concrete purpose in its family, archetype and Paper-Fu setting; meaningful distinction from other cards rather than novelty for its own sake.",
+    "Player choices in buying, sequencing, targeting, mode selection and resource tradeoffs; opponent answers and costs of answering.",
+    "Fun: readable payoff, office/dojo joke, satisfying setup, expressive choices and manageable bookkeeping.",
+    "Price formula and current permanent/Wear rules as consistency evidence; balance concerns are hypotheses until tested.",
+    "Preserve catalog IDs, names, flavor, current approved art/cast wherever possible; art mapping uses current catalogId and exact raw hash, separate from gameplay semantics."
+  ],
+  "verdicts": {
+    "retain": "No warranted change; individual reason explains this effect's fit, choices and fun. May carry a specific balance watch without asserting failure.",
+    "clarify": "Concrete replacement data fixes a demonstrated text/data ambiguity or mismatch without unnecessary redesign.",
+    "remake": "Concrete compatible replacement data addresses a specific dead effect, repetition, contradiction or unhealthy pattern. Existing shared primitives only.",
+    "scope-flag": "Contradiction or missing shared capability needs parent decision; no fabricated custom resolver or unapproved fighter rewrite."
+  },
+  "constraints": [
+    "No global models, native cards/effects, engine, snapshots, artwork, Git or other agents' files altered.",
+    "Parent reconciles reviews and integrates warranted remakes through current shared validation.",
+    "Preserve all 41 fighter identities/stats/abilities. Flag contradictions for parent review rather than silently replace them.",
+    "Assess all 45 Boss entries, but new Boss art remains deferred.",
+    "Do not read reviewer B's design verdicts until A's independent first pass of all646 is complete.",
+    "Do not mechanically manufacture approvals or changes. Metadata parity is not design acceptance; no cost curve or win-rate claim is called tested without actual tests."
+  ],
+  "imageAudit": "Existing image audit is retained separately under reviews/: batch05 completed, 250 unique raw hashes. Refresh current exact hashes before resuming; new candidates remain Pauli/reviewer03-owned."
+}

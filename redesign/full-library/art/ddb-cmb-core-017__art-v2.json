@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-017",
+  "modelId": "PF-M017",
+  "name": "Guarded Optimism",
+  "artMode": "scene",
+  "artBrief": "Alice stays behind a sturdy blue guard folder while the paper dummy's padded strike stops at its edge. She folds a tiny red counterattack arrow into a seed envelope; beyond it one blank ivory idea sheet sprouts from a miniature desk planter. Calm comic patience, heavy paper shadows, no wording, glow, UI or frame.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-017__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nALICE: Match supporting master identity: adult warm-brown-skinned woman, high curly dark puff, white-and-brown-iris eyes, ivory gi, slate-teal sleeves/trousers, rust sash, dark shoes, restrained expression; adult head/body and natural hands.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: Alice stays behind a sturdy blue guard folder while the paper dummy's padded strike stops at its edge. She folds a tiny red counterattack arrow into a seed envelope; beyond it one blank ivory idea sheet sprouts from a miniature desk planter. Calm comic patience, heavy paper shadows, no wording, glow, UI or frame.\nCOMPOSITION: One complete Alice, folder in one hand, other folds tiny red counter arrow into seed envelope. One idea sheet sprouts. Dummy strike is paper flap, not human arm.\nOnly authored cast: ILL-ALICE, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-acb0eb7a-724a-4591-bd67-571d3e7fc502.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:10:26.299Z",
+  "inspection": "Pass: Independent visual review. Alice's high folder grip and low arrow/envelope pinch are attached to natural wrists; crouched legs/feet continuous. Dummy strike is a clipped folded prop, no human limb. Alice old001 face, high puff, eye whites/irises, adult scale and faceted gi remain; dummy round eyes/bent strip correct. Plant is a small physical paper prop. Native idea-sheet crop confirms tight material edge, clear adjacent dark air and no broad bloom; rest of both composites clear. Full Alice, hair, hands, feet, folder, envelope, planter, idea sheet and dummy stand complete. Ivory sheet remains visible on light with cut-edge shadow and on navy without halo; small green leaves read as plant material, not a background wash.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-017__art-v2--df63c5a72a53-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-017",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

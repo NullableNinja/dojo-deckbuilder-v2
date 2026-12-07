@@ -18,7 +18,7 @@
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-62de13e5-47d1-4f50-bfc6-2539034da97d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
   "inspection": "Pass: Independent visual review: One narrow charcoal ribbon visibly loops around a single battered blank folder-shield and into the tiny navy printer, which releases one long blank ivory receipt. Exactly one deliberate edge notch is visible on the shield. Printer/ribbon/receipt relationships remain continuous, with restrained tactile material. Both composites preserve complete receipt curl, ribbon and shield framing and clear isolation; no printed text, glyph controls, unrelated furniture or cast.",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
   "rawTechnicalMetadata": {
     "mode": "RGBA",

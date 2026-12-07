@@ -1,0 +1,1015 @@
+{
+  "updatedAt": "2026-12-07T21:19:10.041257+00:00",
+  "rendererMethod": "Pillow alpha_composite of unmodified native raw RGBA on opaque #f4f0e6/#16232d; saved RGB proofs, pair/old-new grids are LANCZOS viewing resizes only. No raw pixels or alpha edited.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-042__art-v2.png",
+      "rawSha256": "4a95443ffd1891c329efdda9c2d030f6eb17e861ca36b9cd315042ccf18d2872",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 783791,
+        "partialAlphaPixels": 785868,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            21,
+            1438,
+            1086
+          ],
+          "8": [
+            34,
+            39,
+            1427,
+            1056
+          ],
+          "32": [
+            34,
+            40,
+            1425,
+            1056
+          ],
+          "128": [
+            35,
+            40,
+            1424,
+            1055
+          ],
+          "255": [
+            36,
+            41,
+            1422,
+            1054
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-042",
+      "name": "Shin Happens",
+      "filename": "ddb-cmb-core-042__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "brief": "Alice checks Bob's low padded training kick with a shin-level folded folder, then returns one low tap that nudges a tiny mop bucket into a neat spill beneath Bob. Bob stays upright with a comic worried balance, two human legs each and no injury. Slate-teal versus brick-red, tactile paper water shape, no warning lettering.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Shin Happens. Alice checks Bob's low padded training kick with a shin-level folded folder, then returns one low tap that nudges a tiny mop bucket into a neat spill beneath Bob. Bob stays upright with a comic worried balance, two human legs each and no injury. Slate-teal versus brick-red, tactile paper water shape, no warning lettering. Dominant Bob identity/style references are OLD APPROVED CARD SCENES1+2: exact narrower angular adult cheek/chin, swept layered chestnut hair, normal iris-white eyes, broad adult physique and original head/body ratio, natural hand/forearm scale, sharp folded rustgi, ivorybelt/navytrousers/charcoalshoes; tactile matte cut-paper skin and strong LOCAL fold shadows. Do not drift to rounded toy face/head, puffed glove-like HUMAN hands, flat sticker face or glossy plastic. Preserve indicated other cast from image3. A SINGLE coherent final physical moment, each human has two connected arms/hands and two legs, five digits or natural clear occlusion, correct thumb/wrist anatomy. Dummy ifpresent has two round punched eyes, narrow bent red paper mouth, NO limbs. Don'tcopy oldchair, kneepad, stampstrike, arrows or unrelated props. All full characters and props comfortably inside landscape canvas. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-043__art-v2.png",
+      "rawSha256": "7972efa529701a4298b8098298fdebb231c74d1c21e5bb3537022403fa365d23",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 734085,
+        "partialAlphaPixels": 836749,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            5,
+            0,
+            1441,
+            1077
+          ],
+          "32": [
+            5,
+            2,
+            1440,
+            1076
+          ],
+          "128": [
+            6,
+            3,
+            1439,
+            1076
+          ],
+          "255": [
+            27,
+            9,
+            1426,
+            1072
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "filename": "ddb-cmb-core-043__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob uses one long cardboard mailing-tube staff in both hands for a Mid thrust and low sweep at the square dummy, then plants that exact staff diagonally across a narrow office doorway. His final pose is visibly braced rather than attacking. Brick-red/navy felt, ivory tube grain and heavy paper shadows, no text.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Stick Around. Bob uses one long cardboard mailing-tube staff in both hands for a Mid thrust and low sweep at the square dummy, then plants that exact staff diagonally across a narrow office doorway. His final pose is visibly braced rather than attacking. Brick-red/navy felt, ivory tube grain and heavy paper shadows, no text. Dominant Bob identity/style references are OLD APPROVED CARD SCENES1+2: exact narrower angular adult cheek/chin, swept layered chestnut hair, normal iris-white eyes, broad adult physique and original head/body ratio, natural hand/forearm scale, sharp folded rustgi, ivorybelt/navytrousers/charcoalshoes; tactile matte cut-paper skin and strong LOCAL fold shadows. Do not drift to rounded toy face/head, puffed glove-like HUMAN hands, flat sticker face or glossy plastic. Preserve indicated other cast from image3. A SINGLE coherent final physical moment, each human has two connected arms/hands and two legs, five digits or natural clear occlusion, correct thumb/wrist anatomy. Dummy ifpresent has two round punched eyes, narrow bent red paper mouth, NO limbs. Don'tcopy oldchair, kneepad, stampstrike, arrows or unrelated props. All full characters and props comfortably inside landscape canvas. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-045__art-v2.png",
+      "rawSha256": "8bb86940d1b8ba3925426406e01b6b52a40cbc76433b0386900150c3c45feda7",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 590490,
+        "partialAlphaPixels": 980765,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            2,
+            1439,
+            1086
+          ],
+          "8": [
+            14,
+            13,
+            1435,
+            1076
+          ],
+          "32": [
+            17,
+            13,
+            1431,
+            1075
+          ],
+          "128": [
+            20,
+            14,
+            1427,
+            1073
+          ],
+          "255": [
+            31,
+            15,
+            1424,
+            1046
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "filename": "ddb-cmb-core-045__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob sweeps a miniature paper blanket around the square dummy's folded base, then taps a single harmless office staple onto a High reply envelope above its head. A tiny pillow-shaped folder reinforces the bedtime joke without showing a sleeping human. Brick-red/navy/ivory layers and heavy soft shadows, no lettering, labels or UI.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Sweep Dreams. Bob sweeps a miniature paper blanket around the square dummy's folded base, then taps a single harmless office staple onto a High reply envelope above its head. A tiny pillow-shaped folder reinforces the bedtime joke without showing a sleeping human. Brick-red/navy/ivory layers and heavy soft shadows, no lettering, labels or UI. Dominant Bob identity/style references are OLD APPROVED CARD SCENES1+2: exact narrower angular adult cheek/chin, swept layered chestnut hair, normal iris-white eyes, broad adult physique and original head/body ratio, natural hand/forearm scale, sharp folded rustgi, ivorybelt/navytrousers/charcoalshoes; tactile matte cut-paper skin and strong LOCAL fold shadows. Do not drift to rounded toy face/head, puffed glove-like HUMAN hands, flat sticker face or glossy plastic. Preserve indicated other cast from image3. A SINGLE coherent final physical moment, each human has two connected arms/hands and two legs, five digits or natural clear occlusion, correct thumb/wrist anatomy. Dummy ifpresent has two round punched eyes, narrow bent red paper mouth, NO limbs. Don'tcopy oldchair, kneepad, stampstrike, arrows or unrelated props. All full characters and props comfortably inside landscape canvas. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-049__art-v2.png",
+      "rawSha256": "6781755b102955e44a44c6cc8ec93878c4a544bb0cbddaa325851370523a95f4",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 567122,
+        "partialAlphaPixels": 1003439,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1431,
+            1086
+          ],
+          "8": [
+            18,
+            13,
+            1428,
+            1080
+          ],
+          "32": [
+            19,
+            13,
+            1427,
+            1080
+          ],
+          "128": [
+            20,
+            14,
+            1426,
+            1079
+          ],
+          "255": [
+            23,
+            16,
+            1425,
+            1064
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "filename": "ddb-cmb-core-049__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob performs two compact padded strikes on the square dummy, takes a drink from a tiny paper water cup, and trades a third folded red punch sheet into a discard tray for one fresh ivory page. The empty cup rests in a supply rack, not the discard tray. Brick-red/navy felt, tactile paper water and deep shadows; no lettering.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Three-Piece & Hydration. Bob performs two compact padded strikes on the square dummy, takes a drink from a tiny paper water cup, and trades a third folded red punch sheet into a discard tray for one fresh ivory page. The empty cup rests in a supply rack, not the discard tray. Brick-red/navy felt, tactile paper water and deep shadows; no lettering. Use old approved Bob CARD SCENES1+2 as DOMINANT identity/proportions/material, preserve old angular face/jaw/normal iris-white eyes, swept chestnut paperhair, adult broad shoulders, original head/body and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers. No flatter round face, chibi/oversizehead, inflated mitt-like HUMAN hands or doll-body. Other indicated cast follows image3. ONE coherent final physical moment and ONE instance of each indicated actor, earlier actions conveyed by placed props. Each human has exactly two connected arms and two legs; correct shoulders/elbows/wrists/5digits or natural occlusion. Exactly one stick perhand iftwo sticks described; keep eachshaft continuous. Dummy has round punched eyes/bentstripmouth/post/base and NO limbs. No copying oldchair, kneepad, folderstrike or arrows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
+      "rawSha256": "3c9934999e4cb0fc6702c28e15d5f8282e86da7581f4d69554e62abb3257dcef",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 758592,
+        "partialAlphaPixels": 812701,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            17,
+            63,
+            1414,
+            1043
+          ],
+          "32": [
+            18,
+            63,
+            1414,
+            1043
+          ],
+          "128": [
+            18,
+            64,
+            1413,
+            1042
+          ],
+          "255": [
+            25,
+            66,
+            1408,
+            1041
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "filename": "ddb-cmb-core-051__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob attacks the paper dummy with two separate rolled-office-paper sticks, then crosses those exact sticks into an awkward X above a blue guard folder lifted from a discard tray. One stick in each hand, no spare limbs; both sticks finish angled sideways to show their commitment. Brick-red/navy/ivory felt-paper depth, no text.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Two Sticks, No Plan. Bob attacks the paper dummy with two separate rolled-office-paper sticks, then crosses those exact sticks into an awkward X above a blue guard folder lifted from a discard tray. One stick in each hand, no spare limbs; both sticks finish angled sideways to show their commitment. Brick-red/navy/ivory felt-paper depth, no text. Use old approved Bob CARD SCENES1+2 as DOMINANT identity/proportions/material, preserve old angular face/jaw/normal iris-white eyes, swept chestnut paperhair, adult broad shoulders, original head/body and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers. No flatter round face, chibi/oversizehead, inflated mitt-like HUMAN hands or doll-body. Other indicated cast follows image3. ONE coherent final physical moment and ONE instance of each indicated actor, earlier actions conveyed by placed props. Each human has exactly two connected arms and two legs; correct shoulders/elbows/wrists/5digits or natural occlusion. Exactly one stick perhand iftwo sticks described; keep eachshaft continuous. Dummy has round punched eyes/bentstripmouth/post/base and NO limbs. No copying oldchair, kneepad, folderstrike or arrows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-052__art-v2.png",
+      "rawSha256": "4e0b1de3977d33e8b2aa6477dbadb3754e1ed9392f38faf4ecfc93e5af39e15d",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 754092,
+        "partialAlphaPixels": 816976,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1074
+          ],
+          "8": [
+            57,
+            32,
+            1431,
+            1065
+          ],
+          "32": [
+            57,
+            32,
+            1430,
+            1063
+          ],
+          "128": [
+            58,
+            33,
+            1430,
+            1062
+          ],
+          "255": [
+            59,
+            34,
+            1428,
+            1061
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-052",
+      "name": "Weaponized Serenity",
+      "filename": "ddb-cmb-core-052__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "brief": "Alice completes a short training-fan pose and controlled baton contact on the square dummy, then lays the same rolled-paper Weapon across a tiny felt meditation cushion. A bent sleeve crease gently relaxes as she sits with open empty hands. Ivory/slate-teal/rust tactile calm, no glow, words, UI or playable fighter.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Weaponized Serenity. Alice completes a short training-fan pose and controlled baton contact on the square dummy, then lays the same rolled-paper Weapon across a tiny felt meditation cushion. A bent sleeve crease gently relaxes as she sits with open empty hands. Ivory/slate-teal/rust tactile calm, no glow, words, UI or playable fighter. Show exactly one Alice, matching approved old001+master identity. Use one coherent final relaxed seated pose with the rolled-paper baton laid on the meditation cushion; nearby dummy and practice fan convey previous training. No duplicated arms/legs; two natural empty five-digit hands, connected wrists/forearms, adult proportions. Dummy retains round punched eyes and bent red strip mouth, no limbs. Do not copy stamp fromold001. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
+      "rawSha256": "6c442b0d03a015f130268cf77cd1eede9de6e6e6afaae3bc4e6781812f26ba1b",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 610178,
+        "partialAlphaPixels": 959946,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1448,
+            1072
+          ],
+          "8": [
+            16,
+            37,
+            1437,
+            1069
+          ],
+          "32": [
+            17,
+            37,
+            1437,
+            1069
+          ],
+          "128": [
+            17,
+            38,
+            1437,
+            1069
+          ],
+          "255": [
+            20,
+            39,
+            1428,
+            1068
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "filename": "ddb-cmb-core-053__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "brief": "Alice makes two clean wing-arm parries against Bob's padded training hands, then catches one blank red hand-technique page from a fan of four paper airplanes on a desk. Her two folded carbon-paper wing props stay attached to the forearms, never becoming extra limbs. Slate-teal/brick-red, warm paper and felt, no lettering.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Wing It. Alice makes two clean wing-arm parries against Bob's padded training hands, then catches one blank red hand-technique page from a fan of four paper airplanes on a desk. Her two folded carbon-paper wing props stay attached to the forearms, never becoming extra limbs. Slate-teal/brick-red, warm paper and felt, no lettering. Use old approved Bob CARD SCENES1+2 as DOMINANT identity/proportions/material, preserve old angular face/jaw/normal iris-white eyes, swept chestnut paperhair, adult broad shoulders, original head/body and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers. No flatter round face, chibi/oversizehead, inflated mitt-like HUMAN hands or doll-body. Other indicated cast follows image3. ONE coherent final physical moment and ONE instance of each indicated actor, earlier actions conveyed by placed props. Each human has exactly two connected arms and two legs; correct shoulders/elbows/wrists/5digits or natural occlusion. Exactly one stick perhand iftwo sticks described; keep eachshaft continuous. Dummy has round punched eyes/bentstripmouth/post/base and NO limbs. No copying oldchair, kneepad, folderstrike or arrows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-054__art-v2.png",
+      "rawSha256": "6c437810531027b9c5116064f3c0baf9aaedf65abd1cee17f085e5998b777e9c",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 666542,
+        "partialAlphaPixels": 904535,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1436,
+            1086
+          ],
+          "8": [
+            11,
+            31,
+            1434,
+            1072
+          ],
+          "32": [
+            11,
+            32,
+            1434,
+            1072
+          ],
+          "128": [
+            11,
+            32,
+            1434,
+            1072
+          ],
+          "255": [
+            15,
+            34,
+            1431,
+            1069
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "filename": "ddb-cmb-core-054__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "brief": "Bob's return punch leaves one red technique envelope in a tiny wrong-door mail slot. In the next linked pose a clear Mid elbow at the same square dummy pushes open the neighboring correct slot and retrieves that exact red envelope. Two distinct office doors, one dummy identity, brick-red/navy paper depth, no door labels or words.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Wrong Door, Right Elbow. Narrative concept: Bob's return punch leaves one red technique envelope in a tiny wrong-door mail slot. In the next linked pose a clear Mid elbow at the same square dummy pushes open the neighboring correct slot and retrieves that exact red envelope. Two distinct office doors, one dummy identity, brick-red/navy paper depth, no door labels or words. Render a SINGLE readable final action moment, one instance of each indicated actor; use doors/slots or prize props to suggest the preceding action, no duplicate body/limbs or panels. Bob identity/style comes from DOMINANT old approved card scenes1+2, same adult angular cheek/jaw/normal iris-white eye scale, swept chestnut hair, broad adult physique, original head/body and natural hand/forearm proportions, deep faceted rustgi folds, ivorybelt/navytrousers. No round toy head, puffy HUMAN mittens or flattened stickerface. Other cast fromimage3preserved. Each human exactly two connected arms/hands and two legs, neutral credible wrists and thumb/fourfingers or clear natural occlusion. Dummy ifpresent has round punched eyes and thin bent redstripmouth, NO limbs. No copiedchair/kneepad/stampstrike/arrows. Preserve absurd office martial-arts joke and character personality. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-055__art-v2.png",
+      "rawSha256": "8be117a18dae84a1f8732b2a7c65dab3e7d66c82d4dd0bf2a0426ef26c2f67be",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 696714,
+        "partialAlphaPixels": 873957,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1434,
+            1073
+          ],
+          "8": [
+            18,
+            15,
+            1416,
+            1071
+          ],
+          "32": [
+            18,
+            15,
+            1415,
+            1071
+          ],
+          "128": [
+            19,
+            16,
+            1415,
+            1071
+          ],
+          "255": [
+            25,
+            17,
+            1412,
+            1069
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-055",
+      "name": "You Missed, Congratulations",
+      "filename": "ddb-cmb-core-055__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "brief": "Alice ducks Bob's padded punch with a small office-party ribbon fluttering beside her, then taps his training pad with one carefully measured return punch. A comically tiny prize cup holds one narrow blank coupon, with a second matching coupon balanced precisely on its rim. Slate-teal versus brick-red, soft paper shadows, no printed congratulations or numerals.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu You Missed, Congratulations. Narrative concept: Alice ducks Bob's padded punch with a small office-party ribbon fluttering beside her, then taps his training pad with one carefully measured return punch. A comically tiny prize cup holds one narrow blank coupon, with a second matching coupon balanced precisely on its rim. Slate-teal versus brick-red, soft paper shadows, no printed congratulations or numerals. Render a SINGLE readable final action moment, one instance of each indicated actor; use doors/slots or prize props to suggest the preceding action, no duplicate body/limbs or panels. Bob identity/style comes from DOMINANT old approved card scenes1+2, same adult angular cheek/jaw/normal iris-white eye scale, swept chestnut hair, broad adult physique, original head/body and natural hand/forearm proportions, deep faceted rustgi folds, ivorybelt/navytrousers. No round toy head, puffy HUMAN mittens or flattened stickerface. Other cast fromimage3preserved. Each human exactly two connected arms/hands and two legs, neutral credible wrists and thumb/fourfingers or clear natural occlusion. Dummy ifpresent has round punched eyes and thin bent redstripmouth, NO limbs. No copiedchair/kneepad/stampstrike/arrows. Preserve absurd office martial-arts joke and character personality. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-ppr-001__art-v2.png",
+      "rawSha256": "936480a4b1eb70318e0a1ca62add163c08a92754d303743adff03561ba3297ba",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 837355,
+        "partialAlphaPixels": 733612,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            4,
+            1434,
+            1086
+          ],
+          "8": [
+            21,
+            53,
+            1418,
+            1068
+          ],
+          "32": [
+            22,
+            54,
+            1416,
+            1067
+          ],
+          "128": [
+            23,
+            54,
+            1415,
+            1065
+          ],
+          "255": [
+            24,
+            55,
+            1414,
+            1054
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-PPR-001",
+      "name": "Slip and Seal",
+      "filename": "ddb-cmb-ppr-001__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "brief": "Alice creates one small blue paper spill beside the square dummy, follows with a low contact, then slides that same wet office form into a tiny transparent paper laminating sleeve. The floor patch visibly disappears as the sleeve closes around the dummy's envelope, with one fresh card and one discard at the side. Tactile ivory/slate/rust, no text or UI.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Slip and Seal. Alice creates one small blue paper spill beside the square dummy, follows with a low contact, then slides that same wet office form into a tiny transparent paper laminating sleeve. The floor patch visibly disappears as the sleeve closes around the dummy's envelope, with one fresh card and one discard at the side. Tactile ivory/slate/rust, no text or UI. One readable physical scene, exactly one Alice and one paper dummy; do not duplicate human/mannequin body parts to show multiple steps. Preserve Alice's old001+master adult identity, brown skin/dark curly updo, ivory/slate-teal gi/rustsash, iris-white eyes. Exactly two connected arms and two legs on actor, natural shoulders/elbows/wrists; dummy has NO arms/legs, two round punched eyes and one thin bent red paper strip mouth. Paper status props convey earlier contacts; no injuries, floating flesh hands or copied reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-ppr-002__art-v2.png",
+      "rawSha256": "d0c8b9ba6ff774eed6d1853d49ab8b370ca0f71617d4f7170630acdd993c4eb1",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 755346,
+        "partialAlphaPixels": 816030,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1434,
+            1070
+          ],
+          "8": [
+            52,
+            96,
+            1397,
+            1043
+          ],
+          "32": [
+            53,
+            96,
+            1397,
+            1043
+          ],
+          "128": [
+            54,
+            97,
+            1396,
+            1042
+          ],
+          "255": [
+            56,
+            98,
+            1393,
+            1036
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-PPR-002",
+      "name": "Inkfire",
+      "filename": "ddb-cmb-ppr-002__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "A stained ink bottle beside one small already-scorched office form feeds a single orange paper flame into a closed metal-paper cash-out tray. The black ink blot remains visibly wet on a separate intact recovery form; only one charred corner is consumed. Ivory/slate/soot/rust tactile geometry, no toxic labels, words, UI or frame.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu Inkfire. A stained ink bottle beside one small already-scorched office form feeds a single orange paper flame into a closed metal-paper cash-out tray. The black ink blot remains visibly wet on a separate intact recovery form; only one charred corner is consumed. Ivory/slate/soot/rust tactile geometry, no toxic labels, words, UI or frame. INANIMATE PROPS ONLY: no human cast, faces, eyes, arms, hands or legs. Ref provides material style only, do not copy training glove, ruler, filing trays or reference folders. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-ppr-003__art-v2.png",
+      "rawSha256": "dd7557b5da3815bb47c775aa63ea7488a277e7ab5bd34f2b0659b89a879e3753",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 919700,
+        "partialAlphaPixels": 652321,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            23,
+            1442,
+            1086
+          ],
+          "8": [
+            88,
+            208,
+            1365,
+            971
+          ],
+          "32": [
+            88,
+            208,
+            1356,
+            961
+          ],
+          "128": [
+            89,
+            209,
+            1344,
+            951
+          ],
+          "255": [
+            90,
+            212,
+            1343,
+            933
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-PPR-003",
+      "name": "Carbon-Copy Bonfire",
+      "filename": "ddb-cmb-ppr-003__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "Two already-creased blank carbon forms curl into a small contained rust-paper flame beside an ink-free office brazier. The approved generic cast, tactile paper geometry and heavy soft shadows; no words, bands or UI.",
+      "productionPrompt": "Use case: stylized-concept. New independent Paper-Fu Carbon-Copy Bonfire. Two already-creased blank carbon forms curl into a small contained rust-paper flame beside an ink-free office brazier. The approved generic cast, tactile paper geometry and heavy soft shadows; no words, bands or UI. INANIMATE PROPS ONLY: no human cast, faces, eyes, arms, hands or legs. Ref provides material style only, do not copy training glove, ruler, filing trays or reference folders. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-ppr-004__art-v2.png",
+      "rawSha256": "cadb32a7d5461b86cfbd9c550f0b3b81ab76e4c8643ee3833d90c858a8f8cf54",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 978685,
+        "partialAlphaPixels": 591805,
+        "alphaBBoxes": {
+          "1": [
+            25,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            59,
+            10,
+            1189,
+            1073
+          ],
+          "32": [
+            59,
+            10,
+            1189,
+            1073
+          ],
+          "128": [
+            60,
+            10,
+            1188,
+            1072
+          ],
+          "255": [
+            62,
+            15,
+            1187,
+            1071
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-PPR-004",
+      "name": "Paper Trail",
+      "filename": "ddb-cmb-ppr-004__art-v2.png",
+      "version": 2,
+      "castIds": [
+        "ILL-FORM",
+        "ILL-DUMMY"
+      ],
+      "brief": "A faceless paper form makes one High and one Low contact on the square dummy, leaving a single red-edged filing ribbon between the two points. The first technique page visibly slides under a deck stack while one new ivory page rises. Exactly one sharp paper tab remains on the dummy's envelope, no wounds, no text, warm tactile shadows.",
+      "productionPrompt": "Use case: illustration-story. New independent Paper-Fu Paper Trail. A faceless paper form makes one High and one Low contact on the square dummy, leaving a single red-edged filing ribbon between the two points. The first technique page visibly slides under a deck stack while one new ivory page rises. Exactly one sharp paper tab remains on the dummy's envelope, no wounds, no text, warm tactile shadows. One readable physical scene, exactly one faceless paper mannequin form and one paper dummy; do not duplicate human/mannequin body parts to show multiple steps. Form has blank oval faceless head with NO eyes/mouth, angular ivory/slategray paper planes, rust joints and original simple paper mitten hands. No Bob or Alice. Exactly two connected arms and two legs on actor, natural shoulders/elbows/wrists; dummy has NO arms/legs, two round punched eyes and one thin bent red paper strip mouth. Paper status props convey earlier contacts; no injuries, floating flesh hands or copied reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-060__art-v2.png",
+      "rawSha256": "dc11a4299ddb61b3d5209b3a86b9d65befa2dda40717ea42e0821d473500e7ce",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 745062,
+        "partialAlphaPixels": 827014,
+        "alphaBBoxes": {
+          "1": [
+            33,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            108,
+            6,
+            1332,
+            1085
+          ],
+          "32": [
+            108,
+            7,
+            1332,
+            1085
+          ],
+          "128": [
+            109,
+            7,
+            1331,
+            1084
+          ],
+          "255": [
+            111,
+            10,
+            1329,
+            1082
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "filename": "ddb-con-core-060__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Water Bottle. Exact current art brief: An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  Exactly THREE blank ivory cards lean together; ONE separate gray card is beneath that stack; the single fist on top is a compact symbolic folded-paper icon on a card, no fleshy hand. Any wet blue patch stays inside/at the small towel, no visible surrounding floor. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-061__art-v2.png",
+      "rawSha256": "3d7fe111987b3bd5c1ec2f70ea19c88a990d0e7a61a5f56bd3d515fe1e128ee8",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 637669,
+        "partialAlphaPixels": 934576,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1434,
+            1086
+          ],
+          "8": [
+            92,
+            16,
+            1318,
+            1066
+          ],
+          "32": [
+            92,
+            16,
+            1317,
+            1064
+          ],
+          "128": [
+            93,
+            17,
+            1316,
+            1064
+          ],
+          "255": [
+            95,
+            18,
+            1247,
+            1015
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "filename": "ddb-con-core-061__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Weighted Vest. Exact current art brief: An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  The vest is EMPTY, with no wearer, neck, hands or head. It wraps the SAME single battered navy chest plate; no pristine duplicate plate. One small frayed seam is reinforced by rust felt weight pockets, one discarded fist-fold CARD on the compact repair mat. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+      "status": "awaiting-independent-visual-review"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-core-062__art-v2.png",
+      "rawSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1222584,
+        "partialAlphaPixels": 349425,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1428,
+            1086
+          ],
+          "8": [
+            139,
+            302,
+            1308,
+            824
+          ],
+          "32": [
+            139,
+            302,
+            1307,
+            824
+          ],
+          "128": [
+            140,
+            303,
+            1306,
+            823
+          ],
+          "255": [
+            143,
+            324,
+            1305,
+            822
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "filename": "ddb-con-core-062__art-v2.png",
+      "version": 2,
+      "castIds": [],
+      "brief": "A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+      "productionPrompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Pocket Yoyo. Exact current art brief: A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  Exactly TWO navy shell-shaped paper tabs total: one is hooked away by the yoyo string, the other stays attached. The sleeve is EMPTY manila cardboard, never an arm. One sharp crease shows where taut string touches; no fingers or extra loops. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+      "status": "awaiting-independent-visual-review"
+    }
+  ]
+}

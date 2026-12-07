@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-001",
+    "anatomy": "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
+    "styleAndCast": "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
+    "alpha": "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
+    "framing": "All three sequence poses and targets fit; no crop.",
+    "issues": [
+      {
+        "type": "alpha",
+        "finding": "Broad pale alpha haze around the two upper sequence scenes and ribbon is visible on the actual dark composite, including gaps between limbs and targets.",
+        "repair": "Reference-preserving alpha/background correction only for this exact current raw; keep all figures, sequence, props and paper depth."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-004",
+    "anatomy": "Native grip detail shows opposed thumb across strap and four curled fingers with partial overlap; wrist continues neutrally from cuff.",
+    "styleAndCast": "Round buckler uses layered ivory/navy card, brass boss and restrained paper/felt; stylized detached sleeve is an intentional equipment vignette.",
+    "alpha": "Exterior and strap gaps reveal real light/dark backgrounds; only local hand/strap/shield shadows.",
+    "framing": "Full round shield, folded reply form, hand and sleeve remain contained."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-005",
+    "anatomy": "Props only; no human anatomy.",
+    "styleAndCast": "Faceted corrugated helmet shell, muted navy straps and physical crumpled paper match approved materials.",
+    "alpha": "Clean exterior and clear strap openings on both composites; no floor/cloud.",
+    "framing": "Helmet shell, complete chin buckle, stack and crumpled strip fit with narrow but clear lower margin."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-006",
+    "anatomy": "Props only; unattached padded glove is equipment, not a severed human hand.",
+    "styleAndCast": "Angular chest card, thick folded side flaps, navy straps and rust glove match material anchor.",
+    "alpha": "Background is transparent around straps and glove; shadows remain at folds/overlaps.",
+    "framing": "Complete chestplate, straps, buckles and glove are visible."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-011",
+    "anatomy": "Native hand crop resolves four overlapping long fingers plus opposed thumb, with a continuous neutral cuff/wrist connection.",
+    "styleAndCast": "Physical cut-paper sleeve/hand, brass clip and rust tray retain restrained texture and hard-edged layering.",
+    "alpha": "Actual composites show clear space around reaching hand and airborne form; no haze.",
+    "framing": "Entire hand, complete airborne form and tray/clipboard fit inside frame."
+  }
+]
+

@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-ATK-CORE-001",
+  "name": "Priority Stamp",
+  "file": "redesign/full-library/art/ddb-atk-core-001__art-v2.png",
+  "status": "Pending independent review",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/attacks/art/001-art-v1.png",
+    "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-d39dc9ec-9733-4454-adf5-fc80c9a3a0b2.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove the broad visible pale smoky residue above/around the THREE flying ivory sheets at upper right and in their negative spaces. Make all empty air fully transparent right to the physical paper boundaries, with only tight edge antialiasing. Preserve the exact three sheets, yellow angular physical cardstock impact star/wedges, Alice's face/hair/eyes, stamp grip, guard hand, stance, stamp, dummy face/stack/torso/clips/stand and all material shadows ON objects. Do not repaint or relocate the subjects. No soft white glow or haze around paper.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/art-production/reviews/proofs-batch-02/15-DDB-ATK-CORE-001.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-001-detail.png"
+  ],
+  "repairRequest": "When producer revisits this legacy selection, preserve exact cast, pose and material while removing only visible atmospheric residue outside physical sheets. No current-mechanics approval is implied.",
+  "reviewFindings": {
+    "anatomy": "Alice stamp grip and guard hand connect naturally, with credible thumb opposition and adult limb proportions.",
+    "styleAndCast": "Alice identity, iris-white eyes and angular gi match approved anchor. Dummy retains punched eyes and bent red strip.",
+    "alpha": "HOLD: native actual dark composite shows broad pale smoky alpha residue above/around three flying ivory sheets, extending through negative space.",
+    "framing": "Complete Alice, stamp, dummy and flying sheets; no object-edge crop."
+  },
+  "productionStatus": "Candidate saved; Pending independent review",
+  "sha256": "2e7436da776b4bf45f7379ca7fd37cd337c97c4a112795f533b739920fc87d66",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 819787,
+    "partialAlphaPixels": 751683,
+    "opaquePixels": 1058,
+    "alphaBBox": [
+      0,
+      0,
+      1448,
+      1076
+    ],
+    "visibleAlphaBBoxAt8": [
+      16,
+      8,
+      1432,
+      1074
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/attacks/art/001-art-v1.png",
+      "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": false,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Exact old-target comparison preserves Alice identity/pose, stamp grip, guard hand, dummy, physical yellow impact paper and all three flying sheets. Character/prop relationships and restrained paper/felt material remain faithful. Actual corrected dark/light panels show clean negative space above/around the flying sheets and between their edges, resolving the broad pale smoky residue. Complete framing and credible attached hands remain; no new props, faces or scene restaging.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-ATK-CORE-001",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

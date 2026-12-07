@@ -1,0 +1,26 @@
+{
+  "verifiedRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "repository": "NullableNinja/dojo-deckbuilder-v2",
+  "publishedBranches": [
+    "main",
+    "dojo-deckbuilder-v2"
+  ],
+  "runtimeArtDirectory": "app/assets/editions/second-printing",
+  "existingRuntimeArtFiles": 238,
+  "artSourceDirectory": "redesign/artwork",
+  "generator": "scripts/build-second-printing-art.py",
+  "runtimeCanvas": {
+    "width": 640,
+    "height": 480,
+    "format": "WebP"
+  },
+  "sourceCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "format": "RGBA PNG"
+  },
+  "sourceLookup": "app/card-art.ts",
+  "integrationCheckout": "C:/Users/Thoma/.codex/worktrees/paper-fu-second-printing-art-2026-12-07/dojo-deckbuilder-v2",
+  "livePublicationComplete": false,
+  "policy": "Preserve latest mechanics; integrate by catalogId. GitHub art branch backup is separate from Pages deployment."
+}

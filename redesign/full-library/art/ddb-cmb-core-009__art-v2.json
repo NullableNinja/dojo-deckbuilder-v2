@@ -1,0 +1,36 @@
+{
+  "catalogId": "DDB-CMB-CORE-009",
+  "modelId": "PF-M009",
+  "name": "Budget, Breathe, Bonk",
+  "artBrief": "Alice calmly breathes into a tiny balanced ledger fan, bonks the paper dummy with its padded spine, then feeds exactly two plain brass budget discs into a two-drawer card sorter. Two blank sheets emerge and one is visibly filed away. Ivory/slate-teal/rust palette and paper-felt depth, no currency marks or text.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "artMode": "scene",
+  "file": "ddb-cmb-core-009__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: new unique Paper-Fu Learned Combo card illustration using supplied images as cast-identity and material references only. Do NOT render the title or ID.\nSTYLE LOCK: layered angular cardstock with crisp Material-design geometry, restrained tactile paper/felt grain, muted warm ivory/slate-teal/rust/navy, heavy LOCAL contact shadows inside objects and between overlapping layers. Hand-built paper relief, not glossy plastic, toys, clay, dolls or chibi. Full LANDSCAPE 3:2 transparent-alpha cutout, whole composition inside with generous clear margins on every edge. No decorative stage, mat, wall, room, floor, atmosphere, fog, glow, gradient, checker patterns, writing, letters, numerals, UI, frame or watermark. True alpha-zero background around all isolated subjects, no painted transparency. Do not inherit unrelated props from material anchors.\nCAST LOCK: Alice is an ADULT with warm brown skin, high puff of curly dark hair, white-and-brown-iris eyes, ivory gi with slate-teal sleeves and trousers, rust sash, dark shoes. Preserve adult head/body proportions and restrained expressions. Faceless form: angular ivory/gray adult paper humanoid with completely BLANK oval face, no eyes/mouth. Paper dummy is NEVER humanoid: square ivory stacked-sheet head, EXACTLY TWO ROUND punched dark eyes and ONE bent red paper strip mouth, brass binder-clip neck, accordion-paper torso on square foot/post base, NO human arms, legs, hands, feet or human face. Any dummy guard/glove sits on a clipped panel or folded flat paper flap, never a human limb.\nANATOMMY: simple credible actions take priority. Natural shoulders/elbows, neutral wrists, five-digit human hands with correct thumb side and plausible connected grips. Exactly two arms and two legs per adult pose. Sequential poses MUST be separate complete figures with clear gaps, not a many-limbed body. Only authored cast.\n\nAUTHORED BRIEF: Alice calmly breathes into a tiny balanced ledger fan, bonks the paper dummy with its padded spine, then feeds exactly two plain brass budget discs into a two-drawer card sorter. Two blank sheets emerge and one is visibly filed away. Ivory/slate-teal/rust palette and paper-felt depth, no currency marks or text.\nCOMPOSITION: Two separate complete Alice poses: calm breath, then padded ledger-spine bonk. Sorter with exactly two brass discs and two blank sheets, one entering drawer.\nReference roles: masters lock only listed cast; attack/weapon anchors lock material, palette, geometry and local shadows, NOT their props or scene. Render only this cast: ILL-ALICE, ILL-DUMMY.\nFRAMING CRITICAL: shrink the entire composition to fit within the central 80% of the canvas, leave at least 8% completely empty alpha margin on all four sides. Nothing reaches or crosses an edge. No broad translucent backdrop. Anonymous form remains ivory/gray and does not copy human costume colors.\\nNo extra observers. Use only supplied cast masters. Weapon reference supplies MATERIAL ONLY: do not inherit trays, red folder, ruler or glove unless authored brief explicitly requires them.",
+  "status": "Saved candidate",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c7ded55f-4261-487b-9190-d878233e8921.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "createdAt": "2026-12-07T20:57:46.283Z",
+  "inspection": "Pass: Independent visual review. Three separate Alice poses retain connected adult limbs; fan pinch, padded-spine two-hand grip and coin pinches align naturally with wrists. Alice retains old001 face/hair, white/iris eyes and angular ivory/teal gi. Native dummy face confirms two round punched eyes and a solid bent strip, not an open mouth. Clear negative air around discs, paper arrows, physical breath strips and sorter on both actual backgrounds; only local edge/contact softness. All poses, hair, hands, feet, discs, sorter and stand inside frame. Ivory pages and brass discs separate on both themes; shadows stay within physical folds/trays.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-009__art-v2--4fa877393672-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-009",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-050",
+  "name": "Three-Piece, No Biscuit",
+  "category": "Learned Combo",
+  "artBrief": "A faceless paper form presents two heavy folded hand-strike envelopes on a divided office lunch tray; both fold into one broad boot-shaped paper sleeve for a final Kick at the dummy. The small biscuit compartment is conspicuously empty. Separate linked attack poses, ivory/rust/navy relief and soft felt shadows, no menu, text or numerals.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-050__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Three-Piece, No Biscuit. A faceless paper form presents two heavy folded hand-strike envelopes on a divided office lunch tray; both fold into one broad boot-shaped paper sleeve for a final Kick at the dummy. The small biscuit compartment is conspicuously empty. Separate linked attack poses, ivory/rust/navy relief and soft felt shadows, no menu, text or numerals. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-e75ce0ef-4066-4b3d-9070-731bb2046274.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Three explicitly linked anonymous-form poses retain blank heads, simple mitten hands and coherent two-arm/two-leg constructions per pose; the final folded boot sleeve contacts the correctly faced dummy. Tray compartments, two hand-strike envelopes and combined sleeve remain physical paper props. Both actual composites and native left/right edge crops confirm complete outer elbow/mitten and dummy sheet/base contours, with narrow horizontal margins but no actual crop. Muted angular material and clear alpha remain; no extra human eyes, cloud/checkerboard, writing or unrelated stage.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json#DDB-CMB-CORE-050",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

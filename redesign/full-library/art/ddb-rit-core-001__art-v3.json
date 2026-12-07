@@ -1,0 +1,32 @@
+{
+  "catalogId": "DDB-RIT-CORE-001",
+  "name": "Caution: Wet Floor",
+  "category": "Reaction Item",
+  "file": "ddb-rit-core-001__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-df433b46-836a-4a31-afae-29827129af40.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Alice has two connected sign grips and a credible crouch. Native Bob guard detail resolves four finger forms plus opposed thumb, naturally aligned wrists; legs/ankles continuous. Latest corrected v3 directly compared to old002/007 retains angular cheek/chin, swept pointed forelock, broad adult chest/forearms and faceted rust gi. Alice old001 face/puff/eyes and ivory/teal costume remain. Clear air through caution-sign handle and between bodies/sign; teal puddle is a bounded physical paper shape, not background haze. Both full actors, hair, hands, shoes, blank sign and puddle complete. Ivory, muted teal, rust and navy read equally on both backgrounds; no lettering or artificial stage.",
+  "prompt": "Use case: style-transfer / precise identity-preserving edit.\nAsset: Paper-Fu DDB-RIT-CORE-001 Caution: Wet Floor; no rendered text.\nInput image 1: OLD APPROVED Margin Cutter card scene, PRIMARY Bob style anchor.\nInput image 2: OLD APPROVED confirmed Swivel-Chair card scene, PRIMARY Bob style anchor.\nInput image 3: EDIT TARGET ddb-rit-core-001__art-v2.png. Retain this target's composition, Alice crouching at left, her identity/costume/pose/hands, the blank rust caution tent, one tiny teal puddle, Bob's same planted-low-kick stance and all prop positions.\nMake a narrow Bob consistency correction ONLY: replace his newer broad rounded face with the old scenes' more angular cheek/jaw and restrained brow/nose/half-smile, swept layered hair silhouette with pointed cut-paper edges. Preserve the OLD SCENES' adult broad shoulder/chest/forearm physique and correct head-to-body relationship, natural hand size, neutral wrist alignment, correctly placed thumbs and plausible fingers. Sharpen his rust gi collar/shoulder/cuff planes into faceted layered folded cardstock with deep LOCAL contact shadows; keep his ivory belt and navy trousers. Skin is matte restrained warm paper, never padded plastic or doll-like. Preserve visible iris-and-white eyes. Old 002 and 007 dominate Bob's design, never reinterpret him from a generic master.\nKeep all target props and scene action unchanged. Do not copy the old references' folder strike, knee pad, swivel chair, dummy, wheels, arrow, mug or platform. No new background, floor, cloudy halo, aura, marks, wording, title, UI or frame. Genuine transparent alpha, 4:3, complete uncropped composition. Raw target is preserved; this is a sibling correction awaiting independent review.",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-rit-core-001__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/attacks/art/002-art-v1.png": "PRIMARY old approved Bob scene anchor: face, scale, hair, physique, hands, folds and material.",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png": "PRIMARY confirmed old Bob scene anchor: face, scale, hair, physique, hands, folds and material.",
+    "redesign/full-library/art/ddb-rit-core-001__art-v2.png": "EDIT TARGET: preserve Alice, actors' poses, caution tent, puddle and composition; correct Bob styling only."
+  },
+  "artBrief": "Alice unfolds a rust caution tent exactly where Bob's padded Low Kick plants beside one tiny teal puddle.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "84B5E67F70812C59CF915C8241CD85206F438CC0251945B00E46D01C9003EDA2",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-001__art-v3--84b5e67f7081-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-RIT-CORE-001",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

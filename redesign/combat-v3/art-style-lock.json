@@ -117,5 +117,6 @@
     "correctedPilot": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
     "independentPilotReview": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
     "productionStatus": "Resume only using old approved scene references as primary; each new Bob image still requires individual review."
-  }
+  },
+  "locationDioramaPolicy": "Authored Location briefs intentionally use bounded cutaway office dioramas: physical walls and floors intrinsic to the room are valid. Preserve the same paper/felt geometry, palette and local shadows. No extra oversized display stage, full-frame scenic background or ambient haze. No new actors unless authored."
 }

@@ -1,0 +1,2073 @@
+{
+  "batch": "05",
+  "snapshotAt": "2026-12-07T21:24:21.255853+00:00",
+  "sourceManifestSha256": "c0255f35b518d1fe7ccbe8c0775c19da83e692633297901eac2ae4dd7ebcacea",
+  "selectionPolicy": "Current selected raw/hash pending queue only. Full existing-art scope restored across ATK/DEF/DEQ/GEA/KAT/STA/WPN and CMB001. New candidates and repair snapshots owned by Pauli/reviewer03 excluded from selection. Original416 queue archived. Unique raw hashes; human scenes first. Bob-containing/mixed scenes deferred under user gate.",
+  "bobGateActive": true,
+  "ledgerCountAtStart": 200,
+  "duplicatesSkipped": [],
+  "batchSelections": [
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "name": "Thumbtack Dispenser",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-003__art-v2.png",
+      "sha256": "155671fc74b469290a3fa187cce7bfcfbdb61c36a4e79a42eb051f61b3dd294e",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          20,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 727230,
+        "partialAlphaPixels": 843999
+      },
+      "queueIndexAtStart": 108,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/01-DDB-WPN-CORE-003.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a75b5d6aee5f1da648bbd8bc411e21ef01431df66922d106b6ef23760491f259",
+        "registryModelArtIdentity": "a75b5d6aee5f1da648bbd8bc411e21ef01431df66922d106b6ef23760491f259"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "name": "Proofreader's Ruler",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-004__art-v2.png",
+      "sha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 607146,
+        "partialAlphaPixels": 964345
+      },
+      "queueIndexAtStart": 109,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/02-DDB-WPN-CORE-004.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3f889980eeb9a5a1b3ef4bbe8405dee9fa18fadd42c5107d2dda9e13d5e7e9b4",
+        "registryModelArtIdentity": "3f889980eeb9a5a1b3ef4bbe8405dee9fa18fadd42c5107d2dda9e13d5e7e9b4"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "name": "Binder-Ring Knuckles",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-005__art-v2.png",
+      "sha256": "2f1fa6e4e21e7621250d6b2c510bc6bfd3679ca3046e9ea634809b461d03932b",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 637678,
+        "partialAlphaPixels": 934311
+      },
+      "queueIndexAtStart": 110,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/03-DDB-WPN-CORE-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9e1c49e6ed445061bad3a3aff201a75e46135f1d39ff5329f5261bbf9446efae",
+        "registryModelArtIdentity": "9e1c49e6ed445061bad3a3aff201a75e46135f1d39ff5329f5261bbf9446efae"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "name": "Chipped Coffee Mug",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-006__art-v2.png",
+      "sha256": "f14d5edced4f3ef0802a40c9d1a09951ef2782174e8d8e6a854c93533664ec3f",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 738814,
+        "partialAlphaPixels": 832580
+      },
+      "queueIndexAtStart": 111,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/04-DDB-WPN-CORE-006.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "862acaf412af36bfe8b40068b13993e55b022f053f990bc3e46dcf76318a81aa",
+        "registryModelArtIdentity": "862acaf412af36bfe8b40068b13993e55b022f053f990bc3e46dcf76318a81aa"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "name": "Badge-Reel Flail",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-007__art-v2.png",
+      "sha256": "e2e6ff02acc576d2fcaed7f668cc8a98b0c0907ebe975a6d5a3b8d5f9474765a",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 739461,
+        "partialAlphaPixels": 832137
+      },
+      "queueIndexAtStart": 112,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/05-DDB-WPN-CORE-007.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "b1885051bf322502d7be55fec2ec34bdc423c4edd27904c2150ac80a3ace3a2a",
+        "registryModelArtIdentity": "b1885051bf322502d7be55fec2ec34bdc423c4edd27904c2150ac80a3ace3a2a"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "name": "Folding Desk Scissors",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-008__art-v2.png",
+      "sha256": "52454dba632af8b1e3c4d1eed868bacb0a37bd9ffc372da71f42532ae4843678",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          7,
+          1436,
+          1086
+        ],
+        "zeroAlphaPixels": 828704,
+        "partialAlphaPixels": 742776
+      },
+      "queueIndexAtStart": 113,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/06-DDB-WPN-CORE-008.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3b6d6c3663694880d7182e0ae23822f6eac5faa97c2783089e26450416fbc0e6",
+        "registryModelArtIdentity": "3b6d6c3663694880d7182e0ae23822f6eac5faa97c2783089e26450416fbc0e6"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "name": "Queue-Belt Chain",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-009__art-v3.png",
+      "sha256": "650c13302b9979f87b2a90a5c5e8788ac59df2e12ec4d159272d2f6d01931ee7",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1448,
+          1078
+        ],
+        "zeroAlphaPixels": 797460,
+        "partialAlphaPixels": 774080
+      },
+      "queueIndexAtStart": 114,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/07-DDB-WPN-CORE-009.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4ecd78438c927d08eff1f5a27c11c9a74301b300cb4897ded5759ff011b7f038",
+        "registryModelArtIdentity": "4ecd78438c927d08eff1f5a27c11c9a74301b300cb4897ded5759ff011b7f038"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "name": "Rubber Mallet of Calibration",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-010__art-v2.png",
+      "sha256": "cc940c5ff461d61571fa6da8c7914ded392c79be1131a88e7f37ebf38bb8e87d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 890827,
+        "partialAlphaPixels": 680568
+      },
+      "queueIndexAtStart": 115,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/08-DDB-WPN-CORE-010.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9a2738865611629d920a7d63152df04ff0aebb7aea6a635d55648616831f5bd6",
+        "registryModelArtIdentity": "9a2738865611629d920a7d63152df04ff0aebb7aea6a635d55648616831f5bd6"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "name": "Collapsible Queue Pole",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-011__art-v3.png",
+      "sha256": "5dcae11ec26c787d176673fa8f149d50c68463c73a6afaf127a6884cb35d2344",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 1074156,
+        "partialAlphaPixels": 497931
+      },
+      "queueIndexAtStart": 116,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/09-DDB-WPN-CORE-011.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5f53dc47090edd95dd1dff9c82adef8657c4824682adc9a53777ae66876bafa2",
+        "registryModelArtIdentity": "5f53dc47090edd95dd1dff9c82adef8657c4824682adc9a53777ae66876bafa2"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "name": "Letter-Sorter Saber",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-012__art-v2.png",
+      "sha256": "4e78325f099e35c63d0a52448827a0a47307ceb42d7384f8240dcbe29d97c346",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          19,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 923063,
+        "partialAlphaPixels": 648684
+      },
+      "queueIndexAtStart": 117,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/10-DDB-WPN-CORE-012.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a6d077843b4faca36bf1f0086829150400dc309cc3180eca9832595d412b8eee",
+        "registryModelArtIdentity": "a6d077843b4faca36bf1f0086829150400dc309cc3180eca9832595d412b8eee"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "name": "Staple-Remover Antlers",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-013__art-v2.png",
+      "sha256": "c2e730a64148d5ef8b2309ce5698cd1b12ca703075dea17860c101dce0321a53",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          12,
+          1436,
+          1086
+        ],
+        "zeroAlphaPixels": 892712,
+        "partialAlphaPixels": 678549
+      },
+      "queueIndexAtStart": 118,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/11-DDB-WPN-CORE-013.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "b872ce8d5284d574f796a178508c6f7c213fe05c586af481424e9a4372343277",
+        "registryModelArtIdentity": "b872ce8d5284d574f796a178508c6f7c213fe05c586af481424e9a4372343277"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "name": "Dojo Mop",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-014__art-v2.png",
+      "sha256": "3ca75acc0d6508657f18299cf5d684b446e51199ae5d3d14e7c9a30028697784",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          23,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 1062888,
+        "partialAlphaPixels": 509306
+      },
+      "queueIndexAtStart": 119,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/12-DDB-WPN-CORE-014.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "1c4c6d3e8fbe53d2e211e538e1d7f30ecd1a9ae67fe56b4c462d302876e73953",
+        "registryModelArtIdentity": "1c4c6d3e8fbe53d2e211e538e1d7f30ecd1a9ae67fe56b4c462d302876e73953"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "name": "Boardroom Dragon Gavel",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-015__art-v2.png",
+      "sha256": "7b827e201d1d32cea5c8b6e366ced50fb26881615e682c322735cb22fe65763d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 669869,
+        "partialAlphaPixels": 901319
+      },
+      "queueIndexAtStart": 120,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/13-DDB-WPN-CORE-015.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "44630cea1c829dbd8fde3413ec2b363e6ae28422a17610a9c9d5396cddb47505",
+        "registryModelArtIdentity": "44630cea1c829dbd8fde3413ec2b363e6ae28422a17610a9c9d5396cddb47505"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "name": "Telescoping Desk Leg",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-016__art-v3.png",
+      "sha256": "887abd26d2e4967ad77cbe1816b31ce7feabe6a07b8f77c1d1cdc74aae3c1545",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 808734,
+        "partialAlphaPixels": 762511
+      },
+      "queueIndexAtStart": 121,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/14-DDB-WPN-CORE-016.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "2e18453fb47811f94d1e34917fa5df79f73435338a09c1ae331bf62f4482f8ae",
+        "registryModelArtIdentity": "2e18453fb47811f94d1e34917fa5df79f73435338a09c1ae331bf62f4482f8ae"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "name": "Inbox Snow-Shovel Paddle",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-017__art-v3.png",
+      "sha256": "7a99eebb76989e4172063781abe3dc579d2aec65d37b66553a7d6054a1d3038d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          19,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 1091839,
+        "partialAlphaPixels": 479520
+      },
+      "queueIndexAtStart": 122,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/15-DDB-WPN-CORE-017.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d26325b5ded6d48096a8bcc98c8932b9612850b1c66c7b42dc831f1dd2c75899",
+        "registryModelArtIdentity": "d26325b5ded6d48096a8bcc98c8932b9612850b1c66c7b42dc831f1dd2c75899"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "name": "Emotional Support Brick",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-018__art-v2.png",
+      "sha256": "584096bf8d28300a69f0c40ba70bc933c4b905119b0ad0c0896a9cc850b30d72",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 840317,
+        "partialAlphaPixels": 731485
+      },
+      "queueIndexAtStart": 123,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/16-DDB-WPN-CORE-018.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "fdf22a314d21ef80841ec3218eca228b3f95b9dde85b0b708da54f1eae015e67",
+        "registryModelArtIdentity": "fdf22a314d21ef80841ec3218eca228b3f95b9dde85b0b708da54f1eae015e67"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "name": "Paired Highlighters",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-019__art-v2.png",
+      "sha256": "4aeb66301d422da4e8558c821d9d115a6f280420570c3e636861a21b0998bdc6",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 858185,
+        "partialAlphaPixels": 712917
+      },
+      "queueIndexAtStart": 124,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/17-DDB-WPN-CORE-019.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e0be5993f3ba2cf75a50f44aff77f1209830d002814eac6d84e984efe2cdef77",
+        "registryModelArtIdentity": "e0be5993f3ba2cf75a50f44aff77f1209830d002814eac6d84e984efe2cdef77"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "name": "Executive Foam Sword",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-020__art-v2.png",
+      "sha256": "225542c18062161498ddbd54a81aefe2114b83e673746dab81aebf33c400e67c",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          6,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 873823,
+        "partialAlphaPixels": 697695
+      },
+      "queueIndexAtStart": 125,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/18-DDB-WPN-CORE-020.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "7d47a8df087ef078ff27276dfba234828a0d5ea00476acc93321e1db770e21a3",
+        "registryModelArtIdentity": "7d47a8df087ef078ff27276dfba234828a0d5ea00476acc93321e1db770e21a3"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "name": "Extension-Cord Nunchaku",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "sha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 356200,
+        "partialAlphaPixels": 1215953
+      },
+      "queueIndexAtStart": 126,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/19-DDB-WPN-CORE-021.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9660822d72edcc352ab8a03f5f9f81739940da0525744e21c46a42a17f907b81",
+        "registryModelArtIdentity": "9660822d72edcc352ab8a03f5f9f81739940da0525744e21c46a42a17f907b81"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "name": "Folding Payroll Fan",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-022__art-v2.png",
+      "sha256": "849a0cfb79bcaafaa1dce555b3e78753597d99471369c954aeb7e765a9c3ad40",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 557872,
+        "partialAlphaPixels": 1014058
+      },
+      "queueIndexAtStart": 127,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/20-DDB-WPN-CORE-022.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "65ac878dc98a06868f4f4293b15806cbaa7f4d19014c81f304fd3a3a531337f6",
+        "registryModelArtIdentity": "65ac878dc98a06868f4f4293b15806cbaa7f4d19014c81f304fd3a3a531337f6"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "name": "Folding Chair of Destiny",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-023__art-v2.png",
+      "sha256": "3d9dcac173c499ce0fdd81b866079b588e287dfa4d6e0295c926d9e066109039",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1402,
+          1086
+        ],
+        "zeroAlphaPixels": 1003926,
+        "partialAlphaPixels": 567392
+      },
+      "queueIndexAtStart": 128,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/21-DDB-WPN-CORE-023.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "b062dde46eb3c819a18364d4c18bf5d7baccc4512cd5828d606f6368714bb455",
+        "registryModelArtIdentity": "b062dde46eb3c819a18364d4c18bf5d7baccc4512cd5828d606f6368714bb455"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "name": "Folding-Sign Staff",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-024__art-v2.png",
+      "sha256": "4de52d4fea5fbad9995c69741a1bb34f5029888cac33cf2420de027a2f9cb043",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 978058,
+        "partialAlphaPixels": 592696
+      },
+      "queueIndexAtStart": 129,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/22-DDB-WPN-CORE-024.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "2772f4ca8f2892a790f92ff532e3011d9b04823ce05a04b371b6165fd4eb27eb",
+        "registryModelArtIdentity": "2772f4ca8f2892a790f92ff532e3011d9b04823ce05a04b371b6165fd4eb27eb"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "name": "Frozen Burrito",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-025__art-v3.png",
+      "sha256": "f6fbf16d1c4421d04ad36e07521bf896c857e7b10cdbdc441c1559e429c7166d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          98,
+          19,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 756555,
+        "partialAlphaPixels": 815692
+      },
+      "queueIndexAtStart": 130,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/23-DDB-WPN-CORE-025.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "92b039da7d012909b125b44112b321eece9b6495998575ac4b56952302134a26",
+        "registryModelArtIdentity": "92b039da7d012909b125b44112b321eece9b6495998575ac4b56952302134a26"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "name": "Giant Foam Finger",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-026__art-v3.png",
+      "sha256": "636c4edcc8548d259920343caddc0a3120169fa5c9df30a66a5c691421c0c1f4",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          31,
+          1435,
+          1086
+        ],
+        "zeroAlphaPixels": 674371,
+        "partialAlphaPixels": 897736
+      },
+      "queueIndexAtStart": 131,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/24-DDB-WPN-CORE-026.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "61a723c8b3bfd71322186de58d07f081f5de5b8f34aaa63551d86bc821dcf786",
+        "registryModelArtIdentity": "61a723c8b3bfd71322186de58d07f081f5de5b8f34aaa63551d86bc821dcf786"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "name": "Inbox-Divider Gladius",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-027__art-v2.png",
+      "sha256": "18c54fa5e6775a3f1ab4904eafc7ff79e38a30e35c461486b6aaaea3f8289e19",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 559989,
+        "partialAlphaPixels": 1011879
+      },
+      "queueIndexAtStart": 132,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/25-DDB-WPN-CORE-027.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ac7744dae195eb89c51e6005fd6ca6672f2fd1d336b842c8829432650effe257",
+        "registryModelArtIdentity": "ac7744dae195eb89c51e6005fd6ca6672f2fd1d336b842c8829432650effe257"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "name": "Grandma's Wooden Spoon",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-028__art-v2.png",
+      "sha256": "46ee68b6f5c5699da0cf5fe28942becc34be85a9bad3c2e5df5c41984c96a5ed",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 733337,
+        "partialAlphaPixels": 838330
+      },
+      "queueIndexAtStart": 133,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/26-DDB-WPN-CORE-028.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5340c20cc60eb63245a96dc01d3416f522dfe4515bf8bdd5cf29e8dbcaa65e63",
+        "registryModelArtIdentity": "5340c20cc60eb63245a96dc01d3416f522dfe4515bf8bdd5cf29e8dbcaa65e63"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "name": "Fire-Door Hatchet",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-029__art-v2.png",
+      "sha256": "5a2157dd0ef78d8816e972085e2df146f84e0d7ce35d46f4a2543a6646cb22f2",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1434,
+          1084
+        ],
+        "zeroAlphaPixels": 714622,
+        "partialAlphaPixels": 857083
+      },
+      "queueIndexAtStart": 134,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/27-DDB-WPN-CORE-029.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "716002c28b8b0fb704401f540ff9e76c0aaa48bc6c0d9355117a48fc200d686f",
+        "registryModelArtIdentity": "716002c28b8b0fb704401f540ff9e76c0aaa48bc6c0d9355117a48fc200d686f"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "name": "Coat-Hook Swords",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-030__art-v2.png",
+      "sha256": "1d33e9cac384cddb46f8a0d0b345fd184f08e87e2ae7b64716420c43b9126d96",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 845772,
+        "partialAlphaPixels": 725917
+      },
+      "queueIndexAtStart": 135,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/28-DDB-WPN-CORE-030.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "2dabba23305f0c3579e906ea956610fb0d730f53b6cf5749cfad8253ea3ee818",
+        "registryModelArtIdentity": "2dabba23305f0c3579e906ea956610fb0d730f53b6cf5749cfad8253ea3ee818"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "name": "Letter-Opening Foil",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-031__art-v2.png",
+      "sha256": "5439dd802cf9328b6ea402a7496d07a8a6acffe662c76b9d05b569bb084cc2b3",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 588055,
+        "partialAlphaPixels": 984144
+      },
+      "queueIndexAtStart": 136,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/29-DDB-WPN-CORE-031.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f18ee0f909a691b8b6896f8f8aeeb63336eedaf6dbf908aa83f46d1eb1c60a74",
+        "registryModelArtIdentity": "f18ee0f909a691b8b6896f8f8aeeb63336eedaf6dbf908aa83f46d1eb1c60a74"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "name": "Whiteboard Marker Staff",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-032__art-v2.png",
+      "sha256": "ff61366b79ebb3941c6fa719b40bae4c4bae9e4540b3d952aba80936da53f458",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 675898,
+        "partialAlphaPixels": 895219
+      },
+      "queueIndexAtStart": 137,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/30-DDB-WPN-CORE-032.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9d0c9d5063e41083d370ab266ee519d0d6dc4e6d4500bdef308af4cb00d906fa",
+        "registryModelArtIdentity": "9d0c9d5063e41083d370ab266ee519d0d6dc4e6d4500bdef308af4cb00d906fa"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "name": "Correction-Tape Batons",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-033__art-v2.png",
+      "sha256": "1619266b97abb469744c5cb0814f824cad26dfa0e4cb7dcb5cdabb593b68cb5b",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 840756,
+        "partialAlphaPixels": 730325
+      },
+      "queueIndexAtStart": 138,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/31-DDB-WPN-CORE-033.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3ac12753b9647a009c75215303ce274ce6459844e71d95a6133b5d6f61decf43",
+        "registryModelArtIdentity": "3ac12753b9647a009c75215303ce274ce6459844e71d95a6133b5d6f61decf43"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "name": "Staple-Lifter Sickle",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-034__art-v2.png",
+      "sha256": "85bc026be6c677a615368712255012765894f46a14d3282b18189038578d3cb0",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 1003704,
+        "partialAlphaPixels": 568131
+      },
+      "queueIndexAtStart": 139,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/32-DDB-WPN-CORE-034.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4b9a1bec0b3b540da7f9a0a99de5f89ef9b4a28663b6d93d881ae34869dc2c96",
+        "registryModelArtIdentity": "4b9a1bec0b3b540da7f9a0a99de5f89ef9b4a28663b6d93d881ae34869dc2c96"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "name": "Breakroom Bench Plank",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-035__art-v2.png",
+      "sha256": "a33a6327c8821407f02ce287743e4f6e7eb46b2e9c66c81dea20ad407ecd2d9b",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1070
+        ],
+        "zeroAlphaPixels": 861630,
+        "partialAlphaPixels": 709618
+      },
+      "queueIndexAtStart": 140,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/33-DDB-WPN-CORE-035.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "bc1f1b9adb6aec17aa2296f29fe77bea3693889deb191a736fb9f34d4c8afeba",
+        "registryModelArtIdentity": "bc1f1b9adb6aec17aa2296f29fe77bea3693889deb191a736fb9f34d4c8afeba"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "name": "Box-Cutter Hook",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-036__art-v2.png",
+      "sha256": "20e81399f1e13f9d28ba6db7791ebf3989f760aa33c939bfc89c6330e5290892",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1444,
+          1086
+        ],
+        "zeroAlphaPixels": 828337,
+        "partialAlphaPixels": 743521
+      },
+      "queueIndexAtStart": 141,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/34-DDB-WPN-CORE-036.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ec2cafce7132238615ce6f1510feb4dc4fb358479697406a846758be80aebe41",
+        "registryModelArtIdentity": "ec2cafce7132238615ce6f1510feb4dc4fb358479697406a846758be80aebe41"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-037",
+      "name": "Boardroom Paper Katana",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-037__art-v2.png",
+      "sha256": "6b97f2b31ebe3b52dd08eb078d6dd209243e414316c55e38c297eaad27d50c7d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 449025,
+        "partialAlphaPixels": 1122567
+      },
+      "queueIndexAtStart": 142,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/35-DDB-WPN-CORE-037.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "2113c512dc14dea55df45aba35d39a82c33b5973d03208c94cd98fb823455fe2",
+        "registryModelArtIdentity": "2113c512dc14dea55df45aba35d39a82c33b5973d03208c94cd98fb823455fe2"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-038",
+      "name": "Ribbon-Cutting Scissors",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-038__art-v2.png",
+      "sha256": "2e0472c373a72a7012c918ab275dde288ff81c11babe357393d346ba4766a769",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 883246,
+        "partialAlphaPixels": 687345
+      },
+      "queueIndexAtStart": 143,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/36-DDB-WPN-CORE-038.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "34a8ebc70ccae4e9165db83d3b0fc0df9997d74ee700dfff737accbf0d704cdc",
+        "registryModelArtIdentity": "34a8ebc70ccae4e9165db83d3b0fc0df9997d74ee700dfff737accbf0d704cdc"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-039",
+      "name": "Keychain Kubotan",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-039__art-v2.png",
+      "sha256": "505fb211cdb4fe3607cfc9da9f2e45267be74f83fbb6ca0ad69c6f206abb360d",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 811475,
+        "partialAlphaPixels": 760404
+      },
+      "queueIndexAtStart": 144,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/37-DDB-WPN-CORE-039.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c15e6d0b2038fb77cfaa5370e917e4d63ddc3cc0e8b3df17d16200487f858c65",
+        "registryModelArtIdentity": "c15e6d0b2038fb77cfaa5370e917e4d63ddc3cc0e8b3df17d16200487f858c65"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-040",
+      "name": "Pushpin Throwing Kit",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-040__art-v2.png",
+      "sha256": "796cb0c9e30c41f3899f731df47e989efbfaa5c3748864c74af9b70cedf091c9",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 641934,
+        "partialAlphaPixels": 929751
+      },
+      "queueIndexAtStart": 145,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/38-DDB-WPN-CORE-040.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "aa62ce81132cdf22b693afbe2f6437cd2805562feef420fda81f590f8f66a0f9",
+        "registryModelArtIdentity": "aa62ce81132cdf22b693afbe2f6437cd2805562feef420fda81f590f8f66a0f9"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-041",
+      "name": "Suspended Desk Pendulum",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-041__art-v2.png",
+      "sha256": "cc4b3a337b891fc2ed090c9fda4048ecafbdecd7a0a2c300d63e0a97b0675885",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 819859,
+        "partialAlphaPixels": 751834
+      },
+      "queueIndexAtStart": 146,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/39-DDB-WPN-CORE-041.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "3654f70121230f3c8dfabf14bdaf9a29c3a299d5ff9d7daab78420be7703c00e",
+        "registryModelArtIdentity": "3654f70121230f3c8dfabf14bdaf9a29c3a299d5ff9d7daab78420be7703c00e"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-042",
+      "name": "Parking-Lot Patience Stick",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-042__art-v2.png",
+      "sha256": "2e536ef1debcde7b5d5616e38cd0b5c76cb1aa64aa26bc61c72ac7de68852f9b",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 998781,
+        "partialAlphaPixels": 572223
+      },
+      "queueIndexAtStart": 147,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/40-DDB-WPN-CORE-042.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "785a3be1aaa6ca79764134f4de99f709cd998724717f803e499a2a36c193cdf3",
+        "registryModelArtIdentity": "785a3be1aaa6ca79764134f4de99f709cd998724717f803e499a2a36c193cdf3"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "name": "Municipal Training Tonfa",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-043__art-v2.png",
+      "sha256": "b62650c746e255e0d89d9b09462c74173825895c442cd28ec2347db5852cac39",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 676345,
+        "partialAlphaPixels": 895331
+      },
+      "queueIndexAtStart": 148,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/41-DDB-WPN-CORE-043.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4c407bbe4aff5337777f7f6660f4a547315ad8c538a3d79bda575c986801b361",
+        "registryModelArtIdentity": "4c407bbe4aff5337777f7f6660f4a547315ad8c538a3d79bda575c986801b361"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "name": "Mop-Handle Polearm",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-044__art-v2.png",
+      "sha256": "b62167fab09772d813785370b0f1a8d2e002bbf97ca925a2ec114d7ee4531193",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1444,
+          1086
+        ],
+        "zeroAlphaPixels": 807392,
+        "partialAlphaPixels": 763812
+      },
+      "queueIndexAtStart": 149,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/42-DDB-WPN-CORE-044.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "21f6e2a8ca8fd0d8235524a5adf763a9ab87ac824bb57006646c89a58f32aa9a",
+        "registryModelArtIdentity": "21f6e2a8ca8fd0d8235524a5adf763a9ab87ac824bb57006646c89a58f32aa9a"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "name": "Telephone-Cord Nunchaku",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-045__art-v2.png",
+      "sha256": "de07ca7acc8b8a343e94dc260b6eab3dd4dccd35d0ddb4cd0cc5395df05db6d8",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 594342,
+        "partialAlphaPixels": 976713
+      },
+      "queueIndexAtStart": 150,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/43-DDB-WPN-CORE-045.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "6b6d036144f98fd4336fd58013754691e1dbd2ce9c71f091eeb4b4f02f9a7c6b",
+        "registryModelArtIdentity": "6b6d036144f98fd4336fd58013754691e1dbd2ce9c71f091eeb4b4f02f9a7c6b"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "name": "Orange Permit Puncher",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-046__art-v2.png",
+      "sha256": "55203d206f08584846df1b7dec1722eecd9679f9acc34d45a02336922c186dc2",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 832537,
+        "partialAlphaPixels": 739456
+      },
+      "queueIndexAtStart": 151,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/44-DDB-WPN-CORE-046.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ea01d00e6a90bd3f3442b460b6a3eadb79c55c15d79afa92204ac13e396cce19",
+        "registryModelArtIdentity": "ea01d00e6a90bd3f3442b460b6a3eadb79c55c15d79afa92204ac13e396cce19"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "name": "Pocket Mechanical Pencil",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-047__art-v2.png",
+      "sha256": "ff6d3f69cf206ab6c9095c57996f56425f75455b6a0e43118880e1bb7171ac6a",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          39,
+          9,
+          1432,
+          1070
+        ],
+        "zeroAlphaPixels": 723692,
+        "partialAlphaPixels": 848209
+      },
+      "queueIndexAtStart": 152,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/45-DDB-WPN-CORE-047.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e4b9e9c86a4cc6a4fcd02e2f533d4ab866231dffe6f2eee9f7d7774463ed2899",
+        "registryModelArtIdentity": "e4b9e9c86a4cc6a4fcd02e2f533d4ab866231dffe6f2eee9f7d7774463ed2899"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "name": "Pool Noodle of Shame",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-048__art-v2.png",
+      "sha256": "15f977177a6698692ec8c347095a7f637aa1155c4aa8ae273fe3f8b9bae2637e",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1422,
+          1086
+        ],
+        "zeroAlphaPixels": 810632,
+        "partialAlphaPixels": 761007
+      },
+      "queueIndexAtStart": 153,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/46-DDB-WPN-CORE-048.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f9bb90a9ddf74933d53008fffc9414e652eba9710f4aec310ef2cf3d8c37ba76",
+        "registryModelArtIdentity": "f9bb90a9ddf74933d53008fffc9414e652eba9710f4aec310ef2cf3d8c37ba76"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "name": "Retractable Laser Pointer",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-049__art-v2.png",
+      "sha256": "cdcfa1ff954586b6e17af9dbff76ef3265d904cb037ce0aaa4c86f515e562ac2",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          8,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 875478,
+        "partialAlphaPixels": 696391
+      },
+      "queueIndexAtStart": 154,
+      "currentCastIds": [
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/47-DDB-WPN-CORE-049.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "7b44c2b9b891e4bc28695b6653ae552ad95067518d346ab7c278d15cb7c7262a",
+        "registryModelArtIdentity": "7b44c2b9b891e4bc28695b6653ae552ad95067518d346ab7c278d15cb7c7262a"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-050",
+      "name": "Receipt-Spindle Sai",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-050__art-v3.png",
+      "sha256": "3e4c8a29fa131de0e9c71636dc5af4ff197820ef768432f8a4503024092fae5f",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1390,
+          1086
+        ],
+        "zeroAlphaPixels": 556473,
+        "partialAlphaPixels": 1015501
+      },
+      "queueIndexAtStart": 155,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/48-DDB-WPN-CORE-050.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e87454cac75d1bc13eb6fbec2ff202bb6f13e0b5501d081aa45a76648c83861b",
+        "registryModelArtIdentity": "e87454cac75d1bc13eb6fbec2ff202bb6f13e0b5501d081aa45a76648c83861b"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-051",
+      "name": "Rolled-Up Rulebook",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-051__art-v2.png",
+      "sha256": "f54cc76e85319b43c8315fe009e6b7174cf5436ee2c849686081ccf6d55d1118",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 505903,
+        "partialAlphaPixels": 1066520
+      },
+      "queueIndexAtStart": 156,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/49-DDB-WPN-CORE-051.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "0ec5945be233c253003d81db9e950a5ad49d521973260483c59ff25ae6fcb3b7",
+        "registryModelArtIdentity": "0ec5945be233c253003d81db9e950a5ad49d521973260483c59ff25ae6fcb3b7"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "name": "Charging-Cable Rope Dart",
+      "selectedFile": "redesign/weapons/art/ddb-wpn-core-052__art-v2.png",
+      "sha256": "0368dd9c9022e850e0426d4a50a8bd36cfb1743abf7837582b352731eea5a298",
+      "category": "Weapon",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1448,
+          1078
+        ],
+        "zeroAlphaPixels": 825447,
+        "partialAlphaPixels": 745774
+      },
+      "queueIndexAtStart": 157,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-05/50-DDB-WPN-CORE-052.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "630f590d53db55c057dbcd86792dde651dd5fa3fa688f7f3ae46c26e228ba5be",
+        "registryModelArtIdentity": "630f590d53db55c057dbcd86792dde651dd5fa3fa688f7f3ae46c26e228ba5be"
+      }
+    }
+  ]
+}

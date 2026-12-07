@@ -21,5 +21,5 @@
   "sha256": "C7843D8918085E44D8886A353244B3C605BCE55C16DE6284560FBB10FC087B55",
   "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-pair.png",
   "independentReview": "redesign/art-production/reviews/new-cards-02/con030-049-results.json#DDB-CON-CORE-031",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only."
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

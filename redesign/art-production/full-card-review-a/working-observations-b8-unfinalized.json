@@ -1,0 +1,19 @@
+{
+  "status": "Exploratory notes only; semantic review paused before any verdict. Source authority under parent investigation.",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "observations": [
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "hypothesis": "Doorstop Front Kick returns a Defense during the actor's Yell. Normal Hide discards it before later opponents act, so the ordinary payoff may primarily be Defense Practice or an immediate Reversal answer rather than next-turn protection. Check intended role and actual timing before recommending anything.",
+      "verdict": "unfinalized",
+      "tested": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "hypothesis": "Overtime Open-Palm prints an On Hit empty-hand condition, but the supplied program uses handSizeAtDeclaration and weakness explicitly says declaration. Check generic condition snapshot/wording semantics and any intervening reactions; potential shared wording clarification, not a claimed runtime failure.",
+      "verdict": "unfinalized",
+      "tested": false
+    }
+  ],
+  "limitations": "No card rewrite or final approval. Recheck against authoritative selected model hashes before using either observation. Simple effects and shared primitive reuse are valid; no uniqueness quota."
+}

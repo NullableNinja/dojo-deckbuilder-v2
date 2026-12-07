@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-039",
+  "name": "Overbooked Protein Shake",
+  "category": "Consumable",
+  "file": "ddb-con-core-039__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-039__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Reframe the supplied image ONLY: preserve the exact rust paper protein shaker, raised lid, two paper-fist appointment cards, two blank overflow sheets and crooked navy/brass clip, exact shape/color/material arrangement. Scale the ENTIRE scene down modestly and center on a 4:3 transparent landscape canvas so every highest lid tip and lowest bottle edge has at least 8 percent clear transparent margin, including local shadows. No crop, no extra or removed props. No floor or cloud. Preserve original true alpha, papercraft style. No text or UI.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-29a276f7-131d-4261-b775-55dd00f4776d.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Actual light/dark composites show substantial transparent clearance above the raised lid tip and below the bottle base, resolving the frame-contact hold. Entire grouping is smaller and centered with clear margins on every side. Rust shaker, two distinct paper-fist appointment cards, two blank overflow cards and crooked navy/brass clip remain intact and proportionate, with consistent angular paper/felt material. No new actor, unrelated props, haze, checkerboard or display stage.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json#DDB-CON-CORE-039",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

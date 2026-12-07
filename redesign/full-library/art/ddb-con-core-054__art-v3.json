@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-054",
+  "name": "Sweat Towel",
+  "category": "Consumable",
+  "file": "ddb-con-core-054__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-054__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Correct target to PROPS ONLY. REMOVE all anthropomorphic features from the ivory sweat towel: no eyes, eyebrows, mouth, sweat-face drops, teal arms/cuffs or glove hands. It is ONE ordinary inanimate folded towel with no character face or limbs. Preserve exact towel material/stripes/folds, brass staple, manila sleeve, navy deck, two lifting blank cards and ivory fan. Use a cloth corner folded around the brass staple instead of a hand; opposite plain towel corner rests across the fan. Preserve prop placement, color and tactile paper/felt rendering. True transparent alpha, generous margins; no text, frame, UI, fog, faces or limbs.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-45795a20-3570-457c-a6a7-8e0e79aa922a.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. New face, eyebrows, mouth, arms, cuffs and glove hands are removed. The original ivory felt towel remains, with a folded corner lifting the brass staple and another corner supporting the meditation fan beneath the navy deck/two blank cards. Muted tactile towel/paper materials, sleeve, staple, fan, deck and two cards remain coherent and completely framed. Both actual light/dark composites show clean isolation with no ghost cloud, checkerboard, new cast or unrelated props. Previous invented-character blocker is resolved.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-con054-058-v3-results.json#DDB-CON-CORE-054",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

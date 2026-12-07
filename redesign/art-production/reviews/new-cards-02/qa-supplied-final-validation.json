@@ -1,0 +1,68 @@
+{
+  "validatedAt": "2026-12-07T21:27:47.807838+00:00",
+  "parentIndex": {
+    "reviewed": 29,
+    "pass": 23,
+    "hold": 6,
+    "pending": 0
+  },
+  "batchChecks": [
+    {
+      "report": "qa-cmb037-050-v2-results.json",
+      "summary": {
+        "reviewed": 10,
+        "pass": 10,
+        "hold": 0,
+        "pending": 0
+      },
+      "allRawHashesMatch": true,
+      "allProofPathsExist": true
+    },
+    {
+      "report": "qa-con054-058-v3-results.json",
+      "summary": {
+        "reviewed": 2,
+        "pass": 2,
+        "hold": 0,
+        "pending": 0
+      },
+      "allRawHashesMatch": true,
+      "allProofPathsExist": true
+    },
+    {
+      "report": "qa-bob033-034-036-v3-results.json",
+      "summary": {
+        "reviewed": 3,
+        "pass": 3,
+        "hold": 0,
+        "pending": 0
+      },
+      "allRawHashesMatch": true,
+      "allProofPathsExist": true
+    },
+    {
+      "report": "qa-production-repairs-03-results.json",
+      "summary": {
+        "reviewed": 9,
+        "pass": 9,
+        "hold": 0,
+        "pending": 0
+      },
+      "allRawHashesMatch": true,
+      "allProofPathsExist": true
+    },
+    {
+      "report": "qa-parent-completion-results.json",
+      "summary": {
+        "reviewed": 16,
+        "pass": 10,
+        "hold": 6,
+        "pending": 0
+      },
+      "allRawHashesMatch": true,
+      "allProofPathsExist": true
+    }
+  ],
+  "exactCurrentRepairManifestVersionsVerified": true,
+  "additionalFutureRepairs": "ATK061v2 / CON-PPR001v2 / CON-PPR003v2 not inspected yet; awaiting parent first-review handoff as instructed."
+}

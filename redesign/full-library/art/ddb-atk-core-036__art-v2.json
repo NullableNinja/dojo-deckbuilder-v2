@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-ATK-CORE-036",
+  "name": "Loading-Dock Lunge",
+  "file": "redesign/full-library/art/ddb-atk-core-036__art-v2.png",
+  "status": "Pending independent review",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/attacks/art/036-art-v1.png",
+    "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-ef9d5210-91b7-4847-99c9-c22ea4257dc7.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: background-extraction\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. ALPHA-ONLY cleanup: remove the pale diffuse bloom outside the loose foreground checklist page edges (bottom center), keeping its dark tight contact shadow. Preserve the exact checklist sheet, its existing box sketch/check mark/line marks, Alice's two top-handle grips, full lunge and character identity, rust tool, open delivery crate with existing up-arrow pictogram, packing paper, physical impact wedges and correct dummy. Empty air around paper must be fully transparent with tight edge antialiasing. Do not alter any physical object, pose, face, grip, layout or page markings.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+  "references": [
+    "redesign/attacks/art/036-art-v1.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/attacks/art/036-art-v1.png",
+    "redesign/art-production/reviews/proofs-batch-02/49-DDB-ATK-CORE-036.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-036-detail.png"
+  ],
+  "repairRequest": "Preserve exact checklist, actor, crate, tool and dummy while removing visible pale alpha residue outside physical paper; keep original raw.",
+  "reviewFindings": {
+    "anatomy": "Alice two top-handle grips connect naturally with fingers wrapped over bar and hidden thumbs plausibly behind; adult lunge joints remain continuous.",
+    "styleAndCast": "Alice master identity, iris-white eyes and correct dummy face persist. Crate, packing paper and rust tool share angular paper material.",
+    "alpha": "HOLD: native checklist detail shows pale diffuse bloom outside loose page edges on actual dark composite, distinct from the dark local contact shadow under paper.",
+    "framing": "Complete actor, crate, tool, loose checklist and dummy; no clipped hands or shoe."
+  },
+  "productionStatus": "Candidate saved; Pending independent review",
+  "sha256": "0a07cc42a96d7b66d8d0a6835b1177806919dd768ece9e758408d9483b1d69ee",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 714072,
+    "partialAlphaPixels": 857662,
+    "opaquePixels": 794,
+    "alphaBBox": [
+      0,
+      11,
+      1418,
+      1074
+    ],
+    "visibleAlphaBBoxAt8": [
+      7,
+      16,
+      1372,
+      1071
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/attacks/art/036-art-v1.png",
+      "sha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": false,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Exact old-target comparison preserves Alice lunge, two top-handle grips, rust tool, original crate/packing paper, existing crate pictogram and foreground checklist marks, dummy and impact wedges. No new text or pictogram was introduced. Actual corrected dark/light panels show clean negative space around the checklist instead of diffuse bloom, retaining a tight physical edge shadow. Adult face/eyes, angular costume, full framing and hand connections remain faithful.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-ATK-CORE-036",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

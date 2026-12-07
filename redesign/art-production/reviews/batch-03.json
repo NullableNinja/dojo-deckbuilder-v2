@@ -1,0 +1,2965 @@
+{
+  "batch": "03",
+  "role": "Independent visual review only",
+  "reviewedAt": "2026-12-07T21:10:19.911460+00:00",
+  "snapshotAt": "2026-12-07T20:57:01.980582+00:00",
+  "scope": "Original 416 selected/raw-candidate versions only. Reports/proofs/ledger writes only; no pixels, sidecars, global manifests, card data, mechanics, engine, layout or Git state altered.",
+  "method": {
+    "selection": "Existing original-416 remaining queue, unique raw hashes; human scenes first, other card illustrations next, existing fighter portraits last. Bob-containing/mixed scenes deferred while user Bob gate is active. No producer replacements inserted.",
+    "composites": "Pillow RGBA alpha_composite over #f4f0e6 and #16232d; noncreative contain/downsample and optional native crops. Every selected composite opened for manual inspection.",
+    "alpha": "RGB beneath alpha zero is invisible, never grounds for a hold. Actual visible haze/fringe/background is distinct from localized overlap/contact shadows.",
+    "references": "Approved adult Bob/Alice, anonymous-form and paper-dummy masters, ATK007v3 identity/material anchor and accepted WPN004v2 material. Existing unique fighter identities assessed against supplied references/established paper language rather than substituted Alice/Bob identities.",
+    "readiness": "Informational only; visually passing legacy art receives no request to regenerate because mechanics/acceptance identity changed.",
+    "integrity": "Every selected raw hash checked again unchanged when saving this report."
+  },
+  "counts": {
+    "reviewed": 50,
+    "visualPass": 47,
+    "visualHold": 3,
+    "selectionReadiness": {
+      "informational-unregistered-legacy-selection": 10,
+      "informational-current-design-identity-mismatch": 2,
+      "current-registered-selection": 38
+    }
+  },
+  "flaggedCatalogIds": [
+    "DDB-ATK-CORE-061",
+    "DDB-CON-PPR-001",
+    "DDB-CON-PPR-003"
+  ],
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-038",
+      "name": "Out-Tray Crescent",
+      "selectedFile": "redesign/attacks/art/038-art-v1.png",
+      "sha256": "98c1e4018ef884dee048812d97d7fd2db2a27365f1d7f1f5e2f1cea167678199",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1436,
+          1086
+        ],
+        "zeroAlphaPixels": 961671,
+        "partialAlphaPixels": 609667
+      },
+      "queueIndexAtStart": 27,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/01-DDB-ATK-CORE-038.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "b07256c8b5b26a5fc35ab4e24d62e96dd2313f2a246d80fe6913763ea11a713f",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice high kick, guard and document pinch have continuous adult joints; occluded grip digits are plausible.",
+        "styleAndCast": "Alice master face, white/iris eyes and angular teal/ivory gi preserved.",
+        "alpha": "Light/dark air inside swing arc and between trays is clean; shadows remain near props/shoe.",
+        "framing": "Whole raised shoe, card, trays and arc."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "name": "Overtime Open-Palm",
+      "selectedFile": "redesign/attacks/art/040-art-v1.png",
+      "sha256": "e7bc4e5a557adb260978d14a33db1bca733e497ef7a0ea463a34a8c9be3d483e",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 778221,
+        "partialAlphaPixels": 793401
+      },
+      "queueIndexAtStart": 29,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/02-DDB-ATK-CORE-040.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "89eda0abb9eb0dbd3cca04fc8f8fe27ab3737251cdf69948359b71bbbc92857b",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice extended palm and free fist attach naturally; four long fingers and tucked thumb read at contact.",
+        "styleAndCast": "Adult Alice retained; excited open mouth is pose-specific, with iris-white eyes and angular gi. Dummy face matches master.",
+        "alpha": "Actual light/dark gaps around paper feed and body are clean.",
+        "framing": "Whole actor, dummy, spring feeder and tray."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-042",
+      "name": "Pop-Up Roundhouse",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-042__art-v2.png",
+      "sha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 655800,
+        "partialAlphaPixels": 915793
+      },
+      "queueIndexAtStart": 31,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/03-DDB-ATK-CORE-042.png",
+      "selectionReadiness": {
+        "status": "informational-current-design-identity-mismatch",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "b0df674f813c0f7894e713671e5f0e3dbd199e9c579721cc07c2102a42402932",
+        "registryModelArtIdentity": "4e93a6612e432a5e6ead5c67f9cd577c1c3f76a1c10faeb77c859b0e3712d770"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice two fists and kicking leg connect naturally; lower body intentionally hidden inside physical sign pocket.",
+        "styleAndCast": "Alice adult face/iris eyes and correct dummy retain approved cardstock depth.",
+        "alpha": "Light/dark air around kick, hinge and frame is clear.",
+        "framing": "Complete sandwich-board frame, raised lid, shoe and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-046",
+      "name": "Return-Address Thrust",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-046__art-v2.png",
+      "sha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          6,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 755547,
+        "partialAlphaPixels": 815488
+      },
+      "queueIndexAtStart": 35,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/04-DDB-ATK-CORE-046.png",
+      "selectionReadiness": {
+        "status": "informational-current-design-identity-mismatch",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "e7e1b39d1729d9b7754b7a27cb5e8f07e5c6ecfc77560ef14c85e09cd323bb12",
+        "registryModelArtIdentity": "c66b8c8f9b208730dbf6b2cf22db91794fda2176d963e4f6dfc8e535afebedb9"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kick, planted leg, guard palm and card pinch remain continuous and plausible.",
+        "styleAndCast": "Adult Alice and approved dummy eyes/strip preserved; scuffs stay on physical props.",
+        "alpha": "Both backgrounds clear around card, kick and tray; no haze.",
+        "framing": "Complete actor, arrow-marked card, tray and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-050",
+      "name": "Circular Memo Kick",
+      "selectedFile": "redesign/attacks/art/050-art-v1.png",
+      "sha256": "eb7db902ed52de052c6f00a0428270b564d5d09c28c2957841edcdf7202480c4",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 777422,
+        "partialAlphaPixels": 793962
+      },
+      "queueIndexAtStart": 39,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/05-DDB-ATK-CORE-050.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "ff3a0de9b7045be32e84b0b46668b2e811739f468ccbc4bb200645551cf66b74",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice high side kick and planted leg connect naturally; free guard and foreshortened presenting palm have plausible digits.",
+        "styleAndCast": "Adult Alice identity, iris-white eyes, angular teal/ivory gi and correct dummy face remain.",
+        "alpha": "Actual light/dark air within circular physical arrow and around flying sheets is clear; no broad cloud.",
+        "framing": "Whole Alice, kick, circular paper path, tray and dummy stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-053",
+      "name": "Rubber-Band Snap Kick",
+      "selectedFile": "redesign/attacks/art/053-art-v1.png",
+      "sha256": "3edd1b51d62495a0444dbf32412024d58c7cd28e8888a228d771747768c00579",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 856353,
+        "partialAlphaPixels": 714972
+      },
+      "queueIndexAtStart": 42,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/06-DDB-ATK-CORE-053.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "4dead7544d85a8e82e11813dddd9ecdc20245072e7ec3fb4b4ce6c26d61940bb",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice two closed grips connect through cuffs; wrists and kick/support leg are natural.",
+        "styleAndCast": "Adult Alice, iris-white eyes, faceted teal gi and correct dummy face remain.",
+        "alpha": "Actual composites clear through elastic-loop gaps and around body; local shadows only.",
+        "framing": "Complete hands, elastic bands, both shoes and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-055",
+      "name": "Office-Chair Elbow",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-055__art-v2.png",
+      "sha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          8,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 831755,
+        "partialAlphaPixels": 739139
+      },
+      "queueIndexAtStart": 44,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/07-DDB-ATK-CORE-055.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5eafbd31be707d38e417baf1a6c006e51f5c6dbc3afea82a036f4e6c058e5d9b",
+        "registryModelArtIdentity": "5eafbd31be707d38e417baf1a6c006e51f5c6dbc3afea82a036f4e6c058e5d9b"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice elbow, folded fist and free fist connect naturally; seated leg is credible, far leg can remain hidden by chair.",
+        "styleAndCast": "Alice identity/adult scale, angular gi and approved dummy face retained.",
+        "alpha": "Light/dark air around chair wheels and physical gear tag is clean.",
+        "framing": "Whole chair, visible shoe, hands and dummy stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-059",
+      "name": "Change-Order Axe Kick",
+      "selectedFile": "redesign/attacks/art/059-art-v1.png",
+      "sha256": "3a24c16b415adbf686f0d4296aaebc4cfd67d94b127460a84d94183773c1eb59",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 824253,
+        "partialAlphaPixels": 746865
+      },
+      "queueIndexAtStart": 48,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/08-DDB-ATK-CORE-059.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "f1213f404a6ad18394720dca78c0327755cd9f98a099b684b64371997fb6b33a",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice high leg and planted leg attach continuously; both guard hands have plausible thumbs/digits.",
+        "styleAndCast": "Adult Alice face/hair/iris eyes and correct dummy face preserved; physical order page retains paper depth.",
+        "alpha": "Both composites clear within large paper kick arc; no haze.",
+        "framing": "Full overhead shoe, arc, page and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "name": "Inbox Blitz",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png",
+      "sha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 690378,
+        "partialAlphaPixels": 880855
+      },
+      "queueIndexAtStart": 50,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/09-DDB-ATK-CORE-061.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "16bc6eedfd7fb9c37abbfee53a0f6622f7a11358984290d6cda3ca6ce0a0e0e8",
+        "registryModelArtIdentity": "16bc6eedfd7fb9c37abbfee53a0f6622f7a11358984290d6cda3ca6ce0a0e0e8"
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "hold",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice straight fist, guard and adult lunge joints are natural.",
+        "styleAndCast": "Alice master identity, angular layered gi and correct dummy face persist.",
+        "alpha": "Visible pale soft fringe around flying ivory paper stacks on dark composite; separate from dark layer shadows.",
+        "framing": "Whole actor, inbox, stacks and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "alpha",
+          "finding": "Actual dark composite retains pale alpha glow outside flying paper-stack edges above Alice arm.",
+          "repair": "Preserve exact cast, inbox, paper stacks and pose; remove visible pale fringe outside physical objects."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-03/DDB-ATK-CORE-061-detail.png"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-063",
+      "name": "Three-Stamp Roundhouse",
+      "selectedFile": "redesign/attacks/art/063-art-v1.png",
+      "sha256": "7023d47cdf5b81f1b45ffcad3dec8bed9824ad0715cdf2852972d9dc71fef311",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          11,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 840654,
+        "partialAlphaPixels": 730079
+      },
+      "queueIndexAtStart": 52,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/10-DDB-ATK-CORE-063.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "2075714ae71ef59a9a723cea54554a0b436612fc84d90b120569ddfae9425066",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice high kick, supporting leg, free fist and flat guard hand remain naturally connected.",
+        "styleAndCast": "Adult Alice and correct dummy face retained; extra dark footprint is an intentional ink mark, not altered eyes.",
+        "alpha": "Light/dark air around hanging medals and footwear is clear.",
+        "framing": "All three medals, rosette, shoes and dummy remain whole."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-065",
+      "name": "Paper-Storm Round Kick",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-065__art-v2.png",
+      "sha256": "078d5a91699a7014b80e53d327343fc47c5221323106ad4de647928f2147ec5e",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "078d5a91699a7014b80e53d327343fc47c5221323106ad4de647928f2147ec5e",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          9,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 769191,
+        "partialAlphaPixels": 802238
+      },
+      "queueIndexAtStart": 54,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/11-DDB-ATK-CORE-065.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "0e015587896bbf5783f1dcdf0dbb28e7e23ca70e53bffabc9f5ddd7e2882b896",
+        "registryModelArtIdentity": "0e015587896bbf5783f1dcdf0dbb28e7e23ca70e53bffabc9f5ddd7e2882b896"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kick and guard/fist attach naturally; planted ankle and wrist scale remain adult.",
+        "styleAndCast": "Alice face/iris eyes and correct dummy retained; curled paper strips are physical layered cardstock.",
+        "alpha": "Both composites clear between strips and papers; dark shadows stay under shoe/inbox/stand.",
+        "framing": "Full actor, burned-corner sheet, inbox and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-068",
+      "name": "Turnstile Side Kick",
+      "selectedFile": "redesign/full-library/art/ddb-atk-core-068__art-v2.png",
+      "sha256": "26aae19c3c671f2409ff48a2fde23a23bc647421d90e0915498a8ca72fea01d0",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "26aae19c3c671f2409ff48a2fde23a23bc647421d90e0915498a8ca72fea01d0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          25,
+          0,
+          1448,
+          1072
+        ],
+        "zeroAlphaPixels": 760772,
+        "partialAlphaPixels": 810500
+      },
+      "queueIndexAtStart": 57,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/12-DDB-ATK-CORE-068.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "bb4ca1eb885cd77c27c956eeb755fa2da3282352247fe9f668e705d6d7761e4b",
+        "registryModelArtIdentity": "bb4ca1eb885cd77c27c956eeb755fa2da3282352247fe9f668e705d6d7761e4b"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice card pinch, guard and straight kicking leg connect naturally; hidden hip segment behind turnstile is plausible.",
+        "styleAndCast": "Alice identity, angular costume and correct dummy face preserved; turnstile is physical equipment.",
+        "alpha": "Actual light/dark gaps through turnstile bars and beside body are clean.",
+        "framing": "Complete turnstile, hanging envelope, actor and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-001",
+      "name": "Toaster Uppercut",
+      "selectedFile": "redesign/attacks/art/p001-art-v1.png",
+      "sha256": "5ec88213e049ed22f6b1adb6f5c0623c52f2e1255d4e8869ac96d2c9688fb622",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 750169,
+        "partialAlphaPixels": 821581
+      },
+      "queueIndexAtStart": 61,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/13-DDB-ATK-PPR-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "943470cfe4cca5858244346721b8f7b84cf424b98cb20559f4d1f78e2bd74cd4",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice uppercut fist, free fist and adult stance have credible connections and thumbs.",
+        "styleAndCast": "Alice and correct dummy face retained; toaster and flying sheets use angular tactile paper rendering.",
+        "alpha": "Actual composites clear around toaster, flight strips and sheets; no cloud.",
+        "framing": "Whole actor, toaster, paper sheets and stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-003",
+      "name": "Laminate Ripper",
+      "selectedFile": "redesign/attacks/art/p003-art-v1.png",
+      "sha256": "7d5813c4b92e95716204851134c044023fef9ec92dd5735b7ca62a5ecee31c77",
+      "selectionSource": "full-library manifest current card",
+      "category": "Attack",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 800330,
+        "partialAlphaPixels": 771052
+      },
+      "queueIndexAtStart": 63,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/14-DDB-ATK-PPR-003.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "6a56102a7939b1089bb14f8d7ae9064a8651ab7de124f23e63cb9adf05a9e2c0",
+        "registryModelArtIdentity": null
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice extended flat palm and free fist have connected aligned wrists; adult legs remain natural.",
+        "styleAndCast": "Alice and dummy retain identity. Translucent torn laminate is bounded physical material, not a new stage.",
+        "alpha": "Light/dark background clear outside exact laminate/strip silhouettes; internal milky highlights are material.",
+        "framing": "Whole actor, both torn laminate strips and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-005",
+      "name": "Sharp Memo",
+      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-005__art-v2.png",
+      "sha256": "f0fac30c6e31d36b919c57201ad19f368ae21ab24b7c60c9ff172badd83792c0",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "f0fac30c6e31d36b919c57201ad19f368ae21ab24b7c60c9ff172badd83792c0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1418,
+          1074
+        ],
+        "zeroAlphaPixels": 839562,
+        "partialAlphaPixels": 731880
+      },
+      "queueIndexAtStart": 65,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/15-DDB-ATK-PPR-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ddab86a3af5d7391b87ab923b821f26f29cd3230ab64e591d8849088faebb8c0",
+        "registryModelArtIdentity": "ddab86a3af5d7391b87ab923b821f26f29cd3230ab64e591d8849088faebb8c0"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice pinch holds rectangular paper with credible hidden fingers; other guard and stance are connected.",
+        "styleAndCast": "Adult Alice/iris-white eyes and approved dummy face retained; angular paper/gi depth matches.",
+        "alpha": "Both backgrounds clean around hand, notched card and split tray.",
+        "framing": "Complete card, fingers, split tray, actor and stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-007",
+      "name": "Photocopier Jam",
+      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-007__art-v3.png",
+      "sha256": "6b7dc07f7db64037a5ab5c3fe51aad8777e2f8f8825f16b4806b72650fc3a466",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "6b7dc07f7db64037a5ab5c3fe51aad8777e2f8f8825f16b4806b72650fc3a466",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          33,
+          1400,
+          1054
+        ],
+        "zeroAlphaPixels": 778096,
+        "partialAlphaPixels": 793909
+      },
+      "queueIndexAtStart": 67,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/16-DDB-ATK-PPR-007.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9c9e9c55f71f61eee4db58ff33a3391d60c41fe4783891d7a0b9e83c04c9d77c",
+        "registryModelArtIdentity": "9c9e9c55f71f61eee4db58ff33a3391d60c41fe4783891d7a0b9e83c04c9d77c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice extended palm and free guard connect naturally; adult lunge joints remain credible.",
+        "styleAndCast": "Alice and approved dummy face preserved; copier uses restrained cardstock geometry.",
+        "alpha": "Corrected selected version has clean actual light/dark air around copier lid and limbs; no gray cloud.",
+        "framing": "Whole actor, dummy, copier and jammed sheets."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-009",
+      "name": "Crumple Zone",
+      "selectedFile": "redesign/full-library/art/ddb-atk-ppr-009__retained-art-v1.png",
+      "sha256": "67c3530b5362206a81e772ca2b0f7c7cc5ee18bd73d516a177fc1ca61596dd9d",
+      "selectionSource": "accepted art registry",
+      "category": "Attack",
+      "acceptedRegistrySha256": "67c3530b5362206a81e772ca2b0f7c7cc5ee18bd73d516a177fc1ca61596dd9d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 712874,
+        "partialAlphaPixels": 857999
+      },
+      "queueIndexAtStart": 69,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/17-DDB-ATK-PPR-009.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5626a8006b910cf2741d0b6e7511fd1db27286a572fe63c304e464effd8da741",
+        "registryModelArtIdentity": "5626a8006b910cf2741d0b6e7511fd1db27286a572fe63c304e464effd8da741"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice sheet grip and guard are connected; side kick and planted leg have natural joints.",
+        "styleAndCast": "Adult Alice/iris eyes and correct dummy face retained; folded sheet corners remain paper.",
+        "alpha": "Actual light/dark gaps beside sheet and kick are clean.",
+        "framing": "Whole actor, held sheet, crumpled dummy corner and stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-003",
+      "name": "Fortress Evacuation Drill",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-003__art-v2.png",
+      "sha256": "e3923d0b8f9a4bcc92d412799ea295cfd0e7cf51faa0041eca279d8bf733221f",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "e3923d0b8f9a4bcc92d412799ea295cfd0e7cf51faa0041eca279d8bf733221f",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          13,
+          1448,
+          1071
+        ],
+        "zeroAlphaPixels": 890601,
+        "partialAlphaPixels": 680883
+      },
+      "queueIndexAtStart": 129,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/18-DDB-KAT-CORE-003.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "8e5af6bf3f98fdf5ccb9c253090ef82b8e6d1d42b6a10f3d4db9895f91733f3e",
+        "registryModelArtIdentity": "8e5af6bf3f98fdf5ccb9c253090ef82b8e6d1d42b6a10f3d4db9895f91733f3e"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice open strike/guard palms and stance connect naturally with plausible digit lengths.",
+        "styleAndCast": "Alice adult identity and round-eye/bent-strip dummy retained; manila flap/trays retain material depth.",
+        "alpha": "Both composites clear around open drawers, loose pages and safety cone; localized shadows only.",
+        "framing": "Complete flap, empty drawer, loose pages, cone and actor."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-006",
+      "name": "Water-Cooler Sidestep",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-006__art-v2.png",
+      "sha256": "cac21e248744f286b558553f2ff3ab27ca60237bd966a7e677af5ae49885c2f0",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "cac21e248744f286b558553f2ff3ab27ca60237bd966a7e677af5ae49885c2f0",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 865091,
+        "partialAlphaPixels": 705866
+      },
+      "queueIndexAtStart": 132,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/19-DDB-KAT-CORE-006.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "630f7171d58d90608ca51fabc3da2f6c0bd4b2f03ff7f8fc5515c5b150394768",
+        "registryModelArtIdentity": "630f7171d58d90608ca51fabc3da2f6c0bd4b2f03ff7f8fc5515c5b150394768"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice upper paper-contact hand and lower guard connect naturally; legs remain adult and continuous.",
+        "styleAndCast": "Alice face/hair/iris eyes and angular gi retained; cooler/cups are layered physical props.",
+        "alpha": "Light/dark gaps between six cups, cooler and stance are clear.",
+        "framing": "Whole actor, cup pyramid, top sheet, cooler and side trays."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-009",
+      "name": "Night-Shift Listening Form",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-009__art-v2.png",
+      "sha256": "4ad06acf9553d2150b3047e63293106e9ed247d6f46ab66053384d447549e64f",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "4ad06acf9553d2150b3047e63293106e9ed247d6f46ab66053384d447549e64f",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          39,
+          0,
+          1420,
+          1073
+        ],
+        "zeroAlphaPixels": 732993,
+        "partialAlphaPixels": 838419
+      },
+      "queueIndexAtStart": 135,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/20-DDB-KAT-CORE-009.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9aff1acd2104554b2a09d0a29f6e3310ae2ecf3e55f774a08170c4b0bd2fcf26",
+        "registryModelArtIdentity": "9aff1acd2104554b2a09d0a29f6e3310ae2ecf3e55f774a08170c4b0bd2fcf26"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice listening palm, edge-on outstretched hand and one-leg balance connect naturally; partly overlapping edge-on digits are plausible.",
+        "styleAndCast": "Adult Alice identity and angular costume preserved; cabinet folds/handles remain tactile.",
+        "alpha": "Actual backgrounds clear around cabinet, limbs and bounded physical spill; no hazy field.",
+        "framing": "Entire actor, raised shoe, cabinet, paperwork and spill."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-011",
+      "name": "Last Customer Meditation",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-011__art-v3.png",
+      "sha256": "023c96352ea562c2bc3842ac6b9d5af63c6b1f21c5f460c7cfc0c035d3e6b02b",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "023c96352ea562c2bc3842ac6b9d5af63c6b1f21c5f460c7cfc0c035d3e6b02b",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1402,
+          1086
+        ],
+        "zeroAlphaPixels": 869838,
+        "partialAlphaPixels": 702045
+      },
+      "queueIndexAtStart": 137,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/21-DDB-KAT-CORE-011.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "864b5a9a83e11e651f6aaa0a85dae91d7c716742b726d3fd348930fccf31e59a",
+        "registryModelArtIdentity": "864b5a9a83e11e651f6aaa0a85dae91d7c716742b726d3fd348930fccf31e59a"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice seated crossed legs and both resting hands connect naturally; finger lengths and wrist alignment are credible.",
+        "styleAndCast": "Alice adult identity retained; lowered lids still show white/iris construction, with restrained expression and tactile folds.",
+        "alpha": "Actual light/dark air around stack, tray and seated silhouette is clean.",
+        "framing": "Whole seated actor, crossed shoes, paper stack and trays."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-014",
+      "name": "Emergency Oxygen Circular",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-014__art-v1.png",
+      "sha256": "3ba6837b2d76221ab79053e3811b827ea46da48ea95c51303ce07edf5cca2156",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "3ba6837b2d76221ab79053e3811b827ea46da48ea95c51303ce07edf5cca2156",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1072
+        ],
+        "zeroAlphaPixels": 698137,
+        "partialAlphaPixels": 872364
+      },
+      "queueIndexAtStart": 140,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/22-DDB-KAT-CORE-014.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "fad03bd90cdfda766efb5e66fb47ae0580366b93dcd2c6b22687c2944c99a788",
+        "registryModelArtIdentity": "fad03bd90cdfda766efb5e66fb47ae0580366b93dcd2c6b22687c2944c99a788"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kneeling joints, bellows grip and top resting hand are continuous and plausible.",
+        "styleAndCast": "Adult Alice and angular ivory/teal costume preserved; floating oval is an explicit cut-paper breath symbol.",
+        "alpha": "Both composites clear outside the bounded paper oval, bellows and puff; no atmospheric cloud.",
+        "framing": "Entire figure, bellows, chute, pouch and physical puff prop."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-019",
+      "name": "Mandatory Training Video",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-019__art-v1.png",
+      "sha256": "79806fb69fc68f8ae5ed28ac204bc3cadab61269d954cfb4b960a3ab5bad61c2",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "79806fb69fc68f8ae5ed28ac204bc3cadab61269d954cfb4b960a3ab5bad61c2",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1414,
+          1077
+        ],
+        "zeroAlphaPixels": 585459,
+        "partialAlphaPixels": 985278
+      },
+      "queueIndexAtStart": 145,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/23-DDB-KAT-CORE-019.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d8bfc745bba29d4f2559d30aa300279a20df50969c04be1d21645a5f5a701190",
+        "registryModelArtIdentity": "d8bfc745bba29d4f2559d30aa300279a20df50969c04be1d21645a5f5a701190"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice chin-support fist, lap hand and seated knees connect naturally; thumbs can be hidden at contact.",
+        "styleAndCast": "Adult Alice identity with bored restrained expression retained; faceted gi and equipment remain tactile.",
+        "alpha": "Actual light/dark air through chair and around blank screen is clean.",
+        "framing": "Whole actor, chair, monitor, tray and gated equipment."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-021",
+      "name": "Fast Lane, Slow Paperwork",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-021__art-v1.png",
+      "sha256": "50599b4a3b9a8773444c29965be84e3e9d95b916ef203e6dd9a45b4cb9c2f1ae",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "50599b4a3b9a8773444c29965be84e3e9d95b916ef203e6dd9a45b4cb9c2f1ae",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 816695,
+        "partialAlphaPixels": 754702
+      },
+      "queueIndexAtStart": 147,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/24-DDB-KAT-CORE-021.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "8513e3012f432f2c27c7a35451735514896e16ce0f8bc985826289fc6eadec7c",
+        "registryModelArtIdentity": "8513e3012f432f2c27c7a35451735514896e16ce0f8bc985826289fc6eadec7c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Native detail confirms connected wrist, opposed thumb and four overlapping edge-on finger forms; rear fist and running joints are credible.",
+        "styleAndCast": "Alice adult face/iris eyes and angular gi preserved; divider frames and trays remain physical paper props.",
+        "alpha": "Both composites clear around running body and partition apertures.",
+        "framing": "Complete feet, forward hand, dividers and trays."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "detailProof": "redesign/art-production/reviews/proofs-batch-03/DDB-KAT-CORE-021-detail.png"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-023",
+      "name": "Form 82-C: Scheduled Escalation",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-023__art-v1.png",
+      "sha256": "cbfb6990bc11d8e93cd432c96a37ccfc7382f6780e90baa1195ec7dc5adec8b8",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "cbfb6990bc11d8e93cd432c96a37ccfc7382f6780e90baa1195ec7dc5adec8b8",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 831668,
+        "partialAlphaPixels": 739727
+      },
+      "queueIndexAtStart": 149,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/25-DDB-KAT-CORE-023.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "079ac4b22e055a2da14935ecb5df5ff1b97680241a9b8519ccc0135874a09575",
+        "registryModelArtIdentity": "079ac4b22e055a2da14935ecb5df5ff1b97680241a9b8519ccc0135874a09575"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice pad-contact hand, guard and adult stance connect naturally; opposed thumb rests plausibly at pad.",
+        "styleAndCast": "Alice identity and correct dummy face retained; three gloves/pads and folders share muted tactile rendering.",
+        "alpha": "Actual light/dark gaps between table, actor and dummy are clear.",
+        "framing": "Complete actor, functional table, equipment, folders and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-025",
+      "name": "First Drawer, Best Drawer",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-025__art-v2.png",
+      "sha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "4e4c1fc6ac424bb6cc4488e0ce61ceb62594a6a590d9fc77e6f0cc58b49448c8",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          19,
+          24,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 595448,
+        "partialAlphaPixels": 975467
+      },
+      "queueIndexAtStart": 151,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/26-DDB-KAT-CORE-025.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "045fb6add8e1da89ddc014411d627a19cf087cfba13d463c3ac63866e7bf0124",
+        "registryModelArtIdentity": "045fb6add8e1da89ddc014411d627a19cf087cfba13d463c3ac63866e7bf0124"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice folder pinch and drawer pull attach naturally to sleeves; crouched adult leg chains remain continuous.",
+        "styleAndCast": "Alice master face/eyes and faceted gi preserved; cabinet and file tabs have tactile depth.",
+        "alpha": "Both actual backgrounds clear around open drawer and figure; no cloud.",
+        "framing": "Whole figure, drawer, tabs, cabinet and fallen scrap."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "name": "Where Did I Park My Gear?",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-030__art-v2.png",
+      "sha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "2e6c02a2cb923325fe5d03f5e3eee3a8be6078f40ab7039dc005ee7628ba0a78",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          11,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 663901,
+        "partialAlphaPixels": 907717
+      },
+      "queueIndexAtStart": 156,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/27-DDB-KAT-CORE-030.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "fb11d43a986b0649b63afe0b3ac90a9a7f2cfc33794021552c14da15614a7928",
+        "registryModelArtIdentity": "fb11d43a986b0649b63afe0b3ac90a9a7f2cfc33794021552c14da15614a7928"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kneeling legs, drawer grip and tiny phone pinch connect naturally with plausible thumbs.",
+        "styleAndCast": "Adult Alice identity and ivory/teal/rust folds retained; helmet remains empty physical equipment.",
+        "alpha": "Actual light/dark gaps around helmet, keys and hands are clear.",
+        "framing": "Whole actor, miniature drawers, phone, helmet crest and keys."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-035",
+      "name": "Lost-Property Exchange Stance",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-035__art-v3.png",
+      "sha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "0bc872e6b7172afb3b9082fa1cb899e64ad68552cd23a041a26fd0b094036f9c",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          0,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 834003,
+        "partialAlphaPixels": 737584
+      },
+      "queueIndexAtStart": 161,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/28-DDB-KAT-CORE-035.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "b4cc80e5761482a1433c42eb2d4b483ff9593c93689c4ce94d34895aff6d8c89",
+        "registryModelArtIdentity": "b4cc80e5761482a1433c42eb2d4b483ff9593c93689c4ce94d34895aff6d8c89"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Corrected selected version has exactly two connected arms: one gripping shaft, one palm resting on counter; natural wrists and plausible digits.",
+        "styleAndCast": "Alice adult identity and tactile angular clothing retained; props match material references.",
+        "alpha": "Both composites clear around shaft, cabinet aperture and resting hand.",
+        "framing": "Whole shaft caps, both hands, counter and actor."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-040",
+      "name": "Persistent Knocking Stance",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-040__art-v2.png",
+      "sha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "02b9f22bc0f601b8fbfda7201790d280982320e4e0ff72e219d52282d1e34279",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1412,
+          1086
+        ],
+        "zeroAlphaPixels": 841370,
+        "partialAlphaPixels": 730167
+      },
+      "queueIndexAtStart": 166,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/29-DDB-KAT-CORE-040.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d2057129f24554bac12821f6d9f1672b05820fc21a30dd7264dd417be787bc6e",
+        "registryModelArtIdentity": "d2057129f24554bac12821f6d9f1672b05820fc21a30dd7264dd417be787bc6e"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice knuckle contact and guard connect naturally; adult stance remains continuous.",
+        "styleAndCast": "Alice identity and approved dummy round eyes/bent strip retained; locked cabinet body is physical paper equipment.",
+        "alpha": "Light/dark air around tiny mallet/ribbon and guard is clean.",
+        "framing": "Complete actor, locks, cabinet/dummy and small tray."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-043",
+      "name": "Parking-Lot Physics Seminar",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-043__art-v2.png",
+      "sha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "c059ef0b20d42ebd63225f243c76488832bdda9c245075f9c912665223b0221a",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          12,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 790143,
+        "partialAlphaPixels": 780890
+      },
+      "queueIndexAtStart": 169,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/30-DDB-KAT-CORE-043.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4363586c473bcd536c0c0f5b74a94e77dfed87899626a93cdf60961e56642c3c",
+        "registryModelArtIdentity": "4363586c473bcd536c0c0f5b74a94e77dfed87899626a93cdf60961e56642c3c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kick, planted leg and both guard palms connect naturally with credible thumbs.",
+        "styleAndCast": "Adult Alice and correct dummy face retain angular paper depth; spill is a bounded physical puddle prop.",
+        "alpha": "Actual backgrounds clear outside exact puddle, cones and figures; no mist.",
+        "framing": "Whole actor, rolling dummy, cones, trays and cushion."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-045",
+      "name": "Pocket-Change Breathing",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-045__art-v2.png",
+      "sha256": "6168c4e57e733444abb1bf21424a2e44a7004ac99ea64eaa3d2f128d359117bb",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "6168c4e57e733444abb1bf21424a2e44a7004ac99ea64eaa3d2f128d359117bb",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1416,
+          1086
+        ],
+        "zeroAlphaPixels": 1012373,
+        "partialAlphaPixels": 558456
+      },
+      "queueIndexAtStart": 171,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/31-DDB-KAT-CORE-045.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "320b7bea42210761e951a785a6408f5fdeb9276284dc06970b2249bf6578c141",
+        "registryModelArtIdentity": "320b7bea42210761e951a785a6408f5fdeb9276284dc06970b2249bf6578c141"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice cuff pinch and abdomen palm connect naturally; stance has adult continuous joints.",
+        "styleAndCast": "Alice identity, iris eyes and faceted teal/ivory gi retained; accordion sleeve stays a prop.",
+        "alpha": "Actual light/dark gaps through cuff and below sleeve are clean.",
+        "framing": "Whole sleeve, hand, shoes, tray and two disks."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "name": "Red-Stamp Graduation",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-048__art-v2.png",
+      "sha256": "3b02c9369dc12e26fd095321ef164456f6c34ea9d3d9244031ba710433581f83",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "3b02c9369dc12e26fd095321ef164456f6c34ea9d3d9244031ba710433581f83",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 717218,
+        "partialAlphaPixels": 854562
+      },
+      "queueIndexAtStart": 174,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/32-DDB-KAT-CORE-048.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "0ef83a180fe6d6738ec3ac2564ddefe9cfe4dc2b553fbed5edbede7186dde13c",
+        "registryModelArtIdentity": "0ef83a180fe6d6738ec3ac2564ddefe9cfe4dc2b553fbed5edbede7186dde13c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice stamp grip, splayed page-support palm and low stance are connected and plausible.",
+        "styleAndCast": "Adult Alice and correct dummy face retained; paper equipment shares tactile geometry.",
+        "alpha": "Both composites clear around loose pages, pad and ladder; shadows remain near physical objects.",
+        "framing": "Whole actor, stamp, desk, sheets and equipment."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-051",
+      "name": "Second Wind, First Form",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-051__art-v2.png",
+      "sha256": "52c61735c53dbff834e4ad54d0761dbba2df4a47e2d6e008ad0a6646a657bc2c",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "52c61735c53dbff834e4ad54d0761dbba2df4a47e2d6e008ad0a6646a657bc2c",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1445,
+          1086
+        ],
+        "zeroAlphaPixels": 850203,
+        "partialAlphaPixels": 720894
+      },
+      "queueIndexAtStart": 177,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/33-DDB-KAT-CORE-051.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "65787938bda531b0cf19e3fe43a74093f7630f5544335ff1e3da83a13148633f",
+        "registryModelArtIdentity": "65787938bda531b0cf19e3fe43a74093f7630f5544335ff1e3da83a13148633f"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice fan grip has curled fingers/opposed thumb; abdomen hand and adult stance connect naturally.",
+        "styleAndCast": "Alice identity/iris eyes and angular gi retained; open fan and paper airflow are physical folds.",
+        "alpha": "Actual backgrounds clear through fan ribs and beside curved paper strips.",
+        "framing": "Whole fan, actor, overturned teal prop and paper tray."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-055",
+      "name": "Shadowboxing the Backlog",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-055__art-v2.png",
+      "sha256": "c12d08ab39de88fb46bb8e9f177147b47243a817d3041bacbb2bf864e2baa4cd",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "c12d08ab39de88fb46bb8e9f177147b47243a817d3041bacbb2bf864e2baa4cd",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1432,
+          1086
+        ],
+        "zeroAlphaPixels": 645815,
+        "partialAlphaPixels": 925890
+      },
+      "queueIndexAtStart": 181,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/34-DDB-KAT-CORE-055.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4f39c7977fb1c8c7f3828d130f02141450347c9e9db775efd54a3c8b20335f18",
+        "registryModelArtIdentity": "4f39c7977fb1c8c7f3828d130f02141450347c9e9db775efd54a3c8b20335f18"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice two boxing fists and wrists connect naturally; adult stance is credible.",
+        "styleAndCast": "Alice identity and angular folds retained. Large adjacent navy silhouette belongs to backlog folders as explicitly requested; no extra character.",
+        "alpha": "Actual light/dark negative space is clean outside bounded folder-shadow silhouette; no cloudy field.",
+        "framing": "Whole actor, folder stack, reserved pocket and three loose sheets."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "name": "Swan Lake in the Supply Closet",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-056__art-v2.png",
+      "sha256": "b4d469d5a4b729e7fe3ee1c82ef2b9b9e260ddeaaf57cf41d441d30a0ac39e6a",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "b4d469d5a4b729e7fe3ee1c82ef2b9b9e260ddeaaf57cf41d441d30a0ac39e6a",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          2,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 770207,
+        "partialAlphaPixels": 801041
+      },
+      "queueIndexAtStart": 182,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/35-DDB-KAT-CORE-056.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "9315908a930db1e023b3d56b04111eacd854be26e85ee73080bd819ebb16bb3c",
+        "registryModelArtIdentity": "9315908a930db1e023b3d56b04111eacd854be26e85ee73080bd819ebb16bb3c"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Native detail shows two connected relaxed ballet hands with plausible overlapping digits/thumbs; wrists flex for pose without dislocation.",
+        "styleAndCast": "Adult Alice identity and correct dummy face retained; physical envelope straps and paper folds match material.",
+        "alpha": "Both composites clear around envelopes, open doors and limbs.",
+        "framing": "Whole balancing actor, both hands, envelopes, doors and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "detailProof": "redesign/art-production/reviews/proofs-batch-03/DDB-KAT-CORE-056-detail.png"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "name": "Three-Ring Attendance Form",
+      "selectedFile": "redesign/full-library/art/ddb-kat-core-060__art-v2.png",
+      "sha256": "081cc6c641922e99386c35dd0105beb2217c08a88f5603b4c019b3151ab48393",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "081cc6c641922e99386c35dd0105beb2217c08a88f5603b4c019b3151ab48393",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 762105,
+        "partialAlphaPixels": 809442
+      },
+      "queueIndexAtStart": 186,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/36-DDB-KAT-CORE-060.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "74c68f6ed52d17235cc6476910aaef5f0899f118f5ecc52369d33763fceef4a6",
+        "registryModelArtIdentity": "74c68f6ed52d17235cc6476910aaef5f0899f118f5ecc52369d33763fceef4a6"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice two ring-contact pinches have continuous forearms and plausible thumb/index opposition; knees natural.",
+        "styleAndCast": "Adult Alice identity and correct dummy face retained; brass rings and manila folds remain tactile.",
+        "alpha": "Both backgrounds clear inside ring apertures and beside folder rack.",
+        "framing": "Whole three-ring dummy, actor and folder stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "name": "Hot Coffee Spill",
+      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-001__art-v2.png",
+      "sha256": "af7e3d05f258ca87963ef6c81668ddc8c3c0d8042785d1b9e7c0e670a74c1db3",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "af7e3d05f258ca87963ef6c81668ddc8c3c0d8042785d1b9e7c0e670a74c1db3",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          5,
+          1448,
+          1071
+        ],
+        "zeroAlphaPixels": 815954,
+        "partialAlphaPixels": 755922
+      },
+      "queueIndexAtStart": 189,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/37-DDB-KAT-PPR-001.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5de35e3c7b0ec1aed12ca89a4aa6ee12ed929e056a57851f9c0698b10cb899d3",
+        "registryModelArtIdentity": "5de35e3c7b0ec1aed12ca89a4aa6ee12ed929e056a57851f9c0698b10cb899d3"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice sheet pinch, open guard and adult stance connect naturally; fingers are plausible around paper.",
+        "styleAndCast": "Alice surprised expression retains iris-white eyes and identity; steam is a bounded paper curl.",
+        "alpha": "Actual light/dark air clear outside physical spill, curl, cup and cone.",
+        "framing": "Complete actor, sheet, spilled cup, paper steam and dummy."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-005",
+      "name": "Archive Dive",
+      "selectedFile": "redesign/full-library/art/ddb-kat-ppr-005__art-v2.png",
+      "sha256": "3e8d7a549d51f5811d5854a04ae0a63af466037af6141890ff1a716576b35bbb",
+      "selectionSource": "accepted art registry",
+      "category": "Kata",
+      "acceptedRegistrySha256": "3e8d7a549d51f5811d5854a04ae0a63af466037af6141890ff1a716576b35bbb",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          10,
+          8,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 727441,
+        "partialAlphaPixels": 843912
+      },
+      "queueIndexAtStart": 193,
+      "currentCastIds": [
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/38-DDB-KAT-PPR-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "93941b7cc0af567672e3acad244f21bdf3a484044e0c6150486450dc20993c51",
+        "registryModelArtIdentity": "93941b7cc0af567672e3acad244f21bdf3a484044e0c6150486450dc20993c51"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice drawer brace and shield-folder grip connect naturally; crouched legs remain adult and continuous.",
+        "styleAndCast": "Alice identity and angular folds retained; translucent paper motion ribbon remains a physical bounded layer.",
+        "alpha": "Both composites clear around drawer, raised sheet and actor; no cloud.",
+        "framing": "Whole actor, cabinet feet, shield folder and tray."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "selectedFile": "redesign/full-library/art/ddb-sta-core-003__art-v2.png",
+      "sha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+      "selectionSource": "accepted art registry",
+      "category": "Starter",
+      "acceptedRegistrySha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1416,
+          1062
+        ],
+        "zeroAlphaPixels": 933520,
+        "partialAlphaPixels": 637952
+      },
+      "queueIndexAtStart": 197,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/39-DDB-STA-CORE-003.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "62fd4e5d19a81c94afc0ffb5844159984b2fd5540a10c6af0f2e2b3ef6e01aba",
+        "registryModelArtIdentity": "62fd4e5d19a81c94afc0ffb5844159984b2fd5540a10c6af0f2e2b3ef6e01aba"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice jab fist, guard palm and adult stance have continuous joints and credible digits.",
+        "styleAndCast": "Alice iris-white eyes/hair and correct dummy face preserved; angular gi/material remain consistent.",
+        "alpha": "Both composites clear around flying sheet and open drawer.",
+        "framing": "Whole actor, hands, sheet, arrow and dummy stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "selectedFile": "redesign/full-library/art/ddb-sta-core-004__art-v2.png",
+      "sha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "selectionSource": "accepted art registry",
+      "category": "Starter",
+      "acceptedRegistrySha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          9,
+          15,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 956939,
+        "partialAlphaPixels": 614448
+      },
+      "queueIndexAtStart": 198,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-FORM"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/40-DDB-STA-CORE-004.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d1fc9d6417425260cc4ee5396025a681d39f2d262329c41ae07eb63bd18c8b09",
+        "registryModelArtIdentity": "d1fc9d6417425260cc4ee5396025a681d39f2d262329c41ae07eb63bd18c8b09"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice kick and two guard hands connect naturally; anonymous form has intentionally simplified mitten hands and connected paper limbs.",
+        "styleAndCast": "Adult Alice and blank-faced anonymous form match approved identity construction.",
+        "alpha": "Actual light/dark air clear between figures and paper reaction strips.",
+        "framing": "Complete actors, shoes, mittens and physical shin padding."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "name": "Wild Swing",
+      "selectedFile": "redesign/full-library/art/ddb-sta-core-011__art-v3.png",
+      "sha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+      "selectionSource": "accepted art registry",
+      "category": "Starter",
+      "acceptedRegistrySha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          21,
+          1430,
+          1068
+        ],
+        "zeroAlphaPixels": 806988,
+        "partialAlphaPixels": 764424
+      },
+      "queueIndexAtStart": 205,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/41-DDB-STA-CORE-011.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "b997c0a631d2a34d7665df1184771e329bd52e0aaaff2192ec7a75c82658ad18",
+        "registryModelArtIdentity": "b997c0a631d2a34d7665df1184771e329bd52e0aaaff2192ec7a75c82658ad18"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Alice scroll grip and palm-up coin hand attach naturally; plausible thumb/finger lengths and adult stance.",
+        "styleAndCast": "Alice face/iris eyes, angular gi and correct dummy face retained.",
+        "alpha": "Actual light/dark air around scroll curl and palm is clean.",
+        "framing": "Whole actor, coin, scroll and dummy stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-001",
+      "name": "Toner Cloud",
+      "selectedFile": "redesign/full-library/art/ddb-con-ppr-001__art-v1.png",
+      "sha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+      "selectionSource": "full-library manifest current card",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 636982,
+        "partialAlphaPixels": 934982
+      },
+      "queueIndexAtStart": 0,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/42-DDB-CON-PPR-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "91da2208ce006c431737e2f1a70148a6f6b415d3931b6e7d1356802397abe342",
+        "registryModelArtIdentity": null
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "hold",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Props only; no human anatomy or accidental face.",
+        "styleAndCast": "Toner is cut-paper cloud shapes with marks on target, but broad teal rectangular felt stage conflicts with transparent-cutout style lock.",
+        "alpha": "Actual light/dark exterior is transparent, yet a large opaque teal floor/display mat remains beneath all props.",
+        "framing": "Complete cannon and target, but composition rests on unapproved broad stage."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "style",
+          "finding": "Large rectangular teal felt display floor spans almost full composition, contrary to no broad decorative stage requirement.",
+          "repair": "If this exact hash remains selected, preserve cannon/target/cloud props and remove only broad felt display stage using included generator; do not repair a superseded version."
+        }
+      ]
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "name": "Form 27-B",
+      "selectedFile": "redesign/full-library/art/ddb-con-ppr-003__art-v1.png",
+      "sha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+      "selectionSource": "full-library manifest current card",
+      "category": "Consumable",
+      "acceptedRegistrySha256": null,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1434,
+          1086
+        ],
+        "zeroAlphaPixels": 561707,
+        "partialAlphaPixels": 1010095
+      },
+      "queueIndexAtStart": 1,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/43-DDB-CON-PPR-003.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "dca56fb56e3114728f6732c3803759094a389acaae4966f99c3387a8b951be7e",
+        "registryModelArtIdentity": null
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "hold",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Prop-only form pad, stamp and tray; no human anatomy.",
+        "styleAndCast": "Ivory/manila/navy objects are tactile, but broad teal felt base introduces rejected display-stage treatment.",
+        "alpha": "Actual composites reveal genuine transparency outside objects/base; the opaque teal floor itself remains visible.",
+        "framing": "Complete props but on a broad unapproved stage."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false,
+      "visualIssues": [
+        {
+          "type": "style",
+          "finding": "Broad rounded teal rectangular felt platform under form pad, stamp and tray reads as a decorative floor.",
+          "repair": "If still-current selected hash, preserve paperwork/stamp/tray and remove broad stage; leave superseded raw preserved."
+        }
+      ]
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-014",
+      "name": "Noise-Cancelling Headband",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-014__art-v2.png",
+      "sha256": "d2c20853ea30ed2abeb3d66418aec7a0af0bbb6e07790cfc24b76e34a84b895f",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "d2c20853ea30ed2abeb3d66418aec7a0af0bbb6e07790cfc24b76e34a84b895f",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1418,
+          1062
+        ],
+        "zeroAlphaPixels": 963525,
+        "partialAlphaPixels": 608273
+      },
+      "queueIndexAtStart": 2,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/44-DDB-GEA-CORE-014.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e8d983eab50fd97c1ab6b6e5f6f9d57d8b2eb0ebd77b33f45c148c19acd9b444",
+        "registryModelArtIdentity": "e8d983eab50fd97c1ab6b6e5f6f9d57d8b2eb0ebd77b33f45c148c19acd9b444"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Empty anonymous paper display head is intentionally faceless; no human anatomy defect.",
+        "styleAndCast": "Headband, folded sound baffle and blank head match muted angular paper geometry.",
+        "alpha": "Both backgrounds clean through baffle folds and around small functional head stand.",
+        "framing": "Whole headband, baffle, paper sound marks and small stand."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-015",
+      "name": "Plastic Medal Rack",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-015__art-v2.png",
+      "sha256": "15dbe499b366a86e88afbea75a59258cd5ee15ab212e929882de11c3afe2f517",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "15dbe499b366a86e88afbea75a59258cd5ee15ab212e929882de11c3afe2f517",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          19,
+          1424,
+          1062
+        ],
+        "zeroAlphaPixels": 1114932,
+        "partialAlphaPixels": 456973
+      },
+      "queueIndexAtStart": 3,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/45-DDB-GEA-CORE-015.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "7f7e3b4571aaca75217025dbc05b02fe93df6a09d122d875a27536b4800acb85",
+        "registryModelArtIdentity": "7f7e3b4571aaca75217025dbc05b02fe93df6a09d122d875a27536b4800acb85"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Prop-only medals and balance; no human anatomy.",
+        "styleAndCast": "Muted ivory/rust medals, teal belt and brass scale retain cut-cardstock depth.",
+        "alpha": "Actual light/dark air through scale and rack gaps is clean.",
+        "framing": "Complete rack, four medals, scale trays and miniature metronome."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-016",
+      "name": "Pocket Abacus of Pain",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-016__art-v2.png",
+      "sha256": "512559d25f3b14d22ba199436e9df6e45c421d10f1897c2731adf9101bcfbbe7",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "512559d25f3b14d22ba199436e9df6e45c421d10f1897c2731adf9101bcfbbe7",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          28,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 527933,
+        "partialAlphaPixels": 1043497
+      },
+      "queueIndexAtStart": 4,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/46-DDB-GEA-CORE-016.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "261a0ce067514679b8402df10787d3144bd39f8fdf4e597fca4fc4f97239d083",
+        "registryModelArtIdentity": "261a0ce067514679b8402df10787d3144bd39f8fdf4e597fca4fc4f97239d083"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Prop-only hollow padded mitt counters on rods; no human hands or detached anatomy.",
+        "styleAndCast": "Navy frame, ivory mitt shapes, rust rods and gold disks retain tactile cut geometry.",
+        "alpha": "Actual backgrounds clean outside abacus silhouette; dark backboard is a physical part.",
+        "framing": "Whole frame, rods, mitt counters and two disks."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-017",
+      "name": "Portable Belt-Exam Bell",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-017__art-v2.png",
+      "sha256": "0c78b8fab107d39c906923096dfe7519545bc5f4c072f4c38efbfb30a45617c6",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "0c78b8fab107d39c906923096dfe7519545bc5f4c072f4c38efbfb30a45617c6",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          21,
+          0,
+          1428,
+          1064
+        ],
+        "zeroAlphaPixels": 908309,
+        "partialAlphaPixels": 663535
+      },
+      "queueIndexAtStart": 5,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/47-DDB-GEA-CORE-017.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "abac15ba8b84e11d9767ee25322e5883b71e54152ac31dc2cc0e5d45e1dba5e5",
+        "registryModelArtIdentity": "abac15ba8b84e11d9767ee25322e5883b71e54152ac31dc2cc0e5d45e1dba5e5"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Empty belt, bell, folders and stool; no human anatomy.",
+        "styleAndCast": "Ivory belt and brass/rust bell match angular paper depth; folder edges and stool are tactile.",
+        "alpha": "Both composites clear through belt loop, bell rim and stool aperture.",
+        "framing": "Complete belt knot, bell, paper curl, two folders and stool."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-018",
+      "name": "Portable Suggestion Box",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-018__art-v2.png",
+      "sha256": "6a678455e54c94e6e820ea2bb4defa422dadb7fac5635f348e56cf220a632c06",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "6a678455e54c94e6e820ea2bb4defa422dadb7fac5635f348e56cf220a632c06",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          23,
+          1398,
+          1086
+        ],
+        "zeroAlphaPixels": 640644,
+        "partialAlphaPixels": 930022
+      },
+      "queueIndexAtStart": 6,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/48-DDB-GEA-CORE-018.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f940177c3fbfff87e6e51b69ab050c219babf80cbbd4058df86e5e58efae49cb",
+        "registryModelArtIdentity": "f940177c3fbfff87e6e51b69ab050c219babf80cbbd4058df86e5e58efae49cb"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Empty belt and portable box; no wearer or human hands.",
+        "styleAndCast": "Teal box, ivory belt, rust hinge and bounded laminate window fit muted cardstock geometry.",
+        "alpha": "Actual light/dark background clean through belt loop; window highlights stay on physical panel.",
+        "framing": "Whole belt, single folder, single return sheet and box."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-019",
+      "name": "Refillable Punch Card",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-019__art-v2.png",
+      "sha256": "40798bfd468c3b88175170f693eca63a58c55f182d36b071dcbad32965df52c3",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "40798bfd468c3b88175170f693eca63a58c55f182d36b071dcbad32965df52c3",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          79,
+          11,
+          1432,
+          1062
+        ],
+        "zeroAlphaPixels": 777616,
+        "partialAlphaPixels": 794374
+      },
+      "queueIndexAtStart": 7,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/49-DDB-GEA-CORE-019.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "72523c9fbfc6a6c38496e384fbbeb275ef3af7fd8dfd402c15f7788973eacc65",
+        "registryModelArtIdentity": "72523c9fbfc6a6c38496e384fbbeb275ef3af7fd8dfd402c15f7788973eacc65"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Mechanical punch only; two holes are equipment apertures, not an anthropomorphic face.",
+        "styleAndCast": "Rust/teal punch, ivory card and brass collection tray retain layered paper material.",
+        "alpha": "Both composites clean around falling disks and punch openings; no cloud.",
+        "framing": "Complete punch, card, two disks and tray sockets."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-020",
+      "name": "Rental Chair Recoil",
+      "selectedFile": "redesign/full-library/art/ddb-gea-core-020__art-v2.png",
+      "sha256": "b0cca880072b813a73329dcfc08410fd1074add056217ce3b85c0232ad2848e3",
+      "selectionSource": "production manifest; cross-checked accepted art registry",
+      "category": "Gear",
+      "acceptedRegistrySha256": "b0cca880072b813a73329dcfc08410fd1074add056217ce3b85c0232ad2848e3",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          11,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 911373,
+        "partialAlphaPixels": 660078
+      },
+      "queueIndexAtStart": 8,
+      "currentCastIds": [],
+      "proof": "redesign/art-production/reviews/proofs-batch-03/50-DDB-GEA-CORE-020.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "5303c2e421664178e084612b2451b061adc7e31de1bb69d55b1814c8b2e8b12e",
+        "registryModelArtIdentity": "5303c2e421664178e084612b2451b061adc7e31de1bb69d55b1814c8b2e8b12e"
+      },
+      "status": "pass",
+      "visualStatus": "pass",
+      "anatomyStatus": "pass",
+      "styleAndCastStatus": "pass",
+      "alphaStatus": "pass",
+      "framingStatus": "pass",
+      "findings": {
+        "anatomy": "Prop-only spring mechanism and padded arm; no wearer, flesh or disconnected hand.",
+        "styleAndCast": "Navy/rust padding, faceted teal hinge and ivory support stool match accepted prop material.",
+        "alpha": "Actual backgrounds clear through spring, stool and paper chute gaps.",
+        "framing": "Whole padded mechanism, spring, functional stool and paper tray."
+      },
+      "visualInspection": "Individually opened actual raw alpha composites on ivory and dark navy. Questionable anatomy/alpha additionally examined at native detail. Findings are manual visual observations, never metadata-derived passes.",
+      "approvalEffect": "None. Visual/style pass does not approve new mechanics. Selection-readiness-only discrepancies are informational and are not regeneration requests.",
+      "regenerationRequestedForReadiness": false
+    }
+  ]
+}

@@ -1,0 +1,1494 @@
+{
+  "reviewer": "independent visual reviewer04 (combo producer; parent-owned locations only)",
+  "scope": "DDB-LOC-CORE041–053 and DDB-LOC-PPR001–003 (16 parent assets); no own combos or Pauli parent CMB/old repairs",
+  "status": "Complete; 14 pass, 2 hold; exact raw hashes only",
+  "locationDioramaPolicy": "Authored Location briefs intentionally use bounded cutaway office dioramas: physical walls and floors intrinsic to the room are valid. Preserve the same paper/felt geometry, palette and local shadows. No extra oversized display stage, full-frame scenic background or ambient haze. No new actors unless authored.",
+  "method": "Pillow alpha_composite of untouched raw RGBA onto opaque #f4f0e6/#16232d at native dimensions. RGB proofs saved; pair is a LANCZOS contain viewing resize. RGB beneath alpha zero is never judged as haze. No creative repair or raw changes.",
+  "writeScope": "Only redesign/art-production/reviews/parent-locations-04/; no raw, sidecar, globals or Git writes.",
+  "updatedAt": "2026-12-07T21:36:04.160816+00:00",
+  "results": [
+    {
+      "catalogId": "DDB-LOC-CORE-041",
+      "name": "Mail-Canal Sorting Dock",
+      "file": "redesign/full-library/art/ddb-loc-core-041__art-v2.png",
+      "filename": "ddb-loc-core-041__art-v2.png",
+      "version": 2,
+      "rawSha256": "a3ffa7807efd8143783ee0dec47a75dd75b9d90de416b03514b89375dbec8daf",
+      "artBrief": "Cutaway paper office diorama of a bizarre indoor mail canal running through a sorting office: a narrow dock offers a tiny blank-card toll slot on one side and a floating binder-clip return boat on the other. Teal paper water, ivory sorting bins, rust mooring posts and strong soft shadows. No writing, actors, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-041__art-v2--a3ffa7807efd-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-041__art-v2--a3ffa7807efd-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-041__art-v2--a3ffa7807efd-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 526181,
+        "partialAlphaPixels": 1045996,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1400,
+            1086
+          ],
+          "8": [
+            122,
+            124,
+            1326,
+            993
+          ],
+          "32": [
+            122,
+            125,
+            1326,
+            991
+          ],
+          "128": [
+            123,
+            125,
+            1325,
+            991
+          ],
+          "255": [
+            124,
+            128,
+            1324,
+            989
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Narrow teal indoor canal, left dock/toll slot with one blank card and right binder-clip return boat are present; bins and rust mooring posts fit brief."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual composites show clean outer air; no diffuse surrounding haze or checker residue."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete cutaway roof/walls, dock and canal floor remain inside margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Angular ivory/teal/rust/navy paper construction, restrained grain and local shadows read on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, lettering, UI or frame. Intrinsic room walls/floor are bounded physical diorama elements."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.227041+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-042",
+      "name": "Skylight Pitch Terrace",
+      "file": "redesign/full-library/art/ddb-loc-core-042__art-v2.png",
+      "filename": "ddb-loc-core-042__art-v2.png",
+      "version": 2,
+      "rawSha256": "5c92b31d99beb24d38f17671c5c89a1cf69fd8eb206b96c98dcedb8e6612e70a",
+      "artBrief": "Cutaway paper office diorama of an executive pitch terrace under a raised skylight: an absurdly tall blank presentation easel leans over a tiny practice platform, and a rejected padded folder waits beneath it like a safety net. Ivory glass ribs, teal roof felt, rust easel legs, warm evening paper light. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-042__art-v2--5c92b31d99be-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-042__art-v2--5c92b31d99be-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-042__art-v2--5c92b31d99be-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 516228,
+        "partialAlphaPixels": 1054835,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            23,
+            1432,
+            1086
+          ],
+          "8": [
+            92,
+            58,
+            1371,
+            1054
+          ],
+          "32": [
+            92,
+            59,
+            1370,
+            1054
+          ],
+          "128": [
+            93,
+            59,
+            1369,
+            1053
+          ],
+          "255": [
+            96,
+            60,
+            1368,
+            1052
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Raised glazed skylight, very tall blank easel, tiny practice platform and padded rust folder safety net all present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clean exterior isolation on light and dark; warm light is confined to physical skylight/room surfaces."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Whole skylight, roof edges, easel and room base retain clear margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Faceted cut-paper ribs and layered felt furniture remain coherent and readable on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, text/UI or extra display stage; small practice platform is explicitly authored."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.269081+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-043",
+      "name": "First-Aid Certification Classroom",
+      "file": "redesign/full-library/art/ddb-loc-core-043__art-v2.png",
+      "filename": "ddb-loc-core-043__art-v2.png",
+      "version": 2,
+      "rawSha256": "2a2ddf142aac842bced172752e29d7bc58a11098a92b360d47f72b960b0a6f9e",
+      "artBrief": "Cutaway paper office diorama of a first-aid certification classroom: two blank protective folders hang at opposite heights above a single translucent paper safety screen, with tiny folded bandage boxes aligned under a teaching desk. Ivory cabinets, rust padded floor blocks, teal felt chairs and soft layered shadows. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-043__art-v2--2a2ddf142aac-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-043__art-v2--2a2ddf142aac-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-043__art-v2--2a2ddf142aac-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 484296,
+        "partialAlphaPixels": 1086425,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            33,
+            1402,
+            1086
+          ],
+          "8": [
+            120,
+            120,
+            1328,
+            1017
+          ],
+          "32": [
+            120,
+            120,
+            1327,
+            1017
+          ],
+          "128": [
+            121,
+            121,
+            1327,
+            1016
+          ],
+          "255": [
+            122,
+            122,
+            1326,
+            1015
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Two blank folders hang at distinct heights above one translucent safety screen; bandage boxes align below teaching desk with teal chairs and rust floor blocks."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light/dark composites clear outside bounded classroom silhouette; intentional screen translucency remains inside screen."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All cutaway wall/roof edges, chairs, hanging folders and floor fit inside canvas."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Ivory/teal/rust paper geometry and local relief shadows read on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors or lettering/UI. Medical cross is a physical first-aid symbol, not text. Classroom floor is intrinsic, not an added stage."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.319994+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-044",
+      "name": "Certification Franchise Office",
+      "file": "redesign/full-library/art/ddb-loc-core-044__art-v2.png",
+      "filename": "ddb-loc-core-044__art-v2.png",
+      "version": 2,
+      "rawSha256": "8ad78f705fb67ee2227b511490d05a15c673e12514f41c986baf3891f39c429e",
+      "artBrief": "Cutaway paper office diorama of a suspicious certification franchise office: a long folded training scroll enters a tiny desk machine and emerges as one blank miniature certificate beside a single brass paper token. Shelves hold sealed unused manuals. Ivory partitions, teal desk, rust stamp press, heavy soft shadows. No text, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-044__art-v2--8ad78f705fb6-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-044__art-v2--8ad78f705fb6-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-044__art-v2--8ad78f705fb6-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 439329,
+        "partialAlphaPixels": 1132442,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1418,
+            1086
+          ],
+          "8": [
+            91,
+            139,
+            1354,
+            1001
+          ],
+          "32": [
+            93,
+            139,
+            1354,
+            999
+          ],
+          "128": [
+            94,
+            140,
+            1353,
+            998
+          ],
+          "255": [
+            96,
+            161,
+            1352,
+            996
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Continuous folded training scroll enters desk machine and one blank miniature certificate emerges beside one brass token; sealed manuals occupy shelves and rust stamp press is present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both composites show clean outer negative space; desk/scroll shadows stay on physical surfaces."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Entire room, scroll roll, press, tabletop and certificate remain inside margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Muted ivory/teal/rust paper/felt construction and local layer depth match lock on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, text or UI; fine certificate border is an intrinsic blank prop detail, not a surrounding image frame."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.380071+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-045",
+      "name": "Executive Skybridge Queue",
+      "file": "redesign/full-library/art/ddb-loc-core-045__art-v2.png",
+      "filename": "ddb-loc-core-045__art-v2.png",
+      "version": 2,
+      "rawSha256": "e4bceddf22865d2288f537a0cb6b2d25acced478624fc02146b09d1298334b72",
+      "artBrief": "Cutaway paper office diorama of a glass executive skybridge squeezed between two departments: a slow ascending folder conveyor crosses a quick descending safety tray, with two identical packages stuck face-to-face in the narrow midpoint. Teal glazing, ivory bridge ribs, rust queue rails and deep soft shadows. No text, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-045__art-v2--e4bceddf2286-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-045__art-v2--e4bceddf2286-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-045__art-v2--e4bceddf2286-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 595322,
+        "partialAlphaPixels": 976122,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1448,
+            1086
+          ],
+          "8": [
+            58,
+            154,
+            1390,
+            940
+          ],
+          "32": [
+            60,
+            154,
+            1388,
+            939
+          ],
+          "128": [
+            60,
+            155,
+            1387,
+            939
+          ],
+          "255": [
+            64,
+            160,
+            1386,
+            938
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Teal glazed bridge between two department sections contains crossing ascending-folder and descending-tray conveyors with a pair of identical packages meeting at central bottleneck."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual air above bridge and under raised cross-span reads cleanly on both backgrounds; no diffuse exterior haze."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both department cutaways, complete bridge ribs/rails and integral lower floor fit inside canvas."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Angular ivory structural ribs, teal glazing and rust rails preserve restrained tactile depth and contrast."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors or writing/UI. Bounded department floor and bridge structure are intrinsic diorama components."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.426772+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-046",
+      "name": "Live-Demo Boardroom",
+      "file": "redesign/full-library/art/ddb-loc-core-046__art-v2.png",
+      "filename": "ddb-loc-core-046__art-v2.png",
+      "version": 2,
+      "rawSha256": "0ebad8af1b666dfa4c47fdaf93834aa4cf301e139b7c613c56f63515594fd96c",
+      "artBrief": "Cutaway paper office diorama of a live-demo boardroom where a single red practice folder sits openly on a spotlighted easel opposite three thick padded paper targets. A two-slot reward tray waits beside one sharply tilted rejection stool. Ivory board table, teal felt wall panels, rust spotlight and heavy soft shadows. No text, actors, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-046__art-v2--0ebad8af1b66-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-046__art-v2--0ebad8af1b66-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-046__art-v2--0ebad8af1b66-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 453734,
+        "partialAlphaPixels": 1116384,
+        "alphaBBoxes": {
+          "1": [
+            78,
+            27,
+            1428,
+            1086
+          ],
+          "8": [
+            81,
+            128,
+            1367,
+            1006
+          ],
+          "32": [
+            81,
+            129,
+            1367,
+            1006
+          ],
+          "128": [
+            82,
+            129,
+            1366,
+            1005
+          ],
+          "255": [
+            83,
+            130,
+            1365,
+            1004
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "One red blank practice folder on easel faces three thick padded chair-back target forms; two-slot reward tray and one tilted rejection stool present around ivory table."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Exterior isolation clean on light/dark. Spotlight illumination is confined within authored room/easel surfaces, with no surrounding atmospheric field."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full roof, lamp, easel, tilted stool, targets/chairs and bounded floor fit with margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Teal wall panels, layered rust pads and ivory table show coherent matte paper/felt relief on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, text or UI; room walls and floor are legitimate authored physical construction."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.457806+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-047",
+      "name": "Armor Inspection Turntable",
+      "file": "redesign/full-library/art/ddb-loc-core-047__art-v2.png",
+      "filename": "ddb-loc-core-047__art-v2.png",
+      "version": 2,
+      "rawSha256": "cc6010414ed4103620054a4c94bc00e478e0b968e10cd224024066a0d84aada3",
+      "artBrief": "Cutaway paper office diorama of an armor inspection station inside a compliance office: a rotating turntable holds a layered protective binder stack while a tiny inspection lamp peers through a deliberately opened seam. A padded impact hammer is parked aside to show reduced force. Teal turntable, ivory files, rust lamp and soft deep shadows. No text, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-047__art-v2--cc6010414ed4-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-047__art-v2--cc6010414ed4-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-047__art-v2--cc6010414ed4-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 627632,
+        "partialAlphaPixels": 944840,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            7,
+            1432,
+            1086
+          ],
+          "8": [
+            138,
+            172,
+            1311,
+            938
+          ],
+          "32": [
+            139,
+            172,
+            1311,
+            937
+          ],
+          "128": [
+            139,
+            173,
+            1310,
+            936
+          ],
+          "255": [
+            140,
+            177,
+            1293,
+            756
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Teal inspection turntable supports protective binder stack with an opened seam under rust lamp; padded impact hammer is parked in right shelf."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual composites have clear outer air; light/shadow stays local to lamp, binder seam and room surfaces."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete room rim, turntable foot, lamp and shelves have margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Muted ivory/teal/rust folded-paper geometry and restrained felt grain remain readable on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, letters or UI. Compliance-room walls/floor are intrinsic."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.491640+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-048",
+      "name": "Heritage Training Office",
+      "file": "redesign/full-library/art/ddb-loc-core-048__art-v2.png",
+      "filename": "ddb-loc-core-048__art-v2.png",
+      "version": 2,
+      "rawSha256": "20a5874e5321c2b4deb06baad2b32349bf18d18cb1acc7ac4a1700e7dfe22d83",
+      "artBrief": "Cutaway paper office diorama of a heritage training office mixing a ceremonial low desk with meticulous old filing drawers. One blank folded drill form sits in front of a small wooden-paper guard rack, joined by a single removable rust tab. Ivory scrolls, teal felt mat, warm manila cabinetry and heavy soft shadows. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-048__art-v2--20a5874e5321-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-048__art-v2--20a5874e5321-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-048__art-v2--20a5874e5321-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 704913,
+        "partialAlphaPixels": 867524,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            158,
+            205,
+            1290,
+            954
+          ],
+          "32": [
+            159,
+            205,
+            1290,
+            954
+          ],
+          "128": [
+            159,
+            206,
+            1289,
+            953
+          ],
+          "255": [
+            187,
+            211,
+            1288,
+            937
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Ceremonial low desk, old filing drawers, one blank folded drill form and one removable rust tab in front of small guard rack; ivory scrolls and teal mat present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual air outside room silhouette clean on both backgrounds; no atmospheric residue."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Roof edges, low desk, cabinetry, guard rack and bounded floor complete with margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Angular paper joins and local felt/paper shadows fit muted palette and stay legible on light/dark."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, lettering or UI; authored mat and room floor are not unrequested stages."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:02.526502+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-049",
+      "name": "Assembly-Chair Storage Room",
+      "file": "redesign/full-library/art/ddb-loc-core-049__art-v2.png",
+      "filename": "ddb-loc-core-049__art-v2.png",
+      "version": 2,
+      "rawSha256": "75920c7068e355a19e830b777f9107f78162e486c0b672c3ca96cf6aeed21178",
+      "artBrief": "Cutaway paper office diorama of an assembly-chair storage room: folded chairs pack one wall while a single chair is being held open by a blank discarded sheet jammed under its hinge. An armor-shaped file hangs sideways yet still covers its rack. Teal felt seats, ivory card frames, rust hinges and layered shadows. No words, people, UI or frame.",
+      "artCastIds": [],
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-049__art-v2--75920c7068e3-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-049__art-v2--75920c7068e3-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-049__art-v2--75920c7068e3-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 562698,
+        "partialAlphaPixels": 1008669,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            17,
+            1432,
+            1066
+          ],
+          "8": [
+            133,
+            117,
+            1315,
+            971
+          ],
+          "32": [
+            133,
+            117,
+            1315,
+            971
+          ],
+          "128": [
+            134,
+            118,
+            1314,
+            970
+          ],
+          "255": [
+            135,
+            119,
+            1313,
+            969
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "hold",
+          "finding": "Folded chairs fill wall and one open chair is wedged by a blank sheet, but the rust armor-shaped file hangs vertically/upright on its rack. Brief explicitly requires it to hang sideways while still covering rack."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Outer air clear on both actual backgrounds; no diffuse haze."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete room, folded chairs, open chair/sheet and armor rack fit inside margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Ivory chair frames, teal felt seats and rust hinges/armor preserve coherent paper construction and both-theme contrast."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, text/UI or additional display stage; walls/floor are legitimate."
+        }
+      },
+      "repairRequest": "Rotate only the armor-shaped file about a quarter turn so it hangs sideways and still covers its rack. Preserve chair arrangement, blank hinge-wedge sheet, room, palette/materials, alpha and framing.",
+      "inspectedAt": "2026-12-07T21:36:02.561542+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "nativeDetails": [
+        {
+          "crop": [
+            840,
+            290,
+            1250,
+            710
+          ],
+          "proofs": {
+            "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-049__art-v2--75920c7068e3-hold-detail-light.png",
+            "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-049__art-v2--75920c7068e3-hold-detail-dark.png"
+          },
+          "note": "Native, unresampled crop of actual theme composites; raw unchanged."
+        }
+      ],
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-050",
+      "name": "After-Hours Disciplinary Pit",
+      "file": "redesign/full-library/art/ddb-loc-core-050__art-v2.png",
+      "filename": "ddb-loc-core-050__art-v2.png",
+      "version": 2,
+      "rawSha256": "825c5d60a32ed045af628384ee44e7f3cdd1021c705926cfd1def6f74cf5ddd9",
+      "artBrief": "Cutaway paper office diorama of an after-hours disciplinary hearing pit below a records floor: an overloaded three-hook equipment rack presses into a tiny paper citation punch, while two blank circular scraps lie beneath the desk. Harsh ivory desk light, navy felt recess, teal filing walls, rust stamp mechanism. No text, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-050__art-v2--825c5d60a32e-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-050__art-v2--825c5d60a32e-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-050__art-v2--825c5d60a32e-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 446492,
+        "partialAlphaPixels": 1124874,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1406,
+            1086
+          ],
+          "8": [
+            89,
+            110,
+            1357,
+            1002
+          ],
+          "32": [
+            91,
+            110,
+            1357,
+            1001
+          ],
+          "128": [
+            92,
+            111,
+            1356,
+            1000
+          ],
+          "255": [
+            92,
+            112,
+            1355,
+            988
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Records floor above recessed navy hearing area; exactly three loaded hooks press folders into citation punch, with two blank circular scraps beneath desk."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Outer cutaway silhouette clean on light/dark; desk lamp lighting stays bounded to physical room."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Stairs, upper records floor, hooks, punch, desk and two scraps complete with margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Ivory stock, navy recess, teal files and rust mechanism have restrained paper/felt texture and local shadows."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, lettering/UI or extra stage; two-level floor/steps are part of authored pit."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:03.452084+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-051",
+      "name": "Vending-Machine Meditation Nook",
+      "file": "redesign/full-library/art/ddb-loc-core-051__art-v2.png",
+      "filename": "ddb-loc-core-051__art-v2.png",
+      "version": 2,
+      "rawSha256": "dc713773fbf3e242d2c08b5c4e6a2a3907aba5e9af7d8872e8450c93b45a1851",
+      "artBrief": "Cutaway paper office diorama of a vending-machine meditation nook: a blank snack packet slides down a visible refund bypass toward the bottom of a paper stack while two brass-colored paper tokens rest in the return cup. A tiny felt meditation cushion faces the machine. Teal casing, ivory packets, rust wiring. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-051__art-v2--dc713773fbf3-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-051__art-v2--dc713773fbf3-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-051__art-v2--dc713773fbf3-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 554099,
+        "partialAlphaPixels": 1018316,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1426,
+            1086
+          ],
+          "8": [
+            153,
+            138,
+            1296,
+            982
+          ],
+          "32": [
+            153,
+            139,
+            1296,
+            980
+          ],
+          "128": [
+            154,
+            139,
+            1295,
+            979
+          ],
+          "255": [
+            182,
+            140,
+            1293,
+            978
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "hold",
+          "finding": "Vending machine, visible side bypass, one sliding blank snack packet, two return-cup tokens and meditation cushion are present. However the bypass visibly ends at token return cup; no paper stack or bottom-of-stack return destination is shown."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Exterior room isolation clean on both themes, with no diffuse surrounding haze."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full machine, bypass, cushion and room cutaway fit within margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Teal casing, ivory packets, rust routing and local paper/felt shadows read on both backgrounds."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, labels or UI. Intrinsic room floor and authored cushion/mat are valid."
+        }
+      },
+      "repairRequest": "Add/restore the authored paper stack at the refund bypass destination and route the single snack packet toward/under its bottom sheet. Preserve exactly two tokens in separate return cup, machine, cushion, room, alpha and materials.",
+      "inspectedAt": "2026-12-07T21:36:03.488806+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "nativeDetails": [
+        {
+          "crop": [
+            880,
+            360,
+            1220,
+            930
+          ],
+          "proofs": {
+            "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-051__art-v2--dc713773fbf3-hold-detail-light.png",
+            "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-051__art-v2--dc713773fbf3-hold-detail-dark.png"
+          },
+          "note": "Native, unresampled crop of actual theme composites; raw unchanged."
+        }
+      ],
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-052",
+      "name": "Bulk Records Pallet Bay",
+      "file": "redesign/full-library/art/ddb-loc-core-052__art-v2.png",
+      "filename": "ddb-loc-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "52df1200b779bc16c12d2c4c819e7dbb3a15fd65cbdd2e36892fa0fbb2740c5c",
+      "artBrief": "Cutaway paper office diorama of a bulk records pallet bay: an oversized desktop trimmer rests sideways as a forklift substitute, holding one sealed red practice folder on a delayed-delivery pallet above a fresh single-sheet dispenser. Two-hand grips are visible on the machine. Ivory stock, teal bay doors, rust pallet jack and deep soft shadows. No text, actors, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-052__art-v2--52df1200b779-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-052__art-v2--52df1200b779-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-052__art-v2--52df1200b779-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 538383,
+        "partialAlphaPixels": 1033376,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1432,
+            1086
+          ],
+          "8": [
+            129,
+            131,
+            1319,
+            980
+          ],
+          "32": [
+            130,
+            131,
+            1319,
+            978
+          ],
+          "128": [
+            130,
+            132,
+            1318,
+            977
+          ],
+          "255": [
+            131,
+            132,
+            1317,
+            976
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Oversized side-mounted guillotine/trimmer with two visible hand grips supports one sealed red folder on raised pallet above one-sheet dispenser; rust pallet jack and teal bay doors present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual backgrounds show clear air outside bounded bay; local machine/room shadows only."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete machine blade/hinge/grips, raised pallet/folder, dispenser, jack and room rim remain inside canvas."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Faceted ivory/teal/rust construction and matte paper grain maintain both-theme readability."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, text, numbers or UI; bay floor is intrinsic physical cutaway."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:04.029740+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-053",
+      "name": "Wellness Stretch Office",
+      "file": "redesign/full-library/art/ddb-loc-core-053__art-v2.png",
+      "filename": "ddb-loc-core-053__art-v2.png",
+      "version": 2,
+      "rawSha256": "010b63ca76ecb51e25f7dd65fc0db9e44a5d0a63fd8dab63f3f5973cdd34c147",
+      "artBrief": "Cutaway paper office diorama of a wellness stretch office where a long felt exercise mat passes under a harmless staple-lifter arch. Two tiny jagged paper tabs rest in a disposal cup beside one folded bandage. Ivory office blinds, teal mat, rust stretching rail and warm soft shadows. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-053__art-v2--010b63ca76ec-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-053__art-v2--010b63ca76ec-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-053__art-v2--010b63ca76ec-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 632524,
+        "partialAlphaPixels": 939077,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1445,
+            1086
+          ],
+          "8": [
+            128,
+            164,
+            1313,
+            959
+          ],
+          "32": [
+            129,
+            164,
+            1313,
+            959
+          ],
+          "128": [
+            129,
+            165,
+            1312,
+            958
+          ],
+          "255": [
+            130,
+            173,
+            1311,
+            957
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Long teal mat passes under harmless staple-lifter arch; exactly two jagged tabs in disposal cup beside one folded bandage, with ivory blinds and rust rail."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clean outer air on actual light/dark composites; no diffuse halo field."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete room, arch feet, long mat, cup/tabs and bandage have margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Restrained paper/felt texture, angular folds and local shadows retain both-theme readability."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, text or UI. Mat, floor and walls are explicitly authored physical room elements."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:04.056675+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-001",
+      "name": "Server Room",
+      "file": "redesign/full-library/art/ddb-loc-ppr-001__art-v2.png",
+      "filename": "ddb-loc-ppr-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "127bf8cd0067a8f1d423b26aee9e32b6d89a90d2def2087e0ea40b6e2f992b54",
+      "artBrief": "Cutaway paper office diorama of a server room: layered blank paper server racks face a visible rust grounding clamp, while one translucent protective sheet peels into a floor grate before a narrow aisle. Folded airflow baffles form a precise overhead rhythm. Slate-teal cabinets, ivory cabling, navy felt floor, heavy soft shadows. No text, actors, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-001__art-v2--127bf8cd0067-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-001__art-v2--127bf8cd0067-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-001__art-v2--127bf8cd0067-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 499094,
+        "partialAlphaPixels": 1072247,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            24,
+            1432,
+            1086
+          ],
+          "8": [
+            111,
+            142,
+            1336,
+            994
+          ],
+          "32": [
+            111,
+            143,
+            1335,
+            992
+          ],
+          "128": [
+            112,
+            143,
+            1335,
+            992
+          ],
+          "255": [
+            113,
+            145,
+            1334,
+            990
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Blank layered server racks face rust grounding clamp; one translucent sheet peels toward floor grate; repeated folded overhead baffles define narrow aisle."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Outer air clean on both themes; translucency is confined to the bounded physical sheet."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete rack tops, baffles, cabling, clamp and grate remain inside cutaway margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Slate-teal cabinets, ivory cables and navy felt floor preserve faceted tactile relief and contrast."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No actors, labels, text or UI; room floor/ceiling/walls are legitimate."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:04.084837+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-002",
+      "name": "Break Room Sink",
+      "file": "redesign/full-library/art/ddb-loc-ppr-002__art-v2.png",
+      "filename": "ddb-loc-ppr-002__art-v2.png",
+      "version": 2,
+      "rawSha256": "7181d07d4c3ced30461b9177a36245c8ea5ec3cdff0fa5b6741198a76536e1e8",
+      "artBrief": "Cutaway paper office diorama of a break-room sink overflowing with blank mugs: one charred paper corner cools on the draining board, an inky folded towel hangs over the basin, and a mop channel carries the floor spill toward the drain. Ivory ceramic card, teal cabinets, rust faucet, glossy paper water and soft shadows. No words, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-002__art-v2--7181d07d4c3c-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-002__art-v2--7181d07d4c3c-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-002__art-v2--7181d07d4c3c-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 632366,
+        "partialAlphaPixels": 939029,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            29,
+            1432,
+            1086
+          ],
+          "8": [
+            143,
+            164,
+            1305,
+            971
+          ],
+          "32": [
+            143,
+            164,
+            1305,
+            970
+          ],
+          "128": [
+            144,
+            165,
+            1304,
+            969
+          ],
+          "255": [
+            145,
+            190,
+            1303,
+            968
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Overflowing blank mugs, one charred paper corner on drainboard, inky folded towel over basin and physical spill channel toward floor drain all present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Exterior room silhouette clean on both actual backgrounds; glossy paper-water highlights remain on bounded physical stream/spill."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Whole cabinet/roof cutaway, faucet, mugs, towel, draining board and drain channel fit with margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Ivory card ceramic, teal cabinets, rust faucet and authored glossy paper water read consistently on both themes."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, words/UI or extra stage; water spill lies on intrinsic break-room floor."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:04.111180+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-003",
+      "name": "Archive Basement",
+      "file": "redesign/full-library/art/ddb-loc-ppr-003__art-v2.png",
+      "filename": "ddb-loc-ppr-003__art-v2.png",
+      "version": 2,
+      "rawSha256": "92336ab4c06a719f3af4371a3fb67ba47ac9cf1ea4c4bfe9518421706f0a24fd",
+      "artBrief": "Cutaway paper office diorama of an archive basement with low beams and rolling shelves: two blank folders lie on a sorting cradle, one lifts toward the top shelf while the other drops into a bottom drawer; a nearby destroyed-records chute feeds a small replacement tray. Dusty ivory stock, teal rails, rust pipes and deep felt shadows. No lettering, people, UI or frame.",
+      "artCastIds": [],
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "light": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-003__art-v2--92336ab4c06a-light.png",
+        "dark": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-003__art-v2--92336ab4c06a-dark.png",
+        "pair": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-003__art-v2--92336ab4c06a-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 519541,
+        "partialAlphaPixels": 1051419,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1408,
+            1086
+          ],
+          "8": [
+            96,
+            135,
+            1353,
+            950
+          ],
+          "32": [
+            96,
+            137,
+            1353,
+            949
+          ],
+          "128": [
+            97,
+            138,
+            1352,
+            948
+          ],
+          "255": [
+            98,
+            139,
+            1351,
+            947
+          ]
+        }
+      },
+      "criteria": {
+        "authoredScene": {
+          "result": "pass",
+          "finding": "Low beams, rolling archive shelves and sorting cradle show separate upward-folder and bottom-drawer routes; destroyed-records chute feeds a replacement tray at left."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both actual theme composites have clear outer air and bounded physical paper routing strips; no ambient dust haze."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full cutaway beams/pipes, shelving rails/wheels, cradle, open lower drawer and chute/tray complete with margins."
+        },
+        "materialAndTheme": {
+          "result": "pass",
+          "finding": "Dusty ivory stock, teal rails/shelves, rust pipes and deep local felt shadows remain legible on both backgrounds."
+        },
+        "castAndText": {
+          "result": "pass",
+          "finding": "No people, lettering, UI or added display stage; basement floor/ceiling are legitimate room elements."
+        }
+      },
+      "repairRequest": null,
+      "inspectedAt": "2026-12-07T21:36:04.136984+00:00",
+      "inspectionBasis": "Individually opened actual light/dark alpha-composite pair; authored brief and locationDioramaPolicy comparison. Native dark full proof additionally opened for LOC049/051 holds.",
+      "approvalEffect": "Visual verdict for this exact raw SHA-256 only; no registry selection, publication or mechanics change.",
+      "latestAtFinalAudit": true
+    }
+  ],
+  "counts": {
+    "reviewed": 16,
+    "pass": 14,
+    "hold": 2,
+    "pending": 0
+  },
+  "reviewComplete": true,
+  "integrityAudit": {
+    "allRawHashesUnchanged": true,
+    "allFullThemeProofsPresent": true,
+    "allResultsVisuallyInspected": true,
+    "allLatestAtAudit": true
+  }
+}

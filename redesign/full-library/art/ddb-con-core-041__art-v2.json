@@ -18,7 +18,7 @@
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-40142987-57cf-4565-90c8-fe17154a2cf9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
   "inspection": "Pass: Independent visual review: One ivory tablet spans exactly three flattened dark folded droplets, while two intact descending folded droplets remain above. The shapes are physical papercraft with readable cut facets. Both composites show complete droplet tips and tablet boundaries, restrained navy/teal/rust/ivory material and clear isolation. Local overlap/contact shading does not form a cloudy backdrop; no extra furniture, writing or cast.",
-  "publicationGate": "Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Card art only. No text, abilities, costs, rules, engine, normalization or Git changes.",
   "rawTechnicalMetadata": {
     "mode": "RGBA",

@@ -1,0 +1,1219 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "qa-parent-completion",
+  "updatedAt": "2026-12-07T21:26:50.257674+00:00",
+  "reviewComplete": true,
+  "rendererMethod": "Pillow alpha_composite of unmodified native raw RGBA on opaque #f4f0e6/#16232d; saved RGB proofs, pair/old-new grids are LANCZOS viewing resizes only. No raw pixels or alpha edited.",
+  "summary": {
+    "reviewed": 16,
+    "pass": 10,
+    "hold": 6,
+    "pending": 0
+  },
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-042",
+      "name": "Shin Happens",
+      "file": "redesign/full-library/art/ddb-cmb-core-042__art-v2.png",
+      "filename": "ddb-cmb-core-042__art-v2.png",
+      "version": 2,
+      "rawSha256": "4a95443ffd1891c329efdda9c2d030f6eb17e861ca36b9cd315042ccf18d2872",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:49.323638+00:00",
+      "findings": [
+        "Direct old002/old007 full-scene/feature comparison preserves Bob angular adult cheek/chin, swept paper hair, white/iris eyes, broad body/head relationship and sharply layered gi. Worried balance expression is scene-specific; it is not a new generic face or doll/chibi conversion. Alice also retains adult identity and folded costume.",
+        "Native light/dark hand crops show both Bob palms with plausible five-digit opposition and attached neutral wrists, plus Alice credible folder grip. Exactly two connected legs each, upright low contact and the small bucket/bounded paper spill remain coherent. Full composites are clear, fully framed and free of significant unrequested cast/props or ghost cloud/checkerboard."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-pair.png",
+        "old002Old007FullLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-old002-old007-full-light.png",
+        "old002Old007FaceLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-old002-old007-face-light.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 783791,
+        "partialAlphaPixels": 785868,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            21,
+            1438,
+            1086
+          ],
+          "8": [
+            34,
+            39,
+            1427,
+            1056
+          ],
+          "32": [
+            34,
+            40,
+            1425,
+            1056
+          ],
+          "128": [
+            35,
+            40,
+            1424,
+            1055
+          ],
+          "255": [
+            36,
+            41,
+            1422,
+            1054
+          ]
+        }
+      },
+      "inspectionBasis": "Opened individual actual light/dark pair, direct old002/old007 full-scene and face-feature comparisons, and native hand crops on both themes. No approval from master or sidecar."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "file": "redesign/full-library/art/ddb-cmb-core-043__art-v2.png",
+      "filename": "ddb-cmb-core-043__art-v2.png",
+      "version": 2,
+      "rawSha256": "7972efa529701a4298b8098298fdebb231c74d1c21e5bb3537022403fa365d23",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.310333+00:00",
+      "findings": [
+        "Tactile material and Bob/dummy identities remain recognizable through the linked staff/doorway poses; the full light/dark proof was individually inspected.",
+        "HOLD: three unrequested full Alice observer figures are added across the linked scene despite the Bob/dummy cast. These significant extra actors reproduce the old reference bystander rather than serving only as style guidance. Remove the Alice cameos while retaining the requested Bob/staff/dummy/doorway composition."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-unrequested-Alice",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-043-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 734085,
+        "partialAlphaPixels": 836749,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            5,
+            0,
+            1441,
+            1077
+          ],
+          "32": [
+            5,
+            2,
+            1440,
+            1076
+          ],
+          "128": [
+            6,
+            3,
+            1439,
+            1076
+          ],
+          "255": [
+            27,
+            9,
+            1426,
+            1072
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "file": "redesign/full-library/art/ddb-cmb-core-045__art-v2.png",
+      "filename": "ddb-cmb-core-045__art-v2.png",
+      "version": 2,
+      "rawSha256": "8bb86940d1b8ba3925426406e01b6b52a40cbc76433b0386900150c3c45feda7",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.375983+00:00",
+      "findings": [
+        "Requested Bob, blanket, staple/reply envelope and correctly faced dummy remain readable with clean alpha and tactile paper/felt construction.",
+        "HOLD: a full unrequested Alice bystander with the old002 blue knee pad is imported at the left, occupying a substantial part of this Bob/dummy-only scene. Remove the added Alice and reference knee pad; preserve the actual blanket/staple scene."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-unrequested-Alice",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-045-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 590490,
+        "partialAlphaPixels": 980765,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            2,
+            1439,
+            1086
+          ],
+          "8": [
+            14,
+            13,
+            1435,
+            1076
+          ],
+          "32": [
+            17,
+            13,
+            1431,
+            1075
+          ],
+          "128": [
+            20,
+            14,
+            1427,
+            1073
+          ],
+          "255": [
+            31,
+            15,
+            1424,
+            1046
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "file": "redesign/full-library/art/ddb-cmb-core-049__art-v2.png",
+      "filename": "ddb-cmb-core-049__art-v2.png",
+      "version": 2,
+      "rawSha256": "6781755b102955e44a44c6cc8ec93878c4a544bb0cbddaa325851370523a95f4",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.436893+00:00",
+      "findings": [
+        "Bob drinking/trading page, dummy, supply rack/cups and discard tray are readable, with clean actual light/dark alpha and consistent paper material.",
+        "HOLD: an unrequested full Alice figure is added as a supply-rack/card attendant, taking a substantial portion of a Bob/dummy-only composition. Remove that added actor while retaining the intended Bob/props; this is significant cast contamination rather than a small staging variation."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-unrequested-Alice",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-049-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 567122,
+        "partialAlphaPixels": 1003439,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            9,
+            1431,
+            1086
+          ],
+          "8": [
+            18,
+            13,
+            1428,
+            1080
+          ],
+          "32": [
+            19,
+            13,
+            1427,
+            1080
+          ],
+          "128": [
+            20,
+            14,
+            1426,
+            1079
+          ],
+          "255": [
+            23,
+            16,
+            1425,
+            1064
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "file": "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
+      "filename": "ddb-cmb-core-051__art-v2.png",
+      "version": 2,
+      "rawSha256": "3c9934999e4cb0fc6702c28e15d5f8282e86da7581f4d69554e62abb3257dcef",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.501409+00:00",
+      "findings": [
+        "Two arms/hand grips are connected and the two paper sticks themselves are continuous; both actual composites and native grip crops were inspected.",
+        "HOLD: native light/dark crops show BOTH hands gripping the same lower-left to upper-right stick. The second upper-left to lower-right stick crosses above the grip and is unheld. Restore one distinct held stick per hand with an unmistakable physical grip; preserve Bob/guard-folder/dummy scene."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-incorrect-stick-grips",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-051-v2-pair.png",
+        "nativeDefectLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB051-v2-native-sticks-hands-light.png",
+        "nativeDefectDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB051-v2-native-sticks-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 758592,
+        "partialAlphaPixels": 812701,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            17,
+            63,
+            1414,
+            1043
+          ],
+          "32": [
+            18,
+            63,
+            1414,
+            1043
+          ],
+          "128": [
+            18,
+            64,
+            1413,
+            1042
+          ],
+          "255": [
+            25,
+            66,
+            1408,
+            1041
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-052",
+      "name": "Weaponized Serenity",
+      "file": "redesign/full-library/art/ddb-cmb-core-052__art-v2.png",
+      "filename": "ddb-cmb-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "4e0b1de3977d33e8b2aa6477dbadb3754e1ed9392f38faf4ecfc93e5af39e15d",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.232065+00:00",
+      "findings": [
+        "Alice retains approved adult face/eyes/hair/costume, two attached open palms with plausible five-digit construction and a coherent seated cross-legged pose. One rolled-paper weapon rests on the small physical cushion beside the fan and correct dummy.",
+        "Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 754092,
+        "partialAlphaPixels": 816976,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1074
+          ],
+          "8": [
+            57,
+            32,
+            1431,
+            1065
+          ],
+          "32": [
+            57,
+            32,
+            1430,
+            1063
+          ],
+          "128": [
+            58,
+            33,
+            1430,
+            1062
+          ],
+          "255": [
+            59,
+            34,
+            1428,
+            1061
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "file": "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
+      "filename": "ddb-cmb-core-053__art-v2.png",
+      "version": 2,
+      "rawSha256": "6c442b0d03a015f130268cf77cd1eede9de6e6e6afaae3bc4e6781812f26ba1b",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.531886+00:00",
+      "findings": [
+        "Requested Alice/Bob identities and paper-wing/pad/card props are readable, with clean actual light/dark isolation. Native torso crops trace the hand/arm connections.",
+        "HOLD: Alice has THREE human arms/hands: one raised palm on the upper pad, a separate open guard hand at chest level, and another extended card-gripping arm. This is real extra anatomy, not a folded-paper wing. Restore exactly two connected arms/hands and preserve the intended two actors/props."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-three-Alice-arms",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-053-v2-pair.png",
+        "nativeDefectLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB053-v2-native-alice-arm-connections-light.png",
+        "nativeDefectDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB053-v2-native-alice-arm-connections-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 610178,
+        "partialAlphaPixels": 959946,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1448,
+            1072
+          ],
+          "8": [
+            16,
+            37,
+            1437,
+            1069
+          ],
+          "32": [
+            17,
+            37,
+            1437,
+            1069
+          ],
+          "128": [
+            17,
+            38,
+            1437,
+            1069
+          ],
+          "255": [
+            20,
+            39,
+            1428,
+            1068
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "file": "redesign/full-library/art/ddb-cmb-core-054__art-v2.png",
+      "filename": "ddb-cmb-core-054__art-v2.png",
+      "version": 2,
+      "rawSha256": "6c437810531027b9c5116064f3c0baf9aaedf65abd1cee17f085e5998b777e9c",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.580402+00:00",
+      "findings": [
+        "Bob elbow/envelope retrieval and two mail slots on the correct dummy are readable, with muted paper/felt construction and clean actual alpha.",
+        "HOLD: a full unrequested Alice observer with the old reference blue knee pad is added at the left of this Bob/dummy scene. Remove that significant extra actor and copied knee pad while retaining the elbow/mail-slot action."
+      ],
+      "checks": {
+        "materialRendering": "pass",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "castAndAnatomy": "hold-unrequested-Alice",
+        "BobStyleApproval": "not granted by a held raw; final blocker stated explicitly"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-054-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 666542,
+        "partialAlphaPixels": 904535,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1436,
+            1086
+          ],
+          "8": [
+            11,
+            31,
+            1434,
+            1072
+          ],
+          "32": [
+            11,
+            32,
+            1434,
+            1072
+          ],
+          "128": [
+            11,
+            32,
+            1434,
+            1072
+          ],
+          "255": [
+            15,
+            34,
+            1431,
+            1069
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-055",
+      "name": "You Missed, Congratulations",
+      "file": "redesign/full-library/art/ddb-cmb-core-055__art-v2.png",
+      "filename": "ddb-cmb-core-055__art-v2.png",
+      "version": 2,
+      "rawSha256": "8be117a18dae84a1f8732b2a7c65dab3e7d66c82d4dd0bf2a0426ef26c2f67be",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:49.369604+00:00",
+      "findings": [
+        "Direct old002/old007 full-scene/feature comparison preserves Bob swept cut-paper hair, angular adult face/white-iris eye construction, broad adult physique and faceted rust/navy gi. The startled reaction fits this particular scene rather than replacing identity with a generic smile. Alice retains approved adult face/hair/costume.",
+        "Native light/dark crops show credible Bob punch and pad grip, Alice connected return fist/guard hand, natural thumb positions and wrist scale. Both figures have two arms/legs; physical ribbon and tiny cup/two coupon shapes are coherent. Both actual composites are fully framed and clean, with no invented limbs, significant extra cast, haze/checkerboard or text."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-pair.png",
+        "old002Old007FullLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-old002-old007-full-light.png",
+        "old002Old007FaceLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-old002-old007-face-light.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-native-hands-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 696714,
+        "partialAlphaPixels": 873957,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            10,
+            1434,
+            1073
+          ],
+          "8": [
+            18,
+            15,
+            1416,
+            1071
+          ],
+          "32": [
+            18,
+            15,
+            1415,
+            1071
+          ],
+          "128": [
+            19,
+            16,
+            1415,
+            1071
+          ],
+          "255": [
+            25,
+            17,
+            1412,
+            1069
+          ]
+        }
+      },
+      "inspectionBasis": "Opened individual actual light/dark pair, direct old002/old007 full-scene and face-feature comparisons, and native hand crops on both themes. No approval from master or sidecar."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-001",
+      "name": "Slip and Seal",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-001__art-v2.png",
+      "filename": "ddb-cmb-ppr-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "936480a4b1eb70318e0a1ca62add163c08a92754d303743adff03561ba3297ba",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:07.893598+00:00",
+      "findings": [
+        "Alice retains adult identity, iris-white eyes, curled hair and ivory/slate/rust gi with two attached arms/legs and plausible guard/laminate-edge hand positions. Dummy retains round punched eyes and bent red strip.",
+        "Transparent sleeve, bounded blue paper spill/form and fresh/discard pages are coherent physical props. Both actual composites show complete framing and clean isolation with no ghost cloud/checkerboard, invented anatomy or unrelated reference props; internal form bars are not rendered words/UI."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 837355,
+        "partialAlphaPixels": 733612,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            4,
+            1434,
+            1086
+          ],
+          "8": [
+            21,
+            53,
+            1418,
+            1068
+          ],
+          "32": [
+            22,
+            54,
+            1416,
+            1067
+          ],
+          "128": [
+            23,
+            54,
+            1415,
+            1065
+          ],
+          "255": [
+            24,
+            55,
+            1414,
+            1054
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-002",
+      "name": "Inkfire",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-002__art-v2.png",
+      "filename": "ddb-cmb-ppr-002__art-v2.png",
+      "version": 2,
+      "rawSha256": "d0c8b9ba6ff774eed6d1853d49ab8b370ca0f71617d4f7170630acdd993c4eb1",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:07.974678+00:00",
+      "findings": [
+        "Ink bottle, one small scorched form, a bounded orange folded-paper flame, closed metal-paper cash-out tray and separate intact wet-ink form remain a coherent props-only scene. Paper lines/blocks are physical form marks, with no words.",
+        "Both actual composites show complete prop framing, matte cut-paper/felt depth and clean outer transparency; ink gloss stays localized to ink, not a toy restyle. No cast, haze/checkerboard or broad decorative stage."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 755346,
+        "partialAlphaPixels": 816030,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            8,
+            1434,
+            1070
+          ],
+          "8": [
+            52,
+            96,
+            1397,
+            1043
+          ],
+          "32": [
+            53,
+            96,
+            1397,
+            1043
+          ],
+          "128": [
+            54,
+            97,
+            1396,
+            1042
+          ],
+          "255": [
+            56,
+            98,
+            1393,
+            1036
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-003",
+      "name": "Carbon-Copy Bonfire",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-003__art-v2.png",
+      "filename": "ddb-cmb-ppr-003__art-v2.png",
+      "version": 2,
+      "rawSha256": "dd7557b5da3815bb47c775aa63ea7488a277e7ab5bd34f2b0659b89a879e3753",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.072906+00:00",
+      "findings": [
+        "Two sharply folded paper forms/flame tongues occupy a small contained burner beside an empty grated office brazier. The teal footed housing functions as the expressly requested brazier, not an unrelated organizer carrying reference folders.",
+        "Both actual composites retain muted ivory/rust/navy/teal cut-paper geometry, complete framing and clean outer alpha without diffuse smoke, ghost cloud/checkerboard, writing, cast or broad display stage."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 919700,
+        "partialAlphaPixels": 652321,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            23,
+            1442,
+            1086
+          ],
+          "8": [
+            88,
+            208,
+            1365,
+            971
+          ],
+          "32": [
+            88,
+            208,
+            1356,
+            961
+          ],
+          "128": [
+            89,
+            209,
+            1344,
+            951
+          ],
+          "255": [
+            90,
+            212,
+            1343,
+            933
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-004",
+      "name": "Paper Trail",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-004__art-v2.png",
+      "filename": "ddb-cmb-ppr-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "cadb32a7d5461b86cfbd9c550f0b3b81ab76e4c8643ee3833d90c858a8f8cf54",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:08.156072+00:00",
+      "findings": [
+        "Faceless form retains blank oval head, simple paper mitts and two connected arms/legs, with one high and one low physical contact beside the correct dummy. Red-edged ribbon, blank technique sheets and one sharp tab remain paper props.",
+        "Both actual composites show complete actor/prop framing, restrained angular material and clear outer transparency without new human eyes, anatomical duplication, haze/checkerboard, writing or unrelated reference objects."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 978685,
+        "partialAlphaPixels": 591805,
+        "alphaBBoxes": {
+          "1": [
+            25,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            59,
+            10,
+            1189,
+            1073
+          ],
+          "32": [
+            59,
+            10,
+            1189,
+            1073
+          ],
+          "128": [
+            60,
+            10,
+            1188,
+            1072
+          ],
+          "255": [
+            62,
+            15,
+            1187,
+            1071
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "file": "redesign/full-library/art/ddb-con-core-060__art-v2.png",
+      "filename": "ddb-con-core-060__art-v2.png",
+      "version": 2,
+      "rawSha256": "dc11a4299ddb61b3d5209b3a86b9d65befa2dda40717ea42e0821d473500e7ce",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:07.621844+00:00",
+      "findings": [
+        "Ivory faceted bottle, folded teal towel/absorbed blue spill, three blank cards, gray under-card and constructed rust paper fist remain coherent props. Dry paper/felt material and muted palette match the approved reference; no human actor/limb.",
+        "Both actual light/dark composites show complete bottle/towel/card outlines with close vertical margins but no physical crop, clear outer alpha, no ghost cloud/checkerboard, extra stage or writing."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-060-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 745062,
+        "partialAlphaPixels": 827014,
+        "alphaBBoxes": {
+          "1": [
+            33,
+            0,
+            1428,
+            1086
+          ],
+          "8": [
+            108,
+            6,
+            1332,
+            1085
+          ],
+          "32": [
+            108,
+            7,
+            1332,
+            1085
+          ],
+          "128": [
+            109,
+            7,
+            1331,
+            1084
+          ],
+          "255": [
+            111,
+            10,
+            1329,
+            1082
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "file": "redesign/full-library/art/ddb-con-core-061__art-v2.png",
+      "filename": "ddb-con-core-061__art-v2.png",
+      "version": 2,
+      "rawSha256": "3d7fe111987b3bd5c1ec2f70ea19c88a990d0e7a61a5f56bd3d515fe1e128ee8",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:07.679701+00:00",
+      "findings": [
+        "One ivory weighted vest reinforces the same worn/frayed navy chest plate with rust felt pockets; one discarded fist-fold card sits on the functional repair mat. No duplicate pristine plate, person or extra equipment.",
+        "Both actual composites preserve complete vest/plate/mat/card framing, tactile cut folds and restrained paper/felt depth, with clear isolation and no ghost cloud/checkerboard or writing."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-061-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 637669,
+        "partialAlphaPixels": 934576,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1434,
+            1086
+          ],
+          "8": [
+            92,
+            16,
+            1318,
+            1066
+          ],
+          "32": [
+            92,
+            16,
+            1317,
+            1064
+          ],
+          "128": [
+            93,
+            17,
+            1316,
+            1064
+          ],
+          "255": [
+            95,
+            18,
+            1247,
+            1015
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "file": "redesign/full-library/art/ddb-con-core-062__art-v2.png",
+      "filename": "ddb-con-core-062__art-v2.png",
+      "version": 2,
+      "rawSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:07.781284+00:00",
+      "findings": [
+        "One rust paper yoyo has a continuous taut ivory string around the lifted navy shell tab on an unmistakably hollow manila sleeve, while a second tab remains in place. Crease and physical connections are readable; no flesh limb or hand.",
+        "Both actual composites show full sleeve/yoyo/string/tab edges, muted angular cardstock depth and clear outer transparency, without haze/checkerboard, stage or unrelated props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-pair.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1222584,
+        "partialAlphaPixels": 349425,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            19,
+            1428,
+            1086
+          ],
+          "8": [
+            139,
+            302,
+            1308,
+            824
+          ],
+          "32": [
+            139,
+            302,
+            1307,
+            824
+          ],
+          "128": [
+            140,
+            303,
+            1306,
+            823
+          ],
+          "255": [
+            143,
+            324,
+            1305,
+            822
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened actual saved light/dark alpha composites; native details/comparisons also opened where listed. No visual pass inferred from sidecar or existence."
+    }
+  ],
+  "pending": [],
+  "blockers": [
+    {
+      "catalogId": "DDB-CMB-CORE-043",
+      "filename": "ddb-cmb-core-043__art-v2.png",
+      "rawSha256": "7972efa529701a4298b8098298fdebb231c74d1c21e5bb3537022403fa365d23",
+      "reason": "HOLD: three unrequested full Alice observer figures are added across the linked scene despite the Bob/dummy cast. These significant extra actors reproduce the old reference bystander rather than serving only as style guidance. Remove the Alice cameos while retaining the requested Bob/staff/dummy/doorway composition."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "filename": "ddb-cmb-core-045__art-v2.png",
+      "rawSha256": "8bb86940d1b8ba3925426406e01b6b52a40cbc76433b0386900150c3c45feda7",
+      "reason": "HOLD: a full unrequested Alice bystander with the old002 blue knee pad is imported at the left, occupying a substantial part of this Bob/dummy-only scene. Remove the added Alice and reference knee pad; preserve the actual blanket/staple scene."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-049",
+      "filename": "ddb-cmb-core-049__art-v2.png",
+      "rawSha256": "6781755b102955e44a44c6cc8ec93878c4a544bb0cbddaa325851370523a95f4",
+      "reason": "HOLD: an unrequested full Alice figure is added as a supply-rack/card attendant, taking a substantial portion of a Bob/dummy-only composition. Remove that added actor while retaining the intended Bob/props; this is significant cast contamination rather than a small staging variation."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-051",
+      "filename": "ddb-cmb-core-051__art-v2.png",
+      "rawSha256": "3c9934999e4cb0fc6702c28e15d5f8282e86da7581f4d69554e62abb3257dcef",
+      "reason": "HOLD: native light/dark crops show BOTH hands gripping the same lower-left to upper-right stick. The second upper-left to lower-right stick crosses above the grip and is unheld. Restore one distinct held stick per hand with an unmistakable physical grip; preserve Bob/guard-folder/dummy scene."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "filename": "ddb-cmb-core-053__art-v2.png",
+      "rawSha256": "6c442b0d03a015f130268cf77cd1eede9de6e6e6afaae3bc4e6781812f26ba1b",
+      "reason": "HOLD: Alice has THREE human arms/hands: one raised palm on the upper pad, a separate open guard hand at chest level, and another extended card-gripping arm. This is real extra anatomy, not a folded-paper wing. Restore exactly two connected arms/hands and preserve the intended two actors/props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "filename": "ddb-cmb-core-054__art-v2.png",
+      "rawSha256": "6c437810531027b9c5116064f3c0baf9aaedf65abd1cee17f085e5998b777e9c",
+      "reason": "HOLD: a full unrequested Alice observer with the old reference blue knee pad is added at the left of this Bob/dummy scene. Remove that significant extra actor and copied knee pad while retaining the elbow/mail-slot action."
+    }
+  ],
+  "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
+}

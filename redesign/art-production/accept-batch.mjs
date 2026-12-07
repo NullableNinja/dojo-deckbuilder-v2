@@ -38,7 +38,7 @@ for(const item of batch){
  provenance.inspection=item.inspection;
  provenance.inspectionProof=item.proof;
  if(item.independentReview)provenance.independentReview=item.independentReview;
- provenance.publicationGate='Raw anatomy/material inspection and actual light/dark browser composites passed; independent artwork only.';
+ provenance.publicationGate='Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.';
  write(relative.replace(/\.png$/,'.json'),provenance);
  execFileSync(process.execPath,['redesign/combat-v3/art-registry.mjs','--id='+item.catalogId,'--file='+item.file],{cwd:root,stdio:'inherit'});
  const job={catalogId:item.catalogId,name:card.name,category:card.sourceCategory,source:relative,output:'redesign/artwork/'+item.catalogId+'.png',imageUrl:'/artwork/'+item.catalogId+'.png',cardPng:null,retained:false};

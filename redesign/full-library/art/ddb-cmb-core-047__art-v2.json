@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-047",
+  "name": "Three Breaths, One Regret",
+  "category": "Learned Combo",
+  "artBrief": "Three distinct breathing stations joined by one long ivory ribbon: a faceless form opens a small teal training fan, holds a blocked dummy practice envelope in the middle, then exhales into a red attack page at the last station. A single sealed pending envelope sits under the middle fan. Warm relief shadows, no numbered panels or words.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-047__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Three Breaths, One Regret. Three distinct breathing stations joined by one long ivory ribbon: a faceless form opens a small teal training fan, holds a blocked dummy practice envelope in the middle, then exhales into a red attack page at the last station. A single sealed pending envelope sits under the middle fan. Warm relief shadows, no numbered panels or words. EXACTLY the faceless form and paper target dummy, no human Bob or Alice. Form identity locked by first master: angular ivory/gray paper mannequin, blank oval face with NO eyes/mouth, rust paper joints, simple original paper mitten hands and paper feet. Exactly two connected arms, two hands and two legs on the ONE form; use physically placed props to convey linked action, never graft extra limbs or floating hands. Dummy locked by second master: paper-stack head with TWO round punched eyes and thin bent red paper strip mouth, accordion torso, clips/post/base, NO limbs. Third reference supplies paper material only; do not copy Bob, chair, arrows or spill. Single readable physical scene. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-00aca473-3a2b-479b-b8b4-9f9b6c63f3a9.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Faceless form retains blank oval head, simple paper mitts and connected angular limbs. Fan, crossed blocked envelope, red attack sheet, sealed pending envelope and the long physical ivory ribbon make the three stations readable beside the correct dummy. Both actual composites preserve full framing and matte cut-paper/felt identity. Ribbon/breath strips have physical bounded edges; no added human face, disconnected limb, diffuse haze/checkerboard, text or unrelated props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json#DDB-CMB-CORE-047",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

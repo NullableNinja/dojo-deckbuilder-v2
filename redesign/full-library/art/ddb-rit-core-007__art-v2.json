@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-RIT-CORE-007",
+  "name": "Parking Validation Stub",
+  "category": "Reaction Item",
+  "file": "ddb-rit-core-007__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-902b7ba0-f4a9-41cd-a0af-53e799c189a4.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Prop-only garage, perforated stub, guard panel and chute form a coherent folded-paper assembly; no anatomical issue or unwanted person. Teal/navy/ivory/rust geometry with brass fasteners stays within layered paper material; shield mark is a physical simple cutout, no text/UI. Both actual backgrounds show clear air around roof, stub notch and chute exit; dark interior is bounded by real walls, not background residue. Roof, projecting ticket, guard panel, chute and falling sheet complete with margins. Ivory stub and dark garage/chute surfaces remain readable in both themes through edge/contact shadows.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-CORE-007, Parking Validation Stub; card identity is metadata only, render no title.\nExact current art brief: A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only. ONE perforated blank parking stub lifts exactly ONE blue-gray guard form into a tiny open folded-paper garage positioned above ONE discard chute. Exactly ONE other gray sheet is falling down that chute, still being discarded. Show each form once. Garage is a small roof-and-post paper object, not a vehicle scene or backdrop. No car, person, hand, ruler, reference folder, glove, arrows, words or digits.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A perforated parking stub lifts one blue-gray guard form into a tiny paper garage above a discard chute where another sheet still falls.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "6D4AD8298099DD837F60DF8DEF053675DF389AA97F5AA229343DD2CFDCC41B36",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-007__art-v2--6d4ad8298099-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-RIT-CORE-007",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

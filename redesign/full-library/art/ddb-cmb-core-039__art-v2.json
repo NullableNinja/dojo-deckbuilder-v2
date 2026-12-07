@@ -1,0 +1,19 @@
+{
+  "catalogId": "DDB-CMB-CORE-039",
+  "name": "Return Receipt",
+  "category": "Learned Combo",
+  "artBrief": "A rejected blank attack envelope is restacked on top of a deck, then reappears with one fresh page behind two protective folders. One office mail chute, ivory/navy/rust tactile paper, no currency or lettering.",
+  "artCastIds": [],
+  "file": "ddb-cmb-core-039__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New Paper-Fu RETURN RECEIPT, INANIMATE PROPS ONLY, no faces/limbs/characters. A rejected blank attack envelope is restacked on top of a deck, then reappears with one fresh page behind two protective folders. One office mail chute, ivory/navy/rust tactile paper, no currency or lettering. The reference supplies only layered paper material and palette: no copied rulers, gloves, filing organizer. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-09514a98-7a1f-475c-8fe9-f7b59bdc0f26.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Two protective paper folders, blank envelope, fresh page/deck layers and one compact mail chute form a coherent office-paper still life. Paper grain, crisp cut edges and slate/rust/ivory depth match the approved material reference. Both actual composites show complete prop framing and clear isolation, with no human cast, currency, writing, ghost cloud/checkerboard or broad display stage.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json#DDB-CMB-CORE-039",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

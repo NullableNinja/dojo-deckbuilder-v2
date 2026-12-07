@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-CON-CORE-058",
+  "name": "Warranty-Approved Ice Pop",
+  "category": "Consumable",
+  "file": "ddb-con-core-058__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-core-058__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make a surgical edit to target: REMOVE the eyes, eyelids, eyebrows and mouths from both ice pop and binder clip, restoring uninterrupted original ivory ice-pop material and navy folded binder-clip surface. They are INANIMATE food/tool props with no faces or anatomy. Preserve exact ice-pop silhouette/grooves/stick, opened blank warranty wrapper, bent binder clip and hinge, blue paper puddle, small repair mat, scale, placement, shadows and color palette. Change nothing else. Genuine transparent background, no text, frame, new characters, hands, haze or checker pattern.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-561ad299-823d-4356-99f1-534963d973b7.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Added eyes/brows/mouths are absent from both the ice pop and binder clip. Ivory ice pop, open manila wrapper, bent clip hinge, small paper puddle and functional felt repair mat retain the prior physical composition. Both actual composites preserve complete object boundaries and tactile restrained paper/felt rendering, with clean outer transparency and no ghost cloud/checkerboard, new character or unrelated prop. Previous invented-face blocker is resolved.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-con054-058-v3-results.json#DDB-CON-CORE-058",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

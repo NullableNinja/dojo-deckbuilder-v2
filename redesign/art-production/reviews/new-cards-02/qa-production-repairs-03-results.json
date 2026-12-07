@@ -1,0 +1,1200 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "batch": "qa-production-repairs-03",
+  "updatedAt": "2026-12-07T21:26:49.945394+00:00",
+  "reviewComplete": true,
+  "rendererMethod": "Pillow alpha_composite of unmodified native raw RGBA on opaque #f4f0e6/#16232d; saved RGB proofs, pair/old-new grids are LANCZOS viewing resizes only. No raw pixels or alpha edited.",
+  "summary": {
+    "reviewed": 9,
+    "pass": 9,
+    "hold": 0,
+    "pending": 0
+  },
+  "results": [
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "file": "redesign/full-library/art/ddb-deq-core-024__art-v4.png",
+      "filename": "ddb-deq-core-024__art-v4.png",
+      "version": 4,
+      "rawSha256": "e6b215a4faac502a0a8fb0464595d98222f52094e7cb2186f348645b4946fa65",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:18:57.953298+00:00",
+      "findings": [
+        "Native exact-old/candidate comparison resolves Alice releasing hand into four separately readable fingers plus a clearly opposed thumb with web gap; five fingertips are visible. Wrist now flows gently from the existing forearm, with natural adult hand scale.",
+        "Exact waist-up cast/prop comparison preserves Alice face, armored other arm, falling card/rust tray/pad and Bob card/ruler grips. Direct old002/old007/old-target/candidate comparison preserves the old target Bob identity, hair, white/iris eyes, broad adult torso and layered gi/material rather than reinterpreting the scene. Both alpha composites are clear; original intentional bottom crop is preserved."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-v4-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-v4-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-v4-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-exact-old-vs-candidate.png",
+        "old002Old007TargetCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-old002-old007-target-candidate-light.png",
+        "old002Old007FaceComparisonLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-face-old002-old007-target-candidate-light.png",
+        "nativeHandOldCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-native-hand-old-vs-candidate-light.png",
+        "nativeHandOldCandidateDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-native-hand-old-vs-candidate-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 466879,
+        "partialAlphaPixels": 1104664,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "32": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "128": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "255": [
+            17,
+            14,
+            1432,
+            1086
+          ]
+        }
+      },
+      "inspectionBasis": "Opened exact-old/candidate actual light/dark grid; direct old002/old007/old-target/candidate full-scene and feature comparisons. Both native old/new hand details opened for DEQ024 and ATK033. No verdict inferred from producer status or standalone master.",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+        "rawSha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 470044,
+          "partialAlphaPixels": 1101013,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "32": [
+              0,
+              1,
+              1448,
+              1086
+            ],
+            "128": [
+              0,
+              1,
+              1448,
+              1086
+            ],
+            "255": [
+              17,
+              13,
+              1430,
+              1086
+            ]
+          }
+        }
+      },
+      "repairRequest": "Reference-preserving hand correction only: credible five-digit release, correct thumb side and relaxed aligned wrist. Keep card/tray, both characters, equipment and composition.",
+      "comparisonFindings": {
+        "oldTargetPreservation": "pass as detailed",
+        "BobOldCardSceneConsistency": "pass; old target retained without new interpretation",
+        "producerPendingHoldLabel": "not acceptance evidence; independently reassessed"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "file": "redesign/full-library/art/ddb-atk-core-001__art-v2.png",
+      "filename": "ddb-atk-core-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "2e7436da776b4bf45f7379ca7fd37cd337c97c4a112795f533b739920fc87d66",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:16:55.202192+00:00",
+      "findings": [
+        "Exact old-target comparison preserves Alice identity/pose, stamp grip, guard hand, dummy, physical yellow impact paper and all three flying sheets. Character/prop relationships and restrained paper/felt material remain faithful.",
+        "Actual corrected dark/light panels show clean negative space above/around the flying sheets and between their edges, resolving the broad pale smoky residue. Complete framing and credible attached hands remain; no new props, faces or scene restaging."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-exact-old-vs-candidate.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 819787,
+        "partialAlphaPixels": 751683,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1076
+          ],
+          "8": [
+            16,
+            8,
+            1432,
+            1074
+          ],
+          "32": [
+            17,
+            8,
+            1432,
+            1074
+          ],
+          "128": [
+            17,
+            9,
+            1432,
+            1073
+          ],
+          "255": [
+            25,
+            16,
+            1430,
+            1072
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened exact-old/corrected four-panel proof with actual light and dark alpha composites, comparing preserved actor, pose, props, material and corrected defect. Producer status not used as approval.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/001-art-v1.png",
+        "rawSha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 676734,
+          "partialAlphaPixels": 894691,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              19,
+              0,
+              1448,
+              1072
+            ],
+            "32": [
+              19,
+              0,
+              1433,
+              1071
+            ],
+            "128": [
+              20,
+              12,
+              1431,
+              1069
+            ],
+            "255": [
+              49,
+              16,
+              1317,
+              1053
+            ]
+          }
+        }
+      },
+      "repairRequest": "When producer revisits this legacy selection, preserve exact cast, pose and material while removing only visible atmospheric residue outside physical sheets. No current-mechanics approval is implied."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "file": "redesign/full-library/art/ddb-atk-core-008__art-v2.png",
+      "filename": "ddb-atk-core-008__art-v2.png",
+      "version": 2,
+      "rawSha256": "028518129ef731dfb3097277fb4111e03a44975d9b07bc5f3c6ab9904930283f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:18:57.979640+00:00",
+      "findings": [
+        "Exact old-target comparison replaces the dummy squeezed chevron eyes with two full round punched-paper eyes while preserving the existing bent red mouth strip, head/torso/stand, Bob folder impact, drawn card and pouch.",
+        "Direct old002/old007/old-target/candidate comparison retains Bob recognizable swept hair, adult physique/head scale, white/iris eyes, restrained old expression, natural connected grips and faceted costume. Warm matte paper/felt remains in the old scene family; no new Bob restyle, hazy backdrop, checkerboard or prop substitution. Producer pending style label is not treated as a permanent hold."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-exact-old-vs-candidate.png",
+        "old002Old007TargetCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-old002-old007-target-candidate-light.png",
+        "old002Old007FaceComparisonLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-face-old002-old007-target-candidate-light.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 669024,
+        "partialAlphaPixels": 901631,
+        "alphaBBoxes": {
+          "1": [
+            45,
+            13,
+            1418,
+            1075
+          ],
+          "8": [
+            48,
+            15,
+            1395,
+            1072
+          ],
+          "32": [
+            48,
+            16,
+            1395,
+            1072
+          ],
+          "128": [
+            49,
+            16,
+            1394,
+            1072
+          ],
+          "255": [
+            52,
+            18,
+            1393,
+            1070
+          ]
+        }
+      },
+      "inspectionBasis": "Opened exact-old/candidate actual light/dark grid; direct old002/old007/old-target/candidate full-scene and feature comparisons. Both native old/new hand details opened for DEQ024 and ATK033. No verdict inferred from producer status or standalone master.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/008-art-v1.png",
+        "rawSha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-008-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 629081,
+          "partialAlphaPixels": 941574,
+          "alphaBBoxes": {
+            "1": [
+              21,
+              7,
+              1430,
+              1086
+            ],
+            "8": [
+              47,
+              20,
+              1394,
+              1075
+            ],
+            "32": [
+              51,
+              20,
+              1394,
+              1073
+            ],
+            "128": [
+              52,
+              21,
+              1393,
+              1071
+            ],
+            "255": [
+              53,
+              22,
+              1388,
+              1068
+            ]
+          }
+        }
+      },
+      "repairRequest": "Restore approved dummy facial components without changing body, impact composition or human identity. This legacy file also requires a separate current-design selection review.",
+      "comparisonFindings": {
+        "oldTargetPreservation": "pass as detailed",
+        "BobOldCardSceneConsistency": "pass; old target retained without new interpretation",
+        "producerPendingHoldLabel": "not acceptance evidence; independently reassessed"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "file": "redesign/full-library/art/ddb-atk-core-009__art-v2.png",
+      "filename": "ddb-atk-core-009__art-v2.png",
+      "version": 2,
+      "rawSha256": "49547e65bb07bd0d7dd31fd055d830ebcf56ebd0d9519cf4beeb84f30db80f21",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:16:55.212226+00:00",
+      "findings": [
+        "Exact old-target comparison replaces the dummy open polygon mouth with the approved single bent red paper strip; round punched eyes, sheet head, accordion torso, punch-tool/holes/cut disks and Alice remain coherent.",
+        "Both actual composites preserve Alice identity, credible two-handle grips, stance, material depth and full framing, with clear alpha and no significant restaging or unrelated props. Existing old scene content is preserved; this is art approval only."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-exact-old-vs-candidate.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 826081,
+        "partialAlphaPixels": 745145,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            20,
+            1401,
+            1066
+          ],
+          "8": [
+            16,
+            26,
+            1396,
+            1059
+          ],
+          "32": [
+            16,
+            26,
+            1396,
+            1059
+          ],
+          "128": [
+            17,
+            27,
+            1395,
+            1058
+          ],
+          "255": [
+            36,
+            29,
+            1392,
+            1045
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened exact-old/corrected four-panel proof with actual light and dark alpha composites, comparing preserved actor, pose, props, material and corrected defect. Producer status not used as approval.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/009-art-v1.png",
+        "rawSha256": "60cc75e2c361cb6c0a5022a49c0ed2944c8c3fcddaf957f6f1ce4714e3ffc13b",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 769718,
+          "partialAlphaPixels": 801197,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              19,
+              1432,
+              1086
+            ],
+            "8": [
+              15,
+              28,
+              1396,
+              1065
+            ],
+            "32": [
+              16,
+              28,
+              1394,
+              1062
+            ],
+            "128": [
+              17,
+              29,
+              1393,
+              1058
+            ],
+            "255": [
+              18,
+              31,
+              1392,
+              1033
+            ]
+          }
+        }
+      },
+      "repairRequest": "Preserve exact punch/actor composition and restore the approved bent red mouth strip; do not treat the visual change as approval for new mechanics."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "file": "redesign/full-library/art/ddb-atk-core-019__art-v2.png",
+      "filename": "ddb-atk-core-019__art-v2.png",
+      "version": 2,
+      "rawSha256": "9f0e5884a554174d206647b1dfddb3ff99088210f8e23ecd7530aac98b22a334",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:16:55.222246+00:00",
+      "findings": [
+        "Exact old-target comparison retains airborne Alice, two-leg double kick, guard fists, original expression, paper sheets/wedges, dummy and four-wheel step stool. Folded costume, adult scale and matte paper/felt identity remain faithful.",
+        "Actual corrected light/dark panels show clear page/wedge gaps instead of the old broad diffuse residue; local object shadows remain. All actor/props are complete, with no invented limbs, significant new objects or checkerboard."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-exact-old-vs-candidate.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 836174,
+        "partialAlphaPixels": 734862,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1434,
+            1086
+          ],
+          "8": [
+            65,
+            11,
+            1392,
+            1067
+          ],
+          "32": [
+            65,
+            11,
+            1392,
+            1066
+          ],
+          "128": [
+            66,
+            12,
+            1391,
+            1066
+          ],
+          "255": [
+            67,
+            26,
+            1388,
+            1063
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened exact-old/corrected four-panel proof with actual light and dark alpha composites, comparing preserved actor, pose, props, material and corrected defect. Producer status not used as approval.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/019-art-v1.png",
+        "rawSha256": "a2a9c0ac7420bd9d0d03e5d8da25e5f510030d814c9c8352e2ef4da8c44832d3",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 482063,
+          "partialAlphaPixels": 1089828,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              66,
+              13,
+              1391,
+              1072
+            ],
+            "32": [
+              67,
+              13,
+              1390,
+              1069
+            ],
+            "128": [
+              68,
+              14,
+              1390,
+              1066
+            ],
+            "255": [
+              69,
+              17,
+              1363,
+              1037
+            ]
+          }
+        }
+      },
+      "repairRequest": "Preserve exact cast, material, pose and physical paper components while removing visible diffuse alpha residue outside objects. Keep raw master; separate current-design selection review remains required."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "file": "redesign/full-library/art/ddb-atk-core-020__art-v3.png",
+      "filename": "ddb-atk-core-020__art-v3.png",
+      "version": 3,
+      "rawSha256": "6fc005b6bf902f809eae0bdee63046c3e28a3542660410968992d361a884ac91",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:18:58.000856+00:00",
+      "findings": [
+        "Actual corrected dark/light panels show clean negative space around the bell, curved paper arrows, palm and dummy instead of the old diffuse halo; the physical paper edges, local material shadows and original gesture/props remain.",
+        "Direct old002/old007/old-target/candidate comparison preserves the original upward-looking Bob face/eyes, hair, broad adult pose, natural pointing/guard hands and folded rust/navy costume. No new head enlargement, toy-body treatment or scene restaging; fully framed and clean alpha. Producer pending style label is not treated as a permanent hold."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-v3-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-exact-old-vs-candidate.png",
+        "old002Old007TargetCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-old002-old007-target-candidate-light.png",
+        "old002Old007FaceComparisonLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-face-old002-old007-target-candidate-light.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 903416,
+        "partialAlphaPixels": 668357,
+        "alphaBBoxes": {
+          "1": [
+            35,
+            0,
+            1434,
+            1070
+          ],
+          "8": [
+            42,
+            3,
+            1366,
+            1064
+          ],
+          "32": [
+            43,
+            4,
+            1366,
+            1064
+          ],
+          "128": [
+            43,
+            5,
+            1365,
+            1063
+          ],
+          "255": [
+            45,
+            39,
+            1356,
+            1055
+          ]
+        }
+      },
+      "inspectionBasis": "Opened exact-old/candidate actual light/dark grid; direct old002/old007/old-target/candidate full-scene and feature comparisons. Both native old/new hand details opened for DEQ024 and ATK033. No verdict inferred from producer status or standalone master.",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-atk-core-020__art-v2.png",
+        "rawSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-020-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 822245,
+          "partialAlphaPixels": 749603,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1410,
+              1086
+            ],
+            "8": [
+              36,
+              6,
+              1366,
+              1072
+            ],
+            "32": [
+              40,
+              7,
+              1363,
+              1069
+            ],
+            "128": [
+              45,
+              7,
+              1361,
+              1065
+            ],
+            "255": [
+              48,
+              39,
+              1358,
+              1047
+            ]
+          }
+        }
+      },
+      "repairRequest": "Preserve exact cast, material, pose and physical paper components while removing visible diffuse alpha residue outside objects. Keep raw master; separate current-design selection review remains required.",
+      "comparisonFindings": {
+        "oldTargetPreservation": "pass as detailed",
+        "BobOldCardSceneConsistency": "pass; old target retained without new interpretation",
+        "producerPendingHoldLabel": "not acceptance evidence; independently reassessed"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "file": "redesign/full-library/art/ddb-atk-core-033__art-v3.png",
+      "filename": "ddb-atk-core-033__art-v3.png",
+      "version": 3,
+      "rawSha256": "733216a24a280c83ceafa2debca9ac6df1fb2bf7afcc1ab130386d73a33a0e03",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:18:58.021349+00:00",
+      "findings": [
+        "Native exact-old/candidate comparison shows four distinct curved releasing fingers plus one properly opposed near-side thumb, five digits total, with a credible relaxed wrist continuous with the original forearm. Envelope and motion strips remain below the hand in the original arrangement.",
+        "Direct old002/old007/old-target/candidate comparison preserves original Bob face/hair, adult scale, guard hand, matte paper skin and faceted gi/trousers. Desk, tray, vent/pad, raised knee and correct dummy remain; both actual alpha composites are clean and fully framed. Producer pending style label is not treated as a permanent hold."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-v3-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-exact-old-vs-candidate.png",
+        "old002Old007TargetCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-old002-old007-target-candidate-light.png",
+        "old002Old007FaceComparisonLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-face-old002-old007-target-candidate-light.png",
+        "nativeHandOldCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-native-hand-old-vs-candidate-light.png",
+        "nativeHandOldCandidateDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-native-hand-old-vs-candidate-dark.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 691805,
+        "partialAlphaPixels": 878916,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1378,
+            1070
+          ],
+          "8": [
+            100,
+            9,
+            1356,
+            1064
+          ],
+          "32": [
+            100,
+            9,
+            1356,
+            1063
+          ],
+          "128": [
+            101,
+            10,
+            1355,
+            1062
+          ],
+          "255": [
+            102,
+            16,
+            1354,
+            1061
+          ]
+        }
+      },
+      "inspectionBasis": "Opened exact-old/candidate actual light/dark grid; direct old002/old007/old-target/candidate full-scene and feature comparisons. Both native old/new hand details opened for DEQ024 and ATK033. No verdict inferred from producer status or standalone master.",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-atk-core-033__art-v2.png",
+        "rawSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-033-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 654090,
+          "partialAlphaPixels": 916571,
+          "alphaBBoxes": {
+            "1": [
+              45,
+              6,
+              1416,
+              1086
+            ],
+            "8": [
+              76,
+              12,
+              1389,
+              1070
+            ],
+            "32": [
+              95,
+              12,
+              1368,
+              1066
+            ],
+            "128": [
+              104,
+              13,
+              1353,
+              1062
+            ],
+            "255": [
+              105,
+              16,
+              1352,
+              1049
+            ]
+          }
+        }
+      },
+      "repairRequest": "Reference-preserving correction to a credible adult five-digit release with a naturally connected wrist; keep envelope, forearm, desk, character and pose.",
+      "comparisonFindings": {
+        "oldTargetPreservation": "pass as detailed",
+        "BobOldCardSceneConsistency": "pass; old target retained without new interpretation",
+        "producerPendingHoldLabel": "not acceptance evidence; independently reassessed"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "file": "redesign/full-library/art/ddb-atk-core-036__art-v2.png",
+      "filename": "ddb-atk-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "0a07cc42a96d7b66d8d0a6835b1177806919dd768ece9e758408d9483b1d69ee",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:16:55.235308+00:00",
+      "findings": [
+        "Exact old-target comparison preserves Alice lunge, two top-handle grips, rust tool, original crate/packing paper, existing crate pictogram and foreground checklist marks, dummy and impact wedges. No new text or pictogram was introduced.",
+        "Actual corrected dark/light panels show clean negative space around the checklist instead of diffuse bloom, retaining a tight physical edge shadow. Adult face/eyes, angular costume, full framing and hand connections remain faithful."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-exact-old-vs-candidate.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 714072,
+        "partialAlphaPixels": 857662,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            11,
+            1418,
+            1074
+          ],
+          "8": [
+            7,
+            16,
+            1372,
+            1071
+          ],
+          "32": [
+            9,
+            16,
+            1371,
+            1071
+          ],
+          "128": [
+            10,
+            17,
+            1371,
+            1070
+          ],
+          "255": [
+            16,
+            38,
+            1369,
+            1054
+          ]
+        }
+      },
+      "inspectionBasis": "Individually opened exact-old/corrected four-panel proof with actual light and dark alpha composites, comparing preserved actor, pose, props, material and corrected defect. Producer status not used as approval.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/036-art-v1.png",
+        "rawSha256": "040b67c51a0a24dd547f9bb2883afe4efe0e86b9e3d183a8d074873e29183193",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 671079,
+          "partialAlphaPixels": 900268,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1434,
+              1086
+            ],
+            "8": [
+              10,
+              20,
+              1416,
+              1072
+            ],
+            "32": [
+              11,
+              20,
+              1399,
+              1069
+            ],
+            "128": [
+              11,
+              21,
+              1371,
+              1066
+            ],
+            "255": [
+              17,
+              24,
+              1367,
+              1008
+            ]
+          }
+        }
+      },
+      "repairRequest": "Preserve exact checklist, actor, crate, tool and dummy while removing visible pale alpha residue outside physical paper; keep original raw."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "file": "redesign/full-library/art/ddb-atk-core-037__art-v2.png",
+      "filename": "ddb-atk-core-037__art-v2.png",
+      "version": 2,
+      "rawSha256": "439d77396ce485f1a5a89607b681051e42699153152e31a00a91e4f3d4c7e5f0",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:18:58.047614+00:00",
+      "findings": [
+        "Exact old-target comparison restores two complete round punched dummy eyes and removes the horizontal lids; bent red mouth strip, torso/clips/stand, impact pieces, ruler/ticks, tied tag and flying pose remain.",
+        "Direct old002/old007/old-target/candidate comparison retains Bob adult head/body relationship, swept hair, white/iris eyes, natural connected ruler grips and layered rust/navy material. The broad grin is the preserved original action expression, not a newly imposed generic smile. Actual light/dark composites are clear and completely framed, with no new reference props."
+      ],
+      "checks": {
+        "materialAndCast": "pass",
+        "anatomy": "pass or not applicable as described",
+        "transparentIsolation": "pass",
+        "fullFraming": "pass",
+        "significantUnintendedProps": "pass"
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-v2-pair.png",
+        "exactOldVsCandidateBothThemes": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-exact-old-vs-candidate.png",
+        "old002Old007TargetCandidateLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-old002-old007-target-candidate-light.png",
+        "old002Old007FaceComparisonLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-face-old002-old007-target-candidate-light.png"
+      },
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 815953,
+        "partialAlphaPixels": 754999,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            21,
+            1406,
+            1054
+          ],
+          "8": [
+            18,
+            47,
+            1404,
+            1045
+          ],
+          "32": [
+            20,
+            47,
+            1403,
+            1044
+          ],
+          "128": [
+            20,
+            48,
+            1403,
+            1042
+          ],
+          "255": [
+            22,
+            49,
+            1402,
+            1040
+          ]
+        }
+      },
+      "inspectionBasis": "Opened exact-old/candidate actual light/dark grid; direct old002/old007/old-target/candidate full-scene and feature comparisons. Both native old/new hand details opened for DEQ024 and ATK033. No verdict inferred from producer status or standalone master.",
+      "oldTarget": {
+        "file": "redesign/attacks/art/037-art-v1.png",
+        "rawSha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 552400,
+          "partialAlphaPixels": 1019331,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1448,
+              1086
+            ],
+            "8": [
+              15,
+              50,
+              1404,
+              1055
+            ],
+            "32": [
+              18,
+              51,
+              1402,
+              1052
+            ],
+            "128": [
+              20,
+              51,
+              1402,
+              1046
+            ],
+            "255": [
+              49,
+              52,
+              1400,
+              987
+            ]
+          }
+        }
+      },
+      "repairRequest": "Restore approved round dummy eyes; preserve bent red strip, actor identity, ruler, tag and flying pose. Current-design selection readiness remains separate.",
+      "comparisonFindings": {
+        "oldTargetPreservation": "pass as detailed",
+        "BobOldCardSceneConsistency": "pass; old target retained without new interpretation",
+        "producerPendingHoldLabel": "not acceptance evidence; independently reassessed"
+      }
+    }
+  ],
+  "pending": [],
+  "blockers": [],
+  "scope": "Independent art review only. Writes confined to reviewer02 reports/helpers/proofs. No globals, raw/sidecar/card/mechanics or Git changes. Earlier batch reports preserved."
+}
