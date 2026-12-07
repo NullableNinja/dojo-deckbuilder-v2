@@ -169,18 +169,20 @@ export function attackPlayed(ledger, rules, seat) {
 
 /**
  * One strike's damage against a seat, after Attack minus Block: Crumpled adds +1 per stack and Laminate's tear +1 to a
- * positive amount, then the strike cap, then Barrier absorbs 1 per stack. An actual Hit consumes Crumpled and tears
- * Laminate. Returns { damage, absorbed, bonus, events }.
+ * positive amount, then the strike cap, then up to `reduction` is taken off (a Boss Guard), then Barrier absorbs 1 per
+ * stack. An actual Hit consumes Crumpled and tears Laminate. Returns { damage, absorbed, bonus, reduced, events }.
  */
-export function strikeDamage(ledger, rules, seat, base, cap = Infinity) {
+export function strikeDamage(ledger, rules, seat, base, cap = Infinity, reduction = 0) {
   const events = [];
-  if (!(base > 0)) return { damage: 0, absorbed: 0, bonus: 0, events };
+  if (!(base > 0)) return { damage: 0, absorbed: 0, bonus: 0, reduced: 0, events };
   const crumpled = stacksOf(ledger, seat, "Crumpled");
   const tear = stacksOf(ledger, seat, "Laminate") ? 1 : 0;
   const capped = Math.min(base + crumpled + tear, cap);
-  const absorbed = Math.min(capped, stacksOf(ledger, seat, "Barrier"));
+  // A reduction "after strike bonuses and caps, before Barrier" (a Boss Guard's budget), never below 0.
+  const reduced = Math.min(capped, Math.max(0, reduction));
+  const absorbed = Math.min(capped - reduced, stacksOf(ledger, seat, "Barrier"));
   if (absorbed) events.push(...removeStatus(ledger, rules, seat, "Barrier", absorbed, { reason: "absorbed" }).events);
-  const damage = capped - absorbed;
+  const damage = capped - reduced - absorbed;
   if (damage > 0) {
     if (crumpled) events.push(...removeStatus(ledger, rules, seat, "Crumpled", "all", { reason: "flattened" }).events);
     if (tear) {
@@ -188,7 +190,7 @@ export function strikeDamage(ledger, rules, seat, base, cap = Infinity) {
       events.push(...removeStatus(ledger, rules, seat, "Laminate", "all", { reason: "torn" }).events);
     }
   }
-  return { damage, absorbed, bonus: Math.max(0, capped - base), events };
+  return { damage, absorbed, bonus: Math.max(0, capped - base), reduced, events };
 }
 
 /** Denied: the next positive own-turn printed Focus gain loses 1 (floor 0) and consumes it. Returns { reduction, events }. */

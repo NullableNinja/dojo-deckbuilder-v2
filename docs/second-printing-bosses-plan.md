@@ -1,6 +1,6 @@
 # Boss fights on the Second Printing: stage 1 plan
 
-Status: **engineering plan** (Dec 7). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
+Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
 progress for a while as it will require staged changes (example, the bosses will change down the road)." The edition
 switch (`secondPrintingPlayable` in `content/edition-policy.json`) stays **off**. Flipping it is the owner's call.
 
@@ -179,6 +179,36 @@ uses them.
 **Done:** First Printing digest unchanged, the Second Printing boss host plays seeded fixture ladders, and
 `retainedCoreBossStage` and `resumeScenarioArsenalReveal` are registered. COVERAGE.md shows the Stage cards running.
 `npm test` and `npm run build` green. One commit.
+
+### Step 1 as built (Dec 7)
+
+- **Files.** `engine/boss-seat.mjs` (`withBossSeat`, the shared seat), `engine/boss-blitz.mjs` (`FIRST_PRINTING_BOSS_RULES`,
+  the Profile Boss Rules as a table keyed by resolver), `engine/boss-procedures.mjs` (the three host procedures and
+  their exact shapes), `engine/second-printing-boss.mjs` (`SECOND_PRINTING_BOSS_RULES`, `SecondPrintingBossGame`,
+  `bossReadiness`), tests in `tests/second-printing-bosses.test.mjs` with the fixture
+  `tests/fixtures/second-printing-boss-fixture.mjs`.
+- **Coverage.** Before: 481 run, 113 blocked; boss cards 1 of 45. After: 484 run, 110 blocked; boss cards 4 of 45 (the
+  three Stage cards and *Ceiling-Fan Incident*). COVERAGE.md has a "Boss fights" section from `bossReadiness`.
+- **The First Printing did not move.** The Boss Blitz digest in `tests/boss-blitz-engine.test.mjs`
+  (`74ea50f6f4a1f9fd1e55b017`, recorded before the split) and the Quick Duel fingerprint (`faa460963bf8e556baf2bbbc`)
+  are unchanged. Second Printing Quick Duels play the same too (the four new Boss cards are dealt only to Boss pools).
+- **Differences from the plan above.**
+  - Boss Guard placement is the same in both printings, so it is the seat's (`replaceGuard`, which tells the Profile
+    `bossGuardPlaced`), not a `placeGuard` rule. `guardAgainst` takes `(game, card, zone)`.
+  - `coreBossGuardDamageReduction` is registered too (the fixture's Boss Guard needs it); the six Boss Defenses still
+    wait for their riders (step 2). A Boss Defense's own program is not run when it is placed yet: only its Boss Guard is
+    read.
+  - The Profile hears: the Boss's own strike (passive and onAttackDeclared, in that strike's context); every other
+    fighter's strike as it is declared (a new `attackDeclared` seam in `SecondPrintingGame`); every resolved strike
+    (onHit or onBlock, then afterResolve); and the seat's other events (afterResolve). What a Profile does to *another*
+    fighter's Attack (`eventAttack`) waits for step 2, group D.
+  - The Boss never draws (shared seat: a Rush Order on the Boss draws nothing). A status that expires at a Hide stays on
+    the Boss until it is removed or ticks out, until question 1 is answered.
+  - The browser's runtime pack (`runtime.json`) still leaves Boss pieces out; step 3 adds them with the session plumbing.
+- **Found while building.** *Ceiling-Fan Incident*'s "a Defense card played against this strike gets -1 Guard" is worked
+  out but not applied: an Attack's `onDefenseDeclared` program runs where its Attack Power is final, after the strike has
+  already counted the Attack's Guard changes. Its "-1 Power if no Defense card is played" half works. It is the only card
+  that prints this pattern today. The fix is a strike-pipeline seam, not a boss change, so it is left as a follow-up.
 
 ---
 

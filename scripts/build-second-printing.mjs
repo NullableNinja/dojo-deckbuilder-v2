@@ -10,6 +10,9 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { inspectCardProgram } from "../engine/effect-program.mjs";
+import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { bossReadiness } from "../engine/second-printing-boss.mjs";
 
 const SOURCE = "redesign/combat-v3/published-models.json";
 const CONTRACT = "redesign/combat-v3/authoring-contract.json";
@@ -168,12 +171,15 @@ const running = perCard.filter((card) => card.status === "runs" && DEALT_TYPES.h
 const runtimeCard = (card) => card.combo ? { ...card, combo: Object.fromEntries(Object.entries(card.combo).filter(([key]) => key !== "comboMode")) } : card;
 const learnedCombos = JSON.parse(readFileSync(`${OUT}/learned-combos.json`, "utf8"));
 write("runtime.json", { schemaVersion: 1, edition: "second-printing", source: sha256, cards: cards.filter((card) => running.includes(card.catalogId)).map(runtimeCard), programs: Object.fromEntries(running.map((id) => [id, effects[id]])), learnedCombos });
-write("statuses.json", { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] });
+const statuses = { schemaVersion: 1, edition: "second-printing", statuses: contract.statuses, removed: contract.removedActiveStatuses ?? [] };
+write("statuses.json", statuses);
 // What the collection deals in packs (engine/collection.mjs mirrors each First Printing booster): every printed card
 // a player can own, under its own collection key ("SP:" + catalog ID), small enough for the main bundle.
 const DECK_OF = { Attack: "Technique Deck", Defense: "Technique Deck", Kata: "Technique Deck", Consumable: "Item Deck", Weapon: "Item Deck", Armor: "Item Deck", Gear: "Item Deck", "Reaction Item": "Item Deck", "Learned Combo": "Combo Deck", Location: "Location Deck" };
 write("collectible.json", { schemaVersion: 1, edition: "second-printing", keyPrefix: "SP:", cards: cards.filter((card) => DECK_OF[card.designType] && !card.catalogId.startsWith("DDB-STA-")).map((card) => ({ catalogId: `SP:${card.catalogId}`, sourceCatalogId: card.catalogId, name: card.name, designType: card.designType, deck: DECK_OF[card.designType], edition: "second-printing" })) });
 write("manifest.json", { schemaVersion: 1, edition: "second-printing", source: SOURCE, sha256, counts: { cards: cards.length, programs: Object.keys(effects).length, customResolvers: resolverCards.size }, vocabulary: { triggers: [...vocabulary.triggers], actions: [...vocabulary.actions], targets: [...vocabulary.targets], statuses: [...vocabulary.statuses] } });
+// What still keeps a Second Printing Boss fight from being dealt (engine/second-printing-boss.mjs), from the pack as built.
+const bossReasons = bossReadiness(createSecondPrintingData(await loadGameData(), { cards, programs: effects, statuses, learnedCombos }));
 // A readable summary next to the JSON, for people following along.
 const table = (rows, head) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((row) => `| ${row.join(" | ")} |`)].join("\n");
 writeFileSync(`${OUT}/COVERAGE.md`, [
@@ -188,6 +194,12 @@ writeFileSync(`${OUT}/COVERAGE.md`, [
   "## By card type",
   "",
   table(Object.entries(byType).sort((a, b) => b[1].total - a[1].total).map(([type, entry]) => [type, entry.total, entry.runs, entry.blocked, entry.unprogrammed, entry.locked]), ["Type", "Cards", "Runs", "Blocked", "Unprogrammed", "Locked"]),
+  "",
+  "## Boss fights",
+  "",
+  "A Second Printing Boss fight is dealt only once its whole ladder runs: every Stage card, a running Boss Profile for every stage, and the full shared Arsenal (`bossReadiness` in `engine/second-printing-boss.mjs`; docs/second-printing-bosses-plan.md).",
+  "",
+  bossReasons.length ? `Not yet:\n\n${bossReasons.map((reason) => `- ${reason}`).join("\n")}` : "Ready: every piece of the ladder runs.",
   "",
   "## What to build next",
   "",

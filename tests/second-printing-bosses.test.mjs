@@ -1,0 +1,304 @@
+// Boss fights on the Second Printing engine (docs/second-printing-bosses-plan.md, step 1): the shared Boss seat with
+// Stage cards, Boss Guard, Techniques and the Profile read from Second Printing programs. Real engine, real Second
+// Printing player cards and Stage cards; the Profiles and most of the Arsenal are a test fixture
+// (tests/fixtures/second-printing-boss-fixture.mjs), not a shipped Boss.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { bossReadiness, SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { inspectCardProgram } from "../engine/effect-program.mjs";
+import { validateEncounter } from "../engine/boss-encounter.mjs";
+import { baselinePolicy } from "../engine/policies.mjs";
+import { replayMatches, replayPolicy } from "../engine/replay.mjs";
+import { withFixtureBoss } from "./fixtures/second-printing-boss-fixture.mjs";
+
+const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
+const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json"), learnedCombos: read("learned-combos.json") };
+const story = JSON.parse(readFileSync(new URL("../content/story/story-mode.json", import.meta.url), "utf8"));
+const base = await loadGameData();
+const ladderOf = (definition) => definition.modes.find((mode) => mode.id === "dojo-drama").boss;
+const LADDER = ladderOf(base.definition);
+const ARSENAL = new Set(LADDER.arsenal.subtypes);
+
+const real = createSecondPrintingData(base, pack);
+const running = real.cards.filter((card) => ARSENAL.has(card.subtype)).length;
+const fixture = withFixtureBoss(pack, { size: LADDER.arsenal.size, running });
+const data = createSecondPrintingData(base, fixture.pack);
+
+const newGame = (config = {}) => new SecondPrintingBossGame(data, { seed: 3, mode: "dojo-drama", ...config });
+/** A table with no scene in play, so a Location's answer never changes the numbers a test reads. */
+function withoutScenes(game) { game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null; return game; }
+const play = (config) => newGame(config).run({ policy: baselinePolicy, maxSteps: 100000 });
+const instance = (game, catalogId) => game.cardInstance(data.byId.get(catalogId));
+/** A player Attack from the starter deck, in the player's hand. */
+function starterAttack(game, player) {
+  const card = game.cardInstance(data.cards.find((entry) => entry.subtype === "Starter" && Number(entry.stats?.["Attack Power"]) > 0));
+  player.hand.push(card);
+  return card;
+}
+
+test("the three Stage cards and the Boss host's procedures run; a Stage card in another shape does not", () => {
+  const coverage = read("coverage.json").cards;
+  for (const stage of LADDER.stages) assert.equal(coverage.find((card) => card.catalogId === stage.stageCard).status, "runs", stage.title);
+  const stageCard = pack.cards.find((card) => card.catalogId === LADDER.stages[0].stageCard);
+  const altered = structuredClone(pack.programs[stageCard.catalogId]);
+  altered[0].options.targetPolicy.coopFirst = "highestCurrentHP";
+  assert.deepEqual(inspectCardProgram(stageCard, altered), ["procedure retainedCoreBossStage"]);
+  for (const id of [...fixture.defenses, ...fixture.techniques, ...fixture.profiles]) assert.ok(data.byId.has(id), `${id} is dealt`);
+});
+
+test("readiness: today's Second Printing cannot deal a Boss fight yet, and says why; the fixture can", () => {
+  const reasons = bossReadiness(real);
+  for (const stage of LADDER.stages) assert.ok(reasons.includes(`${stage.title}: no Boss Profile that runs fits this stage`), stage.title);
+  assert.ok(reasons.some((reason) => reason.startsWith(`Boss Arsenal cards that run: ${running},`)));
+  assert.ok(!reasons.some((reason) => reason.includes("Stage card")), "every Stage card runs");
+  assert.deepEqual(bossReadiness(data), []);
+  assert.deepEqual(bossReadiness(data, ["rival"]), []);
+});
+
+test("Boss pieces are dealt to the Boss pools, never to the Market, and keep the values the host reads", () => {
+  const game = newGame();
+  assert.ok(!game.market.some((card) => card.cardType === "Boss"));
+  assert.ok(game.boss.arsenal.every((card) => card.deck === "Boss Arsenal Deck"));
+  const profile = data.byId.get(fixture.profiles[0]);
+  assert.equal(profile.deck, "Boss Profile Deck");
+  assert.deepEqual(profile.stats, { ATK: "3", DEF: "2", Speed: "2" });
+  assert.equal(data.byId.get(fixture.defenses[0]).stats["Reduce damage"], "2");
+  assert.equal(data.byId.get(LADDER.stages[0].stageCard).deck, "Boss Materials");
+});
+
+test("solo and co-op ladders play to a finish from fixed seeds, the same on every run, with invariants clean after every action", () => {
+  const checked = { ...baselinePolicy, chooseAction(game, legal) { assert.deepEqual(game.checkInvariants(), []); return baselinePolicy.chooseAction(game, legal); } };
+  for (const players of [1, 2]) for (const seed of [1, 2]) {
+    const run = () => newGame({ seed, players }).run({ policy: checked, maxSteps: 100000 });
+    const result = run();
+    assert.notEqual(result.winner, null, `${players} player(s), seed ${seed} finishes`);
+    assert.deepEqual(result.invariantFailures ?? [], []);
+    assert.ok(result.events.some((event) => event.type === "boss-stage"));
+    const again = run();
+    assert.equal(again.winner, result.winner);
+    assert.equal(again.rounds, result.rounds);
+    assert.equal(JSON.stringify(again.events), JSON.stringify(result.events));
+  }
+});
+
+test("setup + decisions replays move for move", () => {
+  for (const players of [1, 2]) {
+    const original = play({ seed: 4, players });
+    const replayed = newGame({ seed: 4, players }).run({ policy: replayPolicy(original.decisions), maxSteps: 100000 });
+    assert.ok(replayMatches(original, replayed), `${players} player(s)`);
+  }
+});
+
+// ---- Stage hook ----
+/** Data whose Stage cards print `stats` (per stage id), with a ladder that states only order, Stage Fit and Stage card. */
+function dataWithStageCards(stats, { keepLadderNumbers = false } = {}) {
+  const programs = structuredClone(fixture.pack.programs);
+  for (const stage of LADDER.stages) Object.assign(programs[stage.stageCard][0].options.stageStats, stats[stage.id] ?? {});
+  const definition = structuredClone(base.definition);
+  if (!keepLadderNumbers) ladderOf(definition).stages = LADDER.stages.map(({ id, title, stageCard, stageFit }) => ({ id, title, stageCard, stageFit }));
+  return createSecondPrintingData({ ...base, definition }, { ...fixture.pack, programs });
+}
+
+test("stage numbers come from the Stage card: HP, Attack bonus, co-op Attacks and the Final Boss's Enrage", () => {
+  const game = newGame();
+  LADDER.stages.forEach((stage, index) => {
+    game.loadStage(index);
+    assert.equal(game.boss.maxHp, stage.hp, `${stage.title} prints the ladder's HP`);
+    assert.equal(game.boss.atk, Number(game.bossProfiles[index].stats.ATK) + stage.attackBonus);
+  });
+  const changed = dataWithStageCards({ rival: { hp: 33, coopHp: 50, attackBonus: 2, coopAttacksPerRound: 3 }, "final-boss": { enrageThreshold: 40, enragedAttacksPerTurn: 3 } });
+  const solo = new SecondPrintingBossGame(changed, { seed: 3, mode: "dojo-drama" });
+  assert.equal(solo.boss.maxHp, 33);
+  assert.equal(solo.boss.atk, Number(solo.bossProfiles[0].stats.ATK) + 2);
+  const coop = new SecondPrintingBossGame(changed, { seed: 3, mode: "dojo-drama", players: 2 });
+  assert.equal(coop.boss.maxHp, 50);
+  assert.equal(coop.bossAttacksAllowed(), 3);
+  solo.loadStage(2); solo.boss.hp = 41;
+  assert.equal(solo.bossAttacksAllowed(), 1);
+  solo.boss.hp = 40;
+  assert.equal(solo.bossAttacksAllowed(), 3, "Enraged at the Stage card's threshold, with its Attacks");
+  const ko = play({ seed: 1 });
+  assert.notEqual(ko.winner, null);
+});
+
+test("a Stage card that disagrees with the ladder's numbers stops the game before it starts", () => {
+  const changed = dataWithStageCards({ "mini-boss": { hp: 44 } }, { keepLadderNumbers: true });
+  assert.throws(() => new SecondPrintingBossGame(changed, { seed: 3, mode: "dojo-drama" }), /Mini-Boss: the ladder says hp 45, its Stage card .* prints 44/);
+});
+
+test("stage victory pays the Stage card's KO XP and heals by its victory heal", () => {
+  const changed = dataWithStageCards({});
+  const programs = changed.secondPrinting.programs;
+  const rivalCard = programs.get(LADDER.stages[0].stageCard)[0].options;
+  const game = withoutScenes(new SecondPrintingBossGame(changed, { seed: 6, mode: "dojo-drama" }));
+  const [player] = game.humans();
+  player.hp = 5; const xp = player.xp;
+  game.activePlayer = player.id; game.phase = "Yell";
+  game.boss.hp = 0; game.boss.lastDamagedBy = player.id;
+  game.checkWinner();
+  assert.equal(player.xp, xp + rivalCard.koXpAward);
+  assert.equal(player.hp, 5 + rivalCard.activeFighterVictoryHeal);
+  assert.equal(game.pendingStage, 1);
+});
+
+// ---- Encounters ----
+const finale = story.finale.boss.encounter;
+
+test("the story finale's encounter runs on the Second Printing: phases at their thresholds, never back, telegraphs that come", () => {
+  assert.deepEqual(validateEncounter(finale, data.byId), []);
+  const game = newGame({ seed: 8, encounters: [finale, finale, finale] });
+  assert.equal(game.encounterState.phase, 0);
+  const intent = game.events.findLast((event) => event.type === "boss-intent");
+  assert.ok(intent?.card, "the first Attack is telegraphed");
+  game.boss.hp = Math.floor(game.boss.maxHp * 0.6);
+  game.checkEncounterPhase();
+  assert.equal(game.encounterState.phase, 1);
+  game.boss.hp = game.boss.maxHp;
+  game.checkEncounterPhase();
+  assert.equal(game.encounterState.phase, 1, "healing does not go back a phase");
+  const result = newGame({ seed: 8, encounters: [finale, finale, finale] }).run({ policy: baselinePolicy, maxSteps: 100000 });
+  assert.notEqual(result.winner, null);
+  const bossAttacks = result.events.filter((event) => event.type === "attack" && event.attacker === game.boss.id);
+  const told = result.events.find((event) => event.type === "boss-intent");
+  assert.equal(bossAttacks[0].card, told.card, "the telegraphed Attack is the one that comes");
+});
+
+test("countering a telegraphed Attack damages or exposes the Boss", () => {
+  const encounter = structuredClone(finale);
+  encounter.phases[0].intents[0].counter = { selfDamage: 2, exposeDefense: 1 };
+  const game = newGame({ seed: 9, encounters: [encounter, encounter, encounter] });
+  const telegraphed = game.encounterState.telegraphed;
+  game.encounterState.active = telegraphed; game.encounterState.telegraphed = null;
+  const hp = game.boss.hp;
+  game.onBossAttackBlocked(game.humans()[0], { damage: 0 }, telegraphed.card);
+  assert.equal(game.boss.hp, hp - 2);
+  assert.ok(game.boss.statuses.some((status) => status.action === "modifyDefense" && status.amount === -1));
+  assert.equal(game.events.findLast((event) => event.type === "boss-countered").selfDamage, 2);
+});
+
+test("an encounter naming a Boss card that does not run in the Second Printing is refused", () => {
+  const blocked = read("coverage.json").cards.find((card) => card.type === "Boss Attack" && card.status === "blocked").catalogId;
+  const encounter = { ...structuredClone(finale), arsenal: { universal: [blocked] } };
+  assert.ok(validateEncounter(encounter, data.byId).some((error) => error.includes(blocked)));
+  assert.throws(() => newGame({ encounters: [encounter] }), /Boss encounter/);
+});
+
+// ---- Boss Guard ----
+const guardIn = (zone, reduction) => fixture.defenses.find((id) => data.byId.get(id).zone === zone && data.byId.get(id).stats["Reduce damage"] === String(reduction));
+
+test("Boss Guard reduces a matching Attack after the comparison and before Barrier, then is discarded", () => {
+  const game = withoutScenes(newGame({ seed: 10 }));
+  const boss = game.boss; const [player] = game.humans();
+  const guard = instance(game, guardIn("Mid", 3));
+  boss.guardCard = guard;
+  game.giveStatus(boss, "Barrier", 2);
+  const attack = starterAttack(game, player);
+  player.nextAttackPower = 12;
+  const hp = boss.hp;
+  const result = game.resolveAttack(player, boss, attack, { zone: "Mid" });
+  const raw = result.attack - result.block;
+  assert.ok(raw > 5, "the strike is big enough to pass the Guard and the Barrier");
+  assert.equal(game.events.findLast((event) => event.type === "damage-reduced").amount, 3);
+  assert.equal(game.statusStacks(boss, "Barrier"), 0, "Barrier absorbs what the Guard left");
+  assert.equal(hp - boss.hp, raw - 3 - 2);
+  assert.equal(boss.guardCard, null);
+  assert.ok(boss.discard.includes(guard));
+});
+
+test("an Attack in another zone leaves Boss Guard in place, untouched", () => {
+  const game = withoutScenes(newGame({ seed: 11 }));
+  const boss = game.boss; const [player] = game.humans();
+  const guard = instance(game, guardIn("High", 2));
+  boss.guardCard = guard;
+  game.resolveAttack(player, boss, starterAttack(game, player), { zone: "Low" });
+  assert.equal(boss.guardCard, guard);
+  assert.ok(!game.events.some((event) => event.type === "damage-reduced"));
+});
+
+test("one Attack's strikes share its Boss Guard budget", () => {
+  const game = withoutScenes(newGame({ seed: 12 }));
+  const boss = game.boss; const [player] = game.humans();
+  boss.guardCard = instance(game, guardIn("Low", 3));
+  const attack = starterAttack(game, player);
+  assert.equal(game.armBossGuard(attack, "Low"), boss.guardCard);
+  assert.equal(game.trainingDamage(player, boss, attack, 2), 0, "the first strike spends 2 of 3");
+  assert.equal(game.trainingDamage(player, boss, attack, 2), 1, "the next strike of that Attack has 1 left");
+  assert.equal(game.trainingDamage(player, boss, starterAttack(game, player), 2), 2, "another Attack is not reduced");
+});
+
+test("a revealed Boss Defense replaces the old Guard, and the Profile hears the placement", () => {
+  const game = withoutScenes(newGame({ seed: 13 }));
+  const boss = game.boss;
+  const heard = [];
+  const hears = game.profileHears.bind(game);
+  game.profileHears = (trigger, ctx) => { heard.push(ctx.bossEvent); hears(trigger, ctx); };
+  const [first, second] = [guardIn("High", 2), guardIn("Mid", 2)].map((id) => instance(game, id));
+  const attack = instance(game, fixture.attacks[0]);
+  boss.guardCard = first; boss.deck = [attack, second];
+  assert.equal(game.revealUntilAttack(game.humans()[0]), attack);
+  assert.equal(boss.guardCard, second);
+  assert.ok(boss.discard.includes(first));
+  assert.ok(heard.includes("bossGuardPlaced"));
+});
+
+// ---- Techniques, Boss Attacks and the Profile ----
+test("a revealed Technique runs its program with the Boss as actor and the planned target as opponent, then is discarded", () => {
+  const game = withoutScenes(newGame({ seed: 14 }));
+  const boss = game.boss; const [player] = game.humans();
+  const [heal, cut] = fixture.techniques.map((id) => instance(game, id));
+  const attack = instance(game, fixture.attacks[0]);
+  boss.hp = boss.maxHp - 5;
+  boss.deck = [attack, cut, heal];
+  assert.equal(game.revealUntilAttack(player), attack);
+  assert.equal(boss.hp, boss.maxHp - 3, "the Boss heals itself");
+  assert.equal(game.statusStacks(player, "Paper Cut"), 1, "the target gets the status");
+  assert.ok(boss.discard.includes(heal) && boss.discard.includes(cut));
+  assert.equal(game.events.filter((event) => event.type === "boss-technique").length, 2);
+});
+
+test("a Boss Attack goes through the Second Printing strike pipeline and runs its own program", () => {
+  const fan = real.cards.find((card) => card.subtype === "Boss Attack");
+  const strike = (catalogId) => {
+    const game = withoutScenes(newGame({ seed: 15, bossProfiles: [fixture.profiles[1]] }));
+    const attack = instance(game, catalogId); game.boss.hand.push(attack);
+    return game.resolveAttack(game.boss, game.humans()[0], attack, { zone: "High" });
+  };
+  const plain = fixture.attacks.find((id) => data.byId.get(id).stats["Attack Power"] === fan.stats["Attack Power"]);
+  // The running Boss Attack prints "If no Defense card is played, this strike gets -1 Power".
+  assert.equal(strike(fan.catalogId).attack, strike(plain).attack - 1);
+});
+
+test("the Profile's Boss Rule joins the Boss's own strikes and hears the table's strikes", () => {
+  const [foreman, auditor] = fixture.profiles;
+  const strike = (profile) => {
+    const game = withoutScenes(newGame({ seed: 16, bossProfiles: [profile] }));
+    const attack = instance(game, fixture.attacks[0]); game.boss.hand.push(attack);
+    return game.resolveAttack(game.boss, game.humans()[0], attack, { zone: "High" }).attack - game.boss.atk;
+  };
+  assert.equal(strike(foreman), strike(auditor) + 1, "a passive +1 Power on the Boss's Attacks (beyond its ATK)");
+  const game = withoutScenes(newGame({ seed: 16, bossProfiles: [auditor] }));
+  const [player] = game.humans();
+  game.boss.hp -= 4; game.boss.def = 20;
+  const hp = game.boss.hp;
+  const result = game.resolveAttack(player, game.boss, starterAttack(game, player), { zone: "Mid" });
+  assert.equal(result.damage, 0, "the Boss's DEF stops the Attack");
+  assert.equal(game.boss.hp, hp + 1, "onBlock: the Profile heals the Boss after a strike deals no HP");
+});
+
+// ---- Seat plumbing ----
+test("statuses can land on the Boss; the Boss gains no Momentum, no Combo draft, no Breakthrough and no XP", () => {
+  const game = newGame({ seed: 17 });
+  const boss = game.boss;
+  for (const [status, amount] of [["Ink Blot", 1], ["Crumpled", 1], ["Rush Order", 1], ["Barrier", 1]]) assert.ok(game.giveStatus(boss, status, amount), status);
+  assert.equal(game.gainMomentum(boss, 3, "test"), 0);
+  const result = game.run({ policy: baselinePolicy, maxSteps: 100000 });
+  assert.notEqual(result.winner, null);
+  assert.deepEqual(result.invariantFailures ?? [], []);
+  assert.equal(boss.xp, 0);
+  assert.equal(boss.hand.length, 0, "the Boss never draws");
+  for (const type of ["momentum", "combo-draft", "combo-breakthrough", "combo-learned"]) assert.ok(!result.events.some((event) => event.type === type && event.player === boss.id), type);
+  assert.ok(result.events.some((event) => event.type === "status" && event.player === boss.id), "the Boss's statuses are reported");
+});

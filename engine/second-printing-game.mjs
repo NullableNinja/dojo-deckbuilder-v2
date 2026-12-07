@@ -38,6 +38,13 @@ const COMBO_SLOT = "Learned Combo Slot";
 /** The moments a Learned Combo's riders on the Attack it plays answer. */
 const RIDER_TRIGGERS = new Set(["onAttackDeclared", "onHit", "afterResolve"]);
 const TECHNIQUES = new Set(["Attack", "Defense", "Kata"]);
+/** Boss pieces: dealt to the Boss host's pool (engine/second-printing-boss.mjs) by deck, never to the Market. */
+const BOSS_ATTACK = "Boss Attack";
+const BOSS_DECKS = { [BOSS_ATTACK]: "Boss Arsenal Deck", "Boss Defense": "Boss Arsenal Deck", "Boss Technique": "Boss Arsenal Deck", "Boss Profile": "Boss Profile Deck", "Boss Stage": "Boss Materials" };
+/** Cards whose program answers the moments of the strike they make: Techniques, and the Attacks a Boss reveals. */
+const STRIKING = new Set([...TECHNIQUES, BOSS_ATTACK]);
+/** Printed values the Boss host reads: a Profile's stats and a Boss Defense's Guard. */
+const BOSS_STATS = { "Boss Profile": ["ATK", "DEF", "Speed"], "Boss Defense": ["Guard", "Reduce damage"] };
 const QUALITY = { Flimsy: "Flimsy", "Office Grade": "OfficeGrade", OfficeGrade: "OfficeGrade", Reinforced: "Reinforced", Industrial: "Industrial" };
 const ZONES = ["High", "Mid", "Low"];
 const clone = (value) => structuredClone(value);
@@ -51,10 +58,11 @@ function engineCard(card) {
   if (card.stats?.Slot !== undefined) stats.Slot = String(card.stats.Slot);
   // A Learned Combo's printed Momentum cost (its MOMENTUM rail).
   if (card.subtype === LEARNED_COMBO && card.stats?.Momentum !== undefined) stats.Momentum = String(card.stats.Momentum);
+  for (const name of BOSS_STATS[card.subtype] ?? []) if (card.stats?.[name] !== undefined) stats[name] = String(card.stats[name]);
   const zone = String(card.zone ?? "Any").split(/\s*[/,]\s*/).filter(Boolean).join(", ");
   return {
     catalogId: card.catalogId, id: card.id, name: card.name, cardType: card.cardType, subtype: card.subtype, designType: card.designType,
-    deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : card.subtype === LOCATION ? "Location Deck" : card.subtype === LEARNED_COMBO ? COMBO_SLOT : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
+    deck: cardDeck(card), fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
     // The price a house rule sets instead (a Weapon's or Armor's Wear price under Durability; engine/table-options.mjs).
     ...(card.fpCostByHouseRule ? { fpCostByHouseRule: { ...card.fpCostByHouseRule } } : {}),
     // What an opening pack (the Care Package house rule) draws by: Common, Rare (engine/opening-pack.mjs).
@@ -65,6 +73,17 @@ function engineCard(card) {
     rail: card.rail ?? [], triggerLabel: card.triggerLabel ?? null, limitLabel: card.limitLabel ?? null, art: card.art ?? null,
   };
 }
+
+/** The deck a dealt card belongs to: the Market's two decks, the Location deck, a Combo slot or a Boss pool. */
+function cardDeck(card) {
+  if (TECHNIQUES.has(card.subtype)) return "Technique Deck";
+  if (card.subtype === LOCATION) return "Location Deck";
+  if (card.subtype === LEARNED_COMBO) return COMBO_SLOT;
+  return BOSS_DECKS[card.subtype] ?? "Item Deck";
+}
+
+/** Cards dealt when their whole program runs: the Market's, the Location deck's, Learned Combos and the Boss pieces. */
+const isDealt = (card) => MARKET_SUBTYPES.has(card.subtype) || card.subtype === LOCATION || card.subtype === LEARNED_COMBO || card.subtype in BOSS_DECKS;
 
 /**
  * The Second Printing's Hand rule: Equipment whose printed Slot is "1 Hand" or "2 Hands" (glossary: Slot) occupies
@@ -92,7 +111,7 @@ export function createSecondPrintingData(base, pack) {
     if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
     const program = pack.programs[card.catalogId];
     const reasons = program ? inspectCardProgram(card, program) : ["no effect program"];
-    const runs = !reasons.length && (MARKET_SUBTYPES.has(card.subtype) || card.subtype === LOCATION || card.subtype === LEARNED_COMBO);
+    const runs = !reasons.length && isDealt(card);
     support.push({ catalogId: card.catalogId, name: card.name, type: card.designType, runs, reasons: runs || reasons.length ? reasons : [`not dealt yet: ${card.designType}`] });
     if (!runs) continue;
     programs.set(card.catalogId, clone(program));
@@ -154,8 +173,12 @@ export class SecondPrintingGame extends Game {
     const hasLocations = data.cards.some((card) => card.cardType === LOCATION);
     super(data, { ...config, table: { ...(config.table ?? {}), locations: hasLocations ? config.table?.locations : false } });
     this.sp();
-    // What the mat reads to draw a fighter's statuses (never cloned or saved: it is derived from the ledger).
-    for (const player of this.players) Object.defineProperty(player, "arena", { enumerable: false, configurable: true, get: () => ({ effects: statusesOf(this.sp().ledger, player.id).map((token) => ({ id: MAT_ID[token.name], name: token.name, stacks: token.stacks, turns: null })), armed: null, reimburse: false, lastZone: null }) });
+    for (const player of this.players) this.showStatusesOnMat(player);
+  }
+
+  /** What the mat reads to draw a fighter's statuses (never cloned or saved: it is derived from the ledger). */
+  showStatusesOnMat(player) {
+    Object.defineProperty(player, "arena", { enumerable: false, configurable: true, get: () => ({ effects: statusesOf(this.sp().ledger, player.id).map((token) => ({ id: MAT_ID[token.name], name: token.name, stacks: token.stacks, turns: null })), armed: null, reimburse: false, lastZone: null }) });
   }
 
   /** The mat draws statuses for games that carry them. */
@@ -220,7 +243,7 @@ export class SecondPrintingGame extends Game {
   attackPowerAfterDefense(attacker, card) {
     const attack = this.sp().attack;
     const program = this.program(card);
-    if (!attack || attack.cardId !== card?.instanceId || !TECHNIQUES.has(card.subtype) || !program?.some((op) => op.trigger === "onDefenseDeclared")) return 0;
+    if (!attack || attack.cardId !== card?.instanceId || !STRIKING.has(card.subtype) || !program?.some((op) => op.trigger === "onDefenseDeclared")) return 0;
     const ctx = { player: attacker, opponent: this.players[attack.defenderId], sourceCard: card, attackCard: card, defenseCard: attack.defenseCard, role: "attacker" };
     const outcome = runTrigger(this.runFor(attacker, card, "onDefenseDeclared", ctx), program, "onDefenseDeclared");
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
@@ -229,7 +252,9 @@ export class SecondPrintingGame extends Game {
   trainingDamage(attacker, defender, card, damage) {
     // "Cap this strike's damage at N before Barrier" (after its vulnerability bonuses).
     const cap = Math.min(this.sp().strikeCap, this.sp().strikeMods[this.sp().attack?.cardId]?.cap ?? Infinity);
-    const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, cap);
+    const budget = this.reductionBeforeBarrier(defender, card);
+    const result = strikeDamage(this.sp().ledger, this.statusRules, defender.id, damage, cap, budget?.remaining ?? 0);
+    if (budget && result.reduced) { budget.remaining -= result.reduced; this.emit({ type: "damage-reduced", player: defender.id, amount: result.reduced, source: budget.sourceId ?? null }); }
     this.spEmit(result.events);
     if (this.sp().attack) { this.sp().attack.bonus += result.bonus; this.sp().attack.absorbed += result.absorbed; }
     if (this.sp().attack?.preventExact !== undefined && result.damage === this.sp().attack.preventExact) {
@@ -238,6 +263,10 @@ export class SecondPrintingGame extends Game {
     }
     return result.damage;
   }
+
+  /** A reduction budget that applies to this strike after its bonuses and cap, before Barrier ({ remaining, sourceId },
+   * spent as it is used), or null. None at an ordinary table; the Boss host's Boss Guard is one. */
+  reductionBeforeBarrier() { return null; }
 
   gainPrintedFocus(player, card) {
     const gained = super.gainPrintedFocus(player, card);
@@ -416,10 +445,13 @@ export class SecondPrintingGame extends Game {
     this.sp().declaredHand[attacker.id] = attacker.hand.filter((entry) => entry !== card).length;
     const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
     if (!offer && !reversal) this.takeRiders(attacker, card, zone);
-    if (!offer) this.sceneAttackDeclared(attacker, defender, card, zone, reversal);
+    if (!offer) this.attackDeclared(attacker, defender, card, zone, reversal);
     if (offer) return this.offerChoice({ kind: "sp-declare-use", playerId: attacker.id, prompt: `As you declare: use ${offer.name}?`, itemId: offer.instanceId, args: { defenderId: defender.id, cardId: card.instanceId, zone, strike }, options: [{ id: "use", label: `Use ${offer.name}` }, { id: "skip", label: "Not now" }] });
     return super.declareAttack(attacker, defender, card, zone, reversal, strike);
   }
+
+  /** The Attack is declared, before Reactions: what hears a declaration hears it now (the current Location). */
+  attackDeclared(attacker, defender, card, zone, reversal) { this.sceneAttackDeclared(attacker, defender, card, zone, reversal); }
 
   /** The riders the player set up for "your next Attack this Yell" are taken by this Attack (a different card), as declared. */
   takeRiders(attacker, card, zone) {
@@ -1095,7 +1127,7 @@ export class SecondPrintingGame extends Game {
 
   /** Which program triggers a core trigger runs for this card. */
   programTriggers(card, trigger, context) {
-    if (attackPower(card) > 0 && TECHNIQUES.has(card.subtype)) {
+    if (attackPower(card) > 0 && STRIKING.has(card.subtype)) {
       if (trigger === "onAttackDeclared") return ["onPlay", "onAttackDeclared"];
       if (trigger === "afterResolve") return context.damage === 0 && (context.defenseCard ?? this.sp().attack?.defenseCard) ? ["onBlock", "afterResolve"] : ["afterResolve"];
       if (trigger === "onBlock") return [];

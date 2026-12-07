@@ -7,19 +7,10 @@ import { BossBlitzGame } from "../engine/boss-blitz.mjs";
 import { createModeGame } from "../engine/game-factory.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 import { phaseFor, validateEncounter } from "../engine/boss-encounter.mjs";
+import { bossEncounterFixture } from "./fixtures/boss-encounter-fixture.mjs";
 
 const data = await loadGameData();
-const arsenal = (subtype, zone) => data.cards.filter((card) => card.subtype === subtype && (!zone || card.zone === zone)).map((card) => card.catalogId);
-const attacks = arsenal("Boss Attack");
-const FIXTURE = {
-  id: "test-encounter",
-  title: "Test encounter",
-  arsenal: { universal: attacks.slice(0, 6), campaign: arsenal("Boss Defense").slice(0, 3).concat(arsenal("Boss Technique").slice(0, 3)), personal: attacks.slice(6, 14), legendary: attacks.slice(14, 16) },
-  phases: [
-    { id: "opening", name: "Unscheduled Maintenance", intents: [{ id: "sweep", name: "Low sweep", telegraph: "Eyes on your ankles.", zone: "Low", counter: { selfDamage: 2 } }, { id: "jab", name: "Measured jab", telegraph: "Squares up, patient.", zone: "Mid" }] },
-    { id: "serious", name: "Everything Is a Weapon", at: { hpFractionAtMost: 0.5 }, attackBonus: 1, attacksPerTurn: 2, arsenalAdd: attacks.slice(16, 18), intents: [{ id: "overhead", name: "Overhead", telegraph: "Winds up high.", zone: "High", power: 2, target: "highestHp", counter: { exposeDefense: 2 } }] },
-  ],
-};
+const FIXTURE = bossEncounterFixture(data);
 
 test("an encounter is validated strictly: unknown fields, zones, cards and thresholds are refused", () => {
   assert.deepEqual(validateEncounter(FIXTURE, data.byId), []);

@@ -6,6 +6,8 @@ import { BossBlitzGame } from "../engine/boss-blitz.mjs";
 import { createModeGame } from "../engine/game-factory.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
+import { createHash } from "node:crypto";
+import { bossEncounterFixture } from "./fixtures/boss-encounter-fixture.mjs";
 
 const data = await loadGameData();
 const drama = data.definition.modes.find((mode) => mode.id === "dojo-drama");
@@ -191,4 +193,33 @@ test("a saved single-stage game replays exactly", () => {
     assert.ok(original.boss.stagesCleared <= 1);
     assert.ok(replayMatches(original, replayGame(data, original)));
   }
+});
+
+// ---- The First Printing does not move (docs/second-printing-bosses-plan.md, step 1a) ----
+// A digest of seeded Boss Blitz games, as `npm run engine:fingerprint` hashes Quick Duel: every result field but the
+// final state. Recorded before the boss host was split from the First Printing rules; any change to how a First
+// Printing boss fight plays (a rule, an RNG call, an event) moves it.
+const FIRST_PRINTING_BOSS_DIGEST = "74ea50f6f4a1f9fd1e55b017";
+
+function bossBlitzDigest() {
+  const rival = data.cards.filter((card) => card.subtype === "Boss Profile" && /Stage Fit:[^.]*\bRival\b/i.test(card.rulesText ?? ""));
+  const encounter = bossEncounterFixture(data);
+  const tables = [
+    ...[1, 2, 3, 4, 5, 6].map((seed) => ({ seed })),
+    ...[1, 2, 3, 4].map((seed) => ({ seed, players: 2 })),
+    ...[7, 8].map((seed) => ({ seed, stagePlan: ["mini-boss"] })),
+    ...[9, 10].map((seed) => ({ seed, stagePlan: ["rival"], bossProfiles: [rival.at(-1).catalogId] })),
+    ...[11, 12].map((seed) => ({ seed, encounters: [encounter, encounter, encounter] })),
+    { seed: 13, players: 2, encounters: [encounter, encounter, encounter] },
+  ];
+  const all = createHash("sha256");
+  for (const table of tables) {
+    const { state, ...rest } = createModeGame(data, { ...table, mode: "dojo-drama" }).run({ policy: baselinePolicy, maxSteps: 80000 });
+    all.update(createHash("sha256").update(JSON.stringify(rest)).digest("hex"));
+  }
+  return all.digest("hex").slice(0, 24);
+}
+
+test("seeded First Printing Boss Blitz games play move for move as recorded (solo, co-op, stage plans, chosen Profiles, encounters)", () => {
+  assert.equal(bossBlitzDigest(), FIRST_PRINTING_BOSS_DIGEST);
 });

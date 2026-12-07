@@ -4,8 +4,13 @@ The engine side of personal Boss encounters (owner decision 159). Authors of Bos
 this shape; the engine runs it without new code per Boss and never branches on a Boss's name or ID. A Boss Blitz stage
 without an encounter plays exactly as before, so nothing changes until an encounter is approved and wired to a stage.
 
-Code: `engine/boss-encounter.mjs` (validation and helpers) and the hooks in `engine/boss-blitz.mjs`.
-Tests: `tests/boss-encounter.test.mjs` (the fixture there uses existing Arsenal cards and is not a shipped Boss).
+Code: `engine/boss-encounter.mjs` (validation and helpers) and the hooks in the shared Boss seat, `engine/boss-seat.mjs`,
+which both printings use (`engine/boss-blitz.mjs` for the First Printing, `engine/second-printing-boss.mjs` for the
+Second). An encounter's Arsenal ids are checked against the printing the fight deals, so an id that does not run in the
+Second Printing is refused there.
+Tests: `tests/boss-encounter.test.mjs` (the fixture, `tests/fixtures/boss-encounter-fixture.mjs`, uses existing Arsenal
+cards and is not a shipped Boss) and `tests/second-printing-bosses.test.mjs` (the story finale's encounter on the Second
+Printing).
 
 ## Shape
 

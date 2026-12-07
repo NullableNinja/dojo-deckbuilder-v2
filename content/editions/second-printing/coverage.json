@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 481,
-    "blocked": 113,
+    "runs": 484,
+    "blocked": 110,
     "unprogrammed": 11,
     "locked": 41
   },
@@ -37,8 +37,8 @@
     },
     "Boss Stage": {
       "total": 3,
-      "runs": 0,
-      "blocked": 3,
+      "runs": 3,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -133,14 +133,6 @@
       "cardsBlocked": 10
     },
     {
-      "piece": "procedure coreBossGuardDamageReduction",
-      "cardsBlocked": 6
-    },
-    {
-      "piece": "procedure resumeScenarioArsenalReveal",
-      "cardsBlocked": 6
-    },
-    {
       "piece": "native effect core.moveCard",
       "cardsBlocked": 6
     },
@@ -190,10 +182,6 @@
     },
     {
       "piece": "condition eventTargetIsSourceBoss",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "procedure retainedCoreBossStage",
       "cardsBlocked": 3
     },
     {
@@ -287,66 +275,88 @@
     {
       "piece": "exhaustSource option bind, mandatoryPayment, ignorePassiveStats, naturalWear",
       "cardsBlocked": 2
+    },
+    {
+      "piece": "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "choice operation select from equipped",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "combo window Own Ascend, between completely resolved purchases",
+      "cardsBlocked": 2
     }
   ],
   "unlockOrder": [
     {
-      "piece": "procedure retainedCoreBossStage",
+      "piece": "resolver ultimate.v3.playHandAttack",
       "finishes": 3,
       "runnableAfter": 3
     },
     {
-      "piece": "resolver ultimate.v3.playHandAttack",
-      "finishes": 3,
-      "runnableAfter": 6
-    },
-    {
       "piece": "condition recordedTargetConscious",
       "finishes": 2,
-      "runnableAfter": 8
+      "runnableAfter": 5
     },
     {
       "piece": "condition targetControllerHandSizeAtDeclaration",
       "finishes": 1,
-      "runnableAfter": 9
+      "runnableAfter": 6
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 10
+      "runnableAfter": 7
     },
     {
       "piece": "condition targetTempoUsed",
       "finishes": 1,
-      "runnableAfter": 11
+      "runnableAfter": 8
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 12
+      "runnableAfter": 9
     },
     {
       "piece": "condition targetControllerInitiateBegunThisRound",
       "finishes": 1,
-      "runnableAfter": 13
+      "runnableAfter": 10
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 14
+      "runnableAfter": 11
     },
     {
       "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
       "finishes": 1,
-      "runnableAfter": 15
+      "runnableAfter": 12
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 16
+      "runnableAfter": 13
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
+      "finishes": 1,
+      "runnableAfter": 14
+    },
+    {
+      "piece": "procedure markEachPlayerNextAttackAgainstBoss",
+      "finishes": 1,
+      "runnableAfter": 15
+    },
+    {
+      "piece": "procedure removeBarrierFromEachActivePlayerFighter",
+      "finishes": 1,
+      "runnableAfter": 16
+    },
+    {
+      "piece": "procedure twoSidedInspectionScreen",
       "finishes": 1,
       "runnableAfter": 17
     },
@@ -3539,8 +3549,7 @@
       "status": "blocked",
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
-        "procedure armNextBossAttackPower",
-        "procedure coreBossGuardDamageReduction"
+        "procedure armNextBossAttackPower"
       ],
       "needs": {
         "triggers": [
@@ -3568,8 +3577,7 @@
       "blockers": [
         "condition sourceIsFaceUpBossGuard",
         "modifyAttackPower option duration",
-        "modifyAttackPower strike each",
-        "procedure coreBossGuardDamageReduction"
+        "modifyAttackPower strike each"
       ],
       "needs": {
         "triggers": [
@@ -3598,8 +3606,7 @@
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
         "loseHP option targetFighter, oncePerWholeAttack",
-        "native effect combat.dealDamage",
-        "procedure coreBossGuardDamageReduction"
+        "native effect combat.dealDamage"
       ],
       "needs": {
         "triggers": [
@@ -3628,8 +3635,7 @@
       "status": "blocked",
       "blockers": [
         "condition sourceIsMatchingBossGuardForEventAttack",
-        "modifyAttackPower option eventAttack",
-        "procedure coreBossGuardDamageReduction"
+        "modifyAttackPower option eventAttack"
       ],
       "needs": {
         "triggers": [
@@ -3659,7 +3665,6 @@
       "status": "blocked",
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
-        "procedure coreBossGuardDamageReduction",
         "removeStatus option targetFighter, oncePerWholeAttack"
       ],
       "needs": {
@@ -3691,8 +3696,7 @@
       "status": "blocked",
       "blockers": [
         "condition sourceReplacedAsFaceUpBossGuardByNewBossDefense",
-        "heal option cap",
-        "procedure coreBossGuardDamageReduction"
+        "heal option cap"
       ],
       "needs": {
         "triggers": [
@@ -4039,10 +4043,8 @@
       "catalogId": "DDB-BST-CORE-001",
       "name": "Final Boss",
       "type": "Boss Stage",
-      "status": "blocked",
-      "blockers": [
-        "procedure retainedCoreBossStage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -4062,10 +4064,8 @@
       "catalogId": "DDB-BST-CORE-002",
       "name": "Mini-Boss",
       "type": "Boss Stage",
-      "status": "blocked",
-      "blockers": [
-        "procedure retainedCoreBossStage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -4085,10 +4085,8 @@
       "catalogId": "DDB-BST-CORE-003",
       "name": "Rival",
       "type": "Boss Stage",
-      "status": "blocked",
-      "blockers": [
-        "procedure retainedCoreBossStage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -4111,8 +4109,7 @@
       "status": "blocked",
       "blockers": [
         "condition soloFinalBossEnragedAtReveal",
-        "procedure armNextBossAttackPower",
-        "procedure resumeScenarioArsenalReveal"
+        "procedure armNextBossAttackPower"
       ],
       "needs": {
         "triggers": [
@@ -4140,8 +4137,7 @@
       "blockers": [
         "condition hasFaceUpBossGuard",
         "heal option cap",
-        "procedure discardFaceUpBossGuard",
-        "procedure resumeScenarioArsenalReveal"
+        "procedure discardFaceUpBossGuard"
       ],
       "needs": {
         "triggers": [
@@ -4168,8 +4164,7 @@
       "type": "Boss Technique",
       "status": "blocked",
       "blockers": [
-        "procedure markEachPlayerNextAttackAgainstBoss",
-        "procedure resumeScenarioArsenalReveal"
+        "procedure markEachPlayerNextAttackAgainstBoss"
       ],
       "needs": {
         "triggers": [
@@ -4193,8 +4188,7 @@
       "type": "Boss Technique",
       "status": "blocked",
       "blockers": [
-        "procedure removeBarrierFromEachActivePlayerFighter",
-        "procedure resumeScenarioArsenalReveal"
+        "procedure removeBarrierFromEachActivePlayerFighter"
       ],
       "needs": {
         "triggers": [
@@ -4218,7 +4212,6 @@
       "type": "Boss Technique",
       "status": "blocked",
       "blockers": [
-        "procedure resumeScenarioArsenalReveal",
         "procedure twoSidedInspectionScreen"
       ],
       "needs": {
@@ -4246,7 +4239,6 @@
         "bottomDeck option sourceZone, destination, cardInstance, noShuffle, countsAsReplacement, nativeEffect",
         "condition hasFaceUpBossGuard",
         "native effect core.moveCard",
-        "procedure resumeScenarioArsenalReveal",
         "procedure returnRouteBossAttackPower"
       ],
       "needs": {

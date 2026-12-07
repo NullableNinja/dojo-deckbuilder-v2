@@ -16,6 +16,7 @@ export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
 import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
+import { BOSS_PROCEDURES } from "./boss-procedures.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -69,10 +70,12 @@ const SCENE_CHOICES = {
   claimZoneMarker: (op) => !only(op.options, ["kind", "key"]).length && op.target === "source" && typeof op.options.key === "string",
   sceneSpeed: (op) => !only(op.options, ["kind", "amount"]).length && Number.isInteger(op.options.amount) && (op.target ?? "self") === "self",
 };
-// Procedures the interpreter runs, each in exactly the shape the cards print.
+// Procedures the interpreter runs, each in exactly the shape the cards print (a fixed set of options, or a check of the
+// whole operation). The Boss host's procedures are performed by the host; for them the interpreter runs nothing.
 const PROCEDURES = {
   // "You cannot make a Reversal from this Block": the defender forgoes this Block's Reversal window only.
   forgoNormalReversalFromThisBlock: { automatic: true, descriptiveOnly: true, doesNotSpendUnusedAllowanceForLaterBlocks: true },
+  ...BOSS_PROCEDURES,
 };
 /** The labelled options of a choice, plain or wrapped; null when the choice is some other kind. */
 const labelledOptions = (op) => Array.isArray(op.options) ? op.options : Array.isArray(op.options?.options) ? op.options.options : null;
@@ -978,8 +981,9 @@ const ACTION_RULES = {
     const options = op.options ?? {};
     if (options.procedure) {
       const shape = PROCEDURES[options.procedure];
-      const exact = shape && Object.keys(options).length === Object.keys(shape).length + 1 && Object.entries(shape).every(([key, value]) => options[key] === value) && !op.then && !op.else && !op.conditions?.length;
-      if (!exact) reasons.push(`procedure ${options.procedure}`);
+      const plain = !op.then && !op.else && !op.conditions?.length;
+      const exact = typeof shape === "function" ? shape(op) : shape && Object.keys(options).length === Object.keys(shape).length + 1 && Object.entries(shape).every(([key, value]) => options[key] === value);
+      if (!plain || !exact) reasons.push(`procedure ${options.procedure}`);
       return;
     }
     if (options.resolver) { reasons.push(`resolver ${options.resolver}`); return; }

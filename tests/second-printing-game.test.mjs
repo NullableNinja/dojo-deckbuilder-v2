@@ -59,9 +59,10 @@ const starterAttackInto = (defense) => { const zones = String(defense.zone ?? "A
 test("only cards whose whole program runs are dealt; fighters and the starter deck stay canonical", () => {
   const currentData = createSecondPrintingData(base, currentPack);
   const coverage = read("coverage.json");
-  // The canonical starter deck stays: a redesigned starter can run without being dealt.
+  // The canonical starter deck stays: a redesigned starter can run without being dealt. Boss pieces that run are dealt
+  // to the Boss pools (engine/second-printing-boss.mjs), never to the Market.
   const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo"].includes(card.type)).map((card) => card.catalogId).sort();
+  const runs = coverage.cards.filter((card) => card.status === "runs" && !starters.has(card.catalogId) && ["Attack", "Defense", "Kata", "Consumable", "Weapon", "Armor", "Gear", "Reaction Item", "Location", "Learned Combo", "Boss Attack", "Boss Defense", "Boss Technique", "Boss Profile", "Boss Stage"].includes(card.type)).map((card) => card.catalogId).sort();
   assert.deepEqual([...currentData.secondPrinting.programs.keys()].sort(), runs);
   assert.ok(currentData.cards.some((card) => card.cardType === "Character"));
   assert.ok(base.definition.starterDeck.every((entry) => currentData.byId.has(entry.catalogId)));
