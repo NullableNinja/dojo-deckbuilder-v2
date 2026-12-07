@@ -4,7 +4,8 @@
 // and all 41 campaigns as a grid with filters and a search. A card opens that campaign in a sheet with the shared
 // chapter list (app/campaign-panel.tsx); on phones the sheet swipes left/right between campaigns (app/page-tabs.tsx).
 // Presentation and navigation only: chapters still launch as Quick Duels through app/story-runner.tsx.
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { lazyWithRetry } from "./lazy-with-retry";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { fighterIllustrationUrl } from "./card-art";
 import { CampaignPanel } from "./campaign-panel";
@@ -19,7 +20,7 @@ import { ChapterLauncher } from "./story-runner";
 import "./campaigns.css";
 
 // Story Mode is its own chunk: its data and run module load only when it is opened (#campaigns/story).
-const StoryModePage = lazy(() => import("./story-mode-page"));
+const StoryModePage = lazyWithRetry(() => import("./story-mode-page"));
 
 const portraitOf = (entry: CampaignSummary) => fighterIllustrationUrl({ name: entry.name, catalogId: entry.fighterId });
 

@@ -671,3 +671,15 @@ test("the run modules name no fighter, card or boss and never file a chapter", (
     assert.ok(!/DDB-(CHR|BPR|ATK|WPN)-CORE-\d{3}/.test(source), `${file}: no fighter, card or boss named in code`);
   }
 });
+
+test("a won bout whose verdict never ran is filed from the mat's note on the next visit, once", () => {
+  const facts = factsFrom([...actsBefore("I"), ...chaptersOf("DDB-CHR-CORE-001")]);
+  const { run, key, attempt } = atBout("elite", facts, { hp: 20 }); // a Senior Carbon, like the reported Carbon of Coach Karen
+  const notes = new Map([[key, { winner: 0, human: 0, seats: [{ hp: 12 }, { hp: 0 }] }]]);
+  const filed = sm.fileNotedBout(run, sm.emptyStory(), facts, (k) => notes.get(k) ?? null);
+  assert.notEqual(filed.run, run, "the noted win is filed");
+  assert.ok(filed.run.bouts.some((bout) => bout.key === key && bout.won && bout.attempt === attempt));
+  assert.notEqual(filed.run.pending?.kind, "bout", "the board moves on instead of asking for the same bout again");
+  assert.equal(sm.fileNotedBout(filed.run, filed.story, facts, (k) => notes.get(k) ?? null).run, filed.run, "filed once");
+  assert.equal(sm.fileNotedBout(run, sm.emptyStory(), facts, () => null).run, run, "no note, no change");
+});

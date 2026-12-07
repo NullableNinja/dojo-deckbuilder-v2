@@ -1,0 +1,43 @@
+// The result of a finished special match, written by the mat the moment it settles, before any verdict that loads on
+// demand runs. A mode whose verdict could not run (a deploy replaced its file mid-match, the page was closed) files the
+// result from here on its next visit, so a won bout is never lost. Tiny and framework-free: the mat imports it.
+
+/** What a verdict needs to read a finished seat: HP, and for a Boss Blitz bout the boss flag and the roster. */
+export type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
+export type FinishedBout = { kind: string; id: string; winner: number | null; human: number; seats: FinishedSeat[] };
+
+const KEY = "dojo-deckbuilder-v2:finished-bouts-v1";
+const KEEP = 20;
+
+function storage(): Storage | null {
+  try { return typeof window === "undefined" ? null : window.localStorage; } catch { return null; }
+}
+
+const isBout = (value: unknown): value is FinishedBout => Boolean(value) && typeof (value as FinishedBout).kind === "string"
+  && typeof (value as FinishedBout).id === "string" && Array.isArray((value as FinishedBout).seats);
+
+/** Every finished bout still remembered, oldest first. */
+export function readFinishedBouts(store: Storage | null = storage()): FinishedBout[] {
+  try {
+    const parsed = JSON.parse(store?.getItem(KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter(isBout) : [];
+  } catch { return []; }
+}
+
+/** Remember a finished bout (once per kind and id; the newest few are kept). */
+export function noteFinishedBout(bout: FinishedBout, store: Storage | null = storage()) {
+  const kept = readFinishedBouts(store).filter((entry) => entry.kind !== bout.kind || entry.id !== bout.id);
+  try { store?.setItem(KEY, JSON.stringify([...kept, bout].slice(-KEEP))); } catch { /* storage blocked: the verdict on screen still files it */ }
+}
+
+/** The finished bout of this kind and id, if the mat noted one. */
+export const finishedBout = (kind: string, id: string, store: Storage | null = storage()) =>
+  readFinishedBouts(store).find((entry) => entry.kind === kind && entry.id === id) ?? null;
+
+/** A finished game's seats, reduced to what a verdict reads. */
+export function finishedSeats(players: readonly FinishedSeat[]): FinishedSeat[] {
+  return players.map((seat) => ({
+    hp: seat.hp, ...(seat.isBoss ? { isBoss: true } : {}), ...(seat.activeIndex !== undefined ? { activeIndex: seat.activeIndex } : {}),
+    ...(seat.roster ? { roster: seat.roster.map((member) => ({ hp: member.hp, knockedOut: member.knockedOut })) } : {}),
+  }));
+}

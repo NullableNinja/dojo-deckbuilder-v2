@@ -1,6 +1,7 @@
 // Story Mode's bouts: who a bout is against, the Quick Duel or Boss Blitz launch for it (the run's kit as an engine
 // position, engine/positions.mjs), and filing its result into the run and the story. Pure and seeded; split out of
 // app/story-mode.ts, which re-exports it. No fighter, card or boss is named here.
+import type { FinishedSeat } from "./finished-bouts.ts";
 import type { Edition } from "./editions.ts";
 import { FIGHTERS, afterBout, cardName, equipmentFor, keyedRng, seatPosition, stepUp } from "./run-kit.ts";
 import { addUnique, findSpace, unique, witnessesAvailable } from "./story-board-gen.ts";
@@ -199,7 +200,6 @@ export function recordStoryBout(
 
 // ---------- Reading a finished bout ----------
 
-type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
 /**
  * What a finished bout means for the run: won or lost, and the run fighter's HP after it. A Boss Blitz bout is won when
  * the Boss is not the winner; the run fighter is roster slot 0, carried out at 1 HP when knocked out in a win.
@@ -213,6 +213,21 @@ export function storyBoutResult(game: { winner: number | null; players: Finished
   const standing = first ? !first.knockedOut : (seat?.hp ?? 0) > 0;
   const hp = !first || (seat?.activeIndex ?? 0) === 0 ? seat?.hp ?? 0 : first.hp ?? 1;
   return { won, hpAfter: standing && hp > 0 ? hp : won ? 1 : 0 };
+}
+
+/**
+ * File the pending bout from the mat's note when its verdict never ran (a deploy replaced the verdict's file mid-match,
+ * or the page closed first). `finished` looks up the noted result by bout key; recordStoryBout files each key once.
+ */
+export function fileNotedBout(
+  run: StoryRun, story: StoryProgress, facts: Facts, finished: (key: string) => { winner: number | null; human: number; seats: FinishedSeat[] } | null,
+): { run: StoryRun; story: StoryProgress } {
+  if (run.status !== "active" || run.pending?.kind !== "bout") return { run, story };
+  const key = boutKey(run, run.pending.spaceId, run.pending.attempt);
+  const noted = finished(key);
+  if (!noted) return { run, story };
+  const { won, hpAfter } = storyBoutResult({ winner: noted.winner, players: noted.seats }, noted.human);
+  return recordStoryBout(run, story, facts, { key, attempt: run.pending.attempt, won, hpAfter });
 }
 
 /** The attempt a bout key names (its last part), or -1 for a key that is not a Story Mode bout key. */

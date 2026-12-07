@@ -45,7 +45,7 @@ export {
   allSpaces, auditorLine, buildPage, condFacts, laneFights, laneRests, laneSpaces, spaceAt, tornPagePool, witnessesAvailable,
 } from "./story-board-gen.ts";
 export {
-  actEliteAt, attemptOfKey, boutKey, carbonEligible, cornerFor, eliteSetup, encounterSetup, opponentAt, recordStoryBout, storyBoutResult,
+  actEliteAt, attemptOfKey, boutKey, fileNotedBout, carbonEligible, cornerFor, eliteSetup, encounterSetup, opponentAt, recordStoryBout, storyBoutResult,
   witnessReady, type EliteSetup, type EncounterSetup,
 } from "./story-bouts.ts";
 export { cardAt, currentSpace, deskItemsAvailable, markSceneSeen, tornPageAt } from "./story-run-state.ts";

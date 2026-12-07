@@ -1,11 +1,13 @@
 // The verdict under a special match's result certificate, by event kind (app/match-events.ts names the kinds).
 // Each entry turns the finished match into its event's own receipt: the Daily Bout's score, a Case File's verdict,
 // a campaign chapter, a Story Mode board bout, a Corporate Ladder bout, the Quarterly Review's damage, a Job Board contract.
-import { lazy, Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { matchIdFor } from "./career";
 import { CaseVerdict } from "./case-verdict";
 import { DailyReceipt } from "./daily-bout-ui";
 import { ExamVerdict } from "./exam-verdict";
+import { finishedSeats, noteFinishedBout } from "./finished-bouts";
+import { lazyWithRetry } from "./lazy-with-retry";
 import type { EngineGame, SessionSetup } from "./engine-session";
 import { FieldTestVerdict } from "./field-test-verdict";
 import { JobVerdict } from "./job-verdict";
@@ -15,7 +17,7 @@ import { StoryVerdict } from "./story-runner";
 
 // Story Mode's verdict files the bout into its run, which needs the run module and its data: loaded only when a Story
 // Mode bout ends, so the mat's chunk stays light.
-const StoryModeVerdict = lazy(() => import("./story-mode-verdict"));
+const StoryModeVerdict = lazyWithRetry(() => import("./story-mode-verdict"));
 
 /** What a verdict knows: the finished game, its setup, the human seat and a stable id for this result. */
 type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string; held: boolean };
@@ -39,6 +41,9 @@ const NEEDS_NO_ID = new Set(["daily", "orientation"]);
  */
 export function EventVerdict({ game, setup, human, decisions, held = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean }) {
   const kind = setup.event?.kind;
+  const id = setup.event?.id ?? "";
+  // Noted before any verdict that loads on demand runs, so the result survives a failed load or a closed page.
+  useEffect(() => { if (kind && id) noteFinishedBout({ kind, id, winner: game.winner, human, seats: finishedSeats(game.players) }); }, [kind, id]); // eslint-disable-line react-hooks/exhaustive-deps
   const verdict = kind ? VERDICTS[kind] : undefined;
   if (!verdict || (!setup.event?.id && !NEEDS_NO_ID.has(kind!))) return null;
   return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id: setup.event?.id ?? "", held })}</>;

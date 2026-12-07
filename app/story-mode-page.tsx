@@ -25,10 +25,11 @@ import { readUserPreferences } from "./user-preferences";
 import { useStoryFacts } from "./story-facts";
 import {
   FINALE, actEndScenes, actOpener, actState, callWitness, claimsCleared, condFacts, currentAct, currentSpace, finaleRecordLine, finishPage,
-  fileRuling, hearingStage, markSceneSeen, newStoryRun, recordView, replayAct, restartFromCheckpoint, startPage, syncChapters, syncStory,
+  fileNotedBout, fileRuling, hearingStage, markSceneSeen, newStoryRun, recordView, replayAct, restartFromCheckpoint, startPage, syncChapters, syncStory,
   witnessCallState, type ActId, type Facts, type StoryProgress, type StoryRun, type StorySave,
 } from "./story-mode";
 import { useCommit } from "./story-commit";
+import { finishedBout } from "./finished-bouts";
 import { FighterPick } from "./story-fighter-pick";
 import { HearingView } from "./story-hearing";
 import { NightBookView } from "./story-night-book";
@@ -428,8 +429,11 @@ export default function StoryModePage({ act, view }: { act?: ActId; view?: Story
     commit((base) => {
       const page = base.run?.status === "active" ? base.run.page : null;
       const story = syncStory(base.story, facts, page);
-      const run = base.run ? syncChapters(base.run, facts) : null;
-      return story === base.story && run === base.run ? base : { ...base, story, run };
+      const synced = base.run ? syncChapters(base.run, facts) : null;
+      // A bout the mat finished but whose verdict never ran is filed now (app/finished-bouts.ts).
+      const noted = synced ? fileNotedBout(synced, story, facts, (key) => finishedBout("story-mode", key)) : { run: synced, story };
+      const run = noted.run;
+      return noted.story === base.story && run === base.run ? base : { ...base, story: noted.story, run };
     });
   }, [facts]); // eslint-disable-line react-hooks/exhaustive-deps
   const tabs = ACTS.map((entry) => ({ id: entry.id, label: `Act ${entry.id}`, hint: ACT_STATE_LABEL[actState(entry.id, save, facts)] }));
