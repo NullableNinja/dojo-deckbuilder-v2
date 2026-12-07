@@ -3395,6 +3395,20 @@
         }
       },
       {
+        "name": "Care Package",
+        "category": "Assist",
+        "summary": "Stuck on a tough bout? Open five Common cards, one of each type, and shuffle them into your deck for this bout only.",
+        "rule": "Before the bout, the player alone opens a Care Package: five Common Market cards from the table's printing, exactly one Attack, one Defense, one Armor, one Weapon and one Consumable, chosen with the match's seeded random draw. They are shuffled into the player's deck for this bout only and never join the collection or a Story Mode run deck. If a type has no Common in that printing, the lowest rarity that has one is used.",
+        "notes": "An assist, off by default. The match pays normally, but a Care Package win never counts as clean or flawless, and the match summary, the replay and the Incident Report say \"Care Package used\". Shared matches (the Daily Bout, the Weekly Incident, the Quarterly Review, Kata Problems, Case Files and matches against a friend) always play without it. The First Printing prints no rarity, so every First Printing Market card counts as Common.",
+        "id": "care-package",
+        "assist": true,
+        "quickDuel": {
+          "status": "supported",
+          "reason": "The engine deals it (table option houseRules: [\"care-package\"]): seat 0, the player at a table against the computer, opens the pack before the opening hand, from a seeded stream of the match's seed, so saves and replays rebuild the same five cards. The classic mat does not run it.",
+          "classicMat": false
+        }
+      },
+      {
         "name": "Scroll Shopping",
         "category": "Combo Control",
         "summary": "Pay extra to browse three future mistakes.",

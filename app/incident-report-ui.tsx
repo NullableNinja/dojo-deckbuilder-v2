@@ -10,6 +10,7 @@ import { matchIdFor } from "./career.ts";
 import { navigate, serializeRoute } from "./routing";
 import type { SavedSession } from "./engine-session.ts";
 import { DamageByCard, DamageByRound, DamageByZone, TaleOfTheTape } from "./incident-charts";
+import { CARE_PACKAGE_USED } from "./care-package.ts";
 import "./incident-report.css";
 
 const nameOf = (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "a card";
@@ -88,6 +89,7 @@ export function IncidentFindings({ report, labels, human }: { report: IncidentRe
       {report.biggestHit && <div><dt>Biggest hit</dt><dd><b>{report.biggestHit.damage}</b> {labels[report.biggestHit.seat]}'s {nameOf(report.biggestHit.card)}, round {report.biggestHit.round}</dd></div>}
       {report.turningPoint && winnerName && <div><dt>Turning point</dt><dd><b>R{report.turningPoint.round}</b> {winnerName} {TURN_TEXT[report.turningPoint.kind]}</dd></div>}
       {report.mvp && <div><dt>Your MVP card</dt><dd><b>{report.mvp.damage}</b> damage from {nameOf(report.mvp.card)}</dd></div>}
+      {report.carePackage && <div><dt>Assist</dt><dd><b>{CARE_PACKAGE_USED}</b> five Common cards on loan for this match</dd></div>}
     </dl>
     <DamageByRound report={report} series={series} />
     <div className="incident-chart-grid">
@@ -113,7 +115,7 @@ export function IncidentReportPanel({ saved, labels }: { saved: SavedSession; la
     void encodeReplay(saved).then((encoded) => {
       if (!live || !encoded) return;
       setCode(encoded);
-      archiveMatch({ id: matchIdFor(saved.setup), at: new Date().toISOString(), mode: saved.setup.mode, fighters: saved.setup.fighters, human, winner: report?.winner ?? null, rounds: report?.rounds ?? 0, code: encoded, ...(saved.setup.event ? { event: saved.setup.event.kind } : {}) });
+      archiveMatch({ id: matchIdFor(saved.setup), at: new Date().toISOString(), mode: saved.setup.mode, fighters: saved.setup.fighters, human, winner: report?.winner ?? null, rounds: report?.rounds ?? 0, code: encoded, ...(saved.setup.event ? { event: saved.setup.event.kind } : {}), ...(report?.carePackage ? { carePackage: true } : {}) });
     });
     return () => { live = false; };
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps

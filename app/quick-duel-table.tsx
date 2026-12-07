@@ -45,6 +45,8 @@ import { CardPicture, isDigitalCard, DockButton, useHpTrail, type DeskView, type
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
+import { carePackageOf, carePackageOn } from "./care-package";
+import { CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -184,6 +186,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const comicOpen = Boolean(story) && settled && !comicDone && !resultless;
   // Story chapters skip the face-off: their own scenes already introduced the fight (campaign scripts take precedence).
   const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null && session.setup.event?.kind !== "story");
+  // A Care Package (an assist house rule) is opened after the face-off, before the first bell of a new match.
+  const [packOpen, setPackOpen] = useState(() => session.decisions.length === 0 && game.round === 1 && game.winner === null && carePackageOf(game, HUMAN).length > 0);
+  const assisted = carePackageOn(game.definition);
   // LD-02: at most one line from a fighter during the match; it never pauses play.
   const cue = useMatchCue({ matchId: matchIdFor(session.setup), mode: banterMode(session.setup.event), game, paused: facingOff || game.winner !== null || Boolean(session.setup.position) });
   // The finished match as setup + decisions, taken once, for the Incident Report and the replay archive.
@@ -284,10 +289,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       const timer = window.setTimeout(() => { session.choose(standing); afterMove(); }, wait);
       return () => window.clearTimeout(timer);
     }
-    if (over || facingOff || session.humanToAct()) return;
+    if (over || facingOff || packOpen || session.humanToAct()) return;
     const timer = window.setTimeout(() => { session.stepBots(); afterMove(); }, wait);
     return () => window.clearTimeout(timer);
-  }, [tick, over, facingOff]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tick, over, facingOff, packOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
 
   // The opening Location and every scene change take the stage once.
@@ -412,13 +417,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
-    {sceneReveal && !over && !facingOff && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
+    {packOpen && !facingOff && <CarePackageReveal game={game} seat={HUMAN} onDone={() => setPackOpen(false)} />}
+    {sceneReveal && !over && !facingOff && !packOpen && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
     {phone ? <PhoneMat {...phoneProps} /> : <>
       <header className="playtest-topbar battle-versus-hud">
         <HudFighter seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
-        <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{wearTable === "on" && <div className="versus-wear"><DurabilityStamp size="sm" /></div>}</div>
+        <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{(wearTable === "on" || assisted) && <div className="versus-wear">{wearTable === "on" && <DurabilityStamp size="sm" />}{assisted && <CarePackageStamp size="sm" />}</div>}</div>
         <HudFighter seat={computer} side="ai" title={computer.isBoss ? bossTitle(game) : opponentTitle ?? (crowd ? "TARGET" : "COMPUTER")} kicker={opponentTitle ? "OPPONENT" : undefined} />
         {/* Free-for-All: every opponent as a chip hanging under the score bar, always on screen; tap one to target it. */}
         {crowd && <TargetChips game={game} me={HUMAN} target={COMPUTER} attacker={declared && declared.playerId !== HUMAN ? declared.playerId : null} onTarget={(seat) => setTargetPick(seat)} />}
@@ -1075,6 +1081,7 @@ function ResultCertificate({ still = false, game, payroll, addendum, pages = [],
         <div className="victory-copy">{winnerLine && <blockquote className="victory-quote">“{winnerLine}” <cite>{winner.name}</cite></blockquote>}<span className="eyebrow">Department of Questionably Regulated Martial Arts · {reasonLabel(game.reason)}</span><h2>{friendly ? `${winner.name} wins the friendly.` : won ? `${winner.name} remains standing!` : `${winner.name} wins the field test.`}</h2>{loserLine && loser && <p className="victory-retort">{loser.character.name}: “{loserLine}”</p>}<p>{friendly ? "No payroll for friendlies. Bragging rights have been filed in triplicate." : won ? "Confetti has been authorized and the clipboard has been notified." : "The Department has approved an immediate rematch."}</p></div>
       </div>
       {wearOn && <p className="result-house-rule"><DurabilityStamp /><span>House rule on: Weapons and Armor wore out with use, could break, and cost their Wear price.</span></p>}
+      {carePackageOn(game.definition) && <CarePackageNote won={won} />}
       <dl className="match-report"><div><dt>{game.round}</dt><dd>Rounds</dd></div><div><dt>{human.xp}</dt><dd>XP filed</dd></div><div><dt>{human.purchases ?? 0}</dt><dd>Cards acquired</dd></div><div><dt>{human.learnedCombos.length}</dt><dd>Combos learned</dd></div>{wearOn && <div><dt>{brokenItems(game.events).filter((broke) => broke.player === HUMAN).length}</dt><dd>Items broken</dd></div>}</dl>
       {!friendly && payroll}
       {addendum}

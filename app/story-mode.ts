@@ -37,6 +37,7 @@ import {
   RULES, addFlag, attemptsAt, cardAt, currentSpace, dealtKey, deskItemsAvailable, grantDeskItem, markSceneSeen, pin, resolveHere, tornPageAt,
 } from "./story-run-state.ts";
 import { finaleKitOf } from "./story-finale.ts";
+import { carePackageOffer } from "./story-care-package.ts";
 import type { Facts, Lane, OfferReason, PageBoard, Peg, Pending, Space, StoryProgress, StoryRun, StorySave } from "./story-mode-types.ts";
 
 export { campaignOrder, type ActId, type BoardLength, type SpaceKind, type StoryPath } from "./story-mode-data.ts";
@@ -50,6 +51,7 @@ export {
 } from "./story-bouts.ts";
 export { cardAt, currentSpace, deskItemsAvailable, markSceneSeen, tornPageAt } from "./story-run-state.ts";
 export * from "./story-finale.ts";
+export { acceptCarePackage, carePackageAccepted, carePackageOffered, declineCarePackage } from "./story-care-package.ts";
 
 const BOARD = STORY.board;
 const BOONS = fieldTest.boons as Boon[];
@@ -715,6 +717,8 @@ export function restartFromCheckpoint(save: Pick<StorySave, "story" | "settings"
     ...freshKit(), ...freshPage, version: 1, plan: STORY.plan, id: `story-${old.act}-${seed}`, seed, act: old.act, edition: old.edition,
     fighterId: old.fighterId, path: old.path, replay: old.replay, ...(old.onePage ? { onePage: true } : {}), page: old.page, pagesPlayed: old.pagesPlayed, board, peg, resolved,
     dealt: {}, deskItems: [], witness: null, witnessCalls: [], eventsSeen: [], encountersSeen: [], bouts: [], status: "active",
+    // The page beat the run once: its next bout offers a Care Package (owner decision 222).
+    carePackage: carePackageOffer(),
   };
   if (!resolved.length) return land(run, save.story, facts);
   return { ...run, pending: stepFrom(board, peg) ? { kind: "spin" } : { kind: "page-done" } };

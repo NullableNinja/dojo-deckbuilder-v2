@@ -53,7 +53,7 @@ import { fetchRulesManifest, rulesSyncState, type RulesSyncState } from "./rules
 import { clearLaunch, LAUNCH_EVENT, peekLaunch, takeLaunch } from "./launch-queue";
 import type { QuickDuelStart } from "./quick-duel-table";
 import { normalizePendingDamageChoice } from "./playtest-state-recovery";
-import { QUICK_DUEL_HOUSE_RULES, effectiveBeltThresholds, hasQuickDuelHouseRule, houseRuleFitsEdition, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
+import { QUICK_DUEL_HOUSE_RULES, classicMatHouseRules, effectiveBeltThresholds, hasQuickDuelHouseRule, houseRuleFitsEdition, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
 import { QUICK_DUEL_TRAINING_STRIPE_HEAL_REQUEST_EVENT, quickDuelTrainingStripeHealingAvailability, spendQuickDuelTrainingStripeForHealing } from "./quick-duel-training-stripes.ts";
 import { markQuickDuelBeltCheckAction, quickDuelBeltCheckActionAvailability } from "./quick-duel-belt-check-actions.ts";
 import { canonicalTrainingStripeBelts, canonicalTrainingStripeConfig } from "./training-stripes-config.ts";
@@ -3124,7 +3124,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
             <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
-            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : undefined} description={fits ? rule.summary || rule.rule : `${rule.summary || rule.rule} ${onlyIn(rule)}`} checked={fits && settings.houseRuleIds.includes(rule.id)} disabled={!fits} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
+            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={fits ? rule.summary || rule.rule : `${rule.summary || rule.rule} ${onlyIn(rule)}`} checked={fits && settings.houseRuleIds.includes(rule.id)} disabled={!fits} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>
             <h3 className="play-panel-title">{selectedMode.title}</h3>
@@ -5040,7 +5040,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   /** The player's table for an engine match in this printing: their switches, and only the house rules it plays. */
   const duelTable = (printing: Edition) => withEdition({ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: houseRulesForEdition(settings.houseRuleIds, printing) }, printing);
   // The classic mat is the First Printing's retiring runtime.
-  const classicHouseRuleIds = houseRulesForEdition(settings.houseRuleIds, "first-printing");
+  const classicHouseRuleIds = classicMatHouseRules(settings.houseRuleIds);
   useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={settings.motion} /></Suspense>;
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={settings.motion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;

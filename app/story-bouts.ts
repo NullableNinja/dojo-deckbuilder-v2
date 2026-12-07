@@ -8,6 +8,7 @@ import { addUnique, findSpace, unique, witnessesAvailable } from "./story-board-
 import { STORY, actById, campaignById, deskItem, pathCampaigns, type ActElite } from "./story-mode-data.ts";
 import { RULES, addFlag, cardAt, dealtKey, deskItemsAvailable, grantDeskItem, pin } from "./story-run-state.ts";
 import type { Facts, StoryProgress, StoryRun } from "./story-mode-types.ts";
+import { carePackageAccepted, carePackageForRetry } from "./story-care-package.ts";
 
 const BOARD = STORY.board;
 const NEVER_CARBON = new Set(STORY.carbons.neverFighters);
@@ -48,6 +49,8 @@ export function opponentAt(run: StoryRun, spaceId: string, facts: Facts): string
 export type EncounterSetup = {
   mode: "quick-duel"; fighterId: string; opponentId: string; seed: number; difficulty: string; edition: Edition; carbon: boolean;
   position: { seats: [ReturnType<typeof seatPosition>, { hp: number; maxHp: number }] };
+  /** The player took the Care Package offered after a restart from the checkpoint (app/story-care-package.ts). */
+  carePackage: boolean;
   /** `carbon`: the mat gives the copied fighter no voice (app/match-events.ts matchBanterMode); its invoice is its only line. */
   event: { kind: "story-mode"; id: string; carbon?: true };
 };
@@ -74,6 +77,7 @@ export function encounterSetup(run: StoryRun, facts: Facts): EncounterSetup | nu
     difficulty: elite ? stepUp(act.bouts.difficulty, BOARD.eliteCarbon.difficultySteps) : act.bouts.difficulty,
     edition: run.edition, carbon: true,
     position: { seats: [seatPosition(run, boutExtra(run)), { hp, maxHp: hp }] },
+    carePackage: carePackageAccepted(run),
     event: { kind: "story-mode", id: boutKey(run, spaceId, attempt), carbon: true },
   };
 }
@@ -104,7 +108,7 @@ export function cornerFor(run: StoryRun, facts: Facts, picked: string[] = []): s
 
 export type EliteSetup = {
   mode: "dojo-drama"; team: string[]; bossProfiles: string[]; bossStages: string[]; encounters: ActElite["encounter"][]; seed: number; edition: Edition;
-  position: { seats: ReturnType<typeof seatPosition>[] }; event: { kind: "story-mode"; id: string };
+  position: { seats: ReturnType<typeof seatPosition>[] }; carePackage: boolean; event: { kind: "story-mode"; id: string };
 };
 
 /** The Boss Blitz launch for an act elite (M2 wires the engine's single-stage option): one Profile, its stage and encounter. */
@@ -116,7 +120,7 @@ export function eliteSetup(run: StoryRun, corner: string[]): EliteSetup | null {
   return {
     mode: "dojo-drama", team: corner, bossProfiles: [elite.bossProfileId], bossStages: [elite.stage], encounters: [elite.encounter],
     seed: boutSeed(run, spaceId, attempt), edition: run.edition,
-    position: { seats: [seatPosition(run, boutExtra(run))] },
+    position: { seats: [seatPosition(run, boutExtra(run))] }, carePackage: carePackageAccepted(run),
     event: { kind: "story-mode", id: boutKey(run, spaceId, attempt) },
   };
 }
@@ -178,13 +182,17 @@ export function recordStoryBout(
   const here = findSpace(run.board, spaceId);
   if (!here || result.attempt !== attempt || result.key !== boutKey(run, spaceId, attempt)) return { run, story };
   if (run.bouts.some((bout) => bout.key === result.key)) return { run, story };
-  const bouts = [...run.bouts, { key: result.key, won: result.won, hpAfter: result.hpAfter, attempt }];
+  // A Care Package bout is filed as one, so its win never reads as a clean one.
+  const bouts = [...run.bouts, { key: result.key, won: result.won, hpAfter: result.hpAfter, attempt, ...(carePackageAccepted(run) ? { carePackage: true as const } : {}) }];
   const assisted = witnessReady(run);
   const witness = assisted && run.witness ? { ...run.witness, used: true } : run.witness;
-  const { kit, outcome } = afterBout({ ...run, bouts, witness }, { won: result.won, hpAfter: result.hpAfter }, RULES);
+  const { kit: filed, outcome } = afterBout({ ...run, bouts, witness }, { won: result.won, hpAfter: result.hpAfter }, RULES);
+  // The Care Package offer was for this bout only: a Spare Uniform retry keeps it, anything else spends it.
+  const { carePackage: _spent, ...kit } = filed;
   if (outcome === "spare") {
     const notice = { title: "Spare Uniform", text: "Back in, at half HP." };
-    return { run: { ...kit, pending: { kind: "bout", spaceId, attempt: attempt + 1 }, notice }, story: countRetry(story, run.page) };
+    const offer = carePackageForRetry(run);
+    return { run: { ...kit, ...(offer ? { carePackage: offer } : {}), pending: { kind: "bout", spaceId, attempt: attempt + 1 }, notice }, story: countRetry(story, run.page) };
   }
   if (outcome === "out") {
     const counted = countRetry(story, run.page);

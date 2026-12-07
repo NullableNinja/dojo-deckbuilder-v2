@@ -2,7 +2,8 @@
 // one-line summary, so any of them can be watched again or shared.
 import { useSyncExternalStore } from "react";
 
-export type ArchivedMatch = { id: string; at: string; mode: string; fighters: string[]; human: number; winner: number | null; rounds: number; code: string; event?: string };
+/** `carePackage`: the player opened a Care Package (an assist house rule) for the match. */
+export type ArchivedMatch = { id: string; at: string; mode: string; fighters: string[]; human: number; winner: number | null; rounds: number; code: string; event?: string; carePackage?: true };
 const KEY = "dojo-deckbuilder-v2:paper-fu-replays-v1";
 const LIMIT = 12;
 const listeners = new Set<() => void>();

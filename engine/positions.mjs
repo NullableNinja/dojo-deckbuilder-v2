@@ -32,8 +32,9 @@ export function applyPosition(game, position = {}) {
       player.hand.push(...instances(game, seat.hand, `seat ${index} hand`));
     }
     // remove: one copy of each listed card leaves the dealt deck and hand for good (a Field Test run's shredded cards).
+    // An opening pack's card (the Care Package) is not the run's own, so it is never the copy removed.
     for (const catalogId of seat.remove ?? []) {
-      for (const zone of [player.deck, player.hand]) { const at = zone.findIndex((card) => card.catalogId === catalogId); if (at >= 0) { zone.splice(at, 1); break; } }
+      for (const zone of [player.deck, player.hand]) { const at = zone.findIndex((card) => card.catalogId === catalogId && !card.openingPack); if (at >= 0) { zone.splice(at, 1); break; } }
     }
     // deck: extra cards shuffled into the deck with the game's own seeded RNG (a Field Test run's purchases).
     if (seat.deck?.length) { player.deck.push(...instances(game, seat.deck, `seat ${index} deck`)); game.rng.shuffle(player.deck); }

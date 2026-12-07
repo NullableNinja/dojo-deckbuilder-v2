@@ -23,6 +23,15 @@ export function houseRuleVariants(definition) {
   return new Map((tableOption(definition, "houseRules")?.variants ?? []).map((variant) => [variant.id, variant]));
 }
 
+/**
+ * House rules that are assists (a variant marked `assist`, e.g. the Care Package): they help one player, so a host
+ * keeps them out of matches everyone plays alike (a shared daily or weekly match, a friend match). The engine plays
+ * them like any other house rule.
+ */
+export function assistHouseRules(definition) {
+  return [...houseRuleVariants(definition).values()].filter((variant) => variant.assist).map((variant) => variant.id);
+}
+
 // Used only when older generated data declares no tableOptions: today's engine behaviour.
 const FALLBACK_DEFAULTS = Object.freeze({ tempo: true, locations: true, balancedMarket: false });
 
@@ -135,7 +144,7 @@ export function effectiveDefinition(definition, options) {
   const effective = structuredClone(definition);
   const variants = houseRuleVariants(definition);
   for (const id of options.houseRules) {
-    const { id: _id, editions: _editions, ...changes } = variants.get(id);
+    const { id: _id, editions: _editions, assist: _assist, ...changes } = variants.get(id);
     for (const [kind, parameters] of Object.entries(changes)) {
       const apply = VARIANT_APPLIERS[kind];
       if (!apply) throw new Error(`House rule ${id} uses unsupported variant kind ${kind}`);

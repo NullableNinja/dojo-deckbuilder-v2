@@ -11,25 +11,29 @@ type EventSpec = {
   pays: boolean;
   /** Story chapters keep their scripts: no generic banter around them. */
   banter?: "campaign";
+  /** Everyone plays the same match (a shared daily, weekly or puzzle table, a Case File): no assist house rule. */
+  shared?: true;
 };
 
 export const MATCH_EVENTS: Record<string, EventSpec> = {
-  daily: { label: "Daily Bout", pays: true },
+  daily: { label: "Daily Bout", pays: true, shared: true },
   orientation: { label: "Orientation Day", pays: true },
-  incident: { label: "Weekly Incident", pays: true },
-  case: { label: "Case Files", pays: true },
+  incident: { label: "Weekly Incident", pays: true, shared: true },
+  case: { label: "Case Files", pays: true, shared: true },
   story: { label: "Campaign chapter", pays: true, banter: "campaign" },
   "field-test": { label: "Corporate Ladder", pays: true },
   /** Story Mode's board bouts (encounters, elites, act elites). Chapters stay "story". */
   "story-mode": { label: "Story Mode", pays: true, banter: "campaign" },
-  weekly: { label: "Quarterly Review", pays: true },
+  weekly: { label: "Quarterly Review", pays: true, shared: true },
   contract: { label: "Job Board", pays: true },
   exam: { label: "The Fundamentals", pays: true },
   personnel: { label: "Personnel Files", pays: false },
-  kata: { label: "Kata Problems", pays: false },
+  kata: { label: "Kata Problems", pays: false, shared: true },
 };
 
 export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.pays);
+/** Whether everyone plays this kind of match alike, so no assist house rule may join it. */
+export const eventIsShared = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.shared);
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** The banter mode around a match: campaign chapters keep their own scripts. */
 export const eventBanterMode = (kind: string | undefined): "campaign" | "match" => kind && MATCH_EVENTS[kind]?.banter === "campaign" ? "campaign" : "match";

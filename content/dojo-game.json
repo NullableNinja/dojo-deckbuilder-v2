@@ -564,6 +564,22 @@
       ],
       "attempts": 1
     },
+    "openingPack": {
+      "source": "content/rules.json houseRules: care-package; engine/opening-pack.mjs",
+      "summary": "Off by default. On (the Care Package house rule): before the opening hand, each listed seat opens one pack of Market cards from the table's printing, one card per slot, at the declared rarity, chosen with a seeded random stream of the match's own seed. The cards are shuffled into that seat's deck for this game only. A slot with no card of the declared rarity takes the lowest rarity that has one; a card that prints no rarity counts as unratedRarity.",
+      "enabled": false,
+      "seats": [0],
+      "slots": [
+        { "label": "Attack", "subtype": "Attack" },
+        { "label": "Defense", "subtype": "Defense" },
+        { "label": "Armor", "subtype": "Defense Equipment" },
+        { "label": "Weapon", "subtype": "Weapon" },
+        { "label": "Consumable", "subtype": "Consumable" }
+      ],
+      "rarity": "Common",
+      "rarityOrder": ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"],
+      "unratedRarity": "Common"
+    },
     "economy": {
       "defensePractice": {
         "usesPerTurn": 1,
@@ -804,7 +820,7 @@
         "type": "house-rule-list",
         "label": "House rules",
         "default": [],
-        "description": "Optional house rules from content/rules.json houseRules. Only rules with an engine variant below can be enabled. A variant that lists editions plays only in those editions; any other table refuses it.",
+        "description": "Optional house rules from content/rules.json houseRules. Only rules with an engine variant below can be enabled. A variant that lists editions plays only in those editions; any other table refuses it. A variant marked assist helps one player (the Care Package): hosts keep it out of shared and friend matches.",
         "variants": [
           {
             "id": "market-scramble",
@@ -826,6 +842,11 @@
             "id": "durability",
             "editions": ["second-printing"],
             "set": { "equipment.durability.enabled": true }
+          },
+          {
+            "id": "care-package",
+            "assist": true,
+            "set": { "openingPack.enabled": true }
           }
         ]
       },

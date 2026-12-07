@@ -12,6 +12,8 @@ import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
 import { DURABILITY } from "./durability.ts";
+import { withAllowedAssists } from "./care-package.ts";
+import { assistHouseRules } from "../engine/table-options.mjs";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -155,7 +157,9 @@ export class EngineSession {
   static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    this.setup = { ...withCardPool(setup, EngineSession.cardPoolSource), edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
+    // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it.
+    const assisted = withAllowedAssists(withCardPool(setup, EngineSession.cardPoolSource), assistHouseRules(clashData().definition));
+    this.setup = { ...assisted, edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     if (playsSecondPrinting(this.setup)) {

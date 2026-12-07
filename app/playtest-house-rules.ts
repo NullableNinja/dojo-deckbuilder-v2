@@ -11,9 +11,13 @@ export type QuickDuelHouseRule = {
   notes?: string;
   /** The printings this rule belongs to (content/rules.json); without it, every printing. */
   editions?: string[];
+  /** An assist (the Care Package): it helps one player, so shared and friend matches never use it. */
+  assist?: boolean;
   quickDuel: {
     status: QuickDuelSupportStatus;
     reason: string;
+    /** False when the retiring classic mat does not run the rule (only the shared engine does). */
+    classicMat?: boolean;
   };
 };
 
@@ -50,6 +54,11 @@ export function houseRulesForEdition(enabledIds: readonly string[], edition: str
     const rule = QUICK_DUEL_HOUSE_RULES.find((entry) => entry.id === id);
     return Boolean(rule && houseRuleFitsEdition(rule, edition));
   });
+}
+
+/** The chosen house rules the classic mat (the First Printing's retiring runtime) plays: those it runs. */
+export function classicMatHouseRules(enabledIds: readonly string[]) {
+  return houseRulesForEdition(enabledIds, "first-printing").filter((id) => QUICK_DUEL_HOUSE_RULES.find((rule) => rule.id === id)?.quickDuel.classicMat !== false);
 }
 
 export function effectiveBeltThresholds(belts: readonly BeltThreshold[], enabledIds: readonly string[]) {

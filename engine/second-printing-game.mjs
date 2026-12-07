@@ -52,6 +52,8 @@ function engineCard(card) {
     deck: TECHNIQUES.has(card.subtype) ? "Technique Deck" : card.subtype === LOCATION ? "Location Deck" : card.subtype === LEARNED_COMBO ? COMBO_SLOT : "Item Deck", fpCost: card.fpCost ?? 0, focusValue: card.focusValue ?? 0,
     // The price a house rule sets instead (a Weapon's or Armor's Wear price under Durability; engine/table-options.mjs).
     ...(card.fpCostByHouseRule ? { fpCostByHouseRule: { ...card.fpCostByHouseRule } } : {}),
+    // What an opening pack (the Care Package house rule) draws by: Common, Rare (engine/opening-pack.mjs).
+    ...(card.rarity ? { rarity: card.rarity } : {}),
     zone: zone || "Any", timing: card.timing, tags: [...(card.tags ?? [])], stats, rulesText: card.rulesText, flavorText: card.flavorText,
     quality: card.stats?.Quality ?? null, edition: "second-printing",
     // Presentation only (the digital card face): no rule reads these.

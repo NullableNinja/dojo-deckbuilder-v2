@@ -86,6 +86,12 @@ function parseWitness(raw: unknown): Witness | null {
   return raw as Witness;
 }
 
+/** A Care Package offer is kept only when it is whole (app/story-care-package.ts). */
+function parseCarePackage(raw: unknown): StoryRun["carePackage"] {
+  if (!isObject(raw) || typeof raw.accepted !== "boolean" || (raw.spaceId !== null && !isString(raw.spaceId))) return undefined;
+  return { spaceId: raw.spaceId as string | null, accepted: raw.accepted };
+}
+
 /** A run is kept only when it is whole, was dealt on the current board plan, and its peg stands on its board. */
 function parseRun(raw: unknown): StoryRun | null {
   if (!isObject(raw)) return null;
@@ -98,10 +104,11 @@ function parseRun(raw: unknown): StoryRun | null {
     && ["active", "out", "filed"].includes(String(run.status)) && Number.isFinite(run.hp) && Number.isFinite(run.maxHp);
   if (!whole) return null;
   const board = run.board as PageBoard;
-  const { onePage, callbacks, ...rest } = run as StoryRun;
+  const { onePage, callbacks, carePackage: rawCarePackage, ...rest } = run as StoryRun;
+  const carePackage = parseCarePackage(rawCarePackage);
   const heard = isObject(callbacks) ? Object.fromEntries(Object.entries(callbacks).filter((entry): entry is [string, string] => isString(entry[1]))) : {};
   return {
-    ...rest, ...(onePage === true ? { onePage } : {}), ...(Object.keys(heard).length ? { callbacks: heard } : {}),
+    ...rest, ...(onePage === true ? { onePage } : {}), ...(Object.keys(heard).length ? { callbacks: heard } : {}), ...(carePackage ? { carePackage } : {}),
     peg,
     added: strings(run.added), removed: strings(run.removed), equipment: strings(run.equipment), picks: strings(run.picks),
     deskItems: strings(run.deskItems), loaners: strings(run.loaners), resolved: strings(run.resolved), pagesPlayed: strings(run.pagesPlayed),

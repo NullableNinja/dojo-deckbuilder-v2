@@ -7,6 +7,7 @@ import { QuickDuelTable } from "./quick-duel-table";
 import { KATA_PROBLEMS, kataProblemById, nextOpenProblem, problemStatus, solveProblem, startProblem, type KataProblem } from "./kata-problems.ts";
 import { EDITIONS } from "./editions.ts";
 import { readKataProgress, recordAttempt, tallyKata } from "./kata-progress.ts";
+import { countsAsClean } from "./care-package.ts";
 import { KATA_REWARDS, isUnlocked, type Cosmetic, type Slot } from "./cosmetics";
 import { CosmeticSwatch, SLOT_NAME } from "./wardrobe";
 import type { EngineSession } from "./engine-session.ts";
@@ -35,7 +36,8 @@ export default function KataMat({ problemId, guided, motion }: { problemId: stri
     const next = problemStatus(current);
     if (next !== status && next !== "solving") {
       const before = tallyKata(progress);
-      const after = recordAttempt(problem.id, next === "solved", hinted);
+      // A hint or an assist (a Care Package; Kata tables never deal one) means the solve is not clean.
+      const after = recordAttempt(problem.id, next === "solved", hinted || !countsAsClean(current.setup));
       setProgress(after);
       setUnlocked(KATA_REWARDS.filter(({ item }) => !isUnlocked(item, 0, before) && isUnlocked(item, 0, tallyKata(after))));
       playFoley(next === "solved" ? "fanfare" : "defeat");

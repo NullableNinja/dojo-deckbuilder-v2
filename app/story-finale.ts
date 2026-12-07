@@ -146,7 +146,7 @@ export function finaleSetup(save: Pick<StorySave, "story" | "run">, corner: stri
   return {
     mode: "dojo-drama", team: corner, bossProfiles: [boss.bossProfileId], bossStages: [boss.stage], encounters: [boss.encounter],
     seed: (keyedRng(kit.seed, "finale", attempt).next() * 2 ** 31) >>> 0 || 1, edition: kit.edition,
-    position: { seats: [seatPosition(kit)] }, event: { kind: "story-mode", id: finaleKey(attempt) },
+    position: { seats: [seatPosition(kit)] }, carePackage: false, event: { kind: "story-mode", id: finaleKey(attempt) },
   };
 }
 

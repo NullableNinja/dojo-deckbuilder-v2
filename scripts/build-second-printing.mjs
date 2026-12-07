@@ -17,6 +17,9 @@ const OUT = "content/editions/second-printing";
 const checkOnly = process.argv.includes("--check");
 
 const sourceText = readFileSync(SOURCE, "utf8");
+// Rarity is authored with the shared effects (redesign/shared-effects/cards.json), not in the combat-v3 models.
+const RARITY_SOURCE = "redesign/shared-effects/cards.json";
+const rarityById = new Map(JSON.parse(readFileSync(RARITY_SOURCE, "utf8")).map((card) => [card.catalogId, card.rarity]));
 const models = JSON.parse(sourceText).models;
 const contract = JSON.parse(readFileSync(CONTRACT, "utf8"));
 const vocabulary = { triggers: new Set(contract.effectProgram.triggers), actions: new Set(contract.effectProgram.actions), targets: new Set(contract.effectProgram.targets), statuses: new Set(Object.keys(contract.statuses)) };
@@ -80,6 +83,8 @@ for (const model of models) {
   const card = {
     catalogId, id: model.id, name: model.name, cardType: type[0], subtype: type[1], designType: model.type,
     fpCost: model.cost ?? null,
+    // Common, Rare or Starter: what the Care Package house rule draws by (engine/opening-pack.mjs).
+    ...(rarityById.get(catalogId) ? { rarity: rarityById.get(catalogId) } : {}),
     // R45/R46: a Weapon's or Armor's Wear price, charged instead under the Durability house rule (only where it differs).
     ...(model.costByHouseRule ? { fpCostByHouseRule: { ...model.costByHouseRule } } : {}),
     focusValue: model.focus ?? null, zone: model.zone ?? null, timing: model.timing ?? null,

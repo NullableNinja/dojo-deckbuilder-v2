@@ -11,7 +11,7 @@ import { markPostCreditsSeen, type Dossier } from "./living-dojo";
 import { prefersReducedMotion } from "./paper-toast-context";
 import { IncidentChoices, OfferCard } from "./run-offers";
 import {
-  actEliteAt, canTakeOffer, cardAt, chooseLane, chooseStoryIncident, contestAuditor, cornerFor, currentSpace, eliteSetup,
+  acceptCarePackage, actEliteAt, canTakeOffer, carePackageAccepted, carePackageOffered, declineCarePackage, cardAt, chooseLane, chooseStoryIncident, contestAuditor, cornerFor, currentSpace, eliteSetup,
   encounterSetup, laneSpaces, passSpace, payAuditor, rerollStoryOffers, scenesFor, spinAndMove, storyIncident, storyOffers,
   storyRerollsLeft, takeStoryOffer, tornPageAt, witnessesAvailable,
   type Facts, type Lane, type Space, type StoryProgress, type StoryRun, type StorySave,
@@ -19,6 +19,7 @@ import {
 import { actById, corkItem, specialEvent, STORY, type Box } from "./story-mode-data";
 import { ForkChoice, SPACE_HINT, SPACE_LABEL, Spinner } from "./story-board";
 import { launchElite, launchEncounter } from "./story-launch";
+import { CarePackageAsk } from "./care-package-parts";
 import { boxToBeat, boxesToScript, hasWords } from "./story-scenes";
 import { ChapterLauncher, type StoryScript } from "./story-runner";
 
@@ -150,6 +151,7 @@ function EncounterBout({ run, facts, save, commit }: SpaceProps) {
     <div className="field-versus"><img src={portraitOf(run.fighterId)} alt="" {...facingProps(portraitOf(run.fighterId))} /><span aria-hidden="true">vs</span><img className="sm-carbon-plate" src={portraitOf(setup.opponentId)} alt="" {...facingProps(portraitOf(setup.opponentId))} /></div>
     <p className="sm-bout-line"><b>{setup.carbon ? `Carbon of ${shortName(setup.opponentId)}` : shortName(setup.opponentId)}</b> · {opponentHp} HP · {setup.difficulty} difficulty{elite ? " · drops a Desk Item" : ""}</p>
     {setup.carbon && <CarbonInvoice opponentId={setup.opponentId} />}
+    <CarePackageOffer run={run} commit={commit} />
     <div className="field-actions">
       <button type="button" className="button primary" onClick={() => launchEncounter(setup)}>Fight <span aria-hidden="true">→</span></button>
       <small className="sm-note">You go in with {run.hp} of {run.maxHp} HP and your run deck. A win heals a little and deals a card pick.{run.spares ? " A knockout spends your Spare Uniform." : " With no Spare Uniform left, a knockout ends the run (chapters, Corkboard and record are kept)."}</small>
@@ -157,8 +159,14 @@ function EncounterBout({ run, facts, save, commit }: SpaceProps) {
   </div>;
 }
 
+/** The Care Package offered to the first bout after a knockout sent the run back to its checkpoint. */
+function CarePackageOffer({ run, commit }: Pick<SpaceProps, "run" | "commit">) {
+  if (!carePackageOffered(run)) return null;
+  return <CarePackageAsk accepted={carePackageAccepted(run)} onAccept={() => commit(acceptCarePackage(run))} onDecline={() => commit(declineCarePackage(run))} />;
+}
+
 /** The act elite: a Boss Blitz fight with a corner of three (the run fighter, then two the player picks). */
-function EliteBout({ run, facts }: SpaceProps) {
+function EliteBout({ run, facts, commit }: SpaceProps) {
   const spaceId = run.pending?.kind === "bout" ? run.pending.spaceId : "";
   const elite = actEliteAt(run, spaceId);
   const owned = useMemo(ownedFighters, []);
@@ -189,6 +197,7 @@ function EliteBout({ run, facts }: SpaceProps) {
         </label></li>)}
       </ul>
     </fieldset>
+    <CarePackageOffer run={run} commit={commit} />
     <div className="field-actions">
       <button type="button" className="button primary" disabled={!setup} onClick={() => setup && launchElite(setup, actById(run.act)?.bouts.difficulty ?? "certified")}>{setup ? "Enter the Boss room" : `Pick ${3 - corner.length} more`} <span aria-hidden="true">→</span></button>
       <small className="sm-note">A win drops a Desk Item. If your run fighter is carried out but the corner wins, you go on at 1 HP.</small>
