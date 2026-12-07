@@ -393,3 +393,140 @@ The total is **93.8, 3.26 times the 28.8 baseline**. The owner asked for +50%; t
   and search: 0 controls under 44 px, no sideways scroll, no console errors, in all four contexts. Escape closes the
   Performance Review and focus returns to the strip that opened it. The sparring bar is a labelled `progressbar` and
   the report lands in a status region.
+
+## After v4
+
+Measured 2026-12-07 on branch `card-forge-v4` at `0108424` (M1, M2 and M3 with their review fixes, and the owner's
+change that Forge slots open on the Clearance Level track). A full re-score on the same twelve measures, weights and
+methods as the baseline, not a carry-over of the milestone re-checks. `npm test` passed (954 tests, 0 failures) and
+`npm run build` built cleanly before measuring. Production build served with `npx vite preview --port 4647`. Chromium
+via Playwright in four fresh contexts with empty storage: iPhone 13 portrait and 1440×900, each in light and dark.
+Screenshots, the exported binder files, the postcards and the raw numbers (`make-results.json`,
+`match-results-*.json`) are in `/tmp/forge-shots/v4-after/`. Light and dark gave the same numbers. No console errors
+and no sideways scroll in any context.
+
+Strict means only what a player can do in the build today. Forged cards were played in real matches started from the
+game's own buttons: a Quick Duel from Play (finished by bots playing both seats from the saved decisions, then reopened
+on the mat for the receipt), Ladder auto-battles and a Story Mode chapter. Nothing was seeded into the ledger this time.
+
+| # | Measure | Weight | Before (baseline) | After v4 | Points before | Points after |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Effort to a saved, playable card (phone) | 10 | 4 | 8 | 4.0 | 8.0 |
+| 2 | Menu breadth | 8 | 3.5 | 3.5 | 2.8 | 2.8 |
+| 3 | Binder | 8 | 2 | 10 | 1.6 | 8.0 |
+| 4 | Your cards in real games | 14 | 1 | 10 | 1.4 | 14.0 |
+| 5 | Discoverability | 8 | 2 | 10 | 1.6 | 8.0 |
+| 6 | Cost and balance explained | 8 | 2 | 10 | 1.6 | 8.0 |
+| 7 | Art tools | 8 | 6 | 10 | 4.8 | 8.0 |
+| 8 | Sharing | 6 | 4 | 10 | 2.4 | 6.0 |
+| 9 | Seeing how your card performs | 8 | 0 | 10 | 0.0 | 8.0 |
+| 10 | Mobile layout issues | 8 | 3 (7 issues) | 8 (2 issues) | 2.4 | 6.4 |
+| 11 | Accessibility issues | 8 | 4 (6 issues) | 9 (1 issue) | 3.2 | 7.2 |
+| 12 | Delight | 6 | 5 | 10 | 3.0 | 6.0 |
+| | **Total** | **100** | | | **28.8** | **90.4** |
+
+**Before 28.8, after 90.4: 3.14 times the baseline (+214%).** The owner asked for +50% (43.2); the plan's floor was
+50.4. The "After M3" re-check read 93.8. This full re-score is 3.4 points lower, for three things that re-check missed:
+measure 1 (9 to 8), measure 10 (10 to 8) and measure 11 (10 to 9). Each is explained below.
+
+### Evidence, measure by measure
+
+- **1 Effort: 4 → 8.** The scripted Attack is 5 taps: Random name, Mid, 4, Weaken their next Attack, Save on the dock.
+  Save is on the fixed dock, with its top at 539 px. The method's formula gives `ceil(539 / 530) − 1 = 1` swipe, and
+  the real path needs that one swipe. With the dock's top at 522 px, "4" (540 to 584 px) and Weaken (748 to 814 px)
+  are under the dock on the first screen. One scroll brings both above it (they span 274 px in a 452 px usable
+  screen). `I = 5 + 1 = 6`, so the score is 8. The KLM estimate is about 12 s (baseline 16 s). The M2 and M3 rows
+  scored `I = 5` because they took no swipe to reach a fixed Save. The formula and the scripted path both say one.
+  For reference: a Kata from a fresh card is 3 taps (type, effect, Save) and a Defense 5. On desktop Save is sticky at
+  406 px, Weaken is at 1,089 px, and the Attack is 5 taps with one scroll.
+- **2 Menu breadth: 3.5 → 3.5.** `content/card-forge.json` still offers K = 3 kinds (Attack, Defense, Kata) and
+  E = 15 effects, with one fixed trigger per kind (On Hit, If this Blocks, When played) and no conditions. The plan
+  left this for v5.
+- **3 Binder: 2 → 10.** Unlimited 4: no cap in the code, and `tests/forge-binder.test.mjs` fits 1,000 designs in under
+  1.5 MB. Export and import 2: Binder tools exported `paper-fu-forge-binder-2026-12-07.json` with 3 designs.
+  Importing the same file said "Imported 0; skipped 3 already in your binder." Nothing is evicted 1. Organise 2:
+  sort by Newest, Name, Focus cost, Most played or Most wins; filter chips All, Attack, Defense, Kata and ★ Forge
+  Five (Kata showed 1 of 3); the ★ toggle. Save over 1: changing power 4 to 5 and saving left 1 design, now power 5,
+  and "Save as a copy" is offered.
+- **4 Real games: 1 → 10.** Quick Duel and career 2: a Quick Duel from Play saved a table with
+  `customCardPlacement: "market"` and the starred card. The opening Market showed it with its forged face, on the
+  desktop Acquisition Desk and in the phone's Ascend Market sheet (`*-39-market-open.png`). Personnel and the Job Board
+  go through the same `matchTable` call. Corporate Ladder 2: the run's Kit read "Forge Five on this run: 1 (Unpaid
+  Overtime Uppercut), in every bout's Market". An auto-battle report read "Forge Five on the mat: you bought Unpaid
+  Overtime Uppercut and it dealt 4 damage", with +45 Merit. Story Mode 2: "Begin the campaign" on `#campaigns` saved a
+  `story` table with the card in the Market. Either side buys 2: in three runs you bought it, and in the desktop-dark
+  run the computer did ("they bought your Unpaid Overtime Uppercut and it was played twice"). Pays 2: the Quick Duel
+  receipt paid +45 and +50 Merit and a ticket stub, and named the card. With the Play switch off, the Quick Duel table
+  had no forged cards. The Daily Bout had none with the switch on. One slot is open on a new career, so one card
+  plays.
+- **5 Discoverability: 2 → 10.** Home 2: the "Your Forge Five" block, with "Make a card →" on an empty binder or the
+  gallery and "Forge slots 1 of 1 · Slot 2 at Clearance Level 5" once there are cards. Strictly, a brand-new profile's
+  Home shows no Forge entry (0 links). The block appears once Orientation Day or a first match is done, or a card is
+  made (checked by marking Orientation Day done on an empty profile). The point is given because every player past
+  their first match has it. Play setup 2: "Card Forge · ★ 1 of 1" in Step 1, and the Forge Five switch on the Table
+  tab. Collection 2: the "Forged cards" tile opens `#forge/binder`. Search 2: "card forge" returns Card Forge under
+  Places. Index 2: Home, Index, Card Forge, 2 taps.
+- **6 Cost explained: 2 → 10.** Live rules 1 (dock and preview). Breakdown 3: the requisition slip reads "Attack Power 4
+  4 · Attack +1 · Draw cards ×1 +1 · Weaken ×1 +0.5 · Rounded up +0.5 · Focus cost 7". Comparison 2: "Priced like
+  Superman Punch (Cost 7 · Power 4) and Back Kick (Cost 7 · Power 4)". Effects explained 2: each effect shows its
+  text and price before you choose it. Limits 1: a third effect stays focusable, is `aria-disabled` and is described
+  by "At most 2 effects. Remove one to add this." Live region 1: two polite regions and a status region.
+- **7 Art tools: 6 → 10.** Assets 3: Alice, Bob and the form with 20 poses each, the paper dummy with 12, 25 props.
+  Manipulation 3: drag, flip ("Facing"), corner grip, forward/back, keyboard. What you see 2: on a phone the layers
+  draw 267×200 in a 281×211 stage, and on desktop 618×464 in 651×488. The resize grip sits at x 220 to 264 on a
+  390 px screen. Backdrop 1: six backdrops. Undo 1: adding Bob and a Stapler and then Undo went from 4 layers to 3.
+- **8 Sharing: 4 → 10.** Link 3: a second, empty browser profile opened the copied link and showed the same card.
+  Share sheet 2: "Share this card" called `navigator.share` with `unpaid-overtime-uppercut.png` (image/png), the link
+  and a line of text. Headless Chromium has no share sheet, so this was checked with a stub that records the call; it
+  is still to be seen on a real phone. Image 2: "Save the postcard image" downloaded a 1080×1350 PNG (677 KB dark,
+  688 KB light). Short link 1: 162 characters. Keep in one tap 2: the recipient's dock read "Keep", and one tap filed
+  it (binder 0 → 1).
+- **9 Performance: 0 → 10.** From real matches, not a seeded ledger. Times played 3 and a result 3: the binder strip
+  read "1 match · bought 1 (you 1) · played 4 · won 0 of 1 when played". The Performance Review listed hits, blocks,
+  damage dealt and stopped, the best match ("1 damage, a loss, Dec 7") and the stamps. Sparring check 2: "On budget"
+  in 4.6 s on desktop, and "Over budget" (bought in 23 of 24, the buyer won 74%) in 3.5 s on a phone. On the binder
+  card 2: the strip and the "First Printing" stamp ("Poached by Management" too when the computer bought it). Escape
+  closes the review and focus returns to the strip.
+- **10 Mobile: 3 → 8 (2 issues).** No sideways scroll, nothing under 44 px in the Forge, and the 7 baseline issues are
+  still fixed. Two issues remain:
+  1. *The Random button covers the right third of the Name field on phones.* The input spans x 52 to 314 and the
+     button x 232 to 338. A tap at 70%, 80% or 95% of the field's width lands on Random (`elementFromPoint`), so
+     tapping the end of the name to edit it replaces the name. Typed text and the caret run under the button
+     (`iphone13-*-23-name-typing.png`). At 320 px the button covers the field's centre. Desktop is fine.
+  2. *Remove puts a toast over the binder on phones.* The toast covers y 366 to 514 of a 664 px screen (22%), over
+     Binder tools and "Test the binder on the mat". The page's own Undo strip sits about 900 px above, out of view.
+     The method counts a toast over the working area. M2 moved phone confirmations onto the dock for this reason.
+- **11 Accessibility: 4 → 9 (1 issue).** Automated pass on the Rules, Art, Play and Binder pages, the swap sheet, the
+  Collection tile and Home's block: 0 controls under 44 px and 0 unnamed controls (34 to 53 controls a page) in all
+  four contexts. Contrast (light / dark): selected segment and Save 4.9 / 7.3:1, selected effect 10.5 / 11.8:1,
+  effect help 10.5 / 11.8:1, unselected tab 6.8 / 9.1:1. Zone, Type, Power and Backdrop are roving radiogroups (one
+  Tab stop; ArrowRight moved High to Mid and checked it). The focus ring is 3 px solid. It takes 7 Tab presses from
+  load to Save on a phone and 6 on desktop. Opening a design moves to Rules, focuses Name and says "Editing Unpaid
+  Overtime Uppercut, No. 0001." The swap sheet returns focus to the ★ toggle on Escape. Remove is announced and can
+  be undone. One issue: *focus is lost after Remove and after Undo.* After pressing Remove with the keyboard, focus
+  falls to `<body>`, and the same happens after Undo. A screen-reader user is left at the top of the page. The next
+  Tab happens to land on the next binder card.
+- **12 Delight: 5 → 10.** Celebration 2: the first save lands "Filed · No. 0001" on the card (on the dock on phones),
+  a 0.42 s landing. Under reduced motion there is no animation and the stamp still shows. Personality 2: unchanged.
+  Real card 2: the live card face, now also in the Market and the postcard. Payoff 2: your card turns up in your
+  matches' Market, the computer buys it, and the receipt says what it did and awards pride stamps. Feedback motion 2:
+  a change sets `data-pulse`, the preview settles (`forge-settle-a`) and the dock's cost ticks. Reduced motion keeps
+  only the colour.
+
+### Found outside the checklist
+
+- **A name with spaces cannot be typed.** Every keystroke passes through `cleanDesign`, which trims the name, so a typed
+  space is removed at once. Typing "Paper Cut Combo" into a cleared field gives "UntitledPaperCutCombo", because a
+  cleared field becomes "Untitled" before the next key. This is the same on phone and desktop, and it was already so
+  at the baseline (`03025b9`). No measure covers naming, so the score does not change. Players who use Random name
+  never notice it. Anyone who types their own name for a card does.
+- The payroll's Forge Five box is wider than the column above it: 43 px past each side on a phone, and 48 px past the
+  right edge on desktop. This is cosmetic.
+- The Play setup's Table tab has five 40 px-high buttons (Full impact, Reduced, Off, Shared engine, Classic mat). They
+  are outside the Forge and outside measure 11's scope, so they are noted but not counted.
+
+### What would lift it further
+
+Fixing the two mobile issues (+1.6) and keeping focus on the next card after Remove and on the restored card after
+Undo (+0.8) would take the total to 92.8. Measure 1 stays at 8 while Weaken sits below the dock on the first phone
+screen. Measure 2 is the only large gap left (2.8 of 8), and the plan leaves it for v5.
